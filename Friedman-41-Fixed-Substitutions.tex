@@ -1,0 +1,242 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=28mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\M}{\mathfrak M}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\supp}{\operatorname{supp}}
+\title{When Can One Substitution Test All Formulas?}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\section{The question}
+
+Suppose that we know how to test formulas built from negations.
+Can we test all formulas in $p,q$ by first making a fixed substitution for these letters?
+For one letter the procedure works.
+For two letters it fails even if we may choose from any fixed finite list of such substitutions.
+
+We give a formula that separates the two tests in Proposition~6.49 of \cite{Vio}.
+The proof uses only finite models.
+The failure of the proposed test alone does not decide whether another decision procedure exists.
+
+\section{Preliminaries}
+
+Let $L$ be a \textit{Friedman logic}, that is, a structurally complete intermediate logic with the disjunction property.
+We use $NA$ for $A\to\bot$ and $\top$ for $N\bot$.
+For any formulas $A,B$,
+\begin{align*}
+    A\vee B\in L&\iff A\in L\text{ or }B\in L,\\
+    A\to B\in L&\iff\forall\mu\,(\mu A\in L\ \Longrightarrow\ \mu B\in L),
+\end{align*}
+where $\mu$ ranges over substitutions.
+In a composite $\mu\sigma$ we apply $\sigma$ first.
+
+For a finite nonempty set $X$, the \textit{Medvedev frame} $\M_X$ consists of the nonempty subsets of $X$ ordered by reverse inclusion.
+Its endpoints are the singletons.
+We use persistent valuations and the usual intuitionistic truth clauses.
+In particular, $Y\models A\to B$ iff each nonempty $Z\subseteq Y$ satisfying $A$ satisfies $B$.
+Let $\ML$ be the set of formulas valid on all these frames.
+Write $\M_n$ when only the cardinality $n$ of $X$ matters.
+
+For a finite set of letters a \textit{tuple} $x$ assigns a formula $xp$ to each letter $p$ in the set.
+A successor of $x$ is any tuple $\mu x$.
+At $x$ let $p$ be true iff $xp\in L$.
+By the two equivalences above, induction gives $x\models A$ iff $xA\in L$.
+The identity tuple is a root.
+
+We shall use two facts about classical assignments.
+First, $NA\in L$ iff $A$ has no satisfying Boolean assignment.
+Indeed, such an assignment gives a substitution by constants making $A$ a theorem.
+If no such assignment exists, no substitution can make $A$ a theorem since $L$ is contained in classical logic.
+Apply the implication clause with $B=\bot$.
+Consequently, $NNA\in L$ iff $A$ is classically valid.
+
+Second, let $P$ be a finite set of parameters and let $\supp(x)$ be the set of Boolean rows $(v(xp))_{p\in P}$ as $v$ ranges over the Boolean assignments.
+The supports of successors of $x$ are exactly the nonempty subsets of $\supp(x)$.
+Indeed, composition can only remove rows.
+For the converse, choose one assignment giving each desired row and partition the assignments on sufficiently many fresh letters into as many nonempty parts.
+Use Boolean formulas for the parameters that give the chosen assignments on their respective parts.
+
+\begin{lemma}\label{lem:inclusion}
+    $L\subseteq\ML$.
+\end{lemma}
+
+\begin{proof}
+    Given a model on $\M_X$, partition the Boolean assignments on fresh letters into nonempty parts indexed by $X$.
+    Let $\delta_i$ describe part $i$.
+    For a letter $p$ with truth set $V(p)$ define
+    $$\rho p:=\bigvee_{Y\in V(p)}NN\bigvee_{i\in Y}\delta_i,$$
+    where an empty disjunction is $\bot$.
+    Let $I_x$ be the set of parts met by $\supp(x)$.
+    By the disjunction property and the test for double negation, $x\rho p\in L$ iff $I_x\subseteq Y$ for some $Y\in V(p)$, equivalently $I_x\in V(p)$.
+    As $y$ ranges over the successors of $x$, $I_y$ ranges over the nonempty subsets of $I_x$.
+    Hence, induction gives $x\rho A\in L$ iff $I_x\models A$.
+    At the identity we have $I_x=X$.
+    Thus, a failure at a root gives $\rho A\notin L$, whence $A\notin L$ by substitution closure.
+\end{proof}
+
+\section{What a fixed list of negations can express}
+
+Let $\sigma$ be a substitution on a finite set of letters.
+Suppose its values are built from $\bot$ and $NA_1,\ldots,NA_k$ by $\wedge,\vee,\to$.
+The formulas $A_i$ may contain arbitrary parameters.
+Let $E$ be the set of Boolean rows of $(NA_1,\ldots,NA_k)$.
+Then $1\le |E|\le 2^k$.
+
+\begin{lemma}\label{lem:rows}
+    There is a single model on $\M_E$ such that for every formula $A$ in the given letters,
+    $$\sigma A\in L\iff E\models A\iff\sigma A\in\ML.$$
+\end{lemma}
+
+\begin{proof}
+    First give a fresh letter $u_i$ the truth set $\{Y\in\M_E\mid\forall e\in Y\, (e_i=1)\}$.
+    Let $E_x$ be the set of rows of $(NA_1,\ldots,NA_k)$ on $\supp(x)$.
+    By the test for negation, $xNA_i\in L$ iff $E_x\models u_i$.
+    Since the sets $E_y$ for $y\ge x$ exhaust the nonempty subsets of $E_x$, induction extends the equivalence to all formulas in the $u_i$.
+
+    Replace each $NA_i$ in the given expression for $\sigma p$ by $u_i$ and give $p$ the truth set of the resulting formula.
+    At the identity the preceding induction gives the first equivalence.
+    By Lemma~\ref{lem:inclusion}, $\sigma A\in L$ implies $\sigma A\in\ML$.
+
+    Finally, choose for each $e\in E$ one Boolean assignment giving row $e$.
+    On $\M_E$ give the parameters these values at the singletons and make them false elsewhere.
+    At $Y$, $NA_i$ holds iff $A_i$ fails at all singletons in $Y$, since every point has an endpoint above it.
+    Thus, the truth set of $NA_i$ is the one prescribed for $u_i$.
+    If $E\not\models A$ in the constructed model, the parameter valuation therefore falsifies $\sigma A$ at $E$.
+\end{proof}
+
+For comparison, one fixed substitution works for one letter.
+
+\begin{theorem}\label{thm:one}
+    Let $\sigma p:=Ns\vee Nt$, where $s,t$ are distinct.
+    For every formula $A$ in $p$,
+    $$A\in L\iff\sigma A\in L\iff\sigma A\in\ML\iff A\in\ML.$$
+\end{theorem}
+
+\begin{proof}
+    In the tuple model for $p$, let $S_x\subseteq\{0,1\}$ be the support of $x$.
+    A point of support $\{0\}$ has only successors of this kind.
+    At a point satisfying $p$, every successor satisfies $p$.
+    Call these kinds $0$ and $1$, respectively.
+    A point of support $\{1\}$ falsifying $p$ has kind $d$.
+    Its successors have kinds $d$ and $1$, and both occur by reflexivity and substitution by constants.
+
+    A point of support $\{0,1\}$ has kind $b$ if it has a successor of kind $d$, and kind $a$ otherwise.
+    A point of kind $a$ has exactly the successor kinds $a,0,1$.
+    To describe the successors of a point $x$ of kind $b$, choose two assignments to the parameters of $xp$ giving different Boolean values.
+    Replace the parameters by formulas in $Nu,NNu$ giving these assignments on the two Boolean values of a fresh letter $u$.
+    The resulting tuple still has both rows.
+    Any further substitution leaving only row $1$ makes one of the two guards a theorem and the parameters equivalent to the corresponding constants.
+    Thus, the tuple has kind $a$.
+    It follows that every point of kind $b$ has all five successor kinds.
+    The identity has kind $b$, since the successor $p\mapsto Ns\vee NNs$ has kind $d$.
+
+    By induction every formula in $p$ has the same truth value at any two points of the same kind.
+    The tuple $p\mapsto Ns\vee Nt$ has both rows, and substituting $Ns$ for $t$ gives kind $d$.
+    Thus, it too has kind $b$.
+    This proves the first equivalence.
+    The second is Lemma~\ref{lem:rows}.
+    The last follows from Lemma~\ref{lem:inclusion} and substitution closure of $\ML$.
+\end{proof}
+
+\section{Two letters}
+
+We now need formulas whose failure requires arbitrarily long chains.
+We use the Rieger--Nishimura recursion with a second letter $q$ in place of falsity.
+The reason for this change is that we can give a finite model a new greatest point at which both letters are true.
+
+Define
+\begin{align*}
+    a_1&:=p\to q,& b_1&:=p\vee q,\\
+    a_{j+1}&:=a_j\to b_j,& b_{j+1}&:=a_j\vee b_j.
+\end{align*}
+The height of a finite partial order is the maximum number of points in a chain.
+
+\begin{lemma}\label{lem:height}
+    For $n\ge1$, $b_{2n}$ is valid on every finite partial order of height at most $n$.
+    It fails in a model on $\M_{2n+1}$ in which both letters are true at every endpoint.
+\end{lemma}
+
+\begin{proof}
+    At any maximal point either $p$ fails and $a_1$ holds, or $p$ holds and $b_1$ holds.
+    Thus, $b_2$ holds there.
+    Suppose $b_{2n+2}$ fails at $x$.
+    Then $a_{2n+1}$ and $b_{2n+1}$ both fail at $x$.
+    The first failure gives a successor $y$ satisfying $a_{2n}$ and falsifying $b_{2n}$.
+    The second implies $x\not\models a_{2n}$, so $y$ is a strict successor.
+    By induction a failure of $b_{2n}$ at $y$ requires a chain of at least $n+1$ points starting at $y$.
+    Prepending $x$ proves the height bound.
+
+    For the converse consider the integers $1,\ldots,2n+1$ with $i$ accessing $j$ iff $i=j$ or $i\ge j+2$.
+    Adjoin a greatest point $t$.
+    Make $p$ true at $1,t$ and $q$ true just at $t$.
+    All the formulas $a_j,b_j$ hold at $t$.
+    At the integer points we claim
+    $$i\models b_j\iff i\le j,\qquad i\models a_j\iff i<j\text{ or }i=j+1.$$
+    This holds for $j=1$ by inspection of the points accessing $1$.
+    If it holds for $j$, the only possible witness to the failure of $a_{j+1}$ is $j+1$.
+    Exactly the points $j+1$ and $i\ge j+3$ access that witness.
+    The assertion for $b_{j+1}$ follows by disjunction.
+    Hence, $b_{2n}$ fails at $2n+1$.
+
+    Restrict the model to the successors of $o:=2n+1$.
+    The resulting order has $2n+1$ points, since $2n$ is omitted and $t$ is included.
+    To realize it on a Medvedev frame, let $D$ be the set of points other than $o,t$ and let $X:=D\cup\{u,v\}$ with $u,v$ new.
+    If $\{u,v\}\subseteq Y$ and $D\setminus Y$ is a chain, let $f(Y)$ be the greatest point of $\{o\}\cup(D\setminus Y)$ in the frame order.
+    Otherwise let $f(Y):=t$.
+
+    Shrinking $Y$ can only move the image upwards.
+    If $f(Y)<z<t$, deleting $z$ from $Y$ gives image $z$, since $z$ lies above the entire chain.
+    Deleting $u$ gives image $t$ whenever $f(Y)\ne t$.
+    Thus, the images of the successors of $Y$ are exactly the successors of $f(Y)$.
+    Pulling the valuation back along $f$ preserves truth by induction.
+    Since $f(X)=o$ and every singleton maps to $t$, the resulting model has the stated properties.
+\end{proof}
+
+\begin{theorem}\label{thm:two}
+    Let $\Sigma$ be a nonempty finite family of substitutions on $p,q$, each with values built from finitely many negations and $\bot$ by $\wedge,\vee,\to$.
+    There is a formula $A$ using only $p,q,\vee,\to$ such that for every Friedman logic $L$,
+    $$A\notin\ML,\qquad A\notin L,\qquad \sigma A\in L\cap\ML\quad(\sigma\in\Sigma).$$
+\end{theorem}
+
+\begin{proof}
+    For each $\sigma$ let $E_\sigma$ be its set of rows in Lemma~\ref{lem:rows}.
+    Let $n:=\max_{\sigma\in\Sigma}|E_\sigma|$ and $A:=b_{2n}$.
+    The height of $\M_{E_\sigma}$ is $|E_\sigma|\le n$.
+    Hence, the first part of Lemma~\ref{lem:height} and Lemma~\ref{lem:rows} give $\sigma A\in L\cap\ML$ for each $\sigma$.
+    The second part of Lemma~\ref{lem:height} and Lemma~\ref{lem:inclusion} give the two failures.
+\end{proof}
+
+\section{The proposed test for two letters}
+
+In \cite[Proposition~6.49]{Vio} the proposed substitution, with the second left side on p.~189 read as $q$, is
+$$\sigma p:=Ns_1\vee Ns_3\vee Ns_5\vee Ns_7,\qquad \sigma q:=Ns_2\vee Ns_4\vee Ns_6\vee Ns_8.$$
+There are $2^8=256$ rows.
+Thus, $b_{512}\notin\ML$ whereas $\sigma b_{512}\in\ML$.
+In particular, the map between canonical frames induced by $\sigma$ cannot be onto.
+Indeed, the inverse image of the truth set of $b_{512}$ is the whole domain although that truth set is proper.
+
+The step at issue in the induction on p.~191 is the inference from a common lower bound of the immediate successors of $x$ to a lower bound of $x$.
+Uniqueness of a point with a given set of immediate successors does not imply that every common lower bound lies below it.
+A common lower bound may have additional successors.
+
+The bound $512$ is chosen for a short verification.
+No minimality is claimed.
+The argument does not separate any Friedman logic from $\ML$.
+It rules out replacing the unbounded choice of substitutions by a fixed finite list of the indicated kind.
+
+\begin{thebibliography}{9}
+    \bibitem{Vio}
+    N.~Vio.
+    \textit{Unification and structural completeness in intermediate logics}.
+    \href{https://ricerca.sns.it/bitstream/11384/131303/5/Vio_thesis.pdf\#page=189}{PhD thesis, Scuola Normale Superiore}, 2023, pp.~189--191.
+\end{thebibliography}
+\end{document}

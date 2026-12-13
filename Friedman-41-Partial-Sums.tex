@@ -1,0 +1,545 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=28mm]{geometry}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[enumerate]{label=(\arabic*),leftmargin=*,itemsep=.3em,topsep=.4em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\M}{\mathfrak M}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\typ}{\operatorname{tp}}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\Rep}{\mathcal R}
+\title{Adding a Constant to a Substitution}
+\author{Research notes}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+    Adding a constant tuple preserves finite representability in the model of substitutions.
+    We ask what happens if we add the constant to the parameters of a fixed list of formulas.
+    Even when the list has four entries and the same two Boolean rows occur before and after the addition, preservation is equivalent to uniqueness of Medvedev's logic among structurally complete intermediate logics with the disjunction property.
+    We also show why a direct definition of the new letter values from the old ones may fail even for Medvedev's logic.
+\end{abstract}
+
+\section{Introduction}
+
+Suppose we know how to reproduce the truth values of any finite list of formulas above a given substitution in a finite Medvedev model.
+Can we do the same after adding one endpoint?
+If we specify the values of the letters at the new endpoint and make them all false at sets meeting both parts, we can simply enlarge the finite model.
+
+Now suppose that the letters stand for formulas in some parameters.
+We make the same change to the parameters and evaluate the formulas again.
+At sets meeting both parts the formulas can now have different values.
+For example, the parameters may all be false while an implication between two of them is true.
+How much can depend on this difference?
+
+We give a construction with five summands, four of them constant.
+After evaluating the formulas, every nonempty proper sum admits finite representations.
+For the whole sum we recover exactly the original representation problem.
+The construction combines the two pairs of \cite{pairs} with a comparison of endpoints as in \cite{rows}.
+The last constant adds no new Boolean row to the values of the formulas.
+The one-row representation in \cite[Proposition~7.1]{sums} accounts for each row separately.
+Here even the sum just before the last addition has both rows and admits finite representations.
+
+We first give a sufficient condition for adding a constant.
+We then construct the five summands and compare the finite representations before and after the last addition.
+Finally, we examine the sufficient condition in this example.
+
+\section{Preliminaries}\label{sec:prelim}
+
+We recall the model of substitutions and specify what a finite representation must preserve.
+Use $\bot,\wedge,\vee,\to$ with $NA:=A\to\bot$ and $\top:=N\bot$.
+Fix a \textit{Friedman logic} $L$, that is, a structurally complete intermediate logic with the disjunction property.
+Thus,
+$$A\vee B\in L\iff A\in L\text{ or }B\in L,\qquad A\to B\in L\iff\forall\mu\,(\mu A\in L\Rightarrow\mu B\in L).$$
+
+For a finite nonempty set $P$ of letters a point is a tuple $x=(xp)_{p\in P}$ of formulas, identified up to equivalence in $L$ in each entry.
+In $\mu x$ we apply $x$ first.
+Let $x\le y$ iff $y=\mu x$ for some substitution $\mu$, and let $x\sim y$ iff $x\le y\le x$.
+With $x\models p$ iff $xp\in L$, induction using the two equivalences above gives $x\models A$ iff $xA\in L$.
+In particular, the identity tuple $\id$ is a root.
+
+The \textit{support} $\supp(x)$ consists of the Boolean rows $(v(xp))_{p\in P}$ as $v$ ranges over Boolean assignments.
+For a set $E$ of rows let $[E]$ be the double negation of a formula describing $E$ classically.
+Then $x\models[E]$ iff $\supp(x)\subseteq E$.
+If $\supp(x)$ meets $E$, there is a least successor $x_E$ supported in $E$, unique up to $\sim$.
+In this case $x\models[E]\to A$ iff $x_E\models A$.
+See \cite[Section~2]{sums}.
+
+After renaming the parameters of $x,y$ apart, define their \textit{sum} using a fresh letter $s$ by
+$$(x+y)p:=(NNs\wedge xp)\vee(Ns\wedge yp).$$
+Its support is $\supp(x)\cup\supp(y)$.
+Up to $\sim$, its successors are the successors of $x$, the successors of $y$, and the sums $x'+y'$ with $x'\ge x$ and $y'\ge y$ \cite[Lemma~2.3]{sums}.
+We fix an order and associate sums to the left.
+Thus, the successors of a finite sum are obtained by retaining any nonempty selection of summands and replacing each retained summand by a successor.
+This follows by induction on the number of summands.
+
+For finite nonempty $D$, the \textit{Medvedev frame} $\M_D$ consists of the nonempty subsets of $D$ ordered by reverse inclusion.
+Valuations are persistent.
+Let $\ML$ be the logic valid on all these frames.
+We use $L\subseteq\ML$ \cite[Lemma~2.1]{colors}.
+
+For a finite set $\Delta$ of formulas and a point $x$ in any intuitionistic model let
+$$\typ_\Delta(x):=\{A\in\Delta\mid x\models A\},\qquad \calV_\Delta(x):=\{\typ_\Delta(y)\mid y\ge x\}.$$
+We call $\calV_\Delta(x)$ \textit{realizable} if it is exactly the set of $\Delta$-types in some model on a finite Medvedev frame.
+The root type is then correct as well, since it is the least type under inclusion.
+Let $\Rep(x)$ mean that $\calV_\Delta(x)$ is realizable for every finite $\Delta$ over the letters of $x$.
+The finite model may depend on $\Delta$.
+
+\begin{lemma}\label{lem:ml}
+    If $L=\ML$, then $\Rep(x)$ holds for every tuple $x$.
+\end{lemma}
+
+\begin{proof}
+    Fix $\Delta$.
+    For $d\subseteq\Delta$ define
+    $$M_d:=\left(\bigwedge_{A\in d}A\right)\to\bigvee_{A\in\Delta\setminus d}A,$$
+    using $\top,\bot$ for the empty conjunction and disjunction, respectively.
+    At any point $M_d$ holds iff no successor has type $d$.
+    Hence, $xM_d\notin\ML$ iff $d\in\calV_\Delta(x)$.
+
+    For each such $d$ choose a finite Medvedev model falsifying $xM_d$.
+    Use disjoint endpoint sets and keep the parameter valuations on the corresponding blocks of their union.
+    Make the parameters false on sets meeting more than one block.
+    Each block is closed under successors, so every chosen failure remains.
+    Now give each letter $p$ the truth set of $xp$ in this model.
+    By induction, $A$ has the old truth set of $xA$.
+    Every desired type therefore occurs, and every other type is excluded by the validity of the corresponding $xM_d$.
+\end{proof}
+
+\section{Adding one endpoint}\label{sec:constant}
+
+Let $t$ assign to each letter $p$ of a finite list a formula $tp$ over $P$.
+Let $x,d$ be tuples on $P$, with $d$ constant, that is, each $dp'$ is $\bot$ or $\top$.
+We ask when $\Rep(xt)$ implies $\Rep((x+d)t)$.
+The extra information needed at a point $y\ge x$ is the value of each letter at $(y+d)t$.
+
+\begin{proposition}\label{prop:define}
+    Suppose that for each letter $p$ of the list there is a formula $E_p$ in the letters of the list such that
+    $$(y+d)t\models p\iff yt\models E_p\qquad(y\ge x).$$
+    If $\Rep(xt)$ holds, then $\Rep((x+d)t)$ holds.
+    In particular, $\Rep(x)$ implies $\Rep(x+d)$.
+\end{proposition}
+
+\begin{proof}
+    For each formula $A$ on the list we first obtain $A^+$ with $(y+d)t\models A$ iff $yt\models A^+$.
+    Use $p^+:=E_p$, $\bot^+:=\bot$, and commute with $\wedge,\vee$.
+    Let $\varepsilon_A$ be $\top$ if $dt\models A$ and $\bot$ otherwise.
+    As in \cite[Lemma~2.4]{sums}, define
+    $$(B\to C)^+:=(B\to C)\wedge\varepsilon_{B\to C}\wedge(B^+\to C^+).$$
+    Indeed, the successors of $(y+d)t$ are, up to $\sim$, the points $zt$, $dt$, and $(z+d)t$ for $z\ge y$.
+    The three conjuncts give their respective conditions by induction.
+
+    Given $\Delta$, enlarge it to contain its subformulas and all letters of the list.
+    Choose a finite model on $\M_D$ realizing the types above $xt$ for $\Delta\cup\{A^+\mid A\in\Delta\}$.
+    Adjoin an endpoint $a$ carrying the letter values of $dt$.
+    At $U\cup\{a\}$ for $\varnothing\ne U\subseteq D$ make $p$ true iff $E_p$ holds at $U$ in the old model.
+    This is persistent among the sets containing $a$ and meeting $D$.
+    Moreover, if $E_p$ holds at $U$, choose $yt$ with the same enlarged type.
+    Then $(y+d)t\models p$, whence $yt,dt$ both satisfy $p$.
+    Thus, $p$ holds at $U$ and at $\{a\}$.
+
+    The same induction now evaluates $A$ at $U\cup\{a\}$ by $A^+$ at $U$.
+    Since the enlarged types agree in both directions, the new model realizes exactly $\calV_\Delta((x+d)t)$.
+    For $t=\id$ use $E_p=\bot$.
+    Indeed, neither disjunct in the definition of $(y+d)p$ belongs to $L$, so their disjunction is outside $L$ as well.
+\end{proof}
+
+The formulas $(tp)^d$ of \cite[Lemma~2.4]{sums} always describe the required values at $y$ in terms of the parameters.
+Proposition~\ref{prop:define} asks for descriptions at $yt$ in terms of the letters standing for the formulas $tp$.
+We shall see that this distinction matters.
+
+\section{Five summands}\label{sec:five}
+
+We shall use one summand to carry an arbitrary tuple $u$ on $p_1,\ldots,p_k$, where $k\ge1$.
+The other four summands are constants.
+They come in two pairs, each of which lets us read the values of the $p_i$.
+
+Let $X_s=\{a_s,b_s\}$ for $s=0,1$, with the four elements distinct.
+Let $X=X_0\cup X_1$ and $I=X\cup\{e\}$, where $e\notin X$.
+Use the order $e,a_0,b_0,b_1,a_1$.
+Add three fresh letters to the $p_i$ and partition the Boolean assignments to these three letters into five nonempty cells indexed by $I$.
+For $J\subseteq I$ use only the three fresh letters in $[J]$ to describe the union of the indicated cells.
+
+Choose one assignment in each cell.
+Let $x_j$ send the three fresh letters to the constants of the chosen assignment in cell $j$.
+On the old letters let $x_ep_i:=up_i$ and $x_jp_i:=\bot$ for $j\in X$.
+For $\varnothing\ne J\subseteq I$ define $z_J:=\sum_{j\in J}x_j$.
+In particular, $z_I=x+d$ for $x:=z_{I\setminus\{a_1\}}$ and $d:=x_{a_1}$.
+
+Call pair $s$ \textit{present} in $S\subseteq X$ if $X_s\subseteq S$.
+Let $R$ test that neither pair is present, by
+$$R:=\bigwedge_{s=0}^1\bigl([I\setminus\{a_s\}]\vee[I\setminus\{b_s\}]\bigr).$$
+Define $t$ on the new letters $p,r,q_1,\ldots,q_k$ by
+$$tp:=\bigvee_{a\in X}[\{a\}],\qquad tr:=[X]\vee[X_0\cup\{e\}],\qquad tq_i:=R\vee([\{e\}]\to p_i).$$
+The formulas of $t$ are independent of $u$.
+
+\begin{theorem}\label{thm:main}
+    For every $u$ the following assertions hold.
+    \begin{enumerate}
+        \item
+        $\Rep(z_Jt)$ holds for every nonempty proper subset $J$ of $I$.
+        For $|J|=1$ each letter has the same value at all successors of $z_Jt$.
+        \item
+        $\Rep((x+d)t)$ holds iff $\Rep(u)$ holds.
+        \item
+        In the order $p,r,q_1,\ldots,q_k$ we have
+        $$\supp(xt)=\supp((x+d)t)=\{(1,1,1,\ldots,1),(0,1,1,\ldots,1)\}.$$
+    \end{enumerate}
+\end{theorem}
+
+To prove the theorem we first describe all the successors that have to be represented.
+Let $Y$ be the model generated by $u$.
+Use the points $(S,v)$ with $S\subseteq X$ and $v\in Y\cup\{*\}$, except for $(\varnothing,*)$.
+Here $*$ means that the summand indexed by $e$ is absent.
+A successor may shrink $S$ and, independently, replace $v$ by a successor or omit it.
+An absent summand stays absent.
+Define the valuation as follows.
+\begin{itemize}
+    \item
+    $p$ holds iff $v=*$ and $|S|=1$.
+    \item
+    $r$ holds iff $v=*$ or $S\subseteq X_0$.
+    \item
+    $q_i$ holds whenever $v=*$ or neither pair is present.
+    In the remaining cases $q_i$ holds iff $v\models p_i$.
+\end{itemize}
+These clauses are persistent.
+Denote the resulting model by $P(Y)$.
+For $Y$ on $\M_D$ with $D$ disjoint from $X$, its frame is $\M_{X\cup D}$.
+
+\begin{lemma}\label{lem:sums}
+    The types above $z_Jt$ are exactly those above $(J\cap X,v)$ in $P(Y)$, where $v=u$ if $e\in J$ and $v=*$ otherwise.
+    This holds for any list of formulas.
+\end{lemma}
+
+\begin{proof}
+    A successor of $z_J$ retains some of its summands, replacing $x_e$, if retained, by a successor with old entries $w\ge u$.
+    Associate to this sum the point $(S,w)$, where $S$ records the retained constants, and use $*$ when $x_e$ is omitted.
+    All choices of $w\ge u$ are possible since the three added entries of $x_e$ are constant.
+    By the description of successors in Section~\ref{sec:prelim}, every further successor corresponds to an allowed change of this pair, and every such change is possible.
+
+    The cells met by the sum are precisely its retained indices.
+    The formulas $tp,tr,R$ therefore have the stated meanings.
+    If $e$ is present, the least successor supported in its cell is the summand carrying $w$, since every other summand must be omitted.
+    Thus, $[\{e\}]\to p_i$ tests $p_i$ at $w$.
+    If $e$ is absent the implication holds vacuously.
+    This proves agreement on the letters after applying $t$.
+    Since every successor of $zt$ has the form $z't$ for $z'\ge z$, induction proves agreement on all formulas.
+\end{proof}
+
+The singleton assertion follows from the letter clauses.
+On Boolean assignments, each sum selects just one summand, and every summand can be selected.
+Each constant in $X$ gives the first row in Theorem~\ref{thm:main}(3), and $x_e$ gives the second.
+It remains to prove the two assertions about finite representations.
+
+\section{Omitting a summand}\label{sec:omit}
+
+Once a member of one pair is missing, at most one pair can still be used to read the $p_i$.
+We shall represent the part from $Y$ by a single endpoint.
+The subsets of a new finite set will record what happens while the remaining pair is present.
+
+\begin{lemma}\label{lem:omit}
+    In $P(Y)$, if $S\subsetneq X$ or $v=*$, then $\Rep((S,v))$ holds.
+\end{lemma}
+
+\begin{proof}
+    For $v=*$ the successors already form a model on $\M_S$.
+    If $v\ne *$ and neither pair is present, keep $S$ and use a single endpoint $e$ for $Y$.
+    The map retaining just the subset of $S$ and the presence or absence of $Y$ preserves letters and takes successors onto successors.
+    Hence, it preserves truth by induction.
+
+    Suppose $v\ne *$ and just pair $s$ is present.
+    Let $A=S\setminus X_s$, so $|A|\le1$, and let $C=A\cup\{e\}$.
+    Fix a finite list $\Gamma$ closed under subformulas and containing all letters of the new model.
+    For $\varnothing\ne T\subseteq X_s$ and $w\ge v$, record one $\Gamma$-type for each $J\subseteq C$.
+    For this purpose let
+    $$b_J(T,w):=\begin{cases}
+        (T\cup(J\cap A),w)&\text{if }e\in J,\\
+        (T\cup(J\cap A),*)&\text{if }e\notin J.
+    \end{cases}$$
+    Let $Q$ consist of the vectors $(\typ_\Gamma(b_J(T,w)))_{J\subseteq C}$, ordered by inclusion in each position.
+    This is the construction of \cite[Lemma~4.2]{pairs} with the possible extra endpoint recorded at the same time.
+
+    The vector for $(X_s,v)$ is least.
+    Singleton choices of $T$ all give the same vector, independently of $w$.
+    Indeed, neither pair is then present, and interchanging $a_s,b_s$ preserves the letter clauses.
+    Shrinking $T$ to a singleton shows that this vector is greatest.
+
+    Choose a finite $B$ disjoint from $C$ and a map $f:\M_B\to Q$ taking the root to the least vector and successors onto successors.
+    To recall the construction, if $Q$ has one element, use one endpoint.
+    Otherwise use its intermediate elements and two extra elements as $B$.
+    If $U$ retains both extra elements and the omitted intermediate elements form a chain, let $f(U)$ be the largest omitted element, or the least vector if none is omitted.
+    In every other case let $f(U)$ be the greatest vector.
+    Shrinking $U$ can only increase its image.
+    From an image below the greatest vector we reach any larger intermediate element by deleting it and reach the greatest vector by deleting an extra element.
+
+    In $\M_{B\cup C}$ prescribe the type of $U\cup J$, for $\varnothing\ne U\subseteq B$ and $J\subseteq C$, to be entry $J$ of $f(U)$.
+    For $\varnothing\ne J\subseteq C$ alone prescribe the type of $b_J(\varnothing,v)$, using the same definition as above.
+    This type is independent of $v$ since no pair is present.
+    Shrinking $U$ increases the prescribed type by the order on $Q$, and shrinking $J$ does so by persistence in $P(Y)$.
+    Dropping $U$ altogether also increases the type.
+    Thus, giving each point the letters of its prescribed type defines a persistent valuation.
+
+    To verify the types by induction on $\Gamma$, consider implication.
+    An implication in the prescribed type belongs to every successor type, where its local condition holds.
+    For an omitted implication at $U\cup J$ choose $(T,w)$ representing $f(U)$.
+    A witness above $b_J(T,w)$ has the form $b_{J'}(T',w')$ with $J'\subseteq J$, $T'\subseteq T$ and $w'\ge w$.
+    We may keep $w'=w$ if $e$ is omitted.
+    If $T'\ne\varnothing$, the vector for $(T',w')$ is above $f(U)$, so some nonempty $U'\subseteq U$ maps to it.
+    Then $U'\cup J'$ supplies the witness.
+    If $T'=\varnothing$, use $J'$ alone.
+    The same last argument works at points contained in $C$.
+    Every prescribed type occurs in the original model and every original type occurs by surjectivity of $f$ and the choices of $J$.
+\end{proof}
+
+Lemma~\ref{lem:sums} now proves Theorem~\ref{thm:main}(1).
+In particular, the old tuple $xt$ admits representations for all finite lists, whatever tuple $u$ we started with.
+
+\section{Keeping all five summands}\label{sec:recover}
+
+With both pairs present we can read each $p_i$ in two ways.
+We first distinguish the two pairs even though all four of their endpoints have the same row.
+We then show that agreement of the readings forces a finite model to reproduce the original types.
+
+\subsection{Distinguishing the two pairs}
+
+We use the first comparison of \cite[Section~3]{rows} with $r$ in place of the letter used there for the comparison.
+Let $O:=NNp\vee Np$ and $B:=NNp\to p$.
+Call a point \textit{mixed} if it falsifies $O$.
+In $P(Y)$ this means $S\ne\varnothing$ and $v\ne *$.
+At such a point $B$ holds iff $|S|=1$.
+In that case $r$ holds if the single member belongs to $X_0$, and $r\to O$ holds if it belongs to $X_1$.
+Hence, $\Pi:=B\to(r\vee(r\to O))$ holds throughout $P(Y)$.
+
+Define
+$$J_0:=(B\wedge(r\to O))\to O,\qquad J_1:=(B\wedge r)\to O.$$
+At a mixed point $J_s$ holds iff $S\subseteq X_s$, since we can retain any one member of $S$ together with $v$.
+Let $G_s:=J_s\to(O\vee B)$ and $G:=G_0\vee G_1$.
+Then $G_s$ fails exactly when $v\ne *$ and pair $s$ is present.
+Call a point \textit{full} if it falsifies $G$.
+In $P(Y)$ these are precisely the points $(X,v)$ with $v\ne *$.
+
+For $1\le i\le k$ and $s=0,1$ define
+$$K_{i,s}:=J_s\to(G_s\vee q_i),\qquad \Lambda:=\bigwedge_{i=1}^k\bigl((G\vee K_{i,0})\leftrightarrow(G\vee K_{i,1})\bigr).$$
+For an input formula $H$ let $H^s$ replace $\bot,p_i$ by $G_s,K_{i,s}$, respectively.
+Let $H^*$ replace them by $G,G\vee K_{i,0}$.
+Both translations commute with $\wedge,\vee,\to$.
+
+\begin{lemma}\label{lem:read}
+    In $P(Y)$, $\Lambda$ holds everywhere.
+    Where $G_s$ fails, $H^s$ has the value of $H$ at $v$, and where $G_s$ holds, $H^s$ is true.
+    The same assertions hold for $H^*$ with $G$ in place of $G_s$.
+\end{lemma}
+
+\begin{proof}
+    Where $G_s$ fails, the successors satisfying $J_s$ and falsifying $G_s$ are exactly $(X_s,w)$ with $w\ge v$.
+    Hence,
+    $$(S,v)\models K_{i,s}\iff\forall w\ge v\ (w\models p_i)\iff v\models p_i.$$
+    Where $G_s$ holds, $K_{i,s}$ holds by persistence.
+    Thus, the readings agree at full points and $\Lambda$ holds throughout.
+    The assertions follow by induction on $H$.
+    In the implication step every $w\ge v$ is available with $S$ unchanged, and at successors satisfying the relevant $G_s$ or $G$ the translated consequent holds.
+\end{proof}
+
+\subsection{Reading a finite model}
+
+We must check that the comparison still works in a finite model whose valuation need not have been constructed from $Y$.
+Let $\Delta$ be a finite set of input formulas closed under subformulas and containing $p_1,\ldots,p_k$.
+Let $\Delta'$ be the subformula closure of $\Pi,\Lambda,G$, the output letters and $H^0,H^1,H^*$ for $H\in\Delta$.
+Write $\calW(S,v)$ for the set of successor $\Delta'$-types at $(S,v)$.
+
+\begin{lemma}\label{lem:exact}
+    For $v\in Y$, $\calW(X,v)$ is realizable iff $\calV_\Delta(v)$ is realizable.
+\end{lemma}
+
+\begin{proof}
+    Suppose first that a finite model realizes $\calV_\Delta(v)$.
+    Adjoin $X$ by the construction of Section~\ref{sec:five}.
+    The $\Delta'$-type at $(S,w)$ is determined by $S$, the presence of $w$, and, when present, its $\Delta$-type.
+    Indeed, $p,r$ and all formulas in these two letters depend only on the subset of $X$ and the presence of $w$.
+    The letter clauses give the $q_i$, and Lemma~\ref{lem:read} gives the $K_{i,s}$ and the translated formulas.
+    In $\Lambda$ both implications of every equivalence hold throughout.
+    Hence, the resulting finite model realizes $\calW(X,v)$.
+
+    Conversely, suppose a model on $\M_D$ realizes $\calW(X,v)$.
+    The formulas $\Pi,\Lambda$ hold throughout and the root is full by persistence of $G$.
+    Partition $D$ into $T,E$ according as $p$ holds or fails at the singleton.
+    Since $O$ holds at every point meeting at most one part, such a point satisfies both $G_s$.
+    Thus, $T,E$ are nonempty.
+    At a mixed point $U\cup V$ with $\varnothing\ne U\subseteq T$ and $\varnothing\ne V\subseteq E$, $B$ holds iff $U\models p$.
+    Indeed, the successors satisfying $NNp$ are exactly the nonempty subsets of $U$.
+
+    For each $a\in T$ the mixed point $\{a\}\cup E$ satisfies $B$.
+    By $\Pi$ it satisfies exactly one of $r,r\to O$.
+    Place $a$ in $T_0$ or $T_1$, respectively.
+    The choice persists at $\{a\}\cup V$ for every nonempty $V\subseteq E$.
+    At any mixed point satisfying $B$, the same choice must hold for each of its members of $T$, by restriction to one such member together with $V$.
+    It follows that
+    $$U\cup V\models J_s\iff U\subseteq T_s.$$
+    In fact, a member of the opposite class witnesses failure, and any mixed witness to failure contains a member of that class.
+
+    Let $U_s=U\cap T_s$.
+    The mixed successors satisfying $J_s$ use only members of $U_s$ on the $T$ side.
+    Hence,
+    $$U\cup V\not\models G_s\iff U_s\ne\varnothing\text{ and }U_s\not\models p.$$
+    For the forward direction use persistence of $p$ from $U_s$ to its nonempty subsets.
+    For the converse use $U_s\cup V$.
+    In particular, $D$ is full only if each $T_s$ is nonempty and falsifies $p$.
+
+    At full points $K_{i,s}$ depends only on $U_s,V$, since a witness to failure must be mixed and satisfy $J_s$.
+    By $\Lambda$ the readings agree.
+    Replacing $U_1$ by $T_1$ keeps the point full and leaves the first reading unchanged.
+    Replacing $U_0$ by $T_0$ then leaves the second reading unchanged.
+    Thus, their common value depends only on $V$.
+
+    On $\M_E$ let $p_i$ hold at $V$ iff $K_{i,0}$ holds at $T\cup V$.
+    This valuation is persistent.
+    By induction, $H^*$ at each full $U\cup V$ has the value of $H$ at $V$ in the new model.
+    For implication, every nonempty subset of $V$ occurs at a full successor by keeping $U$ fixed.
+    At all other successors with $G$ true, every translated formula is true.
+    Since $T\cup V$ is full for every nonempty $V\subseteq E$, the new types are exactly those read from the full types in $\calW(X,v)$.
+    By Lemma~\ref{lem:read} these are precisely $\calV_\Delta(v)$.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+    By Lemmas~\ref{lem:sums} and \ref{lem:exact}, $\Rep((x+d)t)$ implies $\Rep(u)$.
+    For the converse we must handle arbitrary output formulas, including those outside the translated lists.
+
+    For each $S\subseteq X$ define $A_S$ in the input letters to give the value of $A$ at $(S,w)$ for $w\ne *$.
+    For letters use the clauses of Section~\ref{sec:five}, replacing fixed truth values by constants.
+    Keep $\bot$ and commute with $\wedge,\vee$.
+    Let $\varepsilon$ be $\top$ if every $(T,*)$ with $\varnothing\ne T\subseteq S$ satisfies $B\to C$, and $\bot$ otherwise.
+    Define
+    $$(B\to C)_S:=\varepsilon\wedge\bigwedge_{T\subseteq S}(B_T\to C_T).$$
+    The first conjunct tests the successors omitting $w$.
+    The remaining conjuncts test $(T,w')$ for $T\subseteq S$ and $w'\ge w$.
+    Thus, $(S,w)\models A$ iff $w\models A_S$, by induction.
+
+    Given a finite output list $\Gamma$, use $\Rep(u)$ for all $A_S$ with $A\in\Gamma$ and $S\subseteq X$ at once.
+    Adjoining $X$ to the resulting finite model reproduces every $\Gamma$-type above $(X,u)$ and introduces no other type.
+    By Lemma~\ref{lem:sums} this proves $\Rep((x+d)t)$.
+\end{proof}
+
+\section{Consequences}\label{sec:consequences}
+
+We first fix the summands and the formulas once and for all.
+We then compare the sets of types obtained by dropping summands or passing to successors.
+
+\begin{corollary}\label{cor:fixed}
+    In Section~\ref{sec:five} let $k=2$ and $u=\id$.
+    For every Friedman logic $L$ the following conditions are equivalent.
+    \begin{enumerate}
+        \item
+        $L=\ML$.
+        \item
+        For these fixed $x,d,t$, $\Rep(xt)$ implies $\Rep((x+d)t)$.
+        \item
+        For every list $t$ of four formulas, every tuple $x$ on their parameters and every constant tuple $d$ on the same parameters, $\Rep(xt)$ implies $\Rep((x+d)t)$ whenever
+        $$\supp(xt)=\supp((x+d)t)=\{(1,1,1,1),(0,1,1,1)\}.$$
+    \end{enumerate}
+\end{corollary}
+
+\begin{proof}
+    Lemma~\ref{lem:ml} gives (1)$\Rightarrow$(3), and Theorem~\ref{thm:main}(3) gives (3)$\Rightarrow$(2).
+    Assume (2).
+    By Theorem~\ref{thm:main}(1), $\Rep(xt)$ holds.
+    Hence, our assumption gives $\Rep((x+d)t)$, and Theorem~\ref{thm:main}(2) gives $\Rep(\id)$ on two letters.
+    If a formula on these two letters is outside $L$, it fails at $\id$ and hence in a finite Medvedev model.
+    Since $L\subseteq\ML$, the two logics agree on formulas in two letters.
+    Thus, $L=\ML$ by \cite[Corollary~7.2]{two}.
+\end{proof}
+
+We next retain a fixed finite list $\Delta$ as in Lemma~\ref{lem:exact}.
+Call $u$ a \textit{minimal failure} for $\Delta$ if $\calV_\Delta(u)$ is not realizable but every proper subset of the form $\calV_\Delta(v)$ with $v\ge u$ is realizable.
+Let $c_\Delta(u)$ count the distinct inclusion-maximal sets among these proper subsets.
+
+\begin{corollary}\label{cor:count}
+    If $u$ is a minimal failure for $\Delta$, then $(x+d)t$ is a minimal failure for $\Delta'$ and
+    $$c_{\Delta'}((x+d)t)=c_\Delta(u)+2.$$
+    In particular, if $L\ne\ML$, minimal failures with exactly two Boolean rows can have arbitrarily many maximal proper sets of successor types.
+\end{corollary}
+
+\begin{proof}
+    As in \cite[Theorem~5.1]{pairs}, first consider the points retaining both pairs and the summand indexed by $e$.
+    For $v,w\ge u$ we have
+    $$\calW(X,v)\subseteq\calW(X,w)\iff\calV_\Delta(v)\subseteq\calV_\Delta(w).$$
+    From left to right use $H^*$ at full points.
+    For the converse use the description of types in the first paragraph of the proof of Lemma~\ref{lem:exact}.
+    Thus, Lemmas~\ref{lem:omit} and \ref{lem:exact} give minimality.
+    Exactly $c_\Delta(u)$ maximal proper sets contain a full type.
+
+    Let $W_s:=\calW(X\setminus\{a_s\},u)$ for $s=0,1$.
+    Omitting $b_s$ instead gives the same set by symmetry.
+    These two sets have no full type and are incomparable, since $G_s$ holds throughout $W_s$ and fails at the root giving $W_{1-s}$.
+    If $W_s\subseteq\calW(X,v)$, use $H^{1-s}$ where $G_{1-s}$ fails in $W_s$.
+    These readings recover every member of $\calV_\Delta(u)$, so $\calV_\Delta(v)=\calV_\Delta(u)$.
+    Therefore, no proper set containing a full type contains $W_s$.
+
+    Every point missing a member of $X$ gives a set contained in one of the $W_s$.
+    The remaining point $(X,*)$ gives a set contained in $\calW(X,v)$ for a constant successor $v$ of $u$.
+    Such a successor exists by substituting constants for all parameters.
+    Its singleton set of types is realizable, so $\calV_\Delta(v)\subsetneq\calV_\Delta(u)$.
+    This proves the count in $P(Y)$.
+    The successor correspondence in Lemma~\ref{lem:sums} transfers it to $(x+d)t$.
+
+    Finally, if $A\in\ML\setminus L$, the type of $\id$ on the subformulas of $A$ omits $A$.
+    Hence, its set of successor types is not realizable.
+    Choose an inclusion-minimal nonrealizable set among those at its successors and iterate the construction.
+    Theorem~\ref{thm:main}(3) gives the two rows at every step.
+\end{proof}
+
+The lists of formulas and letters may grow in the last assertion.
+In contrast, the next observation uses just the four letters of Corollary~\ref{cor:fixed}.
+
+\begin{proposition}\label{prop:failure}
+    For the fixed $x,d,t$ of Corollary~\ref{cor:fixed}, there are $y_0,y_1\ge x$ with $y_0t=y_1t$ but
+    $$(y_0+d)t\not\models q_i,\qquad (y_1+d)t\models q_i\qquad(i=1,2).$$
+    Thus, neither $q_1$ nor $q_2$ admits a formula $E_{q_i}$ as in Proposition~\ref{prop:define}.
+    This holds for every Friedman logic, including $\ML$.
+\end{proposition}
+
+\begin{proof}
+    For $b=0,1$ let $v_b$ assign the constant value $b$ to both input letters.
+    Choose $y_b\ge x$ retaining only $e,b_1$ and giving the old entries of $x_e$ the values of $v_b$.
+    Use the same fresh letter in both binary sums.
+    Then $y_0,y_1$ agree on the three letters describing the cells, so $y_0t,y_1t$ agree on $p,r$.
+    Neither pair is present.
+    Hence, $y_bR\in L$ and $y_btq_i$ is equivalent to $\top$ for both values of $b$ and $i=1,2$.
+    This proves $y_0t=y_1t$.
+
+    Adding $d$ completes pair $1$.
+    By the proof of Lemma~\ref{lem:sums}, $(y_b+d)t$ now corresponds to $(X_1,v_b)$, where $q_i$ has value $b$.
+    No formula evaluated at $y_bt$ can distinguish the two cases.
+\end{proof}
+
+In particular, the sufficient condition of Proposition~\ref{prop:define} can fail even when both tuples admit finite representations.
+Whether the implication in Corollary~\ref{cor:fixed}(2) holds for every Friedman logic remains open.
+
+\begin{thebibliography}{9}
+    \bibitem{pairs}
+    \textit{Adding Two Pairs of Endpoints to a Model}.
+    Companion note, \texttt{Friedman-41-Adding-Pairs.tex}.
+    \bibitem{rows}
+    \textit{Two Letters and Two Boolean Assignments}.
+    Companion note, \texttt{Friedman-41-Two-Letters-Two-Rows.tex}.
+    \bibitem{sums}
+    \textit{Two Boolean Assignments Suffice}.
+    Companion note, \texttt{Friedman-41-Two-Rows.tex}.
+    \bibitem{colors}
+    \textit{Disjoint Sets of Endpoint Colors in Friedman Logics}.
+    Companion note, \texttt{Friedman-41-Endpoint-Colors.tex}.
+    \bibitem{two}
+    \textit{Two Letters Suffice for Friedman Logics}.
+    Companion note, \texttt{Friedman-41-Two-Letters.tex}.
+\end{thebibliography}
+\end{document}

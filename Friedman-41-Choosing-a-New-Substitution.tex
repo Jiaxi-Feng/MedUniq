@@ -1,0 +1,1317 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=28mm]{geometry}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[enumerate]{label=(\arabic*),leftmargin=*,itemsep=.3em,topsep=.4em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\M}{\mathfrak M}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\col}{\operatorname{col}}
+\title{Choosing a New Substitution}
+\author{Research notes}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+    Suppose a substitution makes $\Pi$ and $(p\to q)\to r$ theorems and leaves $b$ outside a structurally complete intermediate logic with the disjunction property.
+    We give conditions under which we can do this with finite disjunctions of double negations as the images of all letters.
+    In particular, we obtain agreement with Medvedev's logic on every formula with at most four distinct implication subformulas occurring positively.
+    The proof also treats arbitrarily long chains of implications ordered by entailment.
+    A family of examples gives an exponential lower bound on the number of endpoints and an exact count of the parameters needed for substitutions of the indicated form.
+\end{abstract}
+
+\section{Introduction}
+
+Suppose a substitution $x$ gives us the truth values we need, but we cannot describe the unifiers of $xp$ by a finite list.
+Can we choose another substitution for the same premises and conclusion?
+There is a reason to change several letters together.
+For example, if $\Pi$ requires $p\leftrightarrow t$, keeping the image of $t$ fixes the image of $p$ up to equivalence.
+
+We shall recover the required truth values in a finite model and read off a new substitution.
+A difficulty arises when we pass to a subset of the endpoints.
+The witness that made $p$ true and $q$ false may have disappeared, although $r$ is still false.
+We arrange that whenever this happens all the successors we need can already be obtained by deleting endpoints.
+
+Our results concern three choices in this construction.
+First, we prove that a single witness suffices under a condition on the restrictions used to evaluate the ordinary premises.
+In particular, if these premises only inspect the letters at the current point and the Boolean rows at the endpoints, no further condition is needed.
+Second, we return to the several implications from which the single implication was obtained in \cite{one}.
+We show how to choose their witnesses together if the implications still requiring witnesses at the root fall into at most three equivalence classes or are linearly ordered by entailment.
+We can also set aside a witness once it has been chosen, provided that we keep the failures of the implications for which witnesses are still needed.
+We also give conditions on the Boolean assignments under which witnesses for incomparable implications can be combined.
+Third, we show that only positive occurrences of implications need to be counted in the original formula.
+We conclude by showing why the number of endpoints cannot in general be bounded by one more than the number of groups.
+
+Section~\ref{sec:prelim} recalls the connection between substitutions and finite models.
+Section~\ref{sec:one} gives the construction for one implication.
+In Sections~\ref{sec:several} and~\ref{sec:application} we treat several implications and return to the original premises.
+Section~\ref{sec:signs} gives the result for positive occurrences.
+Section~\ref{sec:bound} gives the lower bound.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Fix a structurally complete intermediate logic $L$ with the disjunction property.
+We call it a \textit{Friedman logic}.
+Let $NA:=A\to\bot$ and $\top:=N\bot$.
+A \textit{tuple} $x$ on a finite set of letters $P$ assigns a formula $xt$ to each $t\in P$.
+Let $Q$ be the set of letters in these formulas, called the \textit{parameters} of $x$.
+Identify equivalent formulas in $L$.
+Let $x\le y$ iff $y=\mu x$ for a substitution $\mu$, with $x$ applied first, and let $x\sim y$ iff $x\le y\le x$.
+
+In the model of substitutions $x\models A$ iff $xA\in L$.
+The disjunction property gives the clause for $\vee$, and structural completeness gives
+$$x\models A\to B\iff\forall y\ge x\,(y\models A\Rightarrow y\models B).$$
+The \textit{support} $S(x)$ is the set of Boolean rows on $P$ obtained by assigning Boolean values to $Q$.
+These rows, viewed as tuples of truth constants, are exactly the constant successors of $x$.
+For a tuple $u$ on $Q$ let $\col(u):=S(ux)$.
+Thus, $S(u)$ consists of rows on $Q$, whereas $\col(u)$ consists of rows on $P$.
+
+For a set $E$ of Boolean rows let $[E]$ be the double negation of a formula describing $E$ classically.
+Then $x\models[E]$ iff $S(x)\subseteq E$.
+If $E$ meets $S(x)$, there is a least successor $x_E$ of $x$ supported in $E$, unique up to $\sim$, and
+$$S(x_E)=S(x)\cap E,\qquad x\models[E]\to A\iff x_E\models A.$$
+When the intersection is empty the implication holds vacuously.
+For tuples on $Q$ we use $u_E$ for restriction by the colors $\col(u)$ when $E$ consists of rows on $P$.
+In particular, $(u_E)x\sim(ux)_E$.
+This follows since $\nu ux$ is supported in $E$ iff $\col(\nu u)\subseteq E$.
+
+We recall the sum of tuples from \cite[Section~2]{rows}.
+Rename the parameters of $u$ and $v$ apart and, with $s$ fresh, let
+$$(u+v)t:=(NNs\wedge ut)\vee(Ns\wedge vt).$$
+Its support is the union of the two supports.
+Up to $\sim$, the successors of a finite sum are obtained by keeping a nonempty set of its summands and replacing each retained summand by any successor.
+Restriction distributes over the sum, omitting the summands with no remaining row.
+These facts follow by iteration of the two-summand result.
+The order and bracketing of a sum do not matter up to $\sim$.
+Indeed, each bracketing uses a partition of the Boolean assignments to the selector letters into nonempty parts.
+By substituting Boolean descriptions of the parts of another such partition for the selectors, we obtain either sum from the other, since classically equivalent double negations are intuitionistically equivalent.
+In particular, the successors of a sum of constants are just its nonempty subsums, up to $\sim$.
+
+For a finite nonempty set $D$, the \textit{Medvedev frame} $\M_D$ consists of the nonempty subsets of $D$ in reverse inclusion order.
+Valuations are persistent, and $\ML$ denotes the logic of all these frames.
+We use the following observation throughout.
+Given a valuation $V$ on $\M_D$, partition the Boolean assignments to $\lceil\log_2|D|\rceil$ fresh letters into nonempty parts described by formulas $\chi_d$ for $d\in D$.
+For each letter $t$ define
+$$yt:=\bigvee_{U\in V(t)}NN\bigvee_{d\in U}\chi_d.$$
+An empty disjunction means $\bot$.
+By \cite[Lemma~2.1]{finite}, for every Friedman logic $L'$ and every formula $A$ on these letters,
+$$yA\in L'\iff\M_D,V,D\models A.$$
+In particular, $L\subseteq\ML$.
+Every disjunct of $yt$ is a negation and hence a Harrop formula.
+Every nonempty conjunction of these disjuncts is again Harrop and, when classically satisfiable, has a projective unifier by the proof of \cite[Lemma~2.1]{harrop}.
+
+The distinction between choosing a new tuple and passing to a successor matters here.
+If $xb\in\ML\setminus L$, then $(\nu x)b\in\ML$ for every $\nu$.
+A tuple obtained by the displayed construction from a model falsifying $b$ at its root has $yb\notin\ML$.
+In this case it cannot be a successor of $x$.
+
+\section{One implication}\label{sec:one}
+
+Suppose
+$$x\models\Pi\wedge((p\to q)\to r),\qquad x\not\models b.$$
+Let $\G$ be generated from letters, $\bot$ and tests $[E]$ by $\wedge,\vee$ and $[E]\to G$ for $G\in\G$.
+Let $\Pi$ be a finite conjunction of $G\to H$ with $G,H\in\G$.
+It is the tests $[E]\to G'$ inside the antecedents $G$ that require care.
+If a new model makes one of these antecedents true, we must check that the corresponding point in the old model satisfies it as well.
+
+Let $S:=S(x)$.
+Define $C$ to be the intersection of $S$ with all the sets $E$ used in occurrences of $[E]\to G'$ inside these antecedents.
+If there are no such occurrences, let $C:=S$.
+A test $[E]$ used by itself places no restriction on $C$.
+Let
+$$B:=\{a\in S\mid x\models[S\setminus\{a\}]\to r\}.$$
+Thus, if a successor of $x$ lacks even one row of $B$, it satisfies $r$.
+
+\begin{theorem}\label{thm:one}
+    Suppose $x\not\models r$ and some $w\ge x$ satisfies
+    $$w\models p,\qquad w\not\models q,\qquad S(w)\cap C\ne\varnothing,\qquad S(w)\subseteq C\cup B.$$
+    There is a tuple $y$ whose entries are finite disjunctions of double negations such that
+    $$y\models\Pi\wedge((p\to q)\to r),\qquad y\not\models b.$$
+    We may use at most $\lceil\log_2(|S|+2)\rceil$ parameters.
+\end{theorem}
+
+The condition on $w$ can be tested at $x$ itself.
+It says precisely that
+$$x\not\models(p\wedge[C\cup B])\to(q\vee[S\setminus C]).$$
+If $C=S$, this follows from $x\models(p\to q)\to r$ and $x\not\models r$.
+
+\subsection{The endpoints}
+
+We give each row of $S$ one endpoint.
+A second copy of one row will allow us to keep the witness, and a third copy will distinguish the root from that witness.
+
+Choose $w=\mu x$ as in Theorem~\ref{thm:one}.
+Let $T:=S(w)$ and choose $a\in C\cap T$.
+Adjoin two new elements $a',a''$ of color $a$ to $S$ and define
+$$D:=S\cup\{a',a''\},\qquad W:=T\cup\{a'\},\qquad K:=(T\cap C)\cup\{a'\}.$$
+Thus, $|K|\ge2$ and $W\setminus K=T\setminus C\subseteq B$.
+For $U\subseteq D$ let $S(U)$ be its set of colors and $U_E$ the endpoints of $U$ of colors in $E$.
+
+For each $d\in W$ choose a constant tuple $c_d$ on the parameters of $\mu$ such that $c_d\mu x$ is the row assigned to $d$.
+For $d\in D\setminus W$ choose a constant tuple $e_d$ on $Q$ with $e_dx$ equal to the row at $d$.
+For $U\ne\varnothing$ let
+$$f(U):=\left(\sum_{d\in U\cap W}c_d\right)\mu+\sum_{d\in U\setminus W}e_d,$$
+omitting either term with an empty index set.
+The sum in parentheses is formed before applying $\mu$.
+Every successor of $f(U)$ is equivalent to $f(V)$ for some nonempty $V\subseteq U$.
+Indeed, any successor of the first term is obtained by applying $\mu$ after a successor of the sum in parentheses.
+Use the description of successors of sums for this sum and then for the outer sum.
+
+For every nonempty $U\subseteq D$ define a tuple on $Q$ by
+$$h(U):=\begin{cases}
+    \id_{S(U)} & \text{if }K\subseteq U\text{ and }a''\in U,\\
+    \mu_{S(U\cap W)}+\displaystyle\sum_{d\in U\setminus W}e_d & \text{if }K\subseteq U\text{ and }a''\notin U,\\
+    f(U) & \text{if }K\nsubseteq U.
+\end{cases}$$
+Here $\id$ is the identity on $Q$ and its restriction uses the colors given by $x$.
+In the second line the first term is always present.
+In particular, $h(D)\sim\id$ and $h(W)\sim\mu$.
+
+\begin{lemma}\label{lem:map}
+    The map $h$ preserves order and $\col(h(U))=S(U)$.
+    At each singleton $h(U)x$ is the corresponding constant row.
+    If $E\supseteq C$ and $U_E\ne\varnothing$, then $h(U_E)\sim h(U)_E$.
+\end{lemma}
+
+\begin{proof}
+    The color equality follows from the supports of restrictions and sums.
+    Since $|K|\ge2$, only the last line applies to singletons, where the constants were chosen to give the prescribed rows.
+
+    Let $\varnothing\ne V\subseteq U$.
+    In the first case for $U$, leastness gives $h(U)\le h(V)$.
+    In the last case $h(V)=f(V)$, a successor of $f(U)$.
+    In the middle case the summands $e_d$ can only be deleted.
+    If $V\cap W$ is nonempty, its contribution is either a further restriction of $\mu$ or the tuple $(\sum_{d\in V\cap W}c_d)\mu$.
+    In either event it is a successor of $\mu$ with colors in $S(U\cap W)$, hence a successor of $\mu_{S(U\cap W)}$.
+    This proves $h(U)\le h(V)$.
+
+    If $C\subseteq E$, passing to $U_E$ retains every member of $K$ and the copy $a''$ that was present.
+    Thus, the same line defines both tuples.
+    In the first two lines use successive restriction and distribution over sums.
+    In the last line the colors of the constants $c_d$ are read after applying $\mu x$.
+    Restricting their sum therefore keeps precisely the summands indexed by $U_E\cap W$.
+    Applying $\mu$ gives the first term of $f(U_E)$ if it is present.
+    The second term restricts in the same way.
+\end{proof}
+
+\subsection{Verification}
+
+We use the old tuple at the root, the chosen witness at $W$, and the finite sums wherever at least one member of $K$ is missing.
+
+\begin{proof}[Proof of Theorem~\ref{thm:one}]
+    Let $g(U):=h(U)x$ and make a letter $t$ true at $U$ iff $g(U)\models t$.
+    This valuation is persistent by Lemma~\ref{lem:map}.
+    For each $G\to H$ in $\Pi$ we have
+    \begin{align*}
+        U\models G&\iff g(U)\models G,\\
+        g(U)\models H&\ \Longrightarrow\ U\models H.
+    \end{align*}
+    For the first assertion use induction on $G$.
+    The letters agree by definition and the tests $[E]$ agree by the color equality.
+    Conjunction and disjunction preserve agreement.
+    For $[E]\to G'$ inside $G$ we have $C\subseteq E$.
+    If $U_E\ne\varnothing$, then
+    \begin{align*}
+        U\models[E]\to G'
+        &\iff U_E\models G'\\
+        &\iff g(U_E)\models G' &&\text{by induction}\\
+        &\iff g(U)_E\models G' &&\text{by Lemma~\ref{lem:map}}\\
+        &\iff g(U)\models[E]\to G'.
+    \end{align*}
+    If $U_E=\varnothing$, both implications are true.
+    For the second assertion the only new case is $[E]\to H'$ for an arbitrary $E$.
+    If $g(U)$ satisfies this implication and $\varnothing\ne V\subseteq U$ satisfies $[E]$, then $g(V)\ge g(U)$ satisfies $[E]$ and hence $H'$.
+    By induction $V\models H'$.
+
+    Since $g(U)\ge x$, the two assertions imply $D\models\Pi$.
+    Also, $g(D)\sim x$, so $D\not\models b$.
+
+    Let $U\not\models r$.
+    If $K\subseteq U$, then every row of $B$ occurs in $U$ since $g(U)\ge x$ and $g(U)\not\models r$.
+    Each row of $T\setminus C$ belongs to $B$ and has just one endpoint in $D$.
+    Hence, $W\subseteq U$.
+    Since $g(W)\sim w$, we have $W\models p$ and $W\not\models q$.
+
+    If $K\nsubseteq U$, then $h(U)=f(U)$.
+    As $g(U)\ge x$ and $g(U)\not\models r$, some successor of $g(U)$ satisfies $p$ and falsifies $q$.
+    Every such successor is equivalent to $f(V)x$ for some nonempty $V\subseteq U$.
+    Now $K\nsubseteq V$, so $g(V)=f(V)x$.
+    Thus, $V\models p$ and $V\not\models q$.
+
+    This proves $D\models(p\to q)\to r$.
+    Apply the coding of Section~\ref{sec:prelim} with $|D|=|S|+2$.
+\end{proof}
+
+\begin{corollary}\label{cor:local}
+    Suppose the antecedents of the ordinary premises are built from letters, $\bot$ and tests $[E]$ using only $\wedge$ and $\vee$.
+    Then we can always choose $y$ as in Theorem~\ref{thm:one}.
+\end{corollary}
+
+\begin{proof}
+    If $x\not\models r$, apply the theorem with $C=S$.
+    If $x\models r$, use one endpoint per row of $S$ and one extra copy of any row.
+    Label the root by $x$ and each proper nonempty subset by $x_{S(U)}$, except that singletons receive their constant rows.
+    These labels preserve order by leastness, and each has exactly the indicated rows.
+    Therefore, the verification for $\Pi$ above applies without a restriction step in its antecedents.
+    The letter $r$ holds throughout and $b$ fails at the root.
+\end{proof}
+
+\begin{example}\label{ex:change}
+    The change of substitution may be necessary even in Corollary~\ref{cor:local}.
+    Let $\Pi$ require $p\leftrightarrow t$, $r\leftrightarrow b$ and $q\to p$.
+    For distinct parameters $u,v,z$ define
+    $$xp=xt:=u\to(v\vee z),\qquad xq:=(u\to v)\vee(u\to z),\qquad xr=xb:=xp\to xq.$$
+    On the two-endpoint frame let $u$ hold just at the endpoints, $v$ just at the first, and $z$ just at the second.
+    The root satisfies $xp$ and falsifies $xq$, so $xb\notin\ML$ and $xb\notin L$.
+    The tuple satisfies both premises.
+    By \cite[Proposition~6.1]{harrop} it has no list of Harrop witnesses of the kind considered there.
+    In particular, $xp$ is not equivalent in $L$ to a finite disjunction of Harrop formulas.
+    Keeping $xt$ would preserve this obstruction by $p\leftrightarrow t$.
+    Replacing $p,t$ together by $\top$ and $q,r,b$ by $\bot$ satisfies all the requirements.
+\end{example}
+
+\section{Several implications}\label{sec:several}
+
+In the reduction of \cite{one}, a separate color for each implication allows one premise to express many requirements.
+To see which of these can be met together, we first consider the requirements before the colors are added.
+
+Let $J$ be a conjunction of formulas $G\to H$, where $G$ is built from letters and truth constants by $\wedge,\vee$, and $H$ may also use tests $[F]$ as additional atoms.
+Here the tests in $H$ occur only under $\wedge$ and $\vee$.
+Suppose
+$$x\models J\wedge\bigwedge_{i=1}^m((p_i\to q_i)\to r_i),\qquad x\not\models b.$$
+The letters need not be distinct.
+Each $q_i\to r_i$ holds at $x$, since $q_i$ implies $p_i\to q_i$.
+Consequently, an index $i$ needs no further attention above a point where $p_i$ or $r_i$ holds.
+If $p_i$ holds and $r_i$ fails at a successor, $q_i$ fails there as well.
+Let
+$$I:=\{i\mid x\not\models p_i,\ x\not\models r_i\}.$$
+
+\subsection{Preserving the failures of implications}
+
+We shall keep track of the parameters on which two witnesses can depend.
+Let $\Omega:=\{0,1\}^Q$.
+In this section all restrictions of tuples on $Q$ are by their rows in $\Omega$.
+For $i\in I$ let
+$$\mathcal W_i:=\{u\mid ux\models p_i,\ ux\not\models q_i\}.$$
+Here and below $u$ is a tuple on $Q$.
+Every $\mathcal W_i$ is nonempty by the premise for $i$.
+For such a tuple $u$ let
+$$I(u):=\{i\in I\mid ux\not\models p_i,\ ux\not\models p_i\to q_i\}.$$
+If $i\in I(u)$ and $v\ge u$ belongs to $\mathcal W_i$, then $I(v)\subseteq I(u)\setminus\{i\}$.
+This permits the following recursion on $|I(u)|$.
+
+Let $A(u)$ be the set of rows $c\in S(u)$ such that for every $i\in I(u)$ there is a $v\ge u$ in $\mathcal W_i$ with $c\in A(v)$.
+In particular, $A(u)=S(u)$ if $I(u)=\varnothing$.
+A member of $A(u)$ can be kept as a common endpoint while choosing all the required witnesses above $u$.
+
+\begin{lemma}\label{lem:tree}
+    If $c\in A(u)$, there are a finite nonempty set $D_u$ and an order preserving map $h_u$ from $\M_{D_u}$ to tuples on $Q$ with the following properties.
+    \begin{enumerate}
+        \item
+        $h_u(D_u)=u$ and the image of each singleton is $c$.
+        \item
+        For $i\in I$ and nonempty $U\subseteq D_u$,
+        $$h_u(U)x\not\models p_i\to q_i\ \Longrightarrow\ \exists\,\varnothing\ne V\subseteq U\,\bigl(h_u(V)\in\mathcal W_i\bigr).$$
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    Begin a tree with the label $u$ at its root.
+    At a vertex with label $v$ choose one child for each $i\in I(v)$, with label $w\ge v$ in $\mathcal W_i$ such that $c\in A(w)$.
+    Stop when $I(v)$ is empty.
+    Since $|I(v)|$ decreases at each step, the tree is finite.
+    Adjoin a greatest point labelled $c$ above the tree.
+    All labels preserve order because $c$ is a constant successor of each of them.
+
+    If the label $v$ at a vertex has $vx\not\models p_i\to q_i$, either $vx\models p_i$ and the vertex itself witnesses failure, or $i\in I(v)$ and its chosen child does so.
+    At the greatest point any failure is witnessed there.
+
+    To realize this order on a Medvedev frame, let $D_u$ consist of the vertices other than the root and the greatest point, together with two new elements.
+    If both new elements are in $U$ and the omitted vertices form a chain, send $U$ to the largest omitted vertex, using the root for an empty chain.
+    In all other cases send $U$ to the greatest point.
+    Deleting a vertex above the current image gives that vertex as image, and deleting a new element gives the greatest point.
+    Thus, the map preserves order and takes successors onto successors.
+    Composing it with the labelling proves both assertions.
+\end{proof}
+
+\subsection{Combining the choices}
+
+A witness may involve several rows on $Q$.
+We group these rows together so that no witness in the part under consideration can use two different groups.
+
+Choose $E\subseteq\Omega$ such that for every $i\in I$ there is a member of $\mathcal W_i$ supported in $E$.
+When $I\ne\varnothing$ we can always begin with $E=\Omega$.
+Partition $E$ into nonempty sets $E_1,\ldots,E_l$ so that
+\begin{equation}\label{eq:parts}
+    i\in I,\ v\in\mathcal W_i,\ S(v)\subseteq E
+    \ \Longrightarrow\ \exists j\,\bigl(S(v)\subseteq E_j\bigr).
+\end{equation}
+For the finest such partition, join two rows of $E$ if they occur together in the support of one such $v$, and use the connected components.
+Let $u_j$ be the least tuple on $Q$ supported in $E_j$.
+
+\begin{theorem}\label{thm:parts}
+    Suppose $I\ne\varnothing$ and $A(u_j)\ne\varnothing$ for every part of a partition satisfying \eqref{eq:parts}.
+    There is a finite Medvedev model with the same letters true at its root as at $x$, satisfying $J$ and every $(p_i\to q_i)\to r_i$ there.
+    Every endpoint has a row in $S(x)$.
+\end{theorem}
+
+\begin{proof}
+    Use Lemma~\ref{lem:tree} on each $u_j$, with disjoint endpoint sets $D_j$ and maps $h_j$.
+    Let $D:=\bigcup_j D_j$.
+    For $\varnothing\ne U\subseteq D$ let $U_j:=U\cap D_j$ and define
+    $$h(U):=\sum_{j\mid U_j\ne\varnothing}h_j(U_j).$$
+    By the rule for successors of sums, $h$ preserves order.
+    Its singletons are constant tuples.
+    Each summand is supported in $E_j$ and is the restriction of the sum to $E_j$ up to $\sim$.
+
+    Suppose $i\in I$ and $h(U)x\not\models p_i\to q_i$.
+    Choose $v\ge h(U)$ in $\mathcal W_i$.
+    Since $S(v)\subseteq E$, condition~\eqref{eq:parts} gives $S(v)\subseteq E_j$ for some $j$.
+    Hence, $U_j\ne\varnothing$ and
+    $$h_j(U_j)\sim h(U)_{E_j}\le v.$$
+    Thus, $h_j(U_j)x\not\models p_i\to q_i$.
+    Lemma~\ref{lem:tree} gives a nonempty $V\subseteq U_j$ with $h(V)=h_j(V)\in\mathcal W_i$.
+
+    Label $U$ by $h(U)x$ and give it exactly the letters true at its label.
+    The antecedents of $J$ agree with their truth values at the labels.
+    Every endpoint above a point is labelled by a constant successor of its label.
+    Hence, each test $[F]$ true at a label holds at the corresponding point.
+    Since the consequents of $J$ use these tests only under $\wedge$ and $\vee$, truth of each consequent passes from the label to the point.
+    This proves $J$ throughout the model.
+
+    If $r_i$ fails at $U$, then it fails at $h(U)x$.
+    For $i\in I$ the preceding argument supplies a witness inside $U$.
+    For $i\notin I$ we must have $x\models p_i$, so $U$ itself is a witness since $q_i\to r_i$ holds at every label.
+
+    Finally, adjoin a new least point with label $x$.
+    The same argument proves $J$ there.
+    For $i\in I$ there is a witness supported in some $E_j$ by the choice of $E$ and \eqref{eq:parts}.
+    It is a successor of $u_j$, so Lemma~\ref{lem:tree} supplies a witness in $D_j$.
+    Thus, the new least point satisfies every required implication.
+
+    To obtain a Medvedev model, add one new endpoint to $D$.
+    Send the whole enlarged set to the new least point.
+    On proper nonempty subsets take direct images under the map fixing $D$ and sending the new endpoint to a fixed member of $D$.
+    The images of the successors of each proper subset are all the nonempty subsets of its image.
+    At the whole set all old points are attained within $D$.
+    Pulling back the valuation therefore preserves truth by induction, as required.
+\end{proof}
+
+\subsection{Two indices}
+
+For two indices the choices in Lemma~\ref{lem:tree} can always be made together or separated by \eqref{eq:parts}.
+We give the details to obtain a small bound.
+
+\begin{corollary}\label{cor:two}
+    If $|I|\le2$, the conclusion of Theorem~\ref{thm:parts} holds with at most four endpoints.
+    Consequently, a tuple $y$ using at most two parameters and finite disjunctions of double negations satisfies $J$ and the $m$ implications and falsifies $b$.
+\end{corollary}
+
+\begin{proof}
+    With no index in $I$, use $x$ at the root of a two-endpoint frame and the same constant successor at its endpoints.
+    With a single index use the tree with root $\id$, one child witnessing that index, and a constant successor of the child as greatest point.
+    In both cases the verification of $J$ and the implications is the one in Theorem~\ref{thm:parts}.
+
+    Suppose $I=\{1,2\}$, renumbering if necessary.
+    If there are $v_i\in\mathcal W_i$ with $v_1\le v_2$, use the chain with labels $\id,v_1,v_2,c$, where $c$ is a constant successor of $v_2$.
+    The first witness is still available at the root, and $p_1$ persists from $v_1x$ onwards.
+    The second witness is available up to $v_2$.
+    Apply the construction in Lemma~\ref{lem:tree} to this chain.
+    The reverse order works in the same way.
+
+    Suppose no two such witnesses are comparable.
+    If $S(v_1)\cap S(v_2)$ contains a row $c$ for some $v_i\in\mathcal W_i$, use the tree with root $\id$, children $v_1,v_2$ and greatest point $c$.
+    Above $v_1$ there is no witness for index $2$, so $v_1x\models p_2\to q_2$ and $v_1x\models r_2$.
+    Likewise $v_2x\models r_1$.
+    Thus, the tree realizes all the requirements.
+    Both orders used so far have two intermediate vertices, so four endpoints suffice.
+
+    Otherwise, let $E_i:=\bigcup_{v\in\mathcal W_i}S(v)$.
+    These two sets are disjoint.
+    Choose $v_i\in\mathcal W_i$ and $c_i\in S(v_i)$.
+    Give each index a pair $D_i$ of endpoints, with label $v_i$ on the pair and $c_i$ on each singleton, before applying $x$.
+    On sets meeting both pairs use the sum of the two labels, except that at $D_1\cup D_2$ use $\id$.
+    The labels preserve order.
+
+    If $r_i$ fails at a point other than the root, a witness above its label before applying $x$ must be supported in $E_i$.
+    Thus, the point meets $D_i$ and its component there has such a witness above it.
+    If the component is the pair, $v_i$ itself is a witness.
+    If it is a singleton, the constant $c_i$ is already a witness.
+    At the root both pairs are available.
+    The same verification of $J$ applies, and $\id x=x$ at the root.
+    Now use the coding in Section~\ref{sec:prelim}.
+\end{proof}
+
+The bound of four is sharp even if we drop the requirement on endpoint rows.
+Indeed, let $J$ require
+$$p_1\wedge p_2\to\bot,\qquad p_i\to NNq_i,\qquad r_i\to q_i\quad(i=1,2),$$
+and take $b$ to be an additional letter.
+To force both indices to be needed at the root also include $(p_1\vee p_2\vee r_1\vee r_2)\to b$.
+Every witness for $i$ must have at least two endpoints, since $p_i$ entails $NNq_i$.
+Two witness sets must be disjoint by the first premise.
+Conversely, use two disjoint pairs, make $p_i$ true on the nonempty subsets of pair $i$, and make $q_i$ and $r_i$ true exactly on sets not containing the whole of pair $i$.
+Make $b$ true exactly where $p_1\vee p_2\vee r_1\vee r_2$ holds.
+Then $b$ fails at the root, $J$ holds throughout, and any set falsifying $r_i$ contains pair $i$ as a witness.
+The coding of Section~\ref{sec:prelim} gives the required initial tuple.
+
+\subsection{Three endpoints for the original list}\label{sec:three}
+
+In the list obtained by naming subformulas in \cite{one}, $J$ contains no tests of the endpoints.
+A witness can then serve as an endpoint as soon as each remaining requirement can be met at the witness itself.
+The new endpoint need not be a Boolean row of the original substitution.
+
+\begin{proposition}\label{prop:three}
+    Suppose $J$ uses only letters, truth constants, $\wedge$ and $\vee$ on either side of each implication.
+    If $|I|\le2$, a model on at most three endpoints preserves the letters true at the root, $J$ and all $m$ additional premises.
+    Three endpoints may be necessary.
+\end{proposition}
+
+\begin{proof}
+    Call a point $u\ge x$ \textit{settled} if for each $i$ it satisfies $p_i$ or $r_i$.
+    Give a new endpoint precisely the letters true at $u$.
+    The local conditions in $J$ still hold.
+    If $r_i$ fails there, $p_i$ holds and $q_i$ fails since $u\models q_i\to r_i$.
+    Hence, this endpoint satisfies all the additional premises.
+
+    If $I=\varnothing$, $x$ is settled.
+    If $I$ consists of one index, a witness above $x$ for that index is settled.
+    Use a singleton in the first case and two endpoints with the same witness as label in the second, keeping $x$ at the root.
+
+    Let $I=\{1,2\}$.
+    If there are comparable witnesses $w_1\le w_2$ above $x$ for indices $1,2$, respectively, use three endpoints and assign labels according to the size of a point $U$ by
+    $$|U|=3\ \mapsto x,\qquad |U|=2\ \mapsto w_1,\qquad |U|=1\ \mapsto w_2.$$
+    The labels preserve letters by persistence, and $w_2$ is settled.
+    At each pair the first requirement is met there if needed, and the second has a witness at either singleton.
+    At the root both witnesses occur.
+    The reverse order is symmetric.
+
+    If no such witnesses are comparable, each witness for index $1$ satisfies $r_2$, since otherwise it would have a successor witnessing index $2$.
+    Similarly, each witness for index $2$ satisfies $r_1$.
+    Both are settled.
+    Use one of each as endpoints and $x$ at the root.
+
+    To see that two endpoints need not suffice, let $J$ consist of
+    $$(p_1\vee p_2\vee r_1\vee r_2)\to b,\qquad(p_2\vee r_2)\to q_1.$$
+    At a root falsifying $b$, a witness for index $1$ must be a proper successor since $p_1$ is false there.
+    At that witness $q_1$ is false, so both $p_2$ and $r_2$ are false.
+    A witness for index $2$ must therefore be a further proper successor.
+    A strictly decreasing chain of three nonempty sets needs at least three endpoints.
+
+    Conversely, on a three-endpoint frame make all letters false at the root.
+    At each pair make just $p_1,b$ true, and at each singleton make just $p_1,p_2,q_1,r_1,b$ true.
+    The two local conditions hold throughout.
+    Every pair witnesses the first failure and every singleton witnesses the second.
+    Thus, all premises hold at the root and $b$ fails there.
+\end{proof}
+
+\subsection{When several implications can share a witness}\label{sec:ordered}
+
+For each $i\in I$ let $D_i:=p_i\to q_i$.
+Group $i,j$ together when $xD_i\leftrightarrow xD_j$ belongs to $L$.
+At every successor of $x$, the implications of one group have the same truth value.
+
+\begin{lemma}\label{lem:group}
+    If $u\ge x$ falsifies one $D_i$ in a group $B$, there is a single $w\ge u$ satisfying every $p_j$ and falsifying every $q_j$ for $j\in B$.
+\end{lemma}
+
+\begin{proof}
+    List $B$ as $j_1,\ldots,j_l$ and begin with $u_0:=u$.
+    If $u_{k-1}$ falsifies all the implications of $B$, choose $u_k\ge u_{k-1}$ satisfying $p_{j_k}$ and falsifying $q_{j_k}$.
+    Then $u_k\not\models D_{j_k}$, so $u_k$ still falsifies every implication of $B$.
+    By induction we obtain $w:=u_l$.
+    All the antecedents now hold by persistence, and none of the consequents can hold since $q_j$ implies $D_j$.
+\end{proof}
+
+\begin{proposition}\label{prop:ordered}
+    Under the assumptions on $J$ of Proposition~\ref{prop:three}, let $k$ be the number of groups.
+    \begin{enumerate}
+        \item
+        If $k\le2$, a model satisfying the requirements of Proposition~\ref{prop:three} exists with at most $k+1$ endpoints.
+        \item
+        If for every $i,j\in I$ either $xD_i\to xD_j\in L$ or $xD_j\to xD_i\in L$, the same bound holds for arbitrary $k$.
+    \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+    For (1), use Lemma~\ref{lem:group} to choose witnesses for entire groups.
+    With two groups, if a witness for one group fails some $r_j$ from the other, it fails $D_j$.
+    The lemma then supplies a comparable witness for the entire second group.
+    Otherwise witnesses for each group are settled.
+    The two constructions of Proposition~\ref{prop:three} apply without change.
+
+    For (2), order the groups $B_1,\ldots,B_k$ so that for $i\in B_s$, $j\in B_t$ and $s<t$ we have $xD_j\to xD_i\in L$.
+    Starting at $w_0=x$, choose a common witness $w_s\ge w_{s-1}$ for $B_s$.
+    This is possible at the first step since all $r_i$ with $i\in I$ fail at $x$.
+    At step $s$ the failure of $D_i$ at $w_s$ for $i\in B_s$ implies the failure of every $D_j$ from a later group.
+    Thus, the next application of Lemma~\ref{lem:group} is justified.
+
+    On a frame with $k+1$ endpoints give $U$ the letters true at $w_{k+1-|U|}$.
+    The labels preserve letters and satisfy the local conditions of $J$.
+    At a point labelled $w_s$, the antecedents $p_i$ from the first $s$ groups hold by persistence.
+    For each later group $B_t$ a subset of size $k+1-t$ has label $w_t$ and witnesses all its failures.
+    Indices outside $I$ are already accounted for at the root.
+\end{proof}
+
+\subsection{Keeping the failures that are still needed}\label{sec:remaining}
+
+A substitution used partway through the construction may make $b$ a theorem.
+We can still use its witnesses if we retain the original point $x$ below it.
+Only the failures that have yet to receive a witness need to be kept at the next point.
+
+Assume $J$ is as in Proposition~\ref{prop:three}.
+Start with $u_0:=x$ and $K_0:=I$.
+At stage $s$ we have $u_s\not\models D_i$ and $u_s\not\models p_i$ for $i\in K_s$.
+If $K_s$ is empty, stop.
+Otherwise, look for a successor $u_{s+1}\ge u_s$ such that
+\begin{equation}\label{eq:step}
+    u_{s+1}\models\bigvee_{i\in K_s}p_i,\qquad
+    u_{s+1}\not\models\bigvee_{i\in K_s}D_i.
+\end{equation}
+If there is none, stop.
+If there is one, let $K_{s+1}:=\{i\in K_s\mid u_{s+1}\not\models p_i\}$.
+For each deleted $i$, $u_{s+1}$ satisfies $p_i$ and falsifies $q_i$, since it falsifies $D_i$.
+Thus, at least one index is deleted and the assertions for the next stage follow.
+Let $u_t$ and $K_t$ be the final point and set.
+
+\begin{theorem}\label{thm:remove}
+    If the formulas $u_tD_i$ for $i\in K_t$ fall into at most two equivalence classes in $L$, there is a model as in Proposition~\ref{prop:three} with at most $|I|+1$ endpoints.
+    In particular, this holds when $K_t=\varnothing$.
+    If no such finite model exists, then every sequence of choices ends with at least three classes and, writing $u:=u_t$ and $K:=K_t$, we have
+    \begin{align*}
+        u&\models\left(\bigvee_{i\in K}p_i\right)\to\bigvee_{i\in K}D_i,\\
+        u&\not\models\bigvee_{i\in K}D_i.
+    \end{align*}
+    No $uD_i$ with $i\in K$ is implied in $L$ by all the $uD_j$ with $j\in K$.
+\end{theorem}
+
+\begin{proof}
+    First build a finite model above $u_t$.
+    If $K_t=\varnothing$, the point $u_t$ is settled, so use a singleton with its letters.
+    Otherwise group the remaining indices using equivalence at $u_t$.
+    Apply Lemma~\ref{lem:group} above $u_t$, where every $D_i$ for $i\in K_t$ still fails.
+    With one group, place a common witness above $u_t$.
+    With two groups use comparable common witnesses if available, and otherwise use one witness for each as the two endpoints.
+    In the latter case a witness for either group satisfies every $r_j$ from the other.
+    Indeed, a failure of $r_j$ would give a failure of $D_j$ and hence a comparable common witness.
+    As in Proposition~\ref{prop:three}, at most $|K_t|+1$ endpoints suffice.
+    Every remaining index has a witness in this model, even if its $r_i$ has become true at $u_t$.
+
+    Now adjoin least points with labels $u_{t-1},\ldots,u_0$, in that order.
+    Suppose we have already obtained a model rooted at $u_{s+1}$ with a witness for every index in $K_{s+1}$.
+    For $i\in K_s\setminus K_{s+1}$ the old root itself is a witness by \eqref{eq:step}.
+    Thus, at $u_s$ every index of $K_s$ has a witness.
+    For indices already deleted, $p_i$ holds at $u_s$, and for indices outside $I$ either $p_i$ or $r_i$ holds there.
+    Hence, all additional premises hold.
+    The new point satisfies the local conditions of $J$ and its letters persist since $u_s\le u_{s+1}$.
+    Each adjunction costs one endpoint by the last paragraph of the proof of Theorem~\ref{thm:parts}.
+    The resulting root has exactly the letters true at $x$, so $b$ fails there.
+    The number of endpoints is at most $|K_t|+1+t\le |I|+1$.
+
+    If the construction cannot give such a model, the assertion about the number of classes follows.
+    The displayed implication expresses the absence of a successor as in \eqref{eq:step}.
+    The disjunction fails by the choice of $K_t$.
+    Finally, if every $uD_j$ implied $uD_i$, then any witness above $u$ for index $i$ would still falsify every $D_j$ with $j\in K$.
+    This would give a further step.
+\end{proof}
+
+For a fixed choice of $u_s$ and $K_s$, the existence test in \eqref{eq:step} is a single nonmembership test in $L$.
+It does not assert that membership in $L$ is decidable.
+The stopping condition alone does not refute the existence of a better substitution.
+
+\subsection{Three groups}\label{sec:incomp}
+
+We now treat three groups without assuming any order between them.
+Two witnesses may have a common successor even though they cannot themselves be chosen in succession.
+We shall use that common successor as the label of a shared endpoint.
+
+\begin{theorem}\label{thm:incomp}
+    Suppose $J$ is as in Proposition~\ref{prop:three} and there are three groups $B_1,B_2,B_3$ as in Section~\ref{sec:ordered}.
+    There is a Medvedev model on at most four endpoints with the same letters true at its root as at $x$, satisfying $J$ and all the additional implications.
+\end{theorem}
+
+For the proof let $H_i$ be one of the implications $D_j$ with $j\in B_i$.
+The conclusion letter is fixed throughout, so in this subsection we use $a,b,c$ for tuples on $Q$.
+We label points by tuples $v$ on $Q$ and give them precisely the letters true at $vx$.
+Call $v$ a \textit{witness for $i$} if $vx$ satisfies every $p_j$ and falsifies every $q_j$ for $j\in B_i$.
+By Lemma~\ref{lem:group},
+$$vx\not\models H_i\iff\text{some }w\ge v\text{ is a witness for }i.$$
+Call $v$ \textit{complete} if for each $i$ either $vx\models H_i$ or $v$ is itself a witness for $i$.
+Every successor of a complete label is complete.
+Indeed, the $p_j$ persist, and if $H_i$ still fails then all the $q_j$ with $j\in B_i$ still fail.
+Constant tuples are complete.
+
+In every construction the root has label $\id$.
+We check that labels preserve order and that whenever $vx\not\models H_i$ at a point labelled $v$, some subset has a label witnessing $i$.
+This is sufficient.
+The local conditions of $J$ hold at each label after applying $x$.
+A failure of $r_j$ with $j\in B_i$ implies a failure of $H_i$, and the indices outside $I$ need no further witnesses.
+In particular, complete labels need no additional check.
+
+We first dispose of the case in which some witness $v$ for one group still falsifies all three $H_i$ after applying $x$.
+Let that group be $B_1$.
+Above $v$ choose witnesses for $2$ and $3$.
+If comparable witnesses exist, use the chain with labels $\id,v$ followed by the two witnesses in order.
+As in Proposition~\ref{prop:ordered}, four endpoints suffice.
+If no such witnesses are comparable above $v$, each witness for $2$ above $v$ satisfies $H_3$ after applying $x$, and conversely with $2$ and $3$ interchanged.
+Thus, the two chosen witnesses are complete since $v$ has already supplied the antecedents for $B_1$.
+Use them as the endpoints of a two-endpoint frame with root $v$.
+Adjoin $\id$ as a new least point at a cost of one endpoint as in Theorem~\ref{thm:parts}.
+
+We may therefore assume that
+\begin{equation}\label{eq:no-three}
+    \text{each witness }v\text{ satisfies }vx\models H_i\text{ for at least one }i.
+\end{equation}
+If a witness $v$ for $1$ is incomplete, we may renumber $2,3$ so that $vx\not\models H_2$ and $vx\models H_3$.
+Any witness $w\ge v$ for $2$ is complete.
+Indeed, $H_3$ holds at $wx$, and the antecedents for groups $1,2$ all hold there.
+The same observation applies under any permutation of the groups.
+
+\begin{lemma}\label{lem:contact}
+    Suppose $v$ is an incomplete witness for $1$ with $vx\not\models H_2$, and $b$ is a complete witness for $3$.
+    If $S(v)\cap S(b)\ne\varnothing$, three endpoints suffice.
+\end{lemma}
+
+\begin{proof}
+    Choose a witness $w\ge v$ for $2$ and let $d\in S(v)\cap S(b)$.
+    Use three endpoints labelled $w,d,d$.
+    Label the pair of copies of $d$ by $b$ and the other two pairs by $v$.
+    Since $v\le w,d$ and $b\le d$, the labels preserve order.
+    Each pair labelled $v$ has $w$ above it.
+    All other proper subsets have complete labels, and all three witnesses occur.
+\end{proof}
+
+\subsubsection*{At least two groups have complete witnesses}
+
+First suppose exactly two groups have complete witnesses.
+Let $v$ witness the remaining group $1$.
+By \eqref{eq:no-three}, after renumbering we can choose a complete witness $a\ge v$ for $2$, and we have $vx\models H_3$.
+Let $b$ be a complete witness for $3$.
+If $(a+b)x\models H_1$, label three endpoints by $a,a,b$.
+Label the pair of copies of $a$ by $v$ and the two mixed pairs by $a+b$.
+The former pair has the required witness for $2$, and each mixed pair has witnesses for $2,3$.
+Otherwise, some witness $e$ for $1$ is above $a+b$.
+Neither summand can have such a successor since both are complete and $1$ has no complete witness.
+Thus, $S(e)$ meets both $S(a)$ and $S(b)$.
+The witness $e$ is incomplete.
+According as it still needs a witness for $2$ or $3$, apply Lemma~\ref{lem:contact} with $b$ or $a$ as the remaining complete witness.
+
+Now suppose all three groups have complete witnesses.
+If one complete label witnesses two groups, use it and a complete witness for the remaining group as two endpoints.
+Otherwise choose a complete witness $v_i$ for each $i$.
+If $(v_i+v_j)x\models H_k$ for all distinct $i,j,k$, label three endpoints by the $v_i$ and each pair by the sum of its endpoint labels.
+Each pair has both the witnesses it can need.
+
+In the remaining case let $a=v_1$, $b=v_2$ and $(a+b)x\not\models H_3$, after renumbering.
+A witness $c$ for $3$ above $a+b$ must use both summands, since $a,b$ are complete and neither witnesses $3$.
+Up to $\sim$ we have
+$$c=a'+b',\qquad a'\ge a,\qquad b'\ge b.$$
+If $c$ is incomplete, apply Lemma~\ref{lem:contact} after renumbering, since $S(c)$ meets both $S(a)$ and $S(b)$.
+We may therefore assume $c$ is complete.
+
+If $(a+b')x\not\models H_2$ or $(a'+b)x\not\models H_1$, assume the first by symmetry.
+Choose a witness $e$ for $2$ above $a+b'$.
+Neither $a$ nor $b'\ge c$ has a witness for $2$ above it, since $a,c$ are complete and each witnesses just one group.
+Thus, $e=a''+b''$ up to $\sim$ with $a''\ge a$ and $b''\ge b'$.
+The witnesses $a,c,e$ have pairwise common successors.
+Indeed,
+$$a,c\le a',\qquad a,e\le a'',\qquad c,e\le b''.$$
+If $e$ is incomplete, Lemma~\ref{lem:contact} applies since $e$ has a common successor with each of the other two witnesses.
+If $e$ is complete, label the three pairs of a three-endpoint frame by $a,c,e$.
+Use the indicated common successors for their intersections.
+All labels except the root are complete.
+
+It remains to consider $(a+b')x\models H_2$ and $(a'+b)x\models H_1$.
+Use two disjoint pairs $X,Y$ of endpoints.
+Each table below gives the label of a nonempty set $U$ in row $|U\cap X|$ and column $|U\cap Y|$.
+Use the table
+\begin{center}
+    \begin{tabular}{c|ccc}
+        & $0$ & $1$ & $2$\\
+        \hline
+        $0$ & & $b'$ & $b$\\
+        $1$ & $a'$ & $c$ & $a'+b$\\
+        $2$ & $a$ & $a+b'$ & $\id$
+    \end{tabular}
+\end{center}
+Deleting an endpoint either drops or strengthens a summand or passes from $\id$ to a successor.
+Every pair is a complete witness.
+A triple containing $X$ has witnesses for $1,3$ and satisfies $H_2$ at its label after applying $x$.
+A triple containing $Y$ has witnesses for $2,3$ and satisfies $H_1$ in the same sense.
+The root has witnesses for all three groups.
+
+\subsubsection*{Only one group has a complete witness}
+
+At least one group has a complete witness, since any incomplete witness has a complete witness for another group above it.
+Suppose only group $3$ has one.
+Every witness for $1$ needs a witness for $3$ and satisfies $H_2$ after applying $x$.
+Indeed, if a witness for $1$ still falsified $H_2$, it would have a complete witness for $2$ above it by \eqref{eq:no-three}.
+Similarly, every witness for $2$ needs a witness for $3$ and satisfies $H_1$ after applying $x$.
+
+Choose witnesses $A,B$ for $1,2$, respectively, with $S(A)\cap S(B)\ne\varnothing$ if such a choice is possible.
+Choose witnesses $a\ge A$, $b\ge B$ for $3$ minimizing $|S(a)|$ and $|S(b)|$ separately.
+The sets of rows are finite.
+Thus, if $e\ge a$ is a witness for $3$, then $S(e)=S(a)$, and likewise for $b$.
+
+\begin{lemma}\label{lem:top}
+    If $S(a)\cap S(b)\ne\varnothing$, four endpoints suffice.
+    This assertion requires only $A\le a$, $B\le b$ and the indicated witness properties.
+\end{lemma}
+
+\begin{proof}
+    Choose $d\in S(a)\cap S(b)$.
+    Use two disjoint pairs $X,Y$ and label them $a,b$, respectively.
+    Label each triple containing $X$ by $A$ and each triple containing $Y$ by $B$.
+    All other proper nonempty subsets receive the label $d$.
+    Each triple contains exactly one of the two pairs.
+    Hence, the labels preserve order and each triple contains the required witness for $3$.
+    At the root all three witnesses occur.
+\end{proof}
+
+We may assume $S(a)\cap S(b)=\varnothing$.
+We first ask whether $(a+b)x$ satisfies both $H_1$ and $H_2$.
+
+If it does and $S(A)\cap S(B)$ contains $d$, label three endpoints by $a,b,d$.
+Label the pairs with endpoint labels $(a,d),(b,d),(a,b)$ by $A,B,a+b$, respectively.
+The first two pairs have witnesses for $3$, and the last pair can require only a witness for $3$.
+Still assuming that $(a+b)x$ satisfies both $H_1$ and $H_2$, suppose $S(A)\cap S(B)=\varnothing$.
+No witnesses for $1$ and $2$ have a common row by our choice of $A,B$.
+Use the table
+\begin{center}
+    \begin{tabular}{c|ccc}
+        & $0$ & $1$ & $2$\\
+        \hline
+        $0$ & & $b$ & $B$\\
+        $1$ & $a$ & $a+b$ & $a+B$\\
+        $2$ & $A$ & $A+b$ & $\id$
+    \end{tabular}
+\end{center}
+The labels preserve order by $A\le a$ and $B\le b$.
+We have $(A+b)x\models H_2$.
+Otherwise a witness for $2$ above $A+b$ would have to use only the summand $b$, since its support cannot meet $S(A)$.
+But $b$ is complete and there is no complete witness for $2$.
+Similarly, $(a+B)x\models H_1$.
+Each triple has the other two witnesses, and every mixed pair contains a witness for $3$.
+
+Next suppose $(a+b)x$ falsifies $H_1$ or $H_2$.
+For each $i\in\{1,2\}$ for which $H_i$ fails, choose a witness $C_i$ for $i$ above $a+b$.
+Since $a,b$ are complete and have no successors witnessing $1$ or $2$, we have
+$$C_i=a_i+b_i\text{ up to }\sim,\qquad a_i\ge a,\qquad b_i\ge b.$$
+Choose a witness $e_i\ge C_i$ for $3$.
+
+If just $H_1$ fails, use an endpoint labelled $e_1$ and three further endpoints forming a set $Y$.
+Label $Y$ by $B$, its pairs by $b$, and its singletons by $b_1$.
+Label each mixed pair by $C_1$ and each mixed triple by $a+b$.
+Here a set is mixed if it contains the first endpoint and meets $Y$.
+The labels preserve order since
+$$B\le b\le b_1,\qquad a+b\le b,\qquad a+b\le C_1\le e_1,b_1.$$
+The triple $Y$ contains witnesses for $3$.
+Every mixed pair has $e_1$ above it.
+A mixed triple contains witnesses for $1,3$, and its label gives $H_2$.
+All three witnesses occur above the root.
+If just $H_2$ fails, interchange the two groups.
+
+Finally, suppose both $H_1$ and $H_2$ fail at $(a+b)x$.
+If $S(e_1)$ meets $S(b)$, apply Lemma~\ref{lem:top} to $C_1,e_1$ and $B,b$.
+If $S(e_2)$ meets $S(a)$, use $A,a$ and $C_2,e_2$.
+Otherwise, $e_1\ge a_1$ up to $\sim$, since $e_1$ is a successor of $a_1+b_1$ with no row in $S(b)$.
+Similarly, $e_2\ge b_2$.
+By minimality,
+$$S(e_1)=S(a_1)=S(a),\qquad S(e_2)=S(b_2)=S(b).$$
+In particular, every row of $a_2$ is still available in $e_1$, and every row of $b_1$ is still available in $e_2$.
+Choose $c\in S(a_2)$ and $d\in S(b_1)$.
+Then $c\ge e_1$, $d\ge e_2$ and
+$$C_1\le c+d,\qquad C_2\le c+d,$$
+since $c\in S(a_1)\cap S(a_2)$ and $d\in S(b_1)\cap S(b_2)$.
+Use the table
+\begin{center}
+    \begin{tabular}{c|ccc}
+        & $0$ & $1$ & $2$\\
+        \hline
+        $0$ & & $d$ & $e_2$\\
+        $1$ & $c$ & $c+d$ & $C_2$\\
+        $2$ & $e_1$ & $C_1$ & $\id$
+    \end{tabular}
+\end{center}
+The inequalities just proved give persistence.
+Each triple contains the required witness for $3$.
+At a mixed pair, $(c+d)x$ satisfies $H_1$ by $C_2\le c+d$ and satisfies $H_2$ by $C_1\le c+d$.
+If it falsifies $H_3$, a witness for $3$ is a successor of $c+d$.
+Since $c,d$ are constant, the only possibilities up to $\sim$ are $c+d,c,d$, and all three labels occur at the pair or its singletons.
+All requirements hold at the root.
+This completes the proof of Theorem~\ref{thm:incomp}.
+
+\begin{corollary}\label{cor:stop-three}
+    The conclusion of Theorem~\ref{thm:remove} about the existence of a model also holds when exactly three groups remain at the stopping point.
+    Consequently, if no finite model as in that theorem exists, every sequence of choices ends with at least four groups.
+\end{corollary}
+
+\begin{proof}
+    At $u_t$ use the indices of $K_t$.
+    To retain a failure of $D_i$ even when $r_i$ has become true, use a fresh $s_i$ with value $u_tD_i$ in the additional premise $D_i\to s_i$.
+    Include $s_i\to r_i$ among the ordinary premises, and include $q_j\to r_j$ for all the original indices.
+    The extended tuple satisfies these premises and falsifies every $s_i$.
+    We may use a fresh letter assigned $\bot$ as conclusion.
+    Applying Theorem~\ref{thm:incomp} gives a model with at most four endpoints whose root still falsifies all the $s_i$.
+    Hence, every $i\in K_t$ has a witness in it.
+    For an index outside $K_t$, $p_j$ or $r_j$ holds already at $u_t$, so the original implication follows from $q_j\to r_j$.
+    Adjoin the earlier points as in Theorem~\ref{thm:remove}.
+    Since $|K_t|\ge3$, at most $4+t\le |I|+1$ endpoints are needed.
+\end{proof}
+
+\subsection{Intersecting supports}\label{sec:overlap}
+
+Three witnesses may need the pairs $\{1,2\}$, $\{2,3\}$ and $\{1,3\}$, respectively.
+The three rows belong to one part of \eqref{eq:parts}, but there is no row that we can keep in all three choices.
+We now use the three pairs themselves as points in a Medvedev frame.
+
+Fix a nonempty $E\subseteq\Omega$ admitting a witness for each $i\in I$.
+For each $i\in I$ let $\mathcal T_i$ be the collection of inclusion-minimal sets in
+$$\{S(v)\mid v\in\mathcal W_i,\ S(v)\subseteq E\}.$$
+Let $\mathcal T:=\bigcup_{i\in I}\mathcal T_i$ and $I_T:=\{i\in I\mid T\in\mathcal T_i\}$ for $T\in\mathcal T$.
+For fixed $i$, the members of $\mathcal T_i$ are precisely the minimal nonempty $T\subseteq E$ for which $([T]\wedge xp_i)\to xq_i\notin L$.
+Indeed, failure gives a witness supported in $T$ by structural completeness, and any such witness gives failure by substitution.
+
+\begin{theorem}\label{thm:overlap}
+    Suppose $|T|\ge2$ for each $T\in\mathcal T$ and $|T\cap T'|\le1$ for distinct $T,T'\in\mathcal T$.
+    Suppose also that, for every $T\in\mathcal T$,
+    $$\left([T]\wedge\bigwedge_{i\in I_T}xp_i\right)\to\bigvee_{i\in I_T}xq_i\notin L.$$
+    Then the conclusion of Theorem~\ref{thm:parts} holds with at most $|E|+1$ endpoints.
+    When every $I_T$ is a singleton the displayed condition holds automatically.
+\end{theorem}
+
+\begin{proof}
+    For each $T$ choose $v_T$ witnessing the displayed failure.
+    By the disjunction property $v_T\in\mathcal W_i$ for each $i\in I_T$.
+    Since $S(v_T)\subseteq T$, minimality gives $S(v_T)=T$.
+
+    For each $a\in T$ choose a Boolean assignment $c_{T,a}$ on the parameters of $v_T$ such that $c_{T,a}v_T=a$.
+    On $\M_E$ let $h(\{a\}):=a$, the constant tuple.
+    For $|U|\ge2$ define
+    $$h(U):=\begin{cases}
+        v_T & \text{if }U=T\in\mathcal T,\\
+        \left(\displaystyle\sum_{a\in U}c_{T,a}\right)v_T & \text{if }U\subsetneq T\in\mathcal T,\\
+        \id_U & \text{if }U\text{ is contained in no }T\in\mathcal T.
+    \end{cases}$$
+    The intersection bound gives at most one choice of $T$ in the first two lines.
+    At a common singleton the two prescriptions agree because both give $a$.
+    In all cases $S(h(U))=U$.
+
+    If $U$ is contained in a member of $\mathcal T$, deleting endpoints gives successors by the sum rule.
+    In the last case every label on a subset of $U$ is a successor of $\id_U$ by leastness.
+    Thus, the labels preserve order.
+
+    Suppose $i\in I$ and $h(U)x\not\models r_i$.
+    There is a $v\ge h(U)$ in $\mathcal W_i$.
+    Since $S(v)\subseteq U$, some $T\in\mathcal T_i$ is contained in $U$.
+    The set $T$ itself is now a witness, since $h(T)=v_T\in\mathcal W_i$.
+    This proves the required assertion at all old points.
+    At a new least point labelled by $x$ every $i\in I$ has a witness because $\mathcal T_i$ is nonempty.
+    As in Theorem~\ref{thm:parts}, give each old point the letters true at $h(U)x$ and use one additional endpoint for the new least point.
+    The verification of $J$ and of the remaining implications is unchanged.
+\end{proof}
+
+\begin{example}\label{ex:triangle}
+    Partition $\Omega$ into three nonempty parts $E_1,E_2,E_3$.
+    For each pair $i<j$ use
+    $$xp_{ij}:=[E_i\cup E_j],\qquad xq_{ij}:=[E_i]\vee[E_j],\qquad xr_{ij}:=xp_{ij}\to xq_{ij}.$$
+    Let $J=\top$ and $xb=\bot$.
+    A witness for the pair must have rows of both colors $i,j$ and no other color.
+    Thus, any $E$ admitting all three witnesses has one connected component in \eqref{eq:parts}, and $A(\id_E)=\varnothing$.
+    Indeed, a row retained for all three witnesses would have to belong to all three unions $E_i\cup E_j$.
+    Their intersection is empty.
+
+    Choose one row from each part for $E$.
+    The three minimal supports are just the three pairs.
+    Theorem~\ref{thm:overlap} applies.
+    This example shows that a common row can be dispensed with even when no partition separates the witnesses.
+\end{example}
+
+\subsection{What to do on a larger intersection}\label{sec:larger}
+
+We can sometimes dispense with the bound on $|T\cap T'|$.
+It suffices to check the ordinary premises at certain intersections of Boolean rows.
+No unifiers for the intersections are needed.
+
+Call $U$ \textit{shared} if it is a nonempty subset of two distinct members of $\mathcal T$.
+For such a $U$ let
+$$R(U):=\{t\in P\mid ax\models t\text{ for every }a\in U\}.$$
+A local check of $J$ at $U$ means that for each conjunct $G\to H$ of $J$, truth of $G$ implies truth of $H$ when $t$ is true iff $t\in R(U)$ and $[F]$ is true iff $S(ax)\subseteq F$ for every $a\in U$.
+
+\begin{proposition}\label{prop:shared}
+    In Theorem~\ref{thm:overlap} replace the bound on intersections by the following two assumptions.
+    \begin{enumerate}
+        \item
+        No member of $\mathcal T$ properly contains another.
+        \item
+        The local check of $J$ succeeds at every shared $U$ with $|U|\ge2$.
+    \end{enumerate}
+    The conclusion is unchanged.
+\end{proposition}
+
+\begin{proof}
+    On sets that are not shared use the labels of Theorem~\ref{thm:overlap} and assign the letters true at $h(U)x$.
+    On shared sets assign the letters in $R(U)$.
+    By (1) all chosen witnesses keep their original labels.
+
+    Every nonempty subset of a shared set is shared, and $R(U)\subseteq R(V)$ for $\varnothing\ne V\subseteq U$.
+    For a set $U$ that is not shared, $S(h(U))=U$, so every letter true at $h(U)x$ is true at $ax$ for each $a\in U$.
+    This proves persistence also in passing to a shared subset.
+    The valuations at the endpoints are unchanged.
+    Thus, $J$ holds by the original argument off the shared sets and by (2) and the endpoint valuations on them.
+
+    For $i\in I$ every $ax$ with $a\in E$ satisfies $r_i$.
+    Otherwise, since $a$ is constant, it would itself witness the failure of $p_i\to q_i$, and $\{a\}$ would be a minimal support.
+    Hence, $r_i\in R(U)$ for every shared $U$.
+    For $i\notin I$, either $r_i$ holds throughout or $p_i$ does, and $q_i\to r_i$ is preserved under intersections of rows.
+    At the remaining points the original witnesses are still available.
+    This completes the construction.
+\end{proof}
+
+\begin{example}\label{ex:conflict}
+    We show why the check on a two-element intersection matters.
+    Use parameters $t,u,v$ and let
+    $$a=110,\qquad b'=101,\qquad c=000,\qquad d=111$$
+    in that order of the parameters.
+    Let $T_1:=\{a,b',c\}$ and $T_2:=\{a,b',d\}$.
+    Use the ordinary premises
+    $$(p_1\wedge p_2)\to(u\vee v),\qquad (p_1\vee p_2\vee r_1\vee r_2)\to b.$$
+    Let $x$ fix $u,v$ and define
+    \begin{align*}
+        xp_1&:=[T_1]\wedge(t\to(u\vee v)),&
+        xp_2&:=[T_2]\wedge t,\\
+        xq_i&:=\bigvee_{s\in T_i}[\Omega\setminus\{s\}],&
+        xr_i&:=xp_i\to xq_i.
+    \end{align*}
+    Let $xb:=x(p_1\vee p_2\vee r_1\vee r_2)$.
+    The first ordinary premise follows by modus ponens, and all other premises hold by definition.
+
+    Every witness for $i$ has support exactly $T_i$.
+    To see that witnesses exist, use $\M_{T_i}$ and give the endpoints the indicated parameter rows.
+    On $\M_{T_1}$ make all parameters false at nonsingletons.
+    Then $t\to(u\vee v)$ holds throughout.
+    On $\M_{T_2}$ make $t$ true throughout and $u,v$ false at nonsingletons.
+    In either case the root satisfies $xp_i$ and falsifies $xq_i$.
+    Coding the parameter valuations gives the desired witnesses.
+    Thus, $xr_i\notin L$ for both $i$.
+    Also, $xp_i\notin L$ since $T_i\ne\Omega$, so $xb\notin L$ by the disjunction property.
+
+    If we use $T_1$ and $T_2$ themselves as witness sets, then $\{a,b'\}$ must satisfy both $p_1$ and $p_2$ by persistence.
+    It cannot satisfy $u$ since $u$ fails at $b'$, or $v$ since $v$ fails at $a$.
+    Thus, the first ordinary premise fails there.
+
+    To separate the two uses of $a$, give it a second copy $a'$.
+    Let $W_1:=\{a,b',c\}$ and $W_2:=\{a',b',d\}$.
+    Use these five endpoints, giving $a'$ the parameter row of $a$.
+    Make $u,v$ true just at the singletons specified by their rows.
+    Make $p_i$ true on the nonempty subsets of $W_i$ and also at both copies of $a$.
+    Make $q_i,r_i$ true exactly on sets not containing $W_i$.
+    Finally, make $b$ true where $p_1\vee p_2\vee r_1\vee r_2$ holds.
+    Now $p_1$ and $p_2$ hold together only at the singletons of $a,a',b'$, and each satisfies $u\vee v$.
+    Each set falsifying $r_i$ contains $W_i$ as a witness.
+    The root falsifies $b$, and the values of all the output letters at the five endpoints are the corresponding values under $x$.
+\end{example}
+
+\section{Returning to the original premises}\label{sec:application}
+
+We apply the preceding results to the particular $\Pi$ in \cite[Sections~3--5]{one}.
+The four letters $p,q,r,b$ of that translation are distinct from the letters in the original list.
+Use $a$ for the old conclusion and $J$ for the ordinary premises of the old list.
+
+There are colors $0,1,\ldots,m$.
+Let $C_0$ say that only color $0$ occurs, $K_i$ that only colors in $\{0,i\}$ occur, $O$ that color $0$ is absent or occurs alone, and $M$ that some color is missing.
+Let $t^\circ:=C_0\to t$.
+The premises $\Pi$ require $J$ under $C_0$, require under each $K_i$ that
+$$p\leftrightarrow(O\vee p_i^\circ),\qquad q\leftrightarrow(O\vee q_i^\circ),\qquad r\leftrightarrow(O\vee r_i^\circ),$$
+and include $(M\vee a^\circ)\to b$.
+All color tests are evaluated using the original Boolean descriptions.
+
+\begin{corollary}\label{cor:return}
+    Suppose $z\models\Pi\wedge((p\to q)\to r)$ and $z\not\models b$.
+    Let $x$ be the restriction of $z$ to color $0$, keeping only the old letters.
+    Form the groups of Section~\ref{sec:ordered} for $x$, and let $k$ be their number.
+    If $k\le3$ or the groups are linearly ordered by entailment in $L$ after applying $x$, then there is a tuple $y$ with
+    $$y\models\Pi\wedge((p\to q)\to r),\qquad y\not\models b,$$
+    whose entries are finite disjunctions of double negations in at most $\lceil\log_2(m+k+1)\rceil$ parameters.
+    If the process in Section~\ref{sec:remaining} ends with at most three classes, the conclusion holds with at most $\lceil\log_2(m+|I|+1)\rceil$ parameters.
+    Without a specified bound on parameters, the same conclusion holds under the hypotheses of Theorem~\ref{thm:parts}, Theorem~\ref{thm:overlap} or Proposition~\ref{prop:shared}.
+\end{corollary}
+
+\begin{proof}
+    Since $z\not\models b$, all colors occur.
+    By the reverse implication of \cite[Theorem~3.1]{one},
+    $$x\models J\wedge\bigwedge_{i=1}^m((p_i\to q_i)\to r_i),\qquad x\not\models a.$$
+    Since $J$ from the translation has no endpoint tests, Proposition~\ref{prop:ordered} and Theorem~\ref{thm:incomp} give the first bound on the number of old endpoints.
+    For the second bound use Theorem~\ref{thm:remove} and Corollary~\ref{cor:stop-three}.
+    In the other cases apply the indicated result of Section~\ref{sec:several}.
+    In each case we obtain a model on $\M_D$ satisfying the old premises and falsifying $a$ at its root.
+
+    Give the members of $D$ color $0$ and add an endpoint $d_i$ of color $i$ for each $1\le i\le m$.
+    Choose the color letters at each singleton to give its specified color and make them false elsewhere.
+    Keep the old valuation on nonempty subsets of $D$ and make the old letters false elsewhere.
+    On the enlarged frame give $p,q,r,b$ the truth sets of the following formulas, respectively.
+    \begin{align*}
+        P&:=O\vee\bigvee_{i=1}^m(K_i\wedge p_i^\circ),&
+        Q&:=O\vee\bigvee_{i=1}^m(K_i\wedge q_i^\circ),\\
+        R&:=\bigwedge_{i=1}^m(K_i\to(O\vee r_i^\circ)),&
+        B'&:=M\vee a^\circ.
+    \end{align*}
+    These truth sets are persistent.
+    Under $K_i$ each $K_j$ for $j\ne i$ implies $C_0$ and hence $O$.
+    Therefore, the three equivalences hold, and the remaining premises hold by construction.
+    The enlarged root falsifies $b$ because all colors occur and $D$ falsifies $a$.
+
+    If $U$ falsifies $r$, some subset of $U$ satisfies $K_i$ and falsifies $O\vee r_i^\circ$ for an $i$.
+    This subset is $V\cup\{d_i\}$ with $\varnothing\ne V\subseteq D$ and $V\not\models r_i$.
+    Choose a nonempty $V'\subseteq V$ satisfying $p_i$ and falsifying $q_i$.
+    Then $V'\cup\{d_i\}$ satisfies $p$ and falsifies $q$.
+    This proves the additional implication on the enlarged frame.
+    The coding in Section~\ref{sec:prelim} gives $y$, using at most $\lceil\log_2(m+|D|)\rceil$ parameters.
+\end{proof}
+
+In particular, a failure of the proposed choice for the translated premises requires at least four groups at the old root, including two incomparable groups.
+There is also a restriction on how their witnesses can occur together.
+For every eligible $E$, at least one part of the finest partition in \eqref{eq:parts} must have $A(u_j)=\varnothing$, and the hypotheses of Proposition~\ref{prop:shared} cannot all hold.
+One remaining difficulty occurs when two chosen witnesses prescribe different truth values on a common set of two or more rows.
+The present argument does not decide whether the witnesses can always be chosen to avoid such a conflict.
+
+\section{Which implications need witnesses?}\label{sec:signs}
+
+We now apply the construction to a formula before the introduction of names for its subformulas.
+Only one of the two directions in the definition of a name requires a witness.
+We can omit this direction when we only have to preserve truth of the subformula.
+
+An occurrence of a subformula of $A$ is \textit{positive} if the path to it from $A$ enters the antecedent of an implication an even number of times.
+Otherwise it is \textit{negative}.
+Let $\mathcal I^+(A)$ be the set of distinct implications having a positive occurrence in $A$.
+An implication with occurrences of both signs is included once.
+For any substitution $\sigma$ let
+$$I^+_\sigma(A):=\{D\to E\in\mathcal I^+(A)\mid \sigma D\notin L,\ \sigma(D\to E)\notin L\}.$$
+Let $k$ be the number of equivalence classes in $L$ of the formulas $\sigma H$ for $H\in I^+_\sigma(A)$.
+
+\begin{theorem}\label{thm:signs}
+    Suppose $\sigma A\notin L$.
+    If $k\le3$ or the formulas $\sigma H$ for $H\in I^+_\sigma(A)$ are linearly ordered by entailment in $L$, then $A$ fails at the root of a Medvedev frame with at most $k+1$ endpoints.
+    For the full list $\Pi$ obtained from $A$ in \cite{one}, there is a tuple $y$ satisfying the conclusion of Corollary~\ref{cor:return} with at most $\lceil\log_2(m+k+1)\rceil$ parameters, where $m$ counts the original indices of the translation.
+\end{theorem}
+
+\begin{proof}
+    Name each subformula $H$ by $a_H$, using $a_t=t$ for letters.
+    The tuple $x$ sending $a_H$ to $\sigma H$ falsifies $a_A$.
+    For $\bot,\wedge,\vee$ keep both directions of the definition of each name.
+    For each $H=D\to E$ keep the ordinary premise
+    $$(a_H\wedge a_D)\to a_E.$$
+    Only for $H\in\mathcal I^+(A)$ do we also impose $(a_D\to a_E)\to a_H$.
+    All these premises hold at $x$.
+    The indices in $I$ of Section~\ref{sec:several} now correspond exactly to $I^+_\sigma(A)$.
+    Their groups correspond to the $k$ equivalence classes just defined.
+    Apply Proposition~\ref{prop:ordered} or Theorem~\ref{thm:incomp} with conclusion $a_A$.
+
+    In the resulting model we claim, at every point $U$, that
+    \begin{align*}
+        U\models H&\ \Longrightarrow\ U\models a_H &&\text{if }H\text{ occurs positively},\\
+        U\models a_H&\ \Longrightarrow\ U\models H &&\text{if }H\text{ occurs negatively}.
+    \end{align*}
+    Prove both assertions together by induction on $H$.
+    They hold for letters and $\bot$ by the choice of names and the premise for $\bot$.
+    The truth clauses and the defining equivalences give the steps for $\wedge,\vee$, which preserve signs.
+
+    Let $H=D\to E$ occur positively and suppose $U\models H$.
+    For each nonempty $V\subseteq U$ we have
+    $$V\models a_D\ \Longrightarrow\ V\models D\ \Longrightarrow\ V\models E\ \Longrightarrow\ V\models a_E.$$
+    The outer implications use the induction hypotheses for the negative occurrence of $D$ and the positive occurrence of $E$.
+    Thus, $U\models a_D\to a_E$, and the additional premise gives $U\models a_H$.
+
+    Let $H$ occur negatively and suppose $U\models a_H$.
+    At each nonempty $V\subseteq U$ the ordinary premise and persistence of $a_H$ give the middle step in
+    $$V\models D\ \Longrightarrow\ V\models a_D\ \Longrightarrow\ V\models a_E\ \Longrightarrow\ V\models E.$$
+    The outer steps use the induction hypotheses with the signs reversed.
+    Hence, $U\models H$.
+    Since $A$ occurs positively in itself, failure of $a_A$ at the root gives failure of $A$ there.
+
+    To recover the full list of premises, leave the original letters unchanged and give every auxiliary name $a_H$ the truth set of $H$ in this model.
+    This restores both directions at each implication and keeps $a_A$ false at the root.
+    The addition of the $m$ endpoints and the coding in the proof of Corollary~\ref{cor:return} now give $y$ for the original $\Pi$.
+\end{proof}
+
+\begin{corollary}\label{cor:positive}
+    If $|\mathcal I^+(A)|\le4$, then $A\in L$ iff $A\in\ML$.
+    There is no restriction on the number of implications that occur only negatively.
+\end{corollary}
+
+\begin{proof}
+    Since $L\subseteq\ML$, suppose $A\notin L$.
+    We argue by induction on $A$.
+    A letter or $\bot$ fails on a one-point frame.
+    For a conjunction use a failing conjunct.
+    For a disjunction both disjuncts lie outside $L$ and hence outside $\ML$ by induction.
+    The disjunction property of $\ML$ gives the conclusion.
+
+    Let $A=B\to C$.
+    By structural completeness choose $\sigma$ with $\sigma B\in L$ and $\sigma C\notin L$.
+    Then $\sigma A\notin L$, but $A\notin I^+_\sigma(A)$ because $\sigma B\in L$.
+    Thus, at most three members remain and Theorem~\ref{thm:signs} applies.
+\end{proof}
+
+If $\ML\setminus L$ is nonempty, a shortest member must be an implication $B\to C$ by the first paragraph of the preceding proof.
+For every substitution $\sigma$ making $B$ a theorem and leaving $C$ outside $L$, the images of the \textit{proper} positive implication subformulas in $I^+_\sigma(B\to C)$ must fall into at least four equivalence classes, including two incomparable classes.
+There is a further restriction on these images.
+
+\begin{corollary}\label{cor:residual}
+    Suppose $A\in\ML$ and $\sigma A\notin L$.
+    There are a successor $\tau$ of $\sigma$ and a subset $\mathcal K$ of $I^+_\sigma(A)$ for which
+    \begin{align*}
+        \tau&\models\left(\bigvee_{D\to E\in\mathcal K} D\right)\to\bigvee_{H\in\mathcal K}H,\\
+        \tau&\not\models\bigvee_{H\in\mathcal K}H.
+    \end{align*}
+    The formulas $\tau H$ for $H\in\mathcal K$ represent at least four equivalence classes in $L$.
+    None of them is implied by all the others in $L$.
+\end{corollary}
+
+\begin{proof}
+    Apply Theorem~\ref{thm:remove} and Corollary~\ref{cor:stop-three} to the named list in the proof of Theorem~\ref{thm:signs}.
+    A finite model from that theorem would falsify $A$ by the same induction on occurrences, contrary to $A\in\ML$.
+    Let $u=\nu x$ and $K$ be the final point and index set.
+    Choose $\tau:=\nu\sigma$ and let $\mathcal K$ consist of the implications indexed by $K$.
+    Since $u a_D=\nu\sigma D$ for each name, the assertions of Theorem~\ref{thm:remove} give the stated conditions.
+\end{proof}
+
+The point $\tau$ need not falsify $A$.
+If a finite model supplies the remaining witnesses, adjoining the earlier points recovers the failure at the original root.
+We have not proved that such a model always exists.
+
+\section{A lower bound starting with four groups}\label{sec:bound}
+
+In Section~\ref{sec:several} we used at most $k+1$ endpoints for $k\le3$ groups.
+Already for four groups five endpoints can be too few.
+The reason is that two disjoint witness sets may each need a strictly decreasing chain of three nonempty sets.
+The same two implications can require both chains.
+
+Fix $d\ge1$.
+Use $d+2$ levels of indices.
+At level $s$ for $1\le s\le d$ use the two indices $(s,0),(s,1)$.
+At levels $d+1$ and $d+2$ use just one index each, denoted by $g$ and $h$, respectively.
+There are $m:=2d+2$ indices.
+Use distinct letters $p_i,q_i,r_i$ for each index and a further letter $b$.
+
+Let $J_d$ be the conjunction of the following ordinary premises.
+\begin{enumerate}
+    \item
+    Include $\bigl(\bigvee_i(p_i\vee r_i)\bigr)\to b$.
+    \item
+    At each of the first $d$ levels include $(p_{s,0}\wedge p_{s,1})\to\bot$.
+    \item
+    Whenever $j$ is one level after $i$, include $(p_j\vee r_j)\to q_i$.
+\end{enumerate}
+Here $p_{s,e}$ denotes $p_{(s,e)}$.
+Let
+$$F_d:=\left(J_d\wedge\bigwedge_i\bigl((p_i\to q_i)\to r_i\bigr)\right)\to b.$$
+
+\begin{theorem}\label{thm:lower}
+    The least number of endpoints in a Medvedev countermodel to $F_d$ is $3\cdot2^d$.
+    In the model attaining this bound all $m$ indices are needed at the root and the $m$ implications $p_i\to q_i$ have distinct truth sets.
+\end{theorem}
+
+\begin{proof}
+    Restrict any countermodel to a point satisfying the premises and falsifying $b$.
+    At its root all $p_i,r_i$ fail.
+    For each of the first two indices, there is a witness satisfying $p_i$ and falsifying $q_i$.
+    These witnesses are disjoint as sets of endpoints.
+    Otherwise a singleton in their intersection would satisfy both incompatible letters.
+
+    If $U$ is a witness for $i$, then $U$ falsifies $q_i$.
+    By (3) it falsifies $p_j$ and $r_j$ for every index $j$ at the next level.
+    Hence, for each such $j$ there is a witness properly contained in $U$.
+    When there are two, they are disjoint by (2).
+    Induction gives $2^d$ pairwise disjoint witnesses at level $d$.
+    Each contains a proper witness for $g$, which in turn contains a proper witness for $h$.
+    Thus, each contains at least three endpoints.
+
+    For the reverse inequality let $D:=\{0,1\}^d\times\{1,2,3\}$.
+    For a binary string $s$ of length at most $d$, let $D_s$ be the endpoints whose first entry begins with $s$.
+    To each index $i$ assign a family $\mathcal B_i$ of nonempty subsets of $D$ as follows.
+    \begin{itemize}
+        \item
+        For $i=(l,e)$ use all $D_s$ for strings $s$ of length $l$ ending in $e$.
+        \item
+        For $g$ use all two-element subsets of $D$, and for $h$ use all singletons.
+    \end{itemize}
+    Define a persistent valuation by
+    \begin{align*}
+        U\models p_i&\iff\exists W\in\mathcal B_i\,(U\subseteq W),\\
+        U\models q_i\iff U\models r_i&\iff\neg\exists W\in\mathcal B_i\,(W\subseteq U).
+    \end{align*}
+    Give $b$ the truth set of $\bigvee_i(p_i\vee r_i)$.
+    All members of $\mathcal B_i$ have the same size, so the witnesses for $i$ are precisely these members.
+    Consequently, $U\models p_i\to q_i$ iff $U\models r_i$.
+
+    The two families at each of the first $d$ levels have disjoint unions, giving (2).
+    For (3), if $U$ contains a member of $\mathcal B_i$, then it contains a member of $\mathcal B_j$ for each index $j$ at the next level.
+    It is also larger than every member of $\mathcal B_j$.
+    Hence, $U$ falsifies both $p_j$ and $r_j$.
+    Clause (1) holds by definition, and all $p_i,r_i$ fail at $D$.
+    Finally, the sets minimal under inclusion among those falsifying $p_i\to q_i$ are exactly the members of $\mathcal B_i$.
+    The families are distinct, so the truth sets are distinct.
+\end{proof}
+
+For $d=1$ the two triples $D_0,D_1$ are disjoint.
+Each needs its own pair and singleton, although the indices $g,h$ are the same on both sides.
+Theorem~\ref{thm:lower} gives six endpoints for four groups.
+In the tuple coding this model, distinct truth sets give inequivalent implications by applying the coding equivalence to their biconditional.
+
+\begin{corollary}\label{cor:parameters}
+    Apply the color construction of Section~\ref{sec:application} directly to $J_d$ and the $m$ additional premises of $F_d$, renaming the old conclusion $a$.
+    Among tuples all of whose entries are finite disjunctions of double negations, the least number of parameters needed to satisfy the resulting $\Pi$ and $(p\to q)\to r$ while falsifying the new $b$ is
+    $$\left\lceil\log_2\bigl(m+3\cdot2^d\bigr)\right\rceil.$$
+\end{corollary}
+
+\begin{proof}
+    The construction of Section~\ref{sec:application} adds $m$ endpoints to the model of Theorem~\ref{thm:lower}, giving the upper bound.
+
+    Conversely, let such a tuple use $t$ parameters.
+    On the Medvedev frame whose endpoints are the $2^t$ Boolean assignments to the parameters, interpret each disjunct $NNG$ by the sets of assignments on which $G$ is everywhere classically true.
+    This gives a valuation of the output letters by taking unions for disjunctions.
+    Its coding in Section~\ref{sec:prelim} gives back the original tuple up to equivalence.
+    Indeed, use the complete conjunctions of literals for the $\chi_d$.
+    For each $NNG$ with nonempty classical truth set $T$, the disjunct coding $T$ is equivalent to $NNG$, and the terms for subsets of $T$ imply it.
+    A disjunct with empty truth set is equivalent to $\bot$.
+
+    All $m+1$ colors must occur since the new $b$ fails.
+    Let $D_0$ now denote the endpoints of color $0$.
+    On $\M_{D_0}$ the old $J_d$ holds and $a$ fails at the root.
+    If a nonempty $U\subseteq D_0$ falsifies $r_i$, add one endpoint of color $i$.
+    The resulting set satisfies $K_i$ and falsifies $O$ and $r_i^\circ$, so it falsifies $r$.
+    A subset witnessing $p$ and falsifying $q$ must retain both colors, since $O$ would imply $q$ under $K_i$.
+    Deleting the added endpoint from this witness gives a nonempty subset of $U$ satisfying $p_i$ and falsifying $q_i$.
+    Thus, all old additional premises hold.
+    By Theorem~\ref{thm:lower}, $2^t\ge |D_0|+m\ge3\cdot2^d+m$.
+\end{proof}
+
+The lower bound concerns the size of a particular kind of substitution.
+Every member of this family admits such a substitution.
+The example therefore limits a proposed uniform bound and leaves the general existence question open.
+
+\begin{thebibliography}{9}
+    \bibitem{one}
+    \textit{One Additional Implication Suffices}.
+    Companion note, \texttt{Friedman-41-One-Implication.tex}.
+    \bibitem{finite}
+    \textit{Finite Models and Substitutional Implication}.
+    Companion note, \texttt{Friedman-41-Finite-Sentences.tex}.
+    \bibitem{rows}
+    \textit{Two Boolean Assignments Suffice}.
+    Companion note, \texttt{Friedman-41-Two-Rows.tex}.
+    \bibitem{harrop}
+    \textit{Choosing Witnesses by Harrop Formulas}.
+    Companion note, \texttt{Friedman-41-Harrop-Witnesses.tex}.
+\end{thebibliography}
+\end{document}

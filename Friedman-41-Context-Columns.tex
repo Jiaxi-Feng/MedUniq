@@ -1,0 +1,477 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=28mm]{geometry}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[enumerate]{label=(\arabic*),leftmargin=*,itemsep=.3em,topsep=.4em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\M}{\mathfrak M}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\typ}{\operatorname{tp}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\T}{\mathcal T}
+\title{Combining Finite Representations of Substitutions}
+\author{Working notes}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+    Fix a finite list of formulas and consider the truth values they take at the successors of a substitution.
+    Suppose no finite Medvedev model gives exactly these lists of values.
+    We obtain a formula with two unifiers having no common more general unifier.
+    Applying the two unifiers separately gives records that admit finite representations.
+    A two-endpoint example shows why the condition on the unifiers alone is insufficient.
+\end{abstract}
+
+\section{Introduction}
+
+Suppose we have two finite models and want to put them on disjoint sets of endpoints of a single Medvedev frame.
+We know the values of the letters on subsets of either set of endpoints.
+What values should we give them on a subset meeting both sets?
+
+There is a largest choice consistent with persistence.
+Give a letter the value true on a mixed subset just in case it is true on each of the two parts.
+Even with this convention, a formula true on both parts can fail on their union.
+For instance, one part may satisfy just the first of two letters and the other just the second.
+Their disjunction holds on each part and fails on the union.
+
+To use this construction we keep track of what happens to a formula when we combine a given substitution with any second substitution.
+There are only finitely many different records for a fixed finite list of formulas.
+The main point is that we can put two representations together while preserving all these records, including those at the mixed subsets.
+
+We obtain two necessary conditions for a failure of representation.
+First, for a maximal record having no finite representation, combining it with itself must change the record.
+Second, this change supplies a formula and two of its unifiers with no common more general unifier.
+Each of the two substitutions obtained by applying these unifiers separately has a record admitting a finite representation.
+
+Section~\ref{sec:prelim} gives the construction on substitutions.
+In Section~\ref{sec:records} we describe the finite records and their representations.
+Section~\ref{sec:obstruction} proves the first condition.
+Section~\ref{sec:unifiers} proves the second and gives a two-endpoint example.
+
+\section{Preliminaries}\label{sec:prelim}
+
+We first recall the order on substitutions and show how to combine two of them so that a letter is true exactly when it is true at both.
+
+Let $L$ be an intermediate logic closed under uniform substitution, structurally complete, and having the disjunction property.
+Use $\bot,\wedge,\vee,\to$ and let $NA:=A\to\bot$ and $\top:=N\bot$.
+For all formulas $A,B$,
+\begin{align*}
+    A\vee B\in L&\iff A\in L\text{ or }B\in L,\\
+    A\to B\in L&\iff\forall\mu\,(\mu A\in L\Rightarrow\mu B\in L),
+\end{align*}
+where $\mu$ ranges over substitutions.
+
+For a finite nonempty set $P$ of letters let $\T(P)$ be the set of \textit{tuples} $x$ assigning a formula $xp$ to each $p\in P$.
+The letters in the entries of $x$ are its \textit{parameters}.
+Identify formulas equivalent in $L$.
+Let $x\le y$ iff $y=\mu x$ for a substitution $\mu$, applied after $x$.
+Let $x\sim y$ iff $x\le y\le x$.
+Under the valuation $x\models p$ iff $xp\in L$, induction using the two equivalences above gives
+$$x\models A\iff xA\in L$$
+for every formula $A$ over $P$.
+In particular, changing a tuple up to $\sim$ preserves truth.
+
+For a nonempty finite set $X$, the \textit{Medvedev frame} $\M_X$ consists of the nonempty subsets of $X$, ordered by reverse inclusion.
+Its least point is $X$.
+The logic $\ML$ consists of the formulas valid on all these frames under persistent valuations.
+For a finite list $\Delta$ and a point $v$ in any intuitionistic model let
+$$\typ_\Delta(v):=\{A\in\Delta\mid v\models A\},\qquad \V_\Delta(v):=\{\typ_\Delta(w)\mid w\ge v\}.$$
+Call $\V_\Delta(v)$ \textit{realizable} if it is exactly the set of types in some model on an $\M_X$.
+
+\subsection{Restricting a substitution}
+
+We shall separate two parts of a substitution by a double negation.
+The following observations explain why ordinary Boolean assignments suffice for this purpose.
+
+We have $NA\in L$ iff $A$ is classically unsatisfiable.
+Indeed, a satisfying assignment gives a substitution of constants making $A$ a theorem and $\bot$ a nontheorem.
+In the absence of a satisfying assignment no substitution makes $A$ a theorem, since $L$ is contained in classical logic.
+Consequently, $NNA\in L$ iff $A$ is classically valid.
+Classically equivalent negations are equivalent in $L$, by applying the implication clause to all their substitutions.
+
+Let $K$ be a classically satisfiable double negation and choose a satisfying Boolean assignment $c$.
+For any letter $p$ let $\lambda p:=K\to p$ if $c(p)=1$ and $\lambda p:=K\wedge p$ otherwise.
+On Boolean assignments $\lambda$ fixes those satisfying $K$ and sends the others to $c$.
+Thus,
+$$\lambda K\in L,\qquad \IPC\vdash K\to(\lambda A\leftrightarrow A)$$
+for every $A$, the latter by induction.
+In particular, if $\mu K\in L$, then $\mu\lambda A=\mu A$.
+We may use the same argument with a negation since it is equivalent to its double negation.
+This is the restriction construction of \cite[Section~2]{rows}.
+
+\subsection{The largest persistent choice}
+
+Let $x,y\in\T(P)$.
+Rename their parameters apart and choose a fresh letter $s$.
+Define the tuple $x\times y$ by
+$$(x\times y)p:=(NNs\to xp)\wedge(Ns\to yp).$$
+Renamings and the choice of $s$ affect the tuple only up to $\sim$.
+We allow an omitted part, denoted by $*$, with $x\times *=*\times x=x$.
+Both parts cannot be omitted.
+
+\begin{lemma}\label{lem:product}
+    The following assertions hold for $x,y\in\T(P)$.
+    \begin{enumerate}
+        \item
+        $x\times y\models p$ iff $x\models p$ and $y\models p$.
+        \item
+        Up to $\sim$, the successors of $x\times y$ are precisely
+        $$x',\quad y',\quad x'\times y'\qquad(x'\ge x,\ y'\ge y).$$
+        \item
+        The operation $\times$ is commutative and associative up to $\sim$.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    For (1), if both entries are theorems, so is $(x\times y)p$.
+    Conversely, substitute $\top$ and $\bot$ in turn for $s$.
+
+    For (2), we can substitute independently in the two parts and omit either part by fixing $s$.
+    Conversely, consider $w:=\mu(x\times y)$ and let $K:=NN\mu s$.
+    If $K$ is classically valid or classically unsatisfiable, only the first or only the second part remains.
+    Otherwise use the preceding restriction construction for $K,NK$, obtaining $\lambda_1,\lambda_2$.
+    Let $x':=\lambda_1\mu x$ and $y':=\lambda_2\mu y$.
+    Since $K$ implies $\lambda_1 A\leftrightarrow A$ and $NK$ implies $\lambda_2 A\leftrightarrow A$, we have
+    $$wp=(K\to x'p)\wedge(NK\to y'p).$$
+    Thus, $w$ is a successor of $x'\times y'$ by undoing the renamings and substituting $\mu s$ for the selector.
+
+    To obtain the converse, take separately renamed copies $\lambda'_1,\lambda'_2$ of the values of $\lambda_1,\lambda_2$ and choose a fresh letter $t$.
+    On the letters occurring in $K,\mu x,\mu y$ define
+    $$\nu p:=(NNt\wedge\lambda'_1p)\vee(Nt\wedge\lambda'_2p).$$
+    Classically $\nu K$ is equivalent to $NNt$, since $\lambda_1 K,\lambda_2 NK\in L$.
+    Both $\nu K$ and $NNt$ are negations, so they are equivalent in $L$.
+    Under $NNt$ the substitution $\nu$ agrees with $\lambda'_1$, and under $Nt$ it agrees with $\lambda'_2$.
+    Applying $\nu$ to $wp=(K\to\mu xp)\wedge(NK\to\mu yp)$ therefore gives the entries of $x'\times y'$ up to renaming.
+
+    For (3), use $A\to(B\to C)\leftrightarrow((A\wedge B)\to C)$ and distribution of implication over conjunction in its consequent.
+    Either association of three factors has entries of the form $\bigwedge_{i=1}^3(K_i\to x_ip)$, where the $K_i$ are equivalent to double negations on fresh letters partitioning the Boolean assignments into three nonempty sets.
+    Any two such partitions of the same size are obtained from one another by substitutions up to equivalence in $L$.
+    Indeed, choose a Boolean assignment in each part of the first partition and send each part of the second to the corresponding assignment of the first.
+    Such a map is given on each letter by a Boolean formula.
+    The substituted selectors are classically equivalent negations and hence equivalent in $L$.
+    Interchanging two parts works in the same way.
+\end{proof}
+
+\section{Finite records}\label{sec:records}
+
+We shall record the truth of the formulas in a list $\Phi$ at $x\times d$ for every $d$.
+The entry for $d=*$ will give their values at $x$ itself.
+Throughout, $\Phi$ is a finite set of formulas over $P$, closed under subformulas and containing $P$.
+
+For $x\in\T(P)$ define its \textit{column} by
+$$c(x)(d):=\typ_\Phi(x\times d)\qquad(d\in\T(P)\cup\{*\}).$$
+Order the columns by inclusion at each $d$.
+By Lemma~\ref{lem:product}(2), $x\le y$ implies $c(x)\le c(y)$.
+We first show how to read an entry in a column by a formula at $x$.
+
+\begin{lemma}\label{lem:read}
+    For every formula $A$ over $P$ and every $d$ there is a formula $A^d$ over $P$ such that
+    $$x\times d\models A\iff x\models A^d.$$
+    For fixed $A$ only finitely many formulas $A^d$ are needed.
+\end{lemma}
+
+\begin{proof}
+    Let $A^*:=A$ for the omitted part.
+    For $d\ne *$ let $p^d:=p$ if $d\models p$ and $p^d:=\bot$ otherwise.
+    This is the letter clause of Lemma~\ref{lem:product}.
+    Keep $\bot$ and commute with $\wedge,\vee$.
+    For implication let $\varepsilon_d$ be $\top$ if $d\models B\to C$ and $\bot$ otherwise, and define
+    $$(B\to C)^d:=(B\to C)\wedge\varepsilon_d\wedge\bigwedge_{e\ge d}(B^e\to C^e).$$
+    By induction we need only finitely many distinct conjuncts in the last conjunction.
+    Use each once in a fixed order.
+    The first conjunct tests the successors of $x$ alone, the second those of $d$ alone.
+    By induction the last conjunction tests all $y\times e$ with $y\ge x$ and $e\ge d$.
+    These exhaust the successors by Lemma~\ref{lem:product}(2).
+    The same induction proves the finiteness assertion, as there are only finitely many subsets of the possible conjuncts.
+\end{proof}
+
+It follows that only finitely many columns occur.
+Moreover, we can multiply columns by defining $c(x)c(y):=c(x\times y)$.
+Indeed, if $c(x)\le c(x')$, then for every $d$,
+$$c(x\times y)(d)=c(x)(y\times d)\subseteq c(x')(y\times d)=c(x'\times y)(d).$$
+Commutativity gives the same assertion for the other factor.
+Hence, multiplication is well defined and increasing in each argument.
+We have $ab\le a,b$ since either part can be omitted.
+
+\subsection{What a finite representation must preserve}
+
+We want to replace tuples by points of a finite frame.
+When an implication fails at a tuple, the new model must contain an appropriate witness.
+The following definition, as in \cite[Section~5]{coordinates}, permits a different representative of the same column at that witness.
+
+\begin{definition}\label{def:representation}
+    A \textit{representation} of a column $a$ consists of a nonempty finite set $X$ and tuples $x_I\in\T(P)$ for $\varnothing\ne I\subseteq X$ satisfying
+    \begin{enumerate}
+        \item
+        $c(x_X)=a$.
+        \item
+        If $\varnothing\ne J\subseteq I\subseteq X$, then $c(x_I)\le c(x_J)$.
+        \item
+        For every $v\ge x_I$ there is a nonempty $J\subseteq I$ with $c(x_J)=c(v)$.
+    \end{enumerate}
+    Call $a$ \textit{representable} if it has such a representation.
+\end{definition}
+
+For example, a constant tuple has only itself as a successor.
+Its column is represented with $|X|=1$.
+In general, no relation $x_I\le x_J$ is required in (2).
+
+\begin{lemma}\label{lem:witness}
+    In a representation give $I$ the letters true at $x_I$.
+    Then for every $A\in\Phi$ and every $d$,
+    $$I\models A^d\iff x_I\times d\models A.$$
+    Conversely, if a model on $\M_X$ satisfies $X\models A^d$ iff $A\in a(d)$ for all $A\in\Phi$ and all $d$, then $a$ is representable.
+\end{lemma}
+
+\begin{proof}
+    The valuation is persistent by Definition~\ref{def:representation}(2) at $d=*$.
+    For the first assertion use induction on $A$ simultaneously for every $d$.
+    The letter clause follows from the definition of $p^d$.
+    The cases of $\bot,\wedge,\vee$ are immediate.
+
+    Let $A=B\to C$.
+    If $x_I\times d\models A$ and $\varnothing\ne J\subseteq I$, then $x_J\times d\models A$ by (2).
+    Thus, at $x_J$ and at every $x_J\times e$ with $e\ge d$ when $d\ne *$, truth of $B$ implies truth of $C$.
+    If $d\ne *$, we also have $d\models A$.
+    The induction hypothesis and the formula in Lemma~\ref{lem:read} give $I\models A^d$, using just $B\to C$ when $d=*$.
+
+    Conversely, suppose $x_I\times d\not\models A$.
+    A witness on the second part alone makes $\varepsilon_d=\bot$.
+    Otherwise a witness has the form $v\times e$ with $v\ge x_I$ and with $e$ omitted or a successor of $d$.
+    When $d=*$ we must omit $e$.
+    Choose $J$ by (3).
+    Since $B,C\in\Phi$ and $c(x_J)=c(v)$, we have $x_J\times e\models B$ and $x_J\times e\not\models C$.
+    By induction $J\models B^e$ and $J\not\models C^e$.
+    Hence, $I\not\models A^d$.
+
+    For the converse assertion, we recall how to code a finite Medvedev model by a tuple.
+    Partition the Boolean assignments on fresh letters into nonempty cells indexed by $X$.
+    For $H\subseteq X$ let $[H]$ be the double negation of a formula describing the union of the corresponding cells.
+    For the given valuation on $\M_X$ define
+    $$zp:=\bigvee_{H\models p}[H],$$
+    using $\bot$ for the empty disjunction.
+    For a substitution $\mu$ on the fresh letters let $I(\mu)$ be the set of indices attained by its Boolean assignments.
+    Then $\mu[H]\in L$ iff $I(\mu)\subseteq H$.
+    By the disjunction property and persistence, $\mu z\models p$ iff $I(\mu)\models p$.
+    A further substitution can only shrink $I(\mu)$.
+    For any nonempty $J\subseteq I(\mu)$, apply the restriction construction to $\mu[J]$.
+    The resulting substitution retains just $J$, since it fixes all assignments already giving indices in $J$.
+    Thus, induction gives $\mu z\models B$ iff $I(\mu)\models B$ for every formula $B$ over $P$.
+
+    For each $I$ choose $\mu_I$ with $I(\mu_I)=I$ and let $x_I:=\mu_I z$.
+    By Lemma~\ref{lem:read},
+    $$A\in c(x_I)(d)\iff x_I\models A^d\iff I\models A^d.$$
+    The hypothesis at $X$ gives (1), and persistence gives (2).
+    Every successor of $x_I$ comes from a further substitution on $\mu_I$, so the last equivalence gives (3).
+\end{proof}
+
+\subsection{Putting two representations together}
+
+We now check the point of retaining the whole column.
+When we replace a witness in one part, we keep the other part fixed.
+Equality of columns allows exactly this replacement.
+
+\begin{lemma}\label{lem:combine}
+    The product of two representable columns is representable.
+    The new representation contains both original representations on disjoint subsets.
+\end{lemma}
+
+\begin{proof}
+    Let $(x_I)$ and $(y_J)$ be the two representations on disjoint sets $X,Y$.
+    For $\varnothing\ne U\subseteq X\cup Y$ let
+    $$z_U:=x_{U\cap X}\times y_{U\cap Y},$$
+    omitting a part when its index is empty.
+    The column at $X\cup Y$ is the required product.
+    As $U$ shrinks, the columns increase by monotonicity of multiplication and the inequalities $ab\le a,b$.
+
+    Consider a successor of $z_U$ which retains both parts.
+    By Lemma~\ref{lem:product}(2) it is equivalent to $v\times w$ with $v\ge x_{U\cap X}$ and $w\ge y_{U\cap Y}$.
+    Choose nonempty $I\subseteq U\cap X$ and $J\subseteq U\cap Y$ with $c(x_I)=c(v)$ and $c(y_J)=c(w)$.
+    Then
+    $$c(z_{I\cup J})=c(x_I)c(y_J)=c(v)c(w)=c(v\times w).$$
+    For a successor on just one part use the original representation on that part.
+\end{proof}
+
+\section{A maximal column without a representation}\label{sec:obstruction}
+
+We return to a finite list $\Delta$ of formulas in the letters of a tuple $u$.
+Let $P$ contain the parameters of $u$ and let $\Phi$ consist of $P$ and all subformulas of the formulas $uA$ with $A\in\Delta$.
+The columns are now columns of substitutions on $P$.
+Thus, the values at $d=*$ include those of $A$ at $xu$ for all $A\in\Delta$.
+
+Let $S(u)$ be the set of types obtained by evaluating the formulas $uA$ at points of finite Medvedev models on $P$, as in \cite[Section~8]{minimal}.
+In this notation the type records $A$ when $uA$ is true.
+Lemma~\ref{lem:witness} gives
+$$\typ_\Delta(xu)\notin S(u)\ \Longrightarrow\ c(x)\text{ is not representable}.$$
+Indeed, a representation at $d=*$ would give the missing type at its root.
+
+\begin{theorem}\label{thm:maximal}
+    If $\V_\Delta(u)$ is not realizable, some column is not representable.
+    For any maximal nonrepresentable column $a=c(x)$ let
+    $$B_x:=\{c(v)\mid v\ge x,\ c(v)>a\}.$$
+    Then every member of $B_x$ is representable, $|B_x|\ge2$, and
+    $$\prod_{b\in B_x}b\not\ge a.$$
+    In particular, $a^2<a$.
+\end{theorem}
+
+\begin{proof}
+    If every column were representable, we could combine one representation of each by Lemma~\ref{lem:combine}.
+    In the resulting finite model every column would occur.
+    By Lemma~\ref{lem:witness} with $d=*$, interpreting each output letter $p$ by the truth set of $up$ would give precisely $\V_\Delta(u)$.
+    Thus, some column has no representation.
+    There are only finitely many columns, so we can choose a maximal one among these.
+
+    Fix such an $a=c(x)$.
+    Every column strictly above $a$ is representable.
+    If $B_x$ were empty, the single tuple $x$ on a one-point frame would represent $a$.
+    Suppose then that $B_x$ is nonempty and that the product in the statement is at least $a$.
+    Combine one representation of each $b\in B_x$ on a single $\M_D$.
+    Every column in this representation is at least $a$, since its root has the product column.
+
+    We now add a least point with representative $x$.
+    To do this on a Medvedev frame, choose $j\notin D$ and let $f:D\cup\{j\}\to D$ fix $D$ and send $j$ to a fixed member of $D$.
+    Assign $x$ to $D\cup\{j\}$ and give each nonempty proper subset $I$ the old representative of $f[I]$.
+    At proper subsets, Definition~\ref{def:representation}(2) and (3) follow from the old representation, since the images of the nonempty subsets of $I$ are exactly the nonempty subsets of $f[I]$.
+    At the whole set monotonicity holds by the product inequality.
+    Each successor of $x$ has column $a$ or a column in $B_x$.
+    The former occurs at the new root, and the latter all occur within $D$.
+    This represents $a$, a contradiction.
+
+    A product with one factor in $B_x$ would be strictly above $a$.
+    Thus, $|B_x|\ge2$.
+    Finally, $a^2\le a$.
+    If $a^2=a$, monotonicity of multiplication would give
+    $$\prod_{b\in B_x}b\ge a^{|B_x|}=a,$$
+    contrary to what we have just proved.
+\end{proof}
+
+\section{Two unifiers with no common generalization}\label{sec:unifiers}
+
+What can make $c(x\times x)$ strictly smaller than $c(x)$?
+At a letter the two copies give the very same answer.
+For an implication, however, a witness to its failure may use the two copies in different ways.
+We show that at some stage these two choices cannot be made by specializing a single unifier of the antecedent.
+
+For a formula $K$ over a finite set of letters $Q$, an \textit{$L$-unifier} of $K$ is a tuple $\mu$ on $Q$ with $\mu K\in L$.
+A \textit{common generalization} of $\mu,\nu$ is a tuple $\rho$ on $Q$ with $\rho\le\mu$ and $\rho\le\nu$.
+We ask whether such a $\rho$ can itself be an $L$-unifier of $K$.
+This question concerns the indicated order on tuples, with equivalent formulas identified in $L$.
+
+\begin{theorem}\label{thm:guard}
+    Suppose $c(x\times x)<c(x)$.
+    Then there are $w\ge x$, two successors $y,z$ of $w$, a choice of $d\in\T(P)\cup\{*\}$, and an implication $H\to J$ in $\Phi$ such that
+    \begin{enumerate}
+        \item
+        $w\times d\models H\to J$, but $y\times z\times d\models H$ and $y\times z\times d\not\models J$.
+        \item
+        There is no $w'\ge w$ with $w'\le y,z$ and $w'\times d\models H$.
+    \end{enumerate}
+    In particular, $y,z$ are incomparable and $c(y),c(z)>c(x)$.
+    If $c(x)$ is maximal among nonrepresentable columns, then $c(y),c(z)$ are representable.
+\end{theorem}
+
+\begin{proof}
+    Choose a formula $A\in\Phi$ of least complexity for which there exist $w\ge x$, $v,t\ge w$, and $e\in\T(P)\cup\{*\}$ satisfying
+    $$w\times e\models A,\qquad v\times t\times e\not\models A.$$
+    Such a formula exists by the hypothesis, initially with $w=v=t=x$.
+
+    The formula cannot be $\bot$.
+    If it were a letter, it would hold at $w$ and at $e$ when $e$ is present.
+    By persistence it would hold at $v,t$, and hence at $v\times t\times e$ by Lemma~\ref{lem:product}(1).
+    For a conjunction choose a conjunct false at $v\times t\times e$.
+    For a disjunction choose a disjunct true at $w\times e$.
+    In either case we contradict minimality, since $\Phi$ is closed under subformulas.
+
+    Thus, $A=H\to J$.
+    Choose a successor of $v\times t\times e$ satisfying $H$ and falsifying $J$.
+    By Lemma~\ref{lem:product}(2), it must retain both the first and the second part.
+    Indeed, omitting either gives a successor of $w\times e$, where $H\to J$ holds.
+    Hence, up to $\sim$ the witness is $y\times z\times d$ with $y\ge v$, $z\ge t$, and $d$ omitted or a successor of $e$.
+    If $e=*$, we have $d=*$.
+    Since $w\times e\le w\times d$, this proves (1).
+
+    If $w'$ as in (2) existed, then $w'\times d\models J$ by (1) and persistence.
+    But $y,z\ge w'$ and $y\times z\times d\not\models J$.
+    This contradicts minimality with $J$ in place of $A$.
+
+    Omitting one part at a time in (1) gives $y\times d\models H$ and $z\times d\models H$.
+    If $y,z$ were comparable, the lesser of them would be a possible $w'$.
+    Also $w\times d\not\models H$, since otherwise $w$ itself would do.
+    It follows that $x\times d\not\models H$.
+    Thus, the entry for $d$ separates $c(x)$ from each of $c(y),c(z)$, proving both strict inequalities.
+    The last assertion follows by maximality.
+\end{proof}
+
+\begin{corollary}\label{cor:unifiers}
+    If $\V_\Delta(u)$ is not realizable, there are an antecedent $H$ of an implication in $\Phi$, a choice of $d$, and a tuple $w$ such that
+    $$K:=w(H^d)$$
+    has two $L$-unifiers $\mu,\nu$ with no common generalization that is an $L$-unifier.
+    Both $c(\mu w)$ and $c(\nu w)$ are representable.
+\end{corollary}
+
+\begin{proof}
+    Apply Theorem~\ref{thm:guard} to the column in Theorem~\ref{thm:maximal}.
+    On the parameters of $w$ choose $\mu,\nu$ with $y=\mu w$ and $z=\nu w$.
+    By Lemma~\ref{lem:read}, for any tuple $\rho$ on these parameters,
+    $$\rho K\in L\iff (\rho w)\times d\models H.$$
+    The right side holds for $\mu,\nu$.
+    If it held for a common generalization $\rho$, then $w':=\rho w$ would contradict Theorem~\ref{thm:guard}(2).
+    The conclusion is unchanged if we compare unifiers only on the letters occurring in $K$.
+    Indeed, a common generalization there could be extended to the remaining parameters of $w$ by assigning a distinct fresh letter to each.
+    The two substitutions specializing it to $\mu,\nu$ could then be extended independently on these fresh letters.
+\end{proof}
+
+In particular, $K$ cannot have a \textit{projective unifier} in $L$.
+Such a unifier $\rho$ would satisfy $K\to(p\leftrightarrow\rho p)\in L$ for every parameter $p$.
+Then $\mu\rho=\mu$ and $\nu\rho=\nu$, contrary to Corollary~\ref{cor:unifiers}.
+
+The next example shows that the change on taking two copies and the obstruction to a common unifier can both occur in a finite representation.
+
+\begin{example}\label{ex:two}
+    Let $P:=\{p,q,r\}$ and let $\Phi$ consist of the subformulas of $p\to(q\vee r)$.
+    For a parameter $s$ let
+    $$xp:=Ns\vee NNs,\qquad xq:=Ns,\qquad xr:=NNs.$$
+    The successors of $x$, up to $\sim$, are $x$ itself and the constant tuples $y,z$ of rows $110,101$, respectively.
+    Indeed, replacing $s$ by a classically constant formula gives one of the two rows.
+    If its replacement $B$ takes both Boolean values, choose assignments making $B$ false and true, respectively.
+    Substitute for each letter of $B$ a Boolean formula of $s$ taking the corresponding two values at $0,1$.
+    Then $B$ becomes classically equivalent to $s$, and its negation and double negation become equivalent in $L$ to $Ns,NNs$.
+    This recovers $x$.
+
+    The row at $x$ is $000$ by the disjunction property.
+    Thus, $x\models p\to(q\vee r)$.
+    But $x\times x$ has a successor $y\times z$ of row $100$.
+    Hence, $c(x\times x)<c(x)$, already at $d=*$.
+    The substitutions $s\mapsto\bot$ and $s\mapsto\top$ unify $xp$.
+    Any unifier of $xp$ makes either $Ns$ or $NNs$ a theorem after substitution, by the disjunction property.
+    That choice persists under all further substitutions, so no such unifier generalizes both.
+
+    Nevertheless, assigning $x$ to the whole set and $y,z$ to the two singletons of $\M_{\{1,2\}}$ satisfies all three conditions of Definition~\ref{def:representation}.
+\end{example}
+
+The necessary condition in Theorem~\ref{thm:maximal} concerns all the strict successor columns together.
+The example shows why examining only the two unifiers does not settle the existence of a finite representation.
+We have neither proved that all columns are representable nor obtained a logic different from $\ML$.
+
+\begin{thebibliography}{9}
+    \bibitem{coordinates}
+    \textit{Representing a Finite Frame One Endpoint at a Time}.
+    Companion note, \texttt{Friedman-41-Coordinates.tex}.
+    \bibitem{minimal}
+    \textit{Minimal Failures in Two Letters}.
+    Companion note, \texttt{Friedman-41-Minimal-Failures.tex}.
+    \bibitem{rows}
+    \textit{Two Boolean Assignments Suffice}.
+    Companion note, \texttt{Friedman-41-Two-Rows.tex}.
+\end{thebibliography}
+\end{document}

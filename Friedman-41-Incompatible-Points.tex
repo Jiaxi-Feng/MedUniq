@@ -1,0 +1,553 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=28mm]{geometry}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[enumerate]{label=(\arabic*),leftmargin=*,itemsep=.3em,topsep=.4em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\M}{\mathfrak M}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\KP}{\mathsf{KP}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\inc}{\mathrel{\perp}}
+\title{Incompatible Points in Frames for Friedman Logics}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+    We give a formula of implication depth three common to all structurally complete intermediate logics with the disjunction property.
+    In any frame validating this formula, if two incompatible points have a common predecessor, then above at least one of them there is a finite bound on the size of a family of pairwise incompatible points.
+    Consequently, if such a logic is Kripke complete, it is complete with respect to frames having such a bound.
+    The bound may depend on the frame.
+\end{abstract}
+
+\section{Introduction}
+
+Medvedev's logic is defined by finite frames.
+Is it the only structurally complete intermediate logic with the disjunction property \cite[Problem~6.5]{AK}?
+One way of looking for another such logic is to allow infinite sets in the definition of the frames.
+We show why this fails, even for many frames that are quite different from the Medvedev frames.
+
+Suppose that two points above a root have no common successor.
+Can we find infinitely many pairwise incompatible points above each of them?
+To exclude this possibility we shall use the order of the natural numbers.
+Give each number its residue modulo four as a color.
+Every number precedes a number of the next color, and comparisons between three different colors are transitive.
+We shall see that even these restricted comparisons cannot be made on a finite set with all four colors present.
+
+We adapt the use of pairs and triples in the tiling arguments of \cite[Sections~3--4]{AK} and the substitution argument in our joint manuscript \cite[Section~9]{joint}.
+Here the comparisons take the place of tiles.
+The finite set consists of the Boolean assignments to the letters of a single substitution.
+
+We first give the formula and prove that it belongs to all the logics in question.
+We then construct a countermodel on every frame with the two families described above, provided the frame validates the Kreisel--Putnam formula.
+Finally, we give the consequences for Kripke completeness and indicate the remaining obstacle to uniqueness.
+
+\section{Preliminaries}
+
+Our connectives are $\bot,\wedge,\vee,\to$.
+Let $NA:=A\to\bot$ and $\top:=N\bot$.
+An empty conjunction is $\top$.
+The \textit{implication depth} of a formula is the largest number of implications on a branch of its formation tree, with abbreviations expanded.
+
+Throughout, $L$ is an intermediate logic closed under substitution and modus ponens, with $\IPC\subseteq L\subseteq\mathsf{CPC}$.
+We call $L$ a \textit{Friedman logic} if it has the disjunction property and is structurally complete.
+Thus, we have
+$$A\vee B\in L\iff A\in L\text{ or }B\in L$$
+and
+$$A\to B\in L\iff\forall\sigma\,(\sigma A\in L\ \Longrightarrow\ \sigma B\in L).$$
+Here $\sigma$ ranges over substitutions of formulas for letters and $\tau\sigma$ applies $\sigma$ first.
+
+A \textit{frame} is a nonempty partial order.
+The successors of $x$ are the points of $\up x:=\{y\mid x\le y\}$.
+In particular, $x$ is its own successor.
+We call $x,y$ \textit{incompatible}, and write $x\inc y$, if $\up x\cap\up y=\varnothing$.
+A valuation assigns an upward closed set to each letter.
+We use the usual intuitionistic truth conditions.
+In particular, $x\models A\to B$ iff every successor satisfying $A$ satisfies $B$.
+A frame \textit{validates} a formula if the formula holds at every point under every valuation.
+Validity passes to the subframe on $\up x$, since a valuation there extends to the whole frame by making the letters false elsewhere.
+
+For a finite nonempty set $X$, let $\M_X:=(\wp(X)\setminus\{\varnothing\},\supseteq)$.
+Let $\ML$ be the logic of these frames.
+We use $\M_n$ if only $n=|X|$ matters.
+
+\begin{lemma}\label{lem:models}
+    Let $L$ be a Friedman logic.
+    \begin{enumerate}
+        \item
+        Preorder substitutions by $\sigma\le\tau$ iff $\tau=\mu\sigma$ for some $\mu$.
+        With $\sigma\models p$ iff $\sigma p\in L$, we have $\sigma\models A$ iff $\sigma A\in L$.
+        \item
+        $L\subseteq\ML$.
+        \item
+        The Kreisel--Putnam formula $\KP:=(Np\to(q\vee r))\to((Np\to q)\vee(Np\to r))$ belongs to $L$.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    \begin{enumerate}
+        \item
+        The order is a preorder, which suffices for the truth conditions.
+        Induct on $A$, using the two equivalences above for disjunction and implication.
+
+        \item
+        For any $H$, $NH\in L$ iff $H$ has no satisfying Boolean assignment.
+        Indeed, structural completeness reduces this to the nonexistence of a substitution sending $H$ into $L$.
+        A satisfying assignment gives such a substitution by constants, and any such substitution gives a satisfying assignment by evaluating the remaining letters classically.
+        Thus, $NNH\in L$ iff $H$ is classically valid.
+
+        Given a valuation $V$ on $\M_X$, partition the Boolean assignments on finitely many fresh letters into nonempty sets indexed by $a\in X$.
+        Let $D_a$ be a formula describing part $a$ and define
+        $$\rho p:=\bigvee_{Y\in V(p)} NN\bigvee_{a\in Y}D_a,$$
+        using $\bot$ for the empty disjunction.
+        Let $I_\sigma$ consist of the indices $a$ for which $\sigma D_a$ is classically satisfiable.
+        By the disjunction property, $\sigma\rho p\in L$ iff $I_\sigma\subseteq Y$ for some $Y\in V(p)$, that is, iff $I_\sigma\in V(p)$.
+        As $\mu$ varies, $I_{\mu\sigma}$ ranges over all nonempty subsets of $I_\sigma$.
+        To obtain a given subset choose one assignment realizing each desired index and substitute Boolean formulas whose joint range is precisely the chosen assignments.
+        Such formulas are obtained by partitioning the assignments to fresh letters into the required number of nonempty parts.
+        Hence, by (1) and induction on $A$,
+        $$\sigma\rho A\in L\iff\M_X,V,I_\sigma\models A.$$
+        The identity gives $I_\sigma=X$.
+        Since a failure at any point remains a failure at the root of the corresponding subframe, this proves (2).
+
+        \item
+        Suppose $NH\to(B\vee C)\in L$.
+        If $NH$ has no satisfying assignment, $NNH\in L$, so $NH\to B\in L$.
+        Otherwise choose an assignment $a$ satisfying $K:=NH$.
+        Define $\lambda p:=K\to p$ if $a(p)=1$ and $\lambda p:=K\wedge p$ if $a(p)=0$.
+        Classically, $\lambda$ fixes the assignments satisfying $K$ and sends the others to $a$.
+        Thus, $\lambda K$ is a classically valid negation and belongs to $L$.
+        Moreover, $K\to(\lambda p\leftrightarrow p)\in\IPC$ for each letter $p$.
+        Now $\lambda B\vee\lambda C\in L$.
+        If $\lambda B\in L$, then $K\to B\in L$ by the equivalences under $K$.
+        The other case gives $K\to C\in L$.
+        Apply structural completeness to obtain $\KP\in L$.
+        \qedhere
+    \end{enumerate}
+\end{proof}
+
+\section{A finite comparison argument}\label{sec:compare}
+
+Let $I:=\{0,1,2,3\}$, with addition modulo four.
+Use the two sets $I_0:=\{0,2\}$ and $I_1:=\{1,3\}$.
+Let $\epsilon(i)$ be the parity of $i$.
+
+\begin{lemma}\label{lem:path}
+    Suppose the vertices of a nonempty finite graph have colors in $I$.
+    Between any two vertices of different colors there is exactly one directed edge.
+    Suppose also that $a\to b$ and $b\to c$ imply $a\to c$ whenever the three colors are distinct.
+    Then some vertex of color $i$ has no outgoing edge to a vertex of color $i+1$.
+\end{lemma}
+
+\begin{proof}
+    Otherwise choose a sequence $x_0,x_1,\ldots$ with $x_n\to x_{n+1}$ and with the color increasing by one at each step.
+    If $a<b$ and $4\nmid b-a$, then $x_a\to x_b$.
+    We prove this by induction on $b-a$.
+    The case $b-a=1$ is given.
+    For a larger difference choose $c=b-1$ unless $b-a\equiv1\pmod4$, in which case choose $c=b-2$.
+    Then $a<c<b$ and the three colors are distinct.
+    The induction hypothesis gives $x_a\to x_c\to x_b$, as required.
+
+    By finiteness, $x_a=x_b$ for some $a<b$.
+    Here $4\mid b-a$, so $x_{a+1}\to x_b=x_a$, contrary to $x_a\to x_{a+1}$.
+\end{proof}
+
+We shall express the conditions of the lemma by formulas.
+The following labels describe a nonempty set of natural numbers, starting with $0$.
+The color of a number is its residue modulo four.
+\begin{itemize}
+    \item
+    $a_i$ records the presence of a number of color $i$, and $d_i$ the presence of two distinct numbers of that color.
+    \item
+    $e_{ij}$, for $i\ne j$, records that some number of color $i$ is less than some number of color $j$.
+    \item
+    $h_s$, for $s=0,1$, records that we can pass to a set consisting of all numbers of parity $s$.
+\end{itemize}
+Let $\Lambda$ be the set of these labels.
+For each $u\in\Lambda$, specify the set $Q_u$ of labels required at a witness to $u$.
+For the first three kinds let
+$$Q_{a_i}:=\{a_i\},\qquad Q_{d_i}:=\{a_i,d_i\},\qquad Q_{e_{ij}}:=\{a_i,a_j,e_{ij}\}.$$
+A witness to $h_s$ has the labels
+$$Q_{h_s}:=\{h_s\}\cup\{a_i,d_i\mid i\in I_s\}\cup\{e_{ij}\mid i,j\in I_s,\ i\ne j\}.$$
+
+Use a letter $p_u$ for the absence of $u$, and let $P_B:=\bigwedge_{u\in B}p_u$.
+Thus, at $x$ the labels present are $S(x):=\{u\in\Lambda\mid x\not\models p_u\}$.
+These sets decrease as we pass to successors.
+Let $\Gamma$ contain $P_\Lambda\to\bot$ and the following formulas for all $u\in\Lambda$ and $w\in Q_u$.
+$$p_w\to p_u,\qquad (P_{\Lambda\setminus Q_u}\to p_u)\to p_u.$$
+For each of the following requirements of the form $u,w\in S(x)\Longrightarrow S(x)\cap B\ne\varnothing$, add $P_B\to(p_u\vee p_w)$ to $\Gamma$.
+\begin{enumerate}
+    \item
+    If $a_i,a_j$ occur and $i\ne j$, then $e_{ij}$ or $e_{ji}$ occurs.
+    \item
+    If $a_i,h_{1-\epsilon(i)}$ occur, then $e_{i,i+1}$ occurs.
+    \item
+    If $e_{ij},e_{jk}$ occur and $i,j,k$ are distinct, then $d_j$ or $e_{ik}$ occurs.
+\end{enumerate}
+In (3), if just one number of color $j$ is present, the two comparisons use the same middle number.
+
+At $x$ the formulas of $\Gamma$ hold iff at every $y\ge x$ the set $S(y)$ is nonempty, satisfies (1)--(3), and has the following property.
+$$u\in S(y)\ \Longrightarrow\ \exists z\ge y\,\bigl(S(z)=Q_u\bigr).$$
+Indeed, the formulas $p_w\to p_u$ require $Q_u\subseteq S(y)$ whenever $u\in S(y)$.
+If $p_u$ is false at $y$, the second formula requires a successor $z$ where $P_{\Lambda\setminus Q_u}$ holds and $p_u$ fails.
+At this point $Q_u\subseteq S(z)\subseteq Q_u$.
+Conversely, such witnesses and the decrease of $S$ give both requirements.
+
+Define
+$$\Phi:=\left(\bigwedge\Gamma\right)\to(p_{h_0}\vee p_{h_1}),\qquad \Psi:=\KP\wedge\Phi.$$
+Every $\Lambda\setminus Q_u$ is nonempty.
+Hence, $\Phi$ and $\Psi$ have implication depth three.
+
+\begin{theorem}\label{thm:valid}
+    Every Friedman logic contains $\Psi$.
+\end{theorem}
+
+\begin{proof}
+    By Lemma~\ref{lem:models}(3) it suffices to prove $\Phi\in L$.
+    Suppose otherwise.
+    Choose $\sigma$ with $\sigma\Gamma\subseteq L$ and $\sigma p_{h_0},\sigma p_{h_1}\notin L$.
+    Let $B_u:=\sigma p_u$ and let $P$ be the finite set of letters in these formulas.
+
+    Read $p_u$ as $B_u$ in the substitution model and in every finite Medvedev model.
+    In the substitution model let $S(\tau):=\{u\mid\tau B_u\notin L\}$.
+    In a finite Medvedev model let $S_V(Y):=\{u\mid\M_X,V,Y\not\models B_u\}$.
+    By Lemma~\ref{lem:models}, the conditions on labels hold in both readings.
+    We shall also use the inclusion
+    $$\{u\mid\M_X,V,Y\not\models\tau B_u\}\subseteq S(\tau),$$
+    since $\tau B_u\in L$ implies $\tau B_u\in\ML$.
+
+    \smallskip
+    \noindent\textit{Vertices and edges.}
+    Use all Boolean assignments on $P$ as vertices.
+    At a singleton the label set must be $\{a_i\}$ for a unique $i$.
+    Indeed, each $Q_u$ contains a color label, and the witness for a color label at a singleton can only be that singleton.
+    Give each vertex the corresponding color.
+    If $a_i\in S(\tau)$, first pass to a witness with label set $\{a_i\}$ and then substitute constants.
+    This produces a Boolean assignment on the letters of the $\tau p$, $p\in P$, for which the values of the $\tau p$ form a vertex of color $i$.
+    Conversely every vertex so obtained has its color label in $S(\tau)$, since substitution by constants can only decrease the label set.
+
+    Given vertices $a,b$ of different colors $i,j$, prescribe their Boolean values at the singletons of $\M_{\{a,b\}}$.
+    At the pair use any values on $P$ consistent with persistence.
+    By (1) one of $e_{ij},e_{ji}$ occurs.
+    Only the pair can witness it, so its label set is exactly $Q_{e_{ij}}$ or $Q_{e_{ji}}$.
+    Call the corresponding direction \textit{possible} for this pair.
+
+    \smallskip
+    \noindent\textit{An outgoing edge.}
+    Fix a vertex $a$ of color $i$ and let $s:=1-\epsilon(i)$.
+    Since $h_s\in S(\mathrm{id})$, choose $\eta$ with $S(\eta)=Q_{h_s}$.
+    For a fresh $z$ let
+    $$\tau p:=(NNz\wedge\widehat{a(p)})\vee(Nz\wedge\eta p)\qquad(p\in P),$$
+    where $\widehat{1}=\top$ and $\widehat{0}=\bot$.
+    Substituting $\top$ or $\bot$ for $z$ recovers $a$ or $\eta$ on $P$ up to intuitionistic equivalence.
+    Hence, $a_i,h_s\in S(\tau)$.
+    By (2) and the witness property there is a substitution $\lambda$ such that
+    $$S(\lambda\tau)=Q_{e_{i,i+1}}=\{a_i,a_{i+1},e_{i,i+1}\}.$$
+
+    Choose Boolean assignments inducing vertices of colors $i$ and $i+1$ from the $\lambda\tau p$.
+    The first vertex must be $a$.
+    Otherwise it would come from the $\lambda\eta p$, whose colors belong to $I_s$ since $S(\lambda\eta)\subseteq Q_{h_s}$.
+    Call the second vertex $b$.
+    Use the two assignments at the singletons of $\M_{\{a,b\}}$ and make the underlying letters false at the pair.
+    Change the value of each $p\in P$ to the truth set of $\lambda\tau p$.
+    By induction on $B_u$ and the inclusion above, the labels at the pair are contained in $Q_{e_{i,i+1}}$.
+    Since both colors occur, the only possible direction in this model is $a\to b$.
+
+    \smallskip
+    \noindent\textit{Compatibility.}
+    Choose one such outgoing edge at each vertex.
+    No pair receives opposite directions, since two successive increases of color do not return to the original color.
+    Choose any possible direction for each remaining pair of different colors.
+
+    Suppose $a\to b\to c$ with colors $i,j,k$ all distinct.
+    On $\M_{\{a,b,c\}}$ use the three chosen pair models and make all letters of $P$ false at the triple.
+    This is persistent, since the pair models agree on their common singletons.
+    Both $e_{ij}$ and $e_{jk}$ occur at the triple.
+    The label $d_j$ cannot occur, for its witness would have only color $j$ and the only such point is the singleton $\{b\}$.
+    By (3), $e_{ik}$ occurs.
+    Its witness must be the pair $\{a,c\}$, so the chosen direction is $a\to c$.
+    We have obtained a finite graph contradicting Lemma~\ref{lem:path}.
+\end{proof}
+
+\section{Two incompatible points}\label{sec:infinite}
+
+We now use the genuine order on the natural numbers to falsify $\Phi$.
+We need to be able to retain two specified numbers while discarding all others.
+The following consequence of $\KP$ permits this.
+
+\begin{lemma}\label{lem:directed}
+    Suppose a frame validates $\KP$.
+    For any valuation and any $x$, if $y,z\ge x$ satisfy $Np$, then some $v\ge x$ with $v\le y,z$ satisfies $Np$.
+\end{lemma}
+
+\begin{proof}
+    Otherwise give $q$ and $r$ the upward closed truth sets $\{w\mid w\not\le y\}$ and $\{w\mid w\not\le z\}$.
+    Then $x\models Np\to(q\vee r)$.
+    But $y$ witnesses the failure of $Np\to q$ at $x$, and $z$ that of $Np\to r$.
+\end{proof}
+
+\begin{theorem}\label{thm:two}
+    Suppose a frame validates $\Psi$ and $x\le y_0,y_1$ with $y_0\inc y_1$.
+    At least one of $\up y_0,\up y_1$ has no infinite family of pairwise incompatible points.
+\end{theorem}
+
+\begin{proof}
+    Restrict to $\up x$.
+    Suppose both families exist.
+    In each $\up y_s$ choose a maximal family $A_s$ of pairwise incompatible points containing the given infinite family.
+    Their union is pairwise incompatible.
+    Extend it to a maximal such family $A$ in $\up x$.
+    These extensions exist by Zorn's lemma, since unions of chains preserve pairwise incompatibility.
+
+    Let $E_s:=\{n\in\mathbb N\mid n\equiv s\pmod2\}$, where $0\in\mathbb N$.
+    Choose a function $\ell:A\to\mathbb N$ mapping $A_s$ onto $E_s$ and give the remaining members arbitrary values.
+    Define
+    $$T(w):=\{\ell(a)\mid a\in A,\ \up a\cap\up w\ne\varnothing\}.$$
+    These sets decrease along the order and are nonempty by maximality.
+    We have $T(a)=\{\ell(a)\}$ for $a\in A$ and $T(y_s)=E_s$.
+    For the latter equality, if $a\in A$ has a common successor with $y_s$, this successor is compatible with some member of $A_s$ by maximality in $\up y_s$.
+    Hence, $a$ itself belongs to $A_s$.
+
+    \smallskip
+    \noindent\textit{Finite subsets.}
+    Given a finite nonempty $D\subseteq T(w)$, we claim that some $v\ge w$ has $T(v)=D$.
+    For each $n\in D$ choose a common successor $v_n$ of $w$ and a member of $A$ labeled $n$.
+    Then $T(v_n)=\{n\}$.
+    Give $p$ the truth set $\bigcup_{\ell(a)\notin D}\up a$, with $a\in A$.
+    Thus, $u\models Np$ iff $T(u)\subseteq D$.
+    Applying Lemma~\ref{lem:directed} finitely many times gives $v\ge w$ satisfying $Np$ and lying below all $v_n$.
+    Hence, $D\subseteq T(v)\subseteq D$.
+
+    \smallskip
+    \noindent\textit{The valuation.}
+    At $w$ use the labels $a_i,d_i,e_{ij}$ of Section~\ref{sec:compare} for the numbers in $T(w)$.
+    Include $h_s$ iff some $v\ge w$ has $T(v)=E_s$.
+    Let $p_u$ hold exactly when $u$ is absent.
+    These truth sets are upward closed.
+
+    For $a_i,d_i,e_{ij}$ the required witnesses are supplied by the one- and two-element subsets just considered.
+    If $T(v)=E_s$, both colors of parity $s$ occur infinitely often and both orders between those colors occur.
+    No other color occurs at $v$ or at its successors.
+    Thus, the label set there is exactly $Q_{h_s}$.
+    Condition (1) follows by comparing any two numbers of different colors.
+    For (2), the presence of $h_{1-\epsilon(i)}$ ensures that every number of color $i+1$ is available, so we can choose one larger than a given number of color $i$.
+    For (3), if $d_j$ is absent, the two comparisons share the same middle number.
+    Transitivity of the usual order gives $e_{ik}$.
+
+    Hence, $x$ satisfies $\Gamma$.
+    But $y_0,y_1$ witness $h_0,h_1$ at $x$, so $x$ falsifies $\Phi$.
+\end{proof}
+
+The absence of an infinite family gives a bound on the sizes of all finite ones.
+We include an elementary proof, since the bound is used below.
+
+\begin{lemma}\label{lem:bound}
+    If a frame has arbitrarily large finite families of pairwise incompatible points, then it has an infinite such family.
+\end{lemma}
+
+\begin{proof}
+    Call an upward closed set unbounded if it contains such families of arbitrarily large finite size.
+    Let $U$ be unbounded.
+    Choose incompatible $a,b\in U$.
+    Let $D$ consist of the points of $U$ incompatible with $a$.
+    If $D$ is unbounded, retain $D$ and record $a$.
+    Otherwise $\up a$ is unbounded.
+    Indeed, every member of a pairwise incompatible family in $U\setminus D$ can be moved to a common successor with $a$.
+    The moved points remain pairwise incompatible and distinct, while the part of the family in $D$ has bounded size.
+    In this case retain $\up a$ and record $b$.
+    In either case we retain an unbounded upward closed subset of $U$ every point of which is incompatible with the recorded point.
+    Iteration starting with the entire frame gives the desired sequence.
+\end{proof}
+
+\section{Consequences for the uniqueness question}
+
+A bound on the size of an incompatible family does not bound the number of points.
+Even a single chain can be infinite.
+We shall see precisely which frames must still be considered if one assumes Kripke completeness.
+
+Let $\Fr(L)$ consist of the frames validating $L$.
+Let $\mathcal B_L$ consist of the rooted members of $\Fr(L)$ having a finite bound on the size of a pairwise incompatible family.
+For a class of frames $\mathcal K$, let $\Log(\mathcal K)$ consist of the formulas valid on every member of $\mathcal K$.
+We call $L$ \textit{Kripke complete} if $L=\Log(\Fr(L))$.
+
+\begin{theorem}\label{thm:reduction}
+    For every Friedman logic $L$ the following are equivalent.
+    \begin{enumerate}
+        \item
+        $L=\ML$.
+        \item
+        $L$ is Kripke complete and every member of $\mathcal B_L$ validates $\ML$.
+    \end{enumerate}
+    In fact, Kripke completeness alone implies $L=\Log(\mathcal B_L)$.
+\end{theorem}
+
+\begin{proof}
+    Suppose $L$ is Kripke complete and $A\notin L$.
+    Choose $p$ not in $A$.
+    Substituting $\bot$ for $p$ shows $Np\to A\notin L$, and substituting $\top$ shows $NNp\to A\notin L$.
+    By the disjunction property,
+    $$(Np\to A)\vee(NNp\to A)\notin L.$$
+    Hence, some model on a frame in $\Fr(L)$ has a point $x$ with successors $y_0,y_1$ satisfying $Np,NNp$, respectively, and both falsifying $A$.
+    These successors are incompatible.
+    By Theorems~\ref{thm:valid} and~\ref{thm:two} and Lemma~\ref{lem:bound}, one of the two generated subframes belongs to $\mathcal B_L$.
+    The restriction of the model still falsifies $A$ at its root.
+    This proves the last assertion.
+
+    If (2) holds, then $\ML\subseteq\Log(\mathcal B_L)=L$, and Lemma~\ref{lem:models}(2) gives the other inclusion.
+    Conversely, $\ML$ is Kripke complete by definition and every frame validating $L=\ML$ validates $\ML$.
+\end{proof}
+
+We record the case of bound one and the reason why a finite bound is useful.
+Suppose that a rooted frame has maximum size $m$ for a pairwise incompatible family.
+Choose a family $a_1,\ldots,a_m$ of this size and let $D(x)$ consist of the indices $i$ for which $x$ and $a_i$ have a common successor.
+Each $\up a_i$ is directed upwards, since otherwise we could replace $a_i$ by two incompatible successors.
+Consequently,
+$$x\inc y\iff D(x)\cap D(y)=\varnothing.$$
+Indeed, a common successor is compatible with some $a_i$ by maximality.
+Conversely, two common extensions with the same $a_i$ have a common successor in $\up a_i$.
+If the frame validates $\KP$, the finite subset argument in Theorem~\ref{thm:two} shows that all nonempty subsets of $D(x)$ occur at successors of $x$.
+Thus, $x\mapsto D(x)$ maps the successors of $x$ onto the successors of $D(x)$ in $\M_m$.
+A valuation can still distinguish points having the same $D(x)$.
+
+\begin{proposition}\label{prop:one}
+    Every rooted frame in which any two points have a common successor validates $\ML$.
+\end{proposition}
+
+\begin{proof}
+    Suppose $A$ fails, and restrict to the successors of a point of failure.
+    Let $\Delta$ be the set of subformulas of $A$.
+    Order the sets $b(x):=\{B\in\Delta\mid x\models B\}$ by inclusion.
+    This finite order has a least element and a greatest element, since finitely many points have a common successor.
+    Make each letter of $\Delta$ true at the sets containing it.
+    Induction on $B\in\Delta$ gives $b(x)\models B$ iff $B\in b(x)$.
+    In the implication step a true implication belongs to every larger set, while a false one has a witness at an actual successor of $x$.
+
+    Let $F$ be this finite order, with least and greatest elements $r,t$.
+    If $r=t$, a one-point model suffices.
+    Otherwise let $D:=F\setminus\{r,t\}$ and $X:=D\cup\{u,v\}$ with two new elements.
+    For $\varnothing\ne Y\subseteq X$ define
+    $$f(Y):=\begin{cases}
+        \max(\{r\}\cup(D\setminus Y)) & \text{if }\{u,v\}\subseteq Y\text{ and }D\setminus Y\text{ is a chain},\\
+        t & \text{otherwise}.
+    \end{cases}$$
+    As $Y$ decreases the maximum can only increase and failure of the displayed condition persists.
+    If $f(Y)<z<t$, remove $z$ from $Y$ to obtain image $z$.
+    If $f(Y)<t$, remove $u$ to obtain image $t$.
+    Thus, $f$ maps the successors of each point onto the successors of its image, and $f(X)=r$.
+    Pulling back the valuation preserves truth by induction.
+    Hence, $A\notin\ML$.
+\end{proof}
+
+In particular, a Kripke complete Friedman logic different from $\ML$ must have a rooted counterframe to $\ML$ with a finite maximum $m\ge2$.
+The argument gives no upper bound on $m$ independent of the formula.
+
+\section{Limits on completeness}
+
+The same formula excludes several stronger forms of completeness.
+We first check that implication depth three is necessary to impose any restriction on frames by a theorem of $L$.
+
+\begin{proposition}\label{prop:sharp}
+    Every formula of implication depth at most two in a Friedman logic is valid on every frame.
+\end{proposition}
+
+\begin{proof}
+    Induct on the formula.
+    A letter and $\bot$ do not belong to $L$.
+    Conjunction uses both induction hypotheses, and disjunction uses the disjunction property.
+    Suppose $B\to C$ fails, with $B,C$ of depth at most one.
+    At a witness $x$ list the distinct sets of letters true at successors of $x$, using only the letters of $B,C$.
+    Let $X$ be this finite collection and let $b$ be the set at $x$.
+    Thus, $b$ is its least member under inclusion.
+    On $\M_X$ assign each singleton its own set of letters and every nonsingleton the set $b$.
+    This valuation is persistent and the root has set $b$, also when $|X|=1$.
+    Truth of a depth-one formula at a point depends only on its own set and the collection of all successor sets, since the arguments of each implication have depth zero.
+    Thus, the new root satisfies $B$ and falsifies $C$.
+    Lemma~\ref{lem:models}(2) implies $B\to C\notin L$.
+\end{proof}
+
+\begin{corollary}\label{cor:elementary}
+    No Friedman logic is the logic of an elementary class of frames.
+    Even the class of frames validating $\Psi$ is not elementary.
+\end{corollary}
+
+\begin{proof}
+    For $n\ge1$ define
+    $$b_n:=\bigvee_{i=1}^n N\left(q_i\wedge\bigwedge_{\substack{1\le j\le n\\j\ne i}} Nq_j\right).$$
+    If $b_n$ fails at a point, the $n$ witnesses are pairwise incompatible.
+    Conversely, given $n$ such successors, let $q_i$ be true exactly above the $i$th.
+    In particular, $b_n$ fails on $\M_n$ and is outside $L$.
+
+    Suppose $L=\Log(\mathcal K)$.
+    By the disjunction argument of Theorem~\ref{thm:reduction} with $A=b_n$, some member of $\mathcal K$ has two incompatible points with a common predecessor, each having $n$ pairwise incompatible successors.
+    Incompatibility is first-order definable by the absence of a common successor.
+    If $\mathcal K$ were elementary, add constants for the common predecessor, the two points, and countably many witnesses above each.
+    Every finite part of the resulting theory is satisfiable.
+    First-order compactness contradicts Theorem~\ref{thm:two}.
+    For the second assertion use the same argument with $\M_{2n}$ and its two disjoint $n$-element subsets.
+    Each $\M_{2n}$ validates $\Psi$ by Theorem~\ref{thm:valid} and Lemma~\ref{lem:models}(2).
+\end{proof}
+
+\begin{corollary}\label{cor:canonical}
+    The canonical frame of a Friedman logic on countably many letters fails $\Psi$.
+\end{corollary}
+
+\begin{proof}
+    Its points are the proper prime theories extending $L$, ordered by inclusion.
+    Here a theory is closed under modus ponens and prime means that membership of a disjunction entails membership of at least one disjunct.
+    The least point is $L$ itself.
+    Let $\sigma_0,\sigma_1$ fix all letters except $p$ and send $p$ to $\bot,\top$, respectively.
+    The inverse images $\sigma_i^{-1}(L)$ are proper prime theories extending $L$.
+    They contain $Np$ and $p$, respectively, so they are incompatible.
+    Each has infinitely many distinct Boolean theories above it, obtained by varying the remaining letters.
+    Any two different Boolean theories are incompatible.
+    Apply Theorem~\ref{thm:two}.
+\end{proof}
+
+\begin{corollary}\label{cor:compactness}
+    Local semantic consequence on $\Fr(L)$ is not compact.
+\end{corollary}
+
+\begin{proof}
+    Use the formulas $b_n$ above and distinct fresh letters $p,t$.
+    For each $n\ge1$ include in $\Sigma$ the two formulas
+    $$(Np\wedge b_n)\to t,\qquad (NNp\wedge b_n)\to t.$$
+    On $\Fr(L)$ these premises entail $(Np\to t)\vee(NNp\to t)$.
+    Otherwise two incompatible successors falsifying $t$ would each falsify every $b_n$, contrary to Theorem~\ref{thm:two} and Lemma~\ref{lem:bound}.
+
+    For the premises with $n\le k$ use $\M_{2k}$ with the endpoints partitioned into two blocks of size $k$.
+    Make $p$ true exactly on subsets of the first block and $t$ true exactly on sets of size less than $k$.
+    Within each block let $q_i$ be true just at its $i$th singleton for $1\le i\le k$.
+    The only points satisfying $Np$ or $NNp$ and falsifying $t$ are the two entire blocks.
+    Each falsifies $b_n$ for $n\le k$.
+    Hence, the root satisfies these premises and falsifies the conclusion.
+\end{proof}
+
+These results concern validity under all persistent valuations on a frame.
+In the substitution model, Lemma~\ref{lem:models}(1) uses only the given valuation and those obtained by substituting formulas.
+The arbitrary assignments to the labels in Theorem~\ref{thm:two} need not be available there.
+Thus, the argument does not establish Kripke completeness of an arbitrary Friedman logic.
+Even under that assumption the finite bound in Theorem~\ref{thm:reduction} leaves open how to treat points with the same set of indices $D(x)$.
+
+\begin{thebibliography}{9}
+    \bibitem{AK}
+    R.~N.~Almeida and S.~B.~Knudstorp.
+    \textit{Medvedev logic is undecidable}.
+    \href{https://arxiv.org/abs/2609.13359}{arXiv:2609.13359}, 2026.
+
+    \bibitem{joint}
+    \textit{Truth and Substitutional Consequence}.
+    Working manuscript, Section~9.
+\end{thebibliography}
+\end{document}

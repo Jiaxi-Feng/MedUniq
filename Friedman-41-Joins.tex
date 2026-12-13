@@ -1,0 +1,388 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=28mm]{geometry}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[enumerate]{label=(\arabic*),leftmargin=*,itemsep=.3em,topsep=.4em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\M}{\mathfrak M}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Pow}{\mathcal P}
+\title{Joins and the Representation of Finite Frames}
+\author{Working notes}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+    We give a sufficient condition for a finite rooted frame validating a structurally complete intermediate logic with the disjunction property to be a bounded morphic image of a finite Medvedev frame.
+    The condition concerns joins of points that have access to all endpoints.
+    It imposes no bound on the height of the frame.
+    We bound the number of endpoints needed for the representation and show how to weaken the condition.
+\end{abstract}
+
+\section{Introduction}
+
+Suppose that several points of a finite frame have exactly the same endpoints above them.
+How can we distinguish these points in a Medvedev frame?
+One possibility is to use several copies of each endpoint.
+Deleting a copy may then change the point represented, even when every endpoint is still present.
+But once we have omitted an endpoint altogether, it should make no difference which of its copies we deleted first.
+
+The height theorem of \cite{layers} treats this problem when any chain of points accessing all endpoints has at most three members.
+Here we allow chains of arbitrary length.
+We ask instead whether two such points have a least upper bound and whether we can still compute its restriction after we omit an endpoint.
+
+Our main result is a representation theorem under these two assumptions.
+The proof gives a bound in terms of the number of points needed to generate the others by taking joins.
+We first recall the facts about finite frames and substitutions that we shall use.
+We then construct the representation and examine the role of the assumption on restrictions.
+
+\section{Preliminaries}\label{sec:prelim}
+
+All frames in this note are finite partial orders.
+For a point $x$ in a frame $F$ let $\up x:=\{y\in F\mid x\le y\}$.
+A \textit{root} is a least point and an \textit{endpoint} is a maximal point.
+A map $f$ between frames is a \textit{bounded morphism} if $f[\up x]=\up f(x)$ for each $x$.
+In particular, it preserves order.
+
+For a finite nonempty set $X$, the \textit{Medvedev frame} $\M_X$ consists of the nonempty subsets of $X$, ordered by reverse inclusion.
+Thus, $\M_X$ has $|X|$ endpoints.
+Let $\ML$ be the logic of these frames, with persistent valuations and the usual intuitionistic truth clauses.
+Call $F$ \textit{representable} if some $\M_X$ maps onto $F$ by a bounded morphism.
+Pulling a valuation back by a bounded morphism preserves truth at corresponding points, by induction on formulas.
+Thus, a representable frame validates $\ML$.
+
+Let $F$ have root $r$ and endpoint set $E$.
+The \textit{support} of $x$ is $S_x:=E\cap\up x$.
+For $\varnothing\ne H\subseteq E$ let $F_H:=\{x\in F\mid S_x=H\}$, with the inherited order.
+We shall work chiefly with the layer $R:=F_E$.
+
+\subsection{Restricting the support}
+
+If $\varnothing\ne H\subseteq S_x$, we want to retain just the endpoints in $H$ without moving any farther above $x$ than necessary.
+This means finding the least element of
+$$\{y\in F\mid x\le y,\ S_y\subseteq H\}.$$
+When this element exists we denote it by $\pi_H(x)$.
+It has support $H$, since each member of $H$ is itself in the displayed set.
+
+Suppose that $F$ validates an intermediate logic $L$ which is closed under uniform substitution, structurally complete, and has the disjunction property.
+In particular,
+$$A\to B\in L\iff\forall\mu\,(\mu A\in L\Rightarrow\mu B\in L),$$
+$$A\vee B\in L\iff A\in L\text{ or }B\in L.$$
+We recall how to use substitutions to obtain the restrictions on $F$.
+We shall need the same substitutions again in Section~\ref{sec:joins}.
+
+On a finite set of letters $P$, a \textit{tuple} $v$ assigns a formula $vp$ to each $p\in P$.
+The parameters in these formulas may be any propositional letters.
+We identify formulas equivalent in $L$.
+Let $v\le w$ iff $w=\mu v$ for some substitution $\mu$, where $v$ is applied first.
+The identity tuple $\id$ is least in this preorder.
+Let $v\sim w$ iff $v\le w\le v$.
+
+\begin{lemma}\label{lem:tuples}
+    For some finite $P$ there is a surjective bounded morphism $h$ from the tuples on $P$ to $F$.
+    Give $v$ support $S_{h(v)}$.
+    The following assertions hold.
+    \begin{enumerate}
+        \item
+        For $\varnothing\ne H\subseteq S_{h(v)}$, the successors of $v$ supported in $H$ have a least member $v_H$, unique up to $\sim$.
+        Its image under $h$ is $\pi_H(h(v))$.
+        \item
+        There is a sum $u+v$ of two tuples, with support $S_{h(u)}\cup S_{h(v)}$.
+        It lies below both $u$ and $v$ and is increasing in each argument.
+        Restriction to $H$ restricts the two summands separately, omitting a summand if its support misses $H$.
+        These assertions about tuples are understood up to $\sim$.
+        \item
+        For $\varnothing\ne H\subseteq K\subseteq E$, the map $\pi_H:F_K\to F_H$ is a surjective bounded morphism, and $\pi_H\pi_K(x)=\pi_H(x)$ whenever $K\subseteq S_x$.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    These are the diagram, restriction, sum, and layer results of \cite[Section~2]{layers}.
+    We recall how the support used here is read on tuples.
+    For each upward closed $U\subseteq F$ the diagram gives a formula $B_U$ over $P$ with
+    $$h(v)\in U\iff vB_U\in L.$$
+    With $v\models p$ iff $vp\in L$, induction gives $v\models B_U$ iff $vB_U\in L$, by the two equivalences for $L$ above.
+    Moreover, $S_{h(v)}=\{h(dv)\mid d\text{ substitutes constants}\}$.
+    Indeed, every endpoint above $h(v)$ can first be reached by a successor of $v$ and then retained by substituting constants.
+    Conversely, a constant tuple has only itself as a successor up to equivalence.
+
+    Thus, restricting to $H$ amounts to requiring that all Boolean values of the tuple belong to the set of assignments $a$ on $P$ with $h(a)\in H$.
+    The least tuple subject to this restriction exists by \cite[Section~2]{rows}.
+    Its image is the required least point by the successor condition for $h$.
+    The sum in (2) is obtained after renaming parameters apart by choosing a fresh $s$ and defining
+    $$(u+v)p:=(\neg\neg s\wedge up)\vee(\neg s\wedge vp),$$
+    where $\neg A$ abbreviates $A\to\bot$.
+    Its successors are precisely the successors of either summand and the sums of successors of both, up to $\sim$, by \cite[Section~2]{rows}.
+    In particular, we may keep just one summand or replace each by any successor.
+    The least successor supported in $H$ is therefore the sum of the restrictions to $H$, with absent terms omitted.
+    The last identity in (3) follows directly from leastness.
+\end{proof}
+
+When $H$ meets $S_{h(v)}$ we also write $v_H$ for $v_{H\cap S_{h(v)}}$.
+Let $\lambda_H$ be the restriction of $\id$ to $H$.
+Then $\lambda_E\sim\id$, and $\lambda_K\le\lambda_H$ if $\varnothing\ne H\subseteq K$.
+For convenience, when $\lambda_\varnothing$ occurs as a summand, we omit it.
+No point of $F$ has empty support.
+
+\subsection{Extending a map to all supports}
+
+We next recall why it suffices to represent the layer $R$ with a suitable condition on its projections.
+This part uses only the leastness of the restrictions and Lemma~\ref{lem:tuples}(3).
+
+\begin{lemma}\label{lem:extend}
+    Let $X$ be the disjoint union of nonempty finite sets $X_e$ for $e\in E$.
+    For $Y\subseteq X$ let $D(Y):=\{e\in E\mid Y\cap X_e\ne\varnothing\}$.
+    Suppose $g$ maps the sets $Y$ with $D(Y)=E$, ordered by reverse inclusion, onto $R$ by a bounded morphism.
+    Suppose also that for each nonempty $H\subseteq E$, the value $\pi_H(g(Y))$ depends only on $Y\cap X_e$ for $e\in H$.
+    Then $\M_X$ maps onto $F$ by a bounded morphism.
+\end{lemma}
+
+\begin{proof}
+    As in \cite[Section~4]{layers}, complete any nonempty $Y\subseteq X$ by adding all of $X_e$ for each $e\notin D(Y)$.
+    Denote the resulting set by $\widehat Y$ and define
+    $$f(Y):=\pi_{D(Y)}(g(\widehat Y)).$$
+    By hypothesis, we could equally well have added any nonempty part of each missing $X_e$.
+
+    If $\varnothing\ne Z\subseteq Y$, choose such a completion $Z'$ of $Z$ within $\widehat Y$.
+    Then $g(\widehat Y)\le g(Z')\le f(Z)$.
+    Since $S_{f(Z)}=D(Z)\subseteq D(Y)$, leastness gives $f(Y)\le f(Z)$.
+
+    Conversely, let $z\ge f(Y)$ and $H:=S_z$.
+    We have $\pi_H(g(\widehat Y))\le z$.
+    By Lemma~\ref{lem:tuples}(3) choose $w\in R$ above $g(\widehat Y)$ with $\pi_H(w)=z$.
+    Choose $Z'\subseteq\widehat Y$ with $D(Z')=E$ and $g(Z')=w$.
+    Retaining just the members of $Z'$ belonging to $X_e$ for $e\in H$ gives a nonempty $Z\subseteq Y$.
+    Since $Z'$ is a completion of $Z$, we have $f(Z)=z$.
+    Finally, $f(X)=r$, as required.
+\end{proof}
+
+\section{A representation using joins}\label{sec:joins}
+
+We can verify the condition on $g$ in Lemma~\ref{lem:extend} by omitting one endpoint at a time.
+We shall construct $g$ by taking a join in $R$.
+We therefore require that the effect of omitting an endpoint can be determined from the corresponding restrictions of the terms of the join.
+
+Recall that a \textit{join} $x\vee y$ is a least upper bound of $x,y$ in the order under consideration.
+If every pair in $R$ has a join, we call $R$ a \textit{join-semilattice}.
+The empty join is $r$.
+A point $j\ne r$ is \textit{join-irreducible} if $j=x\vee y$ implies $j=x$ or $j=y$.
+Let $J$ be the set of these points.
+Every $z\in R$ is the join of the members of $J$ below it.
+Indeed, if $z\ne r$ is not itself join-irreducible, write it as a join of two strictly smaller points and apply induction.
+
+For $e\in E$ with $|E|\ge2$ abbreviate $\pi_{E\setminus\{e\}}$ to $\pi_{-e}$.
+We say that \textit{equality under $\pi_{-e}$ is preserved by joins} if for all $x,x',y\in R$,
+$$\pi_{-e}(x)=\pi_{-e}(x')\ \Longrightarrow\ \pi_{-e}(x\vee y)=\pi_{-e}(x'\vee y).$$
+The condition concerns joins in $R$ alone.
+When $|E|=1$, there is no condition to check.
+
+\begin{theorem}\label{thm:main}
+    Let $F$ be a finite rooted frame validating $L$.
+    Suppose $R=F_E$ is a join-semilattice and equality under each $\pi_{-e}$ is preserved by joins.
+    Then some $\M_X$ maps onto $F$ by a bounded morphism with
+    $$|X|\le |E|(1+|J|).$$
+    In particular, $F$ validates $\ML$.
+\end{theorem}
+
+For each $j\in J$ we would like to decide separately at each endpoint whether to include $j$ in the join.
+What value should we use when only some of the endpoints have been chosen?
+We first answer this question for an arbitrary $x\in R$.
+
+\begin{lemma}\label{lem:parts}
+    For every $x\in R$ there are points $p_D(x)\in R$ for $D\subseteq E$ with the following properties.
+    \begin{enumerate}
+        \item
+        $p_\varnothing(x)=r$ and $p_E(x)=x$.
+        \item
+        $D\subseteq D'$ implies $p_D(x)\le p_{D'}(x)$.
+        \item
+        If $\varnothing\ne H\subseteq E$, then $\pi_H(p_D(x))=\pi_H(p_{D\cap H}(x))$.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    Choose a tuple $v$ with $h(v)=x$ and define
+    $$p_D(x):=h(v+\lambda_{E\setminus D}).$$
+    The support of $v$ is $E$, so every $p_D(x)$ belongs to $R$.
+    When $D=\varnothing$, the sum lies below the identity up to $\sim$.
+    When $D=E$, the second summand is absent.
+    This proves (1).
+    If $D\subseteq D'$, the second summand can be restricted further to $E\setminus D'$ or omitted when $D'=E$.
+    This proves (2).
+    Finally, $(\lambda_{E\setminus D})_H\sim\lambda_{H\setminus D}$ whenever $H\setminus D\ne\varnothing$, by leastness.
+    Omitting this summand if $H\setminus D=\varnothing$, Lemma~\ref{lem:tuples} gives
+    \begin{align*}
+        \pi_H(p_D(x))
+        &=h(v_H+\lambda_{H\setminus D})\\
+        &=\pi_H(p_{D\cap H}(x)),
+    \end{align*}
+    since $H\setminus D=H\setminus(D\cap H)$.
+\end{proof}
+
+For example, when $E=\{a,b\}$ the point $p_{\{a\}}(x)$ lies below $x$.
+Its projection to $\{a\}$ is $\pi_{\{a\}}(x)$, while its projection to $\{b\}$ is $\pi_{\{b\}}(r)$.
+These two assertions follow from (3) by taking $D=E$ and $D=\{a\}$, respectively.
+The proof of Lemma~\ref{lem:parts} used no joins.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+    First let each $e\in E$ choose a subset $A_e\subseteq J$.
+    Order the tuples $A=(A_e)_{e\in E}$ by inclusion in each position.
+    For $j\in J$ let $D_j(A):=\{e\in E\mid j\in A_e\}$.
+    Define
+    $$G(A):=\bigvee_{j\in J}p_{D_j(A)}(j).$$
+    The map $G$ is increasing by Lemma~\ref{lem:parts}(2) and sends the tuple of empty sets to $r$.
+
+    Suppose $z\ge G(A)$ in $R$.
+    To obtain $z$, add all of $J_z:=\{j\in J\mid j\le z\}$ to each $A_e$.
+    Denote the enlarged tuple by $A'$.
+    Then $D_j(A')=E$ for $j\in J_z$, and $D_j(A')=D_j(A)$ otherwise.
+    Hence,
+    \begin{align*}
+        G(A')&=\bigvee_{j\in J_z}j\ \vee\bigvee_{j\in J\setminus J_z}p_{D_j(A)}(j)\\
+        &=z,
+    \end{align*}
+    since each unchanged term is at most $G(A)\le z$.
+    Thus, $G$ is a surjective bounded morphism.
+
+    Next suppose only $A_e$ is changed, with $|E|\ge2$.
+    Each $D_j(A)$ can change only in membership of $e$.
+    By Lemma~\ref{lem:parts}(3), the projection under $\pi_{-e}$ of each term of the join stays the same.
+    Replacing one term at a time, the hypothesis on joins gives the same conclusion for $G(A)$.
+    For $\varnothing\ne H\subseteq E$ and $e\notin H$ we have $\pi_H\pi_{-e}=\pi_H$.
+    Thus, $\pi_H(G(A))$ depends only on the $A_e$ for $e\in H$.
+
+    Finally, let $X_e$ be a copy of $J\cup\{*\}$ for each $e$, with $*$ a new element.
+    Take the copies pairwise disjoint.
+    Identifying the elements of a copy with their labels, define $b_e:\M_{X_e}\to(\Pow(J),\subseteq)$ by
+    $$b_e(U):=\begin{cases}
+        J\setminus U & \text{if }*\in U,\\
+        J & \text{if }*\notin U.
+    \end{cases}$$
+    This map is increasing.
+    If $*\in U$, every superset $C$ of $b_e(U)$ is obtained by deleting the members of $C$ from $U$ and retaining $*$.
+    If $*\notin U$, the value is already greatest.
+    Hence, $b_e$ is a surjective bounded morphism.
+
+    On subsets $Y$ meeting every $X_e$ let
+    $$g(Y):=G\big((b_e(Y\cap X_e))_{e\in E}\big).$$
+    The choices of subsets in the different $X_e$ are independent, so the maps $b_e$ together give a bounded morphism onto the tuples $A$.
+    By composition, $g$ is a surjective bounded morphism onto $R$.
+    The dependence condition proved for $G$ gives the hypothesis of Lemma~\ref{lem:extend}.
+    Applying it to $X=\bigcup_{e\in E}X_e$ proves the theorem.
+\end{proof}
+
+\section{The number of copies and the role of joins}
+
+Sometimes a point $j$ can already be obtained by making a choice at just one endpoint.
+In this case we can omit the copies labelled $j$ at all the other endpoints.
+
+\begin{corollary}\label{cor:size}
+    Under the hypotheses of Theorem~\ref{thm:main}, choose $C_j\subseteq E$ with $p_{C_j}(j)=j$ for each $j\in J$.
+    Then $F$ has a representation with
+    $$|X|=|E|+\sum_{j\in J}|C_j|.$$
+\end{corollary}
+
+\begin{proof}
+    At $e$ use $I_e:=\{j\in J\mid e\in C_j\}$ in place of $J$ in the definition of $X_e$ and $b_e$.
+    Thus, $A_e\subseteq I_e$.
+    To reach $z\ge G(A)$ add $J_z\cap I_e$ to $A_e$ at each $e$.
+    For $j\in J_z$ we now have $D_j(A')=C_j$, so the new term is still $j$.
+    All other terms remain unchanged.
+    The argument for the projections is the same.
+\end{proof}
+
+\begin{example}
+    Suppose $|E|\ge2$ and $x\mapsto(\pi_{\{e\}}(x))_{e\in E}$ is an order isomorphism of $R$ onto a product of finite chains $F_{\{e\}}$.
+    Equality under $\pi_{-e}$ implies equality of the entries other than $e$.
+    Conversely, if $x,x'$ agree at all entries other than $e$, apply Lemma~\ref{lem:parts} to $x$ with $D=E\setminus\{e\}$.
+    The resulting point has the same entries except that the entry at $e$ is least.
+    It has the same $\pi_{-e}$ projection as $x$ by part (3).
+    Doing this for $x'$ gives the same point.
+    Hence, equality under $\pi_{-e}$ is exactly equality off $e$, and is preserved by joins.
+
+    A join-irreducible point has just one entry above the least value, say at $e$.
+    Thus, $p_{\{e\}}(j)=j$ by Lemma~\ref{lem:parts}(3), and $C_j=\{e\}$ suffices.
+    If the chains have $n_e$ points, Corollary~\ref{cor:size} gives $|X|=\sum_{e\in E}n_e$.
+    This is best possible.
+    A longest chain of $R$ has $1+\sum_{e\in E}(n_e-1)$ points.
+    Lift it along any representation, beginning at $X$.
+    Each strict step removes at least one element, and the last set still needs at least one element for each endpoint of $F$.
+\end{example}
+
+We can also weaken the assumption on joins.
+In the proof of Theorem~\ref{thm:main} we only change one term of the join at a time.
+We need to compare the two values of that term after taking its join with the remaining terms.
+This observation gives a criterion stated entirely in terms of the order.
+
+\begin{proposition}\label{prop:local}
+    Suppose $F$ has the least restrictions and the bounded morphisms of Lemma~\ref{lem:tuples}(3), and $R$ is a join-semilattice.
+    For each $j\in J$ suppose there is an increasing map $w_j:(\Pow(E),\subseteq)\to R$ with $w_j(\varnothing)=r$ and $w_j(E)=j$ such that
+    $$\pi_{-e}(w_j(D)\vee z)=\pi_{-e}(w_j(D\cup\{e\})\vee z)$$
+    for every $D\subseteq E$, $e\notin D$, and $z\in R$ when $|E|\ge2$.
+    Then the conclusions of Theorem~\ref{thm:main} and Corollary~\ref{cor:size} hold with $w_j(D)$ in place of $p_D(j)$.
+\end{proposition}
+
+\begin{proof}
+    Use $w_j(D_j(A))$ as the term indexed by $j$ in $G(A)$.
+    In comparing two joins differing only in this term, take $z$ to be the join of all other terms.
+    The displayed equality is precisely what we need in the proof of Theorem~\ref{thm:main}.
+    The remaining steps use only the order, the two extreme values of $w_j$, and Lemma~\ref{lem:extend}.
+\end{proof}
+
+In particular, suppose $|E|\ge2$ and for each $j\in J$ there is an $e(j)\in E$ such that
+$$\pi_{-e(j)}(j\vee z)=\pi_{-e(j)}(z)\text{ for all }z\in R.$$
+Let $w_j(D)=j$ if $e(j)\in D$ and $w_j(D)=r$ otherwise.
+Then $C_j=\{e(j)\}$ suffices, and we need just $|E|+|J|$ elements.
+The following example satisfies this condition although equality under a projection is not preserved by joins.
+
+\begin{example}\label{ex:failure}
+    Let $E=\{a,b\}$ and let $A=\{a_0<a\}$ and $B=\{b_0<b\}$.
+    Let $K=\{0,u,v,1\}$ be the four-element diamond, with $0<u<1$, $0<v<1$ and $u,v$ incomparable.
+    Define $s:K\to A$ by $s(1)=a$ and $s(0)=s(u)=s(v)=a_0$.
+
+    Form $F$ from the disjoint union of $R:=K\times B$, $A$, and $B$, retaining their orders.
+    For $(k,d)\in R$ put $(k,d)\le c$ for $c\in A$ iff $s(k)\le c$, and $(k,d)\le c$ for $c\in B$ iff $d\le c$.
+    Make no other comparisons.
+    Then $F$ has root $(0,b_0)$ and endpoints $a,b$.
+    The layers $F_{\{a\}},F_{\{b\}},F_E$ are $A,B,R$, respectively.
+    The restrictions from $R$ are
+    $$\pi_{\{a\}}(k,d)=s(k),\qquad \pi_{\{b\}}(k,d)=d.$$
+    Each gives the least successor with the required support.
+    They are surjective bounded morphisms, since both coordinate maps are and $s$ has this property.
+
+    The join-irreducible points are $(u,b_0),(v,b_0)$ and $(0,b)$.
+    For the first two choose $e(j)=a$, since joining with either leaves the second entry unchanged.
+    For the third choose $e(j)=b$, since joining with $(0,b)$ leaves the first entry unchanged.
+    Hence, Proposition~\ref{prop:local} gives a representation on five elements.
+
+    But $(u,b_0)$ and $(0,b_0)$ both project to $a_0$ under $\pi_{\{a\}}$.
+    Taking their respective joins with $(v,b_0)$ gives $(1,b_0)$ and $(v,b_0)$, whose projections are $a$ and $a_0$.
+    Thus, equality under $\pi_{\{a\}}$ is not preserved by joins.
+\end{example}
+
+The example also shows that the hypothesis on joins cannot follow from validity of $L$ alone.
+Indeed, the frame validates $\ML$ and $L\subseteq\ML$ by the finite coding argument of \cite[Section~1]{finite}.
+The general representation problem remains open here.
+
+\begin{thebibliography}{9}
+    \bibitem{layers}
+    \textit{Representing Finite Frames by Their Layers}.
+    Companion notes, \texttt{Friedman-41-Finite-Layers.tex}.
+    \bibitem{rows}
+    \textit{Two Boolean Assignments Suffice}.
+    Companion notes, \texttt{Friedman-41-Two-Rows.tex}.
+    \bibitem{finite}
+    \textit{Finite Representation for Substitutional Implication}.
+    Companion notes, \texttt{Friedman-41-Finite-Representation.tex}.
+\end{thebibliography}
+\end{document}

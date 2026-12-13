@@ -1,0 +1,518 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=28mm]{geometry}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[enumerate]{label=(\arabic*),ref=\arabic*,leftmargin=*,itemsep=.3em,topsep=.4em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\M}{\mathfrak M}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\KP}{\mathsf{KP}}
+\newcommand{\Lang}{\mathcal L}
+\newcommand{\Sol}{\mathcal F}
+\newcommand{\cl}{\operatorname{cl}}
+\title{Closed Sets of Logics and Witnesses to Failure}
+\author{Research notes}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+    Structural completeness requires a substitution witnessing the failure of each implication outside a logic.
+    We first ask for such a witness in a logic agreeing with the given one on a finite list of formulas.
+    Iterating this requirement leaves exactly the closure of the structurally complete intermediate logics with the disjunction property.
+    After just two steps all remaining logics agree on a translation of finite first-order satisfiability.
+    Consequently, no nonempty closed subclass of the logics remaining at this stage can be specified by a computably enumerable list of forbidden finite patterns.
+\end{abstract}
+
+\section{Introduction}
+
+Is Medvedev's logic the only structurally complete intermediate logic with the disjunction property?
+Suppose we want to construct another such logic by deciding, one formula at a time, which formulas to include.
+If we leave out $A\to B$, we must eventually include $\sigma A$ and leave out $\sigma B$ for some substitution $\sigma$.
+The choice of $\sigma$ may affect later decisions.
+
+We first allow the witness to depend on how many decisions we have made.
+Thus, given any finite list of formulas on which we already know the answers, we ask whether some logic giving these answers supplies the witness.
+We repeat the test using only logics that have passed the preceding tests.
+
+There are two main results.
+First, at the stage where no further logic is removed, every finite list of answers still possible is realized by a structurally complete logic in the class.
+In particular, finding any logic different from Medvedev's at that stage would suffice to disprove uniqueness.
+Second, two steps already force agreement on a computable translation of the halting problem.
+This limits the kinds of conditions one can use to describe a nonempty class preserved by the test.
+
+We organize the argument as follows.
+Section~\ref{sec:prelim} describes the space of logics.
+Section~\ref{sec:iteration} gives the iteration and identifies the set left at the end.
+Sections~\ref{sec:one} and~\ref{sec:two} examine the first two steps.
+Section~\ref{sec:effective} gives the consequence for computably enumerable conditions.
+
+\section{Preliminaries}\label{sec:prelim}
+
+We shall specify a logic by saying for each formula whether it belongs to the logic.
+We first describe the conditions that can be checked by examining finitely many answers at a time.
+
+Let $\Lang$ be the set of formulas on countably many letters with $\bot,\wedge,\vee,\to$.
+Let $NA:=A\to\bot$ and $\top:=N\bot$.
+We use $A\leftrightarrow B$ for $(A\to B)\wedge(B\to A)$.
+Empty conjunctions and disjunctions are $\top$ and $\bot$, respectively.
+A substitution replaces letters simultaneously by formulas and commutes with the connectives.
+The composite $\tau\sigma$ applies $\sigma$ first.
+
+An \textit{intermediate logic} is a set $K$ of formulas containing intuitionistic propositional logic $\IPC$, contained in classical propositional logic and closed under substitution and modus ponens.
+It has the \textit{disjunction property} if $A\vee B\in K$ implies $A\in K$ or $B\in K$.
+A \textit{witness} to $A\to B\notin K$ is a substitution $\sigma$ with $\sigma A\in K$ and $\sigma B\notin K$.
+Such a witness excludes $A\to B$ by substitution and modus ponens.
+The logic $K$ is \textit{structurally complete} if each implication outside $K$ has a witness.
+Let $\Sol$ be the class of intermediate logics having both properties.
+
+For a finite nonempty set $D$, the \textit{Medvedev frame} $\M_D$ consists of all nonempty subsets of $D$, ordered by reverse inclusion.
+We use persistent valuations, so the truth of a letter at $Y$ passes to all nonempty subsets of $Y$.
+An implication holds at $Y$ iff every nonempty subset of $Y$ satisfying its antecedent satisfies its consequent.
+The logic $\ML$ consists of the formulas valid on all these frames.
+By \cite[Lemma~2.1 and the end of Section~2]{finite}, $\ML\in\Sol$ and $K\subseteq\ML$ for every $K\in\Sol$.
+
+Identify a set of formulas with its characteristic function in $2^{\Lang}$.
+For finite sets $\Gamma,\Delta\subseteq\Lang$, the \textit{basic open set}
+$$[\Gamma\mid\Delta]:=\{K\subseteq\Lang\mid\Gamma\subseteq K,\ K\cap\Delta=\varnothing\}$$
+specifies finitely many positive and negative answers.
+We abbreviate $[\{A\}\mid\varnothing]$ by $[A]$.
+These basic sets are also closed, since their complements are finite unions of basic open sets.
+For any $U\subseteq 2^{\Lang}$, a point belongs to its \textit{closure} $\cl U$ iff every basic open set containing the point meets $U$.
+
+The space $2^{\Lang}$ is compact.
+Indeed, given a cover by open sets with no finite subcover, enumerate the formulas.
+At each step choose an answer to the next question so that the basic set specified so far still has no finite subcover.
+One of the two answers must have this property.
+The resulting point lies in a member of the cover, and this member contains the basic set specified at some finite step, a contradiction.
+
+Let
+$$X_0:=\{K\subseteq\ML\mid K\text{ is an intermediate logic with the disjunction property}\}.$$
+This set is closed.
+For example, a failure of closure under modus ponens is detected by the three answers $A,A\to B\in K$ and $B\notin K$.
+Each other violation is likewise witnessed by finitely many answers.
+Hence, $X_0$ is compact and contains $\Sol$.
+Membership in $X_0$ does not require structural completeness.
+
+\section{Requiring witnesses in nearby logics}\label{sec:iteration}
+
+For a fixed implication the existence of a witness is an open condition.
+Once a witness is known, only two answers are needed to check it.
+This observation lets us impose one condition for each implication and then meet all the conditions at once.
+
+For $F=A\to B$ let
+$$W_F:=\bigcup_\sigma[\{\sigma A\}\mid\{\sigma B\}],\qquad U_F:=[F]\cup W_F.$$
+Thus, $\Sol=X_0\cap\bigcap_F U_F$, where $F$ ranges over all implications.
+For a closed $X\subseteq X_0$ define
+$$D(X):=\bigcap_F\cl(X\cap U_F).$$
+Since $X$ is closed, $D(X)\subseteq X$.
+Also, $X\subseteq Y$ implies $D(X)\subseteq D(Y)$ for closed $X,Y\subseteq X_0$.
+
+For $K\in X$ the following are equivalent.
+\begin{enumerate}
+    \item
+    $K\in D(X)$.
+    \item
+    If $A\to B\notin K$, then for every finite list of formulas there is an $H\in X$ agreeing with $K$ on the list and having a witness to $A\to B\notin H$.
+\end{enumerate}
+Indeed, for an omitted implication we may include the implication itself in the list.
+This excludes the alternative $H\in[F]$.
+For an implication in $K$ we already have $K\in X\cap U_F$.
+
+Starting with $X_0$, define $X_{\alpha+1}:=D(X_\alpha)$ and $X_\lambda:=\bigcap_{\alpha<\lambda}X_\alpha$ for each nonzero limit ordinal $\lambda$.
+All these sets are closed and form a decreasing sequence.
+
+\begin{theorem}\label{thm:fixed}
+    There is a countable ordinal $\gamma$ with $X_\gamma=X_{\gamma+1}$.
+    For any such $\gamma$ we have $X_\gamma=\cl\Sol$.
+\end{theorem}
+
+\begin{proof}
+    Whenever $X_{\alpha+1}\subsetneq X_\alpha$, choose a basic open set meeting $X_\alpha$ and disjoint from $X_{\alpha+1}$.
+    Such a set exists since $X_{\alpha+1}$ is closed.
+    The same basic set cannot be chosen at any later stage.
+    There are only countably many basic open sets, so a strict decrease at every countable ordinal is impossible.
+
+    Each member of $\Sol$ belongs to every $U_F$.
+    Hence, by transfinite induction $\Sol\subseteq X_\alpha$ for all $\alpha$.
+    Since $X_\gamma$ is closed, $\cl\Sol\subseteq X_\gamma$.
+
+    For the reverse inclusion let $O$ be a basic open set meeting $X_\gamma$.
+    Enumerate the implications as $F_1,F_2,\ldots$.
+    Starting with $O_0=O$, choose basic open sets $O_n$ such that
+    $$O_n\subseteq O_{n-1}\cap U_{F_n},\qquad O_n\cap X_\gamma\ne\varnothing.$$
+    To make this choice, use $X_\gamma=D(X_\gamma)\subseteq\cl(X_\gamma\cap U_{F_n})$.
+    Thus, $O_{n-1}$ meets $X_\gamma\cap U_{F_n}$, and $O_{n-1}\cap U_{F_n}$ is open.
+
+    The nonempty closed sets $X_\gamma\cap O_n$ are nested.
+    By compactness they have a common member $K$.
+    Then $K\in X_0$ and $K\in U_F$ for every implication $F$, so $K\in O\cap\Sol$.
+    Thus, every basic open set meeting $X_\gamma$ meets $\Sol$.
+\end{proof}
+
+\begin{corollary}\label{cor:criterion}
+    For $B\in\ML$ there is a member of $\Sol$ omitting $B$ iff there is a nonempty closed $Y\subseteq X_0$ such that $Y\subseteq D(Y)$ and every member of $Y$ omits $B$.
+\end{corollary}
+
+\begin{proof}
+    For the forward direction use a singleton.
+    Conversely, $Y\subseteq X_\alpha$ for every $\alpha$ by monotonicity and transfinite induction.
+    The open set $2^{\Lang}\setminus[B]$ meets $Y$, hence meets $\cl\Sol$ and therefore $\Sol$.
+\end{proof}
+
+The theorem identifies the closure of $\Sol$.
+It does not assert that every point of this closure has witnesses in the very same logic.
+The corollary allows us to search for a closed set before making any choices of witnesses.
+
+\section{The first step}\label{sec:one}
+
+At the first step we can already settle all implications outside $\ML$.
+We first show how a negation in the antecedent can be made a theorem by a substitution.
+
+We shall use the elementary fact that every classically valid negation belongs to $\IPC$.
+Indeed, if $NA$ is classically valid, then under the literals of any Boolean assignment to the letters of $A$ we can prove $NA$ intuitionistically, by induction on $A$.
+Suppose that under the remaining assumptions we have both $p\to NA$ and $Np\to NA$.
+Assuming $A$ then gives $Np$ by the first implication and a contradiction by the second.
+Thus, $NA$ follows without deciding $p$.
+Repeat for each letter.
+In particular, classically equivalent negations are equivalent in $\IPC$.
+For if $NA,NB$ agree classically, both $N(NA\wedge B)$ and $N(NB\wedge A)$ are classically valid negations.
+
+\begin{lemma}\label{lem:negative}
+    Let $K$ be an intermediate logic and let $J$ be a negation.
+    If $J\to B\notin K$, there is a substitution $\eta$ with $\eta J\in\IPC$ and $\eta B\notin K$.
+    Moreover, $J\to(\eta H\leftrightarrow H)\in\IPC$ for every formula $H$.
+\end{lemma}
+
+\begin{proof}
+    If $J$ were classically unsatisfiable, $NJ$ and hence $J\to B$ would belong to $\IPC$.
+    Choose a Boolean assignment $a$ satisfying $J$.
+    For each letter $p$ in $J$ let $\eta p:=J\to p$ if $a(p)=1$, and $\eta p:=J\wedge p$ otherwise.
+    Fix all other letters.
+    Classically, the substitution leaves assignments satisfying $J$ unchanged and sends every other assignment to one agreeing with $a$ on the letters of $J$.
+    Thus, $\eta J$ is a classically valid negation.
+    The equivalence under $J$ follows by induction on $H$.
+    If $\eta B\in K$, it would give $J\to B\in K$.
+\end{proof}
+
+\begin{proposition}\label{prop:kp}
+    Every $K\in X_1$ contains the Kreisel--Putnam formula
+    $$\KP:=(Np\to(q\vee r))\to((Np\to q)\vee(Np\to r)).$$
+\end{proposition}
+
+\begin{proof}
+    If $K$ omits $\KP$, some $H\in X_0$ supplies a witness.
+    Thus, for some negation $J$ and formulas $B,C$,
+    $$J\to(B\vee C)\in H,\qquad J\to B\notin H,\qquad J\to C\notin H.$$
+    Use Lemma~\ref{lem:negative} for $J\to B$.
+    Then $\eta B\vee\eta C\in H$ and $\eta B\notin H$.
+    By the disjunction property $\eta C\in H$, so the equivalence under $J$ gives $J\to C\in H$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:finite}
+    If $F=A\to B\notin\ML$, one substitution witnesses $F\notin K$ for every $K\in X_1$.
+\end{lemma}
+
+\begin{proof}
+    Restrict a finite Medvedev countermodel to a root $D$ satisfying $A$ and falsifying $B$.
+    Partition the Boolean assignments to a finite list of fresh letters into nonempty parts indexed by $D$, described by formulas $\chi_i$.
+    For $S\subseteq D$ define $E_S:=NN\bigvee_{i\in S}\chi_i$.
+    For a family $\mathcal U$ of nonempty subsets closed under taking nonempty subsets let $E(\mathcal U):=\bigvee_{S\in\mathcal U}E_S$.
+    Let $\mathcal U_H$ be the truth set of $H$ in the chosen model and let $\rho p:=E(\mathcal U_p)$ for the letters of $F$.
+
+    We claim that $\rho H\leftrightarrow E(\mathcal U_H)$ belongs to every $K\in X_1$ for each subformula $H$.
+    For the lattice operations use $E_S\wedge E_T\leftrightarrow E_{S\cap T}$ and $E_\varnothing\leftrightarrow\bot$.
+    These equivalences follow from the facts about negations above, since a conjunction of negations is equivalent to a negation.
+    For implication we have
+    $$(E_S\to E_T)\leftrightarrow E_{(D\setminus S)\cup T}$$
+    in $\IPC$, since the left side of the equivalence is intuitionistically equivalent to a negation and the two sides agree classically.
+    For fixed $S$, repeated use of Proposition~\ref{prop:kp} gives $(E_S\to\bigvee_T E_T)\leftrightarrow\bigvee_T(E_S\to E_T)$ for a nonempty finite disjunction.
+    To allow an empty disjunction, adjoin $E_\varnothing$ throughout.
+
+    More explicitly, let $\mathcal U=\mathcal U_{H_1}$ and $\mathcal V=\mathcal U_{H_2}$.
+    The implication $E(\mathcal U)\to E(\mathcal V)$ is equivalent in $K$ to
+    $$\bigwedge_{S\in\mathcal U}\bigvee_{T\in\mathcal V\cup\{\varnothing\}}E_{(D\setminus S)\cup T}.$$
+    Distributing the conjunction, each disjunct has index $\bigcap_{S\in\mathcal U}((D\setminus S)\cup T_S)$ for choices $T_S\in\mathcal V\cup\{\varnothing\}$.
+    A nonempty $Y$ is contained in some such index iff $Y\cap S\in\mathcal V\cup\{\varnothing\}$ for every $S\in\mathcal U$.
+    Indeed, the condition permits the choice $T_S=Y\cap S$, and conversely $Y\cap S\subseteq T_S$ suffices by closure under nonempty subsets.
+    The condition is exactly $Y\models H_1\to H_2$, since the nonempty intersections $Y\cap S$ are precisely the nonempty subsets of $Y$ satisfying $H_1$.
+    Adding terms indexed by smaller nonempty sets does not change the disjunction since $E_Y$ implies $E_Z$ for $Y\subseteq Z$.
+    This proves the claim, including the case $\mathcal U=\varnothing$ with empty intersection $D$.
+
+    Since $D\models A$, the disjunction for $A$ contains $E_D$, a theorem of $\IPC$.
+    Since $D\not\models B$, each $E_T$ occurring for $B$ fails under some Boolean assignment.
+    The disjunction property gives $\rho B\notin K$.
+\end{proof}
+
+Thus, from $X_1$ onwards only implications in $\ML$ can cause a further deletion.
+It remains to see how much agreement on such implications is obtained at the second step.
+
+\section{The second step}\label{sec:two}
+
+We use the translation $\theta\mapsto\Phi_\theta$ of \cite[Theorem~3.1]{finite}.
+There it was applied to structurally complete logics.
+Here an omitted implication in $K\in X_2$ may have a witness only in another logic $H\in X_1$.
+Even in $H$ we cannot assume that further witnesses are available.
+
+\begin{theorem}\label{thm:second}
+    For every $K\in X_2$ and every first-order sentence $\theta$ in a finite relational language with equality and positive arities,
+    $$\Phi_\theta\notin K\iff\theta\text{ has a finite model}.$$
+\end{theorem}
+
+\begin{proof}[Proof outline]
+    If $\theta$ has a finite model, the construction in \cite[Section~3]{finite} gives a finite Medvedev countermodel to $\Phi_\theta$.
+    Since $K\subseteq\ML$, this proves one direction.
+    Conversely, choose a witness in some $H\in X_1$.
+    Its Boolean assignments will provide the elements of a finite model.
+    We shall first make certain choices of assignments in $H$ itself.
+    We can then use a different member of $X_0$ for each further witness, because all the comparisons between assignments take place in ordinary finite Medvedev models.
+\end{proof}
+
+\subsection{The formulas of the translation}
+
+We recall the notation needed from \cite[Sections~3--4]{finite}.
+By \cite[Lemma~3.2]{finite}, we may first expand the language and replace $\theta$ by a finite list of sentences
+$$\forall x_1\cdots\forall x_{k-1}\exists x_k\,\Delta_l(x_1,\ldots,x_k),$$
+where $k\ge3$, the matrices are quantifier-free and all arities are at most $k$.
+A nonempty structure satisfies $\theta$ iff it has an expansion satisfying the list.
+
+Let $I:=\{1,\ldots,k+1\}$ be the set of colors.
+For $J\subseteq I$ with $|J|\ge2$, a \textit{diagram} on $J$ gives all the atomic truth values of a tuple $(x_i)_{i\in J}$ in some structure of the expanded language, including equality and repeated arguments.
+There are finitely many diagrams.
+Let $\Lambda$ consist of the following labels.
+\begin{itemize}
+    \item
+    For each color $i$, the labels $a_i,d_i,c_i$ record the presence of at least one vertex, at least two vertices, or the whole class of that color, respectively.
+    \item
+    For each diagram $D$ on $J$, the label $e_D$ records a tuple of the indicated colors with diagram $D$.
+    Let $E_J$ be the set of labels for diagrams on $J$.
+\end{itemize}
+For each $u\in\Lambda$ a letter $p_u$ asserts that $u$ is absent.
+Let $P_R:=\bigwedge_{u\in R}p_u$ for $R\subseteq\Lambda$.
+The labels to be retained at a witness to $u$ form a set $Q_u$.
+Let $Q_{a_i}:=\{a_i\}$, $Q_{d_i}:=\{a_i,d_i\}$, $Q_{c_i}:=\{a_i,d_i,c_i\}$ and
+$$Q_{e_D}:=\{a_i\mid i\in J\}\cup\{e_{D\upharpoonright Z}\mid Z\subseteq J,\ |Z|\ge2\}.$$
+
+The finite set $\Gamma$ contains $P_\Lambda\to\bot$ and, for all labels $u$,
+$$p_v\to p_u\quad(v\in Q_u),\qquad (P_{\Lambda\setminus Q_u}\to p_u)\to p_u.$$
+In a model satisfying these formulas throughout, the set of present labels at each point is nonempty.
+If $u$ is present, a successor has exactly the labels $Q_u$.
+Indeed, the last formula requires a successor where $p_u$ fails and $P_{\Lambda\setminus Q_u}$ holds, and the first implications force all labels in $Q_u$ to be present there.
+
+The other formulas in $\Gamma$ express the following requirements on present labels.
+The condition that the presence of all labels in $R$ imply the presence of some label in $T$ is expressed by $P_T\to\bigvee_{u\in R}p_u$.
+\begin{enumerate}[label=(\roman*),ref=\roman*]
+    \item\label{req:tuple}
+    If all $a_i$ for $i\in J$ occur and $|J|\ge2$, some label in $E_J$ occurs.
+    \item\label{req:copy}
+    If $a_i,c_j$ occur and $i\ne j$, some pair label asserting $x_i=x_j$ occurs.
+    \item\label{req:exist}
+    If $a_1,\ldots,a_{k-1},c_k$ occur, then either some $d_i$ with $i<k$ occurs or, for each $l$, a diagram label on $\{1,\ldots,k\}$ satisfying $\Delta_l$ occurs.
+\end{enumerate}
+Finally, $\Phi_\theta:=(\bigwedge\Gamma)\to\bigvee_{i\in I}p_{c_i}$.
+
+\subsection{What can be kept fixed}
+
+Suppose $\Phi_\theta\notin K$ with $K\in X_2$.
+By the definition of $X_2$ there are $H\in X_1$ and a substitution $\sigma$ such that
+$$\sigma\Gamma\subseteq H,\qquad \sigma p_{c_i}\notin H\text{ for every }i\in I.$$
+Fix $H,\sigma$ for the remainder of the proof.
+Let $B_u:=\sigma p_u$, and let $P$ consist of the letters occurring in the $B_u$.
+For any $H'\in X_0$ containing $\sigma\Gamma$ and any substitution $\tau$, define
+$$S_{H'}(\tau):=\{u\in\Lambda\mid\tau B_u\notin H'\}.$$
+These sets satisfy \eqref{req:tuple}--\eqref{req:exist}.
+Indeed, if all members of $R$ are present, the disjunction $\bigvee_{u\in R}\tau B_u$ is outside $H'$ by the disjunction property.
+The implication for $R,T$ then gives $\tau\sigma P_T\notin H'$.
+Also $u\in S_{H'}(\tau)$ implies $Q_u\subseteq S_{H'}(\tau)$.
+At this point we cannot infer that a further substitution realizes exactly $Q_u$ in $H'$.
+
+Call the Boolean assignments on $P$ \textit{vertices}.
+At a singleton the $B_u$ are evaluated classically.
+Exactly one label $a_i$ occurs there, and no other label occurs.
+In fact, $\sigma\Gamma\subseteq H\subseteq\ML$, so every present label $u$ has a witness at that same singleton.
+Each $Q_u$ contains a color label, whose own witness has just that label.
+Call $i$ the color of the vertex.
+Each Boolean assignment $b$ on the parameters of the $\tau p$ for $p\in P$ induces the vertex $p\mapsto b(\tau p)$.
+
+\begin{lemma}\label{lem:colors}
+    For every $H'\in X_0$ containing $\sigma\Gamma$ we have
+    $$a_i\in S_{H'}(\tau)\iff\text{some vertex induced by }\tau\text{ has color }i.$$
+    Moreover, for every $j\in I$ there is a substitution $\eta$ with $S_H(\eta)=Q_{c_j}$.
+\end{lemma}
+
+\begin{proof}
+    Let $R_i:=\sigma P_{\Lambda\setminus\{a_i\}}$.
+    Then $(B_{a_i}\leftrightarrow NR_i)\in H'$.
+    Indeed, $B_{a_i}\wedge R_i$ implies $\bot$ by $\sigma\Gamma$.
+    Conversely, $NR_i$ implies $R_i\to B_{a_i}$, which implies $B_{a_i}$ by the formula for $Q_{a_i}$.
+    Thus,
+    \begin{align*}
+        a_i\in S_{H'}(\tau)
+            &\iff N\tau R_i\notin H'\\
+            &\iff \tau R_i\text{ is classically satisfiable}\\
+            &\iff \text{some vertex induced by }\tau\text{ has color }i.
+    \end{align*}
+    The second equivalence uses $\IPC\subseteq H'$, classical soundness of $H'$ and the fact about negations in Section~\ref{sec:one}.
+    The last follows from the singleton calculation.
+
+    Now let $T_j:=\sigma P_{\Lambda\setminus Q_{c_j}}$.
+    Each label outside $Q_{c_j}$ requires some color $i\ne j$.
+    Conversely, every $a_i$ with $i\ne j$ is outside $Q_{c_j}$.
+    Hence, $T_j$ is equivalent in $H$ to $\bigwedge_{i\ne j}B_{a_i}$ and therefore to the negation $J:=N\bigvee_{i\ne j}R_i$.
+    Since $(T_j\to B_{c_j})\to B_{c_j}\in H$ and $B_{c_j}\notin H$, we have $J\to B_{c_j}\notin H$.
+    By Lemma~\ref{lem:negative} choose $\eta$ with $\eta J\in\IPC$ and $\eta B_{c_j}\notin H$.
+    Then $\eta T_j\in H$, so only labels in $Q_{c_j}$ occur at $\eta$.
+    They all occur since $c_j$ does.
+\end{proof}
+
+The second assertion keeps the choice of a whole color class in $H$.
+We can now allow the logic to change when obtaining a witness to a single label.
+
+\begin{lemma}\label{lem:change}
+    If $u\in S_H(\tau)$, there are $H'\in X_0$ containing $\sigma\Gamma$ and a substitution $\lambda$ such that $S_{H'}(\lambda\tau)=Q_u$.
+\end{lemma}
+
+\begin{proof}
+    The formula $(P_{\Lambda\setminus Q_u}\to p_u)\to p_u$ belongs to $\Gamma$.
+    Since $\tau B_u\notin H$, the implication $\tau\sigma P_{\Lambda\setminus Q_u}\to\tau B_u$ is outside $H$.
+    Apply $H\in D(X_0)$ with the finite list $\sigma\Gamma$.
+    The resulting $H'$ and witness $\lambda$ satisfy
+    $$\sigma\Gamma\subseteq H',\qquad\lambda\tau\sigma P_{\Lambda\setminus Q_u}\in H',\qquad\lambda\tau B_u\notin H'.$$
+    The last two conditions exclude all labels outside $Q_u$ and retain $u$.
+    Since $\sigma\Gamma\subseteq H'$, retaining $u$ also retains every member of $Q_u$.
+\end{proof}
+
+\subsection{The finite structure}
+
+For vertices of distinct colors in $J$, with $|J|\ge2$, use the vertices as the endpoints of a finite Medvedev model.
+Give them their prescribed values on $P$ and extend the valuation persistently in any way.
+Reading $p_u$ as $B_u$, the labels at the root are exactly $Q_{e_D}$ for a diagram $D$ on $J$.
+This is \cite[Lemma~4.1]{finite}.
+Indeed, a color occurs at a subset iff some endpoint there has that color, by the witness for $a_i$.
+By \eqref{req:tuple} a diagram label on $J$ occurs at the root, and its witness needs every endpoint.
+Each subset with at least two endpoints likewise has the corresponding restricted diagram.
+Call any diagram obtained this way \textit{possible} for the chosen vertices.
+
+If $e_D\in S_H(\tau)$, Lemma~\ref{lem:change} gives $S_{H'}(\lambda\tau)=Q_{e_D}$.
+For each color of $D$ choose a Boolean assignment inducing that color under $\lambda\tau$ by Lemma~\ref{lem:colors}.
+Use these assignments at the endpoints and make the underlying letters false at nonsingletons.
+The truth sets of the $\lambda\tau p$ give a valuation of $P$.
+At its root no label outside $Q_{e_D}$ occurs, since
+$$u\notin Q_{e_D}\ \Longrightarrow\ \lambda\tau B_u\in H'\subseteq\ML.$$
+Thus, $D$ is possible on the induced vertices.
+The notion of a possible diagram involves only the formulas $B_u$ and finite Medvedev models.
+It is independent of the choice of $H'$.
+
+We verify the two facts used to form the finite structure in \cite[Section~4]{finite}.
+\begin{enumerate}[label=(\alph*),ref=\alph*]
+    \item\label{fact:copy}
+    For each vertex and each other color, some vertex of that color has a possible equality diagram with the given vertex.
+    \item\label{fact:exist}
+    For vertices of colors $1,\ldots,k-1$ and each $l$, a vertex of color $k$ completes the tuple to one with a possible diagram satisfying $\Delta_l$.
+\end{enumerate}
+The following argument replaces \cite[Lemma~4.2]{finite}, where structural completeness was available throughout.
+Let $Z\subseteq I$ be the nonempty set of prescribed colors, let $v_i$ be the prescribed vertex of color $i$ for $i\in Z$, and let $j\notin Z$.
+Use $\eta_j:=\eta$ from Lemma~\ref{lem:colors} for $j$ and let $\eta_i$ give the constants of $v_i$ on $P$ for $i\in Z$.
+Partition the assignments to fresh letters into nonempty parts indexed by $Z\cup\{j\}$, described by double negations $K_i$.
+Define
+$$\tau p:=\bigvee_{i\in Z\cup\{j\}}(K_i\wedge\eta_i p)\qquad(p\in P).$$
+Giving the fresh letters constant values from part $i$ recovers $\eta_i$ on $P$.
+Hence, $c_j$ and all the $a_i$ for $i\in Z$ occur in $S_H(\tau)$.
+Every vertex induced by any $\lambda\tau$ is a prescribed $v_i$ or has color $j$, since all vertices induced by $\eta_j$ have color $j$.
+
+Suppose $d_i\in S_H(\tau)$ for some $i\in Z$.
+By Lemma~\ref{lem:change}, choose $H',\lambda$ with $S_{H'}(\lambda\tau)=\{a_i,d_i\}$.
+By Lemma~\ref{lem:colors} all vertices induced by $\lambda\tau$ have color $i$.
+At each Boolean assignment exactly one $\lambda K_s$ is true, and the resulting vertex has color $s$.
+Thus, $\lambda K_i$ is classically valid and each $\lambda K_s$ for $s\ne i$ is classically unsatisfiable.
+As $\lambda K_i$ is a double negation, $\lambda K_i\in\IPC$ and $N\lambda K_s\in\IPC$ for $s\ne i$.
+Consequently, each $\lambda\tau p$ is equivalent in $\IPC$ to the constant $\eta_i p$ for $p\in P$.
+This would give $S_{H'}(\lambda\tau)=\{a_i\}$, a contradiction.
+
+Use \eqref{req:copy} with $Z=\{i\}$ for \eqref{fact:copy} and \eqref{req:exist} with $Z=\{1,\ldots,k-1\}$ and $j=k$ for \eqref{fact:exist}.
+The required diagram label occurs in $S_H(\tau)$.
+The preceding construction of a possible diagram keeps all the prescribed vertices.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:second}]
+    We now have the hypotheses of the finite argument in \cite[Lemmas~4.3 and~4.4 and the completion of the proof of Theorem~3.1]{finite}.
+    We recall why no more witnesses in the logics are needed.
+
+    For a tuple of $2,\ldots,k$ distinctly colored vertices, replace one vertex by a vertex of an unused color having a possible equality diagram with it, using \eqref{fact:copy}.
+    Keep the original valuation and the valuation on the equality pair, making all letters of $P$ false elsewhere on the enlarged frame.
+    They agree at the common vertex.
+    The diagram on the union restricts to both diagrams, so replacement preserves the diagram up to renaming.
+    Replacing the vertex back in the same way makes every letter false at nonsingletons containing it.
+    Repeating this for every vertex proves uniqueness of the possible diagram.
+
+    Join vertices of different colors if their diagram asserts equality.
+    Each connected component meets every color by \eqref{fact:copy}.
+    Any two vertices of different colors in the same component are joined, by the triangle argument of \cite[Lemma~4.4]{finite}.
+    Interpret each relation on components by reading its value on representatives of distinct colors, extending the list to $k$ vertices.
+    An unused color permits a change of representative by the replacement argument.
+    Changing added entries preserves all atomic values on the unchanged positions by restriction.
+    For repeated arguments use distinct representatives of the same component in the repeated positions.
+    Their diagram identifies them, so the truth value is unchanged.
+    Thus, the diagrams on $k$ colors give the diagrams of the corresponding components.
+    By \eqref{fact:exist} the resulting finite structure satisfies every required clause.
+    Its reduct is a finite model of $\theta$.
+\end{proof}
+
+\section{Effectively closed sets}\label{sec:effective}
+
+One might try to obtain the class $Y$ of Corollary~\ref{cor:criterion} by listing finite combinations of answers to avoid.
+We now show why a computable enumeration of forbidden combinations cannot suffice.
+
+Fix an effective enumeration of $\Lang$.
+A set of points in $2^{\Lang}$ is \textit{effectively closed} if its complement is a computably enumerable union of basic open sets.
+For example, $X_0$ is effectively closed.
+We can enumerate the theorems of $\IPC$, all violations of the closure conditions and the disjunction property, and all formulas outside $\ML$ by searching finite Medvedev models.
+
+\begin{corollary}\label{cor:machines}
+    There is a computable sequence of formulas $F_e$ such that for every $K\in X_2$,
+    $$F_e\notin K\iff\text{machine }e\text{ halts on the blank tape}.$$
+\end{corollary}
+
+\begin{proof}
+    Use the sentences $\theta_e$ in the proof of \cite[Theorem~5.1]{finite}.
+    A finite linear order represents the times and tape positions of a computation starting with the blank tape and ending in the halting state.
+    Thus, $\theta_e$ has a finite model iff $e$ halts.
+    Apply Theorem~\ref{thm:second} to $F_e:=\Phi_{\theta_e}$.
+\end{proof}
+
+\begin{theorem}\label{thm:obstruction}
+    No nonempty subset of $X_2$ is effectively closed in $2^{\Lang}$.
+    In particular, no nonempty effectively closed $Y\subseteq X_0$ satisfies $Y\subseteq D(Y)$.
+\end{theorem}
+
+\begin{proof}
+    Given an enumeration of the basic open sets in the complement of an effectively closed set, we can recognize emptiness if it occurs.
+    After each finite stage check whether the sets listed so far cover $2^{\Lang}$.
+    This takes a finite truth table on the coordinates mentioned so far.
+    By compactness the test eventually succeeds iff the closed set is empty.
+
+    Suppose $\varnothing\ne Y\subseteq X_2$ is effectively closed.
+    Given $e$, apply the test in parallel to the effectively closed sets
+    $$Y\cap[F_e],\qquad Y\setminus[F_e].$$
+    Exactly one is empty by Corollary~\ref{cor:machines}.
+    The first is empty iff the machine halts.
+    Waiting for the first successful test therefore decides the halting problem, a contradiction.
+
+    Finally, if $Y\subseteq X_0$ is closed and $Y\subseteq D(Y)$, monotonicity gives $Y\subseteq X_1$ and then $Y\subseteq X_2$.
+\end{proof}
+
+This obstruction concerns the description of the entire set $Y$ by forbidden finite patterns.
+It does not rule out a construction using stronger information.
+The remaining question is whether the closed set in Theorem~\ref{thm:fixed} contains any point other than $\ML$.
+
+\begin{thebibliography}{9}
+    \bibitem{finite}
+    \textit{Finite Models and Substitutional Implication}.
+    Companion research note, \texttt{Friedman-41-Finite-Sentences.tex}.
+\end{thebibliography}
+\end{document}

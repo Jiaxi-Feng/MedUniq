@@ -1,0 +1,150 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=27mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\M}{\mathfrak M}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\col}{\operatorname{col}}
+\newcommand{\id}{\mathrm{id}}
+\title{A Projective Unifier and One Additional Implication}
+\author{Working notes}
+\date{}
+\begin{document}
+\maketitle
+
+\section{The question}
+
+Suppose we want a finite Medvedev model satisfying $(p\to q)\to r$.
+At each point falsifying $r$ we need a successor satisfying $p$ and falsifying $q$.
+Keeping one witness at the root need not supply witnesses at the other points.
+This is the difficulty isolated in \cite[Section~6]{one}.
+
+We show how to keep the witnesses when the formula substituted for $p$ has a projective unifier.
+The idea is to use three copies of each endpoint row at which $p$ is true.
+With all three copies we impose no new condition.
+Removing one copy will allow us to make $p$ true while keeping $q$ false.
+
+\section{Preliminaries}
+
+Fix a structurally complete intermediate logic $L$ with the disjunction property.
+For tuples of formulas identify entries equivalent in $L$ and let $x\le y$ iff $y=\mu x$ for some substitution $\mu$, applied after $x$.
+Let $x\sim y$ iff $x\le y\le x$.
+In the model of substitutions $x\models A$ iff $xA\in L$.
+The implication clause follows from structural completeness and the disjunction clause from the disjunction property.
+
+Let $x$ be a tuple on a finite set $P$ of letters with parameters in a finite set $Q$.
+Let $E:=S(x)$ be the set of Boolean rows of $x$.
+Color an assignment $c$ on $Q$ by the row $(c(xt))_{t\in P}$.
+For a tuple $v$ on $Q$ let $\col(v):=S(vx)$.
+For $H\subseteq E$ let $[H]$ be the double negation of a formula describing the assignments on $Q$ of colors in $H$.
+Thus, $v\models[H]$ iff $\col(v)\subseteq H$.
+
+We recall two facts from \cite[Sections~2--3]{restrictions}.
+If $\col(v)\cap H\ne\varnothing$, there is a least successor $v_H$ of $v$ with colors in $H$.
+Its colors are $\col(v)\cap H$.
+We have $(v_H)_J\sim v_{H\cap J}$ when defined.
+Also, we may exclude certain colors and prescribe a constant tuple $c_a$ of color $a$ as the restriction to each of several other colors whenever present.
+If at least one color is allowed, there is a least tuple meeting these conditions and it has all allowed colors.
+
+Let $\G$ be generated from letters, $\bot$ and intuitionistically stable formulas by $\wedge,\vee$ and implications with stable antecedent.
+Let $\Pi$ be a conjunction of formulas $G\to H$ with $G,H\in\G$.
+For a nonempty finite set $D$, the frame $\M_D$ consists of its nonempty subsets in reverse inclusion order.
+
+\section{Preserving the witnesses}
+
+A \textit{projective unifier} of a formula $F$ over $Q$ is a substitution $\rho$ such that $\rho F\in L$ and $F\vdash_L\rho t\leftrightarrow t$ for each $t\in Q$.
+We may take the entries of $\rho$ over $Q$ by replacing any additional letters by constants.
+
+\begin{theorem}\label{thm:main}
+    Suppose $p,q,r,b\in P$ and
+    $$x\models\Pi\wedge((p\to q)\to r),\qquad x\not\models b.$$
+    Let $E_p:=\{a\in E\mid a(p)=1\}$.
+    If $xp$ has a projective unifier in $L$, there is a model on $\M_D$ satisfying the same conditions at $D$, with
+    $$|D|=2|E|+|E_p|\le3|E|.$$
+\end{theorem}
+
+We shall impose $xp$ only on a specified set of colors.
+The next lemma explains why this requirement is compatible with the constants prescribed at single colors.
+
+\begin{lemma}\label{lem:compatible}
+    Suppose $F:=xp$ has a projective unifier $\rho$.
+    For $H\subseteq E_p$ let $K_H:=[H]\to F$.
+    Then $K_H$ has a projective unifier $\rho_H$ fixing every Boolean assignment.
+    If $\lambda$ is the least tuple for any exclusions and prescribed constants as in Section~2, then $\lambda\rho_H$ is the least tuple satisfying those conditions and $K_H$.
+\end{lemma}
+
+\begin{proof}
+    For each $t\in Q$ define
+    $$\rho_Ht:=([H]\wedge\rho t)\vee(t\wedge([H]\to\rho t)).$$
+    Under $[H]$ this is equivalent to $\rho t$.
+    Under $K_H$ we have $[H]\to(t\leftrightarrow\rho t)$, so $\rho_Ht$ is equivalent to $t$.
+    Since $H\subseteq E_p$, $K_H$ is classically valid.
+    Hence, $\rho_H$ fixes all Boolean assignments and $\rho_H[H]$ is equivalent to $[H]$, by the equivalence of classically equivalent double negations.
+    Under $[H]$ we have $\rho_HF\leftrightarrow\rho F$, so $\rho_HK_H\in L$.
+
+    For every $v$, $\col(v\rho_H)=\col(v)$.
+    Thus, $(v\rho_H)_{\{a\}}\sim v_{\{a\}}\rho_H$ whenever defined.
+    Indeed, a successor $\mu v\rho_H$ has color $a$ alone iff $\mu v$ does.
+    Since $c_a\rho_H=c_a$, all prescribed constants and exclusions are preserved.
+    Also $\lambda\rho_H\models K_H$.
+    Conversely, any $v$ meeting all the requirements satisfies $v\ge\lambda$ and $v\rho_H=v$.
+    Hence, $\lambda\rho_H\le v\rho_H=v$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+    Give each $a\in E_p$ three copies in $D$ and every other color two copies.
+    Choose a constant tuple $c_a$ on $Q$ of each color $a$.
+    For $\varnothing\ne U\subseteq D$ let $n_a(U)$ count its copies of $a$ and define
+    $$S_U:=\{a\in E\mid n_a(U)>0\},\qquad H_U:=\{a\in E_p\mid 1\le n_a(U)\le2\}.$$
+    By Lemma~\ref{lem:compatible} let $h(U)$ be the least tuple with colors in $S_U$, with restriction $c_a$ whenever $n_a(U)=1$ and $a$ occurs, and satisfying $K_{H_U}$.
+    It has colors exactly $S_U$.
+    We have $h(D)\sim\id$, and singletons give the prescribed constants.
+
+    Suppose $\varnothing\ne V\subseteq U$.
+    Then $H_U\cap S_V\subseteq H_V$, so a tuple with colors in $S_V$ satisfying $K_{H_V}$ also satisfies $K_{H_U}$.
+    The other requirements can only become stronger.
+    Hence, $h(U)\le h(V)$.
+    For $J\subseteq E$ let $U_J$ retain the copies in $U$ of colors in $J$.
+    If $U_J\ne\varnothing$, then
+    $$h(U_J)\sim h(U)_J.$$
+    Indeed, monotonicity gives $h(U)_J\le h(U_J)$.
+    Conversely, $h(U)_J$ retains the prescribed constants and satisfies $K_{H_{U_J}}$ since $H_{U_J}=H_U\cap J$.
+    Thus, it meets the requirements for $U_J$.
+
+    Give $U$ the letters true at $h(U)x$.
+    By the preservation lemma of \cite[Section~4]{guarded}, the properties just verified give
+    $$U\models G\iff h(U)x\models G\qquad(G\in\G).$$
+    Consequently, $D\models\Pi$ and $D\not\models b$.
+
+    Finally, suppose $U\not\models r$.
+    Since $h(U)x\models(p\to q)\to r$, choose $z\ge h(U)$ with $zx\models p$ and $zx\not\models q$.
+    Let $J:=\col(z)$, so $J\subseteq E_p$.
+    From $U$ retain exactly $\min\{2,n_a(U)\}$ copies of each $a\in J$ and no other elements, obtaining $V$.
+    Then $S_V=H_V=J$.
+    Any color occurring just once in $V$ already occurred just once in $U$, so $z$ has the required constant restriction there.
+    Also $z\models K_J$ since $zx\models p$.
+    Thus, $h(V)\le z$, giving $h(V)x\not\models q$.
+    As $h(V)\models[J]$ and $h(V)\models K_J$, we have $h(V)x\models p$.
+    Hence, $V\models p$ and $V\not\models q$, as required.
+\end{proof}
+
+The hypothesis concerns the formula $xp$ in a witnessing substitution.
+The reduction in \cite{one} does not guarantee such a projective unifier.
+Thus, the general uniqueness question remains open.
+
+\begin{thebibliography}{9}
+    \bibitem{guarded}
+    \textit{A Fragment Common to All Friedman Logics}.
+    Companion note, \texttt{Friedman-41-Guarded-Implications.tex}.
+    \bibitem{one}
+    \textit{One Additional Implication Suffices}.
+    Companion note, \texttt{Friedman-41-One-Implication.tex}.
+    \bibitem{restrictions}
+    \textit{Least Extensions of Restricted Substitutions}.
+    Companion note, \texttt{Friedman-41-Restrictions.tex}.
+\end{thebibliography}
+\end{document}

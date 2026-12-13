@@ -1,0 +1,826 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=28mm]{geometry}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[enumerate]{label=(\arabic*),leftmargin=*,itemsep=.3em,topsep=.4em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\M}{\mathfrak M}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\rowset}{\operatorname{Rows}}
+\newcommand{\cells}{\operatorname{cells}}
+\newcommand{\nt}[1]{\langle #1\rangle}
+\title{Two Letters Suffice for Friedman Logics}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+    We give a computable translation into two letters that preserves and reflects theoremhood in every structurally complete intermediate logic with the disjunction property.
+    Thus, any two such logics agreeing on two letters agree on all formulas.
+    The two-letter fragment of each such logic is $\Pi^0_1$-hard and that of Medvedev's logic is $\Pi^0_1$-complete.
+\end{abstract}
+
+\section{Introduction}
+
+Suppose that two intermediate logics have the disjunction property and are structurally complete.
+If they differ at all, how many letters do we need to exhibit the difference?
+We shall show that two suffice.
+
+The difficulty is that two letters admit only four Boolean assignments.
+Even if we give every endpoint the same assignment, however, the letters can take different values at points below these endpoints.
+By specifying which values occur together above a point we can distinguish as many finite models as we please.
+We use one such model for each letter of the given formula.
+
+There is a second difficulty.
+After an arbitrary substitution for the two letters, we must be able to recover a formula for each original letter.
+We require that each letter can be read in two ways, using different sets of endpoints.
+Their agreement will allow us to hold one of these sets fixed and recover the desired formula on the remaining parameters.
+
+We first give the facts about substitutions used in the proof.
+In Section~\ref{sec:labels} we construct the finite models and the formulas that distinguish them.
+Section~\ref{sec:translation} gives the translation.
+In Sections~\ref{sec:recover} and~\ref{sec:construct} we prove its two directions and bound the change in the number of parameters needed to witness failure of an implication.
+We conclude with the application to Medvedev's logic.
+
+\section{Preliminaries}\label{sec:prelim}
+
+We shall work with substitutions ordered by further substitution.
+To vary two parts of a substitution independently we need to know how to restrict a point to a set of Boolean assignments and how to put the restrictions together.
+
+Let $L$ be a \textit{Friedman logic}, that is, a structurally complete intermediate logic with the disjunction property.
+We use the connectives $\bot,\wedge,\vee,\to$ and abbreviate $A\to\bot$ by $NA$ and $N\bot$ by $\top$.
+An empty conjunction is $\top$ and an empty disjunction is $\bot$.
+For all formulas $A,B$,
+$$A\vee B\in L\iff A\in L\text{ or }B\in L,\qquad A\to B\in L\iff\forall\mu\,(\mu A\in L\ \Longrightarrow\ \mu B\in L),$$
+where $\mu$ ranges over substitutions.
+In a composite $\mu x$ we apply $x$ first.
+
+\subsection{Points and restrictions}
+
+Fix a finite nonempty set $P$ of parameters, themselves propositional letters.
+A \textit{point} is a tuple $x=(x_r)_{r\in P}$ of formulas in any letters.
+Identify formulas equivalent in $L$ and let $x\le y$ if $y=\mu x$ for some substitution $\mu$.
+We write $x\sim y$ if $x\le y\le x$.
+The identity tuple $\id$ is least.
+
+Let $x\models r$ iff $x_r\in L$, and use the usual intuitionistic clauses.
+In particular, $x\models A\to B$ iff every $y\ge x$ satisfying $A$ satisfies $B$.
+For each formula $A$ over $P$, induction using the two equivalences above gives
+$$x\models A\iff xA\in L.$$
+Thus, $\id\models A$ iff $A\in L$.
+
+Let $\Omega$ consist of the Boolean assignments on $P$.
+The \textit{support} of $x$ is $\supp(x):=\{(v(x_r))_{r\in P}\mid v\text{ is a Boolean assignment}\}$.
+It is nonempty and can only decrease on passing to a successor.
+For $E\subseteq\Omega$ let $[E]$ be the double negation of a formula describing $E$ classically.
+Then
+$$x\models[E]\iff\supp(x)\subseteq E.$$
+Indeed, $NA\in L$ iff $A$ is classically unsatisfiable.
+If $A$ is satisfiable, a substitution by constants witnesses the failure of $A\to\bot$.
+Otherwise, no substitution sends $A$ into $L$, since $L$ is contained in classical logic.
+Apply this observation to $NA$ to obtain the displayed equivalence.
+In particular, classically equivalent negations are equivalent in $L$, since they hold at the same tuples.
+
+\begin{lemma}\label{lem:restrict}
+    If $\supp(x)$ meets $E$, there is a least successor $x_E$ of $x$ supported in $E$, unique up to $\sim$.
+    Its support is $\supp(x)\cap E$, and $x\models[E]\to A$ iff $x_E\models A$.
+\end{lemma}
+
+\begin{proof}
+    Let $K:=x[E]$ and choose a Boolean assignment $v$ satisfying $K$.
+    For every letter $r$ let $\lambda r:=K\to r$ if $v(r)=1$ and $\lambda r:=K\wedge r$ otherwise.
+    Classically, $\lambda$ fixes assignments satisfying $K$ and sends all others to $v$.
+    Thus, $\lambda K\in L$ and $\lambda x$ has the indicated support.
+    Also $K\to(\lambda r\leftrightarrow r)\in\IPC$ for every $r$.
+    If $\mu x$ is supported in $E$, then $\mu K\in L$, so $\mu\lambda x=\mu x$.
+    Hence, $x_E:=\lambda x$ is least.
+    The last assertion follows by persistence.
+\end{proof}
+
+By leastness, $(x_E)_D\sim x_{E\cap D}$ whenever the latter exists.
+Also $x_E\le y_E$ if $x\le y$ and $y_E$ exists.
+If $\supp(x)$ misses $E$, then $x\models[E]\to A$ for every $A$.
+
+\begin{lemma}\label{lem:lift}
+    Suppose $E_1,\ldots,E_l$ are pairwise disjoint, $l\ge1$, and $y_i\ge x$ has support contained in $E_i$ for each $i$.
+    There is a $w\ge x$ with $\supp(w)=\bigcup_i\supp(y_i)$ and $w_{E_i}\sim y_i$ for each $i$.
+\end{lemma}
+
+\begin{proof}
+    Choose $\mu_i$ with $\mu_i x=y_i$.
+    Partition the Boolean assignments on sufficiently many fresh letters into $l$ nonempty parts, each described by a double negation $K_i$.
+    For letters $r$ in the entries of $x$ let $\lambda r:=\bigvee_{i=1}^l(K_i\wedge\mu_i r)$.
+    Then $w:=\lambda x$ has the stated support and $w\le y_i$ by setting the fresh letters to constants.
+    If $\nu w$ is supported in $E_i$, then $\nu K_j$ is classically unsatisfiable for $j\ne i$, since any satisfying assignment would give an element of $E_i\cap E_j$.
+    Consequently, $\nu K_i\in L$ and $\nu w=\nu\mu_i x$.
+    Thus, $y_i$ is least among the successors of $w$ supported in $E_i$.
+\end{proof}
+
+\subsection{Adding a fixed point}
+
+Suppose we add a fixed point $d$ to a variable point $x$.
+We shall need to express truth at the resulting point by formulas evaluated at $x$ alone.
+
+Rename the letters in the entries of $x,d$ apart and choose a fresh letter $t$.
+Define the \textit{sum} $x+d$ by
+$$(x+d)_r:=(NNt\wedge x_r)\vee(Nt\wedge d_r).$$
+Renaming does not affect a point up to $\sim$.
+The support of a sum is the union of the supports.
+
+\begin{lemma}\label{lem:sum}
+    Up to $\sim$, the successors of $x+d$ are the successors of either summand and all $y+e$ with $x\le y$ and $d\le e$.
+    Moreover, $(x+d)_E\sim x_E+d_E$ whenever the left side exists, omitting any summand whose support misses $E$.
+\end{lemma}
+
+\begin{proof}
+    All the indicated points are successors since the letters of the two summands are disjoint.
+    Conversely, let $w=\mu(x+d)$ and $K=NN\mu t$.
+    If $K$ or $NK$ is classically valid, $w$ is a successor of the corresponding summand.
+    Otherwise, use the construction of Lemma~\ref{lem:restrict} for $K$ and $NK$ to obtain substitutions $\lambda_1,\lambda_2$.
+    They make $K$ and $NK$ true, respectively, and fix every letter under the corresponding condition.
+    Let $y=\lambda_1\mu x$ and $e=\lambda_2\mu d$.
+    Undoing the renamings in $y+e$ and substituting $\mu t$ for its fresh letter gives $w$.
+    Indeed, $K\wedge\lambda_1 A$ is equivalent to $K\wedge A$ for every $A$, and similarly for $NK,\lambda_2$.
+
+    Conversely, choose disjoint renamings $\lambda'_1,\lambda'_2$ of the values of $\lambda_1,\lambda_2$ on the letters involved.
+    With $u$ fresh let $\nu r:=(NNu\wedge\lambda'_1r)\vee(Nu\wedge\lambda'_2r)$.
+    Classically $\nu K$ is equivalent to $NNu$, hence also equivalent in $L$.
+    Under $NNu$ the substitution $\nu$ agrees with $\lambda'_1$, and under $Nu$ it agrees with $\lambda'_2$.
+    Thus, $\nu w$ is the sum of the renamed copies of $y,e$.
+    This proves $w\sim y+e$.
+    If both supports meet $E$, any successor supported in $E$ is a successor of $x_E$, of $d_E$, or a sum of such successors.
+    Hence, $x_E+d_E$ is least among these points.
+    If only one support meets $E$, only successors of that summand occur.
+\end{proof}
+
+\begin{lemma}\label{lem:read}
+    For every formula $A$ over $P$ and every $d$ there is a formula $A^d$ over $P$ such that
+    $$x+d\models A\iff x\models A^d.$$
+    For fixed $A$ only finitely many formulas $A^d$ are needed as $d$ varies.
+\end{lemma}
+
+\begin{proof}
+    Prove both assertions by induction on $A$.
+    Let $r^d=\bot^d=\bot$ for each $r\in P$.
+    Indeed, neither disjunct in $(x+d)_r$ belongs to $L$, so their disjunction does not belong to $L$.
+    Commute with $\wedge$ and $\vee$.
+    Let $\varepsilon_d$ be $\top$ if $d\models B\to C$ and $\bot$ otherwise.
+    By Lemma~\ref{lem:sum} we may take
+    $$(B\to C)^d:=(B\to C)\wedge\varepsilon_d\wedge\bigwedge_{e\ge d}(B^e\to C^e).$$
+    These three conjuncts account for the successors of $x$, those of $d$, and the sums, respectively.
+    By induction there are only finitely many possibilities for $B^e,C^e$.
+    Use each distinct conjunct just once in a fixed order.
+    Only finitely many formulas can then result.
+\end{proof}
+
+\section{Distinguishing the input letters}\label{sec:labels}
+
+We want a different finite model for each input letter.
+In each model all endpoints must satisfy both $p$ and $q$.
+We shall distinguish the models by what happens below the endpoints.
+
+At a point $x$ of an intuitionistic model in $p,q$, its \textit{row} is the pair of truth values of $p,q$ there, in that order.
+We denote the four rows by $00,01,10,11$ and let $\rowset(x)$ be the set of rows at all $y\ge x$.
+For each row $b$ let $M_b$ say that no successor has row $b$.
+Explicitly,
+$$M_{00}:=p\vee q,\qquad M_{01}:=q\to p,\qquad M_{10}:=p\to q,\qquad M_{11}:=N(p\wedge q).$$
+For $R\subseteq\{00,01,10,11\}$ define
+$$D_R:=\left(\bigwedge_{b\notin R}M_b\right)\to\bigvee_{b\in R}M_b.$$
+The antecedent at $y$ says $\rowset(y)\subseteq R$.
+The consequent fails there iff $R\subseteq\rowset(y)$.
+Thus, $x\models D_R$ iff no $y\ge x$ has $\rowset(y)=R$.
+
+A pair of formulas $(A_i,C_i)$ gives a \textit{label} $i$ to $x$ if $x\models A_i$ and $x\not\models C_i$.
+In particular, $A_i\to C_i$ holds at $x$ iff no successor has label $i$.
+We shall use the formula $D_{\{00,11\}}$ to keep different models apart.
+When we put the models on disjoint sets of endpoints, any pair of endpoints from different sets will have precisely the two rows $00,11$ above it.
+
+\begin{lemma}\label{lem:labels}
+    For any $k\ge1$ we can effectively choose $k$ pairs $(A_i,C_i)$ and $k$ finite models in $p,q$, each with a least and a greatest point, such that
+    \begin{enumerate}
+        \item
+        in model $i$ the greatest point has row $11$, the least point has exactly label $i$, and no other point has any label,
+        \item
+        in any model, a point with any of the labels satisfies $D_{\{00,11\}}$ and has a successor of row $01$.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    We construct four labels and then obtain one new label for each pair of old ones.
+    Throughout the construction we require that a point of label $i$ in any model have no successor with a different label.
+    We also require that $D_{\{00,11\}}$ hold throughout each of our finite models.
+
+    \smallskip
+    \noindent\textit{Four labels.}
+    Begin with a least point of row $00$, two incomparable points of rows $01$ and $10$, and a common greatest point of row $11$.
+    On either branch we may insert one additional point of row $00$ strictly between the least point and the point of row $01$ or $10$.
+    Index the resulting four models by $S\subseteq\{01,10\}$, the set of branches on which we make an insertion.
+    The rows are persistent.
+    No point has exactly $00,11$ above it, since every $00$ point has a successor of row $01$ or $10$.
+
+    Only the least point has both $01$ and $10$ above it.
+    For $b\in\{01,10\}$ let $R_b:=\{00,b,11\}$.
+    A point whose set of successor rows is $R_b$ occurs precisely when $b\in S$.
+    Thus, with
+    $$A'_S:=D_{\{00,11\}}\wedge\bigwedge_{b\in\{01,10\}\setminus S}D_{R_b},\qquad C_S:=M_{01}\vee M_{10}\vee\bigvee_{b\in S}D_{R_b},$$
+    the pair $(A'_S,C_S)$ distinguishes the least point of model $S$ from every other point in the four models.
+    To exclude different labels at comparable points of an arbitrary model, let
+    $$A_S:=A'_S\wedge\bigwedge_{T\ne S}(A'_T\to C_T).$$
+    The new conjuncts all hold at the intended least point.
+    If $x$ has label $S$ and $y\ge x$, then $y$ cannot have label $T\ne S$.
+
+    \smallskip
+    \noindent\textit{More labels.}
+    Suppose there are $l\ge4$ labels indexed by a set $I$.
+    Let $E_i:=A_i\to C_i$.
+    For $J\subseteq I$ with $|J|=2$ define the new pair
+    $$A'_J:=D_{\{00,11\}}\wedge\bigwedge_{i\in I\setminus J}E_i,\qquad C'_J:=\bigvee_{i\in J}E_i.$$
+    At a point satisfying $D_{\{00,11\}}$, label $J$ means that the old labels occurring above it are exactly those in $J$.
+    The set of old labels occurring above a point can only decrease on passing to a successor.
+    Hence, a point with label $J$ cannot have a successor with a different new label.
+    Moreover, each old label in $J$ supplies a successor of row $01$.
+
+    To realize $J=\{i,j\}$, identify the greatest points of disjoint copies of models $i,j$ and adjoin a new least point of row $00$.
+    The successors of every old point are unchanged.
+    The new point satisfies $D_{\{00,11\}}$, since it has a successor of row $01$ and the old points already satisfy this formula.
+    It sees both old labels $i,j$ and cannot itself have any old label, by the extra requirement on comparable points.
+    Thus, its new label is $J$.
+    No old point sees two old labels, so none has a new label.
+    As $\binom l2>l$ for $l\ge4$, repetition gives at least $k$ labels.
+    Retain any $k$ of them and their models.
+\end{proof}
+
+\begin{example}
+    In the model for $S=\{01\}$ the two branches from the least point to the greatest have rows
+    $$00\longrightarrow00\longrightarrow01\longrightarrow11,\qquad 00\longrightarrow10\longrightarrow11.$$
+    The first and last points are common to the branches.
+    The second point on the first branch has exactly the rows $00,01,11$ above it.
+    No point has exactly $00,10,11$ above it.
+    Hence, $D_{R_{01}}$ fails at the least point and $D_{R_{10}}$ holds there.
+\end{example}
+
+For a finite nonempty set $B$, the \textit{Medvedev frame} $\M_B$ consists of the nonempty subsets of $B$ ordered by reverse inclusion.
+Its endpoints are the singletons.
+We shall need the models of Lemma~\ref{lem:labels} on frames of this form.
+
+\begin{lemma}\label{lem:blocks}
+    For each $i$ there is a finite set $B_i$ and a valuation on $\M_{B_i}$ with the following properties.
+    Every singleton has row $11$.
+    The point $B_i$ has label $i$ and no proper subset has any label.
+    Some nonempty subset has row $01$, and $D_{\{00,11\}}$ holds throughout the model.
+\end{lemma}
+
+\begin{proof}
+    Let $r,t$ be the least and greatest points of model $i$ in Lemma~\ref{lem:labels}.
+    Let $D$ be the remaining points and let $B_i:=D\cup\{u,v\}$ with $u,v$ distinct and new.
+    For $\varnothing\ne S\subseteq B_i$ define
+    $$f(S):=\begin{cases}
+        \max(\{r\}\cup(D\setminus S)) & \text{if }\{u,v\}\subseteq S\text{ and }D\setminus S\text{ is a chain},\\
+        t & \text{otherwise}.
+    \end{cases}$$
+    As $S$ shrinks, the maximum can only increase, and failure of either condition persists.
+    If $f(S)<w<t$, then $w\in S$ and deleting $w$ extends the chain by $w$.
+    Hence, $f(S\setminus\{w\})=w$.
+    If $f(S)<t$, deleting $u$ gives a nonempty set with image $t$.
+    Thus, $f$ maps the successors of $S$ onto the successors of $f(S)$.
+
+    Give each $S$ the row at $f(S)$.
+    Induction on formulas, using the preceding equality of successor sets in the implication step, shows that $S$ and $f(S)$ satisfy the same formulas.
+    In particular, $D_{\{00,11\}}$ is preserved at every point.
+    Only $B_i$ maps to $r$, every singleton maps to $t$, and the map is onto.
+    The assertions now follow from Lemma~\ref{lem:labels}.
+\end{proof}
+
+\section{The translation}\label{sec:translation}
+
+Fix input letters $p_1,\ldots,p_k$ with $k\ge1$ and choose the pairs $(A_i,C_i)$ of Lemma~\ref{lem:labels}.
+We shall use only the two letters $p,q$ in the translation.
+The following description explains what each formula tests.
+
+Suppose a substitution $\sigma$ sends $p,q$ to formulas over the finite parameter set $P$.
+For the moment suppose $\sigma NN(p\vee q)\in L$.
+Partition $\Omega$ into $X,Y,Z$ according as the Boolean values of $\sigma p,\sigma q$ are $11,01,10$.
+We say that a point \textit{meets} a part if its support meets that part.
+In evaluating a formula $B$ in $p,q$ at $x$ we understand $x\models B$ to mean $x\models\sigma B$.
+Formulas over $P$ retain their original interpretation.
+We may rename parameters to avoid confusion.
+
+Use the following abbreviations, in which $XY$ denotes $X\cup Y$, and similarly for other unions.
+$$S_X:=NN(p\wedge q),\qquad S_Y:=Np,\qquad S_Z:=Nq,$$
+$$S_{XY}:=NNq,\qquad S_{XZ}:=NNp,\qquad S_{YZ}:=N(p\wedge q).$$
+Each $S_E$ tests whether the support is contained in $E$.
+For example, $S_{XY}$ holds just when every assignment in the support gives $\sigma q$ value $1$.
+Let $UA:=S_X\to A$.
+At a point meeting $X$, Lemma~\ref{lem:restrict} gives
+$$x\models UA\iff x_X\models A.$$
+In particular, $x\models UA_i$ and $x\not\models UC_i$ say that $x_X$ has label $i$.
+
+\subsection{Two ways of reading a letter}
+
+We need two copies of each label $i$.
+We shall separate them by dividing $X$ into two parts, called colors $0$ and $1$.
+To distinguish them, compare a point supported in $X$ with a point obtained by adding assignments from $Z$.
+
+Let $B:=U(p\wedge q)$ and $R:=S_X\vee S_Z$.
+At a point supported in $XZ$ and meeting both parts, $R$ is false.
+There $H_0:=p$ asserts that $p$ holds and $H_1:=p\to R$ asserts that $p$ fails at every successor still meeting both parts.
+Require
+$$\Pi:=(S_{XZ}\wedge B)\to(H_0\vee H_1).$$
+Whenever the antecedent holds and $R$ fails, exactly one of $H_0,H_1$ holds.
+For $s=0,1$ let
+$$L_s:=(S_{XZ}\wedge B\wedge H_{1-s})\to R.$$
+Thus, $L_s$ rules out the opposite choice at every such successor.
+We shall prove that, at a point meeting $Z$, $L_s$ says that all its assignments in $X$ have color $s$.
+
+Let $O:=S_{XY}\vee S_{XZ}\vee S_{YZ}$.
+It holds iff the support misses at least one of $X,Y,Z$.
+Define
+$$G:=O\vee\bigvee_{i=1}^k\bigvee_{s=0}^1\bigl((L_s\wedge UA_i)\to(UC_i\vee O)\bigr).$$
+Call a point \textit{full} if $G$ fails there.
+For each $i,s$, such a point has a successor meeting all three parts whose $X$ restriction has label $i$ and whose assignments in $X$ have color $s$.
+
+We shall record $p_i$ by the truth of $q$ at certain points meeting $X$ and $Y$.
+The formula
+$$D:=(S_{XY}\wedge Uq)\to(q\vee S_X\vee S_Y)$$
+says that at every successor supported in $XY$ and meeting both parts, truth of $q$ on its $X$ restriction implies truth of $q$ at the successor itself.
+For each $i,s$ let
+$$K_{i,s}:=(L_s\wedge UA_i)\to(UC_i\vee O\vee D).$$
+Thus, $K_{i,s}$ requires $D$ at each of the successors used for label $i$ and color $s$ in the definition of fullness.
+
+\subsection{The premise and the conclusion}
+
+At full points the two readings of $p_i$ must agree.
+Accordingly, let
+$$\Lambda:=NN(p\vee q)\wedge\Pi\wedge\bigwedge_{i=1}^k\bigl((G\vee K_{i,0})\leftrightarrow(G\vee K_{i,1})\bigr).$$
+For an input formula $A$ define $A^*$ by replacing $\bot$ by $G$ and each $p_i$ by $G\vee K_{i,0}$, and commuting with $\wedge,\vee,\to$.
+By persistence and induction, every $A^*$ holds wherever $G$ holds.
+
+\begin{theorem}\label{thm:two}
+    For every Friedman logic $L$ and every formula $A$ in $p_1,\ldots,p_k$,
+    $$A\in L\iff(\Lambda\to A^*)\in L.$$
+    The translation is computable and independent of $L$.
+    If $\sigma\Lambda\in L$ and $\sigma A^*\notin L$, then the set of Boolean values of $(\sigma p,\sigma q)$ is exactly $\{11,01,10\}$.
+\end{theorem}
+
+\begin{proof}[Proof outline]
+    If the translated implication fails, structural completeness supplies a substitution making its premise true and its conclusion false.
+    We shall read each $K_{i,0}$ at a full $x$ by a formula evaluated at $x_Y$.
+    We must also verify that the restrictions $y_Y$ of full successors $y$ of $x$ exhaust the successors of $x_Y$.
+    This will give the induction step for implication.
+
+    Conversely, we shall specify a substitution for $p,q$ under which the two readings of each $p_i$ both reduce to $p_i$ itself at $x_Y$.
+    The same induction will then recover the given formula.
+\end{proof}
+
+\section{Recovering the input letters}\label{sec:recover}
+
+Throughout this section suppose that $\sigma NN(p\vee q),\sigma\Pi\in L$.
+We continue to evaluate formulas in $p,q$ after applying $\sigma$.
+To justify the two readings we must first show that the color of $a\in X$ is independent of the assignments from $Z$ used to determine it.
+
+\begin{lemma}\label{lem:colors}
+    Suppose $Z\ne\varnothing$.
+    There is a partition $X=X_0\cup X_1$, allowing empty parts, such that for every $x$ meeting $Z$,
+    $$x\models L_s\iff\supp(x)\cap X\subseteq X_s.$$
+\end{lemma}
+
+\begin{proof}
+    For $a\in X$ let $K:=[X]$ and define a tuple $u^a$ on $P$ by
+    $$u^a_r:=\begin{cases}
+        K\vee r & \text{if }a(r)=1,\\
+        NK\wedge r & \text{if }a(r)=0.
+    \end{cases}$$
+    Classically, $u^a$ sends $X$ to $a$ and fixes every assignment outside $X$.
+    Thus, $u^aK$ is equivalent to $K$ in $L$.
+    Under $K$ the entries of $u^a$ take the constant values prescribed by $a$.
+    Hence, every successor of $u^a$ supported in $X$ satisfies $\sigma p\wedge\sigma q$, so $u^a\models B$.
+    The point $v^a:=(u^a)_{XZ}$ has support $\{a\}\cup Z$.
+    Since $\Pi$ holds there and $R$ fails, exactly one of $H_0,H_1$ holds there.
+    Assign $a$ to $X_s$ if $v^a\models H_s$.
+
+    We claim that any $x$ meeting $Z$ with $a\in\supp(x)$ has a common successor with $v^a$ meeting both $X$ and $Z$.
+    Choose Boolean assignments $v,w$ to the letters in the entries of $x$ inducing $a$ and some $b\in Z$, respectively.
+    With $t$ fresh, replace each such letter $r$ by
+    $$(NNt\wedge\widehat{v(r)})\vee(Nt\wedge\widehat{w(r)}),$$
+    where $\widehat{1}=\top$ and $\widehat{0}=\bot$.
+    Let $z$ be the resulting successor of $x$.
+    Its support is $\{a,b\}$, and $zK$ is equivalent to $NNt$ in $L$.
+    Under this condition each entry $z_r$ has value $a(r)$.
+    Thus, if $a(r)=1$, then $zK\to z_r\in L$, and if $a(r)=0$, then $z_r\to N(zK)\in L$.
+    Consequently, $zu^a=z$.
+    Since $z$ is supported in $XZ$, we have $v^a\le z$, as claimed.
+
+    If $x\models L_s$ and $a\in\supp(x)\cap X_{1-s}$, the common successor just constructed satisfies $S_{XZ},B,H_{1-s}$ and falsifies $R$, a contradiction.
+    Conversely, if $x\not\models L_s$, choose $y\ge x$ satisfying $S_{XZ},B,H_{1-s}$ and falsifying $R$.
+    It meets both $X$ and $Z$.
+    For any $a\in\supp(y)\cap X$, a common successor of $y$ and $v^a$ meeting both parts cannot satisfy both $H_0$ and $H_1$.
+    Hence, $a\in X_{1-s}$.
+\end{proof}
+
+For $s=0,1$ let $E_s:=X_s\cup Y$.
+To read $K_{i,s}$ we shall keep just the assignments in $E_s$.
+After deleting $Z$ we no longer need a test for the color, and we must require only that $X$ and $Y$ be present.
+Let
+$$J_i:=UA_i\to(UC_i\vee S_X\vee S_Y\vee D).$$
+
+\begin{lemma}\label{lem:full}
+    Suppose $Z\ne\varnothing$.
+    \begin{enumerate}
+        \item
+        A point $x$ is full iff it meets $X_0,X_1,Y,Z$ and, for every $i,s$, some successor of $x_{X_s}$ has label $i$.
+        \item
+        If $x$ is full and $y\ge x_Y$, then some full $w\ge x$ satisfies $w_Y\sim y$.
+        \item
+        At every full $x$ we have $x\models K_{i,s}$ iff $x_{E_s}\models J_i$.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    \begin{enumerate}
+        \item
+        Suppose $x$ is full.
+        For each $i,s$, choose $w\ge x$ satisfying $L_s,UA_i$ and falsifying $UC_i,O$.
+        Then $w$ meets $X,Y,Z$, and $\supp(w)\cap X\subseteq X_s$ by Lemma~\ref{lem:colors}.
+        Thus, $w_X\ge x_{X_s}$ and $w_X$ has label $i$.
+        Conversely, given a successor of $x_{X_s}$ with label $i$, combine it with $x_Y,x_Z$ by Lemma~\ref{lem:lift}.
+        The resulting $w\ge x$ satisfies $L_s,UA_i$ and falsifies $UC_i,O$.
+        Doing this for each $i,s$ proves $x\not\models G$.
+
+        \item
+        Apply Lemma~\ref{lem:lift} to $x_{X_0},x_{X_1},y,x_Z$.
+        The resulting point is full by (1).
+
+        \item
+        At a point $w$ meeting $X,Y$, the truth of $UA_i,UC_i,D$ is unchanged on passing to $w_{XY}$.
+        Indeed, $(w_{XY})_X\sim w_X$, and the successors supported in $XY$ are exactly the successors of $w_{XY}$.
+
+        If $K_{i,s}$ fails at $x$, choose $w\ge x$ satisfying $L_s,UA_i$ and falsifying $UC_i,O,D$.
+        By Lemma~\ref{lem:colors}, $w_{XY}$ is supported in $E_s$.
+        Hence, $w_{XY}\ge x_{E_s}$ and witnesses the failure of $J_i$ there.
+        Conversely, if $J_i$ fails at $x_{E_s}$, choose $v\ge x_{E_s}$ satisfying $UA_i$ and falsifying $UC_i,S_X,S_Y,D$.
+        Its support is contained in $E_s$ and meets both $X_s$ and $Y$.
+        Combine $v$ with $x_Z$ on the disjoint parts $XY,Z$ by Lemma~\ref{lem:lift}.
+        Then $w_{XY}\sim v$ for the resulting $w\ge x$.
+        It satisfies $L_s,UA_i$ and falsifies $UC_i,O,D$, witnessing the failure of $K_{i,s}$.
+        \qedhere
+    \end{enumerate}
+\end{proof}
+
+We can now replace the assignments of one color by a fixed point.
+The reading for the other color stays unchanged.
+
+\begin{lemma}\label{lem:recover}
+    Suppose that $\sigma\Lambda\in L$ and $\id$ is full.
+    There are formulas $F_i$ over $P$ such that, at every full $x$,
+    $$x\models K_{i,0}\iff x_Y\models F_i.$$
+\end{lemma}
+
+\begin{proof}
+    Since $\id$ is full, all three parts are nonempty.
+    Let $d:=\id_{X_1}$ and $e:=\id_Z$.
+    For a full $x$ let $w:=(x_{E_0}+d)+e$.
+    By Lemma~\ref{lem:sum},
+    $$w_{E_0}\sim x_{E_0},\qquad w_{E_1}\sim x_Y+d,\qquad w_{X_0}\sim x_{X_0},\qquad w_{X_1}\sim d.$$
+    Thus, $w$ is full by Lemma~\ref{lem:full}(1) applied to $x$ and $\id$.
+    The point $w$ need not be a successor of $x$.
+    We use here that $\sigma\Lambda$ holds at every point.
+    By Lemma~\ref{lem:full}(3),
+    \begin{align*}
+        x\models K_{i,0}
+            &\iff x_{E_0}\models J_i\\
+            &\iff w\models K_{i,0}\\
+            &\iff w\models K_{i,1} &&\text{by }\Lambda\\
+            &\iff x_Y+d\models J_i\\
+            &\iff x_Y\models(\sigma J_i)^d &&\text{by Lemma~\ref{lem:read}}.
+    \end{align*}
+    Let $F_i:=(\sigma J_i)^d$.
+\end{proof}
+
+\begin{lemma}\label{lem:transfer}
+    Suppose $Z\ne\varnothing$ and the equivalences of Lemma~\ref{lem:recover} hold for formulas $F_i$ at every full point.
+    Then at every such point,
+    $$x\models A^*\iff x_Y\models A(F_1,\ldots,F_k).$$
+\end{lemma}
+
+\begin{proof}
+    Induct on $A$.
+    The cases of letters and $\bot$ follow from the hypothesis and the failure of $G$.
+    Conjunction and disjunction follow immediately by induction.
+    For $A=B\to C$, every successor that is not full satisfies $C^*$.
+    The restrictions to $Y$ of full successors of $x$ are successors of $x_Y$ and exhaust them up to $\sim$ by Lemma~\ref{lem:full}(2).
+    The induction hypothesis for $B,C$ therefore gives the equivalence for $B\to C$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:two}, $(\Rightarrow)$]
+    If $\Lambda\to A^*\notin L$, structural completeness gives a substitution $\sigma$ with $\sigma\Lambda\in L$ and $\sigma A^*\notin L$.
+    Choose $P$ containing the letters of $\sigma p,\sigma q$.
+    Since $A^*$ holds wherever $G$ holds, $\id$ is full.
+    In particular, $O$ fails, proving the assertion about Boolean values.
+    By Lemmas~\ref{lem:recover} and~\ref{lem:transfer}, $\id_Y\not\models A(F_1,\ldots,F_k)$.
+    Hence, a substitution sends $A$ outside $L$, so $A\notin L$.
+\end{proof}
+
+\section{Constructing the substitution}\label{sec:construct}
+
+We shall now choose $\sigma p,\sigma q$ so that $\id$ is full and
+$$x\models K_{i,s}\iff x_Y\models p_i$$
+for each full $x$ and both colors $s$.
+The sets of assignments in $X$ will carry the models of Lemma~\ref{lem:blocks}.
+The assignments in $Y$ will leave all the input letters free.
+
+\subsection{The values of the two letters}
+
+For each $i$ choose two disjoint copies $B_{i,0},B_{i,1}$ of $B_i$ from Lemma~\ref{lem:blocks}, with their valuations.
+Use disjoint sets for distinct $i$.
+Let $\mathcal X_s:=\bigcup_i B_{i,s}$ and $\mathcal X:=\mathcal X_0\cup\mathcal X_1$.
+Adjoin two new elements $y,z$ to $\mathcal X$.
+Call all these elements \textit{names}.
+
+Partition the Boolean assignments on sufficiently many fresh letters into nonempty cells, one for each name.
+Let $P$ consist of the fresh letters and $p_1,\ldots,p_k$.
+In $\Omega$ membership in a cell depends only on the fresh letters.
+For a set $T$ of names, let $\nt{T}$ be the double negation describing the union of its cells.
+Let $\cells(x)$ be the set of names of cells met by $\supp(x)$.
+Thus,
+$$x\models\nt{T}\iff\cells(x)\subseteq T.$$
+Every nonempty subset of $\cells(x)$ occurs as $\cells(w)$ for a successor $w$ of $x$, by restriction to the indicated cells.
+Let $X_s$ be the union of the cells named by $\mathcal X_s$, let $X=X_0\cup X_1$, and let $Y,Z$ be the cells named by $y,z$.
+We shall verify that these are precisely the sets used in Section~\ref{sec:recover}.
+
+For $\varnothing\ne V\subseteq\mathcal X$ let $b(V)$ be its row in the corresponding copy of Lemma~\ref{lem:blocks} if $V$ is contained in one block $B_{i,s}$, and $00$ otherwise.
+The two bits of $b(V)$ can only increase as $V$ shrinks.
+Whenever $b(V)=01$, the unique block containing $V$ determines an index $i(V)$.
+Let $Y_0:=\nt{\{y\}}$ and $Z_0:=\nt{\{z\}}$.
+In the disjunctions below $V$ ranges over nonempty subsets of $\mathcal X$.
+Define
+$$\sigma p:=Z_0\vee\bigvee_{b(V)\in\{10,11\}}\nt{V}\vee\bigvee_{\substack{V\subseteq\mathcal X_0\\b(V)=11}}\nt{V\cup\{z\}},$$
+$$\sigma q:=Y_0\vee\bigvee_{b(V)=11}\nt{V\cup\{y\}}\vee\bigvee_{b(V)=01}\bigl(\nt{V\cup\{y\}}\wedge(Y_0\to p_{i(V)})\bigr).$$
+
+At a single Boolean assignment these formulas have values $11,01,10$ on $X,Y,Z$, respectively, since each singleton in a block has row $11$.
+Consequently, $\sigma NN(p\vee q)\in L$.
+At a point meeting $X$ let $V:=\cells(x)\cap\mathcal X$.
+We record the other values needed in the proof.
+
+\begin{lemma}\label{lem:table}
+    \begin{enumerate}
+        \item
+        If $x$ is supported in $X$, its row is $b(V)$.
+        It has label $i$ iff $V=B_{i,s}$ for some $s$.
+        \item
+        If $x$ is supported in $XZ$ and meets both parts, then $x\models p$ iff $b(V)=11$ and $V\subseteq\mathcal X_0$.
+        \item
+        If $x$ is supported in $XY$ and meets both parts, then $x\models q$ iff either $b(V)=11$, or $b(V)=01$ and $x_Y\models p_{i(V)}$.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    In (1) the implication $Y_0\to p_{i(V)}$ holds vacuously.
+    Since the bits can only increase when a set shrinks, the two disjunctions for pure $X$ points give exactly the bits of $b(V)$.
+    On these points the map $x\mapsto\cells(x)$ takes successors onto all nonempty subsets of $\cells(x)$.
+    Induction on formulas therefore preserves truth for the valuation $b$ on $\M_{\mathcal X}$.
+    If $V$ lies in one block, its successors in that frame are just its successors within the block.
+    Lemma~\ref{lem:blocks} gives the assertion about labels in this case.
+    If $V$ meets two blocks, choose one name from each.
+    The resulting pair has row $00$ and its singletons have row $11$.
+    Thus, $D_{\{00,11\}}$ fails at $V$, excluding every label by Lemma~\ref{lem:labels}(2).
+
+    In (2) only the last disjunction of $\sigma p$ can hold.
+    Since a nonempty subset of a set of row $11$ has row $11$, the stated condition is necessary and sufficient.
+
+    In (3) the middle disjunction of $\sigma q$ holds iff $b(V)=11$.
+    Otherwise, a set $V'$ of row $01$ containing $V$ must have $b(V)=01$ and $i(V')=i(V)$.
+    Conversely, when $b(V)=01$, we may use $V$ itself.
+    The remaining conjunct $Y_0\to p_{i(V)}$ holds iff $x_Y\models p_{i(V)}$ by Lemma~\ref{lem:restrict}.
+\end{proof}
+
+At a point supported in $XZ$ and meeting both parts, $B$ holds iff $b(V)=11$ by Lemma~\ref{lem:table}(1).
+Then $V$ lies in one block.
+If its color is $0$, part (2) gives $p$.
+If its color is $1$, no successor still meeting both parts can satisfy $p$, so $p\to R$ holds.
+At points satisfying $R$ the latter implication holds automatically.
+Thus, $\sigma\Pi\in L$.
+In the proof of Lemma~\ref{lem:colors}, the point $v^a$ has only the name of $a$ in its $X$ part.
+By (2) its color is precisely that of the block containing this name.
+Hence, the sets $X_s$ above are the parts given by that lemma.
+
+\subsection{Reading the value on a block}
+
+We can now explain why every labelled model must have a point of row $01$.
+At such a successor the value of $q$ can record $p_i$ when we add assignments in $Y$.
+
+\begin{lemma}\label{lem:readblock}
+    Let $w$ meet $X,Y$ and suppose $\cells(w)\cap\mathcal X=B_{i,s}$.
+    Then $w\models D$ iff $w_Y\models p_i$.
+\end{lemma}
+
+\begin{proof}
+    $\boldsymbol{(\Rightarrow)}$ Suppose $w_Y\not\models p_i$.
+    By Lemma~\ref{lem:blocks} choose $\varnothing\ne V\subseteq B_{i,s}$ of row $01$.
+    Restrict $w$ to the cells named by $V\cup\{y\}$, obtaining $v$.
+    Then $v_Y\sim w_Y$ and $\cells(v_X)=V$.
+    Hence, $v\models Uq$ by Lemma~\ref{lem:table}(1) but $v\not\models q$ by part (3).
+    Since $v$ is supported in $XY$ and meets both parts, it witnesses the failure of $D$ at $w$.
+
+    \smallskip
+    $\boldsymbol{(\Leftarrow)}$ Suppose $w_Y\models p_i$.
+    Let $v\ge w$ be supported in $XY$, meet both parts, and satisfy $Uq$.
+    By Lemma~\ref{lem:table}(1), $b(\cells(v_X))$ is $11$ or $01$.
+    In the latter case $\cells(v_X)\subseteq B_{i,s}$ and $v_Y\ge w_Y$, so $v_Y\models p_i$.
+    In either case part (3) gives $v\models q$.
+    Thus, $w\models D$.
+\end{proof}
+
+\begin{lemma}\label{lem:constructed}
+    The identity is full.
+    At every full $x$, for each $i$ and $s$ we have $x\models K_{i,s}$ iff $x_Y\models p_i$.
+\end{lemma}
+
+\begin{proof}
+    By Lemma~\ref{lem:table}(1) and the availability of all nonempty subsets of the names, $x_{X_s}$ has a successor of label $i$ iff $B_{i,s}\subseteq\cells(x)$.
+    Hence, by Lemma~\ref{lem:full}(1), $x$ is full iff its support meets every cell.
+    This holds for $\id$.
+
+    \smallskip
+    $\boldsymbol{(\Rightarrow)}$ If $x_Y\not\models p_i$, restrict $x$ to the cells named by $B_{i,s}\cup\{y,z\}$, obtaining $w$.
+    Since $x$ is full, $w$ meets $X,Y,Z$ and $\cells(w_X)=B_{i,s}$.
+    Thus, $w$ satisfies $L_s,UA_i$ and falsifies $UC_i,O$.
+    Moreover, $w_Y\sim x_Y$, so $w\not\models D$ by Lemma~\ref{lem:readblock}.
+    Hence, $x\not\models K_{i,s}$.
+
+    \smallskip
+    $\boldsymbol{(\Leftarrow)}$ Suppose $x_Y\models p_i$.
+    Let $w\ge x$ satisfy $L_s,UA_i$ and falsify $UC_i,O$.
+    By Lemmas~\ref{lem:colors} and~\ref{lem:table}(1), $\cells(w_X)=B_{i,s}$.
+    Since $w_Y\ge x_Y$, Lemma~\ref{lem:readblock} gives $w\models D$.
+    Thus, $x\models K_{i,s}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:two}, $(\Leftarrow)$]
+    By Lemma~\ref{lem:constructed}, the two readings of each $p_i$ agree at all full points.
+    At all other points $G$ holds.
+    Together with the two requirements already verified, this proves $\sigma\Lambda\in L$.
+
+    Suppose $\Lambda\to A^*\in L$.
+    Then $\sigma A^*\in L$, so $\id\models A^*$ under our convention.
+    Lemma~\ref{lem:transfer} with $F_i=p_i$ gives $\id_Y\models A$.
+    Assign the fresh letters constants specifying a member of cell $y$ and leave the input letters unchanged.
+    The resulting tuple is supported in $Y$, so it is a successor of $\id_Y$.
+    Since this tuple fixes $A$, we obtain $A\in L$.
+
+    All formulas in the translation were constructed by finite operations, independently of $L$.
+    Lemma~\ref{lem:read} was used only to prove the forward implication.
+    No decision about membership in $L$ is required to compute $\Lambda\to A^*$.
+\end{proof}
+
+\subsection{The number of parameters}\label{sec:width}
+
+When the input is an implication, we can preserve some information about substitutions witnessing its failure.
+For $A\to B\notin L$, a \textit{witness} is a substitution $\mu$ with $\mu A\in L$ and $\mu B\notin L$.
+Its \textit{parameters} are the letters in the images of the letters of $A\to B$.
+Let $b_L(A\to B)$ be the least possible number of these parameters, allowing zero.
+
+By intuitionistic equivalence we can replace $\Lambda\to(A^*\to B^*)$ by $(\Lambda\wedge A^*)\to B^*$.
+This places both $\Lambda$ and $A^*$ in the premise, so a witness makes both true at the identity.
+
+\begin{corollary}\label{cor:width}
+    Suppose $A\to B\notin L$ has $k\ge1$ letters, $b:=b_L(A\to B)$, and $t:=1+2\sum_{i=1}^k|B_i|$.
+    Then
+    $$b\le b_L\bigl((\Lambda\wedge A^*)\to B^*\bigr)\le\left\lceil\log_2(2^b+t)\right\rceil.$$
+\end{corollary}
+
+\begin{proof}
+    Let $\sigma$ witness failure of the translated implication and let $P$ consist of its parameters.
+    Since $\id$ is full, all three Boolean rows occur, so $P$ is nonempty.
+    By Lemmas~\ref{lem:recover} and~\ref{lem:transfer},
+    $$\id_Y\models A(F_1,\ldots,F_k),\qquad \id_Y\not\models B(F_1,\ldots,F_k).$$
+    The formulas $F_i$ use only letters of $P$.
+    In Lemma~\ref{lem:restrict}, $[Y]$ and the entries of $\id_Y$ may also be chosen over $P$.
+    Thus, $p_i\mapsto\id_Y F_i$ is a witness with at most $|P|$ parameters.
+
+    Conversely, choose a witness $\mu$ for $A\to B$ with $b$ parameters.
+    Enlarge this parameter set to a set $P$ of size $c:=\lceil\log_2(2^b+t)\rceil$.
+    Use as $Y$ the $2^b$ assignments setting every new parameter to $0$.
+    Partition the remaining $2^c-2^b\ge t$ assignments into nonempty cells for the $t$ names in $\mathcal X\cup\{z\}$.
+    In the formulas for $\sigma p,\sigma q$ use these cells and replace $p_{i(V)}$ in the last disjunction of $\sigma q$ by $\mu p_{i(V)}$.
+
+    The only test involving $\mu p_i$ is $Y_0\to\mu p_i$.
+    At a point missing $Y$ it holds vacuously.
+    At a point meeting $Y$ it tests $\mu p_i$ at the restriction to $Y$, whether or not the same parameters are used to describe the other cells.
+    Hence, Lemmas~\ref{lem:table}--\ref{lem:constructed} apply with $\mu p_i$ in place of $p_i$.
+    In particular, $\sigma\Lambda\in L$ and the two readings at each full $x$ are both equivalent to $x_Y\models\mu p_i$.
+
+    Since $\mu A\in L$, we have $\id_Y\models\mu A$.
+    Setting the new parameters to $0$ and fixing the original ones gives a successor of $\id_Y$ falsifying $\mu B$.
+    Thus, $\id_Y\not\models\mu B$.
+    Apply Lemma~\ref{lem:transfer} at $\id$ to obtain $\sigma A^*\in L$ and $\sigma B^*\notin L$.
+    This witness uses at most $c$ parameters.
+\end{proof}
+
+\section{Consequences for Medvedev's logic}
+
+Let $\ML$ be the set of formulas valid on all finite Medvedev frames.
+To apply Theorem~\ref{thm:two} we recall why $\ML$ is a Friedman logic.
+
+\begin{lemma}\label{lem:ML}
+    Medvedev's logic is structurally complete and has the disjunction property.
+\end{lemma}
+
+\begin{proof}
+    If two formulas each have a countermodel, use disjoint sets of endpoints for the models and make every letter false at sets meeting both parts.
+    The valuation is persistent and the original failures remain.
+    Hence, both formulas fail at the new least point by persistence.
+
+    Suppose $A\to B\notin\ML$.
+    Restrict a countermodel to the successors of a point satisfying $A$ and falsifying $B$.
+    The resulting model has frame $\M_D$ for some finite $D$, and its least point satisfies $A$ and falsifies $B$.
+    Let $V$ be its valuation.
+    Partition the Boolean assignments on fresh letters into nonempty cells named by $D$.
+    Using the same notation for double negations as in Section~\ref{sec:construct}, define
+    $$\rho p:=\bigvee_{U\in V(p)}\nt{U}.$$
+    In any finite Medvedev model map each point to the set of cell names at its endpoints.
+    This map takes successors onto successors by retaining one endpoint of each desired name.
+    A double negation holds iff its argument holds at every endpoint.
+    Thus, $\rho p$ holds at a point iff its image belongs to $V(p)$, by persistence of $V$.
+    Induction extends the equivalence to all formulas.
+    Since $A$ holds throughout the given model and all names can occur together, $\rho A\in\ML$ and $\rho B\notin\ML$.
+\end{proof}
+
+\begin{corollary}\label{cor:two}
+    \begin{enumerate}
+        \item
+        If two Friedman logics agree on formulas in $p,q$, they are equal.
+        In particular, uniqueness of $\ML$ among Friedman logics is equivalent to agreement with $\ML$ on this fragment.
+        \item
+        The two-letter fragment of $\ML$ is $\Pi^0_1$-complete.
+    \end{enumerate}
+\end{corollary}
+
+\begin{proof}
+    The first assertion follows from Theorem~\ref{thm:two}, since the same translation works for both logics.
+    For the second, apply the theorem to $\ML$ by Lemma~\ref{lem:ML}.
+    The full logic is $\Pi^0_1$-complete by \cite{Pawlowski}.
+    See also \cite{AK} for an independent proof of undecidability.
+    Thus, the fragment is $\Pi^0_1$-hard, and its complement is recursively enumerable by enumeration of finite countermodels.
+\end{proof}
+
+The second assertion contradicts the conclusion of \cite[Corollary~6.50]{Vio}.
+The proposed decision procedure there uses a fixed substitution for $p,q$.
+The separate note \cite{fixed} gives a finite counterexample to the surjectivity assertion in \cite[Proposition~6.49]{Vio}.
+Here the formulas for the two letters vary with the number of input letters.
+We can give a lower bound common to all Friedman logics by using the same class of implications for all of them.
+We apply Corollary~\ref{cor:width} to the implications representing halting computations in \cite[Corollary~5.2]{finite}.
+
+\begin{corollary}\label{cor:hard}
+    There is a single computable map $e\mapsto\Psi_e$ into implications in $p,q$ such that for every Friedman logic $L$,
+    $$\Psi_e\in L\iff\text{machine }e\text{ does not halt on the blank tape}.$$
+    Thus, each two-letter fragment is $\Pi^0_1$-hard under computable many-one reductions.
+    For any fixed such $L$, no total computable function of the length of a two-letter implication bounds the least number of parameters in a witness to its failure in $L$.
+\end{corollary}
+
+\begin{proof}
+    By \cite[Corollary~5.2]{finite}, we can compute an implication $A_e\to B_e$ which fails in $L$ iff $e$ halts on the blank tape.
+    If it halts after $h$ steps, then $b_L(A_e\to B_e)=\lceil\log_2(6\max\{3,h+1\})\rceil$.
+    Let $\Psi_e:=(\Lambda\wedge A_e^*)\to B_e^*$, using the translation for the letters in $A_e\to B_e$.
+    Theorem~\ref{thm:two} proves the equivalence.
+    If $e$ halts, then by Corollary~\ref{cor:width},
+    $$h+1\le 2^{b_L(A_e\to B_e)}\le 2^{b_L(\Psi_e)}.$$
+    Given a computable bound $f$, we could therefore decide whether $e$ halts by running it for at most $2^{f(|\Psi_e|)}$ steps.
+\end{proof}
+
+Agreement on the implications $\Psi_e$ leaves open whether every Friedman logic agrees with $\ML$ on all two-letter formulas.
+
+\begin{thebibliography}{9}
+    \bibitem{AK}
+    R.~N.~Almeida and S.~B.~Knudstorp.
+    \textit{Medvedev logic is undecidable}.
+    \href{https://arxiv.org/abs/2609.13359}{arXiv:2609.13359}, 2026.
+
+    \bibitem{Pawlowski}
+    P.~Pawlowski.
+    \textit{Medvedev Logic is Not Decidable. It is $\Pi^0_1$-complete. Who Would Have Guessed?}
+    \href{https://arxiv.org/abs/2609.11576}{arXiv:2609.11576}, 2026.
+
+    \bibitem{Vio}
+    N.~Vio.
+    \textit{Unification and structural completeness in intermediate logics}.
+    \href{https://ricerca.sns.it/bitstream/11384/131303/5/Vio_thesis.pdf\#page=191}{PhD thesis, Scuola Normale Superiore}, 2023, pp.~189--191.
+
+    \bibitem{fixed}
+    \textit{When Can One Substitution Test All Formulas?}
+    Companion note, 2026.
+
+    \bibitem{finite}
+    \textit{Finite Models and Substitutional Implication}.
+    Companion note, 2026.
+\end{thebibliography}
+\end{document}

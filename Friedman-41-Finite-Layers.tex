@@ -1,0 +1,997 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=28mm]{geometry}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist[enumerate]{label=(\arabic*),leftmargin=*,itemsep=.3em,topsep=.4em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\M}{\mathfrak M}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\id}{\mathrm{id}}
+\title{Representing Finite Frames by Their Layers}
+\author{Working notes}
+\date{}
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+Suppose that a finite rooted frame validates a structurally complete intermediate logic with the disjunction property.
+Must the frame validate Medvedev's logic?
+On a Medvedev frame each point is determined by the endpoints above it.
+On the frame in question many points may have the same endpoints above them.
+We shall concentrate on the points above which all the endpoints occur.
+
+Our main result, Theorem~\ref{thm:height-final}, is that the frame is a bounded morphic image of a finite Medvedev frame if the points accessing every endpoint have height at most three.
+The number of endpoints is arbitrary.
+The proof first reduces the problem to a smaller frame whenever we can hold the value at one endpoint fixed.
+In the remaining case we count the covers of the root and use the count to construct a bounded morphism.
+
+We recall the facts about substitutions in Section~\ref{sec:prelim}.
+Section~\ref{sec:one} gives the reduction to a smaller frame.
+In Sections~\ref{sec:height}--\ref{sec:two} we construct the required bounded morphisms.
+We then give a numerical criterion for the remaining case at height three.
+In Section~\ref{sec:final} we verify this criterion using substitutions.
+In Section~\ref{sec:general} we give two consequences for layers of arbitrary height.
+
+\section{Preliminaries}\label{sec:prelim}
+
+We recall the connection between substitutions and finite frames from \cite{finite,rows}.
+Throughout, $L$ is an intermediate logic closed under uniform substitution, structurally complete, and having the disjunction property.
+Thus, for all formulas $A,B$,
+$$A\vee B\in L\iff A\in L\text{ or }B\in L,$$
+$$A\to B\in L\iff\forall\mu\,(\mu A\in L\Rightarrow\mu B\in L).$$
+Let $NA:=A\to\bot$ and $\top:=N\bot$.
+In $\mu v$ the substitution $v$ is applied first.
+
+All our finite frames are partial orders.
+Their maximal points are called \textit{endpoints}.
+Let $\up x:=\{y\mid x\le y\}$.
+For a finite frame $F$ let $E$ be its set of endpoints.
+For $x\in F$ let $S_x:=E\cap\up x$ be its \textit{support}.
+For $\varnothing\ne D\subseteq E$ call $F_D:=\{x\in F\mid S_x=D\}$ the \textit{layer} with support $D$.
+When discussing a layer as a frame, we use the order inherited from $F$.
+A \textit{bounded morphism} $f$ satisfies $f[\up x]=\up f(x)$ for each $x$.
+Pulling a persistent valuation back by $f$ preserves truth at corresponding points, by induction on formulas.
+For a finite nonempty set $X$, the \textit{Medvedev frame} $\M_X$ consists of its nonempty subsets, ordered by reverse inclusion.
+Medvedev's logic $\ML$ consists of the formulas valid on all these frames.
+Call a frame \textit{representable} if some $\M_X$ maps onto it by a bounded morphism.
+In particular, each representable frame validates $\ML$.
+
+\subsection{Reading the points of a finite frame}
+
+On a finite set $P$ of letters a \textit{tuple} $v$ assigns a formula $vp$ to each $p\in P$.
+We identify formulas equivalent in $L$.
+Let $v\le w$ iff $w=\mu v$ for some substitution $\mu$ and let $v\sim w$ iff $v\le w\le v$.
+In the model of tuples let $v\models p$ iff $vp\in L$.
+The two equivalences above give $v\models A$ iff $vA\in L$ for every formula $A$ over $P$.
+
+Let $F$ be a finite frame with least point $r$, and suppose that $F$ validates $L$.
+We use the following facts from the section on finite rooted frames of \cite{finite}.
+
+\begin{lemma}\label{lem:diagram}
+    For some finite $P$ there is a surjective bounded morphism $h$ from the tuples on $P$ to $F$.
+    For each upward closed $U\subseteq F$ there is a formula $B_U$ over $P$ such that
+    $$h(v)\in U\iff vB_U\in L.$$
+    Moreover, some $q\in F_E$ lies below every maximal point of $F_E$, and $\up q$ is representable.
+\end{lemma}
+
+\begin{proof}
+    We recall the argument to specify the role of $q$.
+    Name each upward closed set $U$ by a letter $p_U$.
+    Let $\Delta$ be the conjunction of the equations, written as biconditionals, saying that these names preserve $\varnothing,F$, intersection, union, and the operation
+    $$U\Rightarrow V:=\{x\in F\mid(\up x)\cap U\subseteq V\}.$$
+    Under $p_U\mapsto U$, the formula $\Delta\to p_{F\setminus\{r\}}$ fails at $r$.
+    Hence, some substitution $\sigma$ makes $\sigma\Delta\in L$ and $\sigma p_{F\setminus\{r\}}\notin L$.
+    Let $B_U:=\sigma p_U$ and let $P$ consist of their letters.
+
+    Interpret the names $p_U$ by $B_U$.
+    Wherever these equations hold throughout a model, the sets $U$ whose names hold at a point form a prime filter of the finite lattice of upward closed sets.
+    Their intersection belongs to the filter and, being a finite union of principal upward closed sets, is $\up x$ for a unique $x$.
+    Map the point to $x$.
+    Persistence gives monotonicity.
+    If $x\le y$, the name of $(\up y)\Rightarrow((\up y)\setminus\{y\})$ is false there, so a successor maps to $y$.
+    In the model of tuples the identity maps to $r$.
+
+    By the inclusion $L\subseteq\ML$ proved in \cite{finite}, the same equations hold in every Medvedev model.
+    Their images have a common least point $q$ in their union.
+    Indeed, choose a model for each value in the union and place these models on disjoint subsets of one finite set, making letters false on subsets meeting several parts.
+    The root maps below all the chosen values.
+    Hence, this model maps onto $\up q$.
+
+    Suppose $x$ is maximal in $F_E$ and $h(v)=x$.
+    For each endpoint $e$ choose a substitution $d_e$ by constants with $h(d_ev)=e$, using the successor condition and then substituting constants.
+    On the Medvedev frame with one singleton per endpoint give the parameters of $v$ the values $d_e$ at that singleton and make them false elsewhere.
+    Interpret the names by $vB_U$.
+    The root maps above $x$ since $vB_{\up x}\in L$.
+    Its image accesses all endpoints, so it is $x$ by maximality.
+    Interpreting $p$ by the truth set of $vp$ shows that $x$ belongs to the union used to choose $q$.
+\end{proof}
+
+If $h(v)=r$, we may replace $h$ by $u\mapsto h(uv)$ on the parameters of $v$.
+Indeed, this map has the same successor property, and its formulas are $vB_U$.
+We shall also use this change of parameters when the image is $\up h(v)$.
+
+\subsection{Restrictions and sums}
+
+The \textit{support} of a tuple $v$ is $S_{h(v)}$.
+It consists of the values $h(dv)$ as $d$ ranges over substitutions by constants.
+Indeed, a constant tuple has no strict successor, and we can reach each endpoint above $h(v)$ before substituting constants.
+
+Two operations on tuples will allow us to keep some endpoints and vary the others.
+For tuples $u,v$ on the same letters, rename their parameters apart and use a fresh letter $s$ to define
+$$(u+v)p:=(NNs\wedge up)\vee(Ns\wedge vp).$$
+For more than two summands use a partition of the Boolean assignments by double negations on fresh letters, one nonempty part per summand.
+These sums are associative and commutative up to $\sim$.
+In fact, any two such partitions with the same number of parts can be obtained from one another by substitutions restricted to the fresh letters, up to equivalence in $L$.
+To do so, choose one Boolean assignment in each part of the first partition and send each part of the second to the chosen assignment.
+Classically equivalent double negations are equivalent in $L$ by the implication clause and substitution by constants.
+Nested sums give such a partition as well, since conjunctions of double negations are equivalent to double negations.
+
+\begin{lemma}\label{lem:sum}
+    The following assertions hold for a map $h$ as in Lemma~\ref{lem:diagram}.
+    \begin{enumerate}
+        \item
+        If $S_{h(v)}\cap D\ne\varnothing$, the successors of $v$ supported in $D$ have a least member $v_D$ up to $\sim$.
+        Its support is $S_{h(v)}\cap D$.
+        \item
+        Up to $\sim$, the successors of a sum are the sums obtained by keeping any nonempty set of summands and replacing each of them by a successor.
+        The support of a sum is the union of the supports, and restriction to $D$ restricts each summand to $D$, omitting those whose supports miss $D$.
+        \item
+        For a fixed tuple $d$ and formula $A$ there is a formula $A^d$ such that $v+d\models A$ iff $v\models A^d$.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    Apply the restriction, sum, and formula lemmas of \cite[Section~2]{rows}.
+    To see why the restriction there applies, use the set of Boolean assignments $a$ on $P$ for which $h(a)\in D$.
+    All the Boolean values of $v$ belong to this set iff $S_{h(v)}\subseteq D$.
+    The assertion for finite sums follows by induction from the assertion for two summands.
+\end{proof}
+
+Let $\lambda_D$ be the restriction of the identity tuple to $D$.
+For $x\in F$ and $\varnothing\ne D\subseteq S_x$ let $\pi_D(x)$ be the least successor of $x$ supported in $D$.
+It exists since $\pi_D(h(v))=h(v_D)$ by the successor condition.
+Its support is exactly $D$.
+By leastness, $\pi_C\pi_D(x)=\pi_C(x)$ for $\varnothing\ne C\subseteq D$.
+We abbreviate $E\setminus\{e\}$ by $-e$ in subscripts.
+
+\begin{lemma}\label{lem:layers}
+    For $\varnothing\ne D\subseteq H\subseteq E$, the map $\pi_D:F_H\to F_D$ is a surjective bounded morphism.
+\end{lemma}
+
+\begin{proof}
+    Leastness gives monotonicity.
+    Suppose $x\in F_H$ and $\pi_D(x)\le y\in F_D$.
+    Choose $h(v)=x$ and $h(\mu v)=y$.
+    To $\mu$ add a constant tuple for each $e\in H\setminus D$ mapping to $e$ under $u\mapsto h(uv)$.
+    Denote the resulting sum by $w$.
+    Then $z:=h(wv)\ge x$ and $S_z=H$.
+    By Lemma~\ref{lem:sum} applied to this new map, $\pi_D(z)=y$.
+    Taking $x=\pi_H(r)$ proves surjectivity.
+\end{proof}
+
+\section{Holding some endpoints fixed}\label{sec:one}
+
+Suppose we can attain the root by a sum in which a single constant tuple accounts for an endpoint $e$.
+We shall remove this summand, represent a smaller frame, and then restore $e$ by adjoining just one new element to the set underlying a Medvedev frame.
+The same argument works for several endpoints at once.
+
+\begin{proposition}\label{prop:fixed}
+    Let $E=A\cup B$ with $A,B$ nonempty and disjoint.
+    Suppose $S_{h(v)}=A$ and $h(d_b)=b$ for a constant tuple $d_b$ for each $b\in B$.
+    For $C\subseteq B$ let $d_C$ be the sum of the $d_b$ for $b\in C$, omitting an empty sum.
+    Let $z:=h(v+d_B)$.
+    The induced frame
+    $$G:=\{y\ge z\mid B\subseteq S_y,\ S_y\cap A\ne\varnothing\}$$
+    validates $L$.
+    If $G$ is representable, so is $\up z$.
+\end{proposition}
+
+\begin{proof}
+    On the successors of $v$ define $k(u):=h(u+d_B)$.
+    This is a bounded morphism onto $G$.
+    Indeed, a successor of $u+d_B$ whose image lies in $G$ must keep all constant summands and some successor of $u$, by Lemma~\ref{lem:sum}(2).
+    Each upward closed subset of $G$ is $G\cap U$ for some upward closed $U$ in $F$.
+    Its inverse image under $k$ is defined by $(B_U)^{d_B}$ by Lemma~\ref{lem:sum}(3).
+    Thus, for each valuation on $G$ we can substitute these formulas for the letters.
+    Truth is preserved at corresponding points by induction, using the successor condition for implication.
+    A failure of a theorem of $L$ would give a failure of a substitution of that theorem at a tuple, which is impossible.
+
+    Now let $g:\M_X\to G$ be a surjective bounded morphism, with $X$ disjoint from $B$.
+    For $\varnothing\ne Y\subseteq X$ choose $u\ge v$ with $k(u)=g(Y)$.
+    For $C\subseteq B$ define
+    $$f(Y\cup C):=h(u+d_C)=\pi_{(S_{g(Y)}\cap A)\cup C}(g(Y)).$$
+    The equality follows by restricting $u+d_B$, so the choice of $u$ does not matter.
+    For $\varnothing\ne C\subseteq B$ let $f(C):=h(d_C)$.
+    We have $f(X\cup B)=z$.
+
+    To check monotonicity and the successor condition at $Y\cup C$, keep the chosen $u$ fixed.
+    As $\varnothing\ne Y'\subseteq Y$ varies, $g(Y')$ ranges over exactly the values $k(u')$ with $u'\ge u$.
+    Hence, the images of the subsets meeting $Y$ are precisely $h(u'+d_{C'})$ with $u'\ge u$ and $C'\subseteq C$.
+    Those missing $Y$ give the values $h(d_{C'})$ with $\varnothing\ne C'\subseteq C$.
+    By Lemma~\ref{lem:sum}(2) these are together exactly the successors of $h(u+d_C)$.
+    The same lemma verifies the assertion at a subset of $B$ alone.
+\end{proof}
+
+The endpoints of $G$ are precisely the maximal points above $z$ in the layers $F_{B\cup\{a\}}$ for $a\in A$.
+Indeed, if two members of $A$ occur in a support, we can omit one by restriction.
+Every $a$ occurs since we can restrict $z$ to $B\cup\{a\}$.
+Consequently, each point accessing every endpoint of $G$ belongs to $F_E$.
+
+We give two consequences which do not require a height bound.
+Say that $y$ \textit{covers} $x$ if $x<y$ and no point lies strictly between them.
+
+\begin{lemma}\label{lem:cover}
+    If $y$ covers $x$ in $F_H$, some $e\in H$ satisfies
+    $$\pi_D(x)=\pi_D(y)\text{ for every nonempty }D\subseteq H\setminus\{e\}.$$
+\end{lemma}
+
+\begin{proof}
+    Change parameters so that the identity maps to $x$ and choose a tuple $\mu$ mapping to $y$.
+    For $C\subseteq H$ consider $h(\mu+\lambda_C)$, with value $y$ for $C=\varnothing$.
+    Each value lies between $x$ and $y$, and the value for $C=H$ is $x$.
+    As we delete the elements of $H$ one at a time the value increases from $x$ to $y$.
+    At the step deleting $e$ the restrictions of the two sums to any nonempty $D\subseteq H\setminus\{e\}$ agree by Lemma~\ref{lem:sum}.
+\end{proof}
+
+\begin{corollary}\label{cor:minimal}
+    If some finite rooted frame validating $L$ is not representable, choose such a frame with as few points as possible.
+    Its root has at least two covers in $F_E$.
+\end{corollary}
+
+\begin{proof}
+    If $F_E=\{r\}$, the map $D\mapsto\pi_D(r)$ represents $F$ by Lemma~\ref{lem:layers}.
+    Suppose $y$ is the only cover of $r$ in $F_E$.
+    For every nonempty proper $D\subset E$, add to $\lambda_D$ one constant summand for each missing endpoint.
+    The image $z$ of this sum satisfies $\pi_D(z)=\pi_D(r)$.
+    It cannot be $r$, since then Proposition~\ref{prop:fixed} would represent $F$ using a smaller frame.
+    Thus, $y\le z$ and $\pi_D(y)=\pi_D(r)$.
+    Every point of proper support is therefore above $y$.
+    Hence, $F$ is obtained by placing a new least point below $\up y$.
+    The frame $\up y$ validates $L$ and is smaller, so it is representable.
+    If $\M_X$ represents it, adjoin a new element $*$ to $X$ and map the entire enlarged set to $r$.
+    On proper subsets use the old map after identifying $*$ with a fixed member of $X$.
+    Direct images map subsets onto subsets, and every old value occurs on a subset of $X$.
+    Thus, the enlarged map represents $F$, a contradiction.
+\end{proof}
+
+\section{Three points on a chain}\label{sec:height}
+
+We now bound the height of $F_E$, counting the points on a longest chain.
+We impose no bound on the number of endpoints.
+
+\begin{theorem}\label{thm:three}
+    Suppose the finite rooted frame $F$ validates $L$ and $\operatorname{ht}(F_E)\le3$.
+    If any one of the following conditions holds, $F$ is representable and hence validates $\ML$.
+    \begin{enumerate}
+        \item
+        $\operatorname{ht}(F_E)\le2$.
+        \item
+        $F_E$ has a greatest point.
+        \item
+        $|E|\ge2$ and $|F_{-e}|\ge2$ for every $e\in E$.
+    \end{enumerate}
+\end{theorem}
+
+Our first task is to explain the role of the smaller layers.
+We can represent $F$ by first assigning values in $F_E$ to sets in which every endpoint occurs.
+The values on the other sets will then be determined, provided we make the first assignments consistently.
+
+\begin{lemma}\label{lem:extend}
+    For each $e\in E$ let $X_e$ be a finite nonempty set, with the $X_e$ pairwise disjoint, and let $X:=\bigcup_{e\in E}X_e$.
+    For $Y\subseteq X$ let $D(Y):=\{e\in E\mid Y\cap X_e\ne\varnothing\}$.
+    Suppose $g$ maps the sets with $D(Y)=E$, ordered by reverse inclusion, onto $F_E$ by a bounded morphism.
+    Assume that for every nonempty $D\subseteq E$ the value $\pi_D(g(Y))$ depends only on the sets $Y\cap X_e$ for $e\in D$.
+    Then $F$ is representable.
+\end{lemma}
+
+\begin{proof}
+    For $\varnothing\ne Y\subseteq X$ let $\widehat Y$ be obtained by adding all of $X_e$ for $e\notin D(Y)$.
+    Define $f(Y):=\pi_{D(Y)}(g(\widehat Y))$.
+    If $\varnothing\ne Z\subseteq Y$, complete $Z$ within $\widehat Y$ by taking $\widehat Y\cap X_e$ at each missing $e$.
+    This completion $Z'$ gives the same value for $f(Z)$ by hypothesis.
+    Hence,
+    $$g(\widehat Y)\le g(Z')\le f(Z),\qquad f(Y)\le f(Z)$$
+    by leastness of the restriction to $D(Y)$.
+
+    Conversely, suppose $u\ge f(Y)$ and let $D:=S_u$.
+    Since $\pi_D(g(\widehat Y))\le u$, Lemma~\ref{lem:layers} gives $w\ge g(\widehat Y)$ in $F_E$ with $\pi_D(w)=u$.
+    Choose $Z'\subseteq\widehat Y$ with $g(Z')=w$.
+    Keeping just the members of $Z'$ in the sets $X_e$ for $e\in D$ gives $Z\subseteq Y$ with $f(Z)=u$.
+    Since $f(X)=r$, this proves the assertion.
+\end{proof}
+
+In particular, suppose $F_E$ has a greatest point and some $c\in E$ belongs to every $D$ with $|F_D|>1$.
+By the construction for a finite order with a least and a greatest point in \cite{finite}, there is a surjective bounded morphism $\M_{X_c}\to F_E$.
+Use singleton sets $X_e$ at all other endpoints.
+The hypothesis on the projections in Lemma~\ref{lem:extend} holds since the only choice is made at $c$.
+This includes the case $|E|=1$ and the case $|F_{-c}|=1$, by Lemma~\ref{lem:layers}.
+
+\subsection{A smallest counterexample}
+
+Assume that Theorem~\ref{thm:three} fails and choose a counterexample $F$ with as few points as possible.
+Let $T$ be the set of maximal points of $F_E$.
+The point $q$ of Lemma~\ref{lem:diagram} is strictly above $r$, since otherwise $F$ is representable.
+If $|T|\ge2$, then $r<q<t$ for every $t\in T$.
+Suppose $T=\{t\}$ and $\operatorname{ht}(F_E)\le2$.
+The case $|E|=1$ was settled above.
+If $F_E$ has one point, Lemma~\ref{lem:layers} makes every layer a singleton.
+Otherwise $t$ covers $r$, and Lemma~\ref{lem:cover} gives $e$ with $\pi_{-e}(r)=\pi_{-e}(t)$.
+This is both the least and the greatest point of $F_{-e}$ by Lemma~\ref{lem:layers}.
+In either case the preceding construction applies.
+Consequently, $\operatorname{ht}(F_E)=3$.
+By the preceding paragraph and the hypotheses of the theorem,
+$$|E|\ge2,\qquad |F_{-e}|\ge2\text{ for every }e\in E.$$
+
+Let $J$ be the set of covers of $r$ in $F_E$.
+Every maximal point lies above a cover distinct from itself, since either $q$ lies strictly between it and $r$, or there is a unique maximal point and the height is three.
+Hence, $F_E$ consists of $r$, the antichain $J$, and the antichain $T$.
+Each member of $J$ has only maximal strict successors in $F_E$.
+
+\begin{lemma}\label{lem:q}
+    If $|T|\ge2$, then $q\in J$ and each $y\in J\setminus\{q\}$ lies below exactly one member of $T$.
+\end{lemma}
+
+\begin{proof}
+    We have $r<q<t$ for all $t\in T$, so $q\in J$.
+    Suppose $y\in J$ lies below distinct $t,t'\in T$ and choose $h(v)=y$.
+    Repeat the proof of Lemma~\ref{lem:diagram} with the names $vB_U$.
+    All the images in Medvedev models lie above $y$ because $vB_{\up y}\in L$.
+    Both $t$ and $t'$ occur, by the same argument for maximal points.
+    Thus, the least point in the union of these images lies between $y$ and both $t,t'$.
+    It must be $y$.
+    Each such image is also obtained from the original names by changing the valuation.
+    Hence, $q\le y$ and $q=y$.
+\end{proof}
+
+We now use minimality.
+The next lemma applies to any choice of parameters giving a map as in Lemma~\ref{lem:diagram} with image $F$.
+
+\begin{lemma}\label{lem:strict}
+    For $e\in E$ let $d$ be any constant tuple with $h(d)=e$.
+    Then $h(\lambda_{-e}+d)>r$.
+\end{lemma}
+
+\begin{proof}
+    Otherwise Proposition~\ref{prop:fixed}, with $A=E\setminus\{e\}$ and $B=\{e\}$, gives a smaller rooted frame $G$ validating $L$.
+    Its layer of points accessing every endpoint of $G$ is contained in $F_E$.
+    We check that $G$ satisfies the hypotheses of Theorem~\ref{thm:three}.
+
+    If some $F_{\{e,a\}}$ with $a\ne e$ has two maximal points, no $t\in T$ accesses both.
+    Indeed, $\pi_{\{e,a\}}(t)$ is maximal by Lemma~\ref{lem:layers}.
+    The indicated layer of $G$ therefore misses $T$ and has height at most two.
+    Otherwise there is exactly one endpoint of $G$ for each $a\ne e$.
+    In that case $x\in G$ accesses the endpoint indexed by $a$ iff $a\in S_x$, by restriction to $\{e,a\}$.
+    Thus, the indicated layer of $G$ is $F_E$ itself.
+    If $|A|=1$, then $F_E$ has a unique maximal point.
+    If $|A|\ge2$, omitting any one index $a$ gives exactly $F_{-a}$, with at least two points.
+    In all cases $G$ is representable by minimality.
+    Proposition~\ref{prop:fixed} now represents $F$, a contradiction.
+\end{proof}
+
+\section{Omitting one endpoint}\label{sec:omit}
+
+Which covers of $r$ can we reach by keeping just one constant tuple at $e$?
+To answer this question, consider the covers that still look like $r$ when we omit $e$.
+For each $e\in E$ define
+$$J_e:=\{y\in J\mid\pi_{-e}(y)=\pi_{-e}(r)\}.$$
+Every $y\in J$ belongs to some $J_e$ by Lemma~\ref{lem:cover}.
+Conversely, for any constant $d$ mapping to $e$,
+$$h(\lambda_{-e}+d)\in J_e.$$
+Indeed, the value is strictly above $r$ by Lemma~\ref{lem:strict}, and its projection is $\pi_{-e}(r)$.
+It cannot be maximal, since the projection of a maximal point is maximal and $|F_{-e}|\ge2$.
+In particular, each $J_e$ is nonempty.
+
+We shall need all these choices at once.
+Changing the parameters will enable us to choose the value in $J_e$ by choosing the constant tuple at $e$.
+
+\begin{lemma}\label{lem:choices}
+    We may choose the map $h$ so that for every $e\in E$ the following hold.
+    \begin{enumerate}
+        \item
+        For each $y\in J_e$ some constant tuple $d$ with $h(d)=e$ satisfies $h(\lambda_{-e}+d)=y$.
+        \item
+        Each $t\in T$ lies above some member of $J_e$.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    Begin with a map $h_0$ as in Lemma~\ref{lem:diagram}.
+    For every $x\in F_E$ choose $\mu_x$ with $h_0(\mu_x)=x$.
+    Let $v$ be the sum of all these tuples, and let $h(u):=h_0(uv)$.
+    The summand for $r$ gives $h(\id)=r$.
+    The restrictions $\lambda_D$ below refer to $h$.
+
+    Fix $x\in F_E$ and let $s_x$ be the substitution setting just the fresh letters of the partition to constants selecting $\mu_x$.
+    Thus, $s_xv=\mu_x$.
+    Choose a constant successor $d$ of $s_x$ with $h(d)=e$.
+    Let $a:=(s_x)_{-e}$, a successor of $\lambda_{-e}$.
+    We claim that
+    $$h(\lambda_{-e}+d)\le h(a+d),\qquad x\le h(a+d),\qquad \pi_{-e}(h(a+d))=\pi_{-e}(x).$$
+    The first inequality follows from Lemma~\ref{lem:sum}.
+    For the second, every Boolean assignment to the parameters of $a+d$ selects the summand $\mu_x$ of $v$, since both $a$ and $d$ select it.
+    The corresponding double negation is therefore in $L$ and all other parts are equivalent to $\bot$.
+    Thus, $(a+d)v=(a+d)\mu_x$ up to equivalence in $L$.
+    Finally, restricting $a+d$ to $E\setminus\{e\}$ leaves $a$, proving the equality.
+
+    If $x\in J_e$, the only point above $x$ in $F_E$ with projection $\pi_{-e}(r)$ is $x$ itself.
+    Hence, $h(a+d)=x$, and $h(\lambda_{-e}+d)=x$ since the latter belongs to $J_e$.
+    If $x\in T$, then $h(a+d)=x$ by maximality.
+    This proves both assertions.
+\end{proof}
+
+From now on use the map of Lemma~\ref{lem:choices}.
+We next compare two choices at the same endpoint and choices at different endpoints.
+
+\begin{lemma}\label{lem:blocks}
+    Each $J_e$ has at most two members.
+    If $e\ne f$ and $J_e\cap J_f\ne\varnothing$, then $J_e=J_f$ is a singleton.
+    Members of distinct sets $J_e,J_f$ have a common upper bound in $T$.
+\end{lemma}
+
+\begin{proof}
+    Suppose $y_1,y_2\in J_e$ are distinct, with corresponding constant tuples $d_1,d_2$.
+    The tuple $\lambda_{-e}+d_1+d_2$ maps below both covers and hence to $r$.
+    For any $y\in J_e$ choose a successor mapping to $y$.
+    By Lemma~\ref{lem:sum} it consists of a successor $u$ of $\lambda_{-e}$ and at least one of $d_1,d_2$, since all endpoints must occur.
+    Keep just one of these constants, say $d_i$, together with $u$.
+    Then $h(u+d_i)$ lies above both $y$ and $y_i$ and has projection $\pi_{-e}(y)=\pi_{-e}(r)$.
+    It cannot be maximal, so $y=y_i$.
+
+    Now let $e\ne f$ and choose distinct $y\in J_e$ and $z\in J_f$, with constants $d_e,d_f$.
+    In the sum
+    $$w:=\lambda_{E\setminus\{e,f\}}+d_e+d_f$$
+    omit the first term if its subscript is empty.
+    The sum is a successor of both $\lambda_{-e}+d_e$ and $\lambda_{-f}+d_f$.
+    Indeed, the sum of the terms other than $d_e$ is supported in $E\setminus\{e\}$, and similarly for $d_f$.
+    Hence, $h(w)\in T$ lies above $y,z$.
+    Also, the restriction of $w$ omitting $e$ is the same as that of $\lambda_{-f}+d_f$.
+    Thus, $\pi_{-e}(z)=\pi_{-e}(h(w))$ is maximal, so $z\notin J_e$.
+    Likewise $y\notin J_f$.
+    If two sets $J_e,J_f$ share a member, neither can therefore contain a second member.
+\end{proof}
+
+The distinct sets $J_e$ thus partition $J$.
+Call them \textit{blocks}.
+There are at least two blocks.
+Indeed, choose $y\in J$ and $t\in T$ above $y$.
+Lemma~\ref{lem:cover} applied to $y<t$ gives $e$ with $\pi_{-e}(y)=\pi_{-e}(t)$ maximal.
+Hence, $y\notin J_e$.
+
+\section{Representing the frame}\label{sec:two}
+
+It remains to represent the points in $F_E$ and check the hypothesis of Lemma~\ref{lem:extend}.
+We give each block a choice between two elements.
+To make the choice for a block, we delete one of its two elements.
+
+\begin{proof}[Proof of Theorem~\ref{thm:three}]
+    Continue with the supposed smallest counterexample.
+    For each block $C$ choose one $e$ with $J_e=C$ and give $X_e$ two elements.
+    Label the elements by the members of $C$, using each label at least once.
+    At all other endpoints use singleton sets.
+    For $Y$ meeting all the $X_e$, say that $Y$ \textit{chooses} $y\in C$ if it retains just one of the two elements for $C$ and that element has label $y$.
+
+    First suppose $T=\{t\}$.
+    Define $g(Y)$ to be $r$ if there is no choice, the chosen point $y$ if there is exactly one choice, and $t$ if two or more choices have been made.
+    This map is order preserving.
+    From $r$ we can choose any member of $J$, and after one choice we can make a choice in a second block to reach $t$.
+    Thus, $g$ is a surjective bounded morphism onto $F_E$.
+
+    Now suppose $|T|\ge2$.
+    Choose a block $C$ missing $q$.
+    By Lemma~\ref{lem:q} each member of $C$ lies below exactly one member of $T$, and by Lemma~\ref{lem:choices}(2) every member of $T$ lies above some member of $C$.
+    Since $|C|\le2$, we have $C=\{y_0,y_1\}$ and $T=\{t_0,t_1\}$ with $y_i<t_i$.
+    Each member of any other block has a common upper bound with $y_0$ and with $y_1$.
+    Hence, that member lies below both $t_0,t_1$ and must be $q$.
+    Thus, the only other block is $\{q\}$.
+
+    As before, send a set with no choice to $r$ and a set with one choice to the chosen point.
+    Send the set choosing $q$ and $y_i$ to $t_i$.
+    From $q$ either $t_i$ can be reached and from $y_i$ precisely $t_i$ can be reached strictly above it.
+    Therefore, $g$ is again a surjective bounded morphism onto $F_E$.
+
+    In either case fix $e\in E$ with $|X_e|=2$.
+    We check that changing $Y\cap X_e$ from the whole pair to one element does not change $\pi_{-e}(g(Y))$.
+    If this makes the first choice, the assertion follows from the definition of $J_e$.
+    If it makes the second choice, the first chosen point $z$ belongs to a different block.
+    Therefore, $\pi_{-e}(z)$ is maximal by the proof of Lemma~\ref{lem:blocks}.
+    Indeed, there we may take $y$ to be the newly chosen member of $J_e$ and $f$ the representative of the block of $z$.
+    Thus, moving from $z$ to the resulting maximal point does not change its projection.
+    Any further choice leaves the value unchanged.
+
+    For $e\notin D$ we have $\pi_D\pi_{-e}=\pi_D$.
+    Varying the sets $Y\cap X_e$ for $e\notin D$ one at a time now verifies the hypothesis of Lemma~\ref{lem:extend}.
+    It follows that $F$ is representable, a contradiction.
+\end{proof}
+
+\section{The remaining case at height three}
+
+Suppose $\operatorname{ht}(F_E)=3$, the layer $F_E$ has several maximal points, and some $F_{-e}$ is a singleton.
+Then $J_e=J$, but keeping just one constant tuple at $e$ may already give a maximal point.
+Thus, the argument for Lemma~\ref{lem:choices}(1) no longer shows that every member of $J_e$ can be obtained in this way.
+
+We can still determine the number of maximal points in a counterexample.
+The following proof uses the change of one endpoint at a time from \cite[Section~3]{colors}.
+
+\begin{proposition}
+    Suppose $F$ validates $L$ and $\operatorname{ht}(F_E)=3$.
+    If $F$ is not representable, then $F_E$ has exactly two maximal points.
+    Exactly one cover of $r$ in $F_E$ lies below both of them.
+\end{proposition}
+
+\begin{proof}
+    By Theorem~\ref{thm:three}, $F_E$ has at least two maximal points.
+    Let $T$ be the set of these points.
+    The argument of Lemma~\ref{lem:q} uses only $q>r$, $|T|\ge2$ and the height bound.
+    Hence, $q$ is the only cover below two distinct members of $T$.
+
+    Choose a surjective bounded morphism $g:\M_X\to\up q$ by Lemma~\ref{lem:diagram}.
+    Give $a\in X$ the color $g(\{a\})\in E$.
+    The colors in a nonempty $Y\subseteq X$ are precisely $S_{g(Y)}$ by the successor condition.
+    For each $t\in T$ choose a set mapping to $t$ and retain one element of each color.
+    Its image is still $t$ by maximality.
+
+    Connect two such sets with distinct images by changing the element of one color at a time.
+    A set with one element of each color maps into $T$, since it has no proper subset with all colors.
+    Thus, two consecutive sets $U,V$ have distinct images in $T$.
+    Their union maps to $q$, the only point of $\up q$ below both images.
+    The only subsets of $U\cup V$ with all colors are $U,V$, and $U\cup V$ itself.
+    The successor condition now gives $T=\{g(U),g(V)\}$.
+\end{proof}
+
+We now give a numerical test for the remaining case.
+It is important to separate two questions.
+Given the order and its restrictions, when does a representation exist?
+Which of these orders can validate a Friedman logic?
+
+\subsection{The effect of deleting a single endpoint}
+
+Suppose some finite rooted frame validating $L$ with $\operatorname{ht}(F_E)\le3$ fails to be representable.
+Choose one with the fewest points, without imposing the additional hypotheses of Theorem~\ref{thm:three}.
+By that theorem and the preceding proposition,
+$$T=\{t_0,t_1\},\qquad D:=\{e\in E\mid |F_{-e}|=1\}\ne\varnothing.$$
+Here $|E|\ge2$ since a finite rooted frame with a greatest point is representable.
+For $i=0,1$ let $P_i$ be the set of covers of $r$ in $F_E$ lying below $t_i$ alone.
+Thus, $J$ is the disjoint union of $\{q\},P_0,P_1$.
+At least one $P_i$ is nonempty by the argument of Corollary~\ref{cor:minimal}, since the smaller frames in that argument still have their corresponding layer of height at most three.
+
+\begin{lemma}\label{lem:onlyq}
+    For each $e\notin D$ we have $J_e=\{q\}$ and
+    $$\pi_{-e}(y)=\pi_{-e}(t_i)\qquad(y\in P_i,\ i=0,1).$$
+\end{lemma}
+
+\begin{proof}
+    Fix $e\notin D$.
+    Lemma~\ref{lem:strict} applies by the new minimality assumption.
+    Indeed, the layer of the smaller frame in Proposition~\ref{prop:fixed} is contained in $F_E$.
+    For this $e$ the proof of Lemma~\ref{lem:choices} therefore applies without change.
+    Choose $h$ as there, and for any constant $d$ mapping to $e$ let $b_d:=h(\lambda_{-e}+d)\in J_e$.
+
+    For $y\in J\setminus J_e$ the proof of that lemma gives a tuple $a$ supported in $E\setminus\{e\}$ and a constant $d$ such that $h(a+d)$ lies above $y,b_d$ and has the same projection as $y$.
+    Since $y,b_d$ are distinct covers, $h(a+d)$ is maximal in $F_E$.
+    Thus, $\pi_{-e}(y)$ is maximal.
+
+    We claim that $J_e$ cannot contain both $q$ and a point $y_0\in P_0$, with the indices interchanged if necessary.
+    Otherwise choose $d_0$ with $b_{d_0}=y_0$.
+    Applying the proof of Lemma~\ref{lem:choices} to $t_1$ gives $a,d_1$ with $h(a+d_1)=t_1$ and $h(a)=\pi_{-e}(t_1)$ maximal.
+    Since $h(a+d_0)\ge y_0$ has this same maximal projection, it must equal $t_0$.
+    The point $h(a+d_0+d_1)$ lies below both $t_0,t_1$ and still has maximal projection.
+    This is impossible, since both $r$ and $q$ project to the least point of the nontrivial layer $F_{-e}$.
+
+    If $q\notin J_e$, Lemmas~\ref{lem:choices} and \ref{lem:blocks} at this one endpoint give $J_e=\{y_0,y_1\}$ with $y_i\in P_i$.
+    Choose constants $d_i$ for these two choices.
+    The tuple $\lambda_{-e}+d_0+d_1$ maps to $r$.
+    For any $y\in J\setminus J_e$ take a successor mapping to $y$.
+    It consists of a tuple $a\ge\lambda_{-e}$ and one or both constants.
+    With only $d_i$ the value would lie above $y_i$, so both constants occur.
+    Dropping either one gives $h(a+d_i)\ge y,y_i$, hence $h(a+d_i)=t_i$.
+    Consequently, $y=q$ and $\pi_{-e}(q)=\pi_{-e}(t_0)=\pi_{-e}(t_1)$.
+
+    In this case choose $c\in D$.
+    Use two elements at $e$, labelled $0,1$, two at $c$, and one at every other endpoint.
+    On sets meeting every color, use $r$ if both pairs are intact, $q$ if only the pair at $e$ is intact, $y_i$ if only the pair at $c$ is intact and label $i$ remains at $e$, and $t_i$ if both pairs have been reduced and label $i$ remains.
+    Deleting elements gives exactly the required successors.
+    A change at $c$ leaves the projection omitting $c$ unchanged since $c\in D$.
+    The corresponding assertion at $e$ follows from $y_0,y_1\in J_e$ and the equality of projections just proved.
+    By composition this verifies Lemma~\ref{lem:extend}, a contradiction.
+
+    Therefore, $J_e=\{q\}$.
+    For $y\in P_i$ its projection is maximal by the first paragraph about $J\setminus J_e$, and is below $\pi_{-e}(t_i)$.
+    The two projections are equal.
+\end{proof}
+
+\subsection{Counting the covers}
+
+The next criterion is purely about finite orders.
+We now drop the minimality assumption.
+Suppose $|E|\ge2$, the layer $F_E$ consists of $r,q,P_0,P_1,t_0,t_1$ with the order just described, $P_0\cup P_1\ne\varnothing$, and $D\ne\varnothing$.
+Assume the restrictions of Lemma~\ref{lem:layers} and the conclusions of Lemma~\ref{lem:onlyq}.
+Let $k_i:=|P_i|$.
+
+\begin{theorem}\label{thm:count}
+    The frame is representable iff one of the following holds.
+    \begin{enumerate}
+        \item
+        $k_0=k_1=1$.
+        \item
+        $k_0k_1=0$ and $k_0+k_1\le |D|$.
+    \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+    \noindent$\boldsymbol{(\Rightarrow)}$
+    Suppose $f:\M_X\to F$ is a surjective bounded morphism.
+    Color each endpoint by its image.
+    For every $Y$ the colors it meets are precisely $S_{f(Y)}$.
+    Moreover, retaining just the colors in a nonempty $H\subseteq S_{f(Y)}$ gives a set $Y_H$ with $f(Y_H)=\pi_H(f(Y))$.
+    Indeed, every successor of $f(Y)$ supported in $H$ has a preimage contained in $Y_H$.
+
+    Choose an inclusion-minimal $Y$ mapping to $r$.
+    For each $y\in P_0\cup P_1$ choose $Z\subseteq Y$ mapping to $y$ and $u_y\in Y\setminus Z$.
+    Since $y$ covers $r$, minimality gives
+    $$f(Y\setminus\{u_y\})=y.$$
+    The elements $u_y$ are distinct and each has a color still present after its removal.
+    If this color is $e$, then $\pi_{-e}(r)=\pi_{-e}(y)$, so $e\in D$.
+
+    For $y\in P_0$ and $z\in P_1$ the set $Y\setminus\{u_y,u_z\}$ cannot have all colors, since $y,z$ have no common upper bound in $F_E$.
+    Hence, $u_y,u_z$ are the only two elements of one color.
+    With $y$ fixed, at most one $z$ is possible, and conversely.
+    This proves (1) when both sets are nonempty.
+
+    If only $P_0$ is nonempty, choose a subset of $Y$ mapping to $t_1$ and retain one element of each color.
+    The image remains $t_1$ by maximality.
+    This subset must contain every $u_y$ with $y\in P_0$, since $t_1$ is not above $y$.
+    Thus, the $u_y$ have distinct colors in $D$.
+    Interchanging the indices gives (2).
+
+    \smallskip
+    \noindent$\boldsymbol{(\Leftarrow)}$
+    In case (1), choose $e\in D$ and $c\ne e$.
+    Use the two pairs in the proof of Lemma~\ref{lem:onlyq}, with $P_i=\{y_i\}$.
+    Variation at $e$ does not affect the projection omitting $e$.
+    At $c$ use $\pi_{-c}(r)=\pi_{-c}(q)$ and $\pi_{-c}(y_i)=\pi_{-c}(t_i)$, which hold also if $c\in D$.
+    Lemma~\ref{lem:extend} gives the representation.
+
+    In case (2) suppose $P_0=\{y_1,\ldots,y_k\}$ and $P_1=\varnothing$.
+    Choose distinct $e_1,\ldots,e_k\in D$.
+    At each $e_j$ use a pair labelled $0,1$.
+    If $k=1$, use one additional pair at a different endpoint.
+    Give all remaining endpoints just one element.
+
+    We define $g$ on sets meeting all colors.
+    Call the pair at $e_j$ fixed to $i$ if only label $i$ remains.
+    Give the entire set value $r$.
+    If just one element has been removed and the pair at $e_j$ is fixed to $0$, give the set value $y_j$.
+    On every other set use the following rule.
+    \begin{itemize}
+        \item
+        If some pair at an $e_j$ is fixed to $0$, use $t_0$.
+        \item
+        If every pair at an $e_j$ is fixed to $1$, use $t_1$.
+        \item
+        Otherwise use $q$.
+    \end{itemize}
+    From $y_j$ every proper subset retaining all colors has value $t_0$, and at least one such subset exists since there are at least two pairs.
+    From $q$ one can fix a remaining pair at an $e_j$ to $0$, or fix all remaining such pairs to $1$.
+    Thus, both maximal values are reached.
+    No $y_j$ can be reached from $q$ because $y_j$ requires exactly one deletion.
+    Values $t_0,t_1$ persist.
+    From $r$ each $y_j$ is reached by a single deletion.
+    To reach $q$ fix one pair to $1$ when $k\ge2$, or reduce only the additional pair when $k=1$.
+    This proves the bounded morphism condition.
+
+    The projection omitting $e_j$ is constant.
+    When $k=1$, reducing the additional pair changes $r$ to $q$, $y_1$ to $t_0$, or leaves $t_1$ unchanged.
+    Each change preserves the projection omitting that endpoint.
+    Lemma~\ref{lem:extend} now applies as before.
+\end{proof}
+
+Consequently, a smallest failure of representation at height at most three would require either covers on both sides with at least two on one side, or more covers on a single side than there are endpoints in $D$.
+We next exclude both possibilities.
+
+\section{The height-three theorem}\label{sec:final}
+
+We now prove that the two alternatives of Theorem~\ref{thm:count} exhaust the possibilities for a smallest counterexample.
+First we bound $|P_0|$ by the number of endpoints in $D$.
+The point $t_1$ is useful for this purpose.
+If a tuple can be specialized both to a member of $P_0$ and to $t_1$, its image must be $r$.
+We shall keep these two possibilities while fixing some endpoint colors.
+
+\begin{theorem}\label{thm:height-final}
+    Let $F$ be a finite rooted frame validating a Friedman logic $L$.
+    If $\operatorname{ht}(F_E)\le3$, then $F$ is representable.
+    In particular, it validates $\ML$.
+\end{theorem}
+
+Here and below the height condition is on $F_E$, the set of points of $F$ from which all endpoints are accessible.
+Suppose the theorem fails and choose a counterexample of least cardinality.
+Use $r,q,t_0,t_1,P_0,P_1,D$ as in the preceding section.
+In particular, Lemma~\ref{lem:onlyq} applies.
+
+\subsection{Fixing one representative of each color}
+
+We shall use tuples on several different lists of letters.
+On each list we have a function assigning a color in $E$ to each Boolean assignment.
+The set of colors obtained from the Boolean values of a tuple $v$ is denoted by $C(v)$.
+Initially, the function is $a\mapsto h(a)$ on the Boolean assignments to the letters of Lemma~\ref{lem:diagram}.
+Thus, initially $C(v)=S_{h(v)}$.
+If $\alpha$ is a tuple on the current list, use $a\mapsto\operatorname{color}(a\alpha)$ on its parameters.
+With this convention $C(v)=C(v\alpha)$ on the new list.
+
+All the assertions about restrictions and sums in Lemma~\ref{lem:sum} apply to these colorings, since each color class is just a set of Boolean assignments.
+For convenience we omit a term whose restriction has no colors.
+If necessary, denote the missing term by $\varnothing$, with $\varnothing+u=u$ and $\varnothing\alpha=\varnothing$.
+It is never an argument of $h$.
+We have
+$$(v\alpha)_H\sim v_H\alpha.$$
+Indeed, every successor of $v\alpha$ with colors in $H$ is $\mu v\alpha$ for some $\mu$ with $C(\mu v)\subseteq H$.
+The least such successor is therefore $v_H\alpha$.
+
+\begin{lemma}\label{lem:rigid}
+    Suppose $\varnothing\ne R\subseteq C(v)$.
+    There is a successor $d$ of $v$, up to $\sim$, with $C(d)=R$ such that
+    \begin{enumerate}
+        \item
+        each entry of $d$ is a disjunction of double negations,
+        \item
+        for $\varnothing\ne H\subseteq R$, every successor of $d$ with colors $H$ is equivalent under $\sim$ to $d_H$.
+    \end{enumerate}
+    The tuple $d_H$ may also be chosen with entries as in (1).
+\end{lemma}
+
+\begin{proof}
+    For each $e\in R$ choose one Boolean assignment to the parameters of $v$ giving color $e$.
+    Make these assignments at the endpoints of $\M_R$, and make the parameters false at nonsingletons.
+    Let $V(p)$ be the truth set of $vp$ in this model.
+    Partition the assignments to fresh letters by formulas $\gamma_e$ into nonempty parts and let
+    $$d p:=\bigvee_{Y\in V(p)}NN\bigvee_{e\in Y}\gamma_e.$$
+    If $\rho$ denotes the same construction for the original parameter valuation, then $dp$ and $\rho(vp)$ are equivalent in $L$.
+    Indeed, after any substitution $\mu$, either formula belongs to $L$ iff the set of $e$ for which $\mu\gamma_e$ is classically satisfiable belongs to $V(p)$, by \cite[Lemma~2.1]{colors}.
+    Use the implication clause in both directions.
+    Thus, $d$ is a successor of $v$.
+
+    The colors of $\mu d$ are precisely the indices $e$ for which $\mu\gamma_e$ is satisfiable, by the values at the singletons.
+    If these indices form $H$, the remaining formulas $\mu\gamma_e$ partition the Boolean assignments into $|H|$ nonempty parts.
+    Any two such partitions can be obtained from each other by substitutions up to classical equivalence.
+    Since each partition occurs inside double negations, these equivalences suffice in $L$.
+    Hence, all successors retaining just $H$ are equivalent under $\sim$.
+    Restricting the displayed expression for $d$ by substitution gives the last assertion.
+\end{proof}
+
+\subsection{Counting one side}
+
+At each step we retain a fixed set $M$ of colors and vary a tuple $u$.
+Let $R:=E\setminus M$ be nonempty.
+Consider an order-preserving map $b$ from the tuples on a finite list of letters to the tuples on the original list of $h$.
+Require
+\begin{align*}
+    S_{h(b(u))}&=M\cup C(u),\\
+    b(u)_{-e}&\sim b(u_{-e})\qquad(e\in R).
+\end{align*}
+For the second condition allow $b(\varnothing)$ to be a fixed tuple of support $M$ when $M$ is nonempty, and the missing term otherwise.
+We do not require preservation of order for the missing term.
+Initially $M=\varnothing$ and $b(u)=u$.
+Let $H(u):=h(b(u))$ for nonempty tuples $u$.
+
+\begin{lemma}\label{lem:charge}
+    Suppose $H(\id)=r$ and $P\subseteq P_0$.
+    Assume that whenever $H(u)=r$, every member of $P\cup\{t_1\}$ is attained by $H$ at some successor of $u$.
+    Then $|P|\le |D\cap R|$.
+\end{lemma}
+
+\begin{proof}
+    We use induction on $|P|$, the case $P=\varnothing$ being immediate.
+    Fix $y\in P$.
+    Choose $H(\alpha)=y$ and $H(v)=t_1$.
+    Both $C(\alpha)$ and $C(v)$ contain $R$.
+    Choose $d\ge v$ as in Lemma~\ref{lem:rigid} for $R$.
+    Since $H(d)\ge t_1$ and $S_{H(d)}=E$, maximality gives $H(d)=t_1$.
+
+    The image of $\alpha+d$ is below $y,t_1$, hence equals $r$.
+    Choose an inclusion-minimal $J\subseteq R$ with $H(\alpha+d_J)=r$.
+    It is nonempty since $H(\alpha)=y$.
+    For each proper subset $I\subsetneq J$ we have $H(\alpha+d_I)=y$, since the value lies between $r$ and the cover $y$.
+
+    For $e\in J$, restricting $\alpha+d_J$ or $\alpha+d_{J\setminus\{e\}}$ to $-e$ gives the same tuple up to $\sim$.
+    By the second condition on $b$,
+    $$\pi_{-e}(r)=\pi_{-e}(y).$$
+    Thus, $J\subseteq D$ by Lemma~\ref{lem:onlyq}.
+
+    Every successor of $\alpha+d_J$ attaining a member of $(P\setminus\{y\})\cup\{t_1\}$ must retain all colors of the summand $d_J$.
+    Otherwise it would be a successor of $\alpha+d_I$ for some $I\subsetneq J$ by Lemmas~\ref{lem:sum} and \ref{lem:rigid}, and its image would be above $y$.
+    None of the indicated points is above $y$.
+    If $J=R$, every such successor can therefore reach $d$ by dropping the other summand.
+    No member of $P\setminus\{y\}$ lies below $t_1$, so $P=\{y\}$ and we are done.
+
+    Suppose $J\subsetneq R$.
+    On the parameters of $\alpha$ use the coloring induced by $\alpha$, and define
+    $$b'(u):=b((u\alpha)+d_J),\qquad M':=M\cup J,\qquad R':=R\setminus J.$$
+    The new map preserves order since the two summands use separate parameters.
+    Its support is $M'\cup C(u)$.
+    For $e\in R'$ we have
+    \begin{align*}
+        b'(u)_{-e}
+            &\sim b\bigl(((u\alpha)+d_J)_{-e}\bigr)\\
+            &\sim b\bigl((u_{-e}\alpha)+d_J\bigr)=b'(u_{-e}),
+    \end{align*}
+    since $e\notin J$.
+    This includes the case $u_{-e}=\varnothing$, for which $b'(\varnothing)=b(d_J)$.
+
+    Let $H':=h\circ b'$.
+    Then $H'(\id)=r$.
+    If $H'(u)=r$, apply the hypothesis to $(u\alpha)+d_J$.
+    For each required value in $(P\setminus\{y\})\cup\{t_1\}$ the successor just obtained retains all of $d_J$ up to $\sim$, as proved above.
+    It must also retain the first summand since $R'$ is nonempty and its image has support $E$.
+    Thus, it is equivalent to $(\mu u\alpha)+d_J$ for some $\mu$.
+    Its value is $H'(\mu u)$.
+    This verifies the induction hypothesis for $P\setminus\{y\}$.
+    Consequently,
+    $$|P|\le 1+|D\cap R'|\le |D\cap R|.$$
+\end{proof}
+
+Applying Lemma~\ref{lem:charge} to $b(u)=u$ and interchanging the indices gives $|P_i|\le |D|$ for $i=0,1$.
+We must still show that if both sides occur, each has only one member.
+
+\subsection{When both sides occur}
+
+We first explain why a color occurring just once in the construction of Lemma~\ref{lem:rigid} can be treated as a single constant summand.
+The other colors of that construction need not be disjoint from those of the variable summand.
+
+\begin{lemma}\label{lem:frozen}
+    Suppose $w=u+d_J$ on the original list, where $d_J$ is obtained as in Lemma~\ref{lem:rigid}.
+    If $e\in J\setminus C(u)$, then $h(w)\ne r$.
+\end{lemma}
+
+\begin{proof}
+    Use the representative of $d_J$ given by the displayed formula in Lemma~\ref{lem:rigid}, with one part of the partition for each color in $J$.
+    Replacing a summand by one equivalent under $\sim$ preserves the value of the sum under $h$ by Lemma~\ref{lem:sum}.
+    Suppose $h(w)=r$ and change parameters to $h'(v):=h(vw)$.
+    Let $K$ be the double negation selecting the first summand of $w$, so $wp=(K\wedge up)\vee(NK\wedge d_Jp)$.
+    Let $B$ be a double negation specifying those Boolean assignments to the parameters of $w$ with $h'$-value $e$.
+    On these assignments $K$ is false.
+    Choose such an assignment $a$, viewed as a constant tuple, and define
+    $$\lambda s:=(NB\wedge s)\vee(B\wedge a(s))$$
+    for each parameter $s$.
+
+    We claim that $\lambda w=w$ up to equivalence in $L$.
+    Classically $\lambda$ preserves the truth of $K$ and of each part of the partition used for $d_J$ whenever $K$ is false.
+    Indeed, it changes an assignment only in the part giving color $e$ in the second summand, and sends it to another assignment in that same part.
+    Hence, $\lambda K$ is equivalent to $K$ in $L$.
+    Under $K$ we have $NB$ and $\lambda$ fixes all the parameters.
+    Under $NK$ the truth of the double negations in $d_J$ is unchanged.
+    For the last assertion, conjoin each double negation with $NK$ before comparing it with its substituted formula.
+    Both conjunctions are equivalent to double negations and are classically equivalent.
+    This proves the claim.
+
+    The tuple $\lambda$ is a successor of $\lambda'_{-e}+a$, where $\lambda'_{-e}$ is the restriction of the identity for $h'$.
+    Indeed, choose the restriction substitution of \cite[Lemma~2.2]{colors} for $NB$.
+    It satisfies $NB\to(\lambda'_{-e}s\leftrightarrow s)\in L$ for every parameter $s$.
+    Undo the renaming in its summand and use $NB$ as its selector.
+    The resulting entry $(NB\wedge\lambda'_{-e}s)\vee(B\wedge a(s))$ is equivalent to $\lambda s$.
+    Consequently, $h'(\lambda'_{-e}+a)\le h'(\lambda)=r$, contradicting Lemma~\ref{lem:strict} for the present minimal counterexample.
+    As in Lemma~\ref{lem:onlyq}, only minimality among frames of layer height at most three is needed here.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:height-final}]
+    Suppose $P_0$ has two distinct members $y,y'$ and $P_1$ has a member $z$.
+    Use the first step of Lemma~\ref{lem:charge} with $b(u)=u$, $P=P_0$ and the chosen $y$.
+    We have $h(\alpha)=y$, $h(\alpha+d_J)=r$, and $h(\alpha+d_I)=y$ for every $I\subsetneq J$.
+    Since $y'$ occurs, $J\ne E$.
+
+    Choose successors of $\alpha+d_J$ mapping to $y'$ and $z$.
+    Neither value is above $y$, so both successors retain all of $d_J$ up to $\sim$.
+    Each needs the other summand since $J\ne E$.
+    Thus, there are $u_0,u_1\ge\alpha$ with
+    $$h(u_0+d_J)=y',\qquad h(u_1+d_J)=z.$$
+    If $C(u_1)=E$, then $h(u_1)$ would be a common upper bound of $y$ and $z$ in $F_E$.
+    Hence, $u_1$ misses some $e\in J$.
+
+    Let $v:=(u_0)_{E\setminus J}$, which retains every color outside $J$.
+    Then $h(v+d_J)$ is a member of $F_E$ above $y'$.
+    It has no common upper bound in $F_E$ with $z$.
+    Consider
+    $$w:=(u_1+v)+d_J.$$
+    Dropping $v$ or $u_1$ shows that $h(w)$ lies below both $z$ and $h(v+d_J)$.
+    The only such point in $F_E$ is $r$, since $z$ covers $r$ and $z$ does not lie below $y'$ or $t_0$.
+    But $e$ occurs in neither $u_1$ nor $v$, contradicting Lemma~\ref{lem:frozen}.
+
+    Interchanging the indices, if $P_0,P_1$ are both nonempty then each is a singleton.
+    If only one is nonempty, Lemma~\ref{lem:charge} bounds its size by $|D|$.
+    In either case Theorem~\ref{thm:count} represents $F$, contrary to its choice.
+\end{proof}
+
+Theorem~\ref{thm:height-final} imposes no bound on the number of endpoints.
+The argument uses the fact that every nonmaximal point of $F_E$ other than $r$ covers $r$.
+It does not establish representation at greater heights.
+
+\section{Two restrictions at arbitrary height}\label{sec:general}
+
+Two parts of the proof apply even when there are long chains above the covers.
+First fix a maximal point $t$ of $F_E$.
+Each cover $y$ of $r$ in $F_E$ for which $y\not\le t$ must account for a different endpoint.
+The endpoint can be chosen so that omitting it makes $y$ and $r$ indistinguishable.
+
+\begin{theorem}\label{thm:matching}
+    Let $F$ be any finite rooted frame validating $L$.
+    Let $x\in F$, and let $t\ge x$ be maximal in $F_{S_x}$.
+    Define
+    $$P:=\{y\in F_{S_x}\mid y\text{ covers }x\text{ in }F_{S_x},\ y\not\le t\}.$$
+    There is an injection $j:P\to S_x$ such that, for each $y\in P$,
+    $$\pi_B(x)=\pi_B(y)\quad\text{for every nonempty }B\subseteq S_x\setminus\{j(y)\}.$$
+\end{theorem}
+
+\begin{proof}
+    The generated frame $\up x$ validates $L$ since each valuation on it extends to $F$ by making letters false outside it.
+    Thus, we can assume $x=r$ and $S_x=E$.
+    When $|E|=1$ the greatest point belongs to $F_E$ and $P$ is empty.
+
+    Apply the induction of Lemma~\ref{lem:charge}, replacing $t_1$ by $t$ and starting with $b(u)=u$.
+    We give the changes to the induction step explicitly.
+    For $y\in P$ choose $\alpha$ with $H(\alpha)=y$ and a tuple $d$ as there with $H(d)=t$.
+    The only common lower bound of $y,t$ in $F_E$ is $r$, since $y$ covers $r$ and $y\not\le t$.
+    Choose $J$ there by minimality.
+    For $e\in J$, the same restriction argument gives $\pi_{-e}(y)=\pi_{-e}(r)$.
+    Choose any $j(y)\in J$.
+    There is no need to show $e\in D$.
+
+    Each remaining cover and $t$ is not above $y$.
+    Hence, each required successor still retains all of $d_J$.
+    If $J=R$, no remaining cover can occur since it would lie below $t$.
+    Otherwise the map $b'$ of Lemma~\ref{lem:charge} gives the same induction hypothesis with remaining colors $R\setminus J$.
+    Thus, the sets $J$ chosen at successive steps are pairwise disjoint, proving injectivity.
+    The assertion for $B$ follows by composition of restrictions.
+\end{proof}
+
+In particular, for $P'\subseteq P$ the union of the sets of possible endpoints for its members has cardinality at least $|P'|$.
+The pointwise assertion of Lemma~\ref{lem:cover} alone does not give this inequality.
+
+We now consider two covers \textit{incompatible in $F_E$} if they have no common upper bound in $F_E$.
+They may still have a common upper bound in $F$ of smaller support.
+
+\begin{theorem}\label{thm:conflict}
+    Suppose $F$ is a smallest nonrepresentable finite rooted frame validating $L$.
+    Each cover of its root in $F_E$ is incompatible in $F_E$ with at most one other cover.
+\end{theorem}
+
+\begin{proof}
+    Lemma~\ref{lem:frozen} applies to this $F$.
+    Indeed, the only use of minimality in that lemma was to exclude a constant summand accounting for a whole color.
+    Here Proposition~\ref{prop:fixed} excludes it directly by minimality, with no height condition.
+
+    Suppose a cover $z$ is incompatible with distinct covers $y,y'$.
+    Choose a maximal $t\ge z$ in $F_E$.
+    In the first step of Theorem~\ref{thm:matching}, begin with $y$.
+    We have $h(\alpha)=y$, $h(\alpha+d_J)=r$, and $h(\alpha+d_I)=y$ for $I\subsetneq J$.
+    Since $y'\not\le t$, $J\ne E$.
+    Neither $y'$ nor $z$ lies above $y$.
+    Thus, exactly as in the final proof of Section~\ref{sec:final}, we can choose $u_0,u_1\ge\alpha$ with
+    $$h(u_0+d_J)=y',\qquad h(u_1+d_J)=z.$$
+    The tuple $u_1$ misses a color $e\in J$, since otherwise $h(u_1)$ lies above $y,z$ in $F_E$.
+    Let $v:=(u_0)_{E\setminus J}$.
+    The value $h((u_1+v)+d_J)$ lies below $z$ and below $h(v+d_J)\ge y'$.
+    Since $z$ covers $r$ and $h(v+d_J)$ is in $F_E$, the value must be $r$.
+    This contradicts Lemma~\ref{lem:frozen} at $e$.
+\end{proof}
+
+The two restrictions hold without any bound on the height of the layer.
+They leave open how to construct a single bounded morphism respecting all the higher layers.
+There is a further problem in passing from finite frames to arbitrary Friedman logics, for which we have not assumed the finite model property.
+
+\begin{thebibliography}{9}
+    \bibitem{finite}
+    \textit{Finite Representation for Substitutional Implication}.
+    Companion notes, \texttt{Friedman-41-Finite-Representation.tex}.
+    \bibitem{rows}
+    \textit{Two Boolean Assignments Suffice}.
+    Companion notes, \texttt{Friedman-41-Two-Rows.tex}.
+    \bibitem{colors}
+    \textit{Disjoint Sets of Endpoint Colors in Friedman Logics}.
+    Companion notes, \texttt{Friedman-41-Endpoint-Colors.tex}.
+\end{thebibliography}
+\end{document}

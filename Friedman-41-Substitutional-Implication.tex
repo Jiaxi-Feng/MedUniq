@@ -1,0 +1,720 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=28mm]{geometry}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\setlist[enumerate]{label=(\arabic*),leftmargin=*,itemsep=.25em,topsep=.4em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\Prop}{\mathsf{Prop}}
+\newcommand{\Lang}{\mathcal L}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Val}{\mathsf{Val}}
+\newcommand{\FF}{\mathfrak F}
+\newcommand{\ModP}{\mathfrak P}
+\newcommand{\ModK}{\mathfrak K}
+\newcommand{\Ksup}{K^{+}}
+\newcommand{\Psup}{P^{+}}
+\newcommand{\upw}{\mathrel{\Vdash}}
+\newcommand{\nupw}{\mathrel{\nVdash}}
+\title{Nonuniqueness for Substitutional Implication}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+    We consider the four conditions on a set of formulas in Friedman's problem on substitutional implication.
+    Any nonempty set of propositional letters can be prescribed as the set of letters belonging to a solution.
+    All the solutions constructed here agree on implications.
+    We also determine what happens when each letter $p$ is replaced by $\top\to p$.
+\end{abstract}
+
+\section{The question}\label{sec:question}
+
+In the usual interpretation of intuitionistic implication, a letter true at a point remains true at every successor.
+In Friedman's formulation, the successors implicit in the clause for implication are given by substitutions.
+A substitution can send any letter to $\bot$.
+Can a letter belong to a solution in the first place?
+
+Let $\Lang$ be the language built from countably many letters $\Prop=\{p_0,p_1,\ldots\}$ and $\bot$ by $\wedge,\vee,\to$.
+Let $\top:=\bot\to\bot$ and $\neg A:=A\to\bot$.
+A \textit{substitution} replaces letters simultaneously by formulas of $\Lang$.
+We allow a letter to occur in its own replacement.
+
+We consider the conditions in \cite[Problem~41, p.~118]{Friedman}.
+A \textit{solution} is a set $T\subseteq\Lang$ satisfying the following conditions for all $A,B\in\Lang$.
+\begin{enumerate}[label=(\roman*)]
+    \item
+    $\bot\notin T$.
+    \item
+    $A\wedge B\in T$ iff $A\in T$ and $B\in T$.
+    \item
+    $A\vee B\in T$ iff $A\in T$ or $B\in T$.
+    \item
+    $A\to B\in T$ iff for every substitution $\sigma$, $\sigma A\in T$ implies $\sigma B\in T$.
+\end{enumerate}
+
+By (iv), if $A\to B\in T$, then $\tau A\to\tau B\in T$ for every substitution $\tau$.
+Indeed, apply (iv) to all composites $\sigma\circ\tau$.
+If no letter belongs to $T$, induction using (ii) and (iii) now shows that $T$ is closed under substitution.
+Conversely, a substitution sending a letter to $\bot$ shows that a substitution-closed solution contains no letter.
+
+\begin{theorem}\label{thm:main}
+    For every nonempty $S\subseteq\Prop$, there is a solution $T_S$ with $T_S\cap\Prop=S$.
+    The sets $T_S$ can be chosen to agree on all implications.
+    In particular, there are exactly $2^{\aleph_0}$ solutions.
+\end{theorem}
+
+This distinction matters for the observation following the problem in \cite[p.~118]{Friedman}.
+If $p\in T$, then $\top\to p\notin T$ by substituting $\bot$ for $p$.
+By (iv) with the identity substitution, $p\to(\top\to p)\notin T$, although this formula is provable in $\IPC$.
+Thus, the theorem would be false with the additional requirement $\IPC\subseteq T$.
+The question of uniqueness among intermediate logics with the disjunction property and structural completeness is a separate question \cite[Lemma~1]{Prucnal}, \cite[\S0]{Wojtylak}.
+
+\begin{proof}[Proof outline]
+    We first specify a class of finite models.
+    We put an implication into $T_S$ iff it is valid in all these models.
+    Clauses (i)--(iii) and the choice of $S$ then determine all of $T_S$.
+
+    The two directions of (iv) require different constructions.
+    For the forward direction, we realize membership in $T_S$ for a finite list of formulas at a single point.
+    For the converse, suppose a point $x$ satisfies $A$ and falsifies $B$.
+    We construct a substitution $\sigma$ that makes membership of $\sigma C$ in $T_S$ agree with truth of $C$ at $x$.
+    The main difficulty is to obtain this agreement for implications nested inside $A$ and $B$.
+    We shall do so by describing all the successors of $x$ by formulas.
+\end{proof}
+
+\section{Finite models}\label{sec:models}
+
+We need two points with the same successors at which a letter can have different truth values.
+We also need to keep track of what happens when some of the successors are removed.
+A finite partially ordered set will serve both purposes.
+
+\subsection{The underlying partially ordered sets}
+
+In a partially ordered set $K$, a \textit{downset} is a set $X$ such that $u\le v\in X$ implies $u\in X$.
+Let $\dn v:=\{u\in K\mid u\le v\}$.
+The elements of $K$ will index parts of a model.
+The points of the model are defined separately below.
+
+\begin{definition}\label{def:posets}
+    Start with a finite nonempty antichain $K_0=E$.
+    We call its elements \textit{vertices}.
+    At stage $i$, choose a vertex $a_i\in E$, called the \textit{anchor} of the stage, and a family $\JJ_i$ of downsets $J$ of $K_{i-1}$ with
+    $$a_i\in J,\qquad |J\cap E|\ge2.$$
+    Require that $\JJ_i$ contain every downset $L\subseteq J$ satisfying these two conditions whenever $J\in\JJ_i$.
+    Adjoin a distinct element $d_{i,J}$ for each $J\in\JJ_i$.
+    Keep the old order, put no new element below an old one, and define
+    \begin{equation}\label{eq:down}
+        \dn d_{i,J}=J\cup\{d_{i,L}\mid L\in\JJ_i,\ L\subseteq J\}.
+    \end{equation}
+    The resulting set is $K_i$.
+    After $m\ge0$ stages let $K:=K_m$ and $\Ksup:=K\setminus E$.
+\end{definition}
+
+The order is transitive since each $J$ is a downset and $L\subseteq J$ implies $\dn d_{i,L}\subseteq\dn d_{i,J}$.
+Antisymmetry follows from antisymmetry of inclusion within a stage and the order of the stages.
+Every nonempty downset contains a vertex.
+
+Two facts about this construction will be useful.
+First, a nonempty downset $X$ of $K$ can itself be constructed in this way.
+Start with $X\cap E$ and retain at stage $i$ just the sets $J$ for which $d_{i,J}\in X$.
+By \eqref{eq:down}, all the required restrictions are retained.
+Here we use the fact that a downset of $X\cap K_{i-1}$ is a downset of $K_{i-1}$.
+We may omit empty stages and renumber the others.
+Second, a disjoint union of finitely many such sets can be constructed by taking the union of their vertex sets and performing the stages of each component in turn.
+
+\subsection{Points and truth}
+
+For every nonempty downset $X$ we introduce one point.
+If $X=\dn d$ for some $d\in\Ksup$, we introduce a second point there.
+The two points will have the same successors, but different requirements on the truth of letters.
+
+\begin{definition}\label{def:frame}
+    The frame $\FF(K)=(W_K,R_K)$ has the following points, with the indicated \textit{supports}.
+    \begin{enumerate}
+        \item
+        For each nonempty downset $X$ of $K$ there is an \textit{ordinary point} $o_X$ with $\supp(o_X)=X$.
+        \item
+        For each $d=d_{i,J}\in\Ksup$ there is a \textit{marked point} $s_d$, also denoted by $s_{i,J}$, with $\supp(s_d)=\dn d$.
+    \end{enumerate}
+    Define $xR_Ky$ iff $\supp(y)\subseteq\supp(x)$.
+    The \textit{endpoints} are the points $e_a:=o_{\{a\}}$ for $a\in E$.
+    A \textit{root} is a point with support $K$.
+\end{definition}
+
+A set $U\subseteq W_K$ is \textit{admissible} if it satisfies the following two conditions.
+\begin{enumerate}[label=(\alph*)]
+    \item
+    If $o_X\in U$, then $R_K(o_X)\subseteq U$, where $R_K(x):=\{y\mid xR_Ky\}$.
+    \item
+    If $s_{i,J}\in U$, then $e_{a_i}\in U$ and $s_{i,L}\in U$ for every $L\in\JJ_i$ with $L\subseteq J$.
+\end{enumerate}
+
+A \textit{valuation} $V$ assigns an admissible set $V(p)\subseteq W_K$ to each letter $p$.
+In the \textit{model} $\ModK=(\FF(K),V)$, $x\upw A$ means that $A$ is true at $x$.
+At a point $x$, the letter $p$ is true iff $x\in V(p)$, $\bot$ is false, and $\wedge,\vee$ have their ordinary truth conditions.
+For implication we require
+$$x\upw A\to B\iff \forall y\in R_K(x)\,(y\upw A\Rightarrow y\upw B).$$
+We indicate the model by a subscript when needed.
+Let $\Val$ be the set of formulas true at every point of every such model.
+
+\begin{example}\label{ex:small}
+    Let $E=\{a,b\}$, $a_1=a$ and $\JJ_1=\{E\}$.
+    There are four ordinary points and one marked point.
+    Let $V(p)=\{s_{1,E},e_a\}$.
+    The diagram omits loops and arrows that follow by transitivity.
+    \begin{center}
+        \begin{tikzpicture}[x=1cm,y=1cm,>=Stealth, every node/.style={font=\small}]
+            \node (a) at (-1.5,2.65) {$e_a\Vdash p$};
+            \node (b) at (1.5,2.65) {$e_b\nVdash p$};
+            \node (ab) at (0,1.48) {$o_E\nVdash p$};
+            \node (o) at (-1.55,0) {$o_K\nVdash p$};
+            \node (s) at (1.55,0) {$s_{1,E}\Vdash p$};
+            \draw[rounded corners=9pt] (-2.65,-.39) rectangle (2.65,.39);
+            \draw[<->] (o) -- (s);
+            \draw[->] (o) -- (ab);
+            \draw[->] (s) -- (ab);
+            \draw[->] (ab) -- (a);
+            \draw[->] (ab) -- (b);
+        \end{tikzpicture}
+    \end{center}
+    Condition (b) requires $p$ at $e_a$.
+    It leaves $p$ free to fail at $o_K$.
+    Hence, $s_{1,E}\upw p$ and $s_{1,E}\nupw\top\to p$.
+\end{example}
+
+\begin{lemma}\label{lem:truth}
+    The truth set of every formula is admissible, and $\Val$ is closed under substitution.
+    For $X=\supp(x)$ we have
+    \begin{equation}\label{eq:neg}
+        x\upw\neg A\iff e_a\nupw A\text{ for every }a\in X\cap E.
+    \end{equation}
+\end{lemma}
+\begin{proof}
+    The empty set is admissible, and admissibility is preserved by unions and intersections.
+    An implication true at $x$ is true at every successor of $x$ by transitivity.
+    These facts give the first assertion by induction.
+    Given $\sigma$, assigning to $p$ the truth set of $\sigma p$ therefore gives another allowed valuation.
+    Induction on $A$ identifies truth of $A$ under this valuation with truth of $\sigma A$ under the original one.
+
+    If a successor of $x$ satisfies $A$, then by (a) or (b) some endpoint accessible from that successor satisfies $A$.
+    Conversely, each $e_a$ with $a\in X\cap E$ is a successor of $x$.
+    This proves \eqref{eq:neg}.
+\end{proof}
+
+For a nonempty downset $X$ the frame $\FF(X)$ consists exactly of the points with support contained in $X$.
+It is the subframe generated by $o_X$.
+Restriction of a valuation to these points preserves admissibility and truth of all formulas, since every successor of a retained point is retained.
+
+\section{The candidate solutions}\label{sec:candidate}
+
+Fix a nonempty $S\subseteq\Prop$.
+We first verify the direction of (iv) that starts with an accepted implication.
+For this it will suffice to realize finitely many truth values at one point.
+
+Define $v_S:\Lang\to\{0,1\}$ by $v_S(\bot)=0$, $v_S(p)=1$ iff $p\in S$, the minimum and maximum clauses for $\wedge$ and $\vee$, and
+\begin{equation}\label{eq:v}
+    v_S(A\to B)=1\iff (A\to B)\in\Val.
+\end{equation}
+Since $\Val$ has already been defined, this definition is by recursion on formulas.
+Let $T_S:=\{A\in\Lang\mid v_S(A)=1\}$.
+
+\begin{lemma}\label{lem:agreement}
+    For every finite $\Gamma\subseteq\Lang$, there are a model and a root $x$ such that $x\upw C$ iff $v_S(C)=1$ for every $C\in\Gamma$.
+\end{lemma}
+\begin{proof}
+    Consider all implications $C\to D$ occurring as subformulas of members of $\Gamma$.
+    For each such implication with $(C\to D)\notin\Val$, choose a model with a point satisfying $C$ and falsifying $D$.
+    Form the disjoint union of the underlying partially ordered sets of the chosen models.
+    If the list is empty, start with a single vertex.
+    Adjoin a new isolated vertex $a$ and call the resulting partially ordered set $D_0$.
+
+    Add a final stage $b$ with anchor $a$, using all downsets of $D_0$ containing $a$ and at least two vertices.
+    In particular, $D_0$ itself occurs at this stage.
+    Let $x:=s_{b,D_0}$.
+    By \eqref{eq:down}, $x$ is a root.
+
+    Keep the old valuations on the points of each component.
+    At $e_a$ and all the new marked points make exactly the letters in $S$ true.
+    Make all letters false at the remaining new ordinary points.
+    This valuation satisfies (a) and (b).
+    Indeed, each old component contains every successor of each of its points, and the new marked points and their common anchor agree on all letters.
+
+    Each chosen witness still satisfies $C$ and falsifies $D$ in its component.
+    Since $x$ accesses every witness, every selected implication fails at $x$.
+    Every implication in $\Val$ holds there.
+    Agreement on the letters, $\bot$, and the implicational subformulas suffices by the clauses for $\wedge$ and $\vee$.
+\end{proof}
+
+Suppose $A\to B\in T_S$.
+Then $\sigma A\to\sigma B\in\Val$ by \eqref{eq:v} and Lemma~\ref{lem:truth}.
+Apply Lemma~\ref{lem:agreement} to $\{\sigma A,\sigma B\}$ and use reflexivity at the resulting root.
+Thus, $\sigma A\in T_S$ implies $\sigma B\in T_S$.
+
+For the converse, suppose $A\to B\notin T_S$.
+By \eqref{eq:v} there is a point satisfying $A$ and falsifying $B$.
+Restricting the model to the subframe generated by this point makes it a root.
+We prove the following stronger assertion.
+
+\begin{lemma}[Representation at a root]\label{lem:representation}
+    Let $x$ be a root of a finite model $\ModK=(\FF(K),V)$ of Section~\ref{sec:models}.
+    There is a substitution $\sigma$ such that for every $C\in\Lang$,
+    $$v_S(\sigma C)=1\iff x\upw_{\ModK} C.$$
+\end{lemma}
+
+\begin{proof}[Proof outline]
+    Keep $\ModK$ and $x$ fixed.
+    For every model $\ModP=(\FF(P),V')$ we will construct a map $h:W_P\to W_K$ such that
+    \begin{equation}\label{eq:bounded}
+        h[R_P(w)]=R_K(h(w))\qquad(w\in W_P).
+    \end{equation}
+    For at least one $\ModP$ the map will be onto.
+    For each admissible $U\subseteq W_K$ we will construct a single formula $\theta_U$, independent of $\ModP$, satisfying
+    \begin{equation}\label{eq:two}
+        w\upw_{\ModP}\theta_U\iff h(w)\in U,\qquad v_S(\theta_U)=1\iff x\in U.
+    \end{equation}
+    We then let $\sigma p:=\theta_{V(p)}$.
+    The first equivalence and \eqref{eq:bounded} allow us to compare formulas at corresponding points.
+    Surjectivity for one model ensures that every failure in the target has a witness in a source.
+    The second equivalence will give the required values for letters.
+\end{proof}
+
+\section{Describing the image of a point}\label{sec:description}
+
+We first determine the support of $h(w)$.
+For each $u\in K$ we will give a formula $\mu_u$ saying that $u$ is absent from this support.
+The formulas for the vertices come first.
+At each further stage we use only formulas already constructed.
+
+The target $K$ has vertices $E$ and stages $1,\ldots,m$.
+Omit empty stages.
+If $x$ is marked, then $m\ge1$ and $x=s_{m,K_{m-1}}$.
+Indeed, its support is all of $K$, so \eqref{eq:down} forces its stage to be the last one and its earlier part to be $K_{m-1}$.
+
+In the source $P$ use $E'$ for the vertices, $a'_b$ for the anchors, $\JJ'_b$ for the families and $d'_{b,D}$ for the new elements.
+Let $\Psup:=P\setminus E'$.
+Use primes also on the source points, as in $s'_d$ and $e'_c$.
+Until the target is mentioned explicitly, truth refers to the arbitrary source model $\ModP$.
+
+\subsection{Colors of endpoints}\label{sec:colors}
+
+Choose distinct letters $q_1,\ldots,q_m,r$.
+If $x$ is marked, choose $q_m\in S$ first.
+The letters may occur in the formulas to which the substitution will be applied.
+This is possible because substitutions are simultaneous.
+
+We use the following formulas to distinguish stages.
+An empty conjunction is $\top$ and an empty disjunction is $\bot$.
+Let $\gamma:=\top$ if $x$ is marked and $\gamma:=\neg r$ if $x$ is ordinary, and define
+$$\eta_i:=\gamma\wedge q_i\wedge\bigwedge_{i<j\le m}\neg q_j\qquad(1\le i\le m).$$
+At most one $\eta_i$ is true at a point.
+Moreover, where $\eta_i$ holds, no successor satisfies $\eta_j$ for $j>i$.
+The factor $\gamma$ will be used to select the prescribed root in Section~\ref{sec:substitution}.
+
+Give each source endpoint a \textit{color} in $E$.
+If $\eta_i$ holds there, give it color $a_i$.
+Otherwise use additional letters $t_1,\ldots,t_k$ to choose a color, so that every color is possible when the $q_i$ are all false.
+Here are explicit formulas.
+Choose $t_1,\ldots,t_k$ distinct from one another and from $q_1,\ldots,q_m,r$, with $k\ge1$ and $2^k\ge|E|$, and partition $\{0,1\}^k$ into nonempty sets $A_a$ indexed by $a\in E$.
+Let
+\begin{align*}
+    \delta_{\vec u}&:=\bigwedge_{u_j=1}t_j\wedge\bigwedge_{u_j=0}\neg t_j,\\
+    \chi_a&:=\bigvee_{a_i=a}\eta_i\ \vee\ \left(\bigwedge_{i=1}^m\neg\eta_i\wedge\bigvee_{\vec u\in A_a}\delta_{\vec u}\right).
+\end{align*}
+At an endpoint negation is classical.
+Thus, for each $c\in E'$ there is a unique $\kappa(c)\in E$ with $e'_c\upw\chi_{\kappa(c)}$.
+
+For every nonempty downset $X$ of $P$, define
+$$H_0(X):=\{\kappa(c)\mid c\in X\cap E'\},\qquad \mu_a:=\neg\chi_a\quad(a\in E).$$
+By \eqref{eq:neg}, a point of support $X$ satisfies $\mu_a$ iff $a\notin H_0(X)$.
+We will use two consequences of admissibility.
+\begin{align}
+    o'_X\upw\eta_i &\ \Longrightarrow\ H_0(X)=\{a_i\}, \label{eq:ordinary}\\
+    s'_{b,D}\upw\eta_i &\ \Longrightarrow\ \kappa(a'_b)=a_i. \label{eq:anchor}
+\end{align}
+Indeed, in the first case $\eta_i$ holds at every endpoint over a vertex in $X$, and in the second case it holds at the endpoint of the anchor.
+
+\subsection{The remaining elements of the support}\label{sec:absent}
+
+For $1\le i\le m$, suppose $H_{i-1}$ has been defined and sends each nonempty downset $X$ of $P$ to a nonempty downset of $K_{i-1}$.
+For $Y\subseteq K_{i-1}$ let
+$$C_{i-1}(Y):=\bigwedge_{u\in K_{i-1}\setminus Y}\mu_u.$$
+Provided each $\mu_u$ expresses absence from $H_{i-1}(X)$, this formula says $H_{i-1}(X)\subseteq Y$.
+Use it to define
+\begin{equation}\label{eq:xi}
+    \xi_i:=\eta_i\wedge\bigvee_{J\in\JJ_i}C_{i-1}(J).
+\end{equation}
+We say that $d\in\Psup$ is \textit{active at stage $i$} if
+$$s'_d\upw\xi_i\quad\text{and}\quad |H_0(\dn d)|\ge2.$$
+The condition on colors is essential.
+By \eqref{eq:ordinary}, a point satisfying $\xi_i$ with two colors in its support must be marked.
+
+If $d$ is active at $i$, let $J_d:=H_{i-1}(\dn d)$.
+The construction below keeps the vertex set of $H_{i-1}(\dn d)$ equal to $H_0(\dn d)$.
+Thus, $J_d$ contains $a_i$ by \eqref{eq:anchor} and has at least two vertices.
+By \eqref{eq:xi}, $J_d$ is contained in a member of $\JJ_i$.
+The closure requirement in Definition~\ref{def:posets} gives $J_d\in\JJ_i$.
+
+For each such $d$ in $X$ include $d_{i,J_d}$ in $H_i(X)$, together with all the elements below it.
+More explicitly, define
+\begin{align}
+    H_i(X)&:=H_{i-1}(X)\cup
+    \bigcup_{\substack{d\in X\cap\Psup\\ d\text{ active at }i}}\{d_{i,L}\mid L\in\JJ_i,\ L\subseteq J_d\},\label{eq:H}\\
+    \mu_{d_{i,L}}&:=\xi_i\to\bigvee_{u\in L}\mu_u\qquad(L\in\JJ_i).\label{eq:mu}
+\end{align}
+
+\begin{lemma}\label{lem:absence}
+    For $0\le i\le m$, $H_i$ sends nonempty downsets of $P$ to nonempty downsets of $K_i$ and preserves finite nonempty unions.
+    For $j\le i$ we have $H_i(X)\cap K_j=H_j(X)$.
+    If $\supp(w)=X$ and $u\in K_i$, then
+    $$w\upw\mu_u\iff u\notin H_i(X).$$
+\end{lemma}
+\begin{proof}
+    At stage $0$ these assertions follow from the definition of $H_0$ and \eqref{eq:neg}.
+    Suppose they hold at stage $i-1$.
+    Then the argument following \eqref{eq:xi} applies to every $d$ active at $i$.
+
+    Preservation of unions follows from \eqref{eq:H}, since the contribution of $d$ depends only on $d$ and the fixed source model.
+    In particular, each $H_i$ is monotone.
+    For $d\in X$ active at $i$ we have $J_d=H_{i-1}(\dn d)\subseteq H_{i-1}(X)$.
+    Hence, the earlier elements below $d_{i,L}$ in \eqref{eq:H} are already present.
+    The elements of stage $i$ below it are included by the same formula.
+    This proves the downset assertion, and no earlier element has been added.
+
+    By \eqref{eq:mu} and the induction hypothesis,
+    \begin{align*}
+        w\nupw\mu_{d_{i,L}}
+        &\iff \exists y\in R_P(w)\,
+        (y\upw\xi_i\ \wedge\ L\subseteq H_{i-1}(\supp(y)))\\
+        &\iff \exists d\in X\cap\Psup\,
+        (d\text{ active at }i\ \wedge\ L\subseteq J_d)\\
+        &\iff d_{i,L}\in H_i(X).
+    \end{align*}
+    For the second equivalence, $L$ contains at least two vertices, so \eqref{eq:ordinary} rules out an ordinary witness $y$.
+    A marked point $s'_d$ is accessible from $w$ exactly when $d\in X$, since $X$ is a downset.
+\end{proof}
+
+Let $H:=H_m$ and $C(Y):=\bigwedge_{u\in K\setminus Y}\mu_u$ for $Y\subseteq K$.
+For every source point $w$ of support $X$, Lemma~\ref{lem:absence} gives
+\begin{equation}\label{eq:C}
+    w\upw C(Y)\iff H(X)\subseteq Y.
+\end{equation}
+
+\section{Lifting successors}\label{sec:lift}
+
+Knowing the support determines an ordinary point.
+For a marked point we must also check that its support has the form \eqref{eq:down}.
+We then show that every required successor can be reached.
+
+\begin{lemma}\label{lem:principal}
+    Suppose $d=d'_{b,D}$ is active at $i$.
+    Then
+    $$J_d=H_{i-1}(D),\qquad H(\dn d)=\dn d_{i,J_d}.$$
+\end{lemma}
+\begin{proof}
+    For every $d'=d'_{b,D'}$ with $D'\subseteq D$ and $D'\in\JJ'_b$, admissibility of the truth set of $\xi_i$ gives $s'_{d'}\upw\xi_i$.
+    Since the $\eta_j$ are mutually exclusive, none of these $d'$ is active at any other stage.
+    By \eqref{eq:down}, these are exactly the elements of $(\dn d)\setminus D$.
+    They contribute neither vertices nor elements of stages below $i$ in \eqref{eq:H}.
+    Hence, $H_{i-1}(\dn d)=H_{i-1}(D)$.
+
+    Since $s'_d\upw\eta_i$, no successor of $s'_d$ satisfies $q_j$ for $j>i$.
+    Thus, no element of $\dn d$ is active at a later stage.
+    If $e\in\dn d$ is active at $i$, monotonicity gives $J_e\subseteq J_d$.
+    Since $d$ itself is active, \eqref{eq:H} now gives
+    $$H(\dn d)=J_d\cup\{d_{i,L}\mid L\in\JJ_i,\ L\subseteq J_d\}=\dn d_{i,J_d}.$$
+\end{proof}
+
+Define $h:W_P\to W_K$ by
+$$h(w):=\begin{cases}
+    s_{i,J_d} & \text{if }w=s'_d\text{ and }d\text{ is active at }i,\\
+    o_{H(\supp(w))} & \text{otherwise.}
+\end{cases}$$
+By Lemma~\ref{lem:principal}, $\supp(h(w))=H(\supp(w))$ in both cases.
+Monotonicity of $H$ gives $h[R_P(w)]\subseteq R_K(h(w))$.
+
+To prove the reverse inclusion, we first lift one element of an image downset.
+The point of requiring all the restrictions in Definition~\ref{def:posets} is that $H(X)$ may contain $d_{i,L}$ because of an active $d$ with $L$ strictly smaller than $J_d$.
+We need a source element whose image has exactly the earlier part $L$.
+
+\begin{lemma}\label{lem:lift}
+    Let $X$ be a nonempty downset of $P$ and let $u\in H(X)$.
+    There is a $v\in X$ such that $H(\dn v)=\dn u$.
+    If $u=d_{i,L}$, we can choose $v$ active at $i$ with $h(s'_v)=s_{i,L}$.
+\end{lemma}
+\begin{proof}
+    We use induction on the stage at which $u$ is introduced, for all $X$ at once.
+    For a vertex $u$, choose $v\in X\cap E'$ with $\kappa(v)=u$.
+    Then $H(\dn v)=\{u\}$.
+
+    Let $u=d_{i,L}$ and assume the assertion for every earlier stage.
+    By \eqref{eq:H} and Lemma~\ref{lem:principal}, there is a $d=d'_{b,D}\in X$ active at $i$ with
+    $$L\subseteq J_d=H_{i-1}(D)\subseteq H(D).$$
+    For each $t\in L$ apply the induction hypothesis to $D$ and $t$.
+    Choose $v_t\in D$ with $H(\dn v_t)=\dn t$.
+    Let
+    $$D':=\{a'_b\}\cup\bigcup_{t\in L}\dn v_t.$$
+    This is a downset of $P_{b-1}$ contained in $D$.
+    By \eqref{eq:anchor}, $\kappa(a'_b)=a_i\in L$.
+    Preservation of unions gives
+    $$H(D')=\{a_i\}\cup\bigcup_{t\in L}\dn t=L.$$
+    Here we used that $L$ is a downset of $K_{i-1}$, and hence also of $K$.
+
+    In particular, $D'$ contains at least two vertices because $L$ does.
+    Since $a'_b\in D'$, Definition~\ref{def:posets} gives $D'\in\JJ'_b$.
+    Thus, $v:=d'_{b,D'}\le d$ belongs to $X$.
+    Condition (b) gives $s'_v\upw\xi_i$, and $H_0(\dn v)$ has at least two colors.
+    So $v$ is active at $i$.
+    Applying Lemma~\ref{lem:principal} to $v$ gives
+    $$J_v=H_{i-1}(D')=L,\qquad H(\dn v)=\dn d_{i,L}.$$
+    By definition, $h(s'_v)=s_{i,L}$.
+\end{proof}
+
+\begin{proposition}\label{prop:bounded}
+    For every source model $\ModP$ the map $h$ is a \textit{bounded morphism}, that is, $h[R_P(w)]=R_K(h(w))$ for every $w\in W_P$.
+\end{proposition}
+\begin{proof}
+    Let $X=\supp(w)$ and $y\in R_K(h(w))$.
+    Then $\supp(y)\subseteq H(X)$.
+    If $y=s_{i,L}$, apply Lemma~\ref{lem:lift} to $d_{i,L}$ to obtain $s'_v\in R_P(w)$ mapping to $y$.
+
+    If $y=o_Y$, for each $u\in Y$ choose $v_u\in X$ as in Lemma~\ref{lem:lift}.
+    Let $X':=\bigcup_{u\in Y}\dn v_u$.
+    Then $X'\subseteq X$ and $H(X')=\bigcup_{u\in Y}\dn u=Y$.
+    Hence, $o'_{X'}\in R_P(w)$ and $h(o'_{X'})=y$.
+    The other inclusion was proved above.
+\end{proof}
+
+\subsection{A source whose map is onto}\label{sec:onto}
+
+For some choices of the source valuation all endpoints have the same color.
+In that case every point maps to a single endpoint.
+To compare validity with truth at a target root, it suffices to find one source whose map reaches the entire target.
+
+\begin{lemma}\label{lem:onto}
+    For each nonempty downset $Y$ of $K$ there is a source model with $H(P)=Y$.
+    In particular, some source model has $h[W_P]=W_K$.
+\end{lemma}
+\begin{proof}
+    Let $\ell(Y)$ be the greatest stage of an element in $Y$, counting vertices as stage $0$.
+    We prove the assertion by induction on $|Y|$, requiring in addition that $r$ and all $q_j$ with $j>\ell(Y)$ be false everywhere in the source.
+
+    If $Y=\{a\}$ for a vertex $a$, use a single vertex and set all the $q_j$ and $r$ false.
+    Choose the values of the $t_j$ to give the endpoint color $a$.
+
+    If $Y$ has more than one maximal element, it is the union of the proper downsets $\dn u$ for its maximal elements $u$.
+    Take disjoint copies of the partially ordered sets obtained for these downsets and form their disjoint union.
+    Keep the old valuations in each component and make all letters false at the new ordinary points.
+    Each component is generated, so truth of every $\mu_t$ on it is unchanged.
+    By Lemma~\ref{lem:absence}, $H$ has the same values on its downsets as before.
+    Preservation of unions gives $H(P)=Y$.
+
+    It remains to treat $Y=\dn d_{i,J}$.
+    By induction there is a source $Q$ with $H(Q)=J$ in which $r$ and all $q_j$ with $j\ge i$ are false everywhere.
+    Adjoin a fresh isolated vertex $c$ and let $D:=Q\cup\{c\}$.
+    Add one final stage $b$ with anchor $c$ and all downsets of $D$ containing $c$ and at least two vertices.
+    Since $Q$ contains a vertex distinct from $c$, $D$ itself qualifies.
+    For $d:=d'_{b,D}$ the resulting set $P$ is $\dn d$.
+
+    Keep the old valuation on $\FF(Q)$.
+    At $e'_c$ and all the new marked points make $q_i$ the only true letter.
+    Make all letters false at the remaining new ordinary points.
+    This assignment is admissible, and $r$ and the $q_j$ with $j>i$ are false throughout.
+    Thus, $\eta_i$ holds at $e'_c$ and at every new marked point.
+    In particular, $\kappa(c)=a_i$.
+    Using a fresh vertex lets us make $q_i$ true at an endpoint of color $a_i$ without changing any earlier endpoint of that color.
+
+    None of the new elements of stage $b$ can be active at an index other than $i$, since the $\eta_j$ are mutually exclusive.
+    Thus, by \eqref{eq:H} and preservation of truth on the old component,
+    $$H_{i-1}(\dn d)=H_{i-1}(D)=J\cup\{a_i\}=J.$$
+    Hence, $s'_d\upw C_{i-1}(J)$ and $s'_d\upw\xi_i$.
+    Since $H_0(\dn d)=J\cap E$ contains at least two vertices, $d$ is active at $i$.
+    Lemma~\ref{lem:principal} gives $H(P)=\dn d_{i,J}=Y$.
+
+    Finally, choose $Y=K$.
+    Then $h(o'_P)=o_K$, and Proposition~\ref{prop:bounded} applied at $o'_P$ gives $h[W_P]=W_K$.
+\end{proof}
+
+\section{The substitution}\label{sec:substitution}
+
+For each admissible set $U$ of target points we want a formula for $h^{-1}(U)$.
+A formula true at a marked point must also be true at the endpoint of its anchor.
+It therefore suffices to describe, for each $z\in U$, the points that admissibility forces into $U$ along with $z$.
+
+For $z\in W_K$ and $U\subseteq W_K$ define
+$$\lambda_z:=\begin{cases}
+    C(Y) & \text{if }z=o_Y,\\
+    \xi_i\wedge C(\dn d_{i,J}) & \text{if }z=s_{i,J},
+\end{cases}
+\qquad \theta_U:=\bigvee_{z\in U}\lambda_z.$$
+
+\begin{lemma}\label{lem:formula}
+    Let $U\subseteq W_K$ be admissible.
+    For every source model $\ModP$ and every $w\in W_P$,
+    $$w\upw_{\ModP}\theta_U\iff h(w)\in U.$$
+\end{lemma}
+\begin{proof}
+    Let $X=\supp(w)$.
+    Since $\supp(h(w))=H(X)$, \eqref{eq:C} and the definition of $h$ give $w\upw\lambda_{h(w)}$.
+    This proves the implication from right to left.
+
+    Conversely, suppose $w\upw\lambda_z$ for some $z\in U$.
+    If $z=o_Y$, then $H(X)\subseteq Y$.
+    Thus, $h(w)\in R_K(o_Y)\subseteq U$ by (a).
+
+    Let $z=s_{i,J}$.
+    Then $w\upw\xi_i$ and $H(X)\subseteq\dn d_{i,J}$.
+    If $|H_0(X)|\ge2$, \eqref{eq:ordinary} implies that $w=s'_d$ for an element $d$ active at $i$.
+    Thus, $h(w)=s_{i,J_d}$, and $J_d\subseteq J$ by intersecting the inclusion of supports with $K_{i-1}$.
+    By (b), $h(w)\in U$.
+
+    If $|H_0(X)|=1$, its only color is $a_i$ by \eqref{eq:ordinary} or \eqref{eq:anchor}.
+    No nonvertex can belong to $H(X)$, since each has at least two vertices below it.
+    Hence, $h(w)=e_{a_i}\in U$, again by (b).
+\end{proof}
+
+\begin{lemma}\label{lem:root}
+    For every admissible $U\subseteq W_K$, $v_S(\theta_U)=1$ iff $x\in U$.
+\end{lemma}
+\begin{proof}
+    Choose the source of Lemma~\ref{lem:onto} with $H(P)=K$.
+    By Lemma~\ref{lem:absence}, every $\mu_u$ is false at $o'_P$.
+    Each $\mu_u$ is an implication, including $\mu_a=\chi_a\to\bot$ at a vertex.
+    Thus, \eqref{eq:v} gives $v_S(\mu_u)=0$ for all $u\in K$.
+    Consequently,
+    $$v_S(C(Y))=1\iff Y=K\qquad(Y\subseteq K).$$
+    Only roots can therefore contribute a true disjunct to $\theta_U$, and $v_S(\lambda_{o_K})=1$.
+
+    If $x=o_K$, then $\gamma=\neg r$.
+    A one-point model with $r$ true shows that $\neg r\notin\Val$.
+    Hence, $v_S(\gamma)=0$ and $v_S(\xi_i)=0$ for every $i$.
+    Only $\lambda_{o_K}$ has value $1$.
+
+    If $x$ is marked, then $x=s_{m,K_{m-1}}$.
+    Here $\gamma=\top$ and $q_m\in S$, so $v_S(\eta_m)=1$.
+    Since $K_{m-1}\in\JJ_m$, the disjunction in \eqref{eq:xi} contains the empty conjunction $C_{m-1}(K_{m-1})$.
+    Thus, $v_S(\xi_m)=1$ and $v_S(\lambda_x)=1$.
+    The only roots are $o_K$ and $x$.
+    By (a), $o_K\in U$ implies $x\in U$.
+    Hence, in this case too, $v_S(\theta_U)=1$ iff $x\in U$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:representation}]
+    Define $\sigma p:=\theta_{V(p)}$ for every $p\in\Prop$.
+    We first show by induction on $C$ that for every source $\ModP$ and point $w$,
+    \begin{equation}\label{eq:transfer}
+        w\upw_{\ModP}\sigma C\iff h(w)\upw_{\ModK} C.
+    \end{equation}
+    For letters use Lemma~\ref{lem:formula}.
+    The clauses for $\bot,\wedge,\vee$ are immediate.
+    For $C=D\to B$, the induction hypothesis and Proposition~\ref{prop:bounded} give
+    \begin{align*}
+        w\upw_{\ModP}\sigma(D\to B)
+        &\iff \forall v\in R_P(w)\,(h(v)\upw_{\ModK}D\Rightarrow h(v)\upw_{\ModK}B)\\
+        &\iff \forall z\in R_K(h(w))\,(z\upw_{\ModK}D\Rightarrow z\upw_{\ModK}B)\\
+        &\iff h(w)\upw_{\ModK}D\to B.
+    \end{align*}
+    By \eqref{eq:transfer} and surjectivity for one source in Lemma~\ref{lem:onto}, for every $C$,
+    $$\sigma C\in\Val\iff \forall z\in W_K\,(z\upw_{\ModK}C).$$
+    Indeed, surjectivity is needed only from left to right.
+
+    If $C$ is an implication, truth throughout $\ModK$ is equivalent to truth at $x$, since $x$ is a root and implications persist.
+    As $\sigma C$ is itself an implication, \eqref{eq:v} gives $v_S(\sigma C)=1$ iff $x\upw_{\ModK}C$.
+    For letters the same assertion is Lemma~\ref{lem:root} applied to $V(p)$.
+    The clauses for $\bot,\wedge,\vee$ now complete the proof by induction on $C$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+    Clauses (i)--(iii) hold by definition.
+    The forward direction of (iv) was proved after Lemma~\ref{lem:agreement}.
+    If $A\to B\notin T_S$, restrict a witness as in Section~\ref{sec:candidate} to obtain a root $x$ satisfying $A$ and falsifying $B$.
+    Lemma~\ref{lem:representation} supplies a single substitution $\sigma$ with
+    $$\sigma A\in T_S,\qquad \sigma B\notin T_S.$$
+    We may leave every letter outside $A$ and $B$ unchanged.
+    This proves the converse by contraposition.
+    By construction, $T_S\cap\Prop=S$ and \eqref{eq:v} is independent of $S$.
+    There are $2^{\aleph_0}$ nonempty choices for $S$, and at most $2^{\aleph_0}$ subsets of the countable set $\Lang$.
+\end{proof}
+
+\section{What happens when letters are required to persist?}\label{sec:stable}
+
+We finish by determining exactly what survives if we make letters persistent.
+For $A\in\Lang$, let $A^\circ$ be obtained by simultaneously replacing each letter $p$ by $\top\to p$.
+Let $\ML$ denote Medvedev's logic, the set of formulas valid with persistent valuations on the frames of nonempty subsets of finite nonempty sets, ordered by reverse inclusion.
+
+\begin{proposition}\label{prop:med}
+    For every nonempty $S\subseteq\Prop$ and every $A\in\Lang$,
+    $$A^\circ\in T_S\iff A\in\ML.$$
+\end{proposition}
+\begin{proof}
+    First, $A^\circ\in T_S$ iff $A^\circ\in\Val$.
+    Validity implies membership by Lemma~\ref{lem:agreement}.
+    For the converse, each translated letter is an implication.
+    Hence, induction using \eqref{eq:v} for implications and the clauses for $\bot,\wedge,\vee$ gives validity whenever $v_S(A^\circ)=1$.
+
+    The truth set of $\top\to p$ is persistent, meaning that truth passes to every successor.
+    Conversely, every persistent set is admissible and is unchanged by this operation.
+    Thus, validity of $A^\circ$ amounts to validity of $A$ for persistent valuations on all $\FF(K)$.
+    Points of equal support then agree on every formula.
+    Identifying them gives the frame $\mathcal I^+(K)$ of nonempty downsets of $K$ ordered by reverse inclusion.
+    The support map is onto and maps the successors of each point onto all nonempty downsets of its support.
+    Hence, truth is preserved in both directions by the same induction as in \eqref{eq:transfer}.
+
+    For $K=E$ an antichain these are precisely the Medvedev frames.
+    For the other direction, we show that each $\mathcal I^+(K)$ is a bounded morphic image of a Medvedev frame.
+    Choose a vertex $a(d)\le d$ for each $d\in\Ksup$.
+    Let $\Omega:=E\sqcup(\Ksup\times\{0,1\})$.
+    Give $a\in E$ color $a$ and give both $(d,0)$ and $(d,1)$ color $a(d)$.
+    For nonempty $B\subseteq\Omega$ let $E(B)$ be its set of colors and define
+    \begin{align*}
+        M(B)&:=E(B)\cup\{d\in\Ksup\mid (d,0),(d,1)\in B\},\\
+        f(B)&:=\{u\in K\mid \dn u\subseteq M(B)\}.
+    \end{align*}
+    Thus, $f(B)$ is a nonempty downset, $f(\Omega)=K$, and $f$ preserves inclusion.
+
+    Suppose $\varnothing\ne Y\subseteq f(B)$ is a downset of $K$.
+    Discard from $B$ all elements with colors outside $Y$.
+    For each $d\notin Y$ for which both $(d,0)$ and $(d,1)$ remain, discard just $(d,1)$.
+    Call the resulting set $B'$.
+    The second operation removes no color, since the two elements have the same color.
+    Both elements for each $d\in Y\setminus E$ remain, since $a(d)\in Y$.
+    Thus, $E(B')=Y\cap E$ and $M(B')=Y$, whence $f(B')=Y$.
+    This proves the required successor equality and surjectivity.
+    Pulling a persistent valuation back along $f$ preserves truth by induction on formulas.
+    Therefore, every formula in $\ML$ is valid on $\mathcal I^+(K)$.
+\end{proof}
+
+Consequently, this operation on letters gives the same intermediate logic for every $S$.
+Theorem~\ref{thm:main} settles nonuniqueness under the four displayed conditions alone.
+It leaves uniqueness under the additional requirement of closure under substitution undecided.
+
+\begin{thebibliography}{9}
+    \bibitem{Friedman}
+    H.~Friedman, \textit{One hundred and two problems in mathematical logic},
+    Journal of Symbolic Logic \textbf{40} (1975), 113--129.
+    \href{https://doi.org/10.2307/2271891}{doi:10.2307/2271891}.
+
+    \bibitem{Prucnal}
+    T.~Prucnal, \textit{On two problems of Harvey Friedman},
+    Studia Logica \textbf{38} (1979), 247--262.
+    \href{https://doi.org/10.1007/BF00405383}{doi:10.1007/BF00405383}.
+
+    \bibitem{Wojtylak}
+    P.~Wojtylak, \textit{On a problem of H. Friedman and its solution by T. Prucnal},
+    Reports on Mathematical Logic \textbf{38} (2004), 69--86.
+    \href{https://rml.tcs.uj.edu.pl/rml-38/wojtylak.pdf}{Journal text}.
+\end{thebibliography}
+\end{document}
