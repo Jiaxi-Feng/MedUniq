@@ -1,10 +1,38 @@
 # Medvedev logic and structural completeness
 
-Research notes, 13 December 2026. Uniqueness among structurally complete intermediate logics with the disjunction property is unresolved in these notes. All results involving a strictly weaker candidate are conditional unless an explicit example is given. No new proof of the existence of such a candidate is claimed.
+Research notes, 14 December 2026. Uniqueness among structurally complete intermediate logics with the disjunction property is unresolved in these notes. All results involving a strictly weaker candidate are conditional unless an explicit example is given. No new proof of the existence of such a candidate is claimed.
 
-## Start with the countable rule
+## A fixed eight-point valuation
 
-**ml-omega-rule** is the recommended entry point. Theorem 1 reduces uniqueness to compactness of admissibility for a decreasing sequence of Medvedev theorems in two letters. Theorem 4 constructs the sequence under strict inclusion and determines the exact support for each of its finite stages. Theorem 5 gives independent two-letter Medvedev theorems over the candidate logic. Theorem 6 maps one cone of the two-generator prime-filter space onto the countable Boolean cube. These filters are ordinary lattice filters. Substitution closure of the filters is not asserted.
+Start with **ml-eight-points**. Theorem 1 uses a fixed pair of generators in a 38-element Heyting algebra. For each Medvedev theorem in the two-colour family (1), the problem is to find a binary H-unifier fixing this pair on evaluation. Theorem 3 solves every case obtained by deleting one of the four minimal points. Proposition 4 explains why a smaller test with seven points asks for a dense inverse. Propositions 5 and 6 classify the two possible eight-point shapes under their stated hypotheses. The second has a 42-element upset algebra. The eight points here belong to one finite poset. They play a different role from the eight simplex vertices of **ml-eight-vertices**.
+
+The reduction uses the hypotheses, construction and product closure in **friedman41-followup-review**, especially the argument for equation (26). The proof of the deletion theorem uses the all-positive case of **ml-eight-vertices** and the no-defect case of **ml-simplex-lifting**. The explicit maps for the partial cases do not yet give one map on all eight points.
+
+**ml-simplex-lifting** gives a separate route to a finite test. Theorem 1 decides whether a substitution can realize every dense valuation and every regular parameter on the same finite simplex. Lemma 7 transfers the resulting arrays to products of two canonical cones by counting changes in finite truth vectors. Theorem 9 gives right tests in just two output letters. Theorem 10 gives a finite obstruction independent of the unifier, for a given separator in the family. Theorem 13 settles the first level. Propositions 14 and 15 separate lifting from a uniform inverse. The eight-point argument avoids Ramsey bounds by using the two specific columns of the earlier encoding.
+
+## One fixed letter, binary unification and scalar iteration
+
+Start with **ml-fixed-letter**. Theorem 1 gives two equivalent tests for equality with Medvedev logic. The shorter one asks whether every binary Medvedev theorem F(p,q) has an H-unifier fixing p whose second image assumes both Boolean values when p is true. A conclusion refutable on two vertices tests this. If the first image may be any formula on one variable, three vertices suffice. Both sizes are optimal. Corollary 4 gives a uniform translation for arbitrary inputs. The remaining issue is how to retain one free letter using the assumption of Medvedev validity.
+
+**ml-binary-nullary** studies the full order of unifiers. Theorem 1 gives a binary Medvedev theorem with nullary unification under strict inclusion. Theorem 7 reduces theoremhood to the existence of a maximal unifier uniformly in the candidate logic. Section 9 shows why allowing formulas outside Medvedev logic changes the question, with a binary example having a smallest countermodel on five vertices. Theorem 8 gives a second one-versus-two variable bound, this time for the same formulas used to study nullary unification. The restriction counts variables in the first image, leaving the second image unrestricted. Section 11 distinguishes finite from simultaneous omission of a fixed sequence of right formulas.
+
+**ml-scalar-tree** gives the strongest scalar iteration bound in this collection. Under strict inclusion, with k fixed regular parameters and k at least three, the worst time to reach H is between 2^k − 2 and 2^k, even for an inflationary substitution repeated unchanged. The normalized worst time therefore tends to one. It tends to zero under equality. The note uses the upper bound of **ml-iteration**. The earlier lower bounds in **ml-growth** and **ml-half** explain the role of extra colours in the construction.
+
+The fixed-letter criterion and the binary unification arguments use the dense and regular reduction from **friedman41-followup-review**. Its section on one dense proposition and one regular proposition contains equation (26) and the decoding theorem. These dependencies are part of the research notes and have not been independently formalized.
+
+## Local tests, closed sets and exact parallel iteration
+
+**ml-limit-point** gives one computable binary prime theory at which a neighbourhood of agreement would suffice for uniqueness. The neighbourhoods have a linear implication-depth bound. This refines the earlier local criterion in the review. The product argument yields independent multiplicative tests. The final proposition explains why a finite recursive descent valid on all intuitionistic models cannot provide a counterexample.
+
+**ml-hyperspace** then uses the same tests to describe the ordered space of idempotents. Under strict inclusion, Theorem 1 encodes every closed set of prime theories in any fixed finite alphabet by binary Medvedev theorems. Proposition 5 describes the complete lattice of idempotents without assuming strict inclusion. Theorem 8 constructs a single clopen interpretation that realizes every finite labelled directed graph, including cycles. Its modal operator uses a change of bottom, so ordinary substitution closure does not transfer to it automatically.
+
+**ml-parallel-exact** is a separate consequence of the multiplicative tests. Under strict inclusion the optimal number of iterations for two varying letters and k fixed regular parameters is exactly 2^k + 1. Both components are Medvedev theorems and the substitution is inflationary. For the constructed example the last failing stage requires exactly 2^k disjoint pairs of Boolean assignments sharing a true bit within each pair. The same substitution works through all stages at fixed k. Its definition varies with k.
+
+These conclusions leave open the central question of whether the local neighbourhood condition follows from structural completeness and disjunction, or whether a strictly weaker logic can be constructed.
+
+## The countable rule
+
+**ml-omega-rule** gives the earlier sequence of rules. Theorem 1 reduces uniqueness to compactness of admissibility for a decreasing sequence of Medvedev theorems in two letters. Theorem 4 constructs the sequence under strict inclusion and determines the exact support for each of its finite stages. Theorem 5 gives independent two-letter Medvedev theorems over the candidate logic. Theorem 6 maps one cone of the two-generator prime-filter space onto the countable Boolean cube. These filters are ordinary lattice filters. Substitution closure of the filters is not asserted.
 
 The countable rule has the same unifiers as its conclusion. At every finite stage a witness missing the conclusion would require a larger number of Boolean assignments. Compactness of prime filters supplies a point meeting the infinitely many conditions, while every individual substitution on the two letters has a finite input alphabet. A proof of the restricted compactness property from ordinary structural completeness and disjunction is still missing.
 

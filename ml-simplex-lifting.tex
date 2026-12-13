@@ -1,0 +1,1035 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\KP}{\mathsf{KP}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\zero}{\mathbf 0}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\pr}{\prec}
+\title{Lifting valuations on finite simplices\\and the uniqueness of Medvedev logic}
+\author{Research note}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a finite test for a substitution to realize every dense
+proposition and every regular parameter on every finite simplex.
+The test uses a pair of arrays of sets of input letters. A partite
+Ramsey argument gives necessity. The same arrays lift valuations
+on products of two canonical cones by counting changes of finite
+truth vectors. For a family of implications sufficient to test
+uniqueness of Medvedev logic, this proves reflection of theoremhood
+under all substitutions passing the test. A substitution can pass
+without admitting an inverse even modulo Medvedev logic. For a fixed hypothetical separator there is even a single
+finite frame on which all unifiers fail to realize one valuation,
+regardless of their input alphabets. The
+existence of a single lifting unifier for each Medvedev theorem in
+the family remains open.
+\end{abstract}
+
+\section{The question about one substitution}
+
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. We use the bounds $\KP\subseteq H\subseteq
+\ML$ of Wojtylak \cite{woj}. The logic $\ML$ is validity on the
+frames $M_V$ of nonempty subsets of a nonempty finite set $V$,
+ordered by reverse inclusion. We call the frames simplices and
+their points teams. Valuations persist to subteams. A dense
+letter $p$ holds at every vertex, equivalently $\neg\neg p$ holds
+at the root. A regular parameter $C=\neg\neg q$ is given by
+colouring the vertices $0,1$. It holds on the nonempty teams
+entirely of colour $1$. Put
+\[
+ I=\neg q,\qquad e=I\lor C,\qquad F_0=(I\to p)\lor(C\to p).
+\]
+The formulas under consideration are
+\begin{equation}\label{family}
+              F=(\neg\neg p\land A(p,C))\to F_0
+\end{equation}
+with arbitrary $A$ in the displayed arguments. Neither colour
+has to occur in the definition below.
+
+Let $\tau p=\alpha$, $\tau q=\beta$ be arbitrary.
+Let $B$ be the alphabet of $\alpha$ alone and $r=|B|$.
+Extra letters in $\beta$ are allowed without a bound. Say $\tau$ \emph{lifts finite valuations}
+if for every $M_V$, every dense valuation of $p$ on $M_V$, and
+every colouring of $V$, one can value all inputs of $\alpha,\beta$ on \emph{that same}
+$M_V$ so that at every team
+\[
+            \alpha=p,\qquad \neg\neg\beta=C .
+\]
+An equality of formulas here means equality of their forcing values.
+The input valuation may depend on all the data.
+
+\begin{theorem}\label{main}
+\begin{enumerate}
+\item Lifting finite valuations is decidable for each $\tau$.
+It is equivalent to the array test of Section~\ref{sec:array}
+with side bound $3^{r+1}$.
+\item For every $H$ as above and every $F$ of \eqref{family},
+if $\tau$ lifts finite valuations, then
+\[
+                     \tau F\in H\quad\Longleftrightarrow\quad F\in H.
+\]
+\item Using the two-colour reduction of \cite{review}, $H=\ML$
+if and only if every $F$ of \eqref{family} in $\ML$ has an
+$H$-unifier lifting finite valuations.
+\end{enumerate}
+\end{theorem}
+
+For item 3 we use only the following earlier input. Under strict
+inclusion there exists a member of \eqref{family} in $\ML\setminus H$.
+This is the reduction by equation (26) in \cite{review}, also used
+in \cite{eight}. Thus item 2 proves the nontrivial direction of
+item 3. The identity proves the converse. Items 1 and 2 are
+independent of the earlier reduction.
+
+\section{The array test}\label{sec:array}
+
+Write $\NN=\{0,1,\ldots\}$. Use the componentwise order on grades
+$g=(i,j)\in\NN^2\setminus\{\zero\}$ and write $h\pr g$ for
+$h\le g$ and $h\ne g$. Let $D_g$ be the nonzero grades $h\le g$
+ordered towards \emph{smaller} grades, with root $g$.
+The map counting vertices of each colour on a team of grade $g$
+is a bounded surjection of its simplex onto $D_g$.
+Indeed every smaller nonzero pair of counts is attainable.
+The unit grades are $u_0=(1,0)$ and $u_1=(0,1)$.
+
+A mask is the set of letters of $B$ true at a point. For a bound
+$N$, use all grades with both coordinates at most $N$. Test for
+the existence of masks $P_g$ at all these grades and $Q_g$ at
+grades $i+j\ge2$ subject to the following requirements.
+\begin{enumerate}
+\item $P_g\subseteq P_h$ whenever $h\pr g$. On $D_g$ with
+masks $P_h$, the root forces $\alpha$. Each $P_{u_i}$ extends to a Boolean assignment on all
+inputs giving $\beta$ value $i$.
+\item $Q_g\subseteq P_h$ whenever $h\pr g$. On $D_g$ with
+root mask $Q_g$ and masks $P_h$ at all strict successors,
+the root omits $\alpha$.
+\end{enumerate}
+There is no inclusion requirement between $Q_g$ and $P_g$.
+These are finite tests by ordinary forcing on finite posets.
+An unbounded array has the same requirements at all grades.
+
+\begin{lemma}\label{lem:plateau}
+An array up to $N=3^{r+1}$ extends, possibly after changing
+some of its outer entries, to an unbounded array.
+\end{lemma}
+\begin{proof}
+For $1\le k<N$ look for a square with
+\begin{equation}\label{plateau}
+ P_{k,j}=P_{k+1,j},\qquad P_{j,k}=P_{j,k+1}
+                           \qquad(0\le j\le k+1).
+\end{equation}
+For a fixed input letter, suppose its first violation is at
+$k$, say it disappears going from $(k,j)$ to $(k+1,j)$.
+It is absent on the entire quadrant above $(k+1,j)$ in the
+componentwise order. Any later disappearance in the first
+coordinate must have second coordinate less than $j$. There
+are at most $j$ such rows, each permitting only one disappearance.
+A later disappearance in the second coordinate must have first
+coordinate at most $k$, giving at most $k+1$ columns. The same
+count applies with the axes exchanged. This letter therefore
+spoils at most $2k+3$ indices including the first.
+
+If all $N-1$ indices were bad, order the offending letters by
+their first violations, breaking ties arbitrarily. If earlier
+letters cover at most $s$ indices, the next first violation must
+occur by $s+1$, since all preceding indices are covered by
+earlier letters. The new total is at most $3s+5$. Starting at zero
+gives at most $5(3^r-1)/2<N-1$, a contradiction.
+
+Fix a good $k$. For $g$ of arbitrary size let $c(g)$ cap both
+coordinates at $k$ and $d(g)$ cap them at $k+1$. Use
+$P'_{g}=P_{c(g)}$ and $Q'_{g}=Q_{d(g)}$. In the original
+$(k+1)$-square, $P_{d(h)}=P_{c(h)}$ by \eqref{plateau}.
+The cap map is bounded onto the corresponding smaller grid
+for a positive root. For a negative root compare the grids at $g$ and $d(g)$
+by keeping a separate root and capping all strict successors
+at $k$. In each grid the resulting images of strict successors
+are all $v\le c(g)$ if some coordinate of $g$ exceeds $k$,
+and all $v\pr g$ otherwise. Indeed in the first case $c(g)$
+itself is already a strict successor in both grids. At a strict successor the
+ordinary cap map is bounded. Both quotient maps therefore
+preserve all forcing, proving the negative test as well.
+\end{proof}
+
+\begin{lemma}\label{reverse}
+An unbounded array lifts finite valuations.
+\end{lemma}
+\begin{proof}
+Give each team forcing $p$ the mask $P_g$ of its grade. Give
+each inclusion-minimal team omitting $p$ the mask $Q_g$, which
+exists by density. Use the empty mask at other teams.
+These masks are persistent. At a positive team or a minimal
+omission, counting the two colours is a bounded map to the
+respective test frame. In particular, every proper subteam
+of a minimal omission is positive and has strictly smaller
+grade. Thus $\alpha$ is correct there. Every remaining omission
+contains a minimal one, so persistence proves correctness
+everywhere. Assign any additional inputs at the vertices by the chosen
+extensions and make them false elsewhere. The vertex test gives $\neg\neg\beta=C$.
+\end{proof}
+
+\section{Making the same masks work on different teams}
+
+A complex on finitely many vertices is a hereditary family of
+nonempty faces containing the singletons. All vertices have one
+of two colours. An induced copy preserves both faces and nonfaces,
+as well as vertex colours. This section gives the Ramsey argument
+needed for the converse of Lemma~\ref{reverse}.
+
+\begin{lemma}\label{ram}
+For every such complex $L$ and finite number of paint colours,
+there exists a finite complex $K$ such that every painting of
+the nonempty faces of $K$ admits an induced copy of $L$ on which
+the paint of a face depends only on its pair of vertex counts.
+\end{lemma}
+\begin{proof}
+We give details of the partite construction. First take sufficiently
+many parts of each vertex colour. We want any painting of the
+nonempty subsets of the parts to have a subcollection of the
+two prescribed sizes of $L$ on which paint depends only on
+counts. This follows by ordinary finite Ramsey applied successively
+to finitely many sizes. Explicitly, choose enough parts of the
+second colour for this argument on those parts alone. Then use
+enough first-colour parts to homogenize, for each first-colour
+size, the vector of paints for all choices of second-colour
+parts. In the second step take vectors over the retained
+first-colour subsets. Empty subsets on one side cause no change.
+
+Use only complexes whose faces meet each part at most once.
+Start with a disjoint copy of $L$ for each placement of its
+vertices in distinct parts respecting the two colours. Process
+each nonempty set $D$ of parts in turn. Given the current complex
+$A$, construct a larger one in which any painting has an induced
+part-preserving copy of $A$ with all faces meeting precisely $D$
+painted alike.
+
+Let $B_D$ be the restriction of $A$ to those parts. The alphabet
+$\mathcal T$ consists of its faces meeting every part of $D$.
+If there are none, skip this step. Take a word length $m$ from
+the finite Hales--Jewett theorem for $\mathcal T$ and the given
+number of paints. In each part of $D$ use all $m$-tuples of its
+vertices. A transversal set of tuples is a face precisely if
+each coordinate projection is a face of $B_D$. Faces meeting
+all parts of $D$ now correspond to words in $\mathcal T^m$.
+Each combinatorial line gives an induced copy of $B_D$. In the
+variable positions insert the original vertex, and at each fixed
+position use the vertex of that part in the fixed letter.
+A variable position detects every nonface.
+
+For each line attach one copy of $A$ along this copy of $B_D$,
+with all outside vertices fresh. Take the union of the face
+families. The induced copies remain induced since they agree
+with the tuple complex on every overlap. A monochromatic line
+supplies the required copy. Extract copies in reverse order of
+the construction. In the original partite complex paint now
+depends only on the set of parts met. Fill unused subsets of
+parts arbitrarily and apply the initial Ramsey choice of parts.
+The copy at that placement proves the lemma.
+
+For completeness, the finite line theorem used here has a short
+induction. The one-letter case is immediate. With $d\ge2$ letters
+and $c$ paints let $l$ be a sufficient length for $d-1$ letters.
+Use $l$ consecutive blocks of lengths
+$n_j\ge c^{d^{n_1+\cdots+n_{j-1}+l-j}}$, chosen from left to right.
+Process them from right to left. In block $j$, compare the $n_j+1$
+words $b^i a^{n_j-i}$ for the last two letters $a,b$, by their
+paint profiles over all earlier words and one free letter in
+each processed later block. Two profiles coincide. Make their
+nonempty interval of disagreement variable, freezing the rest.
+In the resulting $l$-dimensional family, interchanging $a,b$ in
+any free position preserves paint. Induction on the first $d-1$
+letters gives a line, which extends to $b$ by these interchanges.
+\end{proof}
+
+\begin{lemma}\label{forward}
+If $\tau$ lifts finite valuations then the array test succeeds
+for every bound $N$.
+\end{lemma}
+\begin{proof}
+Let $L$ be a disjoint union of one full simplex with $N$ vertices
+of each colour and, for every tested $g$ of total size at least
+two, the boundary of a simplex of grade $g$. Here the boundary
+contains exactly the proper nonempty faces. Take $K$ from
+Lemma~\ref{ram} for $2^r$ paints. On the full simplex on its
+vertices, let $p$ hold precisely at its faces and use its vertex
+colouring. This is a dense persistent valuation. Lift it by
+$\tau$ and paint the faces by their input masks on $B$ alone.
+
+In the induced copy, read $P_g$ from any positive face of that
+grade. All inclusions required of positive masks occur in the
+full component. Read $Q_g$ from the whole vertex set of the
+corresponding boundary component. That team is a nonface, while
+all its proper nonempty subteams carry the prescribed positive
+masks. The bounded maps given by counting now verify both tests.
+\end{proof}
+
+This proves Theorem~\ref{main}(1). The decision procedure
+searches the finite arrays directly. It need never construct
+the large complex $K$ in Lemma~\ref{ram}.
+
+\section{Definable valuations on products}
+
+Let $X$ be the prime-filter model of the free $H$-algebra on a
+countable alphabet. The theorem filter is its root by disjunction.
+A cone has the topology induced by the compact space of prime
+filters, whose clopen basis consists of finite truth and
+omission conditions. Every clopen upset on a cone is a formula
+upset. Indeed for each point in the upset, separate it by
+membership tests from the compact complement, then take a
+finite subcover of the upset. Chains of prime filters converge
+along their order to their union. Every formula omission thus
+extends to a maximal omission by Zorn's lemma.
+
+For two cones $X_0,X_1$ consider $X_0\star X_1$. Points retain
+one or both coordinates. They may advance retained coordinates
+independently and may delete coordinates while keeping at least
+one. A pure point retains one coordinate, a mixed point retains
+both. Call a valuation \emph{definable on the product} if it is
+persistent, the two pure slices are clopen, and the mixed slice
+is clopen in the product topology, for each letter.
+
+\begin{lemma}\label{product}
+Every such valuation validates $H$. All formula values are again
+definable on the product.
+\end{lemma}
+\begin{proof}
+We recall the pasting argument of \cite{eight}. A consistent
+regular guard has a least restriction above a given prime filter,
+since adjoining it generates a prime filter by $\KP$. For two
+complementary guards, any prescribed advances of the two least
+restrictions can be realized simultaneously as the restrictions
+of a successor. Here are details to make clear the use of
+structural completeness. The schema
+\[
+ \bigl(((\neg b\to c)\land(\neg c\to b))\to(U\lor V)\bigr)
+                       \to((b\to U)\lor(c\to V))
+\]
+belongs to $H$. Otherwise substitute to prove the premise and
+leave both final disjuncts unproved. Apply structural completeness
+again to obtain two further substitutions proving $b,c$
+respectively and leaving $U,V$ respectively unproved, suppressing
+the first substitution. Combine the two new images of each input
+by guarding them with $\neg t,\neg\neg t$ for fresh $t$ and
+disjoining. Now $\neg t$ implies the new $b$ and $\neg\neg t$
+implies the new $c$. Hence $\neg b\to c$ and $\neg c\to b$
+hold. Disjunction gives one of the new $U,V$, contradicting
+specialization of $t$ to the corresponding constant.
+
+For prescribed advances $u,v$ above the restrictions of $x$,
+seek $x\subseteq w\subseteq u\cap v$ with
+$\neg b\to c,\neg c\to b\in w$ for every $b\in u,c\in v$.
+For finite requirements take the conjunctions of the requested
+$b,c$ on their respective sides and the disjunctions $U,V$
+of the respective omissions. The schema at $x$ gives a witness
+since $u,v$ refute the two implications on its right.
+Compactness gives $w$. Inserting the guards among $b,c$
+shows that the two least restrictions of $w$ are $u,v$.
+
+Use fresh complementary tags $\neg t,\neg\neg t$ in the larger
+free model and forget $t$ on the least restrictions, deleting
+inconsistent sides. This is a bounded surjection onto $X\star X$.
+Indeed forgetting a variable lifts any advance by prime-filter
+separation. Otherwise a finite conjunction of requested truths
+would imply a disjunction of requested omissions over the old
+filter, putting this implication in its projection. The two
+initial restrictions project to the free root by specialization
+of $t$. Pasting gives back for mixed points and a single lifted
+restriction suffices for pure points. Restrict to a preimage of
+the desired pair of cone roots.
+
+A mixed clopen upset is a finite union of rectangles of formula
+upsets. For each pair in it, separate that pair from every
+point in the complement by membership in one coordinate,
+then use compactness twice. Write $g_0,g_1$ for the tags.
+A rectangle with sides $B_0,B_1$ pulls back on mixed points by
+$(g_0\to B_0)\land(g_1\to B_1)$. Conjoin this with both
+conditional tests for the prescribed pure values. Persistence
+makes this harmless on the rectangle and ensures correctness
+where a coordinate is deleted. Add the two pure values guarded
+by their respective tags as disjuncts. The resulting formula
+pulls back the required valuation. Substitution closure and
+boundedness prove the first assertion.
+
+For implication on the product, take the complement of the
+down-closure of the difference of the two truth sets. A clopen
+mixed difference is a finite union of rectangles of clopen
+sets. Down-closure acts coordinatewise on each rectangle.
+In a factor every clopen set is a finite union of differences
+$[B]\setminus[D]$ of formula upsets, whose down-closures are
+the complements of $[B\to D]$. Pure failures contribute strips
+with one unrestricted coordinate. This proves the second
+assertion by induction.
+\end{proof}
+
+\section{Counting changes in place of vertices}
+
+\begin{lemma}\label{rank}
+Suppose $p$ is dense and definable on $X_0\star X_1$. Colour
+the two pure sides $0,1$ and let $C$ hold precisely on side
+$1$ alone. If $\tau$ has an unbounded array, there is a
+definable valuation of its inputs on this product for which
+$\alpha=p$ and $\neg\neg\beta=C$ at every point.
+\end{lemma}
+\begin{proof}
+In each factor choose a finite list of formulas recording the pure
+value of $p$ and the sides of all rectangles in a representation
+of its mixed value as in Lemma~\ref{product}. Write $v(x)$ for
+the set of indices true at $x$. Let $a(x)$ be one plus the
+maximum number of strict increases of $v$ along a chain
+starting at $x$. It is bounded by the length of the list plus
+one. It decreases weakly on advances, and strictly on any
+advance changing $v$. Every integer from $1$ to $a(x)$ occurs
+above $x$, by following a longest chain of changes.
+The rank levels are clopen. To see this, $a(x)\ge l+1$ for
+$l\ge1$ means some $y\ge x$ with strictly larger vector has
+$a(y)\ge l$. Split into the finitely many vector pairs and
+use induction and the clopen down-closure calculation in
+Lemma~\ref{product}.
+
+Use these ranks for the two coordinates, giving a deleted
+coordinate rank zero. The resulting grade map $\gamma$ is
+bounded onto the grid of all attainable smaller grades from
+each point, by independent advances and deletions. Whenever an
+advance changes $p$ from false to true, the grade drops strictly.
+Indeed, absent a deletion, at least one of the two recorded
+vectors must change.
+
+For each grade $g$ in the finite range let $L_g$ and $S_g$
+be the conditions $\gamma\le g$ and $\gamma\pr g$ respectively.
+They are definable upsets. For $g$ of total size at least two put
+\[
+                 T_g=L_g\land(p\leftrightarrow S_g).
+\]
+Here connectives on definable upsets have their Kripke meaning.
+For each input $b$ take the definable value
+\begin{equation}\label{assign}
+ \bigvee_{g:\ b\in P_g}(p\land L_g)
+                     \ \lor\
+ \bigvee_{g:\ b\in Q_g} T_g .
+\end{equation}
+At a point of grade $h$ forcing $p$ this gives exactly $P_h$.
+Indeed $T_g$ then requires $h\pr g$, so $Q_g\subseteq P_h$.
+Its cone, with these masks, maps boundedly onto the positive
+grid at $h$. Thus $\alpha$ holds.
+
+Every omission of $p$ has a maximal omission above it.
+For example, take a chain in the omission set. Its retained
+coordinates eventually stabilize as a set, and the coordinate
+unions give a limit still omitting $p$ by clopenness.
+At a maximal omission of grade $g$ the grade has total size
+at least two. Otherwise there would be no possible strict
+drop to a point forcing $p$, contrary to density.
+All strict successors force $p$ and have strictly smaller
+grades. Thus $T_g$ holds, and no other $T_h$ holds since
+$L_h$ and failure of $S_h$ there force $h=g$. The mask is
+exactly $Q_g$. The strict successors cover the entire proper
+grid and have positive masks, so the negative test gives
+failure of $\alpha$. Persistence now handles every omission
+of $p$. Finally the maximal points are pure of unit grade.
+For each extra
+input of $\beta$ use its chosen constant value on each pure
+side and false on the mixed slice. The vertex tests therefore give $\neg\neg\beta=C$ everywhere.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}(2)]
+Suppose $F\notin H$. By structural completeness choose $\sigma$
+making $\sigma(\neg\neg p\land A)$ a theorem and leaving
+$\sigma F_0$ unproved. There are points $x_i$ of $X$ forcing
+the respective substituted guards $\sigma I,\sigma C$ and
+omitting $\sigma p$. Use their cones in Lemma~\ref{product},
+giving the inputs of $\sigma$ their canonical values on pure
+points and false on mixed points. The premise holds everywhere
+after $\sigma$. The value of $\sigma p$ is dense and definable,
+and $\sigma C$ holds precisely on the pure second side, as
+seen at maximal points. The root omits $\sigma F_0$ by its
+two pure successors.
+
+Lemma~\ref{rank} applied to these values gives a new definable
+valuation for the inputs of $\tau$ reproducing $\sigma p,\sigma C$
+by $\alpha,\neg\neg\beta$. This also reproduces $\sigma I$ by
+$\neg\beta$. Hence $\tau F$ fails at the product root, so
+$\tau F\notin H$ by Lemma~\ref{product}. The other direction
+is substitution closure.
+\end{proof}
+
+\section{Testing the lift with two output letters}
+
+There is a way to express the obstruction without auxiliary
+letters in the output language. A \emph{right formula} is built
+from the constants by conjunction, disjunction, and implication
+with arbitrary antecedent and right consequent. Substitution
+preserves this class. For every such formula $R$,
+\[
+                        R\in H\iff R\in\ML .
+\]
+Indeed disjunction in $\ML$ follows by placing refutations on
+disjoint faces. Induct on the right construction uniformly in
+substitutions. For an absent implication $A\to R$ use structural
+completeness to prove an instance of $A$ while leaving the
+corresponding instance of $R$ unproved. The induction hypothesis
+excludes that instance of $R$ from $\ML$.
+
+\begin{lemma}\label{code}
+Given a finite simplex valuation with $p$ dense and with
+both vertex colours present, one can construct a right formula
+$R(p,q)\notin\ML$ such that every simplex refutation contains
+a face realizing the prescribed $p$ on every subteam and the
+prescribed $q$ on the vertices, up to renaming vertices.
+\end{lemma}
+
+\begin{proof}
+We describe a sequence of finite partitions. The points of a
+current active order are the subteams meeting all current
+classes. Let $E$ express loss of a class. Write
+\[
+ n_E B=B\to E,\qquad j_E B=n_E n_E B,\qquad
+ \operatorname{dec}_E B=j_E B\lor n_E B .
+\]
+On an active team $j_E B$ means that $B$ holds on every
+contained transversal with one vertex per class. Its dual
+$n_E B$ means that $B$ holds on none of them. Both assertions
+follow by shrinking to maximal active points. We maintain, for
+each nonempty set $J$ of current classes and $b=p,q$, a formula
+$[J]b$ which on active teams reads $b$ on the union of their
+$J$-parts.
+
+Initially require $\neg\neg(p\lor q)$ to exclude vertices of type
+$00$. Take the three classes $X_0,Y,S$ with respective Boolean
+values $10,11,01$ in order $p,q$. For any set $J$ of these
+classes let $g_J$ be the double negation of its Boolean test.
+Initially $E$ is the disjunction of the three guards omitting
+one class, and $[J]b=g_J\to b$. Brackets with several class
+names refer to their set.
+
+At each step split one class $Z$ using a pair test
+$B=[Z,D]b$ with a different class $D$. Require, in the
+antecedent of the final formula, a clause
+\begin{equation}\label{dec}
+                  L\to(E\lor\operatorname{dec}_E B).
+\end{equation}
+The choices below ensure that the bit of a pair $z,d$ depends
+only on $z$. Usually $L$ is true whenever the $Z$-part is a
+singleton. Keeping this vertex and every other class intact gives
+the asserted independence from $d$. We give a separate argument
+for the last kind of split.
+
+Thus the two new classes are defined by this bit at their
+vertices. On active teams $\chi_1=j_E B$ and $\chi_0=n_E B$
+each require the whole $Z$-part to lie on the indicated side.
+Update $E$ to $E\lor\chi_0\lor\chi_1$, a right formula.
+For a projection using neither or both new classes use the old
+projection, replacing both by $Z$ if applicable. For a projection
+using just side $i$ use
+\[
+                      \chi_i\to(E\lor[J]b')
+\]
+where $E$ is the old bottom and $J$ replaces that side by $Z$.
+Indeed there is a largest old active subteam with $\chi_i$,
+obtained by keeping all of side $i$ and deleting the other
+side of $Z$. Persistence gives the projection rule. This
+justifies the recursion inside any team satisfying the earlier
+requirements and omitting the final bottom.
+
+Let $n_i$ be the target number of vertices of colour $i$.
+Take $t=2+\max(n_0-1,n_1-1)$. Perform the following steps.
+\begin{enumerate}
+\item Split $Y$ into $A$ and $X_1$ by $[Y,S]q$, with $A$
+the true side. Use $L=[Y]p\land[Y]q$.
+\item Split $A$ by $[A,X_1]q$, with true side $D_1$.
+Continue splitting the remaining part $Z$ by $[Z,D_{i-1}]p$
+to separate $D_i$ for $2\le i<t$. Call the final remainder
+$D_t$. Use $[Z]q$ as $L$ at each step, with $Z=A$ initially.
+\item For each $i=0,1$ split $X_i$ into $n_i$ pieces. Peel
+off one piece at a time from the remaining $Z$, using
+$[Z,D_2]p,[Z,D_3]p,\ldots$ in succession. Each side uses
+its own initial segment of the list ending before $D_t$.
+For colour $1$ use $L=[Z]q$. For colour $0$ use
+$L=[Z,D_t]p$ and also require $j_E L$ at this stage.
+Indeed for any fixed $z\in Z$ retain just $z$ and one
+$D_t$-vertex in these two classes. The additional requirement
+makes their pair force $p$. Retain all the vertices of the
+class $D_j$ used for the split, since $j\ne t$. Now
+\eqref{dec} makes the bit independent of the $D_j$-vertex.
+\end{enumerate}
+
+Index the final pieces of the two $X_i$ by the target vertices.
+At the final stage require $[J]p$ for each positive target team
+$J$ and $n_E([J]p)$ for each negative one, with $J$ interpreted
+as the corresponding set of pieces. Let $\Gamma$ be the
+conjunction of all requirements with the bottoms and projections
+from their respective stages. Set $R=\Gamma\to E$ using the
+final bottom. It is right. A witnessing team for its failure
+meets every final class. Keep one vertex of each class.
+All requirements persist, and the final tests now give the
+prescribed truth values on every target subteam. Remove the
+auxiliaries to obtain the desired face.
+
+We verify consistency of the requirements by constructing a
+refutation. Use one vertex per final class, with $X_0,X_1$
+the two sets of target vertices, and give the target face
+its prescribed $p$. Place all $D_j$ in $A$. Give $q$ its
+specified vertex bits and make it true on precisely the
+pairs between $A$ and $S$ and those between $D_1$ and $X_1$
+among nonsingleton teams. Give $p$ its specified
+vertex bits and, outside the target face, make it true on
+the following nonsingleton teams only.
+\begin{itemize}
+\item Use the pairs between consecutive $D_{j-1},D_j$
+for $2\le j<t$.
+\item For each split of a target class by $D_j$ use the pair
+of $D_j$ with the vertex being separated.
+\item Use every pair between $D_t$ and $X_0$.
+\end{itemize}
+These choices are persistent. On $Y$ the test $p\land q$
+holds only at singletons, since no pair $D_1,X_1$ forces $p$.
+On $A$ and on $X_1$ separately $q$ holds only on singletons.
+The probe $[Z,D_t]p$ is true on all required pairs and
+forces the $Z$-part to be singleton. Thus every decision
+clause is met. The intended splits and all final tests follow,
+and the full team omits the final bottom.
+\end{proof}
+
+\section{A fixed sequence of right formulas}
+
+\begin{theorem}\label{bound}
+There is a computable sequence $R_m(p,q)$ of right formulas
+outside $\ML$, independent of $H$ and $A$, such that for any
+$F$ of \eqref{family} one has
+\[
+ \tau F\in H,\qquad |\operatorname{Var}(\tau p)|\le m,\qquad
+ \tau R_m\notin H
+                     \quad\Longrightarrow\quad F\in H .
+\]
+There is no bound on $|\operatorname{Var}(\tau q)|$.
+For $F$ of \eqref{family} in $\ML$ the following are equivalent.
+\begin{enumerate}
+\item $F\in H$.
+\item One $H$-unifier of $F$ omits every $R_m$ after substitution
+in $H$.
+\item One $H$-unifier of $F$ reflects membership in $\ML$ for
+all binary right formulas.
+\item For some $b$, each $R_m$ can be omitted after substitution
+in $H$ by an $H$-unifier of $F$ using at most $b$ letters in the
+first image.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Take the complex $K$ in Lemma~\ref{forward} at bound $3^{m+1}$
+with $2^m$ paints. Use the formula of Lemma~\ref{code} for the
+valuation defined by $K$. The construction is effective, even
+by searching the finite complexes for the finite painting
+property. Failure of $\tau R_m$ in $H$ gives failure on a
+simplex by right agreement. Apply the coding lemma to the
+truth sets of $\tau p,\tau q$. Restriction to the extracted
+face gives exactly the lift needed in Lemma~\ref{forward},
+with at most $2^m$ masks on the inputs of $\tau p$.
+Thus Lemmas~\ref{lem:plateau} and~\ref{reverse} give lifting
+on all simplices, and Theorem~\ref{main}(2) applies.
+
+The identity proves all three consequences of item 1.
+Item 3 implies item 2 by right agreement, and item 2 gives
+item 4 by fixing the same unifier. In item 4 use $m=b$.
+\end{proof}
+
+In particular, if $F$ of \eqref{family} belongs to
+$\ML\setminus H$, then \emph{every} $H$-unifier of $F$ has a
+strictly larger binary right kernel than that of the identity.
+This conclusion applies to the given $F$, with no change to its
+premise or conclusion. It extends the obstruction for specially
+constructed binary formulas in \cite{binary}. It does not assert
+directedness of the unifiers of an arbitrary $F$.
+
+For comparison, let $F\in\ML$ and fix any finite list of binary
+right formulas outside $\ML$. Their disjunction $R$ is outside
+$\ML$ by disjunction. Thus $F\to R$ is outside $\ML$ and
+outside $H$. Structural completeness gives one $H$-unifier of
+$F$ omitting every member of the list. The bound in
+Theorem~\ref{bound} shows precisely one limitation of this
+argument. Under strict separation the number of letters in
+the first image must exceed $m$ as soon as the list includes
+$R_m$. No compactness principle for these choices is assumed.
+
+\section{One finite obstruction independent of the substitution}
+
+A different finite test avoids every bound on the input alphabet.
+It uses a finite frame on which some cones have common points.
+A lift on that frame must give a single value to an input on
+each common point.
+
+For $n\ge2$ form a frame $W_n$ as follows.
+\begin{enumerate}
+\item Take the positive grid $D_{(n,n)}$ with points $v_g$.
+\item For each $g$ of total size at least two in the grid add a
+point $w_g$ whose strict successors are exactly the $v_h$ with
+$h\pr g$. All the new points are pairwise incomparable.
+\end{enumerate}
+Let $p$ hold exactly at the $v_g$ and $q$ exactly at points
+whose grade has first coordinate zero. Thus $q$ is regular
+and $p$ is dense. The two maximal points are $v_{u_0},v_{u_1}$.
+Every generated point cone is a grid $D_g$ and hence a bounded
+image of a simplex. Thus $W_n$ validates $\ML$ for every valuation.
+
+Say a substitution realizes this target on a subframe if a
+persistent valuation of its inputs gives the indicated values of
+$\alpha$ and $\neg\neg\beta$. In the next theorem the subframes
+are generated, so that forcing on their cones is unchanged.
+
+\begin{theorem}\label{finite}
+Fix $F$ of \eqref{family} in $\ML$. The following are equivalent.
+\begin{enumerate}
+\item $F\in H$.
+\item For every $n\ge2$ some $H$-unifier of $F$ realizes the
+target on $W_n$. Both the unifier and its inputs may depend on $n$.
+\end{enumerate}
+If $F\notin H$, there is therefore a \emph{single} $n$ for which
+all $H$-unifiers fail, regardless of the numbers of letters in
+either image. Yet the target can always be realized by an
+$H$-unifier after deleting any one of the following three groups. These groups consist respectively of the $w_g$ of pure
+colour $0$, those of pure colour $1$, and those of mixed grade.
+\end{theorem}
+\begin{proof}
+The identity proves the forward implication. Conversely, assume
+$F\notin H$ and fix the product refutation at the beginning of
+the proof of Theorem~\ref{main}(2). Fix the two finite lists of
+coordinate formulas from Lemma~\ref{rank} for this refutation.
+Choose $n\ge 2$ larger than both list lengths. Every rank in
+that proof is at most $n$. In particular the choice of $n$
+precedes the choice of any unifier of $F$.
+
+A realization on $W_n$ is exactly an array of side bound $n$.
+Read the masks of $\alpha$ at the points $v_g,w_g$.
+Conversely the masks define a persistent valuation, giving
+the additional inputs of $\beta$ their prescribed values at
+the two maximal points and false elsewhere. Now the proof of
+Lemma~\ref{rank} uses only the grades of the fixed product,
+so this array already suffices to refute $\tau F$ there.
+This contradicts $\tau F\in H$. This direction uses neither
+a Ramsey bound nor the plateau lemma.
+
+For the assertions about deletions, keep $q$ fixed and use the
+displayed target valuation on the remaining points. After
+deleting the pure failures of colour $0$, use
+$\tau p=p\lor I$. After deleting those of colour $1$, use
+$\tau p=p\lor C$. Each substitution makes one disjunct of
+$F_0$ a theorem and each changes $p$ only on deleted points.
+
+After deleting all mixed failures use $\tau p=e\to p$.
+This agrees with $p$ on the pure points and holds at all
+remaining mixed points. We check that $\tau F\in H$ for every
+$F$ of \eqref{family} in $\ML$. Otherwise carry out the product
+refutation for $\tau F$ as above, using on the two sides
+maximal respective pure omissions of the substituted $e\to p$.
+They exist by the chain argument. On each pure side the first
+output is false at its root and true at all strict successors.
+Density supplies such successors. On a mixed pair it holds
+exactly when it holds at both pure projections, since the points
+forcing the substituted $e$ are precisely the pure ones.
+Each pure cone maps boundedly to a two-point chain by the
+truth of this output. The product therefore maps boundedly
+to the deletion product of the two chains, preserving the
+first output and the regular colour parameter. The latter
+product is a bounded image of the four-vertex simplex with
+two vertices of each colour, by counting. It cannot refute
+$F\in\ML$. This proves the last assertion.
+\end{proof}
+
+\begin{corollary}\label{cover}
+The finite obstruction of Theorem~\ref{finite} can be put on a
+finite rooted bounded image of one simplex. On the covering
+simplex the pulled-back target always has an $H$-unifier
+realizing it. For the obstructing $n$, every such realization
+must give some input different values at two points with the
+same image.
+\end{corollary}
+\begin{proof}
+For each minimal point of $W_n$ take a separate vertex block
+whose simplex maps boundedly onto that cone by counting.
+On the simplex on the union of all blocks, identify two teams
+contained in individual blocks whenever their images agree.
+Leave each team meeting several blocks separate. Retain the
+order of $W_n$ on the identified part and the simplex order
+among the separate teams. Above a separate team include exactly
+the old images of its nonempty subteams lying in individual
+blocks. This is transitive by boundedness on each block.
+The quotient map is bounded by construction and its image is
+rooted. The identified part is a generated copy of $W_n$.
+Extend the two target letters by false on the separate teams.
+The regular parameter on the old part is unchanged.
+
+On any finite simplex with any prescribed valuation, choose
+fresh bits whose Boolean assignments label the vertices
+surjectively. For each output letter take the disjunction of
+the regular guards of the teams forcing it. In the free
+$H$-model the map sending a point to the set of available
+terminal labels is bounded onto the simplex. Indeed every
+smaller nonempty set is realized by least restriction to
+its regular guard. Hence these formulas unify every Medvedev
+theorem in $H$ for that valuation. On the simplex itself,
+give each vertex the bits of a chosen preimage of its label.
+The guards reproduce the prescribed valuation on every team.
+Apply this to the pullback of the extended target.
+
+If all input values were constant on the fibres, they would
+descend to persistent values on the quotient by the back
+condition. Boundedness would give the same outputs on its
+generated copy of $W_n$, contradicting Theorem~\ref{finite}.
+\end{proof}
+
+Thus the unresolved lifting question has a finite formulation
+with the order of quantifiers $\forall n\,\exists\tau$.
+On the ordinary simplices this order of quantifiers suffices
+automatically. On the frames $W_n$ the valuations on the
+overlapping cones must agree on every shared input value.
+The theorem isolates the need to combine the three groups of
+failures while retaining an $H$-unifier.
+
+
+\section{A simultaneous solution at the first level}
+
+The three partial solutions of Theorem~\ref{finite} can be
+combined when each pure omission has only its terminal point
+strictly above it. The mixed failures can still range over
+arbitrarily large grids. We give a direct transfer argument
+for the case of no defects from \cite{review}.
+
+\begin{lemma}\label{regular}
+Consider a product refutation of \eqref{family} as in
+Theorem~\ref{main}(2), choosing each pure root maximal for
+omission of the first output on its side. Denote the first
+output by $b$. Suppose that on every mixed pair of strict
+successors of the two roots, $b$ holds whenever it holds at
+all pairs of maximal points above that pair. Then $F\notin\ML$.
+\end{lemma}
+\begin{proof}
+The matrix of $b$ on pairs of maximal points is determined
+by finitely many labels on each side, by the rectangle
+calculation in Lemma~\ref{product}. Take as a label the
+Boolean truth vector of the coordinate formulas at the
+maximal point. In each factor let $S$ be its set of labels.
+Map its root to a distinguished new root and each strict
+point to its nonempty support of labels. Every nonempty
+subset of a strict point's support occurs above it, by least
+restriction to the regular guard of that subset. Every proper
+nonempty subset of $S$ occurs strictly above the root by
+the same argument. Hence the map is bounded onto the poset
+of the distinguished root below all the proper nonempty
+subsets of $S$, with the support $S$ itself included above
+the distinguished root just when some strict point has full
+support. The supports are ordered by reverse inclusion.
+
+This quotient is covered by a simplex with one vertex per
+label, duplicating one label exactly when a strict point has
+full support. Send the whole simplex to the distinguished
+root and proper teams to their supports. This is bounded.
+For one label a duplicate is always needed, since density
+and failure at the pure root ensure a strict successor.
+
+Take the deletion product of the two quotients. On pure
+points $b$ holds exactly off the distinguished roots.
+On a mixed pair retaining either root it fails by persistence.
+On all other mixed pairs it is true exactly when every entry
+of the rectangle on the two supports is positive, by the
+hypothesis and persistence. This gives a well-defined valuation
+on the quotient, also preserving the colour parameter.
+Bounded maps on both factors induce bounded maps on their
+deletion products. Thus the refutation transfers first to
+the product of the quotients and then to the simplex on the
+disjoint union of the two covering vertex sets.
+\end{proof}
+
+\begin{theorem}\label{first}
+For every $F$ of \eqref{family} in $\ML$, the following single
+substitution, independent of $F,H,n$, unifies $F$ in $H$.
+With a fresh $h$ set
+\[
+ \begin{split}
+ s&=(e\to(h\to p))\land(p\lor e),\\
+ \tau p&=s\lor\bigl((e\to s)\land((s\to e)\to e)
+                                      \land(e\to h)\bigr),
+ \qquad\tau q=q .
+ \end{split}
+\]
+It realizes the target on every $W_n$ with only the pure
+$w_g$ of total grade greater than two deleted.
+In particular it realizes the full target on $W_2$.
+\end{theorem}
+\begin{proof}
+On pure points $\tau p$ is exactly $h\to p$. If $\tau F$
+were absent, use structural completeness and the product
+refutation for $\tau F$, suppressing the additional substitution.
+Choose the two pure roots maximal for omission of $h\to p$.
+Both roots force $h$, since an omitted implication has a
+witness at the root or above, and any such witness is still
+an omission. Thus $e\to h$ holds throughout the product.
+
+Write $b$ for the value of $\tau p$. At any mixed pair of
+strict successors of the two roots, $e\to s$ holds because
+the pure strict successors force $b$, hence $s$. At each
+mixed pair of maximal coordinates, the only strict successors
+are pure. There $((s\to e)\to e)$ implies $s$, so $b=s$.
+If all these maximal pairs above a given strict pair force
+$b$, they all force $s$. Every mixed successor of the given
+pair reaches such a maximal pair, so $((s\to e)\to e)$
+holds at the given pair. Hence $b$ holds there.
+Lemma~\ref{regular} contradicts $F\in\ML$.
+
+For the realization use the target values for the two original
+letters. Set $h$ true at the two terminal points and at the
+two remaining pure negative points, and false elsewhere.
+This is persistent. On pure points $h\to p$ agrees with $p$.
+At a positive mixed point $s$ holds. At a negative mixed
+point $w_g$, $s$ fails because both $p$ and $e$ fail. If
+$g=(1,1)$ there is no mixed strict successor, so the second
+disjunct fails. Otherwise one pure positive successor has
+grade at least two and omits $h$. This refutes $e\to h$
+and proves the required negative value.
+\end{proof}
+
+Consequently a least obstructing square, if one exists,
+has side at least three. The argument uses the possibility
+of making $h$ true at a pure negative point and false on
+a positive pure point of grade two. Once the negative point
+has that positive point as a successor, the same assignment
+violates persistence.
+
+\section{Why a uniform inverse would be stronger}
+
+Say $\tau$ has a dense inverse in $J$ if for some substitution
+$\delta$,
+\[
+ J\vdash\neg\neg p\to
+ \bigl((\delta\alpha\leftrightarrow p)\land
+       (\neg\neg\delta\beta\leftrightarrow\neg\neg q)\bigr).
+\]
+A dense inverse in $\ML$ gives lifting simply by evaluating
+the formulas of $\delta$ on each target simplex. The converse
+fails even with three input letters.
+
+\begin{proposition}\label{example}
+Use $e=\neg q\lor\neg\neg q$ and $d(h)=\neg\neg h\to h$.
+The substitution
+\[
+ \beta=q,\qquad
+ \alpha=p\lor\bigl((e\to p)\land((p\to e)\to e)
+                                      \land(e\to d(h))\bigr)
+\]
+lifts finite valuations and has no dense inverse in $\ML$.
+\end{proposition}
+\begin{proof}
+On the required simplex use the given $p,q$, and let $h$ hold
+exactly at singletons. Then $d(h)=h$. At pure teams the term
+$e\to p$ gives $p$. At a mixed team $e\to h$ requires just one
+vertex of each sign. On such a pair $(p\to e)\to e$ entails
+$p$, since every proper subteam is pure. Thus $\alpha=p$.
+
+For the second assertion take the frame $z<w<a_0,a_1$, with
+incomparable maxima. It is a bounded image of the simplex on
+two vertices of colour $0$ and one of colour $1$. Send the
+full team to $z$, proper mixed teams to $w$ and pure ones to
+their respective maxima. Make $p$ true everywhere except $z$,
+and make $q$ true just at $a_1$. Suppose $\delta$ were an
+inverse. Its $\delta q$ has the stated signs at the maxima,
+so the substituted $e$ holds precisely at the maxima. Write
+$b=\delta p$. Since $\delta\alpha$ holds at $w$, $b$ holds
+at $w$. Indeed if $b$ failed there, $b\to e$ with the
+substituted $e$ would hold there, precluding the second
+disjunct. Now at $z$ all pure points force $b$ and $d(\delta h)$,
+and each mixed point sees a mixed point forcing $b$. Thus
+$\delta\alpha$ holds at $z$ too, a contradiction.
+\end{proof}
+
+\begin{proposition}\label{inverse}
+For every intermediate $J\subseteq\ML$, existence of a dense
+inverse in $J$ is characterized by the following finite test.
+Use two terminal masks $a_0,a_1$ on $B$ forcing $\alpha$,
+each extendible to the respective Boolean value $0,1$ of
+$\beta$. All masks in the test are persistent on the frames
+where they are used.
+\begin{enumerate}
+\item On the forks with maxima $a_0,a_1$, choose a root
+mask $K$ forcing $\alpha$ and another $N$ omitting it.
+\item For each $i$ choose a mask $L_i$ omitting $\alpha$
+at the bottom of a two-point chain with top mask $a_i$.
+\item Add one new predecessor to the fork with root mask
+$K$. Choose its mask $M\subseteq K$ to omit $\alpha$.
+\end{enumerate}
+In particular all the logics $J$ in the statement give the
+same answer, including $\IPC$ and $\ML$.
+\end{proposition}
+\begin{proof}
+For necessity, fix any extra letters in the inverse to
+constants and replace $q$ there by $\neg\neg q$. Use the
+frames in the test with $q$ regular of the indicated signs.
+The two-point chain and fork are bounded images of a two-vertex
+simplex, and the prefixed fork is covered by the three-vertex
+simplex as in Proposition~\ref{example}. Use $p$ true at all
+points of the positive fork and false just at the root in
+each other test. The shared cones have identical valuations.
+Evaluating the inverse images gives precisely the masks required.
+
+For sufficiency put $g_0=I,g_1=C$ and set
+\[
+     U=e\to p,\qquad n=p\to e,\qquad j=n\to e .
+\]
+For each input in $B$, take as its image the disjunction of
+the entries for all masks containing it, using this table.
+\[
+ \begin{array}{c|ccccc}
+ \text{mask}&a_i&L_i&K&N&M\\ \hline
+ \text{entry}&p\land g_i&g_i&p&U\land n&U\land j
+ \end{array}
+\]
+Give the remaining inputs the disjunction of those $g_i$
+whose chosen Boolean extension makes them true. Work in a
+finite intuitionistic model above a point forcing $\neg\neg p$.
+At $p$-true pure points the mask is $a_i$, and at $p$-true
+mixed points it is $K$. Every mixed point sees both signs.
+Thus at a positive point the cone maps boundedly to the
+corresponding singleton or positive fork. At a maximal omission
+of $p$ all strict successors force $p$. If pure, its mask is
+$L_i$ and the cone maps to the chain. If mixed, $U$ holds.
+With no mixed strict successor $n$ holds and $j$ fails, so
+the mask is $N$ and the cone maps to the negative fork.
+Otherwise $n$ fails and $j$ holds, so the mask is $M$ and
+the cone maps to the prefixed positive fork. This proves
+failure of the new $\alpha$ at all maximal omissions, hence
+at every omission. The terminal choices give the required
+regular parameter. Finite model completeness of $\IPC$ proves
+the two inverse identities under $\neg\neg p$.
+\end{proof}
+
+The distinction matters because an inverse would give reflection
+by formal substitution under $\neg\neg p$. The product argument
+works for the stated family even in its absence. The unresolved
+step in uniqueness is to obtain one of the simultaneous
+conditions in Theorem~\ref{bound} from the hypotheses on $H$
+and Medvedev validity of $F$.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{woj} P. Wojtylak, \emph{On a problem of H. Friedman
+and its solution by T. Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{review} \emph{Finite frames and free algebras in
+Friedman's Problem 41}, companion research note,
+\texttt{friedman41-followup-review.tex}.
+\bibitem{eight} \emph{Eight vertices for a two-colour fragment
+of the Medvedev uniqueness problem}, companion research note,
+\texttt{ml-eight-vertices.tex}.
+\bibitem{binary} \emph{Binary nullary unification and the
+uniqueness of Medvedev logic}, companion research note,
+\texttt{ml-binary-nullary.tex}.
+\end{thebibliography}
+\end{document}
