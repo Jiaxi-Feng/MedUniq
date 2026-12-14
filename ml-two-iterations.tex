@@ -1,0 +1,615 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\nf}{\not\Vdash}
+\title{Two iterations with an unrestricted first input\\and a fixed regular parameter}
+\author{Research note}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. For a family of binary Medvedev theorems
+sufficient to test $H=\mathsf{ML}$, iterate an arbitrary term in
+one unrestricted letter with one fixed regular parameter. Either
+every iterate reflects theoremhood in $H$, or the second iterate
+unifies the whole family in $H$. One seven-point evaluation
+decides the alternative on the term. In the second case a
+failure at the first iterate requires a specific unary restriction
+on at least one side. For a single explicit term with this
+restriction, validity after one iteration characterizes equality
+with Medvedev logic. We also reduce any residual first-iterate
+test to one implication in the original family.
+\end{abstract}
+
+\section{Statement}
+
+Use the order towards increasing information. Medvedev logic
+$\ML$ is validity on the simplices $M_A$ of nonempty subsets of
+finite nonempty sets in reverse inclusion. We use the known
+bounds $\mathsf{KP}\subseteq H\subseteq\ML$ \cite{woj}. Put
+\[
+ C=\neg\neg q,\quad I=\neg q,\quad e=C\lor I,\quad
+ F_0=(C\to p)\lor(I\to p).
+\]
+We work with formulas
+\begin{equation}\label{family}
+          F=(\neg\neg p\land A(p,C))\to F_0 .
+\end{equation}
+For an arbitrary term $s(p,C)$, with $q$ occurring only via
+$C$, set
+\[
+          s^1=s,\qquad s^{m+1}=s(s^m,C),\qquad
+          F[s^m]=F(s^m,q).
+\]
+In particular $s$ itself need not be a theorem of any logic
+or preserve density. No assumption on $p$ is made at the
+point where the substituted formula is tested.
+
+For the seven-point test take terminals $a,b$, chains $t<a$,
+$z<b$, a fork $f<a,b$, and $d<k<a,b$, with no additional
+comparabilities beyond transitivity. Assign $p_0=\{a,b,k\}$
+to $p$ and $c=\{t,a\}$ to $q$, so $C=c$. Write $s_T$ for
+the resulting upset. Define
+\[
+              \rho(p)=\neg\neg p\lor(\neg\neg p\to p).
+\]
+The pure restrictions $s_C,s_I$ are $s(p,\top),s(p,\bot)$.
+All comparisons of unary formulas below are in $H$.
+They coincide with comparisons in $\ML$ by the unary
+calculation recalled below.
+
+\begin{theorem}\label{main}
+For $F$ of \eqref{family} in $\ML$ the following hold.
+\begin{enumerate}
+\item If $s_T=p_0$, then for every $m\ge1$,
+\[
+                    F[s^m]\in H\iff F\in H .
+\]
+\item If $s_T\ne p_0$, then $F[s^m]\in H$ for every $m\ge2$.
+Already $F[s]\in H$ unless $s_C$ or $s_I$ is equivalent to
+$\rho$. If either is equivalent to $\rho$, $F_0[s^2]\in H$.
+\item The exception is necessary if $H\subsetneq\ML$. For
+the fixed term
+\[
+                      b=p\lor(C\land\rho(p))
+\]
+one has $b_T\ne p_0$, $b^2\equiv_{\IPC} p\lor C$, and
+\[
+ H=\ML\iff
+   F[b]\in H\quad\text{for every }F\text{ of \eqref{family}
+                                         in }\ML .
+\]
+\end{enumerate}
+\end{theorem}
+
+In particular for any missing Medvedev theorem of this family
+the least successful iterate can only be $1,2$ or never.
+The term $b$ is independent of $H$ and $F$. The last assertion
+does not provide a missing Medvedev theorem without the
+hypothesis of strict inclusion. Here the iterated term is
+arbitrary and the outer test belongs to $\ML$. For iteration
+of a term itself belonging to $\ML$ see \cite{iteration}.
+
+\section{Three possible pure omissions}
+
+We recall the product facts used in the proof. In the canonical
+prime-filter model $X$ of the countably generated free
+$H$-algebra, every point has a maximal extension, and each
+formula omission extends to a maximal omission by unions of
+chains. A consistent regular guard has a least restriction
+above any given point. With complementary regular guards,
+independent advances of the restrictions can be realized
+simultaneously as the restrictions of a successor. We use the
+proofs in \cite[Section 2]{vertices} based on the Kreisel--Putnam
+axiom and the strong union schema.
+
+A product with deletion, written $\star$, permits independent
+advances in the retained factors and deletion of coordinates,
+retaining at least one. For a formula $F[s]$ missing from $H$,
+structural completeness makes its premise a theorem by a
+substitution leaving the conclusion unproved. Choose maximal
+pure omissions $x_C,x_I$ of the substituted $s$, one of each
+colour. In
+\[
+                        (\up x_C)\star(\up x_I)
+\]
+give the substitution inputs their canonical values on the
+pure cones and false at mixed pairs. This valuation validates
+$H$, and every formula on the mixed part is a finite union
+of rectangles of formula upsets on the two factors
+\cite[Lemma 6]{lift}. Suppress the substitution below. Thus
+$p$ now denotes its first input value, which is unrestricted.
+The regular colour $C$ denotes precisely the first pure side.
+The product root forces the premise and omits the conclusion.
+The output $s$ is dense and is true at every strict pure
+successor of either pure root.
+
+Classify points in each pure factor by the first true entry in
+\[
+             p,\qquad\neg p,\qquad\neg\neg p,\qquad
+                     \neg\neg p\to p,\qquad\top .
+\]
+Call these types $1$ through $5$. The accessible types including
+the point itself are, respectively,
+\begin{equation}\label{types}
+                  1,\qquad 2,\qquad 13,\qquad
+                                124,\qquad 12345 .
+\end{equation}
+Here a string denotes a set. The only extra condition beyond
+the definitions is access to type $4$ at type $5$, by Scott's
+law in $H$ \cite[Section 3]{vertices}. Thus each unary truth
+is determined by the type, by induction. All five types occur
+on simplices of sizes at most three. In particular $\rho$
+fails exactly at type $5$.
+
+At either pure root only types $3,4,5$ are possible. At $1$
+or $2$ the omitted unary output would remain false throughout,
+contradicting density. At any accessible type other than the
+root type the unary output must hold. Therefore type $5$ is
+possible only if that pure restriction of $s$ equals $\rho$
+in $H$. Conversely this restriction excludes types $3,4$
+as omissions.
+
+\begin{lemma}\label{structure}
+At either pure root the following models of the letter $p$
+are bounded images of its cone, with the given $p$ pulled
+back from the image.
+\begin{enumerate}
+\item At type $3$ keep the cone unchanged. Its root is the
+only point omitting $p$.
+\item At type $4$ the cone itself is a fork on two terminals
+of opposite $p$-signs.
+\item At type $5$ take a cone $Y$ on which $p$ fails only at
+the least point. Use $Y\star M_1$ with the additional vertex
+negative. The value of $p$ holds just on the strict pure
+$Y$-part. Here $Y$ is the cone of the least positive restriction.
+\end{enumerate}
+In the third case each pure $Y$-point in the image has a unique
+preimage, namely itself.
+\end{lemma}
+\begin{proof}
+Type $3$ follows from maximality of the omission, since every
+point with $p$ false above a type $3$ point still has type $3$.
+At type $4$, paste terminals of the two signs over the root
+using the complementary guards $\neg\neg p,\neg p$. The
+result still sees both signs and has no type $3$ above it,
+so must be the root. Its least restrictions are the two
+terminals. Every strict successor has just one sign, hence
+is one of those terminals.
+
+At a root $x$ of type $5$, write $x_+,x_-$ for the least
+restrictions to $\neg\neg p,\neg p$. The point $x_+$ omits
+$p$, since some successor has type $3$. If $x_-$ had a
+strict successor, paste it with $x_+$ over $x$. The new point
+would be strictly above $x$ with both signs and access to
+type $3$, hence of type $5$, impossible. Thus $x_-$ is a
+terminal. The same argument pasting with $x_-$ shows that
+every strict successor of $x_+$ forces $p$.
+Send a point to its available restrictions, retaining just
+those signs present. Leastness gives monotonicity, and the
+independent advance property gives back for two signs.
+For one sign take the desired pure point itself. The assertion
+on single preimages follows since a point with just the
+positive sign is its own positive restriction.
+\end{proof}
+
+The product of the two maps in Lemma~\ref{structure} also
+carries the actual value of $p$ on mixed pairs. Indeed $p$
+there can hold only when both projections force it. At each
+such projection the map has a unique preimage. Elsewhere
+the mixed value is forced false. The colour parameter is
+preserved as well. This observation allows us to use the
+smaller product with these actual mixed values for arbitrary
+$s(p,C)$, including terms of unbounded implication depth.
+
+\section{A finite case and the two iterations}
+
+\begin{lemma}\label{fork}
+If either pure root in the product refutation has type $4$,
+there is a simplex refutation of $F[s]$ on at most seven
+vertices. Without a type $5$ root, at most six suffice.
+\end{lemma}
+\begin{proof}
+Call the two vertices of the type $4$ side $+,-$. If the
+other side also has type $4$, we already have a simplex on
+four vertices. Otherwise the other side consists of a cone
+$Y$ on which $p$ fails just at its root $y_0$, with possibly
+one extra negative vertex as in Lemma~\ref{structure}.
+Keep both negative vertices when present. The only unspecified
+values of $p$ are
+\[
+                   h(y)=p(+,y)\qquad(y>y_0).
+\]
+All pairs retaining any negative vertex omit $p$.
+The predicate $h$ is the restriction of a formula upset on
+$Y$ by the rectangle property, using the original pure
+positive points, which were unchanged by the maps.
+
+The entire list of unary types of $h$ on the strict part of
+$Y$ can be realized on the proper nonempty teams of a simplex
+of at most four vertices \cite[Section 3]{vertices}. Explicitly
+the possible lists are $1,2,12,13,124,1234,12345$. They use
+respectively $2,2,2,3,3,3,4$ vertices. For the first two lists
+take $h$ everywhere or nowhere. For the others take $h$ true
+only at $1,3,1,2,2$ singletons, respectively.
+On the new $Y$ make $p$ true exactly off the full team,
+and keep $p(+,y_0)$ false. Give pairs with $+$ the chosen
+$h$ on the strict part. In every retained factor remember
+the root separately, the strict unary types in $Y$, and
+the presence of each separate vertex. These data determine
+$p,C$ at every point. They also give the same accessible
+data on both products by \eqref{types}, the chosen strict
+list and independent deletions. Induction transfers the
+refutation. There are at most $2+4+1$ vertices.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}, parts 1 and 2]
+If $s_T=p_0$, the two terminal values show that $s$ is dense
+under $\neg\neg p$. Indeed every point in such a cone has a
+successor forcing $p$ and deciding $C$. On this successor
+the inputs are constant, giving the corresponding terminal
+value. The factorization theorem \cite[Theorem 1]{four}
+then gives
+\[
+                     \IPC\vdash\neg\neg p\to(s\leftrightarrow p).
+\]
+This remains true at every iterate. Hence $F[s^m]\in H$
+implies $F\in H$ by the density premise. The converse is
+substitution closure.
+
+Suppose $s_T\ne p_0$ and $F[s]\notin H$. In the product
+refutation Lemma~\ref{fork} excludes either root having
+type $4$, since $F\in\ML$. If both have type $3$, the raw
+input $p$ is dense throughout the product and $s$ is true
+at both pure terminal types with $p$ true. As before this
+gives intuitionistic density of $s$ under $\neg\neg p$.
+By \cite[Theorem 2]{four}, $F[s(\partial p,C)]\in H$,
+where $\partial p=\neg\neg p\to p$. This contradicts the
+product refutation, since $\partial p=p$ throughout it
+and the product validates the theorem on these inputs.
+Thus at least one root has type $5$, proving the necessity
+of the stated exception.
+
+On a pure side with $s$ equivalent to $\rho$, applying $s$
+twice gives $\rho(\rho(p))$, a theorem since $\rho(p)$ is
+intuitionistically dense. Thus a disjunct of $F_0[s^2]$
+belongs to $H$. Here the equivalence can be applied under the
+pure guard by substituting the appropriate constant for $C$
+throughout its cone. Once an instance holds, all subsequent
+iterates hold by substitution closure. This proves part 2.
+\end{proof}
+
+\section{Why the exceptional restriction cannot be removed}
+
+\begin{proof}[Proof of Theorem~\ref{main}, part 3]
+On pure $C$ the term $b$ reads $\rho(p)$, and elsewhere it
+reads $p$. Thus $b_T=p_0\cup\{t\}$ and $b^2=p\lor C$ in
+intuitionistic logic. Assume $H\subsetneq\ML$. Use the
+formula $F_H$ and product refutation of \cite[Sections 3
+and 4]{directed}. We give the change of valuation explicitly.
+
+The pure left factor is $Y\star M_{\Gamma\cup\{\mu,\delta\}}$
+with root containing the least $Y$-point $x_0$ and all markers.
+The pure right side is $M_W$, where
+$W=L_0\cup\{\zeta,o\}$ and $|\Gamma|,|L_0|\ge2$.
+Write $A_*$ for the left root with just $\delta$ deleted.
+In the original table $p_*$ is true on each pure side except
+at its root. It is false at mixed points retaining $\delta$
+or $o$. In particular on the left, $\delta$ is a vertex
+having no positive incident mixed pair.
+
+Keep the original colour parameter. For a new input $p$
+set the following values.
+\begin{enumerate}
+\item On the pure left make $p$ true precisely when $\delta$
+is absent and the left point is different from $A_*$.
+\item On the pure right keep $p_*$.
+\item On mixed points keep $p_*$ except that every mixed
+point with left coordinate $A_*$ is made negative.
+\end{enumerate}
+These values are persistent. A proper predecessor of $A_*$
+on the left must retain $\delta$. The modified slices are
+allowed, since the extra test on the full positive marker
+slice is just being off $x_0$.
+
+On the pure left the output $b$ now fails exactly at the
+full root. Indeed a point without $\delta$ forces $\neg\neg p$,
+and a point with $\delta$ forces $\neg\neg p\to p$ unless
+it still sees $A_*$. The only such point with $\delta$ is
+the full root. Thus both pure outputs are unchanged. On
+mixed points $b=p$ and the only possible changes from the
+old output are at $A_*$.
+
+We check that the readings in \cite[Lemma 4]{directed}
+are unchanged. In its notation $h=I\to p_*$ and $E=I\lor h$
+depend only on the pure right side. Maximal mixed pairs are
+unchanged, since $A_*$ is not a terminal. Hence the relative
+negation $n$ and double negation $l$ on the mixed region are
+unchanged. The active tests
+\[
+       Q_0=[n],\qquad P_0=[j],\qquad S=[j\lor l],
+       \qquad j=l\to(e\lor p_*),\qquad
+       [D]=E\lor(h\to(e\lor D))
+\]
+are evaluated using the output in place of $p_*$.
+The tests $P_0,S$ can only lose truths, since $n,l$ are
+unchanged and the output shrinks. Such a loss would require
+access to a changed mixed point and hence a left coordinate
+equal to $A_*$ or the full left root. At both coordinates
+$P_0,S$ were already false. Indeed the old table gives
+false at $(A_*,L_0)$ with relative density true, witnessing
+failure of $P_0$. The proper exterior set $L_0\cup\{o\}$
+with left coordinate $A_*$ witnesses failure of $S$, since
+relative density fails there and the preceding point witnesses
+failure of $j$. Both witnesses are also accessible from the
+full left root. Consequently $Q_0,P_0,S$ and all the derived
+readings are unchanged. Density is preserved and $F_0$ has
+its old value.
+
+The same root therefore refutes $F_H[b]$. Since
+$F_H\in\ML$ and this is an allowed valuation on an
+$H$-algebra, it follows that $F_H[b]\notin H$.
+The other direction under equality follows by substitution
+closure.
+\end{proof}
+
+\section{The residual first iterate}
+
+The extra vertex of Lemma~\ref{structure} gives a uniform
+translation for a given first iterate. The construction does
+not require a choice between different products for the same
+term.
+
+For each pure restriction of $s$, read its values at the five
+types of \eqref{types}. Assign the index $0$ if the restriction
+is true at $1$ and false at $3$. Assign $1$ if it agrees with
+$\rho$. These cases are disjoint. Otherwise leave the index
+undefined. This computation uses only unary simplex models.
+
+\begin{theorem}\label{translate}
+Suppose $F\in\ML$ has form \eqref{family}. If either index is
+undefined, then $F[s]\in H$. If both are defined there is a
+computable formula $\widehat F_s$ of \eqref{family}, belonging
+to $\ML$, such that
+\[
+                         F[s]\in H\iff\widehat F_s\in H .
+\]
+Its construction adds at most one auxiliary vertex per side
+in a slice calculation and no additional letter in the
+resulting formula.
+\end{theorem}
+\begin{proof}
+Any refutation by the product used above must have types
+$3$ or $5$ on both sides by Lemma~\ref{fork}. Type $3$ at
+a root forces index $0$, and type $5$ forces index $1$.
+This proves the first assertion and the uniqueness of the
+indices needed for the reduction.
+
+For the rest let $D$ consist of one new vertex of each sign
+of index $1$. From a model $X'$ in $p,C$ with $p$ dense,
+form $X'\star M_D$, leaving $X'$ unchanged if $D$ is empty.
+Give $p$ its old value just on the pure old side and false
+at all points retaining a new vertex. Extend $C$ as the
+regular colour, requiring all retained components to have
+positive colour. One may take $q$ equal to this guard.
+
+For a formula $B(p,C)$ let $B_J$ be the test on the old
+model for truth with precisely the new vertices
+$J\subseteq D$ retained in addition to the old coordinate.
+For $p$ use $p$ if $J$ is empty and $\bot$ otherwise. For $C$
+use $C$ unless a negative-colour vertex is in $J$, in which
+case use $\bot$. Preserve constants, conjunction and disjunction.
+For $B=B_1\to B_2$ use
+\[
+       B_J=\varepsilon_J(B)\ \land
+           \bigwedge_{K\subseteq J}
+                   \big((B_1)_K\to(B_2)_K\big).
+\]
+The constant $\varepsilon_J(B)$ is $\top$ when $J$ is
+empty or the pure new team $J$ forces $B$, and $\bot$
+otherwise. All values on pure new teams are finite calculations.
+This recursion is exact by considering whether an advance
+deletes the old coordinate.
+
+At an old point with all new vertices retained the substituted
+conclusion $F_0[s]$ has precisely the value of the old $F_0$.
+On a side of index $0$ every pure old point has type $1$
+or $3$, so $s$ reads $p$ there. On a side of index $1$,
+a pure old point together with its extra vertex has type $5$
+just when the old point omits $p$. Indeed it sees both signs
+of $p$ and has a positive restriction at which $p$ has
+exactly its old value. On pure points of that side retaining
+only one component $\rho$ always holds. These statements
+prove the asserted equality by testing all pure successors,
+also when a colour is absent from the old cone. Further,
+$s$ is dense on the augmented model. A pure old point can
+reach a $p$-truth deciding the colour, and $s$ is true there.
+At the new vertices $s$ is true by the index $1$ condition.
+
+Now put
+\[
+       \widehat F_s=
+        \bigl(\neg\neg p\land(A(s,C))_D\bigr)\to F_0 .
+\]
+A refutation of this formula in $H$ gives a canonical cone
+where the premise holds and the conclusion fails at its root.
+Augment that cone as above. The cone algebra obtained by
+restriction validates $H$, and so does its extension by the
+finite product lemma of \cite{review}. The slice calculation
+gives a refutation of $F[s]$. The same construction on a
+finite simplex simply adds the new vertices, so
+$\widehat F_s\in\ML$.
+
+For the reverse implication take the product refutation of
+$F[s]$. Use Lemma~\ref{structure} on its factors and group
+the additional negative vertices into $D$. The remaining
+old product is precisely the product of the two positive
+cones of types $3$, allowing the whole original cone when its
+root already has type $3$. It is a generated cone of the
+original product, with its inherited $p$ and colour.
+In particular its valuation validates $H$. The observation
+following Lemma~\ref{structure} identifies the full image
+with the augmentation of this old product. The root of the
+old product omits $F_0$, its $p$ is dense, and the slice
+calculation transfers the substituted premise back to
+$(A(s,C))_D$. This refutes $\widehat F_s$ as required.
+\end{proof}
+
+The translation returns to the original family. It does
+not decrease the complexity of its arbitrary antecedent.
+In particular applying it to the term $b$ of
+Theorem~\ref{main} gives no descent argument for uniqueness.
+The unresolved issue is to exclude a first-iterate failure
+for this fixed term or to construct a strict logic admitting one.
+
+\section{The two sides can behave differently}
+
+Write
+\[
+ b_C=p\lor(C\land\rho(p)),\qquad
+ b_I=p\lor(I\land\rho(p)),\qquad
+ b_{CI}=p\lor(e\land\rho(p)).
+\]
+The extra vertex need not have the same effect on the two
+sides of a fixed formula. Here we use exactly the test
+$F_H$ of \cite[Section 3]{directed}, with the notation there.
+
+\begin{theorem}\label{orientation}
+Suppose $H\subsetneq\ML$. There is an $F\in\ML$ of
+\eqref{family} such that
+\[
+          F[b_C]\notin H,\qquad
+          F[b_I]\in H,\qquad F[b_{CI}]\in H .
+\]
+The opposite orientation is possible as well. Another
+member of the family fails after either single change and
+holds in $H$ after the simultaneous change.
+\end{theorem}
+\begin{proof}
+For $F=F_H$ the first assertion on $b_C$ has already been
+proved. Suppose there is a product refutation for $b_I$ or
+$b_{CI}$ as in Section 2. In both cases the output on mixed
+pairs is the raw $p$, and the second pure restriction is
+$\rho$. By Lemma~\ref{structure} the right factor can be
+taken to be $Y\star\{o\}$, where $\{o\}$ denotes a singleton
+factor. Its root is $(y_0,o)$ with $y_0=\min Y$.
+The raw $p$ is true precisely on the strict pure $Y$-part.
+Let $X'$ be the left cone. We may keep the original left
+cone, since only the right factor needs to be mapped.
+All mixed values descend along this map by persistence of
+the raw $p$ and the unique preimages on $Y$.
+
+In this proof the tests in \cite{directed} are evaluated
+on the output. The active order omitting $E$ is just $X'$
+with the right root fixed, since the pure right output fails
+only there. Identify it with $X'$. Say a pair of terminals
+is positive if its mixed point forces $p$. Call a left terminal
+a marker if it forces $P_0$ in the active order. Then $N$
+holds exactly when all available left terminals are markers,
+by relative double negation. Similarly $Z$ means that each
+available left terminal has at least one positive partner.
+Indeed $Q_0$ says there is no positive pair above the active
+point. All terminal pairs are available for these bracket
+tests since right terminals are proper.
+
+Call a mixed pair $(x,y)$ a defect if it omits $p$ and all
+terminal pairs above it are positive. A defect with a proper
+right coordinate must have $y\in Y$ since $o$ has no positive
+partners. Failure of $P_0$ at an active point means there is
+such a defect above it. This follows by expanding $[j]$,
+since $l$ on the mixed order tests positivity at all terminal
+pairs above. We use two consequences.
+\begin{enumerate}
+\item If a defect has right coordinate $y>y_0$ in $Y$,
+then $S'$ fails at its left coordinate $x$. Indeed $Z$
+holds there since all left terminals above $x$ have a positive
+partner above $y$. At $(x,(y,o))$ the right coordinate is
+still proper. The test $l$ fails by $o$ and $j$ fails by
+dropping $o$ to obtain the defect. This refutes $S=[j\lor l]$,
+hence $S'=Z\to S$.
+\item A left terminal positive against every terminal of $Y$
+cannot be a marker. Paired with $y_0$ it gives a defect,
+since $p$ is false on the pure right point $y_0$.
+\end{enumerate}
+
+If $N$ holds and $P_0$ fails, a witnessing defect cannot
+have right coordinate $y_0$, by the second consequence.
+By the first consequence $S'$ fails at a further active
+point still forcing $N$. This shows $J\to M$ throughout the
+product, since $J=N\to S'$ and $M=N\to P_0$. Hence the
+first reading $U=J\to(M\lor V)$ holds throughout.
+
+We show that the second reading $V=M\to S'$ fails at
+every point $x$ omitting $G$. Failure of $M$ gives a
+successor forcing $N$ and omitting $P_0$. A witnessing defect
+there supplies a marker $m$ with a positive partner.
+Failure of $N$ at $x$ supplies a nonmarker terminal $c$.
+This terminal also has a positive partner by its failure
+of $P_0$. If $c$ has a defect with right coordinate strictly
+above $y_0$ in $Y$, then $S'$ fails at $c$ by consequence 1.
+But $M$ holds there, since $c$ is a terminal nonmarker.
+This already refutes $V$ at $x$.
+
+Otherwise $c$ is positive against every terminal of $Y$,
+since its defect uses $y_0$. Paste $c,m$ above $x$ as
+the least restrictions of a point $x'$ to complementary
+regular guards separating the two terminals. Such guards
+exist since these are distinct Boolean assignments in the
+original left cone. The only terminal extensions of $x'$
+are $c,m$. Every active successor of $x'$ forcing $N$
+lies above $m$, so $M$ holds at $x'$. Also $Z$ holds there.
+At $(x',y_0)$ the test $l$ fails, since $m$ misses a
+terminal of $Y$ by consequence 2. The test $j$ fails by
+the defect $(c,y_0)$. Thus $S'$ fails at $x'$, again
+refuting $V$ at $x$.
+
+On the entire order omitting $G$, the two readings are
+therefore constant $\top,\bot$. The input $B$ of the
+construction belongs to $\ML$, so its constant instance
+is true by evaluation on one vertex. Hence $B^*$ holds
+everywhere. The premise contains $B^*\to F_1$ and
+$F_1\to F_0$, a contradiction to the root omission of $F_0$.
+
+Exchange the colours by replacing $q$ by $\neg q$ to obtain
+the opposite orientation. This exchange is involutive on
+the language using $q$ only via the regular parameter.
+Conjoining the two tests gives the last assertion, since
+their conclusions agree up to commutation and a conjunction
+of implications with the same conclusion can be written
+with a disjunction of the premises.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{woj} P. Wojtylak, \emph{On a problem of H. Friedman
+and its solution by T. Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{four} \emph{Four substitutions for one dense input and
+one fixed regular parameter}, companion research note,
+\texttt{ml-four-substitutions.tex}.
+\bibitem{directed} \emph{Simultaneous realization on two-terminal
+orders in the Medvedev uniqueness problem}, companion research note,
+\texttt{ml-directed.tex}.
+\bibitem{vertices} \emph{Eight vertices for a two-colour fragment
+of the Medvedev uniqueness problem}, companion research note,
+\texttt{ml-eight-vertices.tex}.
+\bibitem{lift} \emph{Lifting valuations on finite simplices
+and the uniqueness of Medvedev logic}, companion research note,
+\texttt{ml-simplex-lifting.tex}.
+\bibitem{review} \emph{Finite frames and free algebras in
+Friedman's Problem 41}, companion research note,
+\texttt{friedman41-followup-review.tex}.
+\bibitem{iteration} \emph{Iterating a single substitution with
+regular parameters in the Medvedev uniqueness problem},
+companion research note, \texttt{ml-iteration.tex}.
+\end{thebibliography}
+\end{document}

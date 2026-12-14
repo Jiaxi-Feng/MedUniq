@@ -1,0 +1,549 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\test}{\mathcal U}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\ZZ}{\mathcal Z}
+\title{Testing a substitution in an arbitrary context\\ by two copies of each factor}
+\author{Research note}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose a structurally complete intermediate logic with disjunction
+is strictly weaker than Medvedev logic. We construct one Medvedev
+theorem per alphabet testing the behaviour of its unifiers in a
+product with an arbitrary additional cone. Four external terminal
+assignments supplying independent changes on edges suffice.
+Two simultaneous omissions retain the required portions of two
+copies of the additional cone. There is no bound on its size.
+As an application, one fixed four-letter Medvedev theorem and a
+fixed substitution template test theoremhood of an arbitrary
+formula in the candidate logic. Even complete agreement on every
+finite simplex with a simultaneous unifier need not suffice to
+unify that theorem. The strict inclusion is an assumption.
+\end{abstract}
+
+\section{The extension to a context}
+
+Write $M_V$ for the nonempty subsets of a finite nonempty set
+$V$ in reverse inclusion order. We call it a simplex. Let $H$
+be a structurally complete intermediate logic with the disjunction
+property. We use $\mathsf{KP}\subseteq H\subseteq\ML$ \cite{woj},
+where $\ML$ is the logic of the simplices.
+For a tuple $\boldsymbol\alpha$ of $m$ formulas in finitely many
+raw letters let $\lambda(r)$ be the classical output assignment
+on input assignment $r$. We identify an assignment with the mask
+of its true indices. Write $\mathcal E(r,s)$ for the possible
+outputs at the root of a two-vertex simplex with fixed terminal
+inputs $r,s$, varying the root input among the subsets of
+$r\cap s$.
+
+For a set $\mathcal B$ of terminal input masks, consider the
+following condition. There are four masks $s_j$ and indices
+$\ell_j\in[m]$ such that
+\begin{equation}\label{edges}
+\begin{gathered}
+ \lambda(s_1),\ldots,\lambda(s_4)\text{ are distinct and outside }
+                  \lambda[\mathcal B],\\
+ \text{bit $\ell_j$ varies in $\mathcal E(r,s_j)$ for each }
+                   r\in\mathcal B,\quad 1\le j\le4 .
+\end{gathered}
+\end{equation}
+The indices need not be distinct. This is a sufficient hypothesis.
+No optimality of the number four is asserted.
+
+Write $\XX\star\ZZ$ for the product with deletion. Points retain
+one or both coordinates. Successors advance or delete coordinates
+independently, retaining a nonempty result. In a point $(x,z)$
+allow $z$ to be absent, writing $z=-$ in this case. A context
+$\ZZ$ is a closed pointed cone of the prime-filter space of a
+countably generated Heyting algebra validating $H$, with its
+clopen upsets. Finite rooted orders validating $H$ are examples.
+On a product use persistent valuations clopen on each set of
+points with the same retained coordinates. Give finite spaces
+the discrete topology.
+
+\begin{theorem}\label{main}
+Assume $H\ne\ML$. For each $m$ there is a single
+$\test_m\in\ML$ in $m$ letters with the following property.
+Suppose $\test_m(\boldsymbol\alpha)\in H$. Give
+\[
+                 (P\oplus M_V)\star\ZZ
+\]
+any such input valuation, where the nonempty finite rooted order
+$P$ lies strictly below the whole simplex. Let $\mathcal B$
+be the terminal input masks of the product and assume \eqref{edges}.
+For every $x\in P$ and every $z$ including $-$, the output at
+$(x,z)$ equals the output at $(V,z)$.
+\end{theorem}
+
+This differs from putting a lower order below a single simplex.
+Removing a context vertex may still leave the entire lower
+order present. Even the case in which $P,V$ are singletons
+allows arbitrary additional successors on the other factor.
+
+\begin{corollary}\label{uniform}
+Let $\XX,\ZZ$ both be contexts as above, and retain the hypotheses
+on $H,\test_m,\boldsymbol\alpha$ and \eqref{edges} for a valuation
+on $\XX\star\ZZ$. Suppose that for every fixed $z$, including $-$,
+the raw mask at $(t,z)$ is independent of the choice of a maximal
+$t$ in $\XX$. Then the output at $(x,z)$ is independent of $x$
+in $\XX$ for each such $z$.
+\end{corollary}
+
+\section{Products and the test from one column}
+
+We record the product facts used below to cover the case of
+infinite contexts. A clopen upset on a finite Cartesian product
+of the given cones is a finite union of rectangles of clopen
+upsets. Indeed a clopen upset can be separated from its compact
+complement by such rectangles, using order separation in a
+coordinate, then compactness twice. On a deletion product
+the pieces can be taken separately on each retained set. All
+formula values remain clopen. For implication, a forbidden
+difference of two clopens is clopen and a finite union of
+rectangles of clopens. Its downward closure is clopen, by
+the Esakia property in each coordinate and the finitely many
+possible retained sets. The Esakia property on a closed cone
+follows by extending a relative clopen to an ambient one and
+using that the cone is upward closed.
+
+\begin{lemma}\label{product}
+A finite deletion product of the indicated cones validates
+$H$ for the indicated valuations.
+\end{lemma}
+\begin{proof}
+Each algebra is a quotient of a free $H$-algebra on a countable
+alphabet. Its prime-filter space embeds as a closed upset of
+the free space by inverse image. Indeed a prime filter above
+one in the image contains the kernel filter and descends to
+the quotient. A pointed cone accordingly embeds as a cone.
+A clopen upset on a closed subspace extends to a clopen upset
+of the ambient free space by order separation and compactness.
+
+We recall why products of free spaces work. In a larger free
+space mark the coordinates by a finite partition of the Boolean
+assignments on fresh bits, writing $g_i$ for the regular
+guard of colour $i$. Map a point to its least restrictions
+to the available colours. The least restrictions exist by
+$\mathsf{KP}$. The two-colour pasting lemma of \cite{review}
+allows arbitrary prescribed advances of two complementary
+restrictions with those exact new restrictions. Applying the
+lemma to a colour and the union of the rest, recursively, gives
+the bounded surjection to the deletion product of the colour
+cones. Dropping coordinates uses restriction to the union of
+the retained colours. Each colour cone maps boundedly onto a
+free space by forgetting the bits. Lifting extensions follows
+by prime-filter separation along the free inclusion and
+surjectivity by specializing the bits to its colour.
+
+To see definability of the pullback, for a rectangle at a
+retained set $J$ use the guard for $J$ and the conjunction
+of $g_i\to A_i$ for $i\in J$, where $A_i$ defines its
+coordinate upset in the free space. At smaller retained sets
+this gives exactly the projection of the rectangle to those
+coordinates. Such projected points are in the given valuation
+by persistence. Take the disjunction over rectangles and
+retained sets. For a cone of this product extend each coordinate
+upset first as above, using only its restriction in that cone.
+Thus every required valuation is the restriction of a definable
+pullback, and $H$ is valid by substitution and boundedness.
+\end{proof}
+
+We use the formula $K_B(h,C)$ in \cite[equation (4)]{one}
+and its two properties below. Here $B$ is the fixed two-letter
+separator obtained there under $H\ne\ML$.
+\begin{enumerate}
+\item On a simplex $K_B$ holds for every upset $h$ and any
+regular colour $C$ (all retained vertices have colour one).
+This is Proposition 3 of \cite{one} with a singleton column set.
+\item For every nonempty finite rooted $P$ and simplex $M_V$
+there is a model $\mathcal R$ validating $H$ with a bounded
+surjection $f:\mathcal R\to P\oplus M_V$ and a regular colour
+$C$ such that
+\begin{equation}\label{core}
+ h=f^{-1}((P\oplus M_V)\setminus\{\min P\}),\qquad
+               \mathcal R,\min\mathcal R\nf K_B(h,C).
+\end{equation}
+The inverse images of upsets are clopen. This is Lemma 8
+and the map in the proof of Theorem 2 of \cite{one}. The core
+is a product of a prefixed free model and a finite simplex.
+The prefixed model has the original clopen upsets and the
+additional top with the new least point. Equivalently its
+prime-filter space adds an isolated least point to the free
+space. Its validity uses the prefix lemma of \cite{review}.
+Thus $\mathcal R$ can be used among the factors of
+Lemma~\ref{product}.
+\end{enumerate}
+The finite order $P\oplus M_V$ itself has a simplex cover.
+For instance take one vertex per ordinary label of
+$P\setminus\{\min P\}$ and two spare vertices per member
+of $V$. Assign each vertex a label in $V$ so every member
+is represented among the spares. Interpret the deleted
+vertices as missing markers. With no deletions use $\min P$,
+with a nonempty chain of deleted ordinary labels and no
+deleted spares use the largest label in the chain, and
+otherwise use the set of retained $V$-labels. To enter the
+last case one may delete a spare while retaining all labels.
+The remaining checks of boundedness follow by extending a
+chain or by retaining any nonempty subset of labels. Thus this
+finite order also qualifies as a factor.
+
+\section{Two copies of each factor}
+
+For a formula $L$ let $L_D(t_1,\ldots,t_n)$ replace bottom
+by $D$, the letters by $D\lor t_i$ and preserve the binary
+connectives. This evaluates $L$ on the induced order omitting
+$D$, with letter values $t_i$, and is true elsewhere.
+Write $\neg_D a$ for $a\to D$.
+
+Choose four distinct Boolean output masks $c_1,\ldots,c_4$.
+Partition the outputs into these four singleton classes and
+class 0 containing all others. Let $g_J$ be the regular guard
+for membership in the union of classes in $J$, obtained by
+double negation of a Boolean description. Use $g_0$ for class 0.
+Put
+\[
+ D=\bigvee_{j=0}^4 g_{\{0,\ldots,4\}\setminus\{j\}},\qquad
+ L_j=(g_{\{0,j\}}\to p_{\ell_j}),\qquad
+ P_i=g_0\to p_i .
+\]
+A maximal point of the order omitting $D$ in a simplex retains
+one vertex of each class. There $L_j$ reads the bit on the edge
+between classes $0,j$.
+
+Use five distinct words of even parity in four bits, indexed by
+\[
+        R_0^+,\ R_0^-,\ R_1,\ T_0,\ T_1 .
+\]
+For instance use $0000,0011,0101,0110,1001$ in that order.
+Let $R_0$ denote the union of its two signs, and let $\Omega$
+denote all five words. For $U\subseteq\Omega$ write $\chi_U$
+for the relative double negation, with bottom $D$, of the
+disjunction of the complete patterns in $U$ on $L_1,\ldots,L_4$.
+Use $\neg_D$ on negative literals and $D$ for the empty disjunction.
+Then on the order omitting $D$, $\chi_U$ requires all accessible
+maximal points of that order to give words in $U$.
+
+For $a,b\in\{0,1\}$ use the notation
+\[
+ H_{ab}=\chi_{R_a\cup T_b}\to (D\lor P_i),\qquad
+ C=\chi_{\Omega\setminus\{R_0^-\}},
+\]
+identifying single words with singleton sets in subscripts.
+Let
+\[
+ E=D\ \lor\
+   \bigvee_{U\in\{R_0,R_1,T_0,T_1\}}\chi_{\Omega\setminus U}
+                       \ \lor\ H_{10}\ \lor\ H_{11}.
+\]
+Define $\test_m$ as the conjunction over the choices of masks,
+indices $\ell_j$ and index $i$ of
+\begin{equation}\label{test}
+ \chi_\Omega\ \to\
+ \big( ((E\lor H_{00})\leftrightarrow (E\lor H_{01}))\to (K_B)_E(H_{00},C)\big).
+\end{equation}
+We may include also the test of \cite[Theorem 2]{one} in
+$\test_m$, and do so to cover the case $z=-$.
+
+\begin{proposition}\label{valid}
+Every conjunct \eqref{test} is in $\ML$.
+\end{proposition}
+\begin{proof}
+Suppose the two antecedents hold at a team omitting $E$.
+Fix a class-0 vertex. The four bits at maximal points of the
+$D$-omitting order are chosen by independently selecting one
+vertex from each of the other four classes. If one bit could
+vary, holding the other three choices fixed would change
+parity. Hence the word is determined by the class-0 vertex
+alone. Thus $\chi_U$ says precisely that all retained class-0
+vertices have words in $U$. The four groups $R_0,R_1,T_0,T_1$
+are nonempty. Denote their current nonempty subsets by
+$X_0,X_1,Y_0,Y_1$.
+
+At any successor omitting $E$, $H_{ab}$ reads $p_i$ on
+$X_a\cup Y_b$. Indeed these two parts can be kept with all
+four external classes while dropping all other class-0 vertices,
+and $P_i$ reads the class-0 part. Every successor testing the
+implication has at most those two parts in class 0. The disjunct $D$ protects the consequent
+when an external class or the entire class-0 part is lost.
+
+With these readings, the order omitting $E$ in the present
+cone is a Cartesian product of the simplex on $R_0$, the
+four external simplices and a nonempty order of triples
+$(X_1,Y_0,Y_1)$ on which both $p_i(X_1\cup Y_0)$ and
+$p_i(X_1\cup Y_1)$ fail. In particular it projects boundedly
+onto the first simplex.
+
+For fixed $X_0$, $H_{00}$ is independent of the triple.
+Indeed replace $X_1$ by its full original set and $Y_1$ by
+its full original set, keeping $Y_0$. The two failures
+persist, the first by enlargement and the second by the
+initial failure. On this triple $H_{00}=H_{01}$ by the
+second antecedent. The left side is unchanged and the right
+side now uses only $X_0$ and the full original $Y_1$.
+It makes no difference that this comparison point may precede
+the triple under discussion, since both lie above the initial
+team. Also $C$ reads the regular positive colour of $X_0$.
+Hence $(K_B)_E$ holds by the first property of $K_B$ and
+bounded projection.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The case $z=-$ follows from \cite[Theorem 2]{one} using one
+partner. Suppose an output bit $i$ is true at $(V,z)$ and
+false at $(x,z)$ with both coordinates present. Extend the
+latter point to a maximal mixed omission of this bit. Such a
+point exists because the set of mixed omissions above it
+is compact with closed order. A chain has an upper bound
+in the set by the finite intersection property. Its first
+coordinate is still in $P$ by persistence from $(V,z)$.
+Restrict both factors to the new cones, naming their roots
+$r_0,z_0$. We thus have for mixed points
+\begin{equation}\label{only}
+       (x',z')\nf\alpha_i\quad\Longleftrightarrow\quad
+                         (x',z')=(r_0,z_0).
+\end{equation}
+Restriction only removes terminal masks.
+
+Take the deletion product of four factors
+\[
+ \mathcal R_0=\mathcal R,\qquad
+ \mathcal R_1=P\oplus M_V,\qquad
+ \mathcal Z_0=\ZZ,\qquad \mathcal Z_1=\ZZ
+\]
+and four extra singleton factors. Here $\mathcal R_0$ uses
+\eqref{core} for the restricted $P$ and the other three
+factors use the restricted orders. The first four factors
+form class 0. Assign the original raw valuation on each
+pair $\mathcal R_a\star\mathcal Z_b$, pulling back through
+$f$ on $\mathcal R_0$. These assignments agree on overlaps
+since each pure factor has the same assigned values whichever
+pair is used. Use the empty raw mask on other combinations
+of the class-0 factors. This is persistent. Each pair is a
+cone closed under successors, so its formula readings are
+exactly the prescribed ones.
+
+Give extra singleton $j$ the mask $s_j$ and take
+$c_j=\lambda(s_j)$. Give the first factor its two words
+according to the regular colour of \eqref{core} and every
+other class-0 factor its designated single word. For each
+class-0 terminal input $r$, each $j$ and each sign choose a
+compatible edge input mask realizing that sign of $\ell_j$
+by \eqref{edges}. At a mixed point consisting of a single
+class-0 factor and one extra singleton $j$, if the retained
+point of the factor has uniform terminal input $r$ and uniform
+terminal word, intersect its actual input with the chosen
+edge mask for $r,j$ and the $j$th sign of that word. Otherwise
+use the empty mask. Use the empty mask on every remaining
+combination involving an extra singleton. Uniformity is
+persistent and clopen, tested by regular guards. These
+choices give a clopen persistent valuation, so
+Lemma~\ref{product} applies.
+
+The order omitting $D$ retains all four extra singletons
+and a nonempty class-0 part. At its maximal points every
+word is the one prescribed, by the edge readings. Hence
+$\chi_\Omega$ holds and the group tests are exact. In the
+order retaining all groups the four $H_{ab}$ are the
+readings of $\alpha_i$ in the respective pairs, by keeping
+precisely those two class-0 factors when testing the relative
+implication. By \eqref{only} absence of $H_{10},H_{11}$
+requires exactly that $\mathcal R_1,\mathcal Z_0,\mathcal Z_1$
+are at their roots. Thus the induced order omitting $E$
+is a copy of $\mathcal R_0$. On it $H_{00},H_{01}$ both
+read $h$ and $C$ has the given colour.
+
+The equivalence in \eqref{test} therefore holds throughout,
+since both sides hold also at $E$. Now \eqref{core}
+refutes the consequent at the root. This contradicts
+$\test_m(\boldsymbol\alpha)\in H$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{uniform}]
+Record at each $x$ the truths of the raw letters and all
+subformulas of the outputs at $(x,z)$ for every $z$, including
+$-$. There are finitely many records. Indeed each mixed formula
+value is clopen, hence a finite union of rectangles. Order the
+records by inclusion of truths. The resulting finite order has
+a least record and a greatest record. To see the latter, all
+maximal $t$ have the same record since the valued cones of
+$(t,z)$ are isomorphic by the terminal hypothesis, and every
+$x$ has such an extension.
+
+Keep the context and use the recorded raw masks on its product
+with the finite order. This is persistent by inclusion and
+by the original persistence for changes in the context. The
+records give the correct formula values. For an implication
+true in a record at $z$, it remains in any larger record
+at the same $z$ and at each accessible context restriction.
+There it respects modus ponens. If the first coordinate is
+dropped, the test is unchanged from the original product.
+For a failure, an original witness still supplies its records.
+This proves the assertion by induction. The finite order is
+either a singleton or of the form $P\oplus M_{\{v\}}$ and
+the terminal masks are unchanged. Apply Theorem~\ref{main}.
+\end{proof}
+
+\section{An exact test of theoremhood in four letters}
+
+We use the uniform translation in \cite[sections on two terminal
+types and a dense proposition, and on a single unary conclusion]{review}.
+To every formula $A$ it assigns effectively a formula
+\[
+                 A^\dagger(q,r)=\neg\neg q\to L_A(q,r)
+\]
+such that $A\in H$ iff $A^\dagger\in H$, and likewise in
+$\ML$. Only this initial translation uses a variable alphabet.
+One can instead start directly with any formula of the displayed
+form, using it as $A^\dagger$.
+
+Use four letters $p,d,q,r$ in that order. Write $g_b$ for the
+regular guard of an individual four-bit mask $b$. Put
+\begin{align*}
+ G&=\bigvee_b g_b, & j(X)&=(X\to G)\to G,\\
+ \sigma x &= \neg\neg x\land j(x) &&(x=p,d,q,r),\\
+ N_A&=(g_{1100}\to d)\lor(\neg d\to A^\dagger),\\
+ \sigma_A p&=\sigma p\land N_A,\qquad&
+ \sigma_A x&=\sigma x &&(x=d,q,r).
+\end{align*}
+All other letters are fixed. We use $\sigma_\top=\sigma$
+up to equivalence.
+
+\begin{theorem}\label{encode}
+If $H\ne\ML$, the fixed theorem $\test_4$ of Theorem~\ref{main}
+satisfies for every formula $A$
+\begin{equation}\label{iff}
+             \sigma_A\test_4\in H\quad\Longleftrightarrow\quad A\in H .
+\end{equation}
+Moreover the following properties of the template hold whether
+or not inclusion is strict.
+\begin{enumerate}
+\item $\sigma$ simultaneously unifies in $H$ all four-letter
+Medvedev theorems. Every $\sigma_A$ agrees with $\sigma$ on
+every two-vertex valuation, and on every cone where all terminal
+masks agree.
+\item Every composition of two substitutions from this family
+is $\sigma$ modulo $H$.
+\item The substitutions $\sigma_A$ and $\sigma$ agree on every
+valuation on every simplex iff $A\in\ML$. They agree modulo
+$H$ iff $A\in H$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Recall the right formulas, built from constants by meets,
+joins and implications with arbitrary antecedent and right
+consequent. Every right formula in $\ML$ belongs to $H$.
+For joins use the disjunction property of $\ML$, obtained
+by placing separate refutations on disjoint faces. For an
+implication $U\to R$ missing from $H$, structural completeness
+gives a substitution proving $U$ but leaving $R$ unproved.
+The right construction of $R$ survives substitution, so
+induction gives an instance outside $\ML$, excluding the
+original implication from $\ML$. The other steps are immediate.
+Since all four images under $\sigma$ are right, this proves
+simultaneous unification.
+
+On a cone with uniform terminal mask, if it is $1100$ then
+$\neg d$ is impossible, and otherwise $g_{1100}$ is impossible.
+Thus $N_A$ holds. On an edge with distinct endpoints the
+guard $g_{1100}$ can hold only at a terminal, where it implies
+$d$. Again $N_A$ holds. Every substitution in the family
+fixes all Boolean masks. At an edge with distinct endpoints
+$G$ holds only at terminals, so $j(x)$ at the edge reads
+exactly $x$, and the first factor $\neg\neg x$ does not
+remove any true bit. All such edge valuations are fixed.
+
+The guards, including $G$, are unchanged up to intuitionistic
+equivalence, by equality on Boolean assignments and double
+negation. Also $j(N_A)\in H$. It is right and holds on
+simplices since any team omitting $G$ contains an edge of
+distinct terminal masks on which $N_A$ holds and $G$ fails.
+The relative double negation $j$ preserves binary meets and
+is idempotent by intuitionistic logic. Thus
+\[
+ \sigma_B(\sigma x)\ \equiv_H\
+             \neg\neg x\land j(\neg\neg x)\land j(x)
+                   \ \equiv_H\ \sigma x .
+\]
+Here the possible extra factor $j(N_B)$ for $p$ was removed.
+Under $g_{1100}$, $\sigma_Bd$ holds since $G$ and $\neg\neg d$
+hold. Thus $\sigma_B N_A$ is provable regardless of $A,B$,
+establishing the composition assertion.
+
+If $A\in H$ then $N_A\in H$ and \eqref{iff} follows in this
+direction. Similarly $A\in\ML$ gives agreement on all simplices.
+For the converse choose, when $A\notin H$, a canonical cone
+$\ZZ$ where $\neg\neg q$ holds and $L_A$ fails at its root
+$z_0$. Thus $A^\dagger$ fails there. Use
+\[
+                    \{x_0<t\}\star\ZZ
+\]
+with $p$ true throughout. On the left let $d$ hold only at
+$t$, with $q,r$ false. Keep $q,r$ on the right and make $d$
+false there. Make $d,q,r$ false at mixed points. This is an
+allowed valuation by Lemma~\ref{product}. The guard $g_{1100}$
+holds on the left and fails everywhere else. At $(t,z_0)$
+its implication to $d$ is true. At $(x_0,z_0)$ it fails by
+$x_0$ and the other disjunct of $N_A$ fails by $z_0$.
+Thus $\sigma_Ap$ changes from false to true, whereas $\sigma p$
+is true throughout. This establishes failure of agreement
+modulo $H$. If $A\notin\ML$, the same argument with a refuting
+simplex cone on the right gives failure of agreement on a simplex.
+Indeed the two-point chain is a bounded image of a simplex
+and the product of the two simplex covers is a simplex cover.
+
+Finally the only possible terminal inputs in this construction
+are $1100,1010,1011$, since the right side forces $\neg\neg q$.
+There are at least four other masks with first bit one.
+Use four of them as the $s_j$ and take every $\ell_j$ to be
+the index of $p$. All these edges have distinct endpoints and
+are fixed, verifying \eqref{edges}. If $\sigma_A\test_4\in H$,
+Theorem~\ref{main} applied to the two-point chain would forbid
+the change just observed. This gives the other implication
+of \eqref{iff}.
+\end{proof}
+
+\begin{corollary}\label{all}
+Under strict inclusion there are two endomorphisms of the
+four-letter language with identical action on every valued
+simplex of every finite size, one simultaneously unifying all
+four-letter Medvedev theorems in $H$, the other failing to unify
+$\test_4$ in $H$. Both compositions, in either order, give the
+first endomorphism modulo $H$.
+\end{corollary}
+\begin{proof}
+Take any $A\in\ML\setminus H$ in Theorem~\ref{encode}.
+\end{proof}
+
+The comparison here is between two substitutions into the same
+fixed theorem. In particular, checking the complete action on the
+finite semantics of $\ML$ would leave a gap in an argument for
+$H$-unification under strict inclusion. The construction neither
+provides a strict example nor proves that such an example is
+impossible.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{woj} P. Wojtylak, \emph{On a problem of H. Friedman
+and its solution by T. Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{review} \emph{Finite frames and free algebras in
+Friedman's Problem 41}, \texttt{friedman41-followup-review.tex}.
+\bibitem{one} \emph{One varying edge and an entire Boolean class
+in Medvedev unification}, \texttt{ml-one-column.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1037 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\nr}{\neg_R}
+\newcommand{\Real}{\operatorname{Real}}
+\newcommand{\Up}{\operatorname{Up}}
+\title{Five points and the unification of Medvedev theorems}
+\author{Research note}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a five-point test for equality of a structurally complete
+intermediate logic with disjunction and Medvedev logic. It asks for
+one unifier attaining a specified pair of elements of a twelve-element
+Heyting algebra. The size in points is optimal among finite frames
+validating Medvedev logic. In the event of strict inclusion, one
+theorem in each finite alphabet has as its attainable tuples
+exactly those that do not generate this algebra. The proof first
+reduces the problem to a dense letter which is true on one pure
+side and whose mixed value is determined by the other pure side
+and the signs of the mixed edges. Equivalently, among the 25
+valuations of a two-vertex simplex, it suffices for a two-letter
+unifier to attain 22. A single substitution always attains 21
+for every binary Medvedev theorem. Whether the extra value can
+always be attained remains open here.
+\end{abstract}
+
+\section{A small simultaneous test}
+
+Write $\ML$ for the logic of all $M_V$, the nonempty subsets
+of a finite nonempty set $V$, ordered by reverse inclusion. We
+call $M_V$ a simplex, elements of $V$ vertices, and elements of
+$M_V$ teams. Let $H$ be a structurally complete intermediate logic
+with the disjunction property. We use $\mathsf{KP}\subseteq
+H\subseteq\ML$ \cite{woj}.
+
+For a frame $P$, say that a tuple $\mathbf a$ of upsets is
+\emph{attained} for a formula $F(\mathbf p)$ if some substitution
+$\sigma$ has $\sigma F\in H$ and some valuation of its input
+letters on $P$ gives $\sigma\mathbf p$ exactly the values
+$\mathbf a$. All inputs must use the same valuation. We allow
+arbitrary finite input alphabets. Call the set of such tuples
+$\Real_H(F,P)$. These tests concern unifiers of $F$ in $H$.
+Ordinary validity of $F$ on $P$ is a different question.
+
+Consider the order $P_5$ with maximal points $a,b$ and three
+further points $z,k,f$. The only strict comparisons are
+\[
+             z<b,\qquad k<a,b,\qquad f<a,b .
+\]
+It validates $\ML$ since each point cone is a bounded image of
+a simplex of at most two vertices. A bounded map takes each
+upper cone onto the upper cone of its image. Let
+\[
+      K=\Up(P_5),\qquad p_0=\{a,b,k\},\qquad q_0=\{a\}.
+\]
+There are $1,1,2,8$ choices of an upset according as its
+maximal points are neither, $a$ alone, $b$ alone, or both.
+Thus $|K|=12$. The elements $p_0,q_0$ generate $K$ even
+if $q_0$ is used only through its double negation $C$.
+Indeed principal upsets of $a,b,z,k,f$ are given respectively by
+\[
+ C,\quad \neg C\land p,\quad\neg C,\quad p,\quad
+             (\neg C\to p)\land\big(p\to(C\lor\neg C)\big).
+\]
+They generate all upsets by joins.
+
+\begin{theorem}\label{main}
+The following assertions are equivalent.
+\begin{enumerate}
+\item $H=\ML$.
+\item For every binary $F\in\ML$, $(p_0,q_0)\in\Real_H(F,P_5)$.
+\item For every such $F$ there are terms $s(p,q),t(p,q)$ with
+\[
+     F(s,t)\in H,\qquad s^K(p_0,q_0)=p_0,\qquad
+                                   t^K(p_0,q_0)=q_0 .
+\]
+\end{enumerate}
+If $P$ is any finite frame validating $\ML$ with at most four
+points, every tuple on $P$ is attained simultaneously for
+\emph{all} Medvedev theorems in its alphabet, without assuming
+$H=\ML$.
+\end{theorem}
+
+The last assertion means that, for a given tuple, a single
+substitution works for all these theorems. We prove it in
+Section~\ref{small}. This minimality statement concerns the
+number of points of the testing frame. We do not claim a
+minimum number of elements among all finite algebras. The
+earlier eight-point test \cite{eight} treated a more restrictive
+family of outer formulas. Here the change of family matters.
+
+\section{One pure value and regularity on the mixed part}
+
+Define
+\[
+ \begin{aligned}
+ C&=\neg\neg q,&I&=\neg q,&e&=C\lor I,&d&=I\to p,\\
+ n&=p\to e,&l&=n\to e,&j&=l\to(e\lor p),&
+ R&=e\lor d .
+ \end{aligned}
+\]
+Use the fixed assumption
+\begin{equation}\label{gamma}
+           \Gamma=\neg\neg p\land(C\to p)\land((d\land l)\to p).
+\end{equation}
+A point is pure if it forces $e$, and mixed otherwise.
+The formula $p\to(d\land l)$ is intuitionistically valid.
+On a simplex, $\Gamma$ says that $p$ is dense, holds on
+the whole $C$-side, and at a mixed point holds exactly
+when its pure $I$-part forces $p$ and every mixed edge forces
+$p$. Here a mixed edge has one vertex of each colour. Call
+its sign positive when it forces $p$.
+
+\begin{theorem}\label{reduction}
+Equality $H=\ML$ is equivalent to agreement on the formulas
+\[
+                      \Gamma\to L(p,C)
+\]
+with arbitrary $L$. Equivalently it suffices to have agreement
+on all $L(s,C)$ for the single term
+\[
+                 s=\big(I\to(\neg\neg p\to p)\big)\land l .
+\]
+\end{theorem}
+
+For the last assertion, $s$ is dense since its two factors
+are dense, and $C\to s$ holds. The $I$-restriction of $s$
+is that of $\neg\neg p\to p$, so $I\to s$ implies the first
+factor. Also $s\to l$ implies $((s\to e)\to e)\to l$
+by relative double negation. Thus $\Gamma(s,C)$ holds
+intuitionistically. Under $\Gamma$ the given term equals $p$.
+These facts prove the asserted equivalence by substitution.
+
+\subsection*{The condition used for alignment}
+
+We use the condition of \cite[Lemma 2]{side} but change the
+second witness. Put
+\[
+ \begin{aligned}
+ W&=(d\land j)\to(e\lor p\lor n),& \nr D&=D\to R,\\
+ A_1&=\nr n\land W,& A_2&=\nr n\land\nr W,\\
+ \Phi&=\big((A_1\to R)\lor(A_2\to R)\big)\to(R\lor n\lor\nr n),\\
+ F&=(n\to R)\lor(l\to R).
+ \end{aligned}
+\]
+The formula $n$ excludes positive edges, $l$ excludes
+negative edges. At points omitting $R$ the condition $\Phi$
+requires that whenever $n$ is false but accessible within
+this order, both incompatible alternatives $A_1,A_2$ must
+also occur within it.
+
+For a formula $D(h,w)$ write $D^\circ$ for its evaluation
+with letters $e\lor d,e\lor n$ and bottom $e$, preserving
+the three binary connectives. Thus it evaluates $D(d,n)$
+on the mixed part and is true off that part. Put
+\begin{equation}\label{lambda}
+      L_D=\big(\Gamma\land\Phi\land(D^\circ\to F)\big)\to F.
+\end{equation}
+This is of the required form by currying, using $\neg C$
+for $I$.
+
+\begin{lemma}\label{finite}
+If $D(h,\neg\neg w)\in\ML$ then $L_D\in\ML$.
+\end{lemma}
+\begin{proof}
+In a refutation let $X$ be a minimal pure $I$-omission of
+$p$ obtained from a witness to failure of $n\to R$. All its
+edges to some $C$-vertex are negative. They are negative to
+every $C$-vertex. Indeed if two such vertices disagree on
+$n$ with $X$, combine both with $X$. The only successors
+omitting $R$ are that team and the two teams retaining just
+one of those vertices, by minimality of $X$. The first and
+the one satisfying $n$ cannot force $\nr n$. This leaves
+only one point for the two incompatible witnesses required
+by $\Phi$.
+
+Now take an $I$-team $Y$ omitting $p$ and a $C$-vertex $c$
+with all edges from $Y$ to $c$ positive, using failure of
+$l\to R$. On the union of $X,Y,\{c\}$ both failures survive.
+The mixed order there is just $M_{X\cup Y}$ with $c$ retained.
+On it $d$ is an ordinary persistent value and $n$ is a
+regular parameter, true on teams consisting entirely of
+vertices negative against $c$. Thus $D^\circ$ holds by
+the hypothesis, a contradiction.
+\end{proof}
+
+\subsection*{An inner formula with the required witnesses}
+
+The next construction is the three-column translation of
+\cite[equation (33)]{review} with additional rows.
+We give details to check the extra condition $\Phi$.
+Suppose $H\ne\ML$. By the comparable-letter reduction in
+\cite{review}, choose
+\[
+             B=(\neg\neg u\land(v\to u))\to B_0(u,v)
+                                      \quad\text{in }\ML\setminus H .
+\]
+As in \cite[Section 4]{side}, take a model $Y$ with root
+$y_0$ omitting $u,v,B$, with $u$ dense and $v\le u$.
+It is obtained by structural completeness in the free
+canonical model followed by adding a new least point.
+We use its algebra of formula upsets with the new coatom.
+This validates $H$, as do its products with finite simplices
+for persistent valuations with slices in that algebra, by
+the prefix and product lemmas of \cite{review}. A product
+$\star$ allows either coordinate to be deleted and each
+retained coordinate to be advanced independently, retaining
+at least one. Every point of $Y$ reaches a terminal.
+
+In the inner letters $h,w$, with $w$ regular, abbreviate
+\[
+ \begin{aligned}
+ e_0&=w\lor\neg w,& d_0&=\neg w\to h,&
+ E_0&=\neg w\lor d_0,& F_0&=(w\to h)\lor d_0,\\
+ n_0&=h\to e_0,& l_0&=n_0\to e_0,&
+ j_0&=l_0\to(e_0\lor h),&
+ [T]&=E_0\lor(d_0\to(e_0\lor T)).
+ \end{aligned}
+\]
+Let $B'$ translate $B$ with readings $[j_0\lor l_0],[j_0]$
+and bottom $E_0$. These readings already hold where $E_0$
+holds. Set
+\[
+                 D=(\neg\neg h\land(B'\to F_0))\to F_0 .
+\]
+Then $D(h,\neg\neg w)\in\ML$. In a minimal team forcing
+its premise and omitting $F_0$, both pure parts omit $h$
+only at their full teams. The order omitting $E_0$ retains
+the whole $\neg w$-part and any nonempty subset of the
+$w$-part. It is a simplex. Thus $B'$ holds, a contradiction.
+
+Use the following product, with three new left vertices
+$\delta,m_1,m_2$ and three right vertices:
+\[
+        X=Y\star M_{\{\delta,m_1,m_2\}},\qquad
+                 P=X\star M_{\{1,2,3\}} .
+\]
+Give $w$ the pure left side. Put $h$ true on each pure side
+except at its least point. On mixed points use just the
+following truths, declaring all other mixed values false:
+\[
+\begin{array}{c|c|c}
+\toprule
+\text{left coordinate}&\text{right part}&h\\
+\midrule
+ y\text{ alone in }Y&\{1\},\{2\}&u(y)\\
+ y\text{ alone in }Y&\{1,2\}&v(y)\\
+ \{m_i\},\ i=1,2&\{3\}&1\\
+\bottomrule
+\end{array}
+\]
+This is persistent by $v\le u$. At points with $y$ alone
+and the full right side, the order omitting $E_0$ is the
+corresponding cone in $Y$. There $[j_0\lor l_0]$ reads $u$
+and $[j_0]$ reads $v$. In fact the brackets inspect the
+proper right parts. On $\{1\},\{2\},\{1,2\}$ the test $l_0$
+holds by density and $j_0$ reads $u,u,v$ respectively.
+On $\{3\}$ there is no positive edge. On either of the
+remaining pairs $l_0$ fails and $j_0$ reads $u$ by the
+corresponding singleton. This proves the readings. Therefore
+$B'$ fails above the root and hence at it. As only the root
+omits $F_0$, this gives a refutation of $D$ there.
+
+\subsection*{The outer valuation}
+
+Adjoin one vertex $c$, so the model is $P\star\{c\}$.
+Let $c$ alone have colour $C$. Set $p(c)=1$ and write
+$x$ for a point of $P$. Put
+\[
+                   p(x)=h(x),\qquad
+                p(x,c)=h(x)\land\neg w(x),
+\]
+where the last expression means the conjunction of the
+two forcing values on $P$. This is a permitted persistent
+valuation. At $(x,c)$ the readings of $d,n,l$ are respectively
+$h(x),w(x),\neg w(x)$. For the last two, the edges to $c$
+are negative just at the left terminals of $P$, positive at
+the right ones. Thus $\Gamma$ holds. The mixed order is a
+copy of $P$ and $D^\circ$ fails at the root. Only the root
+omits $F$, since witnessing the two omissions requires the
+entire left and the entire right part respectively. Hence
+$D^\circ\to F$ holds throughout.
+
+To verify $\Phi$, any point omitting $R,n,\nr n$ retains
+$c$, the full left part of $P$ and at least one right vertex
+$i$. A witness for $A_1$ is the triple $\delta,i,c$.
+It omits $R$ because $h(\delta,i)=0$. All its strict mixed
+successors force $d$ and have just one sign. Thus it forces
+$\nr n,W$.
+
+For $A_2$ retain $c,i$ and use on the left
+\[
+              y_0\text{ alone if } i=1,2,\qquad
+                    \{m_1,m_2\}\text{ if } i=3 .
+\]
+In both cases $h$ fails at the indicated pair and all
+terminal pairs above it force $h$. Every successor omitting
+$R$ still retains both inner parts, since either pure
+projection is proper. It therefore omits $n$, and sees a
+triple with left terminal, right vertex $i$ and $c$ where
+$d$ holds and the two edges have opposite signs. This triple
+forces $j$ and omits $e\lor p\lor n$. Consequently every
+such successor omits $W$. This proves $A_2$ and finishes
+the check of $\Phi$. We have refuted $L_D$ in an algebra
+validating $H$. Lemma~\ref{finite} proves Theorem~\ref{reduction}.
+
+\section{Why five points detect this family}
+
+\begin{lemma}\label{rigid}
+Suppose $s,t$ are terms in $p,C$ whose values at $p_0,q_0$
+on $P_5$ are $p_0,q_0$ respectively. Intuitionistically,
+\[
+             \Gamma\vdash(s\leftrightarrow p)
+                       \land(\neg\neg t\leftrightarrow C).
+\]
+\end{lemma}
+\begin{proof}
+The two terminal assignments with $p$ true give the Boolean
+values of $t$ on that part of the Boolean cube. Thus
+$\neg\neg t$ agrees with $C$ under $\neg\neg p$, by
+Glivenko's theorem or the density of the decisions of $p,C$.
+
+Work on any Kripke cone forcing $\Gamma$. The pure $C$-part
+has the constant values at $a$. On the pure $I$-part any
+truth of $p$ has the constant values at $b$, and any omission
+sees both states and only those states including itself, by
+density. This agrees with $z$. Induction on terms gives
+$s=p$ on the pure parts. Hence at any mixed point omitting
+$d$, $s$ also fails, since a pure $I$-successor omits $p$.
+
+At a mixed point forcing $d$ all pure successors force $p$.
+If $p$ holds here, every mixed successor forces $p$ and
+both pure signs are accessible. The term values therefore
+agree with $k$ by induction. If $n$ holds here, every mixed
+successor omits $p$, giving the term values at $f$. In the
+remaining case $p$ fails and $l$ fails by \eqref{gamma}.
+There is a mixed successor forcing $n$, so $s$ fails by
+persistence. This proves the assertion.
+\end{proof}
+
+Suppose $H\ne\ML$ and let $L_D$ be the missing binary theorem
+just constructed. If it had an $H$-unifier attaining $(p_0,q_0)$,
+replace every raw letter by a term in $p,C$ giving its input
+value on $P_5$. This is possible by generation of $K$.
+We obtain terms as in Lemma~\ref{rigid} which still unify
+$L_D$ in $H$. But under $\Gamma$ the instance agrees with
+the original formula, which itself has $\Gamma$ as an outer
+premise. Hence $L_D\in H$, a contradiction. This proves the
+equivalence in Theorem~\ref{main}. Under equality the identity
+suffices.
+
+\section{All tuples on the test frame}
+
+For a tuple of upsets on $P_5$ write $A,B,Z,K_1,K_0$ for
+the sets of letters true at $a,b,z,k,f$. Thus
+\[
+          Z\subseteq B,\qquad K_1,K_0\subseteq A\cap B .
+\]
+A mask will mean a set of letters to be made true at a point.
+The following lemma applies to every candidate $H$.
+
+\begin{lemma}\label{proper}
+A tuple generates the algebra $K$ exactly when
+\begin{equation}\label{gen}
+                A\ne B,\qquad Z\ne B,\qquad K_1\ne K_0 .
+\end{equation}
+Whenever one equality holds, a single substitution attaining
+the tuple unifies every Medvedev theorem in the tuple's
+alphabet in $H$.
+\end{lemma}
+\begin{proof}
+If $A=B$, both terminal points agree on all terms. If $Z=B$,
+the two points on that chain agree. If $K_1=K_0$, the two
+fork roots agree. These are obstructions to generation.
+Conversely choose a letter or its negation $q$ separating
+$a$ from $b$, true at $a$, and a letter $x$ true at $b$
+but false at $z$. Choose $y$ distinguishing $k,f$, exchanging
+these two point names if necessary so that $y$ holds at $k$.
+Set
+\begin{equation}\label{terms}
+ C_q=\neg\neg q,\qquad
+              s=(\neg q\to x)\land(C_q\lor\neg q\lor y).
+\end{equation}
+Then $s,C_q$ have the two generating values. Interchanging
+$k,f$ is an automorphism and does not affect generation.
+
+We describe the simultaneous substitutions. In each construction
+the desired masks are applied letter by letter. For a cone in
+the free canonical model it suffices to reproduce each finite
+list of truths by a simplex at its full team. The truth lemma
+then proves the substituted Medvedev theorems in $H$.
+
+\smallskip\noindent
+\emph{Equal terminal masks.}
+Use $\bot$ outside the common mask and $\neg\neg x_i\to x_i$
+inside it, with separate raw letters $x_i$. This attains
+the tuple by using its original values as input. Any finite
+list of observations of these outputs, closed under subformulas
+and including the outputs as atoms, can be filtered by their
+truth sets ordered by inclusion. Implication is preserved
+since a counterexample has a recorded witness, and any recorded
+truth persists to larger records. The finite quotient has a
+least point and a greatest point. Indeed the conjunction of
+the dense outputs is dense. Where it holds all atomic values
+are constant from then on, so these points have a common
+record above every record.
+
+Recall that a finite rooted order with a greatest point is
+a bounded image of a simplex. In the nontrivial case use one
+vertex per nonextremal point and two extra vertices. Send
+a team to the least point if nothing is omitted. If its
+omissions form a nonempty chain of nonextremal labels use
+their greatest member, and otherwise use the greatest point
+of the order. One may append any larger nonextremal label or
+omit an extra vertex to reach the top. This proves the claim.
+The argument works also for any tuple on any finite order
+having the same valuation on all maximal points.
+
+\smallskip\noindent
+\emph{No change on the pure chain, $Z=B$.}
+Use a fresh regular colour $C$ and its complement $I$ as
+in Section 2, and a new letter $h$. On pure points give the
+respective masks $A,B$. On mixed points use $K_1$ if
+$(h\to e)\to e$ holds, $K_0$ if $h\to e$ holds and
+$K_1\cap K_0$ otherwise. These are terms. For each output
+take the disjunction of the pure guards for its pure truths,
+the two relative tests for their indicated truths and $\top$
+if in both mixed masks. The two tests hold on the pure parts,
+where adding either is safe since $K_i\subseteq A\cap B$.
+Use $C=\{a\}$ on $P_5$ and $h$ true at $k$ and above it,
+false at $f$. This attains the tuple. At a mixed point with
+neither relative test, both test states are accessible, by
+the definitions. All mixed points see both pure signs.
+These state lists are reproduced by a simplex with one vertex
+of one colour and two of the other, putting the two different
+masks on its two mixed edges and the intersection at the
+full team. Its faces give the remaining states.
+
+\smallskip\noindent
+\emph{Equal mixed masks, $K_1=K_0$.}
+Use a fresh regular colour $C$ and $I$, a dense input
+$h=\neg\neg x\to x$, and $d_h=I\to h$. Give pure $C$ the
+mask $A$, pure $I$ the mask $Z$ enlarged to $B$ when $h$
+holds, and mixed points the empty mask enlarged to $K_1$
+when $d_h$ holds. For example the output for letter $i$ is
+the join of $C$ if $i\in A$, $I$ if $i\in Z$, $I\land h$
+if $i\in B$, and $d_h$ if $i\in K_1$. This attains the
+tuple by making $x$ true at the terminals and false at $z$.
+At a mixed point the possible pure states are determined
+by $d_h$. When it fails there are both $I$-states by density.
+A mixed point with $d_h$ false can also reach a mixed point
+with $d_h$ true. Indeed advance the least $I$-restriction
+to a truth of $h$ and paste with the $C$-restriction by
+\cite[Section 2]{vertices}. These are exactly the state lists
+of a simplex with one $C$-vertex and two $I$-vertices,
+with $h$ false on the whole pure $I$-pair and true on the
+two vertices. This verifies all observations.
+\end{proof}
+
+\begin{theorem}\label{all}
+If $H\ne\ML$, for every $m\ge1$ there is a single
+$F_m\in\ML$ in $m$ letters such that
+\[
+ \Real_H(F_m,P_5)
+   =\bigcap_{F\in\ML\text{ in }m\text{ letters}}\Real_H(F,P_5)
+   =\{\mathbf a\in K^m:\langle\mathbf a\rangle\ne K\}.
+\]
+At most $2m^3$ substitution instances of the same binary
+theorem suffice in the conjunction $F_m$.
+\end{theorem}
+\begin{proof}
+Use $L_D$ from Section 2. Take the conjunction of $L_D(s,C_q)$
+for the choices in \eqref{terms}, with $q$ either a letter
+or its negation and $x,y$ any letters. If an attained tuple
+generates, one conjunct gives an $H$-unifier of $L_D$ with
+the prescribed pair on $P_5$, up to the automorphism
+interchanging $k,f$. Section 3 excludes this. The remaining
+tuples are handled by Lemma~\ref{proper}.
+\end{proof}
+
+By inclusion and exclusion the number of generating tuples is
+\[
+          12^m-9^m-7^m-8^m+3\cdot 5^m-3^m .
+\]
+Indeed the three equalities complementary to \eqref{gen}
+allow $9,7,8$ choices per letter, any pair allows $5$
+and all three allow $3$. In particular a single binary
+theorem would attain exactly $128$ of the $144$ ordered pairs.
+
+\section{Why four points cannot give this test}\label{small}
+
+We first explain how to combine disjoint components. Suppose
+two valuations are attained in the simultaneous sense by
+substitutions $\sigma_0,\sigma_1$. Rename inputs to be
+disjoint and use fresh complementary regular guards $g_0,g_1$.
+Use for each output letter $x$ the formula
+\[
+          (g_0\land\sigma_0 x)\lor(g_1\land\sigma_1 x).
+\]
+On the disjoint union let each component satisfy its own
+guard. We verify simultaneous unification. In the canonical
+model a point seeing both colours maps to its two least
+restrictions. Above it this map, deleting absent colours,
+is a bounded surjection onto the product with deletion of
+the two restricted cones by the pasting lemma
+\cite[Section 2]{vertices}. The outputs are pulled back
+from their old pure values and the empty mask on pairs.
+
+Each factor has a simplex match at its root for any desired
+finite implication depth in the output letters. Indeed all
+Medvedev theorems hold under the corresponding substitution
+throughout the free model. There are finitely many formulas
+up to equivalence at bounded depth on a finite alphabet,
+by finite distributive lattice closure between implication
+steps. If no match existed, the implication from all true
+representatives to the disjunction of all false representatives
+would be a Medvedev theorem false there. The same depth of
+agreement is preserved on taking the product with the empty
+mixed mask. At positive depth equality of types gives equality
+of the sets of accessible types one depth lower, by the
+same implications testing their absence. Independent advances
+and deletions give the product assertion by induction.
+The product of the two simplices is a simplex. Thus the
+combined substitution unifies all Medvedev theorems in $H$.
+Repeat this for finitely many components.
+
+We may now suppose that the graph of comparabilities of
+the nonempty frame is connected. With one maximal point use
+the equal-terminal argument of Lemma~\ref{proper}. Three or
+more maximal points in a connected frame of at most four points
+would require a root under three incomparable terminals. This
+fails the Kreisel--Putnam law. Make a letter $r$ true only at
+the third terminal, and $s,t$ true only at the first and
+second respectively. Then $\neg r\to(s\lor t)$ holds at the
+root and $(\neg r\to s)\lor(\neg r\to t)$ fails. Such a
+frame cannot validate $\ML$.
+
+There remain two maximal points. Call a nonmaximal point mixed
+if it sees both. There is at least one mixed point by
+connectedness. If there is also a nonmaximal pure point $z$,
+the sole mixed point cannot see $z$. Indeed, for a colour
+separating the terminals, the formula
+\[
+           \neg\neg h\to\big(((e\to h)\to e)\to e\big)
+\]
+is in $\ML$. Every mixed team can reach a mixed edge where
+$e\to h$ holds under density. With $h$ true just at the
+terminals, a sole mixed point seeing $z$ would refute this
+formula. Consequently this case is obtained by identifying
+$k,f$ on $P_5$. Use the equal mixed masks construction in
+Lemma~\ref{proper}, with the same input $x$ and colour on
+the given frame.
+
+If all pure points are terminal and the mixed points are
+incomparable, the no-change construction of that lemma
+applies, using a repeated mask if there is only one mixed
+point. The remaining case consists of two comparable mixed
+points with masks $K_0\subseteq K_1\subseteq A\cap B$.
+On the mixed part use the dense relative test
+\[
+                  h^*=\big((h\to e)\to e\big)\to(h\lor e).
+\]
+Use mask $K_0$ on all mixed points enlarged to $K_1$ where
+$h^*$ holds, and the prescribed masks $A,B$ on the two
+pure parts. These are terms as in Lemma~\ref{proper}.
+To attain the tuple, give $h$ the upper mixed point and
+its successors. In an arbitrary model every mixed omission
+of $h^*$ reaches a mixed truth of $h^*$ by intuitionistic
+density relative to $e$. Thus the mixed states have exactly
+the successor lists of this two-point chain, with both pure
+signs accessible. A simplex on three vertices of two colours
+realizes the lists, with its two mixed edges in the higher
+state and its full team in the lower state. This completes
+the proof of Theorem~\ref{main}.
+
+\section{Arbitrarily many points on two levels}
+
+Call a finite order shallow if every chain has at most two
+points. An upset carrying an induced copy of $P_5$ will be
+called a copy closed under successors. Such a copy has a
+terminal $b$ with a predecessor seeing only $b$ and two
+incomparable predecessors seeing precisely $a,b$ for the
+same second terminal $a$. We no longer bound the number of
+terminals or the number of points below them.
+
+\begin{theorem}\label{shallow}
+Let $P$ be a nonempty finite shallow frame validating $\ML$.
+\begin{enumerate}
+\item If $P$ has no copy of $P_5$ closed under successors,
+every tuple of upsets of $P$ is attained by a single
+substitution unifying all Medvedev theorems in its alphabet.
+\item If $P$ has such a copy, extend $p_0,q_0$ by false
+outside it. Attainment of this fixed pair on $P$ for every
+binary Medvedev theorem is equivalent to $H=\ML$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The second claim follows by restriction to the copy and
+Theorem~\ref{main}. For the first, every nonterminal sees
+one or two terminals. Indeed three or more would give a
+failure of $\mathsf{KP}$ as in Section~\ref{small}, putting
+$r$ true at every terminal except the two selected ones.
+
+Label the terminals individually by a finite set $S$. Put
+$i$ in $D$ if some nonterminal sees just terminal $i$, and
+write $B=S\setminus D$. The absence of a copy means that
+between any $i\in D$ and any distinct $j\in S$ there is
+at most one point with exactly those two terminals.
+
+Use fresh Boolean bits as a surjective coding of the labels,
+and let $g_U$ be the double negation of the test for labels
+in $U\subseteq S$. Write $g_i$ for $g_{\{i\}}$. On $P$ give
+the terminals their indicated labels. A guard holds exactly
+when all available labels belong to its index set. All
+expressions below are terms in the fresh bits and auxiliary
+letters, with the desired tuple denoted by $p_1,\ldots,p_m$.
+
+First construct right formulas on the $B$-part. A right formula
+is built from constants by joins, meets, and implications with
+arbitrary antecedent and right consequent. These formulas have
+the same theoremhood in $H$ and $\ML$. Indeed the implication
+step follows by structural completeness, since a substitution
+making the antecedent a theorem preserves the right construction
+of the consequent. For the join step use the disjunction
+property of $\ML$, obtained by placing two refutations on
+disjoint faces. All regular guards are right. A tuple of
+right formulas therefore simultaneously unifies all Medvedev
+theorems, since arbitrary formulas evaluated on right inputs
+are right.
+
+For each output use a right term $b_j$ with the desired value
+on the part above $g_B$. Include first the disjunction of
+the singleton guards in $B$ where the output is true. Add
+\[
+  g_{U_j}\land\big((h_j\to e_S)\to e_S\big),\qquad
+  e_S=\bigvee_{i\in S}g_i,\qquad
+  U_j=\{i\in B:p_j\text{ holds at terminal }i\}.
+\]
+Here $h_j$ is a fresh letter. On $P$ assign it the target
+upset for $p_j$. At any point with two distinct terminal
+labels this relative double negation reads the bit of $h_j$
+there, since every strict successor satisfies $e_S$.
+This proves the required values, even for many points seeing
+the same pair.
+
+For $i\in D$ and output $j$ use a term $a_{ij}$ equal to
+$\bot$ if terminal $i$ omits $p_j$, and otherwise a fresh
+dense term $\neg\neg x_{ij}\to x_{ij}$. Give $x_{ij}$ the
+target value for $p_j$. On $P$ this realizes the required
+values wherever $g_i$ holds. For every $j$ form $L_j$ as
+the join of the following guards:
+\begin{itemize}
+ \item $g_B$ and all $g_i$ with $i\in D$,
+ \item $g_{\{i,k\}}$ for each pair meeting $D$ whose unique
+ two-terminal point exists and forces $p_j$.
+\end{itemize}
+Use the substitution
+\[
+       p_j\longmapsto
+           L_j\land(g_B\to b_j)
+             \land\bigwedge_{i\in D}(g_i\to a_{ij}).
+\]
+It has the desired values. At a pair meeting $D$, the
+conditional tests on its terminals are automatic whenever
+the output is required true, by persistence. If the output is
+required false then $L_j$ fails.
+
+For simultaneous unification work in any cone of the
+canonical model. Partition the available labels into
+singletons from $D$ and the one remaining group from $B$
+when present. The map to the deletion product of the
+least restrictions to the groups is bounded and onto.
+This follows by iterating binary pasting and taking the
+least restriction to a subgroup within its group.
+On this product a conditional test reads its value on the
+retained factor and holds when the factor is absent.
+The guards in $L_j$ are determined by the retained groups
+and the label support in the $B$-factor. The latter support
+is read by the vector of local guards $g_U$ with $U\subseteq B$.
+
+For any finite depth the $B$-factor has a simplex match for
+the tuple of $b_j$ and these local guards, by right agreement
+and the finite-type argument of Section~\ref{small}. Each
+singleton factor has a simplex match for its $a_{ij}$ by
+the equal-terminal argument of Lemma~\ref{proper}.
+On the product of the matching simplices define each output
+by the same local Boolean test of the retained factors.
+It is persistent. In particular, when a guard involving
+$B$ matters, its local test persists on the $B$-factor and
+becomes vacuous on deletion of that factor. Concretely
+$g_U$ requires the retained singleton labels to lie in $U$
+and, if $B$ is present, its local test $g_{U\cap B}$ to hold.
+The independent successor argument of Section~\ref{small}
+gives agreement to the same depth. This suffices since
+the product is itself a simplex.
+\end{proof}
+
+\section{A local condition on substitutions}
+
+For a tuple of input formulas $\boldsymbol\alpha$ let
+$\lambda(r)$ be its Boolean mask for an input assignment $r$.
+On a two-vertex simplex with endpoint masks $r,s$ let
+\[
+ \mathcal E(r,s)=
+ \{\,\text{output mask at the full team under }\boldsymbol\alpha:
+                \text{input mask at that team is a subset of }r\cap s\,\}.
+\]
+We allow $r=s$ at distinct vertices. This computation uses
+finite truth tables with one implication step evaluated at a
+time on the three points.
+
+\begin{corollary}\label{edge}
+Equality $H=\ML$ is equivalent to the following assertion.
+For every binary $F\in\ML$ there is an $H$-unifier
+$\boldsymbol\alpha$ of $F$ with two input assignments $r,s$
+such that
+\[
+ \lambda(r)\ne\lambda(s),\qquad
+            |\mathcal E(r,r)|\ge2,\qquad|\mathcal E(r,s)|\ge2 .
+\]
+\end{corollary}
+\begin{proof}
+Under equality, apply the identity to $r=11,s=10$.
+Conversely, the conditions realize a generating tuple on
+$P_5$. Give $b$ the assignment $r$, $a$ the assignment $s$.
+At $z$ choose an input mask yielding an output different
+from $\lambda(r)$. This is possible since the constant
+assignment realizes $\lambda(r)$, and the cone of $z$ is
+the bounded image of the two-vertex simplex identifying
+its two terminals. On the two fork roots choose masks
+yielding different outputs. These choices are independent
+and persistent. Apply Theorem~\ref{all} with $m=2$.
+\end{proof}
+
+Conversely any generating evaluation of the unifier on $P_5$
+gives just such input assignments by the same argument. The
+criterion uses one pair of overlapping edges. The requirement
+that one unifier work on both cannot be dropped by the
+four-point result. No proof is given here that structural
+completeness and disjunction guarantee that choice.
+
+\section{All two-vertex evaluations with the terminal values fixed}
+
+This section distinguishes two different uses of extra input
+letters. We may ask that one substitution reproduce a specified
+map of valuations, or only that every target valuation have
+some preimage. Both questions already have sharp answers on
+two vertices.
+
+For $k$ raw letters and $m$ outputs prescribe a Boolean map
+$\lambda:2^{[k]}\to 2^{[m]}$ and, for every possible edge,
+a mask
+\[
+  v(r,s;t)=v(s,r;t)\subseteq\lambda(r)\cap\lambda(s)
+       \qquad(t\subseteq r\cap s).
+\]
+Require $v(r,r;r)=\lambda(r)$. These are necessary conditions
+for the action of terms on a two-vertex simplex. Write $D$
+for the set of $r$ at which $v(r,r;t)$ varies with $t$.
+Consider the condition
+\begin{equation}\label{indep}
+ r\in D,\quad s\ne r\quad\Longrightarrow\quad
+                       v(r,s;t)\text{ is independent of }t .
+\end{equation}
+
+\begin{theorem}\label{table}
+Every table satisfying \eqref{indep} is the exact action
+on two vertices of a tuple of terms in the $k$ raw letters
+simultaneously unifying all $m$-letter Medvedev theorems in $H$.
+If $H\ne\ML$ and $\lambda$ is injective, this condition is
+necessary even for unifying the single $F_m$ of
+Theorem~\ref{all}.
+\end{theorem}
+\begin{proof}
+For necessity, a violation gives a generating evaluation
+on $P_5$ as in Corollary~\ref{edge}, using
+$\lambda(r)\ne\lambda(s)$ and Theorem~\ref{all}.
+
+For sufficiency construct a finite order. Give each assignment
+$r$ its own terminal. For $r\in D$ put a point immediately
+below $r$ for every $t\subsetneq r$, with no other successor.
+For distinct $r,s$ put one fork root below $r,s$ for each
+$t\subseteq r\cap s$ when neither is in $D$. When a member
+is in $D$, keep a single fork for the pair. Give the terminals
+masks $\lambda(r)$ and give the other points the prescribed
+values of $v$, using \eqref{indep} on the single forks.
+Theorem~\ref{shallow} gives a simultaneous substitution
+attaining this tuple. Indeed each cone of this order is
+covered by a simplex and there is no forbidden five-point
+copy.
+
+We must still realize all input letters of that substitution
+using just the $k$ original letters. For this step, consider
+the order having \emph{all} the indicated single and double
+terminal predecessors, with no merging. A self-pair
+$t=r=s$ is represented by its terminal. Give the original
+letters their defining masks $r$ at terminals and $t$ at
+nonterminals. This order maps boundedly to the preceding
+one by merging the parallel forks and mapping the discarded
+single-terminal predecessors to their terminal.
+
+Every upset of the full order is definable in its $k$ original
+letters. Here are details. At a point the regular guards recover
+the set of its terminal labels. If a label is accessible at
+$x$ but not at $y$, a regular guard holds at $y$ and fails
+at $x$. More generally, to define an upset it suffices for
+each $x\not\le y$ to find a term true at $x$ and false at $y$.
+A guard suffices if the support of $y$ is not contained
+in that of $x$. A letter suffices if its bit is present at
+$x$ but absent at $y$. In the remaining case $y$ must be a
+nonterminal with raw mask $t$, since any terminal in the
+support of $x$ lies above $x$. Use
+\[
+              \Big(\bigwedge_{i\in t}p_i\Big)\to
+                         \bigvee_{i\notin t}p_i .
+\]
+It fails exactly where a successor has mask $t$. This works
+unless $x$ or a terminal above $x$ also has mask $t$. To cover
+all cases, conjoin to the antecedent the guard of the support
+of $y$ and add to the consequent the disjunction of the guards
+of its proper subsupports. The modified formula fails precisely
+where a successor has both the support and the mask of $y$.
+That combination occurs just at $y$. In particular a
+single-terminal predecessor has a proper submask of its
+terminal. Meets and joins now define every upset.
+
+Pull back the chosen input valuation along the bounded map
+and substitute defining terms. This preserves unification.
+Its action is the prescribed table since each edge evaluation
+is read on its fork, its two-point chain when the terminal
+assignments coincide, or its single terminal in the constant
+case.
+\end{proof}
+
+\begin{corollary}\label{arity}
+The following are equivalent.
+\begin{enumerate}
+\item $H=\ML$.
+\item For every binary Medvedev theorem there is an
+$H$-unifier in the same two letters whose action on all
+valuations of a two-vertex simplex is surjective.
+\end{enumerate}
+With one extra raw letter there is always a single such
+surjective unifier for all binary Medvedev theorems.
+More generally, if $H\ne\ML$, the minimum number of inputs
+for surjectivity for $F_m$ is $m+1$ for each $m\ge2$.
+\end{corollary}
+\begin{proof}
+With fewer than $m$ inputs the Boolean map cannot be onto.
+With $m$ it must be a permutation. For $m\ge2$ take the
+outputs $[m]$ and $\{1\}$, with distinct inverse images
+$r,s$. Surjectivity requires variation on both the self-pair
+at $r$ and the pair $r,s$, violating \eqref{indep} for the
+unifier of $F_m$ under strict inclusion.
+
+For the upper bound add a bit $h$ and put $g=\neg h\lor
+\neg\neg h$. For each input $p_i$ use
+\[
+                \neg\neg p_i\land\big((p_i\to g)\to g\big).
+\]
+These are right formulas, hence give simultaneous unification.
+Give $h$ opposite values at the two vertices. The displayed
+term then reads $p_i$ at the vertices and on the edge,
+for every valuation of the $p_i$. Under equality use the
+identity without the extra input.
+\end{proof}
+
+\begin{theorem}\label{distance}
+For $m\ge2$ and $F$ an $m$-letter Medvedev theorem, let $d_H(F)$
+be the least number of valuations changed by an $H$-unifier
+using just these $m$ letters on a fixed labelled two-vertex
+simplex. There are $5^m$ valuations. Under equality the
+minimum is always zero. Under strict inclusion
+\[
+ \max_{F\in\ML\text{ on }m\text{ letters}}d_H(F)=
+ d_H(F_m)=
+ \begin{cases}
+ 4 &m=2,\\
+ 3^m-2^m&m\ge3 .
+ \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+A valuation is an ordered triple $(r,s;t)$ of the two terminal
+masks and the edge mask. Define
+$w(r,s)=2^{|r\cap s|}-1$. For a unifier of $F_m$ let $D$
+consist of the assignments $r$ fixed by the Boolean map at
+which the self-pair outputs vary. Outside $D$ at least
+$w(r,r)$ self-pair valuations at $r$ change. For distinct
+$r,s$ with at least one in $D$, at least $w(r,s)$ valuations
+change. Indeed if both terminal assignments are fixed,
+Theorem~\ref{all} forbids varying outputs on that pair,
+since those assignments are distinct. If either is not fixed,
+every valuation on the pair changes.
+
+Consequently a lower bound is the minimum over $D$ of
+\[
+ L(D)=\sum_{r\notin D}w(r,r)
+       +\sum_{\substack{r\ne s\\ r\in D\text{ or }s\in D}}w(r,s),
+\]
+where the last sum counts ordered pairs. For $m\ge3$ and
+each $r$,
+\[
+ \sum_{s\ne r}w(r,s)
+   =\sum_{\varnothing\ne J\subseteq r}(2^{m-|J|}-1)
+   \ \ge\ w(r,r).
+\]
+For the inequality each proper nonempty $J$ in $[m]$
+contributes at least one. If $r=[m]$, the excess for a
+singleton compensates for the zero contribution of $[m]$.
+Counting just the outgoing pairs from $D$ gives
+$L(D)\ge \sum_r w(r,r)=3^m-2^m$. For $m=2$ the only
+nonzero cross terms are the two orientations of each pair
+of the full mask with a singleton. If the full mask is in
+$D$ these contribute four. Otherwise its self-pair contributes
+three and each singleton contributes at least one either
+directly or on a cross pair.
+
+These bounds are attained by simultaneous unifiers from
+Theorem~\ref{table}. For $m\ge3$ fix the terminals and every
+cross pair, making the self-pair output at $r$ constantly $r$.
+For $m=2$ fix the terminals and every self-pair, making the
+cross output constantly $r\cap s$. They satisfy
+\eqref{indep}, and change exactly the indicated numbers.
+\end{proof}
+
+\section{The binary threshold}
+
+For a binary substitution in its original two letters call
+the number of distinct outputs on the $25$ valuations of
+$M_2$ its rank on $M_2$. With no assumptions on the action
+on the terminals, we have the following test.
+
+\begin{corollary}\label{rank}
+The following are equivalent.
+\begin{enumerate}
+\item $H=\ML$.
+\item Every binary Medvedev theorem has a two-letter
+$H$-unifier of rank at least $22$ on $M_2$.
+\end{enumerate}
+The lower threshold $21$ always holds with a single substitution
+for all binary Medvedev theorems. If $H\ne\ML$, the maximum
+rank for $F_2$ is exactly $21$.
+\end{corollary}
+\begin{proof}
+Here is an explicit rank-$21$ substitution. For each binary
+Boolean assignment $r$ let $g_r$ be the double negation
+of its complete conjunction of literals in $p,q$. Use
+\[
+              \sigma x=\bigwedge_{r\in\{0,1\}^2}(g_r\to x)
+                                    \qquad(x=p,q).
+\]
+It fixes every valuation with equal terminal assignments.
+With distinct assignments it keeps the terminal values and
+replaces the edge mask by their intersection. There are nine
+valuations of the first kind and twelve ordered pairs of
+distinct terminal assignments. Thus the rank is $21$.
+
+For simultaneous unification take least restrictions to the
+present assignments at a canonical point. On each pure factor
+every letter is dense or constantly false. These factors have
+simplex matches at each finite depth by the first case of
+Lemma~\ref{proper}. On their product the output is precisely
+conjunction over the retained factors. The product argument of
+Section~\ref{small} gives a simplex match for the substituted
+values, proving simultaneous unification.
+
+Suppose $H\ne\ML$ and consider an $H$-unifier of $F_2$.
+If its terminal map is not onto, at least seven valuations
+are missed. Indeed any omitted terminal mask occurs in at
+least seven ordered pairs of terminal masks, each permitting
+the empty edge mask. Otherwise the terminal map is a
+permutation. In the notation of Theorem~\ref{table}, the
+number of outputs on the self-pair at $r\notin D$ is one.
+Each ordered pair $r,s$ with $r\ne s$ meeting $D$ likewise
+has just one output by \eqref{indep}. Thus the loss in rank
+is at least $L(D)\ge4$ by the same count, whether or not the
+permutation is the identity. This proves the bound. Under
+equality use the identity.
+\end{proof}
+
+There is an exact count of the actions fixing the terminal
+masks. Write them as $00,01,10,11$. At $01,10$ the self-pair
+has two possibilities each for the output at the empty edge.
+At $11$ there are $4^3=64$ maps of the edge mask fixing
+the full mask. On each of the two unordered cross pairs
+between $11$ and a singleton mask there are four maps.
+All other choices are forced. Thus there are $4096$ tables.
+Each is induced by terms, by definability on the full order
+in Theorem~\ref{table}.
+
+Under strict inclusion exactly $1044$ are attainable for
+$F_2$. If the self-pair at $11$ varies, each cross pair
+in the count must have constant output. This gives
+$63\cdot 2^2\cdot 2^2=1008$. Otherwise, for each singleton
+mask there are four choices of cross map when its self-pair
+is constant and two when its self-pair varies. This gives
+$6^2=36$ more. Theorem~\ref{table} realizes all these actions
+simultaneously for the entire class of Medvedev theorems,
+in the sense that each action has one substitution working
+for all of them.
+
+The test of Corollary~\ref{rank} leaves a theoremhood
+requirement in the candidate logic. Merely evaluating a
+formula and a substitution on the $25$ valuations cannot
+verify that requirement. The open step is to force a
+unifier above the threshold from structural completeness
+and disjunction, or to exhibit a candidate for which the
+bound of $21$ is attained and cannot be improved.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{woj} P. Wojtylak, \emph{On a problem of H. Friedman
+and its solution by T. Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{review} \emph{Finite frames and free algebras in
+Friedman's Problem 41}, \texttt{friedman41-followup-review.tex}.
+\bibitem{vertices} \emph{Eight vertices for a two-colour fragment
+of the Medvedev uniqueness problem}, \texttt{ml-eight-vertices.tex}.
+\bibitem{eight} \emph{One eight-point valuation for the
+uniqueness of Medvedev logic}, \texttt{ml-eight-points.tex}.
+\bibitem{side} \emph{One constant pure side and the four conditions
+in the Medvedev uniqueness problem}, \texttt{ml-one-side.tex}.
+\end{thebibliography}
+\end{document}

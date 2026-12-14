@@ -1,0 +1,321 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\title{Sharp ranks on two vertices and variation\\ on a whole Boolean class}
+\author{Research note}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each $m\ge3$ we determine two thresholds for unification
+of Medvedev theorems in a structurally complete intermediate
+logic with the disjunction property. If the logic is strictly
+weaker, one theorem admits unifiers of rank
+$5^m-3^m+2^m$ on two vertices and none of higher rank. Requiring
+a change of value on any simplex with identical terminal inputs
+lowers this maximum by exactly $2^m-3$. Both lower bounds use
+simultaneous unifiers. No restriction on the Boolean map of a
+unifier is needed. This gives criteria for equality and leaves
+open whether the thresholds can always be exceeded.
+\end{abstract}
+
+\section{Two ranks}
+
+Use $\ML$ for validity on the simplices $M_V$ of nonempty
+subsets of a finite nonempty set $V$, ordered towards smaller
+subsets. Let $H$ be a structurally complete intermediate logic
+with disjunction. We use $H\subseteq\ML$ \cite{woj}. Throughout
+this note substitutions $\alpha$ have $m$ inputs and $m$ outputs.
+A valuation on two labelled vertices consists of two terminal
+masks $r,s\subseteq[m]$ and a mask $t\subseteq r\cap s$ at the
+joint team. Exactly $5^m$ valuations are possible. Let
+$\rank\alpha$ count their distinct output valuations, keeping
+the two vertices labelled.
+
+Call $\alpha$ \emph{variable on a Boolean class} if on some
+finite simplex all terminal inputs are one mask $r$ but the
+output at the full team differs from the terminal output.
+No size bound is imposed. Put
+\[
+                R_m=5^m-3^m+2^m,\qquad S_m=R_m-(2^m-3).
+\]
+An $H$-unifier of $F$ means a substitution $\alpha$ with
+$\alpha F\in H$.
+
+\begin{theorem}\label{main}
+For every $m\ge3$ there are two substitutions unifying
+\emph{all} $m$-letter Medvedev theorems in $H$. One has rank
+$R_m$, the other has rank $S_m$ and is variable on a Boolean
+class. If $H\ne\ML$ there is one $F_m^*\in\ML$ for which
+\begin{enumerate}
+ \item the maximum rank of an $H$-unifier is $R_m$,
+ \item the maximum rank of an $H$-unifier variable on a
+ Boolean class is $S_m$.
+\end{enumerate}
+At rank $R_m$ the terminal map of such a unifier is a permutation
+of the letters. Every permissible edge mask at two distinct
+terminal masks is then attained, and each Boolean class is
+constant on all simplices.
+\end{theorem}
+
+\begin{corollary}
+For any fixed $m\ge3$ each statement below is equivalent to $H=\ML$.
+\begin{enumerate}
+ \item Every $m$-letter Medvedev theorem has an $H$-unifier
+ of rank at least $R_m+1$.
+ \item Every such theorem has an $H$-unifier of rank at least
+ $S_m+1$ variable on a Boolean class.
+\end{enumerate}
+\end{corollary}
+
+Indeed the identity works under equality, and the theorem gives
+the converse. Here are the first values.
+\[
+ \begin{array}{rrrrr}
+ \toprule
+ m&5^m&R_m&S_m&R_m-S_m\\
+ \midrule
+ 3 &125&106&101&5\\
+ 4 &625&560&547&13\\
+ 5 &3125&2914&2885&29\\
+ \bottomrule
+ \end{array}
+\]
+For two letters, in the strict case the corresponding worst
+maximum is $21$ both with and without the variation requirement.
+The rank-$21$ simultaneous unifier of \cite[Corollary 12]{five}
+keeps every equal-terminal valuation. It is the competition
+between the two types of valuations that changes at $m=3$.
+
+\section{The logical inputs}
+
+Let $\lambda(r)$ be the Boolean output at $r$. Write
+$\mathcal E(r,s)$ for the set of output masks on the joint team
+as the input there varies through the subsets of $r\cap s$.
+Put $D=\{r:|\mathcal E(r,r)|\ge2\}$. Every $r\in D$ already
+witnesses variation on its class, since the constant input
+valuation gives the Boolean output. The converse need not hold.
+
+Under strict inclusion take $F_m^*$ to be the conjunction of
+the $m$-letter theorems of \cite[Theorem 6]{five} and
+\cite[Theorem 10]{class}. Thus every one of its $H$-unifiers
+has the following two properties.
+\begin{enumerate}
+\item[(i)] If $r\in D$ and $\lambda(s)\ne\lambda(r)$ then
+$|\mathcal E(r,s)|=1$. Otherwise the two assignments, the
+self-pair at $r$ and two choices on the other pair give a
+generating evaluation on the five-point frame.
+\item[(ii)] If the substitution is variable on the class of $r$,
+there is at most one output mask different from $\lambda(r)$
+among the $\lambda(s)$ with $|\mathcal E(r,s)|\ge2$.
+\end{enumerate}
+Property (ii) concerns changes that may first occur on arbitrarily
+large simplices. The second input is what allows us to bound
+these changes in a count of two-vertex valuations.
+
+For the lower bounds we use the table theorem
+\cite[Theorem 9]{five}. With identity terminal map any symmetric
+table of edge outputs contained in $r\cap s$, fixing the constant
+inputs, is realized by a simultaneous unifier if every pair
+of distinct masks meeting $D$ has constant edge output.
+For $R_m$ keep all distinct pairs unchanged and return $r$ on
+each self-pair $r,r$. The loss is
+\[
+                  \sum_r(2^{|r|}-1)=3^m-2^m .
+\]
+For $S_m$ pick one singleton mask $r$. Restore all its self-pair
+inputs, gaining one. Replace the edge outputs on pairs of
+distinct masks meeting $r$ by their intersection, losing one for
+each orientation of the $2^{m-1}-1$ other masks containing its
+bit. The net loss relative to $R_m$ is $2^m-3$. Both tables
+meet the stated conditions.
+
+\section{Counting the losses}
+
+Let $k(r,s)=|r\cap s|$, let $w_j=2^j-1$, and put
+$\ell_0=0$, $\ell_k=2^{k-1}$ for $k\ge1$. Measure the loss
+relative to $R_m$, which counts one output per self-pair and
+all inputs on distinct pairs. For a self-pair in $D$ the
+possible gain is at most $w_{|r|}$. On an unordered pair $r,s$
+of distinct masks there are $2\cdot 2^{k(r,s)}$ input valuations
+counting both orientations.
+
+When $\lambda(r)=\lambda(s)$, exchanging the vertices gives
+the same output valuation since the terminal outputs coincide.
+At least $2^{k(r,s)}$ outputs are therefore lost on this pair
+alone. When $\lambda(r)\ne\lambda(s)$ and the pair meets $D$,
+property (i) costs at least $2w_{k(r,s)}$. Either way a pair
+meeting $D$ loses at least $2\ell_{k(r,s)}$. These local losses
+may be added since we partition the input valuations. Overlaps
+of output sets from different parts can only reduce the rank.
+
+\begin{lemma}\label{d}
+If $D\ne\varnothing$ then $\rank\alpha\le S_m$.
+\end{lemma}
+\begin{proof}
+For a mask of size $j\ge1$ put
+\[
+ A_j=\sum_{s\ne r}\ell_{k(r,s)}
+       =\frac{2^{m-j}(3^j-1)-2^j}{2}.
+\]
+Indeed a prescribed intersection of size $i$ has $2^{m-j}$
+preimages. Sum over nonempty intersections and remove $r$.
+For $1\le j\le m$ we have
+\begin{align}
+ A_j-2^{\min(j,m-1)-1}&\ge w_j,\label{rem}\\
+                 2A_j-w_j&\ge 2^m-3.\label{one}
+\end{align}
+For \eqref{rem}, at $j=1,2$ use $A_1=2^{m-1}-1$ and
+$A_2=2^m-2$. At $j=m=3$ the left side is $9-2=7$.
+For $j=3<m$ it is at least $22-4$. For $j\ge4$ use
+$3^j+1\ge4\cdot2^j$ and the minimum of $A_j$ at $m=j$.
+For \eqref{one} equality holds at $j=1$. At $j\ge2$ it
+suffices that $3^j-1-2^j\ge2^{j+1}-4$, which holds at
+$j=2$ and then by induction.
+
+Choose $r_0\in D$. Assign the full lower bound $2\ell_k$ on
+each of its incident pairs to $r_0$. On all other pairs meeting
+$D$ assign $\ell_k$ to each endpoint in $D$. Any member of
+$D$ other than $r_0$ has lost at most its share of one pair,
+of size at most $2^{\min(j,m-1)-1}$. Its assigned losses
+therefore cover its self-pair gain by \eqref{rem}. The losses
+assigned to $r_0$, after subtracting its own gain, are at least
+$2^m-3$ by \eqref{one}. This proves the bound.
+\end{proof}
+
+\begin{lemma}\label{higher}
+If $D=\varnothing$ and there is variation on the class of $r$,
+then $\rank\alpha\le S_m$.
+\end{lemma}
+\begin{proof}
+Here $|r|\ge2$. On an all-zero class all inputs are constantly
+false. On a class with just one true bit all other letters are
+false, and the one remaining letter is dense. Its truth and
+omission give at most two types. Every omission sees both types,
+and truths see just the true type. Induction on formulas thus
+identifies an omission with the joint team on two vertices
+with the one bit absent at that team. Any variation would put
+$r$ in $D$.
+
+By (ii) let $B$ be the fibre of the single possible other
+output allowing variation on pairs with $r$, taking $B$ empty
+if there is none. Write $b=|B|$. For every $s\ne r$ outside
+$B$, the pair $r,s$ loses at least $2\ell_{k(r,s)}$ by the
+same symmetry or constancy argument. Choose a two-element
+subset $r'\subseteq r$ and weaken these bounds by using
+$k(r',s)$. Summing first over all $s\ne r$ gives $2A_2$,
+since $r$ and $r'$ have the same intersection with $r'$.
+Removing $B$ costs at most $4b$.
+
+The pairs within $B$ are disjoint from those just counted.
+They lose at least $\binom b2$ by symmetry. There is also
+a loss of at least $b-1$ on the self-pairs in $B$ when
+$b\ge1$, since $D$ is empty and all have the same Boolean
+output. The total loss relative to $R_m$ is therefore at least
+\[
+  2A_2-4b+\binom b2+b-1
+     \ \ge\ 2^{m+1}-11\ \ge\ 2^m-3 .
+\]
+The first inequality uses the minimum at $b=3,4$. The weakened
+bound remains true at $b=0$. The second uses $m\ge3$.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+If $D$ is empty, the sum of the input counts on distinct pairs
+and one per self-pair is already $R_m$. The two lemmas give
+the stronger bound whenever variation occurs. At equality with
+$R_m$ no two terminal inputs can have the same output because
+of the symmetry loss. Thus $\lambda$ is a permutation. Injectivity
+on every distinct pair requires
+\[
+              |r\cap s|\le|\lambda(r)\cap\lambda(s)|.
+\]
+Summing over distinct pairs gives equality termwise by permutation,
+so every corresponding edge map is onto. The number of masks
+$s\ne r$ disjoint from $r$ equals $2^m-1$ for $r=\varnothing$
+and $2^{m-|r|}$ otherwise. This identifies the empty mask
+and all singletons. Their intersections with every other mask
+then determine $\lambda$ as a permutation of letters.
+\end{proof}
+
+\section{What the maximal table forces}
+
+Here is a useful variant also covering $m=2$. Put
+\[
+   g_r=\neg\neg\left(\bigwedge_{i\in r}p_i
+            \land\bigwedge_{i\notin r}\neg p_i\right),\qquad
+   E=\bigvee_{r\subseteq[m]}g_r,\qquad
+   s_i=\neg\neg p_i\land((p_i\to E)\to E).
+\]
+The tuple $\mathbf s$ is a simultaneous unifier by right-fragment
+agreement as in \cite[Theorem 13]{class}. On distinct terminal
+masks it preserves every joint mask, and on an equal pair it
+gives the terminal value throughout.
+
+\begin{proposition}\label{normal}
+Suppose $H\ne\ML$ and $m\ge2$. Every $H$-unifier of $F_m^*$
+fixing all valuations with distinct terminal masks is constant
+on every Boolean class. More precisely let $A_{ri}$ be any
+terms in the original letters with Boolean value $1$ at $r$
+for $i\in r$. Put
+\[
+       \tau_i=s_i\land\bigwedge_{r\ni i}(g_r\to A_{ri}).
+\]
+Then the following are equivalent.
+\begin{enumerate}
+\item $\boldsymbol\tau$ unifies $F_m^*$ in $H$.
+\item $g_r\to A_{ri}\in\ML$ for each $r\ni i$.
+\item $\boldsymbol\tau=\mathbf s$ modulo intuitionistic logic.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For $m\ge3$ any nonempty $r$ has at least two distinct other
+masks meeting it. Apply (ii). For $m=2$ the full mask still
+has two such neighbours. At either singleton mask any variation
+would put it in $D$ by the first paragraph of Lemma~\ref{higher},
+contradicting (i) at its full-mask neighbour. The empty mask
+is constant automatically.
+
+Each additional implication in $\tau_i$ is true on a joint
+team with distinct terminal masks, since only individual
+terminals can force $g_r$ there. The substitution fixes those
+valuations. On the class of $r$ its $i$th value for $i\in r$
+is precisely $A_{ri}$. This proves the first implication.
+To see the second, failure of $g_r\to A_{ri}$ in intuitionistic
+logic would give a finite rooted Kripke counterexample with
+all terminal masks $r$ by the finite model property. Identify
+all maximal points to a single greatest point. This quotient
+is bounded, and the valuation descends since those masks agree.
+The resulting order has a simplex cover by the omitted-marker
+construction of \cite[Theorem 1]{class}. This would contradict
+the second assertion. The third assertion implies the first
+by simultaneous unification.
+\end{proof}
+
+The proposition classifies the indicated family, which permits
+arbitrary changes on the pure restrictions. It does not assert
+that all unifiers with the maximal table agree on teams with
+several different terminal masks. The rank estimates and the
+proposition are conditional obstructions. They do not establish
+that a strict $H$ exists.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{woj} P. Wojtylak, \emph{On a problem of H. Friedman
+and its solution by T. Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{five} \emph{Five points and the unification of Medvedev
+theorems}, \texttt{ml-five-points.tex}.
+\bibitem{class} \emph{Testing an entire Boolean class with a single
+Medvedev theorem}, \texttt{ml-boolean-class.tex}.
+\end{thebibliography}
+\end{document}

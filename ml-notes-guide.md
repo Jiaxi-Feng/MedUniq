@@ -1,6 +1,84 @@
 # Medvedev logic and structural completeness
 
-Research notes, 14 December 2026. Uniqueness among structurally complete intermediate logics with the disjunction property is unresolved in these notes. All results involving a strictly weaker candidate are conditional unless an explicit example is given. No new proof of the existence of such a candidate is claimed.
+Research notes, 15 December 2026. Uniqueness among structurally complete intermediate logics with the disjunction property is unresolved in these notes. All results involving a strictly weaker candidate are conditional unless an explicit example is given. No new proof of the existence of such a candidate is claimed.
+
+## An arbitrary upper cone and a binary test
+
+Theorem 1 of **ml-upper-cones** extends both preceding model tests to upper cones of algebras validating H, using the same formulas. Lemma 2 replaces each symmetric pair in the marker model by a copy of the free model with one extra point. Two projections preserve the marker computation and give access to the entire free model. Lemma 3 uses structural completeness to transfer a finite list of observations in an arbitrary context.
+
+Under strict inclusion Theorem 4 reduces membership in H to whether a prescribed substitution unifies a single binary Medvedev theorem. The input alphabet has three letters, only the first image varies with the formula being tested, and every composition of two members of the family is the same modulo H. The final corollary concerns identical action on **all** simplices. This is stronger than agreement at every preassigned finite cutoff with a different substitution for each cutoff.
+
+## A context of arbitrary size and an exact test in four letters
+
+**ml-context** extends the test to a product with an arbitrary additional prime-filter cone. Theorem 1 uses four external masks to distinguish two copies of each factor. The two omissions in the definition of E keep the context fixed in the countermodel, and equality of the two remaining readings makes projection possible on a simplex. Corollary 2 uses uniformity of the raw values at the maximal points of the first factor at every fixed context position.
+
+Under strict inclusion, Theorem 5 reduces membership of any formula A in H to whether a specified four-letter substitution unifies a single fixed four-letter Medvedev theorem. It uses the effective dense two-letter translation from **friedman41-followup-review**. Corollary 6 gives two substitutions agreeing on every simplex of every size, only one of which unifies the test in H. This is conditional and concerns recognition of a specified substitution. It does not refute the existence of a different unifier.
+
+## One varying edge
+
+Read **ml-one-column** first for the new unifier test. Theorem 1 replaces two distinct external partners in Theorem 10 of **ml-boolean-class** by just one and keeps the conclusion at every depth. Theorem 2 allows a finite order below a simplex. Proposition 3 is the central matrix argument. Lemma 7 separates the row sets of two witnesses, so the second witness can retain several columns. Corollary 9 states the remaining unifier existence problem. The test still requires variation at fixed terminal inputs.
+
+## Idempotent theories and a local test
+
+Start with **ml-idempotent-logic**. For every continuous product of prime theories satisfying (1) and the algebraic assumptions of Section 1, the clopen valuations on the idempotents have logic exactly ML. Theorem 3 proves finite realization using a finite quotient by a meet congruence. Apply Theorem 6 and Corollary 7 to the translation of **ml-joint-transfer**. For the one extra clause it suffices that every maximal idempotent omission of the image of q contain the image of p. Only the latter image needs to be a disjunction of Harrop formulas in the syntactic sufficient condition. Theorem 8 shows why a fixed substitution can defeat every product. Proposition 9 separates that example's two demands with one bit.
+
+Next read **ml-idempotent-cones**. Theorem 2 puts an entire finite family of simplex models inside the idempotents for a single product using additional marker bits. Theorem 3 tests omissions at positive occurrences of implication on just one cone. Corollary 4 distinguishes refuting the original implication from refuting the conclusion under a prescribed substitution. In the latter case the one-clause test alone would give an invalid inference under strict inclusion. Theorems 6 and 9 measure the number of additional letters when the alphabet of the free algebra is finite. Two original letters suffice to require arbitrarily many additional ones. For each n the example needs exactly n + 2 vertices and exactly the ceiling of log base two of n additional letters. These examples concern the test and are themselves refutable in ML.
+
+Corollary 10 of **ml-idempotent-cones** also identifies the full right theory of the idempotents of the free algebra on l letters with the right theory of the one simplex on 2^l vertices. This works even for arbitrary upset valuations. The outstanding step is to prove existence of an appropriate witness for every failure in H of the translated form, or to give a strict candidate for which that fails.
+
+## From two vertices to arbitrarily deep changes
+
+Start with **ml-boolean-class**. Under strict inclusion Theorem 1 gives a single binary Medvedev theorem testing constancy of any term on a whole class of inputs with identical terminal masks. Its second argument must be kept fresh. The construction uses independently removable markers, with a pair of vertices for each possible source of a marker. Lemma 3 and Proposition 6 check the two distinct roles of the alignment condition. Theorem 10 obtains an independent parameter from two varying kinds of edges. Theorem 16 allows a finite order below a simplex even when its terminal masks differ.
+
+Theorem 13 and Corollary 14 distinguish existence of a unifier from recognition of a particular substitution. One fixed substitution in two letters unifies all binary Medvedev theorems. If H is strictly weaker, one fixed binary theorem also has a sequence of failed substitutions agreeing with that successful substitution on arbitrarily large prescribed finite tests. Composing any two substitutions in the sequence returns the successful one modulo H. It remains unproved that each binary Medvedev theorem is unified in H by some term of this explicit sequence.
+
+## Two sharp thresholds in each arity
+
+Read **ml-sharp-ranks** for the counting consequence. With m inputs and m outputs and m at least three, the rank on a labelled two-vertex simplex can always reach R = 5^m − 3^m + 2^m. Requiring variation on some simplex with identical terminal inputs still allows S = R − 2^m + 3. Under strict inclusion the same theorem makes both bounds exact. For three letters these numbers are 106 and 101 among 125 possible valuations. The argument includes noninjective maps on terminals. Proposition 5 characterizes changes to all pure restrictions within the specified family. The proof uses **ml-boolean-class** and **ml-five-points**.
+
+## Five points for the unrestricted unification test
+
+Start with **ml-five-points**. Theorem 1 reduces equality to attaining one prescribed pair for each binary Medvedev theorem on a five-point order with a twelve-element upset algebra. Theorem 2 strengthens the one-sided reduction below. In the new reduction the mixed value is determined by one pure part and the signs of the edges. The five points are optimal for this kind of test with unrestricted inputs and a finite testing frame validating Medvedev logic. No minimum size of the underlying algebra is asserted.
+
+Theorem 6 gives a precise conditional obstruction. Under strict inclusion one binary theorem would admit exactly 128 of the 144 ordered pairs. The missing 16 are exactly the generating pairs. Theorem 7 classifies all finite testing frames with at most two points in any chain. Corollary 8 formulates the remaining condition using two input assignments and the possible values of one unifier on two overlapping two-vertex simplices.
+
+For the shortest numerical formulation see **Corollary 12** in the same note. Two letters on a labelled two-vertex simplex give 25 valuations. A single substitution always attains 21 valuations and unifies all binary Medvedev theorems in H. For each such theorem individually, a unifier in the same two letters attaining at least 22 would suffice for equality. Under strict inclusion the bound 21 would be optimal for one theorem. Allowing one more input always gives surjectivity, as shown by Corollary 10. The outstanding requirement is that the substituted formula be a theorem of H. The evaluation count by itself cannot establish that.
+
+## A constant pure side and the four conditions
+
+Start with **ml-one-side**. Agreement on all formulas in one dense letter p and one regular parameter C, under the single requirement that C implies p, is equivalent to unrestricted equality. Requiring p also on the other pure side gives unconditional agreement and a four-vertex bound. The translation of Theorem 3 uses exactly four extra vertices relative to a refutation with both original letters false at its root. Lemma 2 keeps a negative witness while the other colour is changed. Proposition 6 separates two outcomes of any hypothetical substitution. One substituted conclusion fails on a two-vertex simplex, while the other holds on every simplex and fails in the candidate logic.
+
+Theorem 7 and **ml-ten-vertices** together classify all 16 subcollections of the four conditions. The full collection gives the sharp finite test below. For each of the 15 proper subcollections agreement on the resulting formula family is equivalent to the full equality problem. This does not establish that any of those families actually separates the two logics.
+
+## A sharp ten-vertex test
+
+Start with **ml-ten-vertices**. Four fixed conditions on the lateral points give agreement for arbitrary additional premises in the two-colour implication family. A list of 90 valued simplices on at most ten vertices suffices. Proposition 6 gives the matching lower bound. Removing just the left condition requiring access to type 5 when type 3 is accessible makes agreement equivalent to full equality. The same holds on the right. The last proposition locates the resulting obstruction, and the corollary gives a necessary property of the terminal matrix of any separating substitution even without imposing the four conditions.
+
+The finite test applies to the guarded family only. The unrestricted problem remains unresolved.
+
+## Simultaneous transfer for the symmetric substitution
+
+Start with **ml-symmetric**. Keep the mixed value of p unchanged. On both pure sides replace it by ρ(p) = ¬¬p ∨ (¬¬p → p). For all implications in the two-colour family, the resulting instance belongs to the candidate logic exactly when it belongs to Medvedev logic. The proof classifies the lateral orders, builds finite representatives for each side and realizes their required failures simultaneously. There are at most 72 profiles per side. The resulting bound of 5,184 concerns a finite list of valued models and does not bound the numbers of vertices.
+
+Changing just the first pure side instead is already equivalent to the full equality problem, as proved in **ml-two-iterations**. The extra negative vertex on each side is essential to the proof of Lemma 2 of **ml-symmetric**. The one-sided case remains unresolved.
+
+## Two iterations with an arbitrary first input
+
+**ml-two-iterations** removes the density restriction on the input of a term in one variable and one fixed regular parameter. If its seven-point evaluation changes the designated value, the second iterate always unifies every Medvedev theorem of the indicated family. A first-iterate failure then requires a pure restriction equivalent to the unary formula ρ. Otherwise, fixing the designated value preserves and reflects theoremhood at every iterate.
+
+The first iterate of one explicit term characterizes the full equality problem. Theorem 4 reduces the remaining first-iterate cases by a finite calculation. Theorem 5 explains an asymmetry. Under strict inclusion the new test of **ml-directed** fails after one pure side is changed by ρ, while changing the other side or both sides makes it a theorem. These results use **ml-four-substitutions** and **ml-directed**. They leave the first-iterate criterion for all Medvedev theorems open.
+
+## Four substitutions and the cost of a witness
+
+**ml-four-substitutions** starts with a factorization in intuitionistic logic. For a dense input and one fixed regular parameter, every density-preserving term other than the identity factors through one of four idempotents. Theorem 2 gives exactly four maximal unifier classes in this restricted order for any missing Medvedev theorem of the indicated form. This is conditional on there being such a theorem. Theorem 3 gives a simultaneous unifier with unrestricted input outside all four classes. Five vertices suffice to show nonfactorization, and six give a sharp validity test for the substituted family.
+
+Theorem 4 treats the different problem of proving the premise while leaving the conclusion unproved. Under strict inclusion the minimum for some separation with one varying input and fixed output parameter is exactly two regular parameters in total. This counts the original fixed parameter. It is achieved even with a dense input. The construction gives an explicit first image in equation (4).
+
+## Which pairs of values can be realized
+
+**ml-directed** computes the possible values of unifiers of a single hypothetical separating theorem on a class of two-terminal orders. Pure successors of a mixed point must be terminal, and each mixed upper cone must be directed within the mixed part. The two pure intervals and the mixed interval in Lemma 2 permit arbitrary finite branching. The theorem includes infinite orders by filtration. The proof uses a new choice of two tests and a way to vary both finite sets in its product without changing the formula.
+
+On the seven-point example, Corollary 5 gives exactly 28 of 29 first values for the separating theorem with a fixed regular second letter, conditional on strict inclusion. The missing value is the intersection of two attained values. It is still unknown in these notes whether structural completeness and disjunction imply closure of these evaluated values under intersections for all Medvedev theorems of the indicated form.
 
 ## A fixed eight-point valuation
 

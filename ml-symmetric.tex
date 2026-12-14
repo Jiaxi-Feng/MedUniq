@@ -1,0 +1,569 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tp}{\operatorname{tp}}
+\title{Finite realization with the same unary restriction\\on both pure sides}
+\author{Research note}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Write $\rho(p)=\neg\neg p\lor(\neg\neg p\to p)$.
+For an arbitrary premise in one letter and a regular parameter,
+consider the implication with a density hypothesis whose conclusion
+requires the letter everywhere on one pure side. Replace the
+letter by $\rho(p)$ on both pure sides and leave it unchanged
+on the mixed part. For this substitution we prove agreement
+of every structurally complete intermediate logic with disjunction
+with Medvedev logic. The proof compresses the two lateral orders
+separately and places mixed omissions so as to preserve both
+compressions. There are at most $72^2$ joint profiles to consider.
+The analogous assertion for a change on just one side is
+equivalent to the unrestricted uniqueness problem.
+\end{abstract}
+
+\section{Statement}
+
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. We use $\mathsf{KP}\subseteq H\subseteq\ML$
+\cite{woj}, where $\ML$ is validity on the nonempty subsets of
+a finite nonempty set in reverse inclusion order. We call these
+frames simplices. Write
+\[
+ C=\neg\neg q,\quad I=\neg q,\quad e=C\lor I,\qquad
+ F_0=(C\to p)\lor(I\to p).
+\]
+For a term $s$ let $F[s]=F(s,q)$. Put
+\[
+ \rho(p)=\neg\neg p\lor(\neg\neg p\to p),\qquad
+                        b=p\lor(e\land\rho(p)).
+\]
+In particular $b$ reads $\rho(p)$ on pure points (those forcing
+$e$) and $p$ on mixed points.
+
+\begin{theorem}\label{main}
+For every formula
+\begin{equation}\label{family}
+                F=(\neg\neg p\land A(p,C))\to F_0,
+\end{equation}
+with arbitrary $A$ in the displayed arguments,
+\[
+                          F[b]\in H\iff F[b]\in\ML .
+\]
+In particular $(b,q)$ unifies in $H$ every Medvedev theorem of
+\eqref{family}. A fixed finite list of valued simplices,
+independent of $A,H$, suffices to test the right side of this
+equivalence. The proof bounds the number of models on the list
+by $72^2$, without an effective bound on their numbers of vertices.
+\end{theorem}
+
+This is the case of the term $b_{CI}$ from \cite{two}.
+For comparison, that note proves that agreement for all
+Medvedev theorems of \eqref{family} after the substitution
+$p\lor(C\land\rho(p))$ is equivalent to $H=\ML$. Exchanging
+the colours gives the same result with $I$ in place of $C$.
+The proof below uses the two additional negative vertices
+essentially. We do not resolve the one-sided problem here.
+
+\section{The shape of a countermodel}
+
+Say a map of orders is bounded if it maps each upper cone onto
+the upper cone of its image. Forcing is then preserved in both
+directions on pulling back valuations. A product with deletion
+$X\star Y$ consists of pairs with either coordinate allowed to
+be absent, retaining at least one. An advance can increase
+retained coordinates or delete them. Products of simplices
+are simplices on disjoint unions.
+
+We detail the input facts used below. They follow from
+\cite[Sections 2 and 3]{vertices}, \cite[Lemma 6]{lift}
+and \cite[Lemma 2]{two}. If $F[b]\notin H$, structural
+completeness supplies a substitution proving its premise and
+leaving its conclusion unproved. In the canonical prime-filter
+frame of the countable free $H$-algebra, choose a maximal
+omission of the substituted $b$ on each pure side.
+Take the product with deletion of their two cones, setting the
+original inputs of the substitution to their canonical values
+on the factors and to false on mixed pairs. This valuation
+validates $H$. On mixed pairs each formula gives a finite
+union of rectangles of formula upsets. Suppress the substitution,
+so $p$ denotes the resulting raw input, and $b$ the output.
+The regular colour $C$ holds precisely on the pure left side.
+The product root forces the premise and omits $F_0[b]$.
+
+The following facts apply to each original cone and to
+its subcones. Every point has a maximal extension, called
+a terminal. A regular guard consistent above a point has a
+least restriction there. Restrictions to complementary guards
+can be advanced independently and realized simultaneously
+above the point by the pasting lemma \cite{vertices}. In
+particular for a finite partition of terminals by Boolean
+tests, the least restrictions to all present classes can be
+advanced independently, retaining any nonempty selection.
+Use the double negation of the Boolean test as guard and apply
+binary pasting successively. Restrictions to a subclass after
+one restriction agree with direct restriction by leastness.
+
+For a predicate $u$ given by a formula in a cone, take the
+first true entry in
+\[
+                  u,\quad\neg u,\quad\neg\neg u,\quad
+                        \neg\neg u\to u,\quad\top .
+\]
+These five types have the following sets of accessible types,
+including the current type, written as strings:
+\begin{equation}\label{types}
+                         1,\quad 2,\quad 13,\quad
+                                124,\quad 12345 .
+\end{equation}
+This uses Scott's law for access to type $4$ above type $5$.
+We also use this list on the mixed part for the output $b$,
+with bottom $e$ and input $e\lor b$. The relative law holds
+on simplices since opposite cross-edge values can be connected
+by changing one endpoint at a time. Two consecutive disagreeing
+edges have a union with just those two strict mixed successors.
+Their union witnesses the law. The relative law is in the right
+fragment and therefore belongs to $H$ by structural completeness
+and disjunction \cite{one}. This calculation restricts to
+upsets of the mixed region.
+
+At a pure maximal omission of $\rho(p)$ the raw input is of
+type $5$ and no strict successor has that type. By
+\cite[Lemma 2]{two} the two pure cones can be replaced by
+\[
+           \mathcal X=X\star\{\delta\},\qquad
+           \mathcal Y=Y\star\{o\},
+\]
+where $X,Y$ are the cones of the respective least positive
+restrictions and the singletons denote one-point factors.
+Write $x_0,y_0$ for their least points. In $X$ and $Y$,
+$p$ is false at the least point alone. Both cones are nontrivial.
+On either side $p$ is false whenever the extra vertex is
+retained. Indeed a strict advance of the least negative
+restriction could be pasted with the unchanged positive
+restriction to give another type $5$ point. A strict positive
+advance still omitting $p$ is excluded the same way. The
+restriction maps are bounded, and points on the positive
+cones alone have unique preimages. Since a mixed truth of
+$p$ requires both projections to force it, the mixed valuation
+descends to this product. On $X\times Y$ it remains a finite
+union of rectangles of formula upsets.
+
+We will realize the entire root theory in $b,C$ on a simplex,
+with $b$ still evaluated by the prescribed term. Denote
+the roots of $\mathcal X,\mathcal Y$ by $t=(x_0,\delta)$ and
+$z=(y_0,o)$. The pure output $b$ is true exactly off $t,z$.
+A mixed truth can occur only at $(x,y)$ with $x>x_0$, $y>y_0$,
+neither extra vertex retained. We call mixed pairs with
+both projections strict above their side roots \emph{upper}.
+The remaining mixed pairs are the root and the two lateral
+orders $(a,z)$ with $a>t$ and $(t,b')$ with $b'>z$.
+
+\section{What a lateral point can see}
+
+The values on terminal pairs in $X\times Y$ are described
+by a finite matrix. Indeed the rectangle representation gives
+finite labels on the terminals of each factor. Call a pair
+positive if it forces $p$. Partition the terminals of $X$
+according to the set of their positive partners in $Y$:
+\[
+\begin{array}{cl}
+ H_X&\text{all terminals of }Y,\\
+ K_X&\text{a nonempty proper subset of the terminals of }Y,\\
+ Z_X&\text{no terminal of }Y .
+\end{array}
+\]
+Define $H_Y,K_Y,Z_Y$ by interchange. These classes ignore
+$\delta,o$. In particular a terminal in $H_X$ has no positive
+pair with $o$. The letter $H$ with a subscript will only
+denote one of these terminal classes.
+
+A defect is a mixed omission of $p$ all of whose terminal
+pairs are positive. Such a point lies in $X\times Y$.
+At a mixed point of this product the entire cone of terminal
+pairs consists of the rectangle of the two terminal supports.
+On the cones restricted to $H_X$ and $K_X$, respectively,
+define two unary predicates
+\begin{align}
+ A_X(x)&\iff p(x,y)\text{ for every }y>y_0, \label{A}\\
+ B_X(x)&\iff \text{there is no defect }(x',y)
+                             \text{ with }x'\ge x,\ y\in Y. \label{B}
+\end{align}
+Omit a predicate for an empty class. Define $A_Y,B_Y$
+symmetrically. These predicates are formula upsets on the
+indicated cones. For \eqref{A}, only finitely many distinct
+slices are intersected. For \eqref{B}, positivity of the
+terminal rectangle is a finite union of products of regular
+guards. Subtract the finite union describing truth of $p$.
+The result is a finite union of products of clopen sets.
+Projection and downward closure on the first coordinate have
+clopen result. Indeed the downward closure of a difference
+of two formula upsets $[P]\setminus[Q]$ is the complement of
+$[P\to Q]$, and a clopen set is a finite union of such
+differences by compactness. The complement of the resulting
+downset is a formula upset. Thus the type calculation and
+the restriction facts apply to all four predicates.
+
+To $a\in\mathcal X$ associate a triple $(h,i,d)$ as follows.
+Use $0$ for an absent first or second coordinate of the triple.
+Otherwise $h$ is the unary type of $A_X$ at the least
+$H_X$-restriction and $i$ is that of $B_X$ at the least
+$K_X$-restriction. The last bit $d$ says that $\delta$ or
+some terminal in $Z_X$ is available. The restrictions here
+use the $X$-coordinate when it is present. The triple is
+never all zero. The accessible triples from $a$ are obtained
+by independently advancing each type according to
+\eqref{types} or replacing it by $0$, and keeping or dropping
+the last bit, subject to nonemptiness. This follows from
+pasting and the separate vertex $\delta$. For the last bit
+one may retain just a terminal of $Z_X$ or the vertex $\delta$.
+
+\begin{lemma}\label{visible}
+For a lateral point $(a,z)$, the accessible upper types are
+determined by its triple. They are given by these rules:
+\begin{enumerate}
+\item Type $2$ always occurs. Types $1$ and $4$ occur exactly
+when $h\ne0$ or $i\ne0$.
+\item If $h=0$, types $3$ and $5$ occur together, precisely
+when $i\ne0$ and $i\ne1$.
+\item If $h\ne0$, type $3$ occurs. Type $5$ occurs precisely
+when $i\ne0$, or $d=1$, or $h\ne1$.
+\end{enumerate}
+The same rules hold on the opposite side.
+\end{lemma}
+\begin{proof}
+The vertex $o$ supplies a negative pair. A positive terminal
+pair supplies type $1$. Combine its right terminal with $o$.
+This is a proper right point since the terminal is strictly
+above $y_0$. With the same left terminal it gives type $4$:
+the two strict mixed successors have opposite signs.
+Conversely both these types require a positive pair.
+
+Type $3$ means exactly a defect. Type $5$ occurs precisely
+when some upper point sees both a defect and a negative
+terminal pair, by \eqref{types}. Without $H_X$, every defect
+must lie above the $K_X$-restriction since no zero row can
+occur in an all-positive rectangle. Its right coordinate
+must be strictly above $y_0$, since the rows are partial.
+It can therefore be enlarged by $o$ while remaining upper,
+giving type $5$. This is exactly failure of $B_X$ on the
+available partial class.
+
+With $H_X$ present, the $H_X$-restriction paired with $y_0$
+is a defect, since $p$ fails at $y_0$ on the pure side.
+If another class or $\delta$ is present, the upper pair
+$(a,y_0)$ already sees this defect and a negative terminal
+pair. Otherwise $a$ is wholly in $H_X$. A type $5$ witness
+must retain $o$ on the right since all ordinary columns are
+positive against these rows. To see a defect it must also
+retain a point of $Y$, necessarily strictly above $y_0$
+since the pair is upper. Thus some defect has right coordinate
+strictly above $y_0$, which is equivalent by persistence to
+failure of $A_X(a)$. Conversely such a defect can be enlarged
+by $o$. This proves the list.
+\end{proof}
+
+Call the root triple of $\mathcal X$ together with the bit
+saying whether the same triple occurs strictly above $t$
+its profile. Define the right profile similarly.
+
+\begin{lemma}\label{profiles}
+The two profiles determine the entire root theory in $b,C$.
+There are at most $72$ profiles per side.
+\end{lemma}
+\begin{proof}
+The last bit in the root triple is $1$, so there are at most
+$6\cdot6\cdot2$ profiles. The independent advance rule gives
+all strict triples from the root triple, with only the root
+triple itself subject to the extra bit. From a strict point
+all accessible triples are again strict.
+
+Use as statuses the pure root and strict pure status on each
+side, the five upper types, the lateral triples on the two
+sides, and the mixed root. The pure statuses have fixed futures.
+An upper point sees the mixed types of \eqref{types} and
+both strict pure statuses. A left lateral point sees the
+left strict pure status, both right pure statuses, its
+accessible left lateral triples, and precisely the upper
+types in Lemma~\ref{visible}. The other case is symmetric.
+The root sees every status occurring, and every upper type is
+seen from some lateral point. The input bits of $b,C$ agree
+at equal statuses. Induction using these lists proves the claim.
+\end{proof}
+
+\section{Finite representatives for each side}
+
+We first choose finite sets of vertices with prescribed
+predicates $A_X,B_X$ and $A_Y,B_Y$. In the next section
+we arrange that these prescriptions agree with their actual
+definitions \eqref{A} and \eqref{B} on one simplex.
+
+Refine the terminal labels so each records its class and,
+on the first two classes, its predicate truth. This does not
+alter the matrix entries. Such finite labels are available by
+the formula property. Use only labels actually occurring.
+The support of a point is the set of its terminal labels, and
+the support of a team is the set of its vertex labels.
+
+\begin{lemma}\label{copies}
+There is a finite set $V_X$ of at least two labelled vertices,
+using exactly the terminal labels on $X$, with prescribed
+persistent predicates on the teams entirely in $H_X$ or
+entirely in $K_X$. Write $g$ for the corresponding original
+predicate and $g'$ for its prescription. The following hold.
+\begin{enumerate}
+\item At singletons $g'$ has the recorded truth. The prescribed
+profile on $M_{V_X}\star\{\delta\}$ is the original one.
+\item Every inclusion-minimal nonempty team omitting $g'$
+has a corresponding maximal omission of $g$ of the same
+support. The team is the whole $V_X$ exactly when the
+corresponding point is $x_0$. A singleton omission corresponds
+to a terminal.
+\item For any $x\in X$ there is a team with its support, full
+exactly when $x=x_0$, of size at least two if $x$ is
+nonterminal. If $x$ belongs to a single predicate class
+and omits $g$, the team can be required to omit $g'$.
+\end{enumerate}
+The symmetric statement holds for $Y$.
+\end{lemma}
+\begin{proof}
+Here a full team means the whole $V_X$, without $\delta$.
+An omission of a predicate extends to a maximal omission by
+unions of chains of prime filters. A maximal omission is
+either a negative terminal or a type $3$ point, since types
+$4,5$ see a negative terminal and type $2$ sees only omissions.
+
+\smallskip
+\noindent\emph{The root triple occurs again.}
+Use three copies of every label. In each predicate class
+declare a team negative for $g'$ if it contains a negative
+singleton or contains the first two copies of every label in
+some set $S$ occurring as the support of a maximal type $3$
+omission of $g$. All labels of $S$ are positive. There are
+finitely many such sets. The remaining teams are positive.
+The prescription is persistent for truth.
+
+The whole class has the original unary type. Its terminal
+signs agree, and a failure on a team with only positive labels
+occurs exactly when type $3$ occurred in the class. These data
+distinguish the five types by \eqref{types}. The same holds
+with the third copies removed, so the root triple is repeated
+above the root by dropping these copies and retaining $\delta$.
+Every minimal omission comes from one of the listed choices.
+It is proper in $V_X$. If $x_0$ itself is in a single predicate
+class, it cannot be a maximal omission in the present case.
+A repetition would have to retain $\delta$ and a strict point of
+the same unary type. This proves item 2. For item 3 take
+the first two copies of all labels above $x$ for a strict
+point, and all copies for $x_0$. A maximal omission extending
+any given failure supplies the required negative singleton
+or one of the indicated sets $S$.
+
+\smallskip
+\noindent\emph{The root triple does not occur again.}
+There is no $Z_X$ terminal, since dropping $\delta$ would
+then repeat the root triple. In each present class its least
+restriction has no strict successor of the same unary type.
+Otherwise paste that advance with the unchanged restriction
+to the other class, when present, and retain $\delta$.
+This would repeat the triple at a strict point.
+
+Use the following construction separately on each class.
+\begin{itemize}
+\item For type $1$ or $2$ the class cone consists of one
+terminal. Give it a single vertex with the indicated truth.
+\item For type $4$ the class cone is the two-terminal fork.
+Use one positive and one negative vertex, with truth at
+the positive singleton alone.
+\item For type $3$ use three copies of every label, all
+positive on singletons. Make just the whole class negative.
+\item For type $5$ there is one negative terminal, and the
+cone of the least positive restriction has type $3$ with
+all strict successors positive. Use one negative vertex
+and three copies of every positive label. Declare a team
+negative if it contains the negative vertex or contains
+the entire positive part.
+\end{itemize}
+The assertions about the original cones at types $4$ and $5$
+use the pasting argument of \cite[Lemma 2]{two} applied to
+$g$. For type $4$ paste two opposite terminals. Their common
+predecessor must be the root as it sees both signs.
+For type $5$, an advance on the negative side or an advance
+retaining type $3$ on the positive side would paste to a
+strict point of type $5$.
+
+These constructions preserve the type of each class root
+and do not repeat it at a proper subteam of the class.
+Hence the root triple has the required nonrepetition.
+Minimal omissions correspond to the negative terminal or
+the entire positive restriction of type $3$, as appropriate.
+If a class is the entire side its least point is $x_0$,
+and otherwise the entire class is proper. The nontriviality
+of $X$ ensures at least two vertices overall.
+
+For item 3 take all copies of the labels in the support
+when the support is proper, and the whole set at $x_0$.
+A label represented just once is either the sole terminal
+of a singleton class, a terminal in a type $4$ fork, or the
+negative terminal of a type $5$ class. In all cases the
+least restriction to that label is terminal. Thus a
+nonterminal point with just one label has at least three
+copies available. The negative condition is respected.
+In particular an omission with only positive labels in
+a type $3$ or $5$ class must be the entire positive restriction.
+
+If a strict point has full support, some class must have
+repeated copies. Otherwise all classes are singletons or
+type $4$ forks, where full class support forces the root type,
+contradicting nonrepetition after retaining $\delta$.
+Remove one of the repeated copies. At least two vertices
+remain. For a single class of type $3$ no strict point is
+negative. In a single class of type $5$ a point with full
+support has the negative vertex, which was retained. For
+two classes there is no predicate required on a team meeting
+both. This proves item 3 in the final case.
+\end{proof}
+
+\section{Simultaneous placement of defects}
+
+Take the two finite sets $V_X,V_Y$ of Lemma~\ref{copies}.
+We prescribe raw $p$ on the simplex on their disjoint union
+with $\delta,o$. Write $A'_X,B'_X,A'_Y,B'_Y$ for the four
+predicates just constructed. On the pure left make $p$ true
+on the nonempty proper subsets of $V_X$ and nowhere else.
+Do the same on the right with $V_Y$. Give $q$ the pure left
+side. The resulting pure output $b$ fails just at the two
+pure roots. Keep the original terminal matrix on the labels,
+with a zero row and column at the extra vertices.
+
+We select finitely many pairs of nonempty teams
+$(D,E)$ in $V_X,V_Y$ at which we require a mixed omission.
+Each pair has all terminal entries positive. The two
+restrictions needed on the left are
+\begin{equation}\label{safe}
+\begin{aligned}
+ D\text{ wholly in }H_X,\quad E\ne V_Y
+                    &\quad\Longrightarrow\quad A'_X(D)=0,\\
+ D\text{ wholly in }K_X
+                    &\quad\Longrightarrow\quad B'_X(D)=0.
+\end{aligned}
+\end{equation}
+Require also both symmetric restrictions on the right.
+These conditions refer to the prescriptions, independently
+of the eventual mixed valuation.
+
+For a minimal omission $D$ of $A'_X$ choose its corresponding
+maximal omission $x$ by Lemma~\ref{copies}(2). There is
+$y>y_0$ with $p(x,y)$ false by \eqref{A}. The terminal
+rectangle is positive since $x$ is restricted to $H_X$.
+For a minimal omission $D$ of $B'_X$ choose $x$ in the
+same way. There is a defect $(x,y)$, since any strict
+advance of $x$ in a witnessing defect for \eqref{B} would
+still omit $B_X$. In both cases use Lemma~\ref{copies}(3)
+on $Y$ to choose $E$ for $y$.
+
+The supports give a positive terminal rectangle. Also
+$D,E$ cannot both be singletons. If $D$ is a singleton,
+$x$ is terminal, so $y$ is nonterminal since $(x,y)$
+is a defect. The second team then has at least two vertices.
+The left conditions \eqref{safe} hold by the choice of $D$.
+For the right conditions suppose $E$ is wholly in $H_Y$
+and $D\ne V_X$. Then $x>x_0$ by item 2 of that lemma.
+The same defect proves failure of $A_Y(y)$, so the choice
+of $E$ ensures failure of $A'_Y(E)$. If $E$ is wholly in
+$K_Y$, the defect gives failure of $B_Y(y)$, with the
+same conclusion for $B'_Y(E)$. This proves the two right
+conditions. Repeat with the sides exchanged, adding a
+witness for every minimal omission on the right. Each new
+pair satisfies all four conditions for the same reason.
+
+At a mixed point $(D,E)$ now set $p$ true exactly when
+\begin{enumerate}
+\item every terminal entry on $D\times E$ is positive,
+\item $D$ and $E$ are proper subsets of $V_X$ and $V_Y$
+respectively, and
+\item no selected pair is contained in $(D,E)$ componentwise.
+\end{enumerate}
+These conditions are persistent, including projection to pure
+teams. They give the prescribed terminal entries since both
+sides have at least two vertices and no selected pair consists
+of two singletons.
+
+\begin{lemma}\label{correct}
+The predicates computed from this mixed valuation by
+\eqref{A} and \eqref{B} agree exactly with their prescriptions.
+\end{lemma}
+\begin{proof}
+For $A'_X$, every minimal omission has the required defect
+with a proper partner by construction. All larger teams
+within the class also fail the computed predicate. For the
+converse suppose a team $D$ wholly in $H_X$ has a mixed
+omission against a proper team $E$ in $V_Y$. All terminal
+entries there are positive. If $D=V_X$, then originally
+every row was universal and $A_X(x_0)$ failed since
+$p(x_0,y)$ is false at every $y>y_0$. The prescribed root
+type gives $A'_X(D)=0$. Otherwise the omission contains
+a selected pair, and \eqref{safe} gives failure of $A'_X$
+at its left subteam, hence at $D$.
+
+For $B'_X$, the selected pairs also account for every
+prescribed failure. In the converse direction a defect
+above a team wholly in $K_X$ has left subteam $D$ wholly
+in $K_X$ and positive terminal rectangle with a right
+team $E$. The team $E$ cannot equal $V_Y$, as its rows
+are partial. If $D=V_X$, a terminal label of $E$ is positive
+against every original row. An original terminal of this
+label paired with $x_0$ therefore gives a defect. Thus
+$B_X(x_0)$ and its prescribed root value are false.
+Otherwise a selected pair is contained in the defect and
+\eqref{safe} gives the desired failure. The two right-hand
+calculations are identical with the roles exchanged.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Lemma~\ref{correct} preserves the two profiles of the
+product refutation, by Lemma~\ref{copies}. The finite model
+has the same form with $X,Y$ replaced by $M_{V_X},M_{V_Y}$.
+Consequently Lemmas~\ref{visible} and \ref{profiles} apply
+to it, giving identical truth for every formula in $b,C$
+at the root. This refutes $F[b]$ there. The converse is
+$H\subseteq\ML$.
+
+For the finite list take one finite realization per joint
+profile that occurs in finite models of this form. There
+are at most $72^2$ and the root theory depends only on
+the profile. If a test fails in $\ML$ it fails in $H$ and
+has such a finite realization by the proof. The reverse
+direction is immediate. This last argument is an existence
+proof for the list and does not enumerate just the realizable
+profiles.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{woj} P. Wojtylak, \emph{On a problem of H. Friedman
+and its solution by T. Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{two} \emph{Two iterations with an unrestricted first
+input and a fixed regular parameter}, companion research note,
+\texttt{ml-two-iterations.tex}.
+\bibitem{vertices} \emph{Eight vertices for a two-colour fragment
+of the Medvedev uniqueness problem}, companion research note,
+\texttt{ml-eight-vertices.tex}.
+\bibitem{lift} \emph{Lifting valuations on finite simplices
+and the uniqueness of Medvedev logic}, companion research note,
+\texttt{ml-simplex-lifting.tex}.
+\bibitem{one} \emph{Two terminal assignments on each side of a
+fixed conclusion in Medvedev logic}, companion research note,
+\texttt{ml-one-assignment.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,616 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\UU}{\operatorname{Up}}
+\newcommand{\real}{\operatorname{Real}}
+\title{Simultaneous realization on two-terminal orders\\in the Medvedev uniqueness problem}
+\author{Research note}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a structurally complete intermediate logic $H$ with disjunction,
+suppose $H$ is strictly below Medvedev logic. We construct a single
+binary Medvedev theorem and compute exactly which pairs of upsets
+on a class of two-terminal orders are values of its $H$-unifiers.
+Three parts of the order can have arbitrary finite branching and
+arbitrary height. A filtration argument includes infinite orders.
+On the smallest test, fixing the second letter to the indicated
+regular value leaves exactly one missing first value. The result
+uses the two-variable reduction and product lemmas of the
+companion notes. The existence of a strict $H$ remains open here.
+\end{abstract}
+
+\section{The four conditions}
+
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. We use $H\subseteq\ML$ and the Kreisel--Putnam
+axiom in $H$ \cite{woj}. A simplex $M_A$ consists of the nonempty
+subsets of a finite nonempty set $A$ ordered by reverse inclusion.
+Medvedev logic $\ML$ is validity on all such frames. Write
+\[
+ C=\neg\neg q,\quad I=\neg q,\quad e=C\lor I,\qquad
+ F_0=(C\to p)\lor(I\to p).
+\]
+Consider the family
+\begin{equation}\label{family}
+           F=(\neg\neg p\land A(p,C))\to F_0
+\end{equation}
+with arbitrary $A$ in the indicated arguments. For a poset $T$ let
+$\real_H(F,T)$ be the pairs of upsets $(P,Q)$ of $T$ obtained by
+evaluating some pair of formulas $(\alpha,\beta)$ with
+$F(\alpha,\beta)\in H$, under some persistent valuation of the
+inputs on $T$. There is no bound on the finite input alphabet.
+We ask for the exact values of both formulas. For this family,
+a correct value of $\neg\neg\beta$ suffices to correct $\beta$
+itself. Replace $\beta$ by
+$\neg\neg\beta\land(\neg\neg h\to h)$ and assign $Q$ to the
+fresh letter $h$. The second conjunct is dense.
+
+Take a poset $T$ with exactly two maximal points $a,b$ such
+that every point lies below at least one of them. Call points
+lying below just one of them pure, and write $T_a,T_b$ for
+the two pure parts. Write $D$ for the mixed points, those
+lying below both. We impose two conditions on the order.
+\begin{enumerate}
+\item Every pure successor of a mixed point is $a$ or $b$.
+\item For each $d\in D$, the order $D\cap\up d$ is directed
+upwards. Any two points there have a common successor there.
+\end{enumerate}
+Neither $T$ nor its components need be finite. In the finite
+case each mixed point has a unique maximal mixed successor.
+Different components can have different maxima.
+
+Say that $(P,Q)$ is \emph{exceptional} if $a,b\in P$, exactly
+one of $a,b$ belongs to $Q$, and all four conditions hold:
+\begin{equation}\label{four}
+\begin{aligned}
+  &T_a\setminus P\ne\varnothing,\qquad T_b\setminus P\ne\varnothing,\\
+  &\text{some }f\in D\text{ has }D\cap\up f\cap P=\varnothing,\\
+  &\text{some }d\in D\setminus P\text{ has }D\cap\up d\cap P\ne\varnothing .
+\end{aligned}
+\end{equation}
+The last two witnesses must lie in different mixed components.
+Indeed directedness makes the property of having a mixed
+successor in $P$ constant along mixed comparisons.
+
+\begin{theorem}\label{main}
+If $H\subsetneq\ML$, there exists a single $F_H$ of
+\eqref{family} in $\ML$ such that for every $T$ as above
+\[
+ \real_H(F_H,T)=
+ \bigcap_{F\text{ of }\eqref{family},\ F\in\ML}\real_H(F,T)
+   =\UU(T)^2\setminus\{(P,Q): (P,Q)\text{ is exceptional}\}.
+\]
+For a nonexceptional pair one substitution works simultaneously
+for every member of this family in $\ML$. It can be chosen
+in the two original letters, evaluated at $(P,Q)$.
+\end{theorem}
+
+The quantifiers over the order and over the input valuation
+matter. In particular, in the strict case the same separator
+excludes every exceptional pair, even when the input values can
+use all upsets of the order. With $H=\ML$ the identity realizes
+every pair.
+
+\subsection*{Positive cases}
+
+If $Q$ contains both maxima, keep $p$ fixed and replace $q$ by
+$\neg\neg q\to q$. If $Q$ contains neither, use $\bot$ for $q$.
+These give the desired value, and one disjunct of $F_0$ becomes
+provable. Otherwise take $a$ to be the terminal in $Q$.
+On $T$, $C$ and $I$ select $T_a$ and $T_b$. If $P$ omits
+a terminal, use $p\land C$ or $p\land I$ in place of $p$,
+choosing the side containing $P$. Density of this new value
+entails the corresponding regular guard, hence entails the
+new conclusion.
+
+Suppose both terminals belong to $P$. Put $U_0=e\to p$,
+$n_0=p\to e$, $j_0=n_0\to e$. Keeping $q$ fixed, use the
+following four substitutions for $p$ in the order of the
+conditions in \eqref{four}:
+\begin{equation}\label{easy}
+    p\lor C,\qquad p\lor I,\qquad
+    U_0\land(p\lor n_0),\qquad U_0\land j_0 .
+\end{equation}
+These unify every Medvedev theorem of \eqref{family} in $H$,
+by the deletion theorem of \cite{eight}. The first two make
+one disjunct a theorem. The last two follow from the
+all-positive matrix and no-defect lemmas, respectively
+\cite{vertices,lift}. They agree with $p$ on pure points.
+At a mixed point $U_0$ is true by the first order condition.
+Here $n_0$ says there is no mixed successor in $P$, while $j_0$
+says every mixed successor has a further mixed successor in $P$.
+By directedness the latter is equivalent to having some mixed
+successor in $P$. Thus failure of any one condition gives
+exactly the required realization.
+
+\section{Reducing an arbitrary realization to four cones}
+
+A map of orders is bounded if the image of the upper cone at
+every point equals the upper cone at its image. A bounded map
+preserves forcing in both directions for pulled-back valuations,
+by induction on formulas.
+
+\begin{lemma}\label{cones}
+Suppose $(\alpha,\beta)$ realizes an exceptional pair.
+There are finite models of its input letters on the following
+four cones, with the same masks of input truths at the shared
+points $a,b$. The terminal values of $\beta$ are $1,0$
+respectively, after naming $a$ accordingly.
+\begin{enumerate}
+\item A finite order with distinct least and greatest points
+$t,a$, and one with distinct least and greatest points $z,b$.
+In each, $\alpha$ fails only at the least point.
+\item The fork on $a,b$ with root $f$, where $\alpha$ fails
+at $f$.
+\item A finite mixed order $K$ with distinct least and greatest
+points $d,k$, with the two incomparable terminals $a,b$
+placed above all of $K$. Here $\alpha$ fails only at $d$.
+\end{enumerate}
+The strict interiors of the three finite intervals may be empty.
+\end{lemma}
+\begin{proof}
+Use the subformulas of $\alpha,\beta$ and all input letters.
+The type of a point is the subset true there. In the upper cone
+of a pure omission, choose a point of maximal type under
+inclusion among omissions. Above it, quotient the pure cone by
+equality of types and order the types by inclusion. The terminal
+type is greatest, and the least type is the only omission.
+Truth of the listed formulas is preserved. For an implication
+true at a type, all larger types contain it and satisfy its
+local condition. For a failed implication a witness in the
+old cone gives a larger type, possibly the type itself.
+The least and greatest types are distinct by the value of
+$\alpha$. Perform this on both sides.
+
+For a mixed witness work just with the mixed types above it,
+retaining $a,b$ as two separate points above all the types.
+This is allowed even if one of their types coincides with a
+mixed type. The same implication argument works since these
+are exactly the pure successors of every such mixed point.
+Above $f$ choose a maximal mixed type. All mixed points above
+a representative have this type and omit $\alpha$, giving the
+fork. Above $d$ choose a maximal omitting mixed type and take
+the mixed cone of a representative. It still sees a mixed truth
+of $\alpha$ by directedness. Its finite set of types is directed
+under inclusion, hence has a greatest member. The least member
+is the only omission. In all four constructions the original
+terminal masks are unchanged.
+\end{proof}
+
+\section{A separator with two independently variable finite sets}
+
+Hereafter assume $H\subsetneq\ML$. We record the earlier
+inputs used in the construction. By the binary reduction in
+\cite[section on one dense proposition and one regular
+proposition]{review}, we have
+\[
+       B=(\neg\neg u\land(v\to u))\to L(u,v)
+          \quad\text{in }\ML\setminus H .
+\]
+Structural completeness gives a substitution making the
+premise a theorem and leaving the conclusion unproved.
+Use the prime-filter model of the countably generated free
+$H$-algebra with this formula valuation and adjoin a fresh
+least point $x_0$. Call the result $Y$. Set $u,v$ false at
+$x_0$ and write $r=Y\setminus\{x_0\}$. Then
+\[
+             v\subseteq u\subseteq r,\qquad x_0\nf B .
+\]
+For the latter assertion the old root already omits $B$.
+Every point has a maximal extension. We use the algebra of
+formula upsets extended by the new coatom $r$.
+
+The product $X\star Z$ permits separate advances and deletion
+of either coordinate, always retaining at least one. By the
+prefix and finite product lemmas of \cite{review}, the above
+algebra on $Y$ validates $H$, as does the algebra on any
+successive products with finite simplices consisting of
+persistent valuations with allowed $Y$-slices. A slice fixes
+all the finite coordinates and varies the retained point of
+$Y$. Values at points with $Y$ deleted have only the persistence
+requirement. We use no claim about arbitrary upsets on this
+infinite product.
+
+\subsection*{Formulas}
+
+Use the following abbreviations. They differ from the tests
+in equation (26) of \cite{review}.
+\[
+\begin{aligned}
+ h&=I\to p,& E&=I\lor h,& w&=e\lor p,\\
+ n&=w\to e,& l&=n\to e,& j&=l\to w,\\
+ [A]&=E\lor(h\to(e\lor A)),&
+ Q_0&=[n],& P_0&=[j],\\
+ S&=[j\lor l],& Z&=Q_0\to E,& S'&=Z\to S,\\
+ N&=(P_0\to E)\to E,& R&=N\to E,& J&=N\to S',\\
+ M&=N\to P_0,& V&=M\to S',& U&=J\to(M\lor V).
+\end{aligned}
+\]
+Put
+\[
+       G=E\lor N\lor Z\lor J\lor M,\qquad
+       F_1=G\lor(R\to S').
+\]
+Let $B^*$ replace $u,v,\bot$ in $B$ by $G\lor U,G\lor V,G$,
+respectively, preserving all binary connectives. Take
+\begin{equation}\label{test}
+ F_H=\bigl(\neg\neg p\land(F_1\to F_0)\land(B^*\to F_1)\bigr)
+                           \to F_0 .
+\end{equation}
+This is of \eqref{family}, using $I=\neg C$ up to equivalence.
+At any point omitting $G$, the translation evaluates $B$
+in the induced order of points omitting $G$, with letters
+read by $U,V$. This follows by induction since all translated
+formulas hold wherever $G$ holds.
+
+\begin{lemma}\label{finite}
+For any $B\in\ML$, the formula \eqref{test} belongs to $\ML$.
+\end{lemma}
+\begin{proof}
+In a simplex refutation choose an inclusion-minimal team forcing
+the premise and omitting $F_0$. It consists of nonempty pure
+parts $A_0,W$ of colours $C,I$ respectively. Each part omits
+$p$ and every proper nonempty subteam of either part forces $p$,
+by persistence and minimality. Points in this cone omitting
+$E$, called active, are exactly $(A,W)$ with
+$\varnothing\ne A\subseteq A_0$. In particular they form
+the simplex on $A_0$. The full team omits $F_1$.
+
+Call a vertex $c$ of $A_0$ a marker if $(\{c\},W)$ forces
+$P_0$, and a core vertex otherwise. Relative double negation
+on the active order gives $N$ exactly on teams containing
+only markers, and $R$ exactly on teams containing only core
+vertices. All formulas used as consequents in $J,M,Z,R\to S'$
+hold off the active order, except that $Z$ uses $E$ itself,
+which has the same property. Also $Q_0$ implies $P_0$ since
+$n$ implies $j$. Thus failures of $J,M,Z$ on an active team
+depend only on its marker part. Indeed the active witnesses
+for $J,M$ must force $N$, and those for $Z$ must force
+$Q_0$, hence $N$. Failure of $R\to S'$ depends only on the
+core part. In each case the witnesses are tested within their
+own upper cones, unchanged by the other part.
+
+Choose an inclusion-minimal $A\subseteq A_0$ with $F_1$
+false at $(A,W)$. At that point $B^*$ fails and the core
+part of $A$ is nonempty. Any successor omitting $G$ must keep
+$W$ and the entire marker part unchanged. If it lost a marker,
+restoring the full core part of $A$ would retain failure of
+$G$ and restore failure of $R\to S'$, contradicting minimality.
+Conversely every nonempty subteam of the core part with all
+these fixed vertices still omits $G$. The induced order is
+therefore a simplex, contradicting $B\in\ML$.
+\end{proof}
+
+\section{The product refutation}
+
+Use pairwise disjoint finite sets and fresh points
+\[
+ \begin{aligned}
+ A_c&=\Gamma\cup\{\mu,\delta\},& |\Gamma|&\ge2,\\
+ W&=L_0\cup\{\zeta,o\},& |L_0|&\ge2 .
+ \end{aligned}
+\]
+We will freely increase both cardinalities without changing
+\eqref{test}. The frame is
+\[
+               (Y\star M_{A_c})\star M_W .
+\]
+The left side has colour $C$ and the right side colour $I$.
+A left coordinate $A$ consists of an optional $x\in Y$ and
+a subset $D$ of $A_c$, with at least one retained. A right
+coordinate $T$ is a nonempty subset of $W$. Give $q$ the
+pure left side. Give $p$, now denoted $p_*$, the value true on
+each pure side except at its least point.
+
+At a mixed point $(A,T)$, make $p_*$ false if $\delta\in D$
+or $o\in T$. Otherwise use the following table, whose cases
+are taken in order:
+\begin{equation}\label{table}
+\begin{array}{ll}
+\toprule
+ \text{condition} & p_*\\
+\midrule
+ L_0\not\subseteq T & 1\\
+ T=L_0\cup\{\zeta\} & b(A)\\
+ T=L_0 & s(A)\\
+\bottomrule
+\end{array}
+\end{equation}
+Here $b(A)$ holds if $x$ is absent and $\Gamma\not\subseteq D$.
+For $\delta$ absent define $s$ as follows:
+\[
+\begin{array}{ll}
+\toprule
+ \text{condition in order} & s(A)\\
+\midrule
+ \Gamma\cup\{\mu\}\subseteq D & 0\\
+ x\text{ absent} &1\\
+ \mu\in D & v(x)\\
+ D\cap\Gamma\ne\varnothing &u(x)\\
+ D=\varnothing&r(x)\\
+\bottomrule
+\end{array}
+\]
+These assignments are persistent since $b\le s$ and
+$v\le u\le r$. The two distinguished vertices $\delta,o$
+make the mixed value false whenever a pure projection could
+still be its root. All the slices belong to the specified
+algebra.
+
+\begin{lemma}\label{read}
+For all the allowed sizes of $\Gamma,L_0$, this valuation
+refutes \eqref{test} at the root.
+\end{lemma}
+\begin{proof}
+The active points are $(A,W)$. Brackets there test all
+mixed successors with a proper right coordinate. At such
+successors the relative density test $l$ says that every
+maximal mixed successor forces $p_*$. This holds exactly when
+both $\delta$ and $o$ are absent. Indeed, if one is present
+we can retain a mixed terminal pair with that vertex. If
+neither is present, a terminal pair is positive by $|L_0|\ge2$.
+Thus $P_0$ excludes any failure of $p_*$ at a mixed successor
+with both distinguished vertices absent. Also $Q_0$ holds
+just when the left coordinate consists of $\delta$ alone,
+since every other left coordinate has an available positive
+terminal pair. Consequently $Z$ says $\delta$ is absent.
+
+It follows that $P_0$ holds just when $x$ is absent and
+$\Gamma$ is incomplete. In checking this we may delete
+$\delta$ and use the largest positive right set
+$L_0\cup\{\zeta\}$, where the test is $b$. If nothing remains
+on the left after this deletion, $P_0$ holds vacuously.
+Hence $N$ says $x$ is absent, since each lone marker has
+$P_0$ true and each maximal internal point has it false.
+Thus $R$ says only $x$ is present.
+
+For $\delta$ absent, the test $S$ holds precisely when $s(A)$
+holds. A failure of $[j\lor l]$ requires a proper right set
+containing $o$ and a further mixed successor at which $l$ holds
+but $p_*$ fails. Such a successor cannot retain all of
+$L_0\cup\{\zeta\}$, since adjoining $o$ would yield $W$.
+By \eqref{table} it must retain exactly $L_0$ and fail $s$.
+Conversely a failure of $s(A)$ is witnessed at the proper
+right set $L_0\cup\{o\}$ by dropping $o$. This explains why
+the two tests give different readings. The test $S'$ extends
+the calculation to arbitrary $A$ by first deleting $\delta$,
+with vacuous truth if there is no remaining left coordinate.
+
+Now $M$ holds just when $\Gamma$ is incomplete and $J$ holds
+just when $\Gamma\cup\{\mu\}$ is incomplete, by testing
+the marker part alone. Therefore $G$ fails exactly on the copy
+of $Y$ retaining all finite vertices. On this copy $R\to S'$
+reads $r(x)$, so $F_1$ and $F_0$ both fail just at the full
+root. Here and below the statement about $F_1$ also uses its
+disjunct $G$ off the copy.
+
+On the copy, $V=M\to S'$ reads $v(x)$. Indeed retaining only
+$x$ and $\mu$ on the left tests $v(x)$, and if $v(x)$ holds
+then all the required tests hold by persistence and the table.
+For $U$ only successors with $J$ true and $M$ false matter.
+They retain $\Gamma$ and omit $\mu$. At them $V$ reads
+$u$ when the internal coordinate is retained, by keeping one
+member of $\Gamma$ and using $|\Gamma|\ge2$. Without that
+coordinate $V$ holds automatically. Thus $U$ reads $u(x)$.
+
+It follows that $B^*$ fails at the root. Since $F_0,F_1$
+fail just there, both implications in the premise hold
+everywhere. All terminal points force $p_*$. This proves
+the refutation.
+\end{proof}
+
+\section{Transporting all three intervals}
+
+Take the four finite cones from Lemma~\ref{cones}. A mask
+means the set of input letters of $\alpha,\beta$ true at a
+point of these models. Write $m(y)$ for the mask at $y$.
+We give the inputs a single allowed valuation on the product
+of Lemma~\ref{read}.
+
+\subsection*{The pure sides}
+
+There is a bounded map $\pi_c$ of the pure left side onto
+$[t,a]$ with just the root sent to $t$. To see this,
+reserve distinct members of $\Gamma$ as labels for the
+elements of $(t,a)$, increasing $|\Gamma|$ if needed.
+If $x$ is absent, $x\ne x_0$, or any unlabelled vertex of
+$A_c$ is missing, send the point to $a$. Otherwise consider
+the set of interval elements whose labels are missing.
+The empty set gives $t$, a nonempty chain gives its greatest
+member, and any other set gives $a$. This map is monotone.
+At any image below $a$, any strictly larger interior element
+can be reached by deleting its label. Deleting $\delta$ reaches
+$a$. This proves boundedness. In particular every point
+without $\delta$ and every terminal has image $a$.
+
+Map the pure right side onto $[z,b]$ by the same missing-label
+rule, using vertices of $L_0$ for $(z,b)$, with no internal
+coordinate condition. The vertices $o,\zeta$ are unlabelled,
+so a point without $o$ or a singleton always maps to $b$.
+Call the map $\pi_i$. Use the masks of these two images on
+the pure sides. Thus $\alpha$ has exactly the prescribed pure
+value. All preimages of upsets have allowed slices, since on
+a fixed left marker set the only possible additional test on
+$Y$ is being off $x_0$.
+
+\subsection*{Positive mixed points}
+
+Choose $L_0$ large enough also to label every element of
+$(d,k)$ injectively, leaving at least two spare vertices in
+$L_0$. These labels are independent of the pure right labels.
+Every positive mixed point has pure projections with images
+$a,b$, since it omits $\delta,o$. At such a point put
+\[
+                H_*(A,T)=p_*(A,T\cup L_0).
+\]
+This is persistent on mixed points. Define its image $\pi_m$
+in $K\setminus\{d\}$ by the following rules:
+\begin{itemize}
+\item Use $k$ if $H_*$ holds or if any spare is absent.
+\item Otherwise use the greatest element of the set of
+missing mixed labels when it is a chain, and $k$ when it
+is not a chain.
+\end{itemize}
+In the second rule the set is nonempty, since otherwise the
+original positive point would force $H_*$. The map is monotone.
+At any image below $k$ we can delete a label of a higher
+interior element, or delete a spare to reach $k$. The right
+coordinate stays nonempty. These deletions leave $T\cup L_0$
+unchanged. They therefore preserve failure of $H_*$.
+This proves boundedness on positive mixed cones, including
+the two pure terminal images reached by deleting a coordinate.
+Use $m(\pi_m)$ on the positive mixed points. The map has
+allowed preimages of upsets there. On a fixed pair of finite
+slices its image is either constant or changes from one
+specified interior point to $k$ when $H_*$ becomes true.
+
+\subsection*{Maximal omissions}
+
+A maximal mixed omission means here a mixed point maximal
+among \emph{all} omissions of $p_*$. In particular both pure
+projections are positive.
+If $\delta$ or $o$ is retained, shrink to a terminal pair
+retaining this vertex. That pair still omits $p_*$, so the
+point was already the pair. Its two pure successors have
+images $a,b$. Use $m(f)$ there.
+
+Every other maximal mixed omission retains all of $L_0$
+by \eqref{table}. Its pure projections have images $a,b$.
+Every strict mixed successor is positive, with image above
+$d$. All prescribed strict images are reached already by
+single deletions. Deleting the label of any element of $(d,k)$
+gives that element, because restoring $L_0$ restores the
+omission. Deleting a spare gives $k$. Both moves retain a
+nonempty right coordinate. Hence assigning $m(d)$ at the
+omission gives a bounded map of its whole cone to the
+fourth model of Lemma~\ref{cones}. This also explains the
+use of the test $H_*$ at positive points. A change in a
+different coordinate that already removed the omission sends
+the point to $k$ and creates no further requirement.
+
+\subsection*{A single allowed valuation}
+
+The set of maximal omissions need not itself be definable.
+The following prescription avoids using it in a formula.
+On mixed points write $D_0$ for the condition that both pure
+images are terminal, and put
+\[
+                  n_*=p_*\to e,\qquad j_*=n_*\to e .
+\]
+Here $e$ is the upset of pure points. Give every mixed point
+the union of the applicable masks
+\[
+\begin{array}{c|l}
+\text{condition}&\text{mask}\\ \hline
+ p_*             &m(\pi_m)\\
+ D_0\land n_*    &m(f)\\
+ D_0\land j_*    &m(d).
+\end{array}
+\]
+Use the empty mask when no rule applies. These assignments
+are persistent on mixed points, and across deletions by
+$D_0$ and the common terminal masks. At a positive mixed point
+$n_*$ fails and $m(d)\subseteq m(\pi_m)$, so its mask is
+unchanged. At a terminal negative pair $n_*$ holds and $j_*$
+fails. At any other maximal mixed omission there is a positive
+mixed successor, and all strict mixed successors are positive,
+so $j_*$ holds and $n_*$ fails. Thus exactly the desired masks
+are obtained. All mixed slices are allowed by the preceding
+slice calculations and closure under implication.
+
+Every omission extends to a maximal one. For a chain of
+omissions, pass to a tail with constant finite coordinates
+and constant presence or absence of the internal coordinate.
+If the latter varies in the old prime-filter model, its
+union is a prime filter still omitting the relevant formula
+on this slice. The case of a constant added root is immediate.
+Use the maximal principle. The bounded maps now give
+$\alpha=p_*$ on positive points and maximal omissions, hence
+everywhere by persistence. The terminal values of $\beta$
+give precisely the required $\neg\neg\beta$ on the product.
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+An $H$-unifier realizing an exceptional pair would, by the
+transport above, refute its instance of \eqref{test} on
+an allowed valuation in an algebra validating $H$. This
+contradicts theoremhood in $H$. Lemma~\ref{finite} and the
+positive cases prove both equalities.
+\end{proof}
+
+\section{The smallest example and the unresolved implication}
+
+Consider the order with two terminals $a,b$, pure chains
+$t<a$ and $z<b$, a mixed point $f$ just below $a,b$, and
+$d<k$ with $k$ just below $a,b$. There are no further
+comparisons except those forced by transitivity. It is the
+seven-point test for a dense inverse in \cite{lift,eight}.
+Write $c=\{t,a\}$ and $p_0=\{a,b,k\}$.
+
+\begin{corollary}\label{seven}
+In the strict case there is a Medvedev theorem $F_H$ of
+\eqref{family} such that on this order, with $q$ kept fixed
+at $c$, the possible first values of its unifiers are exactly
+\[
+                       \UU(T)\setminus\{p_0\}.
+\]
+This remains true with binary substitutions $(s(p,q),q)$
+evaluated at the fixed pair $(p_0,c)$. The algebra has
+$29$ elements.
+\end{corollary}
+\begin{proof}
+The four conditions force exactly $p_0$. The positive
+realizations for this $c$ all keep $q$ fixed. At $(p_0,c)$
+the principal upsets of $a,b,t,z,k,f,d$ are given respectively by
+\[
+ C\land p,\quad I\land p,\quad C,\quad I,\quad p,\quad
+ (e\to p)\land(p\to e),\quad (e\to p)\land((p\to e)\to e).
+\]
+Thus the pair generates the algebra. Precompose a positive
+realization by substituting a defining formula for the desired
+first input. There are $1+2+2$ upsets omitting at least one
+terminal. With both terminals present there are $2^3$ choices
+on $t,z,f$ and three on $d,k$.
+\end{proof}
+
+In particular equality $H=\ML$ is equivalent to closure under
+binary meets of the possible first values in
+Corollary~\ref{seven} for every Medvedev theorem of
+\eqref{family}. Under equality every value is attained by
+a defining formula. Under strict inclusion $p_0\cup\{t\}$
+and $p_0\cup\{z\}$ are attained and their intersection is
+missing. This closure concerns \emph{values} at one fixed
+valuation. It does not require that the pointwise conjunction
+of two unifying formulas again unify the premise.
+Even this weaker closure has not been derived from structural
+completeness and disjunction here.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{woj} P. Wojtylak, \emph{On a problem of H. Friedman
+and its solution by T. Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{review} \emph{Finite frames and free algebras in
+Friedman's Problem 41}, companion research note,
+\texttt{friedman41-followup-review.tex}.
+\bibitem{vertices} \emph{Eight vertices for a two-colour fragment
+of the Medvedev uniqueness problem}, companion research note,
+\texttt{ml-eight-vertices.tex}.
+\bibitem{lift} \emph{Lifting valuations on finite simplices
+and the uniqueness of Medvedev logic}, companion research note,
+\texttt{ml-simplex-lifting.tex}.
+\bibitem{eight} \emph{One eight-point valuation for the uniqueness
+of Medvedev logic}, companion research note,
+\texttt{ml-eight-points.tex}.
+\end{thebibliography}
+\end{document}

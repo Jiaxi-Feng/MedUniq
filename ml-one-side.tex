@@ -1,0 +1,634 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\nr}{\neg_R}
+\newcommand{\tp}{\operatorname{tp}}
+\title{One constant pure side and the four conditions\\in the Medvedev uniqueness problem}
+\author{Research note}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a structurally complete intermediate logic with the disjunction
+property, equality with Medvedev logic reduces to agreement on
+formulas in a dense letter and a regular parameter for which the
+parameter implies the letter. A local condition distinguishes changes
+in the two coordinates of a mixed team. This gives a translation
+with an exact cost of four extra vertices, relative to a root
+normalization. Applied to the four conditions in the ten-vertex
+test, the translation shows that deleting any one of them makes
+agreement equivalent to unrestricted equality. We also obtain a
+necessary separation between two conclusions for every hypothetical
+witness. The equality question itself remains unresolved.
+\end{abstract}
+
+\section{The one-sided question}
+
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. We use $\mathsf{KP}\subseteq H\subseteq\ML$
+\cite{woj}. A simplex $M_V$ consists of the nonempty subsets
+(teams) of a nonempty finite set $V$, ordered by reverse inclusion.
+Its vertices are the elements of $V$. Valuations persist to
+subteams. Medvedev logic $\ML$ is validity on these simplices.
+Write
+\[
+ C=\neg\neg q,\quad I=\neg q,\quad e=C\lor I,\qquad
+ a=C\to p,\quad d=I\to p.
+\]
+The two pure sides are given by $C,I$. A point omitting $e$ is
+mixed. On a simplex these two colours are determined by the values
+of $q$ on singletons. A mixed edge consists of one vertex of
+each colour. Its sign is positive if $p$ holds there, negative
+otherwise.
+
+\begin{theorem}\label{main}
+The following are equivalent.
+\begin{enumerate}
+\item $H=\ML$.
+\item For every formula $L$ in the indicated two arguments,
+\[
+ J_L=(\neg\neg p\land (C\to p))\to L(p,C)
+                 \quad\text{satisfies}\quad
+ J_L\in\ML\ \Longrightarrow\ J_L\in H .
+\]
+\item For every $L$, the same implication of memberships holds
+for the formula $L(C\lor(\neg\neg p\to p),C)$.
+\end{enumerate}
+\end{theorem}
+
+Indeed the last two membership tests agree in each intermediate
+logic. The indicated replacement is dense, is implied by $C$, and
+agrees with $p$ under the premise of $J_L$. If both pure sides
+are required to force $p$, the corresponding agreement always
+holds, as explained in Section~\ref{both}.
+
+For the reduction we use a single input from \cite[Corollary on
+comparable letters, preceding equation (26)]{review}. If $H$ is
+strictly contained in $\ML$, some formula
+\begin{equation}\label{source}
+         B=(\neg\neg u\land(v\to u))\to L_0(u,v)
+\end{equation}
+belongs to $\ML\setminus H$. We give the translation for each
+$B$ of this form. Our argument uses a variant of the method of
+keeping two witnesses in \cite[Section 2]{colour}. Here one of
+the pure omissions used there is no longer available.
+
+\section{Keeping two witnesses}
+
+Put
+\[
+ n=p\to e,\qquad l=n\to e,\qquad j=l\to(e\lor p),\qquad
+ R=e\lor d,\qquad W=(d\land j)\to(e\lor p\lor n).
+\]
+On mixed teams $n$ excludes positive edges, and $l$ excludes
+negative edges. Indeed every mixed team has a mixed edge, and
+a mixed truth of $p$ persists to its edges. A failure of $W$
+means there is a mixed successor forcing $d$ with both signs
+of edge and no mixed omission of $p$ with all edges positive.
+We use $\nr D=D\to R$ and define
+\[
+ A_1=\nr n\land W,\qquad A_2=\nr n\land\nr W,\qquad
+ \Phi=\big((A_1\to R)\lor(A_2\to R)\big)\to
+                         (R\lor n\lor\nr n).
+\]
+On the order omitting $R$, whenever $n$ is false but accessible,
+$\Phi$ demands access to both $A_1$ and $A_2$ on that order.
+These are incompatible there, and neither permits access to $n$
+there. This is a demand for three distinguishable successors.
+
+\begin{lemma}\label{align}
+Suppose $\Phi$ holds on a simplex with $I$-part $D$ and
+$C$-part $P$. Let $X\subseteq D$ be inclusion-minimal among
+nonempty teams omitting $p$. If $(X,\{c\})$ forces $n$ for
+some $c\in P$, it does so for every $c\in P$. Here a pair
+of disjoint teams denotes their union.
+\end{lemma}
+\begin{proof}
+Otherwise take $c,c'$ with opposite readings. At
+$(X,\{c,c'\})$, $R$ fails, $n$ fails and $n$ is accessible
+at a point omitting $R$. By minimality of $X$, the only
+successors omitting $R$ are the point itself and the two
+points using a single vertex of $P$. The point itself and
+the one using $c$ do not force $\nr n$. Only one point
+remains for the two incompatible demands of $\Phi$.
+\end{proof}
+
+Define
+\begin{equation}\label{tests}
+ \begin{aligned}
+ N&=n\to R,& G&=(d\land l)\to(e\lor p),&
+ F&=G\lor N,\\
+ E&=G\lor l,& T&=G\to R,& V&=R .
+ \end{aligned}
+\end{equation}
+Notice $V\to T$. A failure of $N$ gives a mixed team with
+all edges negative whose pure $I$-part omits $p$. A failure
+of $G$ gives a mixed team with all edges positive, with
+$p$ true on the pure $I$-part but false on the mixed team.
+
+Let $B^*$ be $B$ with $\bot,u,v$ replaced respectively by
+$E,E\lor T,E\lor V$, preserving $\land,\lor,\to$.
+It holds off the order omitting $E$, and evaluates $B$ on
+this order with the values $T,V$, by induction on formulas.
+Put
+\begin{equation}\label{translated}
+ \Psi_B=\neg\neg p\land a\land\Phi\land(B^*\to F),
+                  \qquad K_B=\Psi_B\to F .
+\end{equation}
+The last two conjuncts of $\Psi_B$ can be moved into the
+consequent of $J_L$ by currying.
+
+\begin{theorem}\label{exact}
+For $B$ of \eqref{source} and $J=H,\ML$,
+\[
+                       K_B\in J\quad\Longleftrightarrow\quad B\in J.
+\]
+If $B\notin\ML$, let $s_0(B)$ be the smallest number of vertices
+refuting $B$ at the full team with both letters false there.
+Let $s$ count the least number in an unrestricted refutation.
+Then
+\[
+                         s(K_B)=s_0(B)+4 .
+\]
+\end{theorem}
+
+\section{Extracting the original simplex}
+
+Suppose $\Psi_B$ holds on a simplex where $F$ fails. Choose
+a witness to failure of $N$ and shrink its $I$-part to
+a minimal pure omission $X$, retaining one $C$-vertex.
+By Lemma~\ref{align} every edge from $X$ to the entire
+$C$-part is negative. Independently choose a minimal mixed
+witness $(M,P)$ to failure of $G$. In particular $M$ has
+colour $I$, $P$ has colour $C$, and $d,l$ hold at this
+witness while $p$ fails. All its edges are positive. Thus
+$M$ is disjoint from $X$, and $|M|+|P|\ge3$ since the
+witness itself cannot be an edge.
+
+At the union of $X,M,P$, $F$ still fails. Within this cone
+a witness to failure of $G$ cannot use any member of $X$
+since it must force $l$. By minimality it is exactly $(M,P)$.
+Thus $G$ fails precisely when all of $M,P$ are retained, and
+$E$ fails precisely when in addition a nonempty part of $X$
+is retained. This order is a copy of $M_X$. The premise forces
+$B^*$ to fail at the union, so $B$ fails on $M_X$. This proves
+the implication $B\in\ML\Rightarrow K_B\in\ML$.
+
+\begin{lemma}\label{cost}
+One may delete one vertex from $X$ while retaining failure of
+$B$ and making both readings false at the remaining full team.
+\end{lemma}
+\begin{proof}
+Fix $b\in M$ and $c\in P$. At $(X\cup\{b\},\{c\})$
+the negative witness with $X$ is accessible, $R$ fails, and
+$n$ fails by the edge $(b,c)$. Apply $\Phi$. Each witness
+to $A_1,A_2$ omitting $R$ must retain $b,c$ and a nonempty
+part of $X$. Otherwise it forces $n$ or $R$. No such witness
+can retain all of $X$ because it forces $\nr n$.
+
+Shrink the $A_1$ witness to one minimal among its successors
+omitting $R$. It still forces $W$. Its part in $X$ must be
+a singleton $\{i\}$. Indeed if it contained two or more
+vertices, keep just one with $b,c$. By minimality the resulting
+triple forces $d$, and its two mixed edges have opposite signs.
+It forces $j$ since its only all-positive mixed successor is a
+positive edge. This would contradict $W$.
+Thus the pure pair $\{i,b\}$ omits $p$. The $A_2$ witness
+cannot contain $i$ since it forces $\nr W$ and the triple
+$i,b,c$ forces $W$ but omits $R$.
+
+Both triples or larger witnesses omit $R$ and force $G$.
+Indeed all their positive edges use just $b,c$, and $\{b,c\}$
+itself forces $p$. Hence in the extracted simplex $T$ fails
+at $\{i\}$ and at $X\setminus\{i\}$, by using respectively
+the $A_1$ and the $A_2$ witness. The latter team also omits $V$.
+A witness to failure of \eqref{source} requires $T$ dense,
+so cannot retain $i$. Failure of $B$ therefore survives on
+$X\setminus\{i\}$ with both readings false at its root.
+\end{proof}
+This proves $s(K_B)\ge s_0(B)+4$.
+
+\section{A construction with four extra vertices}\label{build}
+
+Products $X\star Y$ allow either coordinate to be deleted and
+each retained coordinate to be advanced independently. At least
+one coordinate is retained. Products of simplices are simplices
+on the disjoint union.
+
+Take a rooted order $Y$ with least point $y_0$ carrying values
+$u,v$ such that $u$ is dense, $v\le u$, both fail at $y_0$,
+and $B$ fails there. Assume every point reaches a terminal.
+For $B\notin\ML$ we can use a simplex of size $s_0(B)$.
+This size exists since one can duplicate a vertex of a
+countermodel, pull back by the projection and make both letters
+false at the new full team. A proper face still refutes $B$.
+On a model of least such size replace $u,v$ simultaneously by
+$u\lor\neg u,v\land u$. The original witness to failure of
+\eqref{source} and its cone are unchanged. The full team still
+omits both letters, since some vertex forces $u$.
+
+For $B\notin H$, structural completeness gives a substitution
+proving the premise of \eqref{source} while leaving $L_0$
+unproved. Take its formula values in the prime-filter model of
+the countable free $H$-algebra. The theorem filter is the least
+point by disjunction. Add a new least point, making both
+letters false there. The old root still witnesses failure of
+$B$. We use the prefix and finite product lemmas of \cite{review}:
+adjoining the new root with the additional coatom preserves
+validity of $H$, as do products with finite simplices when each
+slice on the original factor is a member of this algebra.
+The values below use just those slices.
+
+Introduce one extra vertex $\delta$, two vertices $b_1,b_2$
+and a final vertex $c$. Take
+\[
+       D=Y\star\{\delta\},\qquad
+       (D\star M_{\{b_1,b_2\}})\star\{c\}.
+\]
+Only $c$ has colour $C$. Give $q$ the value true just there.
+The whole $I$-part omits $c$. On a nonempty $D$-coordinate
+$k$, put
+\[
+ t(k)=u(y),\quad v_0(k)=v(y)\quad\text{if $k=y$ alone in $Y$},
+ \qquad t(k)=v_0(k)=0\quad\text{if $\delta$ is present}.
+\]
+Write $k_0=(y_0,\delta)$. The pure $I$-values of $p$ are
+\[
+\begin{array}{c|ccc}
+\toprule
+&\text{no }b_i&\text{one }b_i&\text{both }b_i\\
+\midrule
+ k\text{ present}& k\ne k_0&t(k)&v_0(k)\\
+ k\text{ absent}&\text{--}&1&1\\
+\bottomrule
+\end{array}
+\]
+At $c$ put $p=1$. At mixed points put $p=1$ just on the two
+edges $\{b_i,c\}$. This is persistent since $v_0\le t$ and
+$t(k_0)=0$. The letter is dense and $a$ holds everywhere.
+
+On mixed points $n$ says no $b_i$ is present, and $l$ says
+the $D$-part is absent. Every mixed point retaining a
+$D$-coordinate can reach a negative edge. Thus $G$ fails
+exactly when $b_1,b_2,c$ are all present. Failure of $N$
+requires $k_0$ and $c$ and suffices there. Consequently only
+the root omits $F$. The order omitting $E$ is the copy of
+$D$ with $b_1,b_2,c$ retained. On this copy $V=v_0$ and
+$T=t$. Indeed $G\to R$ requires $d$ after dropping at least
+one of $b_1,b_2$ while keeping $c$ and a nonempty $I$-part.
+The two single-marker slices give $t$, and $t$ suffices on
+all the remaining slices. Dropping $\delta$ gives a copy of
+$Y$ on which the original $B$ fails. Therefore $B^*$ fails
+at the root as well, giving $B^*\to F$ throughout.
+
+It remains to check $\Phi$. Any point omitting $R,n,\nr n$
+retains $k_0$, some $b_i$, and $c$. For $A_1$ retain just
+$\delta,b_i,c$. This triple omits $R$, has no $R$-omitting
+successor forcing $n$, and forces $W$, since no mixed successor
+forcing $d$ has both signs. For $A_2$ retain $y_0,b_i,c$
+without $\delta$. This point omits $R$ by $u(y_0)=0$.
+Every successor omitting $R$ retains $b_i,c$ and some $y$
+omitting $u$, since a $Y$-coordinate alone on the $I$-side
+forces $p$. Thus $\nr n$ holds. From each such successor
+advance $y$ to a terminal. The resulting triple forces $d$
+by density of $u$ and has opposite signs with no all-positive
+mixed omission. Thus $W$ fails at every one of those successors
+omitting $R$, giving $\nr W$. This verifies $\Phi$ and
+finishes the refutation of $K_B$. It proves the upper bound on
+$s(K_B)$ and the implication $K_B\in H\Rightarrow B\in H$.
+
+\section{Extraction in the free model}\label{canonical}
+
+We give the reverse implication for $H$ as well. We use
+the following facts from \cite[Sections 2--3]{vertices}
+and \cite[Lemma 6]{lift}. In the prime-filter model, terminal
+points are Boolean assignments. Every omission extends to
+a maximal omission by taking unions of chains. At a point
+with terminals of both colours there are least pure restrictions.
+Any advances of these restrictions can be pasted as the least
+pure restrictions of a successor. The colours here may be given
+by the terminal signs of a substituted formula. On products
+with deletion of two cones, persistent valuations clopen
+on each of the three parts validate $H$. All formula values
+are again clopen on each part, and their slices on a factor
+are formula upsets. Products with a further singleton are
+allowed by the finite product lemma. Clopen refers to the
+topology generated by truth and omission of formulas.
+
+Suppose $K_B\notin H$. Obtain a substitution $\sigma$ with
+$\sigma\Psi_B\in H$, $\sigma F\notin H$. We suppress $\sigma$
+at output letters. Since $G,N$ are both unproved, there are
+mixed witnesses $r,s$ to the omissions
+\[
+  r\Vdash d\land l,\quad r\nf p,\qquad
+  s\Vdash n,\quad s\nf R.
+\]
+Choose $r$ maximal omitting $e\lor p$ above the first witness.
+It still forces $d,l$. Pass from $s$ to a pure $I$-successor
+$t$ maximal omitting $p$, and choose a pure $C$-terminal $c_0$
+above $s$. Write $X=\up t$, $Z=\up r$.
+
+\begin{lemma}\label{universal}
+For each terminal of $X$, its edge to any $C$-terminal is
+negative under every compatible choice of raw inputs at the
+edge. Compatibility means that an input true at the edge is
+true at both terminals.
+\end{lemma}
+\begin{proof}
+First pair $X$ with $c_0$. Each terminal $i$ of $X$ can
+be pasted with $c_0$ above $s$ as the two least restrictions.
+Advance to a maximal mixed point. Its pure successors are just
+$i,c_0$, and $n$ persists from $s$. This supplies one negative
+edge valuation for each $i$. It is enough to choose one such
+mask of true inputs for each of the finitely many terminal
+assignments to the raw letters occurring in $\sigma p,\sigma q$.
+The edge calculation depends only on those assignments and
+the mask. Extend these choices to the mixed slice by using
+the corresponding mask where all available terminals have
+that assignment and intersecting it with the actual pure
+input values. Elsewhere use the empty mask. Uniformity of a
+terminal assignment is a regular guard. Thus these mixed values
+are clopen and persistent. Every mixed point reaches one of
+the negative edges, and a positive mixed truth would persist
+to an edge. Hence $(t,c_0)$ forces $n$.
+
+Now add a separate singleton of any $C$-assignment $c_1$, even
+a copy of $c_0$. On its pairs with $X$ use any desired
+compatible mask at a specified terminal, extended by the
+same procedure. At points retaining both singletons use the
+empty raw mask. Both copies keep colour $C$ by their terminal
+values. Since $\sigma\Phi$ is a theorem it holds on this
+product. On the part above $(t,c_0,c_1)$ omitting $R$ one
+must keep $t$ and a nonempty subset of the two singletons,
+by maximality of the pure omission and the interpretation
+of $d$. Thus the argument of Lemma~\ref{align} applies
+literally. The point $(t,c_1)$ forces $n$, proving the claim.
+\end{proof}
+
+Take the product $X\star Z$, keeping the raw valuations within
+each factor and making raw inputs false when both are present.
+The theorem $\sigma\Psi_B$ holds. A mixed point retaining
+$X$ can reach an edge from a terminal of $X$ to a $C$-terminal
+of $Z$. By Lemma~\ref{universal} this edge is negative, so the
+point cannot force $l$. Within $Z$ only $r$ witnesses failure
+of $G$, by maximality. Thus $G$ fails precisely when $r$ is
+retained, and $E$ fails precisely when $r$ and a coordinate
+of $X$ are both retained. At $(t,r)$ a $C$-terminal of $Z$
+can be retained with $t$, giving $n$ by the lemma and
+omitting $R$ because $t$ omits $p$. Therefore $F$ fails and
+so does $B^*$. The order omitting $E$ is a copy of $X$ with
+formula slices for $T,V$. It refutes $B$, hence $B\notin H$.
+This proves Theorem~\ref{exact}, and Theorem~\ref{main}
+now follows from \eqref{source}.
+
+\section{The two outcomes of one substitution}
+
+\begin{proposition}\label{necessary}
+Let $B\in\ML$ and suppose $\sigma\Psi_B\in H$, $\sigma F\notin H$.
+Then
+\[
+              \sigma N\in\ML\setminus H,\qquad
+              \sigma d\notin\ML .
+\]
+In fact $\sigma d$ fails on two vertices. At least three
+distinct Boolean assignments of the raw letters giving colour
+$I$ and one giving colour $C$ are required.
+\end{proposition}
+\begin{proof}
+If $\sigma N$ failed on a simplex, take a minimal pure
+$I$-omission $X$ as in Section 3, with its negative edges
+to a retained $C$-vertex. In the proof of
+Lemma~\ref{universal} use this finite simplex on $X$ in
+place of the cone, keeping the given edge values to that
+vertex. The same two-singleton argument gives the lemma
+for $X$. Now take the product of $M_X$ with $Z=\up r$ from
+Section~\ref{canonical}. It validates $\sigma\Psi_B$ by the
+finite product lemma. The extraction in that section gives
+a failure of $B$ on $M_X$, which is impossible. Thus
+$\sigma N\in\ML$, and its omission in $H$ is given.
+
+For the second assertion go back to $X=\up t$. Above $r$
+take a maximal mixed point. Its mixed successors consist of
+itself alone and $p$ holds there by $l$. Its pure restrictions
+must be terminals, since a strict advance of either could
+be pasted with the other to give a strict mixed successor.
+This gives a positive edge on two terminals $b,c$ of colours
+$I,C$ with compatible raw inputs. In the product of $X$ and
+this edge, prescribe arbitrary compatible masks on the pairs
+of terminals of $X$ with $b$, using one choice per raw terminal
+assignment. Use the clopen extension of Lemma~\ref{universal}
+on this slice and the empty mask on the remaining new slices.
+The edges from $X$ to $c$ are all negative by that lemma.
+
+At $(t,b,c)$ apply $\Phi$ as in Lemma~\ref{cost}. The two
+witnesses omitting $R$ retain $b,c$ and a coordinate of $X$.
+At the $A_1$ witness, advance the latter coordinate to any
+terminal $i$. If the pure pair $i,b$ forced $p$, the triple
+$i,b,c$ would force $d$ and have two opposite edges and no
+all-positive omission. This contradicts $W$. Thus $i,b$
+omits $p$. At the $A_2$ witness, every such terminal
+advance instead gives a pair forcing $p$. Indeed if the
+pair omitted $p$ then $i,b,c$ would omit $R$ and force $W$,
+contradicting $\nr W$.
+
+In particular the pure $I$-pair in the first case refutes
+$\sigma d$. Moreover there must be a terminal assignment
+of $X$ for which every compatible mask with $b$ gives a pure
+omission, since otherwise we could choose a positive value
+for each assignment. There must also be one for which every
+mask gives a truth, by the second case. These assignments
+are distinct. Neither equals that of $b$ by
+Lemma~\ref{universal} and the positive edge $b,c$. This proves
+the claim.
+\end{proof}
+
+\section{Deleting any one of four conditions}
+
+Return to an unrestricted letter $p$ with $C,I,e,a,d,n,l,j$
+as above. Put $U=a\land d$, $F_0=a\lor d$, and
+\[
+ \begin{array}{ll}
+ N_1=n,& N_3=(U\land l)\to(e\lor p),\\
+ N_4=(U\land j)\to(e\lor p\lor n),&
+ N_5=U\to(e\lor l\lor j).
+ \end{array}
+\]
+For $rs=14,35$ let
+\[
+ \Lambda_{C,rs}=(a\land N_s)\to(e\lor d\lor N_r),
+ \qquad
+ \Lambda_{I,rs}=(d\land N_s)\to(e\lor a\lor N_r).
+\]
+For a conjunction $D$ of some of these four conditions set
+\[
+              F_D(A)=(\neg\neg p\land D\land A(p,C))\to F_0 .
+\]
+With all four conditions, \cite[Theorem 1]{ten} gives agreement
+of $H,\ML$ on this family and a sharp ten-vertex test.
+
+\begin{theorem}\label{four}
+For every proper subcollection of the four conditions, with
+conjunction $D$,
+\[
+    H=\ML\quad\Longleftrightarrow\quad
+   \text{for all }A,\quad F_D(A)\in\ML\ \Longrightarrow\ F_D(A)\in H.
+\]
+\end{theorem}
+\begin{proof}
+Any conditions absent from a chosen subcollection can be
+inserted into $A$. It suffices to treat deletion of a single
+condition. By symmetry of colours and \cite[Theorem 2]{ten},
+which handles the two deletions with $rs=35$, it remains to
+delete $\Lambda_{C,14}$ alone.
+
+Suppose $H\ne\ML$. Take a missing theorem of Theorem~\ref{main}
+and write it as
+\[
+                   J=(\neg\neg u\land(w\to u))\to L(u,w)
+\]
+with $w$ a regular parameter. In the outer letters use
+\[
+ \begin{aligned}
+ E_0&=I\lor d,& [S]&=E_0\lor(d\to(e\lor S)),\\
+ Q&=[n],& Z&=Q\to E_0,& G_0&=E_0\lor Q,\\
+ U'&=G_0\lor(Z\to[j]),&
+ W'&=G_0\lor(Z\to[l]).
+ \end{aligned}
+\]
+Let $J'$ translate the displayed expression for $J$ using
+bottom $G_0$ and readings $U',W'$. Use $A=J'\to F_0$.
+
+First $F_D(A)\in\ML$ even with no conditions. Otherwise
+minimize a team forcing the premise and omitting $F_0$.
+Its two pure parts $V,W$ omit $p$ only at their full teams,
+and each has at least two vertices by density. Points
+omitting $E_0$ retain all of $W$ and a nonempty part of $V$.
+There $Q$ means no positive edge, since the bracket checks all
+mixed successors with proper right part. Call a vertex of $V$
+live if it has a positive partner in $W$. Then $Z$ means all
+retained vertices of $V$ are live. Points omitting $G_0$
+have a nonempty live part and project boundedly onto the
+simplex of live vertices by forgetting the others. The root
+must be such a point because $J'$ fails.
+
+At such a point $Z\to [S]$ reads $[S]$ at its live part
+with all of $W$ retained, by persistence and leastness of
+that restriction. Thus $U'$ is a persistent reading on the
+projected simplex. The reading $W'$ says every retained
+live vertex has all its incident edges positive. Indeed all
+these edges occur at proper right parts, and if all are
+positive then $l$ holds at all mixed successors. Hence $W'$
+is a regular parameter on the projected simplex. It follows
+that $J'$ holds by $J\in\ML$, a contradiction.
+
+For a refutation in $H$ use structural completeness on $J$
+to take a free canonical valuation with $u$ dense, $w$ regular,
+$w\le u$, and $L$ false at the root. The root omits $u$,
+since $L(\top,w)$ is valid on simplices and the single
+regular parameter has the same three possible states in the
+canonical model. Indeed a point sees only positive terminals,
+only negative terminals or both, and in the last case it
+can reach the first two states. Thus $w$ is also false at
+the root. Adjoin two new least points $x_0<x_1$ below it,
+putting $u,w$ false there. Regularity of $w$ persists since
+some terminal omits $w$. Denote this order by $Y$.
+
+Take
+\[
+            (Y\star\{\delta\})\star M_{\{1,2,3\}} .
+\]
+The left side has colour $C$. Put $p$ true on each pure
+side except at its least point. On mixed points it is false
+when $\delta$ or the full right team is retained. With just
+$x\in Y$ on the left set
+\[
+ \begin{array}{c|cc}
+ \toprule
+ \text{proper right part}&\{1\}&\text{all others}\\
+ \midrule
+ p&u(x)&w(x)\\
+ \bottomrule
+ \end{array}
+\]
+This is persistent by $w\le u$ and is permitted by the
+prefix and product lemmas. On the order omitting $E_0$ the
+right part is full, and $Q$ holds just at $\delta$ alone on
+the left. Thus the order omitting $G_0$ projects boundedly
+onto $Y$, forgetting the optional $\delta$. The test $Z$
+removes $\delta$ from the two readings. On the singleton
+slice $1$, $l$ holds by density and $j$ reads $u$. On every
+other proper slice $l$ reads $w$, by regularity and the
+presence of $2$ or $3$. At a point on such a slice where
+$l$ holds, $p$ holds, so these slices contribute no new
+failure of $j$. Consequently $U',W'$ read $u,w$ throughout
+the projection. The root omits $J'$ and is the only point
+omitting $F_0$.
+
+Finally a mixed omission with $U,l$ must have left coordinate
+$x$ alone, right part $\{1\}$ and $u(x)$ false. Some terminal
+above $x$ omits $w$. Expanding the right part to $\{1,2\}$
+then gives a mixed point with $U$ seeing both the omission
+and a negative edge. This verifies $\Lambda_{C,35}$. From
+a right lateral point (mixed, $d$ true and $a$ false)
+seeing a positive edge, combine its left terminal with
+$\delta$ while keeping the one right vertex. This gives a
+point with $U$ seeing both signs and no all-positive
+omission, as required for $\Lambda_{I,14}$. If that lateral
+point sees an omission with $U,l$, its right part retains
+$1$. Use $(x_1,\delta)$ on the left and $\{1\}$ on the right.
+This gives $U$, a negative edge from $\delta$, and an
+all-positive omission on dropping $\delta$, verifying
+$\Lambda_{I,35}$. Thus all three remaining conditions hold,
+and the root refutes $F_D(A)$.
+\end{proof}
+
+\section{The case of two constant sides}\label{both}
+
+For clarity, with $a\land d$ as premise, every implication
+$(a\land d)\to L(p,C)$ agrees in $H,\ML$. The pure states
+are fixed. At mixed points use the first true entry of
+$p,n,l,j,\top$. The accessible mixed types, including the
+current one, are respectively
+\[
+                    1,\qquad 2,\qquad 13,\qquad 124,\qquad 12345.
+\]
+This is the relative unary calculation of \cite[Section 2]{ten}
+using the relative Scott law. Each type is realized with $a,d$
+true on a simplex of at most four vertices. Use one $C$-vertex.
+On the opposite side use one vertex giving a positive or
+negative edge for types 1 and 2, two giving positive edges
+and an omitted full team for type 3, and two with opposite
+edges for type 4. For type 5 use two positive edges with
+their union omitted and one negative edge. In these examples
+take all pure teams true and no further mixed truths.
+The successor lists give truth of every formula by induction.
+Theorem~\ref{main} explains why removing even one of the
+two pure requirements changes the question.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{woj} P. Wojtylak, \emph{On a problem of H. Friedman
+and its solution by T. Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{review} \emph{Finite frames and free algebras in
+Friedman's Problem 41}, \texttt{friedman41-followup-review.tex}.
+\bibitem{colour} \emph{A single Medvedev theorem and two terminal
+colours}, \texttt{ml-two-colour.tex}.
+\bibitem{vertices} \emph{Eight vertices for a two-colour fragment
+of the Medvedev uniqueness problem}, \texttt{ml-eight-vertices.tex}.
+\bibitem{lift} \emph{Lifting valuations on finite simplices
+and the uniqueness of Medvedev logic}, \texttt{ml-simplex-lifting.tex}.
+\bibitem{ten} \emph{A sharp ten-vertex test and a one-clause reduction
+for Medvedev uniqueness}, \texttt{ml-ten-vertices.tex}.
+\end{thebibliography}
+\end{document}

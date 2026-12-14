@@ -1,0 +1,533 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\om}{\not\Vdash}
+\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\Id}{\operatorname{Id}}
+\title{Local witnesses on idempotent cones\\
+and the exact cost of terminal labels}
+\author{Research note}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+To test a formula for a finite simplex countermodel, it suffices
+to examine maximal idempotent omissions of its positive implications
+on one cone for a suitable product. We distinguish this criterion
+from testing one implication after a change of alphabet. For right formulas
+the least number of additional bits needed for a wholly
+idempotent cone is the ceiling of the binary logarithm of the
+least possible maximum multiplicity of a vertex assignment.
+For every $n\ge1$ a formula on two letters attains multiplicity
+$n$ with smallest countermodel size $n+2$. The lower bound on
+the additional bits holds in this example even if the ambient
+cone need not consist of idempotents. These results give no
+uniform method of preserving a failure in a candidate logic.
+\end{abstract}
+
+\section{A product adapted to a finite valuation}
+
+Fix a structurally complete intermediate logic $H$ with the
+disjunction property. Use the assumptions and notation of
+\cite{idem}, in particular $\mathsf{KP}\subseteq H\subseteq\ML$.
+Here $\ML$ is validity on all simplices $M_V$ of nonempty
+subsets of a finite nonempty set $V$, ordered by reverse inclusion.
+A point of $M_V$ is called a team. A product on the space $X$
+of prime theories of a free $H$-algebra is a continuous,
+increasing, associative and commutative operation satisfying
+\begin{equation}\label{back}
+ x*y\le x,y,\qquad
+ \up(x*y)=\up x\cup\up y\cup\{u*v:u\ge x,\ v\ge y\}.
+\end{equation}
+We may use either a finite or a countably infinite alphabet.
+Write $D$ for the idempotents and $\pi x=\bigcap_{n\ge1}x^n$
+for the greatest idempotent below $x$. We use the following
+facts established in \cite[Lemmas 1--2 and Theorem 3]{idem}.
+They hold for finite alphabets as well, except that the converse
+validity argument there may require more colours than are available.
+\begin{itemize}
+\item $D$ is a compact meet-semilattice with continuous retraction
+$\pi$. Every finite list of observations at a point of $D$ under
+clopen upset valuations is realized at the root of a finite simplex.
+\item The set $M(x)$ of maximal extensions of a point consists
+of Boolean assignments. We have $M(x*y)=M(x)\cup M(y)$ and
+$M(\pi x)=M(x)$. The maximal points in $D$ above $e\in D$ are
+exactly $\pi m$ for $m\in M(e)$.
+\end{itemize}
+The product construction with a fresh auxiliary guard may always
+be performed in an enlarged free alphabet before forgetting the
+guard. Forgetting letters lifts extensions by prime-filter
+separation along a free inclusion, as in \cite{blocks}.
+
+Take a finite list of letters $r$. For each choose $G_r$ a
+finite disjunction of regular guards, each guard the double
+negation of a Boolean description in finitely many letters.
+Use $G_r=\top$ on all other letters. Declare $r$ true on the
+mixed pairs of the usual deletion product exactly when
+\begin{equation}\label{gate}
+      r\in x,\quad r\in y,\quad
+            M(x)\cup M(y)\text{ satisfies }G_r .
+\end{equation}
+The last condition means that some disjunct describes a set
+containing the entire union. Pure values are left unchanged.
+
+\begin{lemma}\label{prod}
+The theory operation of \eqref{gate} is a product.
+\end{lemma}
+\begin{proof}
+The valuation is persistent since advancing can only remove
+terminal assignments, and both pure values are required.
+On a pair, each guard disjunct is tested by conjunction of
+its two coordinate tests. In the complementary tag construction
+of \cite{blocks}, use the usual conjunction of the two
+implications from the tags to $r$. Conjoin a further condition
+requiring a pure tag or, for one guard disjunct, both
+implications from the two tags to that disjunct.
+Here the two pure tags are $\neg t,\neg\neg t$ for a fresh $t$.
+At a mixed point neither tag holds. This formula pulls back
+exactly \eqref{gate}, so the theories are points of $X$.
+
+Continuity follows by expanding the finite input alphabet for
+any given output formula by the guard bits and treating the
+guard disjuncts as additional atomic tests on the factors.
+Their pure values are their original ones and their mixed values
+are conjunctions. The depth-zero calculation now uses finitely
+many tests. At each subsequent implication depth, match
+successor types on the retained coordinates independently.
+Equivalently use the finite type argument of \cite{blocks} on
+the expanded alphabet. The image of each cone of a product is
+therefore compact. A missing extension could be separated by
+$[A]\setminus[B]$, contradicting the truth lemma for $A\to B$.
+This gives \eqref{back}. Monotonicity and commutativity follow
+from the construction.
+
+On at least two retained coordinates the rule for $r$ is that
+all force it and the union of all terminal sets satisfies $G_r$.
+This implies the guard test on each smaller group. Hence
+grouping the coordinates makes no difference to the atomic
+valuation. The theory maps of the grouped factors are bounded
+by the cone argument just given. This proves associativity.
+\end{proof}
+
+For a finite family of finite simplices with valuations on a
+common finite alphabet $I$, count vertices across the disjoint
+union of their vertex sets. Let $m$ be the greatest multiplicity
+of any one Boolean assignment to $I$ on these vertices.
+
+\begin{theorem}\label{embed}
+With $\lceil\log_2 m\rceil$ additional letters, a single
+product of the form \eqref{gate} makes the theory of every
+team of every simplex in the family idempotent, without changing
+any original valuation. The cone in $X$ of each root theory
+consists entirely of idempotents and is isomorphic to the
+corresponding simplex. The product may fix every Boolean
+assignment under squaring.
+\end{theorem}
+\begin{proof}
+Give the occurrences of each original vertex assignment distinct
+additional bit strings, reusing strings for different assignments.
+Read each bit on a team by unanimity of its vertices for value
+one. Thus all vertices have distinct extended assignments. In a
+larger language set unused letters constantly false.
+
+For each original letter $r$, and each team forcing it, include in
+$G_r$ the regular guard describing exactly that team's set of
+extended vertex assignments in the finite alphabet of letters and
+bits. Also include all guards describing a single assignment
+in the finite alphabet, so that squaring fixes every terminal.
+This addition does not affect \eqref{gate} on two teams of
+the same simplex. If their union has just one vertex they are
+identical singletons, and both pure values are still required.
+For larger unions, \eqref{gate} assigns $r$ to the pair exactly
+when their union forces $r$. This uses distinctness of the
+assignments and persistence on subteams. The extra bits already
+have the union rule, by unanimity.
+
+In the deletion product of two copies of a single simplex the
+union map is bounded onto the simplex. Intersect with the desired
+subteam in both coordinates and delete empty parts. All letters
+pull back correctly, so writing $x_S$ for the extended theory
+of $S$ gives
+\[
+                        x_S*x_T=x_{S\cup T}.
+\]
+Here one may replace each pointed simplex by its cone of theories
+since the theory map has finite image and is bounded by the
+separation argument of Lemma~\ref{prod}. It is injective and
+reflects order, since regular guards distinguish the supports.
+In particular every extension in $X$ of the root is one of
+these team theories, and each is idempotent.
+\end{proof}
+
+This applies to both examples of \cite[Theorem 8]{idem} at once.
+The two shared vertex assignments have multiplicity two. One
+extra bit separates the two copies. With no extra bits, the
+common product of the two shared assignments gives the
+contradiction in that theorem.
+
+\section{One cone and positive implications}
+
+In a formula $Z$ start with positive sign at the root and reverse
+sign precisely on entering the antecedent of an implication.
+We expand negations as implications to bottom. A positive
+implication is an occurrence of an implication with positive sign.
+
+\begin{theorem}\label{local}
+For any formula $Z$ the following are equivalent, allowing
+fresh letters when choosing a product.
+\begin{enumerate}
+\item $Z\notin\ML$.
+\item For some product there is $e\in D$ omitting $Z$ such
+that for every positive implication $A\to B$ in $Z$, every
+maximal member of $D\setminus[A\to B]$ above $e$ contains $A$.
+\item For some product of the form \eqref{gate} there is a point
+omitting $Z$ whose entire cone in $X$ consists of idempotents.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Theorem~\ref{embed} gives $1\Rightarrow3$. A maximal omission
+of an implication in a wholly idempotent cone must itself be a
+witness, giving $3\Rightarrow2$.
+
+Read letters on $D$ by membership. Above $e$ an omitted
+positive occurrence is false on $D$, and a present negative
+occurrence is true on $D$. Prove both assertions together.
+The lattice steps use primality. At an omitted positive
+implication advance in $D$ to a maximal omission, possible
+by compactness and closedness of the order. The antecedent
+belongs to the resulting point by hypothesis. The consequent
+is absent since its presence would imply the implication.
+The two induction assertions give an actual witness on $D$.
+At a present negative implication, any successor in $D$
+forcing its antecedent must contain that antecedent by the
+positive assertion. Hence it contains and forces the consequent.
+This proves both assertions. A finite simplex refutation now
+follows from \cite[Theorem 3]{idem}.
+\end{proof}
+
+For the change of alphabet recall the setting of
+\cite[Theorem 6]{idem}. Lattice expressions use output letters,
+constants, meets, joins and regular guards on separate marker bits.
+The bits occur only inside guards. Let $\Gamma$ consist of
+implications between lattice expressions and clauses
+$(G\to L)\to L$ for a finite disjunction $G$ of guards and a
+lattice expression $L$. Put
+\[
+ U=(p\to q)\to q,\qquad
+ F=(\bigwedge\Gamma\land U)\to W
+\]
+with $W$ a lattice expression. Fix any substitution $\sigma$
+such that $\sigma(\bigwedge\Gamma\land U)\in H$. Write
+$P=\sigma p$, $Q=\sigma q$, $Z=\sigma W$.
+
+\begin{corollary}\label{change}
+For this fixed substitution one has
+\[
+ Z\notin\ML\quad\Longrightarrow\quad
+ \begin{gathered}
+  \exists\, *,\ e\in D\setminus[Z]\ \text{such that every}\\
+  \text{maximal omission of $Q$ in $D$ above $e$ contains $P$}
+ \end{gathered}
+ \quad\Longrightarrow\quad F\notin\ML .
+\]
+If the substitution may be chosen, each of the three conditions
+is equivalent to $F\notin\ML$. For fixed $\sigma$ the first
+implication cannot be reversed uniformly for all such data
+unless $H=\ML$.
+\end{corollary}
+\begin{proof}
+For the first implication use the whole cone in
+Theorem~\ref{local}. The given instance of $U$ makes every
+maximal omission of $Q$ there a witness. For the second, read
+each output letter on $D$ by membership of its substituted
+formula and each bit $b$ by membership of $\neg\neg\sigma b$.
+Since $\pi$ preserves terminal sets, guards agree with their
+substituted values. The pointwise implications hold throughout.
+If a guarded clause needs a witness, project its ordinary
+witness by $\pi$. The guard persists under projection by the
+terminal set identity and the omitted consequent remains
+omitted. For $U$ advance a $Q$-omission to a maximal one as
+in the preceding proof. The result on $D$ gives a simplex
+refuting $F$.
+
+If $F$ fails on a simplex, take the cone of a witness and
+use fresh bits to name its vertices. Substitute for each letter
+the disjunction of the regular containment guards for its true
+teams. The resulting valuation on $X$ is a bounded pullback
+along the support map as in \cite[Theorem 6]{idem}. The
+substituted premise is in $H$ and the substituted conclusion
+fails even on a simplex, by choosing the prescribed bit strings
+at its vertices.
+
+Finally if $L\in\ML\setminus H$, use empty $\Gamma$, an
+additional letter $W$, and substitute $\top$ for both $p,q$
+and $L$ for $W$. The middle condition holds at the free root,
+but the first fails. This conditional example explains why the
+one-clause argument alone cannot give the first equivalence
+of Theorem~\ref{local} on the input alphabet.
+\end{proof}
+
+In particular if $F\in\ML$ and $\sigma$ proves the premises
+but leaves $Z$ unproved, then \emph{every} product and
+\emph{every} idempotent omission of $Z$ has a maximal idempotent
+omission of $Q$ above it missing $P$. This is a local requirement
+on a hypothetical separator even when the product has been
+chosen to preserve any prescribed finite family of simplex
+valuations by Theorem~\ref{embed}.
+
+\section{How many additional letters are necessary?}
+
+A right formula is built from constants using meet, join, and
+implication with an arbitrary antecedent and a right consequent.
+Fix a finite alphabet $I$ and a right formula $R$ on $I$ outside
+$\ML$. Define $m_I(R)$ to be the least possible maximum multiplicity
+of a Boolean assignment to $I$ at the vertices of a finite
+simplex refuting $R$ at its root. For the next two statements
+the ambient free alphabet consists of $I$ and exactly $k$
+additional letters. No other letters may distinguish its points.
+
+\begin{lemma}\label{maxframe}
+For $e\in D$ put $T=M(e)$. Under the membership valuation on
+$D$, the right theory at $e$ is the right theory of the simplex
+$M_T$ with value of a letter $r$ at $J$ given by
+\[
+                 r\in h(J)=\bigwedge_{m\in J}\pi m .
+\]
+In particular the vertex assignment at $m$ is contained in
+the original Boolean assignment $m$. When all the maximal
+extensions of $e$ in $X$ are idempotent, it is exactly $m$.
+\end{lemma}
+\begin{proof}
+On the cone of $e$ in $D$ the map $v\mapsto M(v)$ is bounded
+onto $M_T$. For any $\varnothing\ne J\subseteq M(v)$ use
+$h(J)\ge v$, with $M(h(J))=J$. The map
+$c(v)=h(M(v))$ is increasing and inflationary. Such a map
+preserves both truth and failure of right formulas under a
+fixed valuation. Truth persists. To preserve failure of an
+implication $A\to B$ move a witness $w$ to $c(w)$, retaining
+$A$ by persistence and failure of $B$ by induction.
+
+For precision, one must also compare evaluation on the image
+of $c$ with evaluation on the whole cone, since $A$ may be
+arbitrary. Here the image is an upset in $D$. Indeed, at a
+point above $h(J)$ use the splitting property of
+\cite[proof of Theorem 3]{idem} on its expression as a meet
+of maximal points. The result must be the meet of a nonempty
+subfamily of those same points. Thus the whole cone of $h(T)$
+is exactly the image of $h$, isomorphic to $M_T$. Evaluation
+there is ordinary restriction to an upset. The assertions
+about vertices follow from $\pi m\le m$.
+\end{proof}
+
+\begin{theorem}\label{multiplicity}
+For a right formula $R\notin\ML$ the minimum number $k$ of
+additional letters in condition 3 of Theorem~\ref{local} is
+\[
+                          \lceil\log_2 m_I(R)\rceil .
+\]
+The same minimum holds for condition 2 if products are
+required to fix every Boolean assignment under squaring.
+\end{theorem}
+\begin{proof}
+The upper bounds are Theorem~\ref{embed} applied to a simplex
+attaining the minimum. In either case the proof of
+Theorem~\ref{local} gives an omission of $R$ on $D$.
+In the first case all maximal extensions of the chosen point
+are idempotent, and in the second this holds by assumption.
+Apply Lemma~\ref{maxframe}. At most $2^k$ distinct assignments
+can extend any one assignment on $I$.
+\end{proof}
+
+\section{A binary family attaining the bound}
+
+For each $n\ge1$ we give an explicit right formula $R_n(p,q)$
+whose refutation requires at least $n$ vertices with assignment
+$11$, as well as one vertex of each of the assignments $10,01$.
+We use the cyclic path construction of \cite{null,bin} with two
+auxiliary vertices. We need a lower bound for all valuations,
+including those with many auxiliary vertices.
+
+Name the three assignments $11,10,01$ by $X,A,B$, respectively.
+Use $g_J$ for the double negation of a Boolean description of
+a subset $J$ of the four possible assignments. Write $[J]L$
+for $g_J\to L$, using a string of names to specify a set.
+Let $E$ be the disjunction of the three guards for absence of
+$X,A,B$, respectively, taking complements in the four assignments.
+A team is active if it omits $E$. Set
+\[
+       u=[XA]p,\qquad v=[XB]q,\qquad
+       b=[X]q,\qquad a=[X]p .
+\]
+Put $\bar u=u\to E$, $\bar v=v\to E$ and take
+\[
+ C_0=\bar u\land\bar v,\quad
+ C_1=u\land\bar v,\quad C_2=v,\qquad
+ \Lambda=b\to(C_0\lor C_1\lor C_2).
+\]
+At active teams the three $C_i$ are pairwise incompatible.
+Using subscripts modulo three, put
+\begin{align*}
+ D_i^1&=C_i\to E,\\
+ D_i^2&=a\to(D_i^1\lor D_{i+1}^1),\\
+ D_i^j&=D_{i+2}^{j-1}\to(D_i^{j-1}\lor D_{i+1}^{j-1})
+                                                   &&(j\ge3),\\
+ R_n&=\Lambda\to D_0^n .
+\end{align*}
+These $D_i^j$ and $R_n$ are right. All $D_i^j$ hold on inactive
+teams.
+
+\begin{lemma}\label{phase}
+Above an active team forcing $\Lambda$ each $X$-vertex has a
+unique phase $0,1,2$. At every active subteam $D_i^1$ holds
+exactly when its $X$-part lacks phase $i$. Each $D_i^j$ is
+evaluated on the simplex of the $X$-part, starting with these
+absence tests and using the restriction of $p$ as $a$.
+\end{lemma}
+\begin{proof}
+Keep one $X$-vertex and all vertices outside $X$. This team
+forces $b$, since its nonempty subteams of colour $X$ consist
+only of the chosen vertex, which forces $q$. Thus it forces
+a unique $C_i$. The same phase persists on every active subteam
+keeping this vertex alone in $X$. An active subteam forcing
+$C_i$ must therefore have all its $X$-vertices of phase $i$.
+Conversely the presence of such a vertex suffices for a further
+active subteam forcing $C_i$. This proves the assertion for
+$D_i^1$.
+
+At an active team $a$ reads $p$ on its whole $X$-part by
+persistence. Projection of active teams to their $X$-parts
+is bounded since any nonempty subteam of the latter may be
+retained while keeping the other colours. Inactive teams
+never refute one of the displayed implications defining
+$D_i^j$. Induction now gives the assertion.
+\end{proof}
+
+\begin{lemma}\label{lower}
+On any simplex partitioned into three phases, with arbitrary
+persistent $a$, failure of $D_i^j$ in the projected recursion
+requires at least $j$ vertices. A team of size $j$ cannot fail
+two different tests of order $j$.
+\end{lemma}
+\begin{proof}
+For $j=1$ these are the absence tests. A failure at order
+$j\ge2$ requires a subteam failing both indicated tests of
+order $j-1$. It has at least $j$ vertices by the two induction
+assertions. Hence on a team of size $j$ the witnessing subteam
+is the team itself. For $j=2$ the two distinct phases determine
+the index uniquely. At $j\ge3$ the team must also force the
+third test of order $j-1$, again determining the index uniquely.
+\end{proof}
+
+\begin{theorem}\label{sharp}
+The smallest simplex refuting $R_n$ has $n+2$ vertices and
+$m_{\{p,q\}}(R_n)=n$. In both conditions 2 and 3 of
+Theorem~\ref{local} the minimum number of additional letters
+is exactly $\lceil\log_2 n\rceil$, even without any requirement
+that the product in condition 2 fix terminal assignments.
+\end{theorem}
+\begin{proof}
+At a counterexample pass to a team forcing $\Lambda$ and
+omitting $D_0^n$. It is active. Lemmas~\ref{phase}
+and \ref{lower} require $n$ vertices of assignment $11$,
+as well as the two other assignments.
+
+For equality use $n$ vertices of type $X$ in a path with
+successive phases $0,1,2,0,\ldots$, and one vertex each
+of types $A,B$. On the $X$-simplex make $p$ true just on
+singletons and consecutive pairs and $q$ true just on
+singletons. On the pair of an $X$-vertex and the $A$-vertex
+make $p$ true exactly for phase $1$. On the pair of an
+$X$-vertex and the $B$-vertex make $q$ true exactly for
+phase $2$. Use the specified vertex assignments and set all
+remaining values false. These choices are persistent.
+On active teams $b$ holds just when a single $X$-vertex is
+retained. The two pair tests then give exactly its phase
+through the $C_i$, since both auxiliary vertices must remain
+present for activity. Hence $\Lambda$ holds.
+
+For clarity, in the projected path a team of size $j$ fails
+$D_i^j$ exactly when it is a window of $j$ consecutive vertices
+starting in phase $i$. This holds at sizes one and two by
+construction. At larger size a failure requires two failures
+of order $j-1$, of indices $i,i+1$. Their witnesses must be
+proper subteams. For $j=3$ the whole team does not force $a$.
+For $j\ge4$ a whole-team witness of the first would force
+$D_{i+2}^{j-2}$, contradicting the second failure, and a
+whole-team witness of the second would force $D_i^{j-2}$,
+contradicting the first. Thus the two witnesses are distinct
+windows of length $j-1$, by Lemma~\ref{lower} and induction.
+Their union is a window of length $j$ in the required order.
+
+Conversely the first and last shorter windows give the two
+failures. There is no proper witness to failure of
+$D_{i+2}^{j-1}$ since there is no third window of that length.
+A whole-team witness would require $a$ for $j=3$, or
+$D_{i+1}^{j-2}$ for $j\ge4$, impossible in the latter case
+by the middle window. This proves the window assertion, so
+the full $X$-path omits $D_0^n$.
+
+The upper bound on additional letters follows from
+Theorem~\ref{embed}. For the lower bound apply
+Lemma~\ref{maxframe} at the idempotent from condition 2,
+using the signed induction of Theorem~\ref{local}.
+Every vertex where both $p,q$ are true at $\pi m$ already
+has both true at $m$. Thus there can be at most $2^k$ such
+vertices even when $\pi$ lowers other terminal assignments.
+The first paragraph requires at least $n$ of them.
+\end{proof}
+
+There is also an exact description when the valuation on the
+idempotents is allowed to vary.
+
+\begin{corollary}\label{rank}
+Let the free alphabet have $l$ letters. For every product,
+validity of a right formula on $D$ under arbitrary upset
+valuations, validity under clopen upset valuations, and validity
+on the single simplex with $2^l$ vertices are equivalent.
+Already on two formula letters these right theories strictly
+decrease as $l$ increases.
+\end{corollary}
+\begin{proof}
+The inflationary map in Lemma~\ref{maxframe} works for every
+valuation. Its image at the free root is a simplex with one
+vertex per Boolean assignment, since $M(\pi m)=\{m\}$. Thus
+validity at the root of that simplex implies validity on $D$.
+Conversely the terminal support map onto this simplex is bounded
+with clopen inverse images of upsets, so every refutation pulls
+back. Finally for $l\ge1$ the formula $R_{2^l-1}$ requires
+$2^l+1$ vertices by Theorem~\ref{sharp}. It fails on a simplex
+with $2^{l+1}$ vertices by placing the countermodel on a face.
+For $l=0$ use $\neg p\lor\neg\neg p$.
+\end{proof}
+
+This rules out a bound depending only on the number of original
+letters in the local criterion. The examples themselves are
+refutable in $\ML$. They are not separating theorems.
+The unresolved direction of uniqueness would require a product
+and a suitable cone for every failure in $H$, with no bound
+on the number of fresh letters imposed in advance.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{idem} \emph{Idempotent prime theories and a single witness
+condition for Medvedev logic}, companion note,
+\texttt{ml-idempotent-logic.tex}.
+\bibitem{blocks} \emph{Finite simplices for nested substitution
+witnesses in the Medvedev uniqueness problem}, companion note,
+\texttt{ml-nested-blocks.tex}.
+\bibitem{null} \emph{A four-variable test for nullary exact unification
+in the Medvedev uniqueness problem}, companion note, \texttt{ml-nullary.tex}.
+\bibitem{bin} \emph{Binary nullary unification and the uniqueness
+of Medvedev logic}, companion note,
+\texttt{ml-binary-nullary.tex}.
+\end{thebibliography}
+\end{document}
