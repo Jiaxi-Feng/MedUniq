@@ -31,10 +31,9 @@
 \usepackage[backend=biber,style=numeric,sorting=nyt,giveninits=true,maxbibnames=6]{biblatex}
 \addbibresource{references.bib}
 \usepackage{xurl}
-\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
-\hypersetup{pdftitle={\mytitle},pdfsubject={The Friedman uniqueness problem},pdfauthor={}}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={\mytitle},pdfsubject={The Friedman uniqueness problem}}
 
-% Avoid an empty author line in the anonymous manuscript.
 \makeatletter
 \renewcommand{\@maketitle}{%
     \begin{center}
