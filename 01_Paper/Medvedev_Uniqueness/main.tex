@@ -11,11 +11,6 @@
 
 \input{sections/abstract.tex}
 
-\subsection*{An invitation}
-We are posting this draft for discussion and are not seeking journal publication at present.
-We invite readers to work with us toward a better understanding of the problem.
-Our \hyperref[sec:ai]{Statement of AI Use} describes the research materials we have collected.
-
 \section{Introduction}\label{sec:intro}
 \input{sections/sec01.tex}
 
@@ -50,10 +45,11 @@ Our \hyperref[sec:ai]{Statement of AI Use} describes the research materials we h
 \input{sections/sec11.tex}
 
 \Needspace{24\baselineskip}
-\vspace*{-.4\baselineskip}
 \section*{Statement of AI Use}\label{sec:ai}
-\begingroup\fontsize{9.25pt}{10.8pt}\selectfont
-\setlength{\parskip}{2pt}
+Our sole purpose in sharing this draft is to promote a better understanding of the problem and its solution.
+We will not seek journal publication until both we and the wider research community have a thorough understanding of the key ideas behind the proof.
+We assume responsibility for the correctness of the results but claim no credit for the ideas contributed by the AI models.
+
 From 23~November to 28~December 2026 we worked on Friedman's Problem~41 with several generations of OpenAI's GPT models.
 Earlier in the investigation, GPT-6.3~Astra found the construction that settled the original problem \parencite{FengZhang}.
 The case of intermediate logics remained open.
@@ -66,10 +62,11 @@ We decided it was time to change course.
 GPT-6.3~Astra then found a proof of nonuniqueness using a self-referential program.
 The present proof carries out the diagonal construction directly on finite formula trees.
 
-Our account of these attempts, \textit{Human Guidance and the Development of the Proof}, appears in the research archive for our \href{https://github.com/Jiaxi-Feng/MedUniq}{MedUniq project} as \mbox{\nolinkurl{02_Review/Research-History.md}}.
+We believe that the history of the investigation matters as much as the result itself.
+In \textit{Human Guidance and the Development of the Proof}, we describe where the models' earlier attempts failed, why we changed direction, and how our exchanges with the models led to the proof.
+To make this process transparent, we have made this account and the underlying research notes available in our \href{https://github.com/Jiaxi-Feng/MedUniq}{MedUniq~repository}.
+The account appears as \href{https://github.com/Jiaxi-Feng/MedUniq/blob/main/02_Review/Research-History.md}{\mbox{\nolinkurl{02_Review/Research-History.md}}}, and the notes are organized by approach.
 
-\endgroup
-\vspace*{-.4\baselineskip}
-\renewcommand*{\bibfont}{\fontsize{9.25pt}{10.8pt}\selectfont}
+\Needspace{20\baselineskip}
 \printbibliography
 \end{document}
