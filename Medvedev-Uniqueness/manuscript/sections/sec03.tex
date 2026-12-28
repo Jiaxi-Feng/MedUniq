@@ -12,17 +12,22 @@ To preserve this property we use the \textit{strong union axiom} \parencite{Chen
     \bigl(((\neg P\to Q)\wedge(\neg Q\to P))\to(R\vee S)\bigr)
     \to\bigl((P\to R)\vee(Q\to S)\bigr).
 \end{equation}
-Let $\D$ be the class of intermediate logics with DP containing every instance of \eqref{eq:su}.
+Let $\SU$ be the least intermediate logic containing \eqref{eq:su}.
+Let $\D$ be the class of intermediate logics $K$ with DP such that $\SU\subseteq K$.
 
 \begin{theorem}[Extension theorem]\label{thm:extension}
     If $K\in\D$ and $K\subsetneq\Med$, then there is a structurally complete logic $H(K)\in\D$ such that
     $$K\subseteq H(K)\subsetneq\Med.$$
 \end{theorem}
 
-If $K$ is structurally complete, we may take $H(K)=K$.
-Otherwise we shall enlarge $K$ in stages, keeping one fixed theorem of $\Med$ out of every stage.
+For Theorem~\ref{thm:main} we shall start with $\SU$.\footnote{Chen showed that $\SU\subseteq\Med$ and that $\SU$ has DP \parencite[\S1 and Theorem~4 of the preprint]{Chen}.
+    The seven-point frame in Section~\ref{sec:start} validates \eqref{eq:su} but refutes a theorem of $\Med$ (Corollary~\ref{cor:separator}).
+    Thus Theorem~\ref{thm:extension} gives $\SU\subseteq H(\SU)\subsetneq\Med$, where $H(\SU)$ is structurally complete and has DP.}
 
 \subsection{Adding Admissible Rules}
+
+If $K$ is structurally complete, we may take $H(K)=K$.
+Otherwise we shall enlarge $K$ in stages, keeping one fixed theorem of $\Med$ out of every stage.
 
 For an intermediate logic $K$ let
 $$\Adm(K):=\{P\to Q\mid\forall\sigma\,(\sigma P\in K\Rightarrow\sigma Q\in K)\}.$$

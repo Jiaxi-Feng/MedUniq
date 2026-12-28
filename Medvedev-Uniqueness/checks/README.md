@@ -99,4 +99,4 @@ The source archive has **main.tex** at its root. From the extracted directory us
 latexmk -pdf -halt-on-error -file-line-error -outdir=build main.tex
 ~~~
 
-A clean build of the extracted 21 source files with TeX Live 2026 and Biber 2.21 produced 30 A4 pages. The final logs contained no errors, unresolved references, citation warnings or overfull or underfull boxes. All 233 internal links have destinations. The renderings of all pages were inspected, including the six diagrams and the tables. The standalone PDF was built from the extracted source archive.
+A clean build of the extracted 21 source files with TeX Live 2026 and Biber 2.21 produced 30 A4 pages. The final logs contained no errors, unresolved references, citation warnings or overfull or underfull boxes. All 247 internal links have destinations. The renderings of all pages were inspected, including the six diagrams and the tables. The standalone PDF was built from the extracted source archive.
