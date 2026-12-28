@@ -1,0 +1,1198 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Medvedev 逻辑 · 研究档案</title>
+<style>
+:root{--fg:#162f3d;--slate:#485f6a;--muted:#576c75;--rule:#d7e1df;--paper:#fafbf8;--card:#fff;--teal:#096958;--deep:#064d44;--sage:#e4f0ea;--terracotta:#a4512e;--sans:"Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;--serif:Georgia,Cambria,"Times New Roman",serif}
+*{box-sizing:border-box}
+html{scroll-padding-top:22px}
+body{background:var(--paper);color:var(--fg);font:16px/1.7 var(--sans);margin:0;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:#8ab6aa;overflow-wrap:anywhere}
+a:hover{color:var(--terracotta);text-decoration-color:currentColor}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #b56c38;outline-offset:3px}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+.wrap{width:min(1130px,91%);margin:0 auto}
+header{border-top:5px solid var(--teal);border-bottom:1px solid var(--rule);background:var(--card)}
+header .wrap,nav,.wordmark,.actions,.meta,.files,.tabs,.minor{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+header .wrap{min-height:72px;justify-content:space-between}
+.wordmark{font:bold 17px var(--serif);letter-spacing:.12em;gap:10px}
+.wordmark span{font:600 13px var(--sans);letter-spacing:.09em;border-left:1px solid var(--rule);padding-left:13px}
+nav{gap:23px}
+nav a{font-weight:600;font-size:14px;text-decoration:none;color:var(--slate)}
+.intro{display:grid;grid-template-columns:1.56fr 1fr;gap:52px;align-items:start;padding:42px 0 36px;border-bottom:1px solid var(--rule)}
+.eyebrow,.num,.serial{font:600 12px/1.65 var(--sans);color:var(--teal);letter-spacing:.14em}
+h1,h2,h3,h4,p{margin:0}
+h1{font-size:clamp(32px,4.1vw,50px);line-height:1.3;letter-spacing:-.03em;margin:9px 0 16px}
+h1 em{font:normal 1.04em/1.2 var(--serif);letter-spacing:-.045em}
+.english{font:normal 22px/1.35 var(--serif);color:var(--fg);max-width:590px}
+.lead{font-size:16px;color:var(--slate);max-width:620px;margin:15px 0 22px}
+.actions{gap:10px}
+.button,.tabs button,.files a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:14px;font-weight:600;border-radius:5px;min-height:41px;border:1px solid #9fbdb6;padding:7px 16px;color:var(--teal);background:#fff;line-height:1.6}
+.button.primary,.tabs button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.button:hover,.tabs button:hover,.files a:hover{border-color:var(--deep);background:var(--deep);color:white}
+.minor{font-size:13px;color:var(--muted);gap:14px;margin-top:14px}
+aside{border-top:3px solid var(--teal);background:#edf4f0;padding:20px 23px 21px}
+aside h2{font-size:19px;margin-bottom:6px}
+aside p{font-size:14px;line-height:1.75;color:var(--slate)}
+aside .minor{margin-top:9px}
+.path{margin-top:13px;padding-top:11px;border-top:1px solid #c9ddd4;display:grid;gap:5px}
+.path div{display:grid;grid-template-columns:42px 1fr;align-items:baseline;gap:6px;font-size:14px}
+.path .serial{letter-spacing:.04em}
+.path a{text-decoration:none;color:var(--fg)}
+.path a:hover{text-decoration:underline}
+section.row{padding:29px 0 33px;border-bottom:1px solid var(--rule)}
+h2{font-size:24px;line-height:1.5}
+h3{font-size:19px;line-height:1.55}
+.sectionline{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:15px}
+.sectionline>a{font-size:14px}
+.proofgrid,.refs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.proofgrid a{display:block;padding:13px 16px;border-left:3px solid #99bdb2;background:var(--card);text-decoration:none}
+.proofgrid a:hover{border-color:var(--terracotta);background:#f9f2eb}
+.proofgrid b{font:600 12px/1.5 var(--sans);color:var(--muted);letter-spacing:.045em;display:block}
+.proofgrid strong{font-size:16px;display:block;margin:4px 0 3px}
+.proofgrid small{color:var(--slate);font:14px/1.65 var(--sans);display:block}
+.pale{font-size:14px;line-height:1.75;color:var(--muted);margin-top:13px}
+.refs section{padding:16px 18px 17px;background:var(--card);border:1px solid var(--rule);min-width:0}
+.refs section h3{font-size:17px;margin-bottom:6px}
+.refs a{display:inline-block;font-size:14px;margin-right:13px;line-height:2.2}
+.refs p{font-size:14px;color:var(--slate);margin:4px 0}
+#catalogue{padding-top:32px}
+#catalogue .sectionline{margin-bottom:6px}
+.figures{font-size:14px;color:var(--muted)}
+.filter{margin:22px 0 10px;background:var(--paper)}
+.filters{display:grid;grid-template-columns:1fr 264px 74px;gap:10px}
+input,select,button{border:1px solid #aec3c1;border-radius:5px;background:#fff;min-height:45px;padding:6px 13px;font-size:15px;min-width:0}
+#reset{color:var(--teal);font-weight:600}
+.tabs{margin-top:11px;gap:7px}
+.tabs button{font-size:13px;min-height:33px;padding:5px 12px}
+#count{margin-left:auto;font-size:14px;color:var(--slate)}
+.cluster{margin:22px 0 36px}
+.cluster-title{border-top:2px solid var(--teal);padding:13px 16px 14px;background:#e9f1ed}
+.cluster-title h3 span{display:inline-block;color:var(--teal);font:600 14px var(--sans);margin-right:13px}
+.cluster-title p{color:var(--slate);font-size:14px;margin-top:3px}
+.entry{display:grid;grid-template-columns:52px 1fr max-content;gap:13px;align-items:start;border-bottom:1px solid var(--rule);background:var(--card);padding:18px 16px}
+.entry:hover{background:#f3f8f6}
+.num{font-size:17px;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.desc{min-width:0}
+h4{font:600 19px/1.3 var(--serif);letter-spacing:-.01em}
+h4 a{color:var(--fg);text-decoration:none}
+.desc p{font-size:14.5px;color:var(--slate);margin:6px 0 8px;line-height:1.75}
+.meta{flex-wrap:wrap;gap:7px 14px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.meta span:first-child{color:var(--teal);font-weight:600}
+.meta code{font:12.5px Consolas,monospace;overflow-wrap:anywhere}
+.files{gap:6px;max-width:208px;justify-content:flex-end}
+.files a{font-size:12.5px;min-height:32px;padding:5px 10px}
+.prior{padding-block:15px}
+.prior .meta{margin-top:6px}
+.prior .num{font-size:14px;color:var(--muted)}
+.prior h4{font-size:17px}
+.main-paper h4 a{color:var(--teal)}
+#empty{padding:32px 18px;background:var(--card);text-align:center;margin:16px 0}
+footer{padding:21px 0 49px;border-top:1px solid #bccfcb;color:var(--muted);font-size:13px}
+#toplink{position:fixed;right:12px;bottom:13px;padding:5px 9px;background:#fff;border:1px solid var(--rule);border-radius:6px;text-decoration:none;font-size:13px}
+#toplink:hover{color:var(--deep)}
+sub{line-height:0}
+@media(max-width:890px){.intro{gap:23px;grid-template-columns:1fr;padding-top:30px}.path{grid-template-columns:1fr 1fr}.proofgrid{grid-template-columns:repeat(2,1fr)}.refs{grid-template-columns:1fr}.files{max-width:105px}.filters{grid-template-columns:1fr 200px 68px}.entry{gap:9px;grid-template-columns:44px 1fr max-content}.lead{max-width:none}.wordmark{font-size:16px}nav{gap:13px}}
+@media(max-width:610px){h1{font-size:clamp(23px,7.42vw,32px);white-space:nowrap}.wrap{width:91%}header .wrap{padding:14px 0;gap:10px}nav{width:100%;justify-content:space-between;gap:6px}.intro{padding:23px 0 25px}.english{font-size:20px}.lead{font-size:15px}.actions{gap:8px}.button{padding:7px 11px}.path,.proofgrid{grid-template-columns:1fr}.proofgrid{gap:7px}aside{padding:16px}.filters{grid-template-columns:1fr 68px}input{grid-column:1/-1}.tabs{gap:6px}#count{margin-left:0;width:100%}.entry{padding:15px 12px;grid-template-columns:34px 1fr;gap:9px}.files{grid-column:2;max-width:none;justify-content:flex-start}.desc p{font-size:14px;line-height:1.65}.meta{gap:4px 10px}h4{font-size:17px}.prior .num{font-size:12px}.sectionline h2{font-size:22px}.sectionline{gap:4px}.cluster-title{padding:11px}.cluster-title h3{font-size:17px}.cluster-title h3 span{font-size:13px}.serial{font-size:12px}#toplink{position:static;display:block;width:max-content;margin:0 auto 16px;font-size:13px}}
+@media print{.wrap{width:100%}body{background:white;font-size:11pt}.filter,nav,#toplink,.files,.actions{display:none!important}.entry,.proofgrid a,.refs section,.cluster-title{break-inside:avoid}.cluster-title{break-after:avoid}a{color:black;text-decoration:none}.entry{padding:8px 0}.desc p{font-size:10pt}h4{font-size:12pt}.cluster{margin:12px 0}.intro{padding:12px 0}}
+</style>
+</head>
+<body id="top">
+<header><div class="wrap">
+<div class="wordmark"><svg width="33" height="35" viewBox="0 0 39 40" aria-hidden="true"><g stroke="#087362" stroke-width="1.45" fill="none"><path d="M4 5 L11 19 L19.5 5 L28 19 L35 5 M4 5 L19.5 29 L35 5 M11 19 L19.5 35 L28 19 M19.5 29 L19.5 35"/></g><g fill="#086956"><circle cx="4" cy="5" r="3.1"/><circle cx="19.5" cy="5" r="3.1"/><circle cx="35" cy="5" r="3.1"/><circle cx="11" cy="19" r="2.8"/><circle cx="28" cy="19" r="2.8"/><circle cx="19.5" cy="29" r="2.5"/></g><circle cx="19.5" cy="35" r="3.3" fill="#B55A38"/></svg>MEDVEDEV<span>研究档案</span></div>
+<nav aria-label="文档导航"><a href="#proof">证明导读</a><a href="#library">资料与复核</a><a href="#catalogue">检索文稿</a></nav>
+</div></header>
+<main class="wrap">
+<section class="intro">
+<div>
+<div class="eyebrow">FRIEDMAN 41　 /　 28 DEC 2026</div>
+<h1><em>Medvedev</em> 逻辑的非唯一性</h1>
+<p class="english" lang="en">Medvedev Logic Is Not the Unique Structurally Complete Intermediate Logic with the Disjunction Property</p>
+<p class="lead">英文主稿构造了一个严格弱于 ML 的中间逻辑 H<sub>∗</sub>，它同时具有结构完备性和析取性质。贯穿证明的是同一条分离公式。</p>
+<div class="actions">
+<a class="button primary" href="01_Paper/Medvedev_Uniqueness.pdf">现行英文稿 · 37 页</a>
+<a class="button" href="02_Review/Research-History.md" title="Human Guidance and the Development of the Proof">英文研究史 · Markdown</a>
+<a class="button" href="02_Review/Research-Retrospective.pdf">研究复盘 · 6 页</a>
+</div>
+<div class="minor"><a href="01_Paper/Medvedev_Uniqueness.zip" download>现行稿 LaTeX 源码</a><a href="02_Review/Research-Retrospective.md" download>复盘 Markdown</a><a href="README.txt">使用说明</a></div>
+</div>
+<aside>
+<h2>为什么这一次有了突破？</h2>
+<p>早期论证每过一轮就换一个见证。后来构造的有限公式，在每次扩张前后都保持同一个遗漏。以下四篇记录了转折。</p>
+<div class="path">
+<div><span class="serial">55</span><a href="03_Notes/07_Diagonal/admissible-implications.pdf#page=9">最后一页留下的缺口</a></div>
+<div><span class="serial">56</span><a href="03_Notes/07_Diagonal/second-logic.pdf">第一版证明 · 程序编码</a></div>
+<div><span class="serial">57</span><a href="03_Notes/07_Diagonal/finite-diagonal.pdf">改用有限公式树</a></div>
+<div><span class="serial">58</span><a href="01_Paper/nonuniqueness.pdf#page=21">整合稿 · 命题 10.4</a></div>
+</div>
+<p class="pale">第 58 篇的命题 10.4 对应现行稿第 32 页的<a href="01_Paper/Medvedev_Uniqueness.pdf#page=32">命题 10.5</a>。</p>
+</aside>
+</section>
+<section id="proof" class="row">
+<div class="sectionline"><h2>现行稿的六处关键论证</h2><a href="02_Review/Proof-guide.md" download>第 58 篇核读清单</a></div>
+<div class="proofgrid">
+<a href="01_Paper/Medvedev_Uniqueness.pdf#page=5"><b>01　/　第 5–7 页</b><strong>定理 3.1 与 3.2</strong><small>主定理和扩张定理都归结到同一个问题。怎样让整条递增链始终遗漏同一条公式？</small></a>
+<a href="01_Paper/Medvedev_Uniqueness.pdf#page=7"><b>02　/　第 7–11 页</b><strong>构造起点</strong><small>七点框架把起始逻辑与 ML 分开。推论 4.6 给出起始逻辑遗漏的一条 ML 定理。</small></a>
+<a href="01_Paper/Medvedev_Uniqueness.pdf#page=11"><b>03　/　第 11–16 页</b><strong>保留析取性质</strong><small>引理 5.4 合并两个反模型。引理 6.2 说明加入可容许规则对应的蕴涵后，析取性质依然成立。</small></a>
+<a href="01_Paper/Medvedev_Uniqueness.pdf#page=16"><b>04　/　第 16–21 页</b><strong>反映与严格下降</strong><small>引理 7.2 缩小单纯形反例。命题 7.8 把扩张后逻辑中译式的定理性反映回原逻辑。</small></a>
+<a href="01_Paper/Medvedev_Uniqueness.pdf#page=22"><b>05　/　第 22–33 页</b><strong>一条固定的分离公式</strong><small>只需把有限语法描述填入模板一次。命题 10.5 用引理 10.1 和推论 10.3 证明这条公式的两个性质。</small></a>
+<a href="01_Paper/Medvedev_Uniqueness.pdf#page=33"><b>06　/　第 33–37 页</b><strong>扩张、有限检验与有限反模型</strong><small>推论 11.4 否定了逐轮筛选的单点猜想。命题 11.5 把极大扩张的有限模型性质归结到一条公式。</small></a>
+</div>
+<p class="pale">点击条目可跳至现行稿相应页。<a href="01_Paper/nonuniqueness.pdf">第 58 篇</a>保留整合稿的原编号与页码，便于对照中文复盘和核读清单。</p>
+</section>
+<section id="library" class="row">
+<div class="sectionline"><h2>资料与复核</h2><a href="#catalogue">查找所有文稿 ↓</a></div>
+<div class="refs">
+<section><h3>Med Uniq 研究资料</h3><p>压缩包仅收录本项目的早期资料和相关文献。单独阅读早期文稿可直接使用下方目录。</p><a href="06_Original/The%20Logic%20of%20Logical%20Necessity.zip" download>研究资料 ZIP</a><a href="06_Original/File-list.csv" download>压缩包文件表</a><a href="SHA256SUMS.txt">校验值</a></section>
+<section><h3>旧稿与研究提议</h3><p>早期问题状态按当时原文保留。阅读第 38 篇时可对照建议稿中提出的条件 W。</p><a href="05_Earlier/research-proposal.md" download>路线建议</a><a href="05_Earlier/ml-notes-guide.md" download>早期总览</a><a href="05_Earlier/ml-research-update.md" download>进展记录</a><a href="05_Earlier/ml-two-cover-transfer.md" download>双覆盖札记</a></section>
+<section><h3>计算检查</h3><p>31 个脚本和 5 份 JSON。有限实例帮助核查具体构造，数学证明见各稿正文。</p><a href="04_Code/README.txt">复现步骤</a><a href="04_Code/verification.txt">运行记录</a><a href="02_Review/Catalogue.csv" download>文稿与脚本对照表</a></section>
+</div>
+</section>
+<section id="catalogue">
+<div class="sectionline"><h2>文稿目录</h2><a href="02_Review/Catalogue.csv" download>下载 CSV 索引</a></div>
+<p class="figures">新增 58 组 · 424 页　/　早期 138 组 · 1241 页。每组均含 PDF 和 TeX。早期编号沿用原记录，保留空号。现行稿单列于页首。</p>
+<div class="filter" id="panel" hidden>
+<div class="filters">
+<input type="search" id="search" placeholder="搜索题名、提要、文件名、编号或脚本" aria-label="搜索文稿" autocomplete="off">
+<select aria-label="按研究主题筛选" id="group"><option value="">全部主题</option><option value="终点与见证转移">终点与见证转移 · 10</option><option value="高度、纤维与提升">高度、纤维与提升 · 8</option><option value="双色归约与单纯形覆盖">双色归约与单纯形覆盖 · 12</option><option value="代换、统一化与可计算性">代换、统一化与可计算性 · 11</option><option value="逐轮筛选与极限">逐轮筛选与极限 · 5</option><option value="自由代数与有限剩余核">自由代数与有限剩余核 · 8</option><option value="闭包迭代与对角构造">闭包迭代与对角构造 · 3</option><option value="英文主稿">英文主稿 · 1</option><option value="早期研究">早期研究 · 138</option></select>
+<button id="reset" type="button">重置</button>
+</div>
+<div class="tabs" aria-label="资料来源">
+<button data-scope="all" type="button" aria-pressed="true">全部 196</button>
+<button data-scope="新增" type="button" aria-pressed="false">新增 58</button>
+<button data-scope="原包" type="button" aria-pressed="false">早期 138</button>
+<button data-scope="重点" type="button" aria-pressed="false">关键转折 55–58</button>
+<span role="status" aria-live="polite" id="count">196 组</span>
+</div>
+</div>
+<noscript><p>所有条目均已列出。使用浏览器的页内查找功能检索标题和文件名。</p></noscript>
+<p id="empty" hidden>未找到匹配的文稿。请缩短关键词或重置筛选。</p>
+<div id="entries"><section class="cluster" id="group-1"><div class="cluster-title"><h3><span>01–10</span>终点与见证转移</h3><p>根、直接后继和两套标号如何在有限单纯形上保留见证。</p></div><article class="entry new" id="doc-01" data-group="终点与见证转移" data-kind="新增" data-query="cover-transfer Kripke 见证   终点与见证转移 N01">
+ <div class="num">01</div><div class="desc"><h4 lang="en"><a href="03_Notes/01_Transfer/cover-transfer.pdf">Successor requests at the root and its covers</a></h4>
+ <p>仅允许最小标签及其直接后继提出严格后继要求时，可在同一有限单纯形上实现任意有限份要求。直接后继的数目不限。</p>
+ <div class="meta"><span>转移定理</span><span>13 页</span><code>cover-transfer</code></div></div>
+ <div class="files"><a href="03_Notes/01_Transfer/cover-transfer.pdf">PDF</a><a href="03_Notes/01_Transfer/cover-transfer.tex" download>TeX</a></div></article>
+<article class="entry new" id="doc-02" data-group="终点与见证转移" data-kind="新增" data-query="paired-transfer Kripke 见证   终点与见证转移 N02">
+ <div class="num">02</div><div class="desc"><h4 lang="en"><a href="03_Notes/01_Transfer/paired-transfer.pdf">Paired labellings on finite simplices</a></h4>
+ <p>在同一单纯形上配置两套单调标号，分别保存根的严格要求和可见性检验，并让它们在指定的右公式上相合。</p>
+ <div class="meta"><span>构造</span><span>6 页</span><code>paired-transfer</code></div></div>
+ <div class="files"><a href="03_Notes/01_Transfer/paired-transfer.pdf">PDF</a><a href="03_Notes/01_Transfer/paired-transfer.tex" download>TeX</a></div></article>
+<article class="entry new" id="doc-03" data-group="终点与见证转移" data-kind="新增" data-query="right-requests Kripke 见证   终点与见证转移 N03">
+ <div class="num">03</div><div class="desc"><h4 lang="en"><a href="03_Notes/01_Transfer/right-requests.pdf">Right formulas and strict requests</a></h4>
+ <p>允许任意标签要求到达指定下集内满足一组右公式的点，同时保留根的严格后继要求。</p>
+ <div class="meta"><span>转移定理</span><span>8 页</span><code>right-requests</code></div></div>
+ <div class="files"><a href="03_Notes/01_Transfer/right-requests.pdf">PDF</a><a href="03_Notes/01_Transfer/right-requests.tex" download>TeX</a></div></article>
+<article class="entry new" id="doc-04" data-group="终点与见证转移" data-kind="新增" data-query="essential-factors Kripke 见证   终点与见证转移 N04">
+ <div class="num">04</div><div class="desc"><h4 lang="en"><a href="03_Notes/01_Transfer/essential-factors.pdf">Essential factors and finite simplex bounds</a></h4>
+ <p>若使一次失败不可删减的因子数有界，则极大失败点上方有相应大小的单纯形覆盖。分离公式必须允许无界多的必要因子。</p>
+ <div class="meta"><span>界与必要条件</span><span>8 页</span><code>essential-factors</code></div></div>
+ <div class="files"><a href="03_Notes/01_Transfer/essential-factors.pdf">PDF</a><a href="03_Notes/01_Transfer/essential-factors.tex" download>TeX</a></div></article>
+<article class="entry new" id="doc-05" data-group="终点与见证转移" data-kind="新增" data-query="removing-a-terminal Kripke 见证   终点与见证转移 N05">
+ <div class="num">05</div><div class="desc"><h4 lang="en"><a href="03_Notes/01_Transfer/removing-a-terminal.pdf">Removing a terminal at the root</a></h4>
+ <p>当根的某个直接后继失去终点 t 时，删去只见 t 及看不见 t 的点。余下的序仍验证原逻辑，存在覆盖时最小顶点数恰少一。</p>
+ <div class="meta"><span>结构引理</span><span>6 页</span><code>removing-a-terminal</code></div></div>
+ <div class="files"><a href="03_Notes/01_Transfer/removing-a-terminal.pdf">PDF</a><a href="03_Notes/01_Transfer/removing-a-terminal.tex" download>TeX</a></div></article>
+<article class="entry new" id="doc-06" data-group="终点与见证转移" data-kind="新增" data-query="relative-transfer Kripke 见证   终点与见证转移 N06">
+ <div class="num">06</div><div class="desc"><h4 lang="en"><a href="03_Notes/01_Transfer/relative-transfer.pdf">Keeping one part of a model unrestricted</a></h4>
+ <p>将终点分成内外两部分，保留内部模型的自由度，用有限个独立顶点表示外部，并比较两套标号的共同真值。</p>
+ <div class="meta"><span>相对构造</span><span>9 页</span><code>relative-transfer</code></div></div>
+ <div class="files"><a href="03_Notes/01_Transfer/relative-transfer.pdf">PDF</a><a href="03_Notes/01_Transfer/relative-transfer.tex" download>TeX</a></div></article>
+<article class="entry new" id="doc-07" data-group="终点与见证转移" data-kind="新增" data-query="confined-failures Kripke 见证   终点与见证转移 N07">
+ <div class="num">07</div><div class="desc"><h4 lang="en"><a href="03_Notes/01_Transfer/confined-failures.pdf">A positive implication with confined failures</a></h4>
+ <p>若 H 遗漏一条 ML 定理，可定位其正出现的真子蕴涵，使指定后继上方的失败集中在一个有限宽度检验一致的区间。</p>
+ <div class="meta"><span>必要条件</span><span>6 页</span><code>confined-failures</code></div></div>
+ <div class="files"><a href="03_Notes/01_Transfer/confined-failures.pdf">PDF</a><a href="03_Notes/01_Transfer/confined-failures.tex" download>TeX</a></div></article>
+<article class="entry new" id="doc-08" data-group="终点与见证转移" data-kind="新增" data-query="pure-parts Kripke 见证   终点与见证转移 N08">
+ <div class="num">08</div><div class="desc"><h4 lang="en"><a href="03_Notes/01_Transfer/pure-parts.pdf">Products with prescribed pure parts</a></h4>
+ <p>在带删除的乘积上用一套标号同时满足根的要求和进入给定上集的要求，限制极小乘积中非平凡因子的形态。</p>
+ <div class="meta"><span>构造</span><span>8 页</span><code>pure-parts</code></div></div>
+ <div class="files"><a href="03_Notes/01_Transfer/pure-parts.pdf">PDF</a><a href="03_Notes/01_Transfer/pure-parts.tex" download>TeX</a></div></article>
+<article class="entry new" id="doc-09" data-group="终点与见证转移" data-kind="新增" data-query="arbitrary-guards Kripke 见证   终点与见证转移 N09">
+ <div class="num">09</div><div class="desc"><h4 lang="en"><a href="03_Notes/01_Transfer/arbitrary-guards.pdf">A transfer theorem for arbitrary guards</a></h4>
+ <p>将相对转移扩展到任意上闭条件，并在极小情形下得到一次同时保持临界集合所有真限制的移动。</p>
+ <div class="meta"><span>推广</span><span>8 页</span><code>arbitrary-guards</code></div></div>
+ <div class="files"><a href="03_Notes/01_Transfer/arbitrary-guards.pdf">PDF</a><a href="03_Notes/01_Transfer/arbitrary-guards.tex" download>TeX</a></div></article>
+<article class="entry new" id="doc-10" data-group="终点与见证转移" data-kind="新增" data-query="row-intervals Kripke 见证   终点与见证转移 N10">
+ <div class="num">10</div><div class="desc"><h4 lang="en"><a href="03_Notes/01_Transfer/row-intervals.pdf">Filling the interval between two rows</a></h4>
+ <p>通过复制顶点检验乘积的一行能否下调，同时保持全部后继要求。由此得到极小障碍同一列内出现不可比值的必要条件。</p>
+ <div class="meta"><span>有限判据</span><span>6 页</span><code>row-intervals</code></div></div>
+ <div class="files"><a href="03_Notes/01_Transfer/row-intervals.pdf">PDF</a><a href="03_Notes/01_Transfer/row-intervals.tex" download>TeX</a></div></article></section>
+<section class="cluster" id="group-11"><div class="cluster-title"><h3><span>11–18</span>高度、纤维与提升</h3><p>哪些高度、投影与终点条件足以保证覆盖。</p></div><article class="entry new" id="doc-11" data-group="高度、纤维与提升" data-kind="新增" data-query="full-support  高度、纤维与提升 N11">
+ <div class="num">11</div><div class="desc"><h4 lang="en"><a href="03_Notes/02_Fibres/full-support.pdf">Lifting at points seeing every terminal</a></h4>
+ <p>若看得见全部终点的点所成的链至多有四点，则有有限单纯形覆盖。含 k 个终点的有限分离框架至少要有 k+4 层。</p>
+ <div class="meta"><span>覆盖定理</span><span>6 页</span><code>full-support</code></div></div>
+ <div class="files"><a href="03_Notes/02_Fibres/full-support.pdf">PDF</a><a href="03_Notes/02_Fibres/full-support.tex" download>TeX</a></div></article>
+<article class="entry new" id="doc-12" data-group="高度、纤维与提升" data-kind="新增" data-query="competing-lifts 04_Code/check_lifts.py 高度、纤维与提升 N12">
+ <div class="num">12</div><div class="desc"><h4 lang="en"><a href="03_Notes/02_Fibres/competing-lifts.pdf">Competing lifts at a common root</a></h4>
+ <p>分析同一因子中两种不相容的提升何时迫使该因子为三点叉形序，并排除一个具体的 25 点候选框架。</p>
+ <div class="meta"><span>排除实例</span><span>5 页</span><code>competing-lifts</code></div></div>
+ <div class="files"><a href="03_Notes/02_Fibres/competing-lifts.pdf">PDF</a><a href="03_Notes/02_Fibres/competing-lifts.tex" download>TeX</a><a href="04_Code/check_lifts.py" download title="check_lifts.py">PY</a></div></article>
+<article class="entry new" id="doc-13" data-group="高度、纤维与提升" data-kind="新增" data-query="finite-observations  高度、纤维与提升 N13">
+ <div class="num">13</div><div class="desc"><h4 lang="en"><a href="03_Notes/02_Fibres/finite-observations.pdf">Finite observations on possibly infinite cones</a></h4>
+ <p>把四层覆盖论证推广到可能无限的锥，用有限子公式、终点颜色及各限制上的真值记录控制可转移的观察。</p>
+ <div class="meta"><span>推广</span><span>7 页</span><code>finite-observations</code></div></div>
+ <div class="files"><a href="03_Notes/02_Fibres/finite-observations.pdf">PDF</a><a href="03_Notes/02_Fibres/finite-observations.tex" download>TeX</a></div></article>
+<article class="entry new" id="doc-14" data-group="高度、纤维与提升" data-kind="新增" data-query="fixed-columns  高度、纤维与提升 N14">
+ <div class="num">14</div><div class="desc"><h4 lang="en"><a href="03_Notes/02_Fibres/fixed-columns.pdf">A necessary chain in each remaining factor</a></h4>
+ <p>若某个因子不能替换成单纯形，则能在这个因子中找到一条链和一个要求，迫使所有回答保持互补乘积的同一位置。</p>
+ <div class="meta"><span>必要条件</span><span>5 页</span><code>fixed-columns</code></div></div>
+ <div class="files"><a href="03_Notes/02_Fibres/fixed-columns.pdf">PDF</a><a href="03_Notes/02_Fibres/fixed-columns.tex" download>TeX</a></div></article>
+<article class="entry new" id="doc-15" data-group="高度、纤维与提升" data-kind="新增" data-query="terminal-choices  高度、纤维与提升 N15">
+ <div class="num">15</div><div class="desc"><h4 lang="en"><a href="03_Notes/02_Fibres/terminal-choices.pdf">Separating choices at different terminals</a></h4>
+ <p>若各终点颜色可独立承担部分选择，剩余变化与最大可达记录满足文中条件，则可在无高度上界时转移全部后继要求。</p>
+ <div class="meta"><span>充分条件</span><span>5 页</span><code>terminal-choices</code></div></div>
+ <div class="files"><a href="03_Notes/02_Fibres/terminal-choices.pdf">PDF</a><a href="03_Notes/02_Fibres/terminal-choices.tex" download>TeX</a></div></article>
+<article class="entry new" id="doc-16" data-group="高度、纤维与提升" data-kind="新增" data-query="two-pure-chains 04_Code/check_pure_chains.py 高度、纤维与提升 N16">
+ <div class="num">16</div><div class="desc"><h4 lang="en"><a href="03_Notes/02_Fibres/two-pure-chains.pdf">Two pure chains and a finite test for a cover</a></h4>
+ <p>对两侧纯部各为两点链的框架，用三类极小点的同时选择检验混合部的乘积覆盖，并由此构造单纯形覆盖。</p>
+ <div class="meta"><span>有限判据</span><span>6 页</span><code>two-pure-chains</code></div></div>
+ <div class="files"><a href="03_Notes/02_Fibres/two-pure-chains.pdf">PDF</a><a href="03_Notes/02_Fibres/two-pure-chains.tex" download>TeX</a><a href="04_Code/check_pure_chains.py" download title="check_pure_chains.py">PY</a></div></article>
+<article class="entry new" id="doc-17" data-group="高度、纤维与提升" data-kind="新增" data-query="singleton-axis 04_Code/check_singleton_axis.py 高度、纤维与提升 N17">
+ <div class="num">17</div><div class="desc"><h4 lang="en"><a href="03_Notes/02_Fibres/singleton-axis.pdf">A five-level case with a singleton axis</a></h4>
+ <p>在四纤维假设下，处理混合链至多五点且一条中间纤维为单点的情形。</p>
+ <div class="meta"><span>覆盖特例</span><span>4 页</span><code>singleton-axis</code></div></div>
+ <div class="files"><a href="03_Notes/02_Fibres/singleton-axis.pdf">PDF</a><a href="03_Notes/02_Fibres/singleton-axis.tex" download>TeX</a><a href="04_Code/check_singleton_axis.py" download title="check_singleton_axis.py">PY</a></div></article>
+<article class="entry new" id="doc-18" data-group="高度、纤维与提升" data-kind="新增" data-query="facet-disagreement  高度、纤维与提升 N18">
+ <div class="num">18</div><div class="desc"><h4 lang="en"><a href="03_Notes/02_Fibres/facet-disagreement.pdf">Disagreement on facets and the number of vertices</a></h4>
+ <p>限制五层非对称表示中同一余维一面上的非顶值分歧，并给出顶点数与对侧极小提升数相等时的覆盖结论。</p>
+ <div class="meta"><span>必要条件</span><span>4 页</span><code>facet-disagreement</code></div></div>
+ <div class="files"><a href="03_Notes/02_Fibres/facet-disagreement.pdf">PDF</a><a href="03_Notes/02_Fibres/facet-disagreement.tex" download>TeX</a></div></article></section>
+<section class="cluster" id="group-19"><div class="cluster-title"><h3><span>19–30</span>双色归约与单纯形覆盖</h3><p>从双色下集到同时插值，区分可用的充分条件与无法拼接的局部选择。</p></div><article class="entry new" id="doc-19" data-group="双色归约与单纯形覆盖" data-kind="新增" data-query="two-colour-downsets 04_Code/check_downsets.py 双色归约与单纯形覆盖 N19">
+ <div class="num">19</div><div class="desc"><h4 lang="en"><a href="03_Notes/03_Covers/two-colour-downsets.pdf">Two colours on a downset of teams</a></h4>
+ <p>用两种颜色和两个指定命题表述唯一性问题。在文中的判定条件下，六个顶点足够且该界可达。</p>
+ <div class="meta"><span>归约与最优界</span><span>5 页</span><code>two-colour-downsets</code></div></div>
+ <div class="files"><a href="03_Notes/03_Covers/two-colour-downsets.pdf">PDF</a><a href="03_Notes/03_Covers/two-colour-downsets.tex" download>TeX</a><a href="04_Code/check_downsets.py" download title="check_downsets.py">PY</a></div></article>
+<article class="entry new" id="doc-20" data-group="双色归约与单纯形覆盖" data-kind="新增" data-query="cofinal-decision 04_Code/check_cofinal.py 双色归约与单纯形覆盖 N20">
+ <div class="num">20</div><div class="desc"><h4 lang="en"><a href="03_Notes/03_Covers/cofinal-decision.pdf">A sharp eight-vertex theorem for two colours</a></h4>
+ <p>在两个混合区域之一放宽判定条件，证明八个顶点足够，并给出需要八个顶点的例子。</p>
+ <div class="meta"><span>最优界</span><span>5 页</span><code>cofinal-decision</code></div></div>
+ <div class="files"><a href="03_Notes/03_Covers/cofinal-decision.pdf">PDF</a><a href="03_Notes/03_Covers/cofinal-decision.tex" download>TeX</a><a href="04_Code/check_cofinal.py" download title="check_cofinal.py">PY</a></div></article>
+<article class="entry new" id="doc-21" data-group="双色归约与单纯形覆盖" data-kind="新增" data-query="regular-regions 04_Code/check_regions.py 双色归约与单纯形覆盖 N21">
+ <div class="num">21</div><div class="desc"><h4 lang="en"><a href="03_Notes/03_Covers/regular-regions.pdf">Two regular tests suffice for Medvedev uniqueness</a></h4>
+ <p>把两种混合区域上的关键谓词限制为正则谓词，每个区域仅余至多三种状态。受限情形仍保留原问题的全部难度。</p>
+ <div class="meta"><span>归约</span><span>5 页</span><code>regular-regions</code></div></div>
+ <div class="files"><a href="03_Notes/03_Covers/regular-regions.pdf">PDF</a><a href="03_Notes/03_Covers/regular-regions.tex" download>TeX</a><a href="04_Code/check_regions.py" download title="check_regions.py">PY</a></div></article>
+<article class="entry new" id="doc-22" data-group="双色归约与单纯形覆盖" data-kind="新增" data-query="short-fibre  双色归约与单纯形覆盖 N22">
+ <div class="num">22</div><div class="desc"><h4 lang="en"><a href="03_Notes/03_Covers/short-fibre.pdf">Five levels with a short intermediate fibre</a></h4>
+ <p>在五层四纤维问题中，把一条中间纤维的上界从一点提高到两点，对侧纤维的大小不限。</p>
+ <div class="meta"><span>覆盖特例</span><span>4 页</span><code>short-fibre</code></div></div>
+ <div class="files"><a href="03_Notes/03_Covers/short-fibre.pdf">PDF</a><a href="03_Notes/03_Covers/short-fibre.tex" download>TeX</a></div></article>
+<article class="entry new" id="doc-23" data-group="双色归约与单纯形覆盖" data-kind="新增" data-query="branching-axes 04_Code/check_branching.py 双色归约与单纯形覆盖 N23">
+ <div class="num">23</div><div class="desc"><h4 lang="en"><a href="03_Notes/03_Covers/branching-axes.pdf">A construction with two branching axes</a></h4>
+ <p>允许两条中间轴同时分支，给出可逐顶点选择不同行的有限检验，覆盖某些不能使用最大端点判据的框架。</p>
+ <div class="meta"><span>充分条件</span><span>7 页</span><code>branching-axes</code></div></div>
+ <div class="files"><a href="03_Notes/03_Covers/branching-axes.pdf">PDF</a><a href="03_Notes/03_Covers/branching-axes.tex" download>TeX</a><a href="04_Code/check_branching.py" download title="check_branching.py">PY</a></div></article>
+<article class="entry new" id="doc-24" data-group="双色归约与单纯形覆盖" data-kind="新增" data-query="full-joins 04_Code/check_joins.py 双色归约与单纯形覆盖 N24">
+ <div class="num">24</div><div class="desc"><h4 lang="en"><a href="03_Notes/03_Covers/full-joins.pdf">Joins on the full part of a finite frame</a></h4>
+ <p>若任意两个看见全部终点的点在整个框架中有最小上界，则能显式构造单纯形覆盖，无需高度界。</p>
+ <div class="meta"><span>覆盖定理</span><span>6 页</span><code>full-joins</code></div></div>
+ <div class="files"><a href="03_Notes/03_Covers/full-joins.pdf">PDF</a><a href="03_Notes/03_Covers/full-joins.tex" download>TeX</a><a href="04_Code/check_joins.py" download title="check_joins.py">PY</a></div></article>
+<article class="entry new" id="doc-25" data-group="双色归约与单纯形覆盖" data-kind="新增" data-query="projection-lifts 04_Code/check_projection.py 双色归约与单纯形覆盖 N25">
+ <div class="num">25</div><div class="desc"><h4 lang="en"><a href="03_Notes/03_Covers/projection-lifts.pdf">Extending a simplex cover along a finite projection</a></h4>
+ <p>借助投影纤维的最小提升条件延伸单纯形覆盖，允许全支撑点出现不可比的极小上界。</p>
+ <div class="meta"><span>覆盖定理</span><span>5 页</span><code>projection-lifts</code></div></div>
+ <div class="files"><a href="03_Notes/03_Covers/projection-lifts.pdf">PDF</a><a href="03_Notes/03_Covers/projection-lifts.tex" download>TeX</a><a href="04_Code/check_projection.py" download title="check_projection.py">PY</a></div></article>
+<article class="entry new" id="doc-26" data-group="双色归约与单纯形覆盖" data-kind="新增" data-query="shared-indices 04_Code/check_indices.py 双色归约与单纯形覆盖 N26">
+ <div class="num">26</div><div class="desc"><h4 lang="en"><a href="03_Notes/03_Covers/shared-indices.pdf">Shared indices for maximal outcomes</a></h4>
+ <p>把多维结果表分解为每种终点颜色共享一个有限指标的形式，并给出逐区间插值仍不足以保证兼容的例子。</p>
+ <div class="meta"><span>判据与反例</span><span>6 页</span><code>shared-indices</code></div></div>
+ <div class="files"><a href="03_Notes/03_Covers/shared-indices.pdf">PDF</a><a href="03_Notes/03_Covers/shared-indices.tex" download>TeX</a><a href="04_Code/check_indices.py" download title="check_indices.py">PY</a></div></article>
+<article class="entry new" id="doc-27" data-group="双色归约与单纯形覆盖" data-kind="新增" data-query="tree-extensions 04_Code/check_tree.py 双色归约与单纯形覆盖 N27">
+ <div class="num">27</div><div class="desc"><h4 lang="en"><a href="03_Notes/03_Covers/tree-extensions.pdf">Simultaneous interpolation and finite extensions</a></h4>
+ <p>有限树乘积可以逐次增加任意有限份指定提升而保留旧条目。所得可数模型尚缺有限终止论证。</p>
+ <div class="meta"><span>阶段界限</span><span>4 页</span><code>tree-extensions</code></div></div>
+ <div class="files"><a href="03_Notes/03_Covers/tree-extensions.pdf">PDF</a><a href="03_Notes/03_Covers/tree-extensions.tex" download>TeX</a><a href="04_Code/check_tree.py" download title="check_tree.py">PY</a></div></article>
+<article class="entry new" id="doc-28" data-group="双色归约与单纯形覆盖" data-kind="新增" data-query="common-agreement  双色归约与单纯形覆盖 N28">
+ <div class="num">28</div><div class="desc"><h4 lang="en"><a href="03_Notes/03_Covers/common-agreement.pdf">Agreement at a common terminal</a></h4>
+ <p>在五层非对称乘积中，若公共终点在某个面取非顶值，则该面上其他终点只能取相同值或顶值。</p>
+ <div class="meta"><span>必要条件</span><span>4 页</span><code>common-agreement</code></div></div>
+ <div class="files"><a href="03_Notes/03_Covers/common-agreement.pdf">PDF</a><a href="03_Notes/03_Covers/common-agreement.tex" download>TeX</a></div></article>
+<article class="entry new" id="doc-29" data-group="双色归约与单纯形覆盖" data-kind="新增" data-query="terminal-agreement  双色归约与单纯形覆盖 N29">
+ <div class="num">29</div><div class="desc"><h4 lang="en"><a href="03_Notes/03_Covers/terminal-agreement.pdf">Agreement at every terminal on the facets</a></h4>
+ <p>将公共终点的一致性推广到任意两行终点，只要它们在同一余维一面都取非顶值，该值便相同。</p>
+ <div class="meta"><span>加强</span><span>4 页</span><code>terminal-agreement</code></div></div>
+ <div class="files"><a href="03_Notes/03_Covers/terminal-agreement.pdf">PDF</a><a href="03_Notes/03_Covers/terminal-agreement.tex" download>TeX</a></div></article>
+<article class="entry new" id="doc-30" data-group="双色归约与单纯形覆盖" data-kind="新增" data-query="minimal-supports  双色归约与单纯形覆盖 N30">
+ <div class="num">30</div><div class="desc"><h4 lang="en"><a href="03_Notes/03_Covers/minimal-supports.pdf">Minimal supports and simultaneous witnesses</a></h4>
+ <p>当遗漏的极小支撑上的赋值能在交叠处同步时，每种颜色两个顶点便足以同时实现所需的蕴涵见证。</p>
+ <div class="meta"><span>充分条件</span><span>5 页</span><code>minimal-supports</code></div></div>
+ <div class="files"><a href="03_Notes/03_Covers/minimal-supports.pdf">PDF</a><a href="03_Notes/03_Covers/minimal-supports.tex" download>TeX</a></div></article></section>
+<section class="cluster" id="group-31"><div class="cluster-title"><h3><span>31–41</span>代换、统一化与可计算性</h3><p>同为二元前提，代换候选的可计算性会随前提改变。</p></div><article class="entry new" id="doc-31" data-group="代换、统一化与可计算性" data-kind="新增" data-query="binary-input 04_Code/check_binary_input.py 代换、统一化与可计算性 N31">
+ <div class="num">31</div><div class="desc"><h4 lang="en"><a href="03_Notes/04_Unification/binary-input.pdf">A binary input with an independent regular parameter</a></h4>
+ <p>用点的因子分解障碍重证二元输入加独立正则参数的归约，修改混合点上的一个字母时同时保护三项检验。</p>
+ <div class="meta"><span>替代证明</span><span>8 页</span><code>binary-input</code></div></div>
+ <div class="files"><a href="03_Notes/04_Unification/binary-input.pdf">PDF</a><a href="03_Notes/04_Unification/binary-input.tex" download>TeX</a><a href="04_Code/check_binary_input.py" download title="check_binary_input.py">PY</a></div></article>
+<article class="entry new" id="doc-32" data-group="代换、统一化与可计算性" data-kind="新增" data-query="multiplicative-input 04_Code/check_multiplicative_input.py 代换、统一化与可计算性 N32">
+ <div class="num">32</div><div class="desc"><h4 lang="en"><a href="03_Notes/04_Unification/multiplicative-input.pdf">Three multiplicative disjuncts in a binary input</a></h4>
+ <p>在独立参数的二元检验中，可把内部定理限制为三个与乘积相容的公式的析取，其中只需有一个是 ML 定理。</p>
+ <div class="meta"><span>归约</span><span>9 页</span><code>multiplicative-input</code></div></div>
+ <div class="files"><a href="03_Notes/04_Unification/multiplicative-input.pdf">PDF</a><a href="03_Notes/04_Unification/multiplicative-input.tex" download>TeX</a><a href="04_Code/check_multiplicative_input.py" download title="check_multiplicative_input.py">PY</a></div></article>
+<article class="entry new" id="doc-33" data-group="代换、统一化与可计算性" data-kind="新增" data-query="fixed-premise 04_Code/fixed_premise.py 代换、统一化与可计算性 N33">
+ <div class="num">33</div><div class="desc"><h4 lang="en"><a href="03_Notes/04_Unification/fixed-premise.pdf">Substitution witnesses for a fixed binary premise</a></h4>
+ <p>对文中固定前提，二元结论容许有效列出有限候选代换。结论多一个字母时，连单个代换像的变量数上界也达到停机问题的难度。</p>
+ <div class="meta"><span>可计算性分界</span><span>12 页</span><code>fixed-premise</code></div></div>
+ <div class="files"><a href="03_Notes/04_Unification/fixed-premise.pdf">PDF</a><a href="03_Notes/04_Unification/fixed-premise.tex" download>TeX</a><a href="04_Code/fixed_premise.py" download title="fixed_premise.py">PY</a></div></article>
+<article class="entry new" id="doc-34" data-group="代换、统一化与可计算性" data-kind="新增" data-query="root-replacement  代换、统一化与可计算性 N34">
+ <div class="num">34</div><div class="desc"><h4 lang="en"><a href="03_Notes/04_Unification/root-replacement.pdf">Replacing an isolated root by a simplex</a></h4>
+ <p>可将有根 Esakia 空间的孤立根替换为有限单纯形或验证 ML 的有根 Esakia 空间，并保持对原逻辑的有效性。</p>
+ <div class="meta"><span>闭包定理</span><span>6 页</span><code>root-replacement</code></div></div>
+ <div class="files"><a href="03_Notes/04_Unification/root-replacement.pdf">PDF</a><a href="03_Notes/04_Unification/root-replacement.tex" download>TeX</a></div></article>
+<article class="entry new" id="doc-35" data-group="代换、统一化与可计算性" data-kind="新增" data-query="factor-cost  代换、统一化与可计算性 N35">
+ <div class="num">35</div><div class="desc"><h4 lang="en"><a href="03_Notes/04_Unification/factor-cost.pdf">How many factors are needed to refute a formula?</a></h4>
+ <p>把见证失败所需的因子数有界与代换过程终止、自由代数主区间中的检验联系起来。满足此界的输入可代入任意 ML 定理。</p>
+ <div class="meta"><span>代数判据</span><span>9 页</span><code>factor-cost</code></div></div>
+ <div class="files"><a href="03_Notes/04_Unification/factor-cost.pdf">PDF</a><a href="03_Notes/04_Unification/factor-cost.tex" download>TeX</a></div></article>
+<article class="entry new" id="doc-36" data-group="代换、统一化与可计算性" data-kind="新增" data-query="cube-intervals  代换、统一化与可计算性 N36">
+ <div class="num">36</div><div class="desc"><h4 lang="en"><a href="03_Notes/04_Unification/cube-intervals.pdf">Cubes inside principal intervals</a></h4>
+ <p>以有限立方体的逻辑刻画因子成本无界的主区间，并从成本下界构造相应数目的有限单纯形的普通乘积。</p>
+ <div class="meta"><span>代数刻画</span><span>5 页</span><code>cube-intervals</code></div></div>
+ <div class="files"><a href="03_Notes/04_Unification/cube-intervals.pdf">PDF</a><a href="03_Notes/04_Unification/cube-intervals.tex" download>TeX</a></div></article>
+<article class="entry new" id="doc-37" data-group="代换、统一化与可计算性" data-kind="新增" data-query="row-unifiers 04_Code/row_unifiers.py 代换、统一化与可计算性 N37">
+ <div class="num">37</div><div class="desc"><h4 lang="en"><a href="03_Notes/04_Unification/row-unifiers.pdf">One computable witness and no maximal unifier</a></h4>
+ <p>构造没有极大统一子的二元前提。对于同一对字母上的每个结论，仍可计算出一个足以检验不可导性的代换。</p>
+ <div class="meta"><span>分离实例</span><span>9 页</span><code>row-unifiers</code></div></div>
+ <div class="files"><a href="03_Notes/04_Unification/row-unifiers.pdf">PDF</a><a href="03_Notes/04_Unification/row-unifiers.tex" download>TeX</a><a href="04_Code/row_unifiers.py" download title="row_unifiers.py">PY</a></div></article>
+<article class="entry new" id="doc-38" data-group="代换、统一化与可计算性" data-kind="新增" data-query="binary-witnesses 04_Code/binary_witnesses.py 代换、统一化与可计算性 N38">
+ <div class="num">38</div><div class="desc"><h4 lang="en"><a href="03_Notes/04_Unification/binary-witnesses.pdf">No computable witness list on two letters</a></h4>
+ <p>换用另一个固定的对称前提后，即使结论只含两个字母，有效给出有限候选见证表也至少需要停机问题的计算能力。</p>
+ <div class="meta"><span>不可计算性</span><span>10 页</span><code>binary-witnesses</code></div></div>
+ <div class="files"><a href="03_Notes/04_Unification/binary-witnesses.pdf">PDF</a><a href="03_Notes/04_Unification/binary-witnesses.tex" download>TeX</a><a href="04_Code/binary_witnesses.py" download title="binary_witnesses.py">PY</a></div></article>
+<article class="entry new" id="doc-39" data-group="代换、统一化与可计算性" data-kind="新增" data-query="one-letter-changes 04_Code/one_letter_changes.py 代换、统一化与可计算性 N39">
+ <div class="num">39</div><div class="desc"><h4 lang="en"><a href="03_Notes/04_Unification/one-letter-changes.pdf">Changing a single input on large products</a></h4>
+ <p>比较必要因子数和改变单个输入的代价，给出精确界。在严格包含假设下，可用固定二元检验实现任意有限布尔表。</p>
+ <div class="meta"><span>界与条件结论</span><span>6 页</span><code>one-letter-changes</code></div></div>
+ <div class="files"><a href="03_Notes/04_Unification/one-letter-changes.pdf">PDF</a><a href="03_Notes/04_Unification/one-letter-changes.tex" download>TeX</a><a href="04_Code/one_letter_changes.py" download title="one_letter_changes.py">PY</a></div></article>
+<article class="entry new" id="doc-40" data-group="代换、统一化与可计算性" data-kind="新增" data-query="graph-unifiers 04_Code/graph_unifiers.py 代换、统一化与可计算性 N40">
+ <div class="num">40</div><div class="desc"><h4 lang="en"><a href="03_Notes/04_Unification/graph-unifiers.pdf">Graph homomorphisms and a binary premise</a></h4>
+ <p>用有限简单图给出一个二元前提的共尾统一子族，将指定的代换实例关系化为图同态问题。</p>
+ <div class="meta"><span>图论刻画</span><span>7 页</span><code>graph-unifiers</code></div></div>
+ <div class="files"><a href="03_Notes/04_Unification/graph-unifiers.pdf">PDF</a><a href="03_Notes/04_Unification/graph-unifiers.tex" download>TeX</a><a href="04_Code/graph_unifiers.py" download title="graph_unifiers.py">PY</a></div></article>
+<article class="entry new" id="doc-41" data-group="代换、统一化与可计算性" data-kind="新增" data-query="graph-kernels 04_Code/graph_kernels.py 代换、统一化与可计算性 N41">
+ <div class="num">41</div><div class="desc"><h4 lang="en"><a href="03_Notes/04_Unification/graph-kernels.pdf">Reading graph homomorphisms with two letters</a></h4>
+ <p>在这族统一子上，普通与精确两类预序都由图同态刻画。每个源图只需一个二元公式来检验其到目标图的同态。</p>
+ <div class="meta"><span>图论刻画</span><span>10 页</span><code>graph-kernels</code></div></div>
+ <div class="files"><a href="03_Notes/04_Unification/graph-kernels.pdf">PDF</a><a href="03_Notes/04_Unification/graph-kernels.tex" download>TeX</a><a href="04_Code/graph_kernels.py" download title="graph_kernels.py">PY</a></div></article></section>
+<section class="cluster" id="group-42"><div class="cluster-title"><h3><span>42–46</span>逐轮筛选与极限</h3><p>考察允许更换作答逻辑的逐轮检验，以及这种检验到极限仍保留的差异。</p></div><article class="entry new" id="doc-42" data-group="逐轮筛选与极限" data-kind="新增" data-query="first-rounds Kω 逐轮消去   逐轮筛选与极限 N42">
+ <div class="num">42</div><div class="desc"><h4 lang="en"><a href="03_Notes/05_Rounds/first-rounds.pdf">The first rounds of elimination below Medvedev logic</a></h4>
+ <p>首轮筛选已强制右片段和一个不可判定族上的一致性。经过三轮后，所有保留下来的逻辑都包含强并公理 SU。</p>
+ <div class="meta"><span>逐轮约束</span><span>7 页</span><code>first-rounds</code></div></div>
+ <div class="files"><a href="03_Notes/05_Rounds/first-rounds.pdf">PDF</a><a href="03_Notes/05_Rounds/first-rounds.tex" download>TeX</a></div></article>
+<article class="entry new" id="doc-43" data-group="逐轮筛选与极限" data-kind="新增" data-query="limit-pair Kω 逐轮消去   逐轮筛选与极限 N43">
+ <div class="num">43</div><div class="desc"><h4 lang="en"><a href="03_Notes/05_Rounds/limit-pair.pdf">Two valuations at the first limit stage</a></h4>
+ <p>在同一可数无原子布尔代数上表示通过全部有限轮的逻辑与 ML。任一有限分割内可选取局部一致的区域。</p>
+ <div class="meta"><span>极限表示</span><span>7 页</span><code>limit-pair</code></div></div>
+ <div class="files"><a href="03_Notes/05_Rounds/limit-pair.pdf">PDF</a><a href="03_Notes/05_Rounds/limit-pair.tex" download>TeX</a></div></article>
+<article class="entry new" id="doc-44" data-group="逐轮筛选与极限" data-kind="新增" data-query="profile-towers Kω 逐轮消去   逐轮筛选与极限 N44">
+ <div class="num">44</div><div class="desc"><h4 lang="en"><a href="03_Notes/05_Rounds/profile-towers.pdf">Finite multiplication tables for successive elimination rounds</a></h4>
+ <p>把较后轮次中遗漏的 ML 定理转写为有限有序交换幺半群，并定位极大不可实现项上方的两个不可比可实现项。</p>
+ <div class="meta"><span>有限结构</span><span>6 页</span><code>profile-towers</code></div></div>
+ <div class="files"><a href="03_Notes/05_Rounds/profile-towers.pdf">PDF</a><a href="03_Notes/05_Rounds/profile-towers.tex" download>TeX</a></div></article>
+<article class="entry new" id="doc-45" data-group="逐轮筛选与极限" data-kind="新增" data-query="arithmetic-limit Kω 逐轮消去   逐轮筛选与极限 N45">
+ <div class="num">45</div><div class="desc"><h4 lang="en"><a href="03_Notes/05_Rounds/arithmetic-limit.pdf">Arithmetic models of the finite-round limit</a></h4>
+ <p>用真算术模型中的编码真值表和代换方程刻画 Kω。标准输入的见证可能是非标准元素。</p>
+ <div class="meta"><span>算术刻画</span><span>7 页</span><code>arithmetic-limit</code></div></div>
+ <div class="files"><a href="03_Notes/05_Rounds/arithmetic-limit.pdf">PDF</a><a href="03_Notes/05_Rounds/arithmetic-limit.tex" download>TeX</a></div></article>
+<article class="entry new" id="doc-46" data-group="逐轮筛选与极限" data-kind="新增" data-query="five-point-test 04_Code/check_five_point.py 逐轮筛选与极限 N46">
+ <div class="num">46</div><div class="desc"><h4 lang="en"><a href="03_Notes/05_Rounds/five-point-test.pdf">A five-point test for recovering a substitution</a></h4>
+ <p>给出一个代换，在指定五点序的每个真上闭部分都能提升，却无法在整个五点序上同时恢复两个输入。</p>
+ <div class="meta"><span>局部反例</span><span>7 页</span><code>five-point-test</code></div></div>
+ <div class="files"><a href="03_Notes/05_Rounds/five-point-test.pdf">PDF</a><a href="03_Notes/05_Rounds/five-point-test.tex" download>TeX</a><a href="04_Code/check_five_point.py" download title="check_five_point.py">PY</a></div></article></section>
+<section class="cluster" id="group-47"><div class="cluster-title"><h3><span>47–54</span>自由代数与有限剩余核</h3><p>分别取有限模型逻辑和 ML 为商，检查结论依赖哪一种严格包含。</p></div><article class="entry new" id="doc-47" data-group="自由代数与有限剩余核" data-kind="新增" data-query="finite-residuals Heyting FMP  04_Code/check_residual_tables.py 自由代数与有限剩余核 N47">
+ <div class="num">47</div><div class="desc"><h4 lang="en"><a href="03_Notes/06_Algebras/finite-residuals.pdf">Finite residuals and independent binary axioms</a></h4>
+ <p>若自由代数的有限剩余核非平凡，则有连续统多个中间逻辑具有相同有限模型，并可用独立的二元公理列刻画其中一个子序。</p>
+ <div class="meta"><span>条件定理</span><span>12 页</span><code>finite-residuals</code></div></div>
+ <div class="files"><a href="03_Notes/06_Algebras/finite-residuals.pdf">PDF</a><a href="03_Notes/06_Algebras/finite-residuals.tex" download>TeX</a><a href="04_Code/check_residual_tables.py" download title="check_residual_tables.py">PY</a></div></article>
+<article class="entry new" id="doc-48" data-group="自由代数与有限剩余核" data-kind="新增" data-query="shared-disjunct Heyting FMP  04_Code/check_shared_disjunct.py 自由代数与有限剩余核 N48">
+ <div class="num">48</div><div class="desc"><h4 lang="en"><a href="03_Notes/06_Algebras/shared-disjunct.pdf">One shared disjunct and two finite algebras</a></h4>
+ <p>把定理性检验限制为共享一个析取字母的形式，在固定有限字母表上归结为两个有限蕴涵半格及其间的映射。</p>
+ <div class="meta"><span>代数归约</span><span>10 页</span><code>shared-disjunct</code></div></div>
+ <div class="files"><a href="03_Notes/06_Algebras/shared-disjunct.pdf">PDF</a><a href="03_Notes/06_Algebras/shared-disjunct.tex" download>TeX</a><a href="04_Code/check_shared_disjunct.py" download title="check_shared_disjunct.py">PY</a></div></article>
+<article class="entry new" id="doc-49" data-group="自由代数与有限剩余核" data-kind="新增" data-query="residual-intervals Heyting FMP  04_Code/check_facets.py 自由代数与有限剩余核 N49">
+ <div class="num">49</div><div class="desc"><h4 lang="en"><a href="03_Notes/06_Algebras/residual-intervals.pdf">Free intervals in the finite residual</a></h4>
+ <p>在有限模型性质失效时，二生成自由代数中被全部有限像认作顶元的部分含有丰富的自由区间。对 ML 商核另有相应结论。</p>
+ <div class="meta"><span>条件定理</span><span>10 页</span><code>residual-intervals</code></div></div>
+ <div class="files"><a href="03_Notes/06_Algebras/residual-intervals.pdf">PDF</a><a href="03_Notes/06_Algebras/residual-intervals.tex" download>TeX</a><a href="04_Code/check_facets.py" download title="check_facets.py">PY</a></div></article>
+<article class="entry new" id="doc-50" data-group="自由代数与有限剩余核" data-kind="新增" data-query="residual-substitutions Heyting FMP  04_Code/check_residual_substitutions.py 自由代数与有限剩余核 N50">
+ <div class="num">50</div><div class="desc"><h4 lang="en"><a href="03_Notes/06_Algebras/residual-substitutions.pdf">Iteration in the finite residual</a></h4>
+ <p>在 H 与目标逻辑不同的假设下，给出单个代换和始终低于顶元的核中公式。第 n 次迭代恰需 n+2 个输入字母来维持该差异。</p>
+ <div class="meta"><span>条件定理</span><span>8 页</span><code>residual-substitutions</code></div></div>
+ <div class="files"><a href="03_Notes/06_Algebras/residual-substitutions.pdf">PDF</a><a href="03_Notes/06_Algebras/residual-substitutions.tex" download>TeX</a><a href="04_Code/check_residual_substitutions.py" download title="check_residual_substitutions.py">PY</a></div></article>
+<article class="entry new" id="doc-51" data-group="自由代数与有限剩余核" data-kind="新增" data-query="projective-covers Heyting FMP  04_Code/check_projective_covers.py 自由代数与有限剩余核 N51">
+ <div class="num">51</div><div class="desc"><h4 lang="en"><a href="03_Notes/06_Algebras/projective-covers.pdf">Projective covers of free Heyting algebras</a></h4>
+ <p>到二生成自由商代数的自然满射是刚性投射覆盖。在严格包含假设下，三元及更高秩的相应自由代数没有投射覆盖。</p>
+ <div class="meta"><span>秩的分界</span><span>7 页</span><code>projective-covers</code></div></div>
+ <div class="files"><a href="03_Notes/06_Algebras/projective-covers.pdf">PDF</a><a href="03_Notes/06_Algebras/projective-covers.tex" download>TeX</a><a href="04_Code/check_projective_covers.py" download title="check_projective_covers.py">PY</a></div></article>
+<article class="entry new" id="doc-52" data-group="自由代数与有限剩余核" data-kind="新增" data-query="bounded-disjunction Heyting FMP  04_Code/check_bounded_disjunction.py 自由代数与有限剩余核 N52">
+ <div class="num">52</div><div class="desc"><h4 lang="en"><a href="03_Notes/06_Algebras/bounded-disjunction.pdf">Disjunction on a fixed number of variables</a></h4>
+ <p>对每个 k≥2，构造连续统多个具有有限模型性质的 ML 扩张，在 k 个变量上满足析取性质，到 k+1 个变量就失效。文中还考察这些扩张的投射覆盖。</p>
+ <div class="meta"><span>反例族</span><span>8 页</span><code>bounded-disjunction</code></div></div>
+ <div class="files"><a href="03_Notes/06_Algebras/bounded-disjunction.pdf">PDF</a><a href="03_Notes/06_Algebras/bounded-disjunction.tex" download>TeX</a><a href="04_Code/check_bounded_disjunction.py" download title="check_bounded_disjunction.py">PY</a></div></article>
+<article class="entry new" id="doc-53" data-group="自由代数与有限剩余核" data-kind="新增" data-query="quotient-iterations Heyting FMP  04_Code/check_quotient_iterations.py 自由代数与有限剩余核 N53">
+ <div class="num">53</div><div class="desc"><h4 lang="en"><a href="03_Notes/06_Algebras/quotient-iterations.pdf">Substitutions over the Medvedev quotient</a></h4>
+ <p>研究在商上诱导恒等的自同态。三生成时最终周期整除二，在严格包含假设下四生成时已有所有幂均不同的例子。</p>
+ <div class="meta"><span>秩的分界</span><span>7 页</span><code>quotient-iterations</code></div></div>
+ <div class="files"><a href="03_Notes/06_Algebras/quotient-iterations.pdf">PDF</a><a href="03_Notes/06_Algebras/quotient-iterations.tex" download>TeX</a><a href="04_Code/check_quotient_iterations.py" download title="check_quotient_iterations.py">PY</a></div></article>
+<article class="entry new" id="doc-54" data-group="自由代数与有限剩余核" data-kind="新增" data-query="kernel-generation Heyting FMP  04_Code/check_kernel_generation.py 自由代数与有限剩余核 N54">
+ <div class="num">54</div><div class="desc"><h4 lang="en"><a href="03_Notes/06_Algebras/kernel-generation.pdf">Generating the kernel from a subalgebra</a></h4>
+ <p>在有限扩张和可复制根等条件下，用子代数中的核滤子生成整个核滤子，并讨论可数扩张为何需要另行处理。</p>
+ <div class="meta"><span>核生成定理</span><span>7 页</span><code>kernel-generation</code></div></div>
+ <div class="files"><a href="03_Notes/06_Algebras/kernel-generation.pdf">PDF</a><a href="03_Notes/06_Algebras/kernel-generation.tex" download>TeX</a><a href="04_Code/check_kernel_generation.py" download title="check_kernel_generation.py">PY</a></div></article></section>
+<section class="cluster" id="group-55"><div class="cluster-title"><h3><span>55–57</span>闭包迭代与对角构造</h3><p>先读第 55 篇末尾的缺口，再看程序构造与公式树构造如何先后出现。</p></div><article class="entry new" id="doc-55" data-group="闭包迭代与对角构造" data-kind="新增" data-query="admissible-implications 04_Code/check_admissible_implications.py 闭包迭代与对角构造 N55">
+ <div class="num">55</div><div class="desc"><h4 lang="en"><a href="03_Notes/07_Diagonal/admissible-implications.pdf">Adding admissible implications and recovering the previous logic</a></h4>
+ <p>加入当前可容许规则的对应蕴涵仍保持析取性质。翻译 T 可从新逻辑反映旧逻辑的定理性。此稿末尾仍缺跨阶段的同一公式。</p>
+ <div class="meta"><span>关键引理</span><span>9 页</span><code>admissible-implications</code></div></div>
+ <div class="files"><a href="03_Notes/07_Diagonal/admissible-implications.pdf">PDF</a><a href="03_Notes/07_Diagonal/admissible-implications.tex" download>TeX</a><a href="04_Code/check_admissible_implications.py" download title="check_admissible_implications.py">PY</a></div></article>
+<article class="entry new" id="doc-56" data-group="闭包迭代与对角构造" data-kind="新增" data-query="second-logic  闭包迭代与对角构造 N56">
+ <div class="num">56</div><div class="desc"><h4 lang="en"><a href="03_Notes/07_Diagonal/second-logic.pdf">A second structurally complete intermediate logic with the disjunction property</a></h4>
+ <p>早期证明采用程序编码。第 57 篇改用有限公式树，第 58 篇整合证明。</p>
+ <div class="meta"><span>第一版证明</span><span>13 页</span><code>second-logic</code></div></div>
+ <div class="files"><a href="03_Notes/07_Diagonal/second-logic.pdf">PDF</a><a href="03_Notes/07_Diagonal/second-logic.tex" download>TeX</a></div></article>
+<article class="entry new" id="doc-57" data-group="闭包迭代与对角构造" data-kind="新增" data-query="finite-diagonal  闭包迭代与对角构造 N57">
+ <div class="num">57</div><div class="desc"><h4 lang="en"><a href="03_Notes/07_Diagonal/finite-diagonal.pdf">A finite diagonal formula for Medvedev logic</a></h4>
+ <p>直接用有限公式树构造对角公式，替代第 56 篇中的程序编码。它沿用前稿的若干引理。</p>
+ <div class="meta"><span>过渡札记</span><span>5 页</span><code>finite-diagonal</code></div></div>
+ <div class="files"><a href="03_Notes/07_Diagonal/finite-diagonal.pdf">PDF</a><a href="03_Notes/07_Diagonal/finite-diagonal.tex" download>TeX</a></div></article></section>
+<section class="cluster" id="group-58"><div class="cluster-title"><h3><span>58</span>英文主稿</h3><p>主稿整合了所需证明，并在末节返回逐轮筛选与有限模型问题。</p></div><article class="entry new main-paper" id="doc-58" data-group="英文主稿" data-kind="新增" data-query="nonuniqueness 04_Code/review_formula.py | 04_Code/review_three_vertices.py 英文主稿 N58">
+ <div class="num">58</div><div class="desc"><h4 lang="en"><a href="01_Paper/nonuniqueness.pdf">A second structurally complete intermediate logic with the disjunction property</a></h4>
+ <p>整合稿。构造严格弱于 ML 且同时具有结构完备性和析取性质的 H*，并证明扩张定理。另见<a href="01_Paper/Medvedev_Uniqueness.pdf">现行稿</a>。</p>
+ <div class="meta"><span>英文主稿</span><span>23 页</span><code>nonuniqueness</code></div></div>
+ <div class="files"><a href="01_Paper/nonuniqueness.pdf">PDF</a><a href="01_Paper/nonuniqueness.tex" download>TeX</a><a href="04_Code/review_formula.py" download title="review_formula.py">PY1</a><a href="04_Code/review_three_vertices.py" download title="review_three_vertices.py">PY2</a></div></article></section>
+<section class="cluster" id="group-59"><div class="cluster-title"><h3><span>A001–A139</span>早期研究</h3><p>早期资料按文件名排列。最前五项是主稿引用或单独提供的材料。初稿中的问题状态仅反映当时的进展。</p></div><article class="entry prior" id="doc-A001" data-group="早期研究" data-kind="原包" data-query="friedman41-followup-review  早期研究 A001">
+ <div class="num">A001</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/friedman41-followup-review.pdf">Finite frames and free algebras in Friedman&#x27;s Problem 41</a></h4>
+ <p>英文主稿引用的前期材料。可与主稿第 4 节的七点障碍对读。</p>
+ <div class="meta"><span>早期稿</span><span>108 页</span><code>friedman41-followup-review</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/friedman41-followup-review.pdf">PDF</a><a href="05_Earlier/pdf/friedman41-followup-review.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A002" data-group="早期研究" data-kind="原包" data-query="ml-two-point  早期研究 A002">
+ <div class="num">A002</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-two-point.pdf">A two-point extension and the number of variables in the Medvedev uniqueness problem</a></h4>
+ <p>英文主稿引用的两点扩张构造。可与主稿第 7 节的反映命题对读。</p>
+ <div class="meta"><span>早期稿</span><span>14 页</span><code>ml-two-point</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-two-point.pdf">PDF</a><a href="05_Earlier/pdf/ml-two-point.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A003" data-group="早期研究" data-kind="原包" data-query="ml-right-antecedents  早期研究 A003">
+ <div class="num">A003</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-right-antecedents.pdf">Lifting right antecedents on finite simplices and a limit on existential definitions</a></h4>
+ <p>另行提供的三份札记之一。将同步实现定理扩展到任意右公式作前件的情形。</p>
+ <div class="meta"><span>早期稿</span><span>12 页</span><code>ml-right-antecedents</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-right-antecedents.pdf">PDF</a><a href="05_Earlier/pdf/ml-right-antecedents.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A004" data-group="早期研究" data-kind="原包" data-query="ml-nullary  早期研究 A004">
+ <div class="num">A004</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-nullary.pdf">A four-variable test for nullary exact unification in the Medvedev uniqueness problem</a></h4>
+ <p>另行提供的三份札记之一。在严格包含假设下讨论普通统一化与精确统一化的零型现象。</p>
+ <div class="meta"><span>早期稿</span><span>12 页</span><code>ml-nullary</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-nullary.pdf">PDF</a><a href="05_Earlier/pdf/ml-nullary.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A005" data-group="早期研究" data-kind="原包" data-query="ml-five-points  早期研究 A005">
+ <div class="num">A005</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-five-points.pdf">Five points and the unification of Medvedev theorems</a></h4>
+ <p>另行提供的三份札记之一。以十二元 Heyting 代数中的取值给出五点检验，区别于新增第 46 篇的局部反例。</p>
+ <div class="meta"><span>早期稿</span><span>13 页</span><code>ml-five-points</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-five-points.pdf">PDF</a><a href="05_Earlier/pdf/ml-five-points.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A007" data-group="早期研究" data-kind="原包" data-query="friedman41-bridge  早期研究 A007">
+ <div class="num">A007</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/friedman41-bridge.pdf">Bridge frames and finite simplex covers in Friedman&#x27;s Problem 41</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>17 页</span><code>friedman41-bridge</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/friedman41-bridge.pdf">PDF</a><a href="05_Earlier/pdf/friedman41-bridge.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A008" data-group="早期研究" data-kind="原包" data-query="ml-active-signs  早期研究 A008">
+ <div class="num">A008</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-active-signs.pdf">Four active states and a sharp five-vertex bound in the three-type test for Medvedev logic</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>4 页</span><code>ml-active-signs</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-active-signs.pdf">PDF</a><a href="05_Earlier/pdf/ml-active-signs.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A009" data-group="早期研究" data-kind="原包" data-query="ml-additive-rank  早期研究 A009">
+ <div class="num">A009</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-additive-rank.pdf">An additive rank from repeated products in the Medvedev uniqueness problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>10 页</span><code>ml-additive-rank</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-additive-rank.pdf">PDF</a><a href="05_Earlier/pdf/ml-additive-rank.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A010" data-group="早期研究" data-kind="原包" data-query="ml-assignment  早期研究 A010">
+ <div class="num">A010</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-assignment.pdf">Two edges and two disjoint edges in the Medvedev uniqueness problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>6 页</span><code>ml-assignment</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-assignment.pdf">PDF</a><a href="05_Earlier/pdf/ml-assignment.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A011" data-group="早期研究" data-kind="原包" data-query="ml-beta-product  早期研究 A011">
+ <div class="num">A011</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-beta-product.pdf">Two predicates on the fourth record and a seven-vertex obstruction to projection</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>5 页</span><code>ml-beta-product</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-beta-product.pdf">PDF</a><a href="05_Earlier/pdf/ml-beta-product.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A012" data-group="早期研究" data-kind="原包" data-query="ml-binary-cost  早期研究 A012">
+ <div class="num">A012</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-binary-cost.pdf">A rule between two binary Medvedev theorems and the cost of a counterexample by substitution</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>8 页</span><code>ml-binary-cost</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-binary-cost.pdf">PDF</a><a href="05_Earlier/pdf/ml-binary-cost.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A013" data-group="早期研究" data-kind="原包" data-query="ml-binary-endomorphisms  早期研究 A013">
+ <div class="num">A013</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-binary-endomorphisms.pdf">Testing theoremhood by endomorphisms of the two-letter language</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>7 页</span><code>ml-binary-endomorphisms</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-binary-endomorphisms.pdf">PDF</a><a href="05_Earlier/pdf/ml-binary-endomorphisms.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A014" data-group="早期研究" data-kind="原包" data-query="ml-binary-extension  早期研究 A014">
+ <div class="num">A014</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-binary-extension.pdf">Detecting proper extensions by admissible rules with a fixed two-letter conclusion</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>7 页</span><code>ml-binary-extension</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-binary-extension.pdf">PDF</a><a href="05_Earlier/pdf/ml-binary-extension.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A015" data-group="早期研究" data-kind="原包" data-query="ml-binary-marker  早期研究 A015">
+ <div class="num">A015</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-binary-marker.pdf">An independent regular parameter and a binary input in the Medvedev uniqueness problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>9 页</span><code>ml-binary-marker</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-binary-marker.pdf">PDF</a><a href="05_Earlier/pdf/ml-binary-marker.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A016" data-group="早期研究" data-kind="原包" data-query="ml-binary-nullary  早期研究 A016">
+ <div class="num">A016</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-binary-nullary.pdf">Binary nullary unification and the uniqueness of Medvedev logic</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>15 页</span><code>ml-binary-nullary</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-binary-nullary.pdf">PDF</a><a href="05_Earlier/pdf/ml-binary-nullary.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A017" data-group="早期研究" data-kind="原包" data-query="ml-bipartite  早期研究 A017">
+ <div class="num">A017</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-bipartite.pdf">Three witnesses force a complete bipartite graph in a test for Medvedev uniqueness</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>8 页</span><code>ml-bipartite</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-bipartite.pdf">PDF</a><a href="05_Earlier/pdf/ml-bipartite.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A018" data-group="早期研究" data-kind="原包" data-query="ml-boolean-class  早期研究 A018">
+ <div class="num">A018</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-boolean-class.pdf">Testing an entire Boolean class with a single Medvedev theorem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>10 页</span><code>ml-boolean-class</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-boolean-class.pdf">PDF</a><a href="05_Earlier/pdf/ml-boolean-class.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A019" data-group="早期研究" data-kind="原包" data-query="ml-boundary  早期研究 A019">
+ <div class="num">A019</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-boundary.pdf">A boundary criterion for Medvedev uniqueness and the role of three witnesses</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>10 页</span><code>ml-boundary</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-boundary.pdf">PDF</a><a href="05_Earlier/pdf/ml-boundary.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A020" data-group="早期研究" data-kind="原包" data-query="ml-branch-cycle  早期研究 A020">
+ <div class="num">A020</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-branch-cycle.pdf">Finite realizations and idempotent cones in the Medvedev uniqueness problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>15 页</span><code>ml-branch-cycle</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-branch-cycle.pdf">PDF</a><a href="05_Earlier/pdf/ml-branch-cycle.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A021" data-group="早期研究" data-kind="原包" data-query="ml-branching-rule  早期研究 A021">
+ <div class="num">A021</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-branching-rule.pdf">An exponential matching requirement for a decreasing sequence of four-letter premises</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>6 页</span><code>ml-branching-rule</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-branching-rule.pdf">PDF</a><a href="05_Earlier/pdf/ml-branching-rule.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A022" data-group="早期研究" data-kind="原包" data-query="ml-cancellation  早期研究 A022">
+ <div class="num">A022</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-cancellation.pdf">Cancellation at a fixed binary substitution in the Medvedev uniqueness problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>8 页</span><code>ml-cancellation</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-cancellation.pdf">PDF</a><a href="05_Earlier/pdf/ml-cancellation.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A023" data-group="早期研究" data-kind="原包" data-query="ml-cantor-maps  早期研究 A023">
+ <div class="num">A023</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-cantor-maps.pdf">Substitution by homeomorphisms onto clopen sets</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>14 页</span><code>ml-cantor-maps</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-cantor-maps.pdf">PDF</a><a href="05_Earlier/pdf/ml-cantor-maps.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A024" data-group="早期研究" data-kind="原包" data-query="ml-chain  早期研究 A024">
+ <div class="num">A024</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-chain.pdf">Chains of omitted vertices in the one-missing-colour case</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>5 页</span><code>ml-chain</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-chain.pdf">PDF</a><a href="05_Earlier/pdf/ml-chain.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A025" data-group="早期研究" data-kind="原包" data-query="ml-changing-columns  早期研究 A025">
+ <div class="num">A025</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-changing-columns.pdf">Changing columns and exact depth-four types in a test for Medvedev uniqueness</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>8 页</span><code>ml-changing-columns</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-changing-columns.pdf">PDF</a><a href="05_Earlier/pdf/ml-changing-columns.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A026" data-group="早期研究" data-kind="原包" data-query="ml-changing-rows  早期研究 A026">
+ <div class="num">A026</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-changing-rows.pdf">When two columns cannot be replaced by one in a test for Medvedev uniqueness</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>9 页</span><code>ml-changing-rows</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-changing-rows.pdf">PDF</a><a href="05_Earlier/pdf/ml-changing-rows.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A027" data-group="早期研究" data-kind="原包" data-query="ml-cofinite  早期研究 A027">
+ <div class="num">A027</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-cofinite.pdf">A five-colour obstruction on finite and cofinite teams</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>4 页</span><code>ml-cofinite</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-cofinite.pdf">PDF</a><a href="05_Earlier/pdf/ml-cofinite.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A028" data-group="早期研究" data-kind="原包" data-query="ml-coherent-extensions  早期研究 A028">
+ <div class="num">A028</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-coherent-extensions.pdf">Coherent extensions in the Medvedev uniqueness problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>17 页</span><code>ml-coherent-extensions</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-coherent-extensions.pdf">PDF</a><a href="05_Earlier/pdf/ml-coherent-extensions.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A029" data-group="早期研究" data-kind="原包" data-query="ml-column-orders  早期研究 A029">
+ <div class="num">A029</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-column-orders.pdf">A three-point fork and a three-point chain in the uniqueness problem for Medvedev logic</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>15 页</span><code>ml-column-orders</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-column-orders.pdf">PDF</a><a href="05_Earlier/pdf/ml-column-orders.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A030" data-group="早期研究" data-kind="原包" data-query="ml-common-colour  早期研究 A030">
+ <div class="num">A030</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-common-colour.pdf">A common terminal colour and finite simplex realization</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>4 页</span><code>ml-common-colour</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-common-colour.pdf">PDF</a><a href="05_Earlier/pdf/ml-common-colour.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A031" data-group="早期研究" data-kind="原包" data-query="ml-common-terminal  早期研究 A031">
+ <div class="num">A031</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-common-terminal.pdf">A common terminal for successor requests in the Medvedev uniqueness problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>22 页</span><code>ml-common-terminal</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-common-terminal.pdf">PDF</a><a href="05_Earlier/pdf/ml-common-terminal.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A032" data-group="早期研究" data-kind="原包" data-query="ml-context  早期研究 A032">
+ <div class="num">A032</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-context.pdf">Testing a substitution in an arbitrary context by two copies of each factor</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>7 页</span><code>ml-context</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-context.pdf">PDF</a><a href="05_Earlier/pdf/ml-context.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A033" data-group="早期研究" data-kind="原包" data-query="ml-contextual-products  早期研究 A033">
+ <div class="num">A033</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-contextual-products.pdf">Finite products and simultaneous witnesses in the Medvedev uniqueness problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>6 页</span><code>ml-contextual-products</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-contextual-products.pdf">PDF</a><a href="05_Earlier/pdf/ml-contextual-products.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A034" data-group="早期研究" data-kind="原包" data-query="ml-counting-factors  早期研究 A034">
+ <div class="num">A034</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-counting-factors.pdf">Counting factors in a two-letter cone of prime theories</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>9 页</span><code>ml-counting-factors</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-counting-factors.pdf">PDF</a><a href="05_Earlier/pdf/ml-counting-factors.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A035" data-group="早期研究" data-kind="原包" data-query="ml-cover-requests  早期研究 A035">
+ <div class="num">A035</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-cover-requests.pdf">Cover requests and common upper bounds in the Medvedev uniqueness problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>18 页</span><code>ml-cover-requests</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-cover-requests.pdf">PDF</a><a href="05_Earlier/pdf/ml-cover-requests.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A036" data-group="早期研究" data-kind="原包" data-query="ml-depth-three  早期研究 A036">
+ <div class="num">A036</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-depth-three.pdf">Six vertices for depth-three observations in the Medvedev uniqueness problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>7 页</span><code>ml-depth-three</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-depth-three.pdf">PDF</a><a href="05_Earlier/pdf/ml-depth-three.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A037" data-group="早期研究" data-kind="原包" data-query="ml-descent  早期研究 A037">
+ <div class="num">A037</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-descent.pdf">Decreasing intermediate logics with the same extensions having the disjunction property</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>6 页</span><code>ml-descent</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-descent.pdf">PDF</a><a href="05_Earlier/pdf/ml-descent.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A038" data-group="早期研究" data-kind="原包" data-query="ml-directed  早期研究 A038">
+ <div class="num">A038</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-directed.pdf">Simultaneous realization on two-terminal orders in the Medvedev uniqueness problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>8 页</span><code>ml-directed</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-directed.pdf">PDF</a><a href="05_Earlier/pdf/ml-directed.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A039" data-group="早期研究" data-kind="原包" data-query="ml-double-products  早期研究 A039">
+ <div class="num">A039</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-double-products.pdf">An obstruction from two successive product maps in the Medvedev uniqueness problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>5 页</span><code>ml-double-products</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-double-products.pdf">PDF</a><a href="05_Earlier/pdf/ml-double-products.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A040" data-group="早期研究" data-kind="原包" data-query="ml-eight-points  早期研究 A040">
+ <div class="num">A040</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-eight-points.pdf">One eight-point valuation for the uniqueness of Medvedev logic</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>7 页</span><code>ml-eight-points</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-eight-points.pdf">PDF</a><a href="05_Earlier/pdf/ml-eight-points.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A041" data-group="早期研究" data-kind="原包" data-query="ml-eight-vertices  早期研究 A041">
+ <div class="num">A041</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-eight-vertices.pdf">Eight vertices for a two-colour fragment of the Medvedev uniqueness problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>7 页</span><code>ml-eight-vertices</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-eight-vertices.pdf">PDF</a><a href="05_Earlier/pdf/ml-eight-vertices.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A042" data-group="早期研究" data-kind="原包" data-query="ml-exact-restrictions  早期研究 A042">
+ <div class="num">A042</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-exact-restrictions.pdf">Preserving restrictions to terminal colours in the Medvedev uniqueness problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>26 页</span><code>ml-exact-restrictions</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-exact-restrictions.pdf">PDF</a><a href="05_Earlier/pdf/ml-exact-restrictions.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A043" data-group="早期研究" data-kind="原包" data-query="ml-exchanges  早期研究 A043">
+ <div class="num">A043</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-exchanges.pdf">Exchanging five-vertex witnesses and a relative unary law</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>5 页</span><code>ml-exchanges</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-exchanges.pdf">PDF</a><a href="05_Earlier/pdf/ml-exchanges.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A044" data-group="早期研究" data-kind="原包" data-query="ml-fibre-cubes  早期研究 A044">
+ <div class="num">A044</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-fibre-cubes.pdf">Boolean cubes over a fixed set of maximal filters in the Medvedev uniqueness problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>10 页</span><code>ml-fibre-cubes</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-fibre-cubes.pdf">PDF</a><a href="05_Earlier/pdf/ml-fibre-cubes.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A045" data-group="早期研究" data-kind="原包" data-query="ml-first-omissions  早期研究 A045">
+ <div class="num">A045</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-first-omissions.pdf">The size of a first omission and the cost of eliminating columns in Medvedev logic</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>9 页</span><code>ml-first-omissions</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-first-omissions.pdf">PDF</a><a href="05_Earlier/pdf/ml-first-omissions.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A046" data-group="早期研究" data-kind="原包" data-query="ml-five-assignments  早期研究 A046">
+ <div class="num">A046</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-five-assignments.pdf">Five assignments for a rule between two binary Medvedev theorems</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>7 页</span><code>ml-five-assignments</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-five-assignments.pdf">PDF</a><a href="05_Earlier/pdf/ml-five-assignments.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A047" data-group="早期研究" data-kind="原包" data-query="ml-fixed-binary-test  早期研究 A047">
+ <div class="num">A047</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-fixed-binary-test.pdf">A fixed binary test for Medvedev uniqueness by restricting to two external vertices</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>6 页</span><code>ml-fixed-binary-test</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-fixed-binary-test.pdf">PDF</a><a href="05_Earlier/pdf/ml-fixed-binary-test.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A048" data-group="早期研究" data-kind="原包" data-query="ml-fixed-letter  早期研究 A048">
+ <div class="num">A048</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-fixed-letter.pdf">Two vertices and one fixed letter in the Medvedev uniqueness problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>4 页</span><code>ml-fixed-letter</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-fixed-letter.pdf">PDF</a><a href="05_Earlier/pdf/ml-fixed-letter.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A049" data-group="早期研究" data-kind="原包" data-query="ml-fixed-projections  早期研究 A049">
+ <div class="num">A049</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-fixed-projections.pdf">Fixing one part of a product in the Medvedev uniqueness problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>5 页</span><code>ml-fixed-projections</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-fixed-projections.pdf">PDF</a><a href="05_Earlier/pdf/ml-fixed-projections.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A050" data-group="早期研究" data-kind="原包" data-query="ml-four-conclusions  早期研究 A050">
+ <div class="num">A050</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-four-conclusions.pdf">Four fixed conclusions for Medvedev uniqueness and the cones of their maximal failures</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>6 页</span><code>ml-four-conclusions</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-four-conclusions.pdf">PDF</a><a href="05_Earlier/pdf/ml-four-conclusions.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A051" data-group="早期研究" data-kind="原包" data-query="ml-four-cycle  早期研究 A051">
+ <div class="num">A051</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-four-cycle.pdf">A four-cycle obstruction for structurally complete intermediate logics with the disjunction property</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>5 页</span><code>ml-four-cycle</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-four-cycle.pdf">PDF</a><a href="05_Earlier/pdf/ml-four-cycle.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A052" data-group="早期研究" data-kind="原包" data-query="ml-four-patterns  早期研究 A052">
+ <div class="num">A052</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-four-patterns.pdf">Four and five truth patterns on three colours in the Medvedev uniqueness problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>8 页</span><code>ml-four-patterns</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-four-patterns.pdf">PDF</a><a href="05_Earlier/pdf/ml-four-patterns.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A053" data-group="早期研究" data-kind="原包" data-query="ml-four-substitutions  早期研究 A053">
+ <div class="num">A053</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-four-substitutions.pdf">Four substitutions for one dense input and one fixed regular parameter</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>7 页</span><code>ml-four-substitutions</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-four-substitutions.pdf">PDF</a><a href="05_Earlier/pdf/ml-four-substitutions.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A054" data-group="早期研究" data-kind="原包" data-query="ml-frame-transfer  早期研究 A054">
+ <div class="num">A054</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-frame-transfer.pdf">Kripke completeness and cones with finitely many regular atoms</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>6 页</span><code>ml-frame-transfer</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-frame-transfer.pdf">PDF</a><a href="05_Earlier/pdf/ml-frame-transfer.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A055" data-group="早期研究" data-kind="原包" data-query="ml-free-alignment  早期研究 A055">
+ <div class="num">A055</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-free-alignment.pdf">Alignment in the free model and an exact five-vertex increase for a Medvedev translation</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>6 页</span><code>ml-free-alignment</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-free-alignment.pdf">PDF</a><a href="05_Earlier/pdf/ml-free-alignment.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A056" data-group="早期研究" data-kind="原包" data-query="ml-free-matrix  早期研究 A056">
+ <div class="num">A056</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-free-matrix.pdf">Reading a formula back from a matrix in the free model of an intermediate logic</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>20 页</span><code>ml-free-matrix</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-free-matrix.pdf">PDF</a><a href="05_Earlier/pdf/ml-free-matrix.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A057" data-group="早期研究" data-kind="原包" data-query="ml-graph-orders  早期研究 A057">
+ <div class="num">A057</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-graph-orders.pdf">Which graph orders can occur in the last mixed fibre?</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>7 页</span><code>ml-graph-orders</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-graph-orders.pdf">PDF</a><a href="05_Earlier/pdf/ml-graph-orders.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A058" data-group="早期研究" data-kind="原包" data-query="ml-graph-rank  早期研究 A058">
+ <div class="num">A058</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-graph-rank.pdf">Terminal assignments and vertex covers in the Medvedev uniqueness problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>5 页</span><code>ml-graph-rank</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-graph-rank.pdf">PDF</a><a href="05_Earlier/pdf/ml-graph-rank.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A059" data-group="早期研究" data-kind="原包" data-query="ml-growth  早期研究 A059">
+ <div class="num">A059</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-growth.pdf">Overlapping sets of colours and iteration in the Medvedev uniqueness problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>5 页</span><code>ml-growth</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-growth.pdf">PDF</a><a href="05_Earlier/pdf/ml-growth.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A060" data-group="早期研究" data-kind="原包" data-query="ml-guard-back  早期研究 A060">
+ <div class="num">A060</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-guard-back.pdf">Lifting a single extension in the interval between a candidate logic and Medvedev logic</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>6 页</span><code>ml-guard-back</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-guard-back.pdf">PDF</a><a href="05_Earlier/pdf/ml-guard-back.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A061" data-group="早期研究" data-kind="原包" data-query="ml-guard-depth  早期研究 A061">
+ <div class="num">A061</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-guard-depth.pdf">An exact depth threshold for one proposition with regular parameters in Medvedev logic</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>5 页</span><code>ml-guard-depth</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-guard-depth.pdf">PDF</a><a href="05_Earlier/pdf/ml-guard-depth.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A062" data-group="早期研究" data-kind="原包" data-query="ml-half  早期研究 A062">
+ <div class="num">A062</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-half.pdf">Two additional colours per iteration in the Medvedev uniqueness problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>4 页</span><code>ml-half</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-half.pdf">PDF</a><a href="05_Earlier/pdf/ml-half.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A063" data-group="早期研究" data-kind="原包" data-query="ml-hyperspace  早期研究 A063">
+ <div class="num">A063</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-hyperspace.pdf">Closed sets of prime theories encoded by binary Medvedev theorems</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>9 页</span><code>ml-hyperspace</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-hyperspace.pdf">PDF</a><a href="05_Earlier/pdf/ml-hyperspace.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A064" data-group="早期研究" data-kind="原包" data-query="ml-ideal-faces  早期研究 A064">
+ <div class="num">A064</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-ideal-faces.pdf">Open ideals on the proper faces of a coloured clopen model</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>5 页</span><code>ml-ideal-faces</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-ideal-faces.pdf">PDF</a><a href="05_Earlier/pdf/ml-ideal-faces.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A065" data-group="早期研究" data-kind="原包" data-query="ml-idempotent-cones  早期研究 A065">
+ <div class="num">A065</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-idempotent-cones.pdf">Local witnesses on idempotent cones and the exact cost of terminal labels</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>7 页</span><code>ml-idempotent-cones</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-idempotent-cones.pdf">PDF</a><a href="05_Earlier/pdf/ml-idempotent-cones.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A066" data-group="早期研究" data-kind="原包" data-query="ml-idempotent-logic  早期研究 A066">
+ <div class="num">A066</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-idempotent-logic.pdf">Idempotent prime theories and a single witness condition for Medvedev logic</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>7 页</span><code>ml-idempotent-logic</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-idempotent-logic.pdf">PDF</a><a href="05_Earlier/pdf/ml-idempotent-logic.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A067" data-group="早期研究" data-kind="原包" data-query="ml-implication-game  早期研究 A067">
+ <div class="num">A067</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-implication-game.pdf">Simultaneous substitution requirements and a finite test for agreement with Medvedev logic</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>6 页</span><code>ml-implication-game</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-implication-game.pdf">PDF</a><a href="05_Earlier/pdf/ml-implication-game.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A068" data-group="早期研究" data-kind="原包" data-query="ml-independent-squares  早期研究 A068">
+ <div class="num">A068</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-independent-squares.pdf">Independent failures under squaring in the Medvedev uniqueness problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>5 页</span><code>ml-independent-squares</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-independent-squares.pdf">PDF</a><a href="05_Earlier/pdf/ml-independent-squares.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A069" data-group="早期研究" data-kind="原包" data-query="ml-injective-unifiers  早期研究 A069">
+ <div class="num">A069</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-injective-unifiers.pdf">Injective substitutions and the Medvedev uniqueness problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>7 页</span><code>ml-injective-unifiers</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-injective-unifiers.pdf">PDF</a><a href="05_Earlier/pdf/ml-injective-unifiers.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A070" data-group="早期研究" data-kind="原包" data-query="ml-iteration  早期研究 A070">
+ <div class="num">A070</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-iteration.pdf">Iterating a single substitution with regular parameters in the Medvedev uniqueness problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>9 页</span><code>ml-iteration</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-iteration.pdf">PDF</a><a href="05_Earlier/pdf/ml-iteration.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A071" data-group="早期研究" data-kind="原包" data-query="ml-joint-signs  早期研究 A071">
+ <div class="num">A071</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-joint-signs.pdf">A five-vertex test with arbitrary premises and the strict spectra of a minimal obstruction</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>7 页</span><code>ml-joint-signs</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-joint-signs.pdf">PDF</a><a href="05_Earlier/pdf/ml-joint-signs.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A072" data-group="早期研究" data-kind="原包" data-query="ml-joint-transfer  早期研究 A072">
+ <div class="num">A072</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-joint-transfer.pdf">Two valuations on one simplex and a dependency test for the Medvedev uniqueness problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>12 页</span><code>ml-joint-transfer</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-joint-transfer.pdf">PDF</a><a href="05_Earlier/pdf/ml-joint-transfer.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A073" data-group="早期研究" data-kind="原包" data-query="ml-limit-point  早期研究 A073">
+ <div class="num">A073</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-limit-point.pdf">A single accumulation point for binary separators in the Medvedev uniqueness problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>7 页</span><code>ml-limit-point</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-limit-point.pdf">PDF</a><a href="05_Earlier/pdf/ml-limit-point.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A074" data-group="早期研究" data-kind="原包" data-query="ml-line-arrays  早期研究 A074">
+ <div class="num">A074</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-line-arrays.pdf">Compatibility of substitutions on the lines of a finite array in the Medvedev problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>6 页</span><code>ml-line-arrays</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-line-arrays.pdf">PDF</a><a href="05_Earlier/pdf/ml-line-arrays.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A075" data-group="早期研究" data-kind="原包" data-query="ml-localization  早期研究 A075">
+ <div class="num">A075</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-localization.pdf">Localization of maximal failures in the Medvedev interval</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>6 页</span><code>ml-localization</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-localization.pdf">PDF</a><a href="05_Earlier/pdf/ml-localization.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A076" data-group="早期研究" data-kind="原包" data-query="ml-marked-teams  早期研究 A076">
+ <div class="num">A076</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-marked-teams.pdf">Nested marked teams and reverse implications in the Medvedev uniqueness problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>5 页</span><code>ml-marked-teams</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-marked-teams.pdf">PDF</a><a href="05_Earlier/pdf/ml-marked-teams.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A077" data-group="早期研究" data-kind="原包" data-query="ml-matching-rules  早期研究 A077">
+ <div class="num">A077</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-matching-rules.pdf">Nonisolated assignments and disjoint pairs in a family of single-premise rules</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>6 页</span><code>ml-matching-rules</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-matching-rules.pdf">PDF</a><a href="05_Earlier/pdf/ml-matching-rules.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A078" data-group="早期研究" data-kind="原包" data-query="ml-maximal-omissions  早期研究 A078">
+ <div class="num">A078</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-maximal-omissions.pdf">Maximal omissions and finite tests for simultaneous realization in Medvedev logic</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>5 页</span><code>ml-maximal-omissions</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-maximal-omissions.pdf">PDF</a><a href="05_Earlier/pdf/ml-maximal-omissions.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A079" data-group="早期研究" data-kind="原包" data-query="ml-mixed-ideals  早期研究 A079">
+ <div class="num">A079</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-mixed-ideals.pdf">Ideals and complements of filters in clopen models of Medvedev logic</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>5 页</span><code>ml-mixed-ideals</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-mixed-ideals.pdf">PDF</a><a href="05_Earlier/pdf/ml-mixed-ideals.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A080" data-group="早期研究" data-kind="原包" data-query="ml-nested-blocks  早期研究 A080">
+ <div class="num">A080</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-nested-blocks.pdf">Finite simplices for nested substitution witnesses in the Medvedev uniqueness problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>6 页</span><code>ml-nested-blocks</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-nested-blocks.pdf">PDF</a><a href="05_Earlier/pdf/ml-nested-blocks.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A081" data-group="早期研究" data-kind="原包" data-query="ml-nested-contexts  早期研究 A081">
+ <div class="num">A081</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-nested-contexts.pdf">Nested products and a necessary condition for nonuniqueness of Medvedev logic</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>11 页</span><code>ml-nested-contexts</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-nested-contexts.pdf">PDF</a><a href="05_Earlier/pdf/ml-nested-contexts.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A082" data-group="早期研究" data-kind="原包" data-query="ml-no-p-record  早期研究 A082">
+ <div class="num">A082</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-no-p-record.pdf">One excluded record and unbounded witnesses in the Medvedev uniqueness problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>5 页</span><code>ml-no-p-record</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-no-p-record.pdf">PDF</a><a href="05_Earlier/pdf/ml-no-p-record.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A083" data-group="早期研究" data-kind="原包" data-query="ml-normalized-images  早期研究 A083">
+ <div class="num">A083</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-normalized-images.pdf">Three images of a normalized root and a rule with one premise</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>6 页</span><code>ml-normalized-images</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-normalized-images.pdf">PDF</a><a href="05_Earlier/pdf/ml-normalized-images.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A084" data-group="早期研究" data-kind="原包" data-query="ml-omega-rule  早期研究 A084">
+ <div class="num">A084</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-omega-rule.pdf">A countable rule in two letters and the uniqueness of Medvedev logic</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>8 页</span><code>ml-omega-rule</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-omega-rule.pdf">PDF</a><a href="05_Earlier/pdf/ml-omega-rule.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A085" data-group="早期研究" data-kind="原包" data-query="ml-omissions  早期研究 A085">
+ <div class="num">A085</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-omissions.pdf">Descending supports and finite omissions in Medvedev semantics</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>5 页</span><code>ml-omissions</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-omissions.pdf">PDF</a><a href="05_Earlier/pdf/ml-omissions.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A086" data-group="早期研究" data-kind="原包" data-query="ml-one-active-sign  早期研究 A086">
+ <div class="num">A086</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-one-active-sign.pdf">One required sign still suffices for the full Medvedev uniqueness problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>5 页</span><code>ml-one-active-sign</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-one-active-sign.pdf">PDF</a><a href="05_Earlier/pdf/ml-one-active-sign.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A087" data-group="早期研究" data-kind="原包" data-query="ml-one-assignment  早期研究 A087">
+ <div class="num">A087</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-one-assignment.pdf">Two terminal assignments on each side of a fixed conclusion in Medvedev logic</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>8 页</span><code>ml-one-assignment</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-one-assignment.pdf">PDF</a><a href="05_Earlier/pdf/ml-one-assignment.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A088" data-group="早期研究" data-kind="原包" data-query="ml-one-column  早期研究 A088">
+ <div class="num">A088</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-one-column.pdf">One varying edge and an entire Boolean class in Medvedev unification</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>7 页</span><code>ml-one-column</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-one-column.pdf">PDF</a><a href="05_Earlier/pdf/ml-one-column.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A089" data-group="早期研究" data-kind="原包" data-query="ml-one-missing-colour  早期研究 A089">
+ <div class="num">A089</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-one-missing-colour.pdf">One missing colour on a three-colour support and a composition test for Medvedev uniqueness</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>5 页</span><code>ml-one-missing-colour</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-one-missing-colour.pdf">PDF</a><a href="05_Earlier/pdf/ml-one-missing-colour.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A090" data-group="早期研究" data-kind="原包" data-query="ml-one-side  早期研究 A090">
+ <div class="num">A090</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-one-side.pdf">One constant pure side and the four conditions in the Medvedev uniqueness problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>8 页</span><code>ml-one-side</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-one-side.pdf">PDF</a><a href="05_Earlier/pdf/ml-one-side.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A091" data-group="早期研究" data-kind="原包" data-query="ml-one-step  早期研究 A091">
+ <div class="num">A091</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-one-step.pdf">One additional assignment at a time in the Medvedev uniqueness problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>9 页</span><code>ml-one-step</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-one-step.pdf">PDF</a><a href="05_Earlier/pdf/ml-one-step.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A092" data-group="早期研究" data-kind="原包" data-query="ml-open-ideals  早期研究 A092">
+ <div class="num">A092</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-open-ideals.pdf">Finite unions of ideals and Medvedev validity</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>4 页</span><code>ml-open-ideals</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-open-ideals.pdf">PDF</a><a href="05_Earlier/pdf/ml-open-ideals.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A093" data-group="早期研究" data-kind="原包" data-query="ml-opposite-witnesses  早期研究 A093">
+ <div class="num">A093</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-opposite-witnesses.pdf">Common terminals and simultaneous extensions in the Medvedev uniqueness problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>16 页</span><code>ml-opposite-witnesses</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-opposite-witnesses.pdf">PDF</a><a href="05_Earlier/pdf/ml-opposite-witnesses.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A094" data-group="早期研究" data-kind="原包" data-query="ml-overlap-lemma  早期研究 A094">
+ <div class="num">A094</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-overlap-lemma.pdf">Prescribing overlapping faces in the free model of an intermediate logic</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>4 页</span><code>ml-overlap-lemma</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-overlap-lemma.pdf">PDF</a><a href="05_Earlier/pdf/ml-overlap-lemma.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A095" data-group="早期研究" data-kind="原包" data-query="ml-packing-stages  早期研究 A095">
+ <div class="num">A095</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-packing-stages.pdf">Structural incompleteness at every finite stage of a descending sequence of logics</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>8 页</span><code>ml-packing-stages</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-packing-stages.pdf">PDF</a><a href="05_Earlier/pdf/ml-packing-stages.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A096" data-group="早期研究" data-kind="原包" data-query="ml-parallel  早期研究 A096">
+ <div class="num">A096</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-parallel.pdf">The second parallel iterate with one regular parameter</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>4 页</span><code>ml-parallel</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-parallel.pdf">PDF</a><a href="05_Earlier/pdf/ml-parallel.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A097" data-group="早期研究" data-kind="原包" data-query="ml-parallel-exact  早期研究 A097">
+ <div class="num">A097</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-parallel-exact.pdf">The exact length of parallel substitution with two varying letters</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>6 页</span><code>ml-parallel-exact</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-parallel-exact.pdf">PDF</a><a href="05_Earlier/pdf/ml-parallel-exact.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A098" data-group="早期研究" data-kind="原包" data-query="ml-path-lifts  早期研究 A098">
+ <div class="num">A098</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-path-lifts.pdf">Choosing lifts from finite paths in the two-terminal simplex problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>5 页</span><code>ml-path-lifts</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-path-lifts.pdf">PDF</a><a href="05_Earlier/pdf/ml-path-lifts.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A099" data-group="早期研究" data-kind="原包" data-query="ml-product-candidates  早期研究 A099">
+ <div class="num">A099</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-product-candidates.pdf">A construction of candidate logics by products and a finite obstruction to structural completeness</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>7 页</span><code>ml-product-candidates</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-product-candidates.pdf">PDF</a><a href="05_Earlier/pdf/ml-product-candidates.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A100" data-group="早期研究" data-kind="原包" data-query="ml-projection-fibres  早期研究 A100">
+ <div class="num">A100</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-projection-fibres.pdf">A linear simplex cover for two-terminal frames with linearly ordered projection fibres</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>7 页</span><code>ml-projection-fibres</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-projection-fibres.pdf">PDF</a><a href="05_Earlier/pdf/ml-projection-fibres.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A101" data-group="早期研究" data-kind="原包" data-query="ml-rank-stabilization  早期研究 A101">
+ <div class="num">A101</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-rank-stabilization.pdf">Exact stabilization on finite alphabets in a decreasing sequence of intermediate logics</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>7 页</span><code>ml-rank-stabilization</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-rank-stabilization.pdf">PDF</a><a href="05_Earlier/pdf/ml-rank-stabilization.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A102" data-group="早期研究" data-kind="原包" data-query="ml-rectangle  早期研究 A102">
+ <div class="num">A102</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-rectangle.pdf">A rectangular decomposition for one missing colour</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>4 页</span><code>ml-rectangle</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-rectangle.pdf">PDF</a><a href="05_Earlier/pdf/ml-rectangle.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A103" data-group="早期研究" data-kind="原包" data-query="ml-rectangle-extension  早期研究 A103">
+ <div class="num">A103</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-rectangle-extension.pdf">Extending a simplex cover across two pure orders in the Medvedev uniqueness problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>11 页</span><code>ml-rectangle-extension</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-rectangle-extension.pdf">PDF</a><a href="05_Earlier/pdf/ml-rectangle-extension.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A104" data-group="早期研究" data-kind="原包" data-query="ml-regular-conclusions  早期研究 A104">
+ <div class="num">A104</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-regular-conclusions.pdf">Regular parameters and one dense letter at two fixed Medvedev conclusions</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>7 页</span><code>ml-regular-conclusions</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-regular-conclusions.pdf">PDF</a><a href="05_Earlier/pdf/ml-regular-conclusions.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A105" data-group="早期研究" data-kind="原包" data-query="ml-regular-section  早期研究 A105">
+ <div class="num">A105</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-regular-section.pdf">A regular middle section and the cost of retaining both colours</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>12 页</span><code>ml-regular-section</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-regular-section.pdf">PDF</a><a href="05_Earlier/pdf/ml-regular-section.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A106" data-group="早期研究" data-kind="原包" data-query="ml-restoring-labels  早期研究 A106">
+ <div class="num">A106</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-restoring-labels.pdf">Restoring omitted labels on a finite simplex in the Medvedev uniqueness problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>14 页</span><code>ml-restoring-labels</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-restoring-labels.pdf">PDF</a><a href="05_Earlier/pdf/ml-restoring-labels.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A107" data-group="早期研究" data-kind="原包" data-query="ml-root-right  早期研究 A107">
+ <div class="num">A107</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-root-right.pdf">Right parameters and a single exceptional point in two tests for Medvedev logic</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>6 页</span><code>ml-root-right</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-root-right.pdf">PDF</a><a href="05_Earlier/pdf/ml-root-right.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A108" data-group="早期研究" data-kind="原包" data-query="ml-scalar-exact  早期研究 A108">
+ <div class="num">A108</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-scalar-exact.pdf">The exact iteration bound for one letter with regular parameters</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>12 页</span><code>ml-scalar-exact</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-scalar-exact.pdf">PDF</a><a href="05_Earlier/pdf/ml-scalar-exact.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A109" data-group="早期研究" data-kind="原包" data-query="ml-scalar-tree  早期研究 A109">
+ <div class="num">A109</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-scalar-tree.pdf">Asymptotically sharp iteration of a single letter in the Medvedev uniqueness problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>9 页</span><code>ml-scalar-tree</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-scalar-tree.pdf">PDF</a><a href="05_Earlier/pdf/ml-scalar-tree.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A110" data-group="早期研究" data-kind="原包" data-query="ml-shared-clause  早期研究 A110">
+ <div class="num">A110</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-shared-clause.pdf">One shared implication for all disjunctions and arrows in the Medvedev uniqueness problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>7 页</span><code>ml-shared-clause</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-shared-clause.pdf">PDF</a><a href="05_Earlier/pdf/ml-shared-clause.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A111" data-group="早期研究" data-kind="原包" data-query="ml-sharp-ranks  早期研究 A111">
+ <div class="num">A111</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-sharp-ranks.pdf">Sharp ranks on two vertices and variation on a whole Boolean class</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>5 页</span><code>ml-sharp-ranks</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-sharp-ranks.pdf">PDF</a><a href="05_Earlier/pdf/ml-sharp-ranks.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A112" data-group="早期研究" data-kind="原包" data-query="ml-sign-components  早期研究 A112">
+ <div class="num">A112</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-sign-components.pdf">A component decomposition and a sharp six-vertex test at the second level of signs</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>7 页</span><code>ml-sign-components</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-sign-components.pdf">PDF</a><a href="05_Earlier/pdf/ml-sign-components.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A113" data-group="早期研究" data-kind="原包" data-query="ml-simplex-lifting  早期研究 A113">
+ <div class="num">A113</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-simplex-lifting.pdf">Lifting valuations on finite simplices and the uniqueness of Medvedev logic</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>13 页</span><code>ml-simplex-lifting</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-simplex-lifting.pdf">PDF</a><a href="05_Earlier/pdf/ml-simplex-lifting.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A114" data-group="早期研究" data-kind="原包" data-query="ml-single-sign-test  早期研究 A114">
+ <div class="num">A114</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-single-sign-test.pdf">A six-vertex test and an exact translation with one additional letter</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>6 页</span><code>ml-single-sign-test</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-single-sign-test.pdf">PDF</a><a href="05_Earlier/pdf/ml-single-sign-test.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A115" data-group="早期研究" data-kind="原包" data-query="ml-six-assignments  早期研究 A115">
+ <div class="num">A115</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-six-assignments.pdf">Six assignments and three forced rows for a two-colour implication</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>6 页</span><code>ml-six-assignments</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-six-assignments.pdf">PDF</a><a href="05_Earlier/pdf/ml-six-assignments.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A116" data-group="早期研究" data-kind="原包" data-query="ml-size-bands  早期研究 A116">
+ <div class="num">A116</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-size-bands.pdf">Size bounds for simultaneous lifts on finite simplices</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>6 页</span><code>ml-size-bands</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-size-bands.pdf">PDF</a><a href="05_Earlier/pdf/ml-size-bands.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A117" data-group="早期研究" data-kind="原包" data-query="ml-solvable-histories  早期研究 A117">
+ <div class="num">A117</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-solvable-histories.pdf">Separating formulas in solvable histories of nested products</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>9 页</span><code>ml-solvable-histories</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-solvable-histories.pdf">PDF</a><a href="05_Earlier/pdf/ml-solvable-histories.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A118" data-group="早期研究" data-kind="原包" data-query="ml-split-clopen  早期研究 A118">
+ <div class="num">A118</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-split-clopen.pdf">Realizing substitution theories on the clopens of Cantor space</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>6 页</span><code>ml-split-clopen</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-split-clopen.pdf">PDF</a><a href="05_Earlier/pdf/ml-split-clopen.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A119" data-group="早期研究" data-kind="原包" data-query="ml-square-interval  早期研究 A119">
+ <div class="num">A119</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-square-interval.pdf">Two intervals with a common upper endpoint in the Medvedev uniqueness problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>18 页</span><code>ml-square-interval</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-square-interval.pdf">PDF</a><a href="05_Earlier/pdf/ml-square-interval.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A120" data-group="早期研究" data-kind="原包" data-query="ml-symmetric  早期研究 A120">
+ <div class="num">A120</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-symmetric.pdf">Finite realization with the same unary restriction on both pure sides</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>8 页</span><code>ml-symmetric</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-symmetric.pdf">PDF</a><a href="05_Earlier/pdf/ml-symmetric.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A121" data-group="早期研究" data-kind="原包" data-query="ml-ten-vertices  早期研究 A121">
+ <div class="num">A121</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-ten-vertices.pdf">A sharp ten-vertex test and a one-clause reduction for Medvedev uniqueness</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>10 页</span><code>ml-ten-vertices</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-ten-vertices.pdf">PDF</a><a href="05_Earlier/pdf/ml-ten-vertices.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A122" data-group="早期研究" data-kind="原包" data-query="ml-terminal-colours  早期研究 A122">
+ <div class="num">A122</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-terminal-colours.pdf">Simultaneous realization of labels on finite simplices by separating the terminal colours</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>8 页</span><code>ml-terminal-colours</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-terminal-colours.pdf">PDF</a><a href="05_Earlier/pdf/ml-terminal-colours.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A123" data-group="早期研究" data-kind="原包" data-query="ml-terminal-coordinate  早期研究 A123">
+ <div class="num">A123</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-terminal-coordinate.pdf">Deleting terminal coordinates in the Medvedev uniqueness problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>11 页</span><code>ml-terminal-coordinate</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-terminal-coordinate.pdf">PDF</a><a href="05_Earlier/pdf/ml-terminal-coordinate.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A124" data-group="早期研究" data-kind="原包" data-query="ml-terminal-removal  早期研究 A124">
+ <div class="num">A124</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-terminal-removal.pdf">Removing one terminal from a minimal obstruction to the uniqueness of Medvedev logic</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>7 页</span><code>ml-terminal-removal</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-terminal-removal.pdf">PDF</a><a href="05_Earlier/pdf/ml-terminal-removal.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A125" data-group="早期研究" data-kind="原包" data-query="ml-terminal-support  早期研究 A125">
+ <div class="num">A125</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-terminal-support.pdf">Terminal colours and the strict successors of a point in the Medvedev uniqueness problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>15 页</span><code>ml-terminal-support</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-terminal-support.pdf">PDF</a><a href="05_Earlier/pdf/ml-terminal-support.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A126" data-group="早期研究" data-kind="原包" data-query="ml-terminal-tests  早期研究 A126">
+ <div class="num">A126</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-terminal-tests.pdf">A sharp change from five vertices to the full uniqueness problem for Medvedev logic</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>7 页</span><code>ml-terminal-tests</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-terminal-tests.pdf">PDF</a><a href="05_Earlier/pdf/ml-terminal-tests.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A127" data-group="早期研究" data-kind="原包" data-query="ml-three-faces  早期研究 A127">
+ <div class="num">A127</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-three-faces.pdf">Three colours and the uniqueness of Medvedev logic</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>7 页</span><code>ml-three-faces</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-three-faces.pdf">PDF</a><a href="05_Earlier/pdf/ml-three-faces.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A128" data-group="早期研究" data-kind="原包" data-query="ml-three-values  早期研究 A128">
+ <div class="num">A128</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-three-values.pdf">Three Boolean assignments and one varying pair in a test for Medvedev uniqueness</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>13 页</span><code>ml-three-values</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-three-values.pdf">PDF</a><a href="05_Earlier/pdf/ml-three-values.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A129" data-group="早期研究" data-kind="原包" data-query="ml-triple  早期研究 A129">
+ <div class="num">A129</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-triple.pdf">Three simultaneous witness conditions and a sharp four-vertex bound for Medvedev logic</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>7 页</span><code>ml-triple</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-triple.pdf">PDF</a><a href="05_Earlier/pdf/ml-triple.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A130" data-group="早期研究" data-kind="原包" data-query="ml-two-colour  早期研究 A130">
+ <div class="num">A130</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-two-colour.pdf">A single Medvedev theorem and two terminal colours</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>7 页</span><code>ml-two-colour</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-two-colour.pdf">PDF</a><a href="05_Earlier/pdf/ml-two-colour.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A131" data-group="早期研究" data-kind="原包" data-query="ml-two-edge-tests  早期研究 A131">
+ <div class="num">A131</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-two-edge-tests.pdf">Two successive edge tests and a sharp assignment bound for the three upper types</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>6 页</span><code>ml-two-edge-tests</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-two-edge-tests.pdf">PDF</a><a href="05_Earlier/pdf/ml-two-edge-tests.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A132" data-group="早期研究" data-kind="原包" data-query="ml-two-iterations  早期研究 A132">
+ <div class="num">A132</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-two-iterations.pdf">Two iterations with an unrestricted first input and a fixed regular parameter</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>8 页</span><code>ml-two-iterations</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-two-iterations.pdf">PDF</a><a href="05_Earlier/pdf/ml-two-iterations.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A133" data-group="早期研究" data-kind="原包" data-query="ml-two-level  早期研究 A133">
+ <div class="num">A133</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-two-level.pdf">Two classes of infinite supports and a failure of Medvedev logic</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>6 页</span><code>ml-two-level</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-two-level.pdf">PDF</a><a href="05_Earlier/pdf/ml-two-level.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A134" data-group="早期研究" data-kind="原包" data-query="ml-two-ranks  早期研究 A134">
+ <div class="num">A134</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-two-ranks.pdf">Two ranks for the same binary rule in the Medvedev uniqueness problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>8 页</span><code>ml-two-ranks</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-two-ranks.pdf">PDF</a><a href="05_Earlier/pdf/ml-two-ranks.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A135" data-group="早期研究" data-kind="原包" data-query="ml-upper-cones  早期研究 A135">
+ <div class="num">A135</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-upper-cones.pdf">An arbitrary upper cone and a fixed binary test for Medvedev unification</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>6 页</span><code>ml-upper-cones</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-upper-cones.pdf">PDF</a><a href="05_Earlier/pdf/ml-upper-cones.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A136" data-group="早期研究" data-kind="原包" data-query="ml-upper-sign-types  早期研究 A136">
+ <div class="num">A136</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-upper-sign-types.pdf">Five upper types at the fourth state in a test for Medvedev uniqueness</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>13 页</span><code>ml-upper-sign-types</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-upper-sign-types.pdf">PDF</a><a href="05_Earlier/pdf/ml-upper-sign-types.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A137" data-group="早期研究" data-kind="原包" data-query="ml-upper-types  早期研究 A137">
+ <div class="num">A137</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-upper-types.pdf">Which upper types suffice for the uniqueness problem for Medvedev logic?</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>8 页</span><code>ml-upper-types</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-upper-types.pdf">PDF</a><a href="05_Earlier/pdf/ml-upper-types.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A138" data-group="早期研究" data-kind="原包" data-query="ml-width-arity  早期研究 A138">
+ <div class="num">A138</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-width-arity.pdf">The number of inputs at minimum disjunction width in the Medvedev uniqueness problem</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>5 页</span><code>ml-width-arity</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-width-arity.pdf">PDF</a><a href="05_Earlier/pdf/ml-width-arity.tex" download>TeX</a></div></article>
+<article class="entry prior" id="doc-A139" data-group="早期研究" data-kind="原包" data-query="ml-witness-cube  早期研究 A139">
+ <div class="num">A139</div><div class="desc"><h4 lang="en"><a href="05_Earlier/pdf/ml-witness-cube.pdf">Simultaneous witnesses in Medvedev logic and orientations of the Boolean cube</a></h4>
+ 
+ <div class="meta"><span>早期稿</span><span>14 页</span><code>ml-witness-cube</code></div></div>
+ <div class="files"><a href="05_Earlier/pdf/ml-witness-cube.pdf">PDF</a><a href="05_Earlier/pdf/ml-witness-cube.tex" download>TeX</a></div></article></section></div>
+</section>
+<footer>Medvedev 逻辑研究档案　·　2026 年 12 月 28 日　·　所有目录链接均指向包内相对路径。</footer>
+</main>
+<a id="toplink" href="#top">返回顶部 ↑</a>
+<script>
+(function(){
+ 'use strict';
+ const byId = id=>document.getElementById(id);
+ const search=byId('search'),group=byId('group');
+ const norm=s=>s.normalize('NFKC').toLowerCase().replace(/k[_\s-]?(?:omega|ω)/g,'kω').replace(/[_\s\-]+/g,' ');
+ const records=Array.from(document.querySelectorAll('.entry')).map(el=>({
+    el:el,src:el.dataset.kind,topic:el.dataset.group,num:el.querySelector('.num').textContent,
+    text:norm(el.dataset.query+' '+el.textContent)
+ }));
+ const lists=Array.from(document.querySelectorAll('.cluster'));
+ const buttons=Array.from(document.querySelectorAll('[data-scope]'));
+ let scope='all';
+ const matchScope=r=>scope==='all'||scope===r.src||(scope==='重点'&&r.src==='新增'&&Number(r.num)>=55);
+ function render(){
+  const val=norm(search.value).trim();
+  const q=val.split(/\s+/).filter(Boolean);
+  const code=val.match(/^(?:n)?(\d{1,2})$/);
+  let count=0;
+  for(const r of records){
+   let matched=code ? (r.src==='新增'&&Number(r.num)===Number(code[1])) : q.every(t=>r.text.includes(t));
+   r.el.hidden=!(matchScope(r)&&(!group.value||r.topic===group.value)&&matched);
+   if(!r.el.hidden)count++;
+  }
+  for(const section of lists)section.hidden=!section.querySelector('.entry:not([hidden])');
+  for(const button of buttons)button.setAttribute('aria-pressed',String(scope===button.dataset.scope));
+  byId('count').textContent=count+' / '+records.length+' 组';
+  byId('empty').hidden=count!==0;
+ }
+ function reset(){scope='all';group.value='';search.value='';render();}
+ buttons.forEach(button=>button.addEventListener('click',()=>{scope=button.dataset.scope;group.value='';render();}));
+ group.addEventListener('change',()=>{if(group.value)scope='all';render();});
+ search.addEventListener('input',render);
+ byId('reset').addEventListener('click',()=>{reset();search.focus();});
+ byId('panel').hidden=false;
+ reset();
+})();
+</script>
+</body>
+</html>

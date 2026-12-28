@@ -1,0 +1,263 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.06in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Clop}{\operatorname{Clop}}
+\newcommand{\Idl}{\operatorname{Idl}}
+\newcommand{\Up}{\operatorname{Up}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\title{Finite unions of ideals and Medvedev validity}
+\author{Research note}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider the nonzero elements of a bounded distributive lattice
+in reverse order. Valuations by finite unions of ideals validate
+Medvedev logic, even if the individual ideals are infinitely
+generated. In the clopen representation of a structurally
+complete intermediate logic with the disjunction property, any
+failure of a Medvedev theorem therefore requires an input admitting
+an infinite family of true clopens whose pairwise unions are false.
+We give a direct proof and explain the limit of the criterion.
+\end{abstract}
+
+\section{Finite unions}
+
+For a nontrivial bounded distributive lattice $D$, write
+$D^+=D\setminus\{0\}$ with order reversed. Thus successors
+of $d$ are the nonzero elements $e\le d$ in the lattice order.
+An ideal of $D$ is a nonempty lower set closed under finite joins.
+For such an ideal $I$ write $J(I)=I\setminus\{0\}$, an upset
+of the frame $D^+$. Let $\mathcal F(D)$ consist of the finite unions
+of these upsets, with $J(\{0\})$ representing the empty union.
+In particular every member can be given by a nonempty finite list.
+Write $M_V$ for the frame of nonempty subsets of a finite nonempty
+set $V$, ordered by reverse inclusion. Its worlds are called teams.
+The formulas valid on all such frames form Medvedev logic $\ML$.
+
+\begin{theorem}\label{t:main}
+The family $\mathcal F(D)$ is a Heyting subalgebra of
+$\Up(D^+)$. Under every valuation in this subalgebra all theorems
+of $\ML$ hold. If $D$ is an infinite Boolean algebra, the logic of
+$\mathcal F(D)$ is exactly $\ML$.
+\end{theorem}
+
+The ideal lattice $\Idl(D)$, ordered by inclusion, is a Heyting
+algebra with implication
+\[
+ I\Rightarrow K
+   =\{d\in D:(\dn d)\cap I\subseteq K\}.
+\]
+Indeed this is an ideal. For join closure use
+$e=(e\wedge d)\vee(e\wedge d')$ when $e\le d\vee d'$.
+The displayed ideal is the largest ideal whose intersection with
+$I$ is included in $K$.
+
+\begin{lemma}\label{l:list}
+For finite nonempty index sets $S,T$, one has
+\[
+ \left(\bigcup_{i\in S}J(I_i)\right)
+       \to\left(\bigcup_{j\in T}J(K_j)\right)
+ =
+ \bigcup_{f:S\to T}J\!\left(
+          \bigcap_{i\in S}(I_i\Rightarrow K_{f(i)})\right)
+\]
+where the outer implication is calculated in $\Up(D^+)$.
+\end{lemma}
+\begin{proof}
+At $d\ne0$, the implication says that for each $i$ the ideal
+$L_i=(\dn d)\cap I_i$ is included in $\bigcup_j K_j$.
+Any ideal covered by finitely many ideals must be included in
+one of them. Otherwise choose for each $j$ an element of the ideal
+outside $K_j$. Their join is still in the ideal and outside
+every $K_j$. Thus we can choose $f(i)$ with $L_i\subseteq K_{f(i)}$
+for each $i$. The reverse implication is immediate.
+\end{proof}
+
+Meets of two lists use all pairwise intersections and joins
+concatenate the lists. The constants use $\{0\}$ and $D$.
+This proves the subalgebra assertion. In particular a formula
+evaluated at finite lists gives a finite list of ordinary
+intuitionistic terms in their entries, using the operations
+of $\Idl(D)$. The terms depend only on the formula and the
+lengths of the input lists.
+
+\section{Passing to a finite simplex}
+
+\begin{lemma}\label{l:cover}
+For every finite nonempty poset $Y$, the nonempty upsets of
+$Y$ in reverse inclusion order are a bounded image of a finite
+simplex.
+\end{lemma}
+\begin{proof}
+A labelling of teams by nonempty upsets is bounded if passing
+to subteams decreases the label by inclusion and every nonempty
+subupset of a label occurs on a subteam. A disjoint union of
+vertex blocks with bounded labellings has a bounded labelling
+by taking the union of the labels of the nonempty parts. Indeed
+a desired subupset $Z$ of $U_1\cup\cdots\cup U_m$ is the union
+of the intersections $Z\cap U_i$. Drop parts with empty
+intersection and use boundedness in the others.
+
+Construct a block with whole label $\up y$ for each $y\in Y$,
+in descending order. A maximal point uses a single vertex.
+Otherwise take the disjoint union of the blocks for all $z>y$.
+Its whole label is $(\up y)\setminus\{y\}$. Duplicate one
+vertex, reading labels by projection, and change the label of
+the enlarged whole team to $\up y$. Proper teams still have
+bounded labellings on their cones, since any subteam of their
+projection lifts within them. The enlarged whole team realizes
+all proper nonempty subupsets of $\up y$ by dropping one copy
+and using the previous labelling. Finally take the disjoint
+union of the blocks of the minimal points of $Y$. The whole
+label is $Y$, as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Suppose a formula fails under the indicated valuation. It fails
+at the root $1_D$, since truth is persistent. Write its output
+list, as in Lemma~\ref{l:list}, as
+$T_1,\ldots,T_m$ in variables naming the individual input
+ideals. None of the terms evaluates to the top of $\Idl(D)$.
+Hence none is an $\IPC$ theorem. By the finite model property of
+$\IPC$ choose for each term a finite nonempty Kripke model in
+which it fails at some point. Use the disjoint union $Y$ of
+these posets with the combined valuation. Then none of the terms
+is the top of $D'=\Up(Y)$.
+
+Every ideal of the finite lattice $D'$ is principal, and
+$d\mapsto\dn d$ is a Heyting isomorphism of $D'$ onto
+$\Idl(D')$. Replace each entry of each original input list by
+the principal ideal generated by the corresponding new variable
+value in $D'$. The very same list calculation now shows failure
+at the root of $(D')^+$. Lemma~\ref{l:cover} transfers the failure
+to a finite simplex.
+
+For the converse when $D$ is an infinite Boolean algebra, partition
+$1_D$ into any prescribed finite number of nonzero pairwise disjoint
+pieces. Such partitions exist since otherwise a maximal finite
+partition would consist of atoms and $D$ would be finite.
+Map $d\ne0$ to the set of pieces meeting $d$ nontrivially.
+Intersecting with the join of any desired nonempty subfamily of
+its support gives the back condition. Thus the map is a bounded
+surjection onto the simplex of pieces. The inverse image of a
+principal upset is the nonzero part of a principal ideal. Every
+upset of this finite simplex therefore pulls back into
+$\mathcal F(D)$. This proves the reverse inclusion.
+\end{proof}
+
+\section{An obstruction by pairwise unions}
+
+For a lower set $P\subseteq D$ containing $0$, call $a,b\in P$
+incompatible if $a\vee b\notin P$.
+\begin{theorem}\label{t:width}
+The following conditions are equivalent.
+\begin{enumerate}
+\item $P$ is a finite union of ideals.
+\item There is a finite bound on the size of a pairwise
+incompatible subset of $P$.
+\item $P$ has no countably infinite pairwise incompatible subset.
+\end{enumerate}
+When these conditions hold, the largest size in the second
+condition equals both the least number of ideals in such a
+cover and the number of maximal ideals contained in $P$.
+Here maximality is taken among ideals included in $P$.
+\end{theorem}
+\begin{proof}
+Any cover by $m$ ideals gives the bound $m$. Let $Z$ be the set
+of maximal ideals contained in $P$. Every element of $P$ lies
+in such an ideal by the chain union argument starting at its
+principal ideal. Give $Z$ the topology with basic open sets
+$O_a=\{I\in Z:a\in I\}$ for $a\in P$. These sets cover $Z$,
+and a nonempty finite intersection uses the join of the indices.
+
+The space is Hausdorff. For distinct $I,K\in Z$, some $a\in I$
+and $b\in K$ satisfy $a\vee b\notin P$, since otherwise the
+ideal generated by $I\cup K$ would be contained in $P$.
+Thus $O_a$ and $O_b$ separate the two ideals. More generally
+$O_a\cap O_b$ is empty exactly when $a,b$ are incompatible.
+
+An infinite Hausdorff space has countably many pairwise disjoint
+nonempty open sets. If it has infinitely many isolated points,
+take singletons. Otherwise remove the finitely many isolated
+points and successively split a nonempty open set of the remainder
+into two disjoint nonempty open subsets, retaining one and continuing
+inside the other. Choosing a basic open set inside each member
+gives a countably infinite incompatible family. If $Z$ is finite
+it is discrete. Choosing a basic open for each singleton gives
+an incompatible family of size $|Z|$, and the ideals in $Z$
+themselves form a cover of that size. This proves all assertions.
+\end{proof}
+
+\section{Clopen teams}
+
+Let $M$ be a nonempty compact zero-dimensional Hausdorff space
+and put $D=\Clop(M)$. Each ideal of $D$ consists of all clopens
+included in a particular open subset of $M$. Take the union of
+the ideal and use compactness of each clopen for the converse.
+In this description Lemma~\ref{l:list} uses the open-set implication
+$O\Rightarrow Q=\operatorname{int}((M\setminus O)\cup Q)$.
+An open set occurring here need not be clopen. For example the
+ideal of clopen subsets of the complement of one nonisolated
+point has no greatest element. In particular it cannot be a
+finite union of principal ideals, by the finite cover argument
+in Lemma~\ref{l:list}.
+
+\begin{corollary}\label{c:restriction}
+Suppose on the frame of nonempty clopens ordered by reverse inclusion
+a formula in $\ML$ fails. At least one input letter has a sequence
+of nonempty clopens $U_1,U_2,\ldots$ on each of which it holds,
+while it fails on $U_i\cup U_j$ for every $i\ne j$. The same
+conclusion holds when some inputs are prescribed tests of inclusion
+in clopen sets, and these tests cannot be the exceptional input.
+\end{corollary}
+\begin{proof}
+Apply Theorems~\ref{t:main} and~\ref{t:width}, adjoining $0$ to
+the truth set of each input. An inclusion test is principal.
+\end{proof}
+
+In particular, take a structurally complete intermediate logic
+$H$ with the disjunction property. Suppose a formula in one letter
+$p$ and fixed regular parameters separates $\ML$ from $H$ at a
+canonical point. Apply the clopen representation of \cite{lift}
+to this point. Each regular parameter is tested by inclusion in
+its clopen set of terminal assignments. Indeed, for a nonempty
+clopen $U$, all maximal extensions of the least restriction to
+$U$ are exactly the terminals in $U$. Corollary~\ref{c:restriction}
+now forces the incompatible sequence for $p$ in every such
+representation. The same argument applies inside every clopen
+at which the separating formula still fails, by restricting
+the representation to its cone.
+
+There is a precise limitation. Infinite incompatible families
+can occur in a representation of a free root even for $H=\ML$.
+To see this, for each $n\ge2$ fix $n$ fresh marker colours.
+Write $g_i$ for the test of having just colour $i$, and
+$g_{ij}$ for having only colours $i,j$ or a subset of them.
+On $M_n$, one vertex per colour and $p$ true just at singletons
+give a failure of
+\[
+   \left(\bigwedge_i(g_i\to p)\right)\to
+   \left(\bigvee_i\neg g_i\lor\bigvee_{i<j}(g_{ij}\to p)\right).
+\]
+In a representation of the free
+root on countably many letters this implication therefore fails.
+Pass to a witnessing clopen. Its nonempty colour parts give
+$n$ pairwise incompatible clopens. Theorem~\ref{t:width} supplies
+an infinite family. The remaining question concerns representations preserving
+a specified finite observation.
+
+\begin{thebibliography}{9}
+\bibitem{lift} \emph{Prescribing overlapping faces in the free
+model of an intermediate logic}, companion note,
+\texttt{ml-overlap-lemma.tex}, December 2026.
+\end{thebibliography}
+\end{document}

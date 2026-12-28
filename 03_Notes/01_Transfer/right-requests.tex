@@ -1,0 +1,677 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={Right formulas and strict requests},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}Right formulas and strict requests}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 26 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Req}{\mathcal J}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\Ter}{\operatorname{Ter}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\nil}{\mathord{\partial}}
+\newcommand{\rr}{\mathbin{\upharpoonright}}
+\newcommand{\st}{\mathbin{\ast}}
+\newcommand{\holds}{\Vdash}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 26 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\huge\bfseries Right formulas and strict requests\par}
+\vspace{5pt}
+{\large\color{slate}A partial result on the uniqueness of Medvedev logic\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+We prove a simultaneous transfer principle for two labellings of a
+finite simplex. In the lower labelling one can require strict successors
+at the initial label and, at arbitrary labels, successors in prescribed
+downsets satisfying lists of right formulas. The upper labelling realizes
+all the original visibility tests. For a finite frame with no simplex
+cover validating a structurally complete intermediate logic with the
+disjunction property, the obstruction obtained in \cite{pair} can be
+chosen inside a single fibre of the map to the least marked successor.
+
+\section{Statement}
+
+Use the conventions of \cite{pair}. In brief, $H$ is a structurally
+complete intermediate logic with disjunction, $\ML$ is the logic
+of all finite simplices, and $X$ is a finitely generated free $H$-space.
+A simplex $M_V$ is the nonempty subsets of a finite nonempty set $V$
+ordered by reverse inclusion. We write $y\ge x$ for an extension. Maps
+called labellings are increasing with clopen fibres. On a finite order $P$
+with least element $r$, a rooted labelling takes its least position to $r$.
+
+A right formula is built from $\bot,\top$ by conjunction, disjunction,
+and implications with arbitrary antecedent and right consequent. A
+protected test $R$ is an upset of $P$ whose preimage under a given
+labelling $h$ is defined by a right formula with clopen upset parameters.
+Keep a finite list of such tests, with a particular definition for each.
+For $D$ a list of tests write $a\models D$ if $a$ passes them all.
+Use the following three kinds of finite requirements.
+\begin{enumerate}[label=\textnormal{(\alph*)}]
+\item A visibility test at $a$ asks every occurrence of $a$ to see
+a label in a prescribed subset of $P$. The list is $\Gamma$.
+\item A strict request at $r$ asks every occurrence of $r$ to see
+a label strictly above $r$ in a specified downset $J$ containing $r$.
+There are $k$ such requests.
+\item A request $(a,J,D)$ asks every occurrence of $a$ to see a label
+$b\in J$ with $b\models D$, where $J$ is a downset and $D$ is a finite
+list of protected tests. The starting point is allowed. We call this
+a right request.
+\end{enumerate}
+To see a label means that some extension has that label.
+
+\begin{theorem}\label{strong}
+Suppose $h$ is a rooted labelling on a principal free cone or a
+continuous bounded image of one satisfying all three kinds of
+requirements. There are labellings $l,u$ on a single simplex such that
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+\item $l$ is rooted, satisfies all $k$ strict requests and all right requests,
+\item $u$ satisfies $\Gamma$,
+\item $l\le u$ pointwise, with agreement on every protected test,
+\item for every nonempty team $A$ there is a nonempty $B\subseteq A$
+with $l(B)=u(B)=u(A)$.
+\end{enumerate}
+\end{theorem}
+
+The case without right requests is \cite[Theorem 1]{pair}. The method
+for $k=0$ is from \cite{right,blocks}. To combine the two constructions,
+one needs to keep track of how a right formula is read after a succession
+of changes of the finite simplex in a product. The additional invariant
+is given in \eqref{context} below.
+
+\section{Ingredients}
+
+We recall the free-space tools used here, with proofs in
+\cite[Sections 2--3]{cover} and \cite[Section 1]{pair}.
+The prime filters of a free algebra are ordered by inclusion, with
+topology generated by formula truths and failures. The theorem filter
+$o$ is the least point. The spaces are compact with closed order, clopen
+upsets on cones extend to formula values, and downclosures of clopens
+are clopen. A bounded map takes every principal cone onto the cone of
+its image. Substitution induces a continuous bounded map by inverse image
+of filters. For a lift, add the substituted truths of the desired
+extension to the current filter while excluding the substituted omissions.
+Any finite obstruction would put an implication into the desired extension
+contradicting those data.
+
+Pull the labelling back to a free cone and restrict to a maximal
+occurrence of $r$. Enlarge the record by the truth bits of all parameters
+and subformulas of the protected definitions, using the actual range
+in coordinatewise order. Only the least record projects to $r$.
+For every omitted implication require a witness with its antecedent
+true and consequent false. Modus ponens and the lattice tables are
+already enforced by the range. This ensures correct evaluation under
+any labelling satisfying the enlarged visibility tests. All requirements
+are visibility tests for this initial transfer. The diagram argument
+of \cite{pair} uses structural completeness to put the records on
+a whole $X$ with the same least record and the allowed range.
+In detail, name the principal upsets by $p_a$, put
+$e_a=\bigvee_{b>a}p_b$ and forbid all nonprincipal truth patterns.
+Visibility of a set $C$ at $a$ is the condition
+\[
+ \left(p_a\land\bigwedge_{b\in C}(p_b\to e_b)\right)\to e_a .
+\]
+Apply structural completeness to the conjunction of the diagram
+clauses implying the exclusion of the least record. The implication
+fails on the original cone. The substitution proving the diagram and
+omitting that exclusion supplies the whole-space labelling.
+In later uses of enlarged records, the extra truth-table requirements
+are always imposed on the upper map. Projection then suffices for the
+old conclusions. The right definitions become formulas in the raw
+alphabet by substitution for their parameters.
+
+We use the continuous operation $\st$ on $X$ given by taking the theory
+of a product of two cones. Letters hold by conjunction over the present
+factors. In a product $U\odot V$, coordinates can advance independently
+or disappear, retaining at least one coordinate. Write $\nil$ for absence,
+treated as a formal greatest point. The operation $\st$ is increasing,
+commutative, associative, with identity $\nil$. The map from the product
+of cones rooted at $y,v$ given by multiplication is bounded onto the
+cone of $y\st v$. This works also for more factors. The conjunction
+product of finite valued simplices is their disjoint union simplex.
+All the products of free cones and simplices used below are continuous
+bounded images of free cones.
+
+The point $T$ consisting of the Medvedev theorems is idempotent and
+is approximable on any finite list by a finite valued simplex theory.
+Indeed $H\subseteq\ML$ and one can omit a finite disjunction of
+nontheorems in $\ML$ by disjunction in $\ML$. The theory map on such
+a simplex is bounded. Right formulas agree at $o$ and $T$, also
+after substitution. This follows by right-formula induction, using
+structural completeness at implications and disjunction in $\ML$ at joins.
+
+\subsection{Finite costs of right formulas}
+
+Give constants weight one, take the maximum at a conjunction, the sum
+at a disjunction and the weight of the consequent at an implication.
+The positive integer $b(R)$ is unchanged under substitution, retaining
+the displayed right parse. For any $R$ there is a finite list $M(R)$
+of right formulas of strictly smaller weight with the following property.
+When $R$ holds on a product, it holds on every present factor.
+If the factors are replaced by others keeping $R$ and every member of
+$M(R)$ true there, then $R$ is still true on the product. The two
+parts of this statement refer to the individual factors, with the same
+set retained.
+
+Here is the argument of \cite[Lemma 2]{right}. On a fixed alphabet
+the type at depth $d$ is the set of truths through implication depth
+$d$, using a finite list of representatives. Finiteness follows by
+induction using the finite distributive lattice generated by finitely
+many elements. If the type of $x$ is included in that of $y$ at
+depth $d>0$, each depth-$(d-1)$ type above $y$ occurs above $x$.
+Absence of such a type would be detected by the implication from
+the conjunction of its truths to the disjunction of its omissions.
+Consequently product types preserve inclusion by matching the retained
+factors at one lower depth. In particular, for a fixed $j$, truth
+of $A$ at the product of $j$ points is a finite union of conditions
+requiring a formula $A_i$ at each point.
+
+Failure of $R$ is given by a finite list of tuples of right formulas
+of total weight at most $b(R)$. Some tuple must be assignable to
+distinct factors with each assigned formula false. For constants this
+is immediate. At a conjunction take the union of the lists, and at a
+disjunction combine the tuples, identifying slots in all possible
+partial matchings and disjoining the tests at identified slots.
+For $A\to R'$ take a witness and retain only the factors of a failure
+tuple for $R'$. This keeps $A$ true. For each finite product condition
+for $A$ replace each slot $B_i$ of that tuple by $A_i\to B_i$.
+Conversely, witnesses to these failures combine into the required
+counterexample. Testing on a single factor shows that the only
+one-slot test needed is $R$ itself. Take the members of longer tuples
+as $M(R)$.
+
+\subsection{Descent for lists of right formulas}\label{descent}
+
+At each step keep a finite family of lists $D$ of right formulas.
+Drop members true at the current root and drop empty lists.
+A child inherits lists of the form
+\begin{equation}\label{inherit}
+        D\cup L,\qquad
+                L\subseteq \bigcup_{R\in D} M(R).
+\end{equation}
+The formulas may be translated, with the following two rules.
+Old members, including common members of different lists, are
+translated consistently and keep their weights. New members have
+weight strictly below the largest weight in $D$. Every bit true at
+the parent's root remains true at the child's root when retained.
+Duplicates may be indexed to keep their ancestry. A step is called
+a gain if some entire nonempty current list becomes true at the child
+before new members are considered. Truth bits of old members that have
+become true are discarded in all inherited lists simultaneously.
+
+There cannot be infinitely many gains along one path. Otherwise
+some initial list has descendants gained infinitely often. At the
+first such gain all its original members have disappeared from all
+its descendants. Thus among the finitely many remaining descendants
+at that level some one has infinitely many gains below it and strictly
+smaller maximum weight. Iteration is impossible in the positive integers.
+It follows that there is also no infinite path where each step is
+either a gain or strictly decreases a nonnegative integer $k$.
+At a gain the integer may change arbitrarily.
+
+\section{The case without strict root requests}\label{zero}
+
+We give the details needed for (iv) in the construction of
+\cite{right,blocks}. Work on the whole free space with the enlarged
+record as above. At the root choose a finite depth reading this record
+and all formulas in the right requests. A node of the construction
+has a finite-alphabet free space, a chosen depth reading its current
+lists, and the lists themselves. For each nonempty remaining list $D$
+and each type at this depth of a point containing $D$, add a child
+given by a substitution $\gamma$ whose inverse-image map sends the
+child's free root to a point of this type. This is possible by structural
+completeness applied to the implication from the conjunction of its truths
+to the disjunction of its omissions. At this child pass down
+\eqref{inherit} for every remaining list, translating by $\gamma$.
+Take a depth reading the new lists and all translated parent type
+representatives. The inverse-image map therefore preserves inclusion
+of these types from child to parent. Each step is a gain. The tree is
+finitely branching and finite by Section~\ref{descent} and K\"onig's lemma.
+
+At a node take disjoint blocks of vertices for its children and one
+extra nonempty face. On the extra face take a valued simplex whose
+root has the type of $T$ in the alphabet and depth of the node.
+The union is the block of the node. Define two assignments to actual
+points of its free space at nonempty teams. The lower assignment $t$
+is the free root $o$ on the full block. At a proper team it is the
+product of the theories on the extra face and the inverse images
+of the child lower assignments on the corresponding child parts.
+Empty parts are omitted. For the upper assignment $m$ use an ordinary
+valuation on the whole simplex. On the extra face use its given
+valuation, on each child interpret the substitution $\gamma$ in
+the child's ordinary valuation, and on mixed teams take conjunction
+of the letter values of the parts. Thus $m$ is the corresponding
+product of upper points also at the full team.
+
+Both assignments are increasing and $t\le m$, by induction and
+monotonicity of products and inverse images. They agree on all
+right formulas through the chosen depth. For the full block $m$
+has the type of $T$, since the extra face alone retains each
+specified omission and all Medvedev theorems hold on the block.
+For proper teams one can check agreement on right formulas by using
+the following intermediate upper assignment. Use $T$ at the whole
+block and the same product recursion as for $t$ elsewhere. It has
+the type of $m$ at the chosen depth by the product property. It
+agrees with $t$ on \emph{all} right formulas. Inverse images preserve
+this agreement since substitution preserves the right parse. For
+products, any two ordered points agreeing on right formulas lie
+between the smaller $y$ and its greatest extension $k(y)$ agreeing
+on right formulas, as recalled in \cite[Section 1]{pair}.
+Applying $k$ independently to each present coordinate is an increasing
+extensive map on a product and preserves all right truths by moving
+witnesses to failed implications. Hence intermediate choices do also.
+
+Every team has a subteam where both assignments have the original
+upper type. At a whole block take the extra face alone, reserving
+also one duplicate of an extra vertex at each node so that this
+face can be represented by a proper subteam even at a leaf. More
+precisely duplicate within the extra face by projection and then
+use one representative per vertex. At proper teams apply induction
+to every child part and keep the extra part. The depth choices and
+the product property give the assertion.
+
+For each current list $D$ and team $A$, any point $y\ge t(A)$
+containing $D$ has a subteam $B$ whose lower point contains $D$
+and whose type is included in that of $y$. At a whole block use
+the chosen child of that type, or keep the team if the remaining
+list is empty. At a proper team lift $y$ to an extension of the
+product tuple, and through the inverse-image maps on the retained
+child factors. For each retained child record $D$ together with all
+true members of the corresponding $M(R)$ at its factor before
+lifting through the inverse-image map. The translated list is among
+those passed to the child. Induction gives a suitable subteam there.
+Use the actual lifted subface in the extra part, by boundedness of
+the theory map. The product of the resulting factors keeps $D$
+by the cost calculation and has type included in the target type.
+All discarded theorems remain true throughout.
+
+At the initial node read the record on $t,m$. This proves (i)
+because the answer to a right request may be replaced by a smaller
+record keeping the required list true. Boundedness of the ordinary
+theory map gives (ii). Agreement and the subteam property prove
+(iii) and (iv). This proves Theorem~\ref{strong} for $k=0$.
+
+\section{Carrying the right requests through a split}\label{main}
+
+Suppose the theorem fails. We show that a failure with $k>0$
+produces a new failure, either with a gain as in Section~\ref{descent}
+or with fewer strict requests. All gains refer to lists used for
+right requests, never to tests used only for agreement.
+
+\subsection{Records and a fixed interpretation}
+
+Apply the initial whole-space transfer of Section~2. From now on
+$P$ denotes the enlarged range used for that transfer. Omit the tests
+already true at $r$ from each list $D$ of a right request. If the list
+becomes empty we can drop the request, since $a\in J$ whenever $a$
+occurs, by realizability. Use only occurring records.
+In the resulting raw alphabet write the tests in the remaining lists
+as right formulas $R$. Include also all the $M(R)$, the raw letters
+needed for these formulas and their subformulas in a second enlargement
+$P^+$ with projection $\pi:P^+\to P$. Write $h_0:X\to P^+$ for this
+record. The upper tests now include the original $\Gamma$ and the
+truth tables for this enlargement. The right tests for agreement
+include the original ones and all $M(R)$. We keep the strict requests
+and right requests on the projection to $P$. In particular there may
+be several records in $P^+$ over $r$.
+
+Use a space
+\[
+ Y(d,I)=\{(w,A):w\in\up d\cup\{\nil\},\ A\subseteq I\}
+                         \setminus\{(\nil,\emp)\},
+\]
+with the second coordinate ordered by reverse inclusion. Here $d\le T$
+is idempotent with clopen cone and $I$ is a finite vertex set, possibly
+empty. Multiply by $\st$ on the first coordinate and by union on
+the second. Maintain two maps $L,U^+$ into $P^+$ satisfying
+(ii)--(iv) in the enlarged sense, using extensions in place of subteams.
+Also require $g=\pi L$ rooted and satisfying all strict and right
+requests. For each $A\subseteq I$ there is an element $t_A$ of
+$X\cup\{\nil\}$, absent exactly for $A=\emp$, such that
+\begin{equation}\label{context}
+              L(w,A)=h_0(w\st t_A).
+\end{equation}
+No continuity or order assumption on these finitely many $t_A$ is
+needed. Initially $d=o$, $I=\emp$ and $L=U^+=h_0$.
+The upper truth tables give the required right definitions on
+the current domain. By (iii), their values on the lower map are the
+same. Equation~\eqref{context} permits a second reading of lower
+truths, in the fixed original alphabet on $X$.
+
+If $g(T,I)=r$, approximate $T$ by the root theory of a valued simplex
+preserving membership of $\up d$ and this label. Its theory map, with
+the vertices $I$ adjoined, is bounded into the present space. Pulling
+back all conditions gives the conclusion. Thus $g(T,I)>r$.
+
+The splitting lemma of \cite[Section 3]{cover} gives an idempotent
+$e=(e_0,I)\le(T,I)$ with clopen cone, a pure free point $x$, and
+an integer $n\ge1$. Put $p=x^n$, $q=p\st e$, $z=x^{n-1}\st e$,
+with $z=e$ if $n=1$. Its conclusions include
+\[
+        g(q)=r,\quad Z=g(z)>r,\quad
+        y\st v\ge z\quad(y>p,\ v\ge e),\qquad v\ge z\quad(v\ge e)
+\]
+when the expressions are actual positions. Deletions are allowed.
+The points $q,z$ agree on all right formulas on the current space.
+In the product of $n$ copies of $\up x$ and $\up e$ apply the
+increasing extensive map $k$ of \cite[Section 1]{pair} on one
+$x$-coordinate when present. Since $k(x)\ge T\ge e_0$, multiplication
+by $e$ absorbs that factor and sends the new tuple to $z$.
+Bounded multiplication and preservation of right formulas by the
+extensive map prove the claim. In particular the two lower labels
+agree on the protected tests.
+
+\subsection{Replacement of factors}\label{replacing}
+
+Pull the current pair back by multiplication to $E\odot F$, where
+$E=\up p$ and $F=\up v_0$ for some $v_0\ge e$.
+All conditions persist there if $g(p\st v_0)=r$. Use the row records
+and column records of \cite[Section 1]{pair}, writing
+\[
+ f=(L,U^+),\qquad R_y=(f(y\st v))_{v\in F\cup\{\nil\}},\qquad
+ C_v=(f(y\st v))_{y\in E\cup\{\nil\}} .
+\]
+Actual rows and columns include the pure entry. Take their actual
+ranges with pointwise order. They are finite with clopen fibres by
+clopen rectangles. Attach to each row the set
+$S_y=\{R_{y'}:y'\ge y\}$ of original rows reachable from it, ordered
+by reverse inclusion, and make the analogous attachment on columns.
+These are again clopen by the downclosure property. At each augmented
+record ask for upper visibility of every original record in its
+attachment. Protect the upper tests for every slice. They are right
+on the factor. For an implication take the conjunction of the slice
+implications at all later values of the fixed coordinate, including
+deletion, and the constant checks at pure successors of that coordinate.
+Only finitely many slices occur. For pure entries there is no other
+coordinate and the weights of the right definitions are unchanged.
+
+Here are the additional \emph{lower} right requests on rows.
+For every augmented row, every $R'\in S_y$ and every current list $D$
+true at the pure entry of $R'$, ask to reach an original row at most
+$R'$ whose pure entry keeps $D$ and all members of
+$\bigcup_{R\in D} M(R)$ true at the pure entry of $R'$.
+Use the upper components of the entries for these tests. They agree
+with the lower ones by the old condition (iii). The downset is the
+inverse image of $\dn R'$ under the forgetful projection. The original
+map realizes these requests, and we impose the analogous ones on
+columns. The only inherited lists are of the form \eqref{inherit}.
+Both pure roots retain the parent's true bits by persistence.
+Strict requests at the least augmented row or column will be specified
+below. In each use the least original record of a factor being
+replaced occurs only at its root.
+
+Suppose the row and column instances have solutions. One can also
+leave a factor unchanged, using the original augmented records for
+both maps. On the product of the resulting domains read $L$ at the
+lower row and column and $U^+$ at the upper row and column. These
+joint entries are independent of representatives and increasing by
+pointwise comparison, also on deleting a coordinate. To realize
+an upper test, choose representatives of the upper records. An old
+witness specifies a reachable row or absence, and a reachable column
+or absence. The two upper maps attain these independently. For (iv)
+first use the old equalizing extension in exactly this argument and
+then pass to equal lower and upper records separately in each retained
+factor, keeping its upper value. Agreement (iii) follows by the old
+agreement and by changing the two upper slice readings one coordinate
+at a time. These arguments also cover a starting pure entry.
+
+To check a right request, take representatives of the \emph{lower}
+records and an old answer at $(y',v')$, permitting a deletion. For
+$v'=(w',A')$ write $\rho(v')=w'\st t_{A'}$, and put $\rho(\nil)=\nil$.
+The old lower entry at this answer is
+\[
+                    h_0\big(y'\st\rho(v')\big)
+\]
+by \eqref{context}, since the row has no external vertices.
+If the answer keeps the list $D$, then each present factor has $D$
+at its pure entry. In each such factor use the lower right request
+just imposed for its original target record. For an unchanged factor
+take the old target itself. The attained original records are at most
+the target ones. At their pure entries the new representatives keep
+$D$ and the specified true members of $M(R)$, by old agreement.
+Equation~\eqref{context} and the cost calculation therefore keep $D$
+true at their joint lower entry. This entry is at most the old answer
+and so lies in the required downset. This proves preservation of all
+lower right requests.
+
+When only the row factor is replaced and $v_0=e$, the result is
+another $Y(e_0,I\sqcup K)$, where $K$ is the vertex set of the row
+simplex. For each nonempty $B\subseteq K$ fix any representative
+$y_B$ of its lower row, and put $y_\emp=\nil$. The new context at
+$A\sqcup B$ is $t_A\st y_B$, proving \eqref{context} for the next
+step. At the full row team we can and do take $y_K=p$.
+
+\subsection{The alternatives}
+
+Consider the following cases in order.
+\begin{enumerate}[label=\textnormal{(\arabic*)}]
+\item Suppose some remaining list $D$ is true at $g(p)$.
+Take $v_0=e$ and replace only the rows. At each entry with
+$g(p\st v)=r$ and for each strict request there, keep an existing
+answer in the same row or at a pure column when possible. Otherwise
+a witness uses a row $y>p$ and some $v'\ge v$, possibly absent.
+Moving back to $v$ gives a label still in the downset, and still
+strict since $y\st v\ge z$. Impose the corresponding strict request
+at the least row, with downset given by evaluation of $g$ at $v$.
+There are only finitely many distinct such requests. Only $p$ has
+the least row, by evaluation at $e$. Every other original row and
+every pure column has all relevant entries at least $Z$. Thus a
+successful replacement pays every strict request at every occurrence
+of $r$. A failed row instance gives a gain, regardless of its number
+of strict requests.
+
+\item Suppose every strict request contains $Z$ and (1) does not
+apply. On the cone of $z$ apply Section~\ref{zero} to the record
+$f=(L,U^+)$ with the upper tests, the visibility for (iv) and the
+protected tests on its upper entry. Pull the old lower right requests
+back to this record, using lower labels for their downsets and upper
+bits for the right lists. Add the following requests for restoring
+$r$. Each right request at $r$ with nonempty remaining list has an
+answer above $q$. Its lift in $\up p\odot\up e$ cannot keep $p$,
+since the answer forces the list and (1) fails. Thus this answer
+is above $z$. To keep such an answer, attach reachable original
+records as in Section~\ref{replacing}, and at each augmented record
+ask to see each attached record up to a decrease, keeping any of
+our lists true there. The original labelling realizes these right
+requests. At the least record they give the required answers.
+
+Take the old lower component of the new lower record and the old
+upper component of the new upper record. They satisfy (ii)--(iv)
+as before, and the lower root has label $Z$. Duplicate a vertex by
+projection, changing the projected lower full value to $r$ in $P$.
+A proper subteam still represents the whole old team. It supplies
+$Z$ and all the right answers just ensured. Right agreement at
+$q,z$ gives (iii) at the new root, and the proper copy preserves
+(iv). This is a solution.
+
+\item Otherwise a strict request $J_0$ excludes $Z$. We have
+$g(p)>r$, since a strict answer from $p$ would be at least $Z$.
+For an entry $g(p\st v)=r$ with $v\ge e$, call a strict request
+available if answered by $g(p)$, $g(v)$ or $g(p\st v')$ for
+$v'\ge v$. If all are available take $v_0=e$ and replace only
+the rows, now with zero strict row requests. The row instance
+succeeds by Section~\ref{zero}. All root occurrences have the
+least lower row, and all available answers remain.
+
+\item If $J_1$ is unavailable at $v$, take $v_0\ge v$ maximal with
+$g(p\st v_0)=r$, using compactness. Unavailability persists since
+$g(v)\ge Z>r$ and the request is a downset. On
+$\up p\odot\up v_0$ only the joint root has lower label $r$.
+Discard requests answered by the pure roots. For each remaining
+strict request take a witness. It must be mixed. If the row is
+strict, move back to $v_0$, keeping a strict answer, and impose
+that strict request on the row via evaluation at $v_0$. Otherwise
+impose the strict request on the column via evaluation at $p$.
+The least records are unique by the joint root entry. The request
+$J_1$ forces a row assignment, and $J_0$ cannot be assigned to a
+row. Both instances have fewer strict requests. If both succeed,
+restrict each resulting simplex to a team minimal with its least
+lower record. Combine them as in Section~\ref{replacing}. Only the
+whole team has lower label $r$ and its strict requests are met by
+construction. A failure in this case thus gives a strict decrease of $k$.
+\end{enumerate}
+
+A successful replacement of just the rows in (1) or (3) continues
+the construction on a new space. Such steps cannot go on forever.
+Indeed the functions $w'\mapsto \pi h_0(w\st w')$ for $w\in X$,
+with absence allowed for $w'$, form a finite family by clopen
+rectangles. Equality of two such functions gives equality of the
+current full-layer labels at their indices by \eqref{context}.
+The functions at $d$ and $e_0$ are ordered and distinct since the
+labels at $(d,I)$ and $(e_0,I)$ differ. The new index is $e_0$.
+We conclude that every failure leads after finitely many steps to
+another failure of the stated kind. Repeating this contradicts the
+descent of Section~\ref{descent}. This proves Theorem~\ref{strong}.
+\hfill$\square$
+
+\section{The remaining obstruction in a finite frame}\label{finite}
+
+Mark a finite order $F$ from the top down. A point is marked when
+the marked strict successors have no least element. In particular
+all maxima are marked. Write $c(a)$ for the least marked successor
+of $a$, allowing $a$ itself. Write $a\prec t$ when $t$ covers $a$.
+
+\begin{corollary}\label{obstruction}
+Suppose the finite rooted frame $F$ validates $H$ and has no bounded
+surjection from a finite simplex. For any continuous bounded surjection
+$h:X\to F$ from a whole free space, with $r$ least in $F$ and $s=h(T)$,
+one has $r<s\le c(r)$. There are points $b,a,t,q$ such that
+\[
+ r\prec b\le s,\qquad b\le a\prec t<c(a)=c(t),\qquad
+                       a<q\le c(a),\quad q\nleq t .
+\]
+If $r$ has a marked immediate successor $b$, the same conclusion
+holds with this particular $b=s=c(r)$. Thus in that case the fibre
+of some marked point contains two adjacent unmarked points above
+or equal to $b$.
+\end{corollary}
+
+\begin{proof}
+The maps $h$ exist by the diagram argument, requiring visibility of
+each successor on $F$. The identity witnesses the diagram and the
+root omission on $F$, so its implication to the root exclusion fails
+in $H$. For each marked $v$ the complement of $\dn v$ is a protected
+test. Indeed, on $F$ with $p_v$ naming $\up v$, use
+\[
+             R_v=p_v\to\bigvee_{\substack{w>v\\ w\ {\rm marked}}} R_w.
+\]
+By induction $v$ witnesses failure. Any strict successor of $v$
+witnessing failure would have a least marked successor below all
+marked strict successors of $v$, a contradiction. Pull these tests
+back by $h$. Their agreement at $o,T$ gives $s\le c(r)$. If $s=r$,
+approximating $T$ at this label would give a simplex cover.
+
+Take a finite valued simplex $M_W$ with root theory $w_W$ having
+label $s$, and denote its other theories by $w_S$, with $w_\emp=\nil$.
+Set
+\[
+   f(y,S)=h(y\st w_S), \qquad
+   D_s=\{d\in F:\dn d\cap\dn s=\{r\}\},\quad A_s=F\setminus D_s .
+\]
+This is a bounded labelling on $X\odot M_W$, with $y=\nil$ allowed.
+Choose $x$ maximal with $f(x,W)=r$. The free root qualifies, and
+compactness gives such an $x$. Each $y>x$ has
+$r<f(y,W)\le s$, so its entire row lies in $A_s$.
+All pure external labels are in $A_s$ as well.
+
+On $\up x$ use $R_y=(f(y,S))_{S\subseteq W}$, with the reachable
+original rows attached as in Section~\ref{replacing}. The least
+record occurs only at $x$. Protect each test $R_v$ for marked $v$
+on each entry, using bounded pullback and slices. For the upper
+map require visibility of every attached original row. After combination
+with $M_W$, this suffices for boundedness, since any old extension
+can be reached by moving the row and external team separately.
+For the lower map impose the following requests.
+\begin{itemize}
+\item At $a=R_x(S)\in D_s$ and for every $t\succ a$, if $t$ is
+reached in that row or at a pure external subteam, nothing is needed.
+Otherwise some $y>x$ and $S'\subseteq S$ give $f(y,S')=t$.
+Then $a<f(y,S)\le t$ because $f(y,S)\in A_s$. Require a strict
+increase at the least record within the downset given by
+$R(S)\le t$. Every strict row in that downset has $R(S)=t$.
+\item For every augmented row and every original row $R'$ in its
+attachment, require a row at most $R'$ on the original component
+which keeps all the protected tests true on $R'$.
+This is a right request, realized by the original map.
+\end{itemize}
+
+Apply Theorem~\ref{strong} to the rows. Combine both maps with the
+external simplex, keeping pure external labels unchanged. Denote
+the resulting maps by $l,u$. The first is rooted. It lifts every
+cover at labels in $D_s$, since only the least row can contain
+such a label. At any team of lower label $a$, for every $t\ge a$
+some subteam has lower label $d$ with
+\[
+                          a\le d\le t,\qquad c(d)=c(t).
+\]
+Indeed lift $t$ using a representative of the lower row and the old
+bounded map. A pure external target is retained exactly. Otherwise
+the second group of requests gives a smaller original row keeping
+all the indicated tests at the target entry. Agreement on these tests
+is exactly equality of the least marked successors. Pure external
+starting positions are already bounded.
+
+If $l$ lifted every cover at every team, iteration along saturated
+chains would make it a bounded surjection. Take a missed cover
+$a\prec t$ and let $q$ be the upper label there. We have $a\in A_s$,
+and the displayed property forces $c(a)=c(t)$, since $d$ must be $a$.
+By (iii), $a\le q\le c(a)$. If $q\le t$, the upper map lifts $t$,
+and (iv) realizes $t$ under the lower map on a further subteam.
+This is impossible, so $q\nleq t$ and $a<q$. In particular $t<c(t)$.
+A cover $b\le a,s$ exists by the definition of $A_s$. A marked
+cover of $r$, if present, forces $s=c(r)=b$, as asserted.
+\end{proof}
+
+This refines the comparable unmarked points of \cite[Corollary 3]{pair}.
+The argument does not distinguish comparable points having the same
+least marked successor by right tests on the frame. In particular
+it does not establish the general uniqueness assertion.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{cover} \emph{Successor requests at the root and its covers},
+companion draft, 26 December 2026.
+\bibitem{pair} \emph{Paired labellings on finite simplices},
+companion draft, 26 December 2026.
+\bibitem{right} \emph{Lifting right antecedents on finite simplices
+and a limit on existential definitions}, supplied archive,
+\texttt{ml-right-antecedents.tex}, Lemma 2 and Theorem 1.
+\bibitem{blocks} \emph{Finite simplices for nested substitution witnesses
+in the Medvedev uniqueness problem}, supplied archive,
+\texttt{ml-nested-blocks.tex}.
+\end{thebibliography}
+\end{document}

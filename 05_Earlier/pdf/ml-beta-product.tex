@@ -1,0 +1,425 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\sig}{\sigma}
+\newcommand{\nr}{\neg_R}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\ca}{C_\alpha}
+\newcommand{\rel}{{\sharp}}
+\title{Two predicates on the fourth record\\and a seven-vertex obstruction to projection}
+\author{Research note}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+On a restricted part of the two-sign interpretation the theory
+is determined by two predicates, one dense and the other below
+it. We realize arbitrary such readings from a candidate logic.
+When both are dense the remaining agreement problem has a
+positive answer without a uniform finite bound. We show that
+the general reverse inference fails already on seven vertices:
+the induced order with these two readings can refute a
+Kreisel--Putnam instance. The example requires a nonregular
+second predicate and is not a counterexample to uniqueness.
+\end{abstract}
+
+\section{The two predicates}
+
+Let $H$ be a structurally complete intermediate logic with
+the disjunction property. We use $H\subseteq\ML$, the logic of
+all simplices $M_V$ of nonempty subsets of finite nonempty
+sets $V$ ordered by reverse inclusion. Use the notation
+\[
+\begin{gathered}
+ C=\neg\neg q,\quad I=\neg q,\quad e=C\lor I,\quad
+ d=I\to p,\quad R=e\lor d,\quad n=p\to e,\quad l=n\to e,\\
+ j=l\to(e\lor p),\quad W=(d\land j)\to(e\lor p\lor n),
+ \quad N=n\to R,\quad G=l\to R,\\
+ D=\neg\neg p\land(C\to p)\land((d\land l)\to(e\lor p)),\\
+ T=n\lor l,\quad n'=T\lor W,\quad l'=n'\to T,
+ \quad Q=(N\land l')\to R,\\
+ R'=T\lor N,\quad W'=N\to(T\lor W\lor l'),
+ \quad N'=n'\to R',\quad G'=l'\to R',\\
+ \ca=W'\to(R'\lor W\lor l'),\qquad z=R'\lor W',\\
+ \KK=D\land G\land Q\land N'\land(\ca\to z).
+\end{gathered}
+\]
+On a simplex or free cone satisfying $\KK$, the fourth
+record $\beta$ consists of the points omitting $z$.
+On this induced order use
+\[
+                  u=h=W'\to(R'\lor W\lor l'\lor G'),
+                    \qquad v=G'.
+\tag{1}
+\]
+For a formula $F(u,v)$ write $F^\rel$ for replacement of
+$\bot,u,v$ by $z,z\lor h,z\lor G'$, keeping the binary
+connectives. This is true off $\beta$ and evaluates $F$
+on $\beta$, by induction on formulas.
+
+Recall from \cite[Sections 1 and 4]{joint} that the region
+omitting $R'$ has four records. In addition to $\beta$ these
+are $L$ with $W$, $P$ with $l'$ and $\alpha$ with $W'$ and
+neither $W$ nor $l'$. Here $N'$ excludes $L$ and every
+$\beta$ sees $\alpha$. An $\alpha$ seeing $P$ is denoted
+$\alpha_P$, the other kind $\alpha_0$. Outside the four
+records the nine possible labels have fixed successor lists.
+A $\beta$ sees all nine and sees $\alpha_0$. Its remaining
+possibilities off $\beta$ are precisely access to $\alpha_P$
+and to $P$, excluded by $u$ and $v$ respectively.
+Consequently every formula $B(p,C)$ on $\beta$ is translated
+into one on $u,v$: at an implication take the implication
+of the translations, conjoin $u$ or $v$ for any violation at
+$\alpha_P$ or $P$ respectively, and return false for a violation
+at any mandatory outside label. Both original letters are false
+on $\beta$. The rule follows by induction.
+
+One always has $v\le u$ and $u$ dense on $\beta$. For density
+use \cite[Theorem 1 and its consequence]{joint}. Every $\beta$
+seeing $\alpha$ sees one without access to any $\alpha_P$.
+Indeed otherwise the exclusion of this latter kind of point
+would serve as an additional premise against the five-vertex
+test, where an accessible $\alpha$ is on four vertices and
+cannot see a $P$.
+
+\section{Realizations on products}
+
+Here is a realization with independent choices of the values
+on one factor and on the pairs. A deletion product $Y\star Z$
+allows one or both coordinates, extension by independent
+advances and deletion, retaining at least one coordinate.
+Write $Y\times Z$ for the ordinary product without deletion.
+For principal cones of the free model we use relatively clopen
+upsets. Their deletion products and products with simplex
+vertices validate $H$ on persistent valuations clopen on each
+part, as recalled in \cite[Section 2]{alignment}.
+
+\begin{lemma}\label{prod}
+Let $Y,Z$ be two nonempty finite simplices or principal cones
+of the free prime-filter model. Let $f$ be a dense proposition
+on $Y$ and $g$ a persistent proposition on $Y\times Z$
+satisfying $g(y,w)\Rightarrow f(y)$. Use admissible values
+as above. On
+\[
+                 Y\star Z\star M_{\{a,b,c\}}
+\]
+there is a valuation satisfying $\KK$ under which the order
+$\beta$ is precisely the copy $(y,w,a,b,c)$ of $Y\times Z$.
+The two predicates of (1) there are $f(y),g(y,w)$.
+\end{lemma}
+\begin{proof}
+Let $q$ hold at $c$ alone. Call $c$ the column, $b$ the
+positive row and all other terminals negative rows.
+Give $p$ at $c$ and on mixed positions only at $bc$.
+To define $p$ on pure rows, ignore $b$ initially. Without
+$a$ use $f$ on $Y$, constant truth on $Z$ and $g$ on
+$Y\times Z$. With $a$ use truth exactly when $Y$ is absent.
+With $b$ retain the prescribed values except that $ab$ and
+all its predecessors omit $p$. At $b$ alone use truth.
+The valuation is persistent by the implication from $g$
+to $f$. It satisfies $D,G$ by the signs. An active position
+forcing $N$ must contain $abc$, so $Q$ holds.
+
+A position omitting $R'$ retains $b,c$ and has a negative
+part omitting $p$. Without $a$ this happens just for a
+failure of $f$ or $g$, and gives $P$. In fact a negative
+terminal with $b$ then makes a pure truth, so every two-sign
+successor omits $W$. With $a$ one must keep $Y$. Without
+$Z$ this gives $\alpha$: the internal terminal with $b,c$
+gives upper type 4, and $abc$ gives $b_1$, the active label
+with $N,W$. There is no active successor with $N$ and
+without $W$, since retaining $a$ and $Y$ excludes $N$ and
+dropping $a$ leaves no active point with $N$.
+
+Retaining all five coordinates gives $\beta$. Indeed
+$a,b,c$ with any terminal of $Z$ is active with $N$ and
+without $W$, since its two negative rows together force $p$
+and the $Z$ terminal with $b,c$ gives upper type 4.
+Dropping $Z$ gives $\alpha$. These calculations also exclude
+$L$, proving $\KK$. Access to $P$ on the full copy is
+failure of $g$, including the possibility of dropping $Z$
+since $g$ implies $f$. Access to $\alpha_P$ is failure of
+$f$. This proves the two readings.
+\end{proof}
+
+In particular if
+\[
+          (\neg\neg u\land(v\to u))\to F(u,v)
+\tag{2}
+\]
+fails in $H$ or in $\ML$, then $\KK\to F^\rel$ fails in
+the same logic. Take a witnessing cone for (2) and use
+a singleton for $Z$. In the free case the root of the
+product witnesses a substituted failure, and in the finite
+case the product is a simplex. The converse of this inference
+will be addressed below.
+
+\section{Agreement when the lower predicate is dense}
+
+Density of $v$ on $\beta$ is expressed by
+\[
+                       R_v=(G'\to z)\to z .
+\]
+
+\begin{theorem}\label{dense}
+For every $B(p,C)$ there is agreement between $H$ and $\ML$
+on $(\KK\land R_v)\to B(p,C)$. There is no uniform vertex
+bound for refutations in this class.
+\end{theorem}
+\begin{proof}
+Take a free cone witnessing failure in $H$. A root off $\beta$
+forces $W'$ or $N$, so the agreement results recalled in
+\cite[Theorem 6]{joint} apply with the extra premises.
+On $\beta$ use the two-predicate translation above.
+Every point can advance within $\beta$ to one forcing both
+$u$ and $v$, since $v$ is dense and implies $u$. All such
+extensions have the same theory, with both predicates true
+everywhere in their cones. Filter by the translation and
+its subformulas, including both letters, ordered by inclusion
+of the realized sets of truths. Persistence and modus ponens
+handle true implications, actual witnesses handle false ones.
+The finite order has a root and a greatest element forcing
+both letters.
+
+Such an order is a bounded image of a simplex. For a
+nonsingleton use its interior elements as vertices and add
+two markers. A team omitting a marker or incomparable elements
+is sent to the greatest element. Otherwise use the largest
+omitted element, or the root for the empty omitted chain.
+Any larger interior value can be added to that chain, and
+one can always drop a marker to reach the greatest value.
+The singleton case is immediate. Pull both letters back
+to this simplex and apply Lemma~\ref{prod} with a singleton
+second factor. The original formula fails as required.
+
+For unboundedness, take a unary finite rooted order with
+letter $s$. Adjoin a new greatest element, put $v$ true just
+there and put $u$ true there and at the old $s$ points.
+Both are dense. Every unary formula is read on the old order
+by replacing its letter by $v\lor u$ and bottom by $v$.
+Apply the simplex construction just proved and then the
+translation into $\beta$. Using the unary formulas of
+\cite[Section 4]{one} that require arbitrarily long strict
+chains gives the conclusion. More explicitly, any refutation
+of the translated formula under the two hypotheses must
+have such a chain in the order of $\beta$ points omitting
+$v$, by the two relative interpretations.
+\end{proof}
+
+\section{A sharp failure of the converse}
+
+\begin{theorem}\label{kp}
+There is a formula $F$ valid in $\ML$ and in every such $H$
+for which $\KK\to F^\rel$ fails on seven vertices. On at
+most six vertices the translation preserves validity of
+every $F\in\ML$.
+\end{theorem}
+\begin{proof}
+Take the Kreisel--Putnam instance
+\[
+ F=\big(\neg\neg v\to(u\lor(u\to v))\big)
+        \to\big((\neg\neg v\to u)\lor
+                     (\neg\neg v\to(u\to v))\big).
+\]
+It is valid on simplices by restricting to the largest
+subteam satisfying the regular guard, if there is one.
+It holds in $H$ by the least-restriction property for regular
+guards, as recalled in \cite[Section 2]{alignment}.
+
+Use Lemma~\ref{prod} with $Y=M_{\{1,2\}}$, $Z=M_{\{3,4\}}$.
+Let $f$ hold just on singletons and $g$ just on singleton
+pairs except $(2,3)$, with the obvious singleton notation.
+In the $\beta$ order these are all the readings:
+\[
+\begin{array}{c|ccc}
+ (u,v)&3&4&34\\ \midrule
+ 1&11&11&10\\
+ 2&10&11&10\\
+ 12&00&00&00
+\end{array}
+\]
+Here $\neg\neg v$ holds just on the rectangles avoiding the
+cell $(2,3)$. Every such rectangle is inside $1\times34$
+or $12\times4$. On the first $u$ holds and on the second
+$u\to v$ holds. Thus the antecedent holds at the root.
+But $12\times4$ omits $u$ and $1\times34$ omits $u\to v$.
+Both are under the guard. The conclusion fails, and hence
+so does $F^\rel$ on the full seven-vertex simplex.
+
+For the bound take a witnessing team of at most six vertices
+satisfying $\KK$. If it is a $\beta$, every proper $\beta$
+is on five vertices and hence maximal within this region
+by \cite[Theorem 1]{joint}. The letter $u$ holds at all
+these maximal points by density. If the root itself is
+maximal the model on $\beta$ is a singleton. Otherwise
+there are at most two terminal truth patterns, differing
+only in $v$. When both occur, quotienting identical terminal
+patterns gives a fork, the two-vertex simplex. When only
+one occurs, the resulting chain of two points is a bounded
+image of the fork by identifying its terminals. In each case
+the quotient is bounded and preserves the letters. Therefore
+every $F\in\ML$ is true on this $\beta$ order. Outside $\beta$
+its translation is true automatically.
+\end{proof}
+
+The example has $v$ false and $\neg\neg v$ true at
+$1\times34$. It does not decide the corresponding converse
+with $v$ required to be regular on $\beta$. It excludes
+identifying a general two-predicate interpretation on this
+order with a simplex interpretation, even when the ambient
+frame is itself a simplex.
+
+\section{What changes under regularity}
+
+We work under $\KK$. For any formula $t$, with extra letters
+allowed, put
+\[
+             m=t\to z,\quad r=m\to z,\quad Z_t=z\lor m\lor r .
+\]
+On the $\beta$ order $m,r$ read negation and double negation.
+
+\begin{proposition}\label{six}
+For every formula $A$ the implication
+\[
+                           (\KK\land A)\to Z_t
+\tag{3}
+\]
+belongs to $H$ exactly when it belongs to $\ML$, and six
+vertices suffice to test it. Six are necessary even for
+$t=G'$ with $r\to(z\lor t)$ in the premise.
+\end{proposition}
+\begin{proof}
+If (3) fails, use structural completeness to unify its premise
+while keeping $Z_t$ false at the free root. There are $\beta$
+points forcing $t$ and $m$, respectively. By the raw construction
+in \cite[Theorem 3]{exchange} each occurs on a five-vertex
+simplex for the same substitution. Indeed the five-vertex
+result with arbitrary premises applies to each further
+unification with the chosen truth imposed. Combine the two
+simplices on disjoint faces as there, retaining the substituted
+$\KK,A$ throughout. By \cite[Theorem 1]{exchange} the path
+between these faces contains adjacent five-element witnesses
+of opposite values. Their union omits $Z_t$, proving the
+upper bound. This application uses the finite deletion lemma
+of that note.
+
+For sharpness in Lemma~\ref{prod} use a two-vertex $Y$ and a
+singleton $Z$, let $f$ be constantly true and $g$ true only
+on one of the two terminal pairs. This is regular on the copy.
+Both terminal values are present, so the root omits $Z_t$.
+No five-vertex $\beta$ has a strict $\beta$ successor, and
+none exists on fewer vertices. The lower bound follows.
+\end{proof}
+
+For $t=G'$ write
+\[
+                      d_* = m\to(z\lor h).
+\]
+Both on free cones and on simplices satisfying $\KK$, every
+point omitting $Z_t$ has a successor still omitting $Z_t$
+and forcing $d_*$. Indeed take $A=d_*\to Z_t$ in (3).
+In a six-vertex countermodel every proper $\beta$ is maximal
+on the $\beta$ order and forces $h$ by density. At the
+witnessing team $m$ fails. Hence $d_*$ holds there, which is
+impossible. Proposition~\ref{six} proves the assertion.
+
+\begin{proposition}\label{rules}
+On the induced $\beta$ order suppose in addition that $v$ in
+(1) is regular. All instances of the following two schemata
+in the letters $u,v$ hold on that order, both for free cones
+and simplices under $\KK$:
+\[
+\begin{gathered}
+ (\neg A\to(B\lor D_0))\to
+            ((\neg A\to B)\lor(\neg A\to D_0)),\\
+ (((\neg A\to B)\land(\neg B\to A))\to(R_0\lor S_0))
+       \to((A\to R_0)\lor(B\to S_0)).
+\end{gathered}
+\]
+\end{proposition}
+\begin{proof}
+Every point of the induced order extends to a maximal one,
+in the free case by compactness and the closed order since
+the region is relatively clopen. Maximal points have $u$
+true. Colour them by $v$. Call a point pure if it sees
+one colour and mixed if it sees both. By regularity $v$
+holds on the positive pure part, hence $u$ holds there as
+well. All such points have the same theory. On the negative
+pure part only the dense $u$ remains. There are at most two
+theories, that of $u$ true and that of $u$ false. The latter
+is contained in the former, by density and persistence.
+These descriptions follow by induction, since every pure
+omission of $u$ sees a pure truth. Every mixed point sees
+both terminal theories. By the preceding consequence of
+(3), every mixed point has a mixed successor all of whose
+negative pure successors force $u$.
+
+The guard $\neg A$ is determined by which terminal colours
+satisfy $A$. It thus gives the whole order, the empty set,
+or a pure part. Among accessible points under a nonempty
+guard in a cone there is a least theory, using the root for
+the whole order. This proves the first schema.
+
+For the second, suppose $y$ forces $A$ and omits $R_0$,
+and $w$ forces $B$ and omits $S_0$, above a common point
+$x$. We find a point above $x$ omitting both conclusions
+and forcing $\eta=(\neg A\to B)\land(\neg B\to A)$.
+If $y,w$ are pure of the same colour, use the one with
+smaller theory. Both $A,B$ hold at all terminals of that
+colour, so $\eta$ holds. If both are mixed, both formulas
+hold at all terminals above $x$ and $x$ works.
+
+Suppose just $y$ is mixed, the other case being symmetric.
+Then $A$ holds at all terminals. If $w$ has a terminal
+theory, $y$ already sees that theory and thus omits $S_0$.
+It forces $\eta$ since it forces $A$. Otherwise $w$ is a
+negative pure omission of $u$. The formula $B$ holds at
+all negative terminals. Consequently $\neg B$ can only
+hold on the positive pure part, where $A$ holds. Use $x$.
+
+Finally suppose $y,w$ are pure of different colours, say
+$y$ negative and $w$ positive. If $y$ omits $u$, $A$ holds
+on the entire negative pure part and $B$ on the positive
+one. The two negations in $\eta$ can only occur on the
+opposite pure parts, so $x$ works. If $y$ forces $u$,
+use the mixed successor of $x$ given above. It sees both
+terminal theories so omits $R_0,S_0$, and now $A$ holds
+on its entire negative pure part. Again $\eta$ holds.
+This exhausts the possibilities and proves the second schema.
+\end{proof}
+
+The two schemata explain why the earlier counterexample
+cannot be repeated with a regular lower predicate. The
+general transfer of Medvedev validity under that additional
+condition remains undecided here.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{exchange} \emph{Exchanging five-vertex witnesses and a relative
+unary law}, \texttt{ml-exchanges.tex}.
+\bibitem{joint} \emph{A five-vertex test with arbitrary premises
+and the strict spectra of a minimal obstruction},
+\texttt{ml-joint-signs.tex}.
+\bibitem{alignment} \emph{Alignment in the free model and an
+exact five-vertex increase for a Medvedev translation},
+\texttt{ml-free-alignment.tex}.
+\bibitem{one} \emph{One excluded record and unbounded witnesses
+in the Medvedev uniqueness problem}, \texttt{ml-no-p-record.tex}.
+\end{thebibliography}
+\end{document}

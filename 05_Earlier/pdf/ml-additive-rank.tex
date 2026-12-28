@@ -1,0 +1,788 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hmargin=1.02in,vmargin=.94in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\KP}{\mathsf{KP}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\ee}{\varnothing}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rk}{\kappa}
+\newcommand{\vg}{\mathbf g}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\vz}{\mathbf z}
+\title{An additive rank from repeated products\\in the Medvedev uniqueness problem}
+\author{Research note}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $H$ be a structurally complete intermediate logic with
+the disjunction property. A descending sequence from Medvedev
+logic to $H$ gives a subadditive integer rank $j$ on prime
+theories. We compute its asymptotic value on products of
+separately marked copies. The rank is eventually affine in
+the number of copies. Its slope is an integer $\rk$ defined by
+a second sequence of logics, using two finite models for
+the outer validity test. It is additive on factors with
+disjoint terminal sets. For arbitrarily many factors the
+difference between the ordinary rank and the sum of their
+additive ranks is bounded by the largest individual additive
+rank, independently of the number of factors. The proof uses
+structural completeness to control teams with one vertex per
+colour. No existence claim for a proper candidate is made.
+\end{abstract}
+
+\section{The ranks and the result}
+
+Medvedev logic $\ML$ is validity on all finite simplices $M_V$,
+the nonempty subsets of a finite nonempty set $V$ ordered by
+reverse inclusion. The subsets are called teams. Fix $H$ as
+in the abstract. We use $\KP\subseteq H\subseteq\ML$ and the
+free-model facts recalled in \cite[Sections 1--2]{two} and
+\cite[Section 2]{binary}. In the prime-filter model $X$ of a
+free $H$-algebra on a finite alphabet, a point is its prime
+theory. Its terminal extensions are Boolean assignments.
+A finite partition of the assignments gives terminal colours.
+The support of a point is the set of colours above it.
+Write $g_D$ for the double negation of a Boolean description
+of the colours in $D$. It says that the support is included in
+$D$. Put $[D]F=g_D\to F$.
+
+When $D$ meets the support of $x$ there is a least extension
+$x[D]$ forcing $g_D$. The bracket reads $F$ there and is true
+on absence. Successive restrictions intersect the regions.
+For complementary regions one can advance the two restrictions
+independently and realize the resulting pair above the given
+point. These facts use Kreisel--Putnam and strong union.
+An $H$-theorem holds at every point of $X$, and conversely.
+For an intermediate extension $L$ of $H$, the prime theories
+containing $L$ on the alphabet form its free model. We use
+compactness of $X$ and of its closed cones. Formula upsets are
+clopen, and every clopen upset of $X$ is a formula upset.
+
+An observation uses ordinary letters $p_i$ and colour guards.
+In a coloured simplex the guards are evaluated by the colours
+of the retained vertices. We also use the model
+\[
+                         M_V\times\{0<1\}.
+\]
+Its order is the direct product order. At level zero the
+ordinary letters have any persistent valuation on $M_V$.
+At level one all ordinary letters are true. The guards have the
+same values at the two levels. We call this a two-level model.
+The second level allows all ordinary letters to become true
+without deleting a vertex.
+
+For $H\subseteq L\subseteq\ML$ define two operations on logics.
+\begin{itemize}
+\item $\OO(L)$ is generated over $H$ by $T(\mathbf U,\vg)$,
+where $U_i\in L$ and $T(\mathbf p,\vg)$ holds on every
+coloured simplex under every valuation.
+\item $\PP(L)$ uses the same construction, requiring $T$ to
+hold also on every two-level model.
+\end{itemize}
+All finite palettes and Boolean colourings by raw assignments
+are allowed. Equivalently one can use regular parameters
+$\neg\neg q_i$, with the colours given by assignments to
+the $q_i$. Missing colours are allowed. Substitution preserves
+the generating sets up to equivalence. For a deduction on
+a given alphabet any additional letters can first be sent
+to constants. Both operations are monotone and
+\[
+                  H\subseteq\PP(L)\subseteq\OO(L)\subseteq L .
+\]
+For the last inclusion replace the $U_i$ by truth in $L$.
+Validity in guards alone transfers to $H$ by the bounded
+projection of a cone to its nonempty subsupports.
+
+Let $J_1=K_1=\ML$ and put
+\[
+ J_{t+1}=\OO(J_t),\qquad K_{t+1}=\PP(K_t),\qquad
+ j(x)=\max\{t:x\not\supseteq J_t\},\quad
+ \rk(x)=\max\{t:x\not\supseteq K_t\}.
+\]
+An empty maximum is zero. In particular $\rk\le j$.
+Take $J_0=K_0$ to be all formulas. The first sequence is that
+of \cite{two}. Both ranks are finite by the deletion lemma
+below.
+
+The product $z=x_1*\cdots*x_h$ is the root theory of the
+product with deletion of the cones of the $x_i$ on a common
+alphabet. One can advance or discard entries independently,
+retaining at least one. On pure points keep the raw valuations.
+At a tuple retaining at least two entries make every raw
+letter false. This gives an $H$-model. Its Boolean restriction
+to a region is the product of the available restrictions.
+We use the product and finite rectangle arguments of
+\cite[Section 2]{packing}. Products may be grouped since the
+valuation agrees and projection to the prime theory maps
+cones onto cones. The latter fact also follows by compactness
+from finite lists of truths and omissions.
+
+\begin{theorem}\label{main}
+Write $N=\sum_i\rk(x_i)$ and $D=\max_i\rk(x_i)$. For arbitrary
+terminal sets
+\[
+                    \rk(z)\le N,\qquad j(z)\le N+D .           \tag{1}
+\]
+For pairwise disjoint terminal sets one has
+\[
+ \rk(z)=N,\qquad
+ N+\max_i\big(j(x_i)-\rk(x_i)\big)\le j(z)\le N+D .            \tag{2}
+\]
+Let $x^{[h]}$ be a product of $h$ copies of $x$ with pairwise
+distinct constant Boolean tags on the pure factors. Then
+\[
+ \rk(x)=\lim_{h\to\infty}\frac{j(x^{[h]})}{h},\qquad
+ 0\le \frac{j(x^{[h]})}{h}-\rk(x)\le\frac{\rk(x)}{h}.          \tag{3}
+\]
+In particular $K_t$ lies between $J_{2t-1}$ and $J_t$.
+\end{theorem}
+
+For $H=\ML$ the ranks are zero. The proof uses no separation
+hypothesis. Constant extra letters on a pure factor preserve
+all stage memberships by specialization to constants and
+retention of the old formulas.
+
+\section{Finite observations}
+
+A match for finite observations at a point gives the same
+truths and omissions at the root of a finite model. For a
+point containing $\OO(L)$, every finite list of observations
+on finitely many values from $L$ and any guards has a simplex
+match. For $\PP(L)$ one may use either a simplex or a two-level
+model. Indeed the implication from the conjunction of the
+truths to the disjunction of the omissions would otherwise
+give a failed generator. Any point witnessing failure on one
+of the test models can be made the root of such a model by
+restriction, including restriction to level one. The converse
+follows by testing the generators. In all such matches the
+ordinary values are regarded as individual letters.
+
+We use two facts from \cite[Sections 1--2]{common}. For any
+finite list of Medvedev theorems $U_i$, each point admits an
+extension of the same support forcing all $U_i$. Further, if
+one colour occurs at every extension where some $U_i$ fails,
+then every finite list of observations on those values and
+the guards has an ordinary simplex match. In using this
+second fact take fine enough colours to determine all guards.
+
+\begin{lemma}\label{delete}
+Let $L_t$ be either $J_t$ or $K_t$. At a failure of $L_t$,
+$t\ge1$, deleting any one present terminal assignment leaves
+a nonempty restriction failing $L_{t-1}$. Consequently for
+each assignment $i$ in a region $a$ and $A\in L_t$ there is
+$A_i\in L_{t-1}$ with
+\[
+                  [a\setminus\{i\}]A_i\to[a]A\in H .           \tag{4}
+\]
+\end{lemma}
+\begin{proof}
+A point with a single terminal assignment contains $\ML$.
+For instance, filtration for any finite observations gives
+a finite rooted order with a greatest element, which a
+simplex covers \cite[Section 3]{descent}. This gives the
+first step. For later steps apply the common colour fact to
+a failed generator, using individual assignments as colours.
+An extension omitting some input loses the given assignment,
+so the least restriction away from it also omits that input.
+For (4) apply this to $x[a]$ when $[a]A$ fails. If $i$ is
+absent, use $A$ itself. The omissions of the bracketed
+witnesses cover the compact set of failures of $[a]A$.
+Take the conjunction from a finite subcover.
+\end{proof}
+
+Call a team thin if it has one vertex of every colour that
+occurs in it. It need not contain all colours of the palette.
+
+\begin{lemma}\label{simultaneous}
+Let $S$ be a nonempty set of colours and $U\in\ML$. Set
+\[
+ e=\bigvee_{i\in S}g_{S\setminus\{i\}},\qquad
+ d_i=[S\setminus\{i\}]U,\qquad
+ d=\bigvee_{i\in S}d_i,\qquad f=\bigwedge_{i\in S}d_i .
+\]
+Then
+\[
+                \big(g_S\land(d\to(e\lor f))\big)
+                                  \to(e\lor d)\ \in H.           \tag{5}
+\]
+\end{lemma}
+\begin{proof}
+Otherwise structural completeness gives a substitution
+making the antecedent a theorem and leaving the consequent
+outside $H$. Work with the substituted formulas, keeping
+the notation. On the finite raw alphabet of the images the
+free root exists by disjunction. There the terminal colours
+are exactly $S$, and all $d_i$ fail. The new colours are the
+Boolean inverse images under the substitution.
+
+Order the colours arbitrarily. Replace them one at a time by
+individual terminal assignments of their colour. At each
+stage use the deletion product of the chosen singletons and
+one remaining factor, the cone of the free root restricted
+to all colours still unchosen. Omit that factor when none
+remain. Use the mixed zero valuation. At the step replacing
+$i$, the restriction away from $i$ does not change, by
+intersection of restrictions in the remaining factor.
+Thus $d_i$ is still false at the new root. All colours remain
+present. As the substituted antecedent holds in each of
+these $H$-models, $d\to(e\lor f)$ keeps every $d_j$ false.
+The final product is a simplex. The substituted $U$ holds
+there, a contradiction.
+\end{proof}
+
+For a word $w$ in the operations $\OO,\PP$ write $L_w=w(\ML)$,
+with the leftmost operation outermost and $L_{\ee}=\ML$
+for the empty word. For nonempty $w$ define
+\[
+                 (\OO v)'=v,\qquad (\PP v)'=\OO v .             \tag{6}
+\]
+
+\begin{lemma}\label{thin}
+Let $x$ contain $L_w$ for $w\ne\ee$ and let $v$ be the word
+with the outermost operation removed. In matching finite
+observations on $L_v$ and guards, one can require that at
+every thin team the values of any designated finite list
+of $L_v$-letters and guards agree with those at some
+$u\ge x$ containing $L_{w'}$.
+\end{lemma}
+\begin{proof}
+Use the full raw assignments as colours. We first show how
+to require the truth at all thin teams of any prescribed
+finite subset of $L_{w'}$, treated as additional $L_v$-letters.
+
+For $w=\OO v$ the match is ordinary. For a conjunction $U$ of
+the additional letters, require the observation
+\[
+            g_S\to\big((U\to e)\to e\big)
+\]
+for every nonempty $S$, with $e$ as in (5). These observations
+hold at $x$ by the same-support extension fact. A thin team
+of support $S$ has no proper subteam of that support.
+Consequently it forces $U$.
+
+For $w=\PP v$ we want members of $\OO(L_v)$. For each
+take finitely many ordinary generators sufficient to derive
+it over $H$. Include their inputs as $L_v$-letters, together
+with the implication from their conjunction of generators
+to the requested letter. This implication holds at $x$.
+For one generator $T$ use $U$ the conjunction of its inputs
+and include (5) for each $S$, as well as
+\[
+                  (g_S\land d_i)\to T \qquad(i\in S).
+\]
+The latter hold by the common colour fact, since $d_i$
+ensures that all input failures retain $i$ above a point
+of support included in $S$. At a thin team of support $S$,
+if all $d_i$ failed, $d\to(e\lor f)$ would hold. Every
+proper subteam loses a colour, and any move to the second
+level makes all $d_i$ true. This contradicts (5).
+Hence some $d_i$ holds and the generator holds. This also
+applies to an ordinary match or a team already at level one.
+
+Finally consider each possible truth pattern on the designated
+list. If no point of $\up x$ containing $L_{w'}$ realizes it,
+compactness gives a finite subset of $L_{w'}$ already excluding
+it there. Require this subset at thin teams as above and
+include the implication from that subset together with the
+positive entries of the pattern to the disjunction of its
+negative entries. It holds at $x$, so the pattern is excluded
+at every thin team of the match. There are only finitely many
+patterns.
+\end{proof}
+
+\section{A lower bound on disjoint regions}
+
+\begin{proposition}\label{mix}
+For either choice $L_t=J_t$ or $L_t=K_t$, disjoint regions
+$a,b$ and $n,m\ge0$, one has
+\[
+      A\in L_n,\quad B\in K_m
+            \quad\Longrightarrow\quad
+                 [a]A\lor[b]B\in L_{n+m}.                       \tag{7}
+\]
+\end{proposition}
+
+\begin{proof}
+Use induction on $n+m$. If either index is zero the claim
+follows from the other input, using $K_m\subseteq L_m$.
+We can enlarge one region to make them complementary,
+which strengthens the target. Empty regions are immediate.
+For $n,m\ge1$ use (4) for the assignments $i\in a$.
+
+We describe the first step $m=1$ to specify what happens
+on the second level. Use the freezing formula of
+\cite[Proposition 4]{two}. For placeholders $r,t_i,z_l$ set
+\[
+ \begin{aligned}
+ E&=g_a\lor g_b\lor[a]r,&
+ H_i&=[(a\setminus\{i\})\cup b]t_i,\\
+ Z&=E\lor H_{i_0},&
+ \Lambda&=\bigwedge_{i\in a}(Z\leftrightarrow(E\lor H_i))
+ \end{aligned}
+\]
+with fixed $i_0\in a$. The subscript $E$ means translating
+bottom to $E$, atoms to their disjunction with $E$, and
+preserving the three binary connectives. This gives ordinary
+semantics on the induced order of points omitting $E$, and
+truth elsewhere. The test
+\[
+                   \big(\Lambda\land(B_E(\vz)\to Z)\big)\to Z
+                                                                    \tag{8}
+\]
+is valid on both sorts of model. At a purported failure
+minimize the nonempty $a$-part still omitting $r$ on its
+own, keeping the $b$-part fixed. Shrink one colour $i$ at a
+time. The value $H_i$ does not change in this step, so $Z$
+remains false. The remaining order omitting $E$ is a simplex
+on the $b$-part. The entire second level, when present,
+forces $[a]r$ and is excluded. This contradicts $B\in\ML$.
+
+Substitute $r=A$, $t_i=[a\setminus\{i\}]A_i\lor[b]B$ and
+$z_l=[a]A\lor[b]u_l$ for the letters $u_l$ of $B$.
+These inputs belong to $L_n$ by induction or weakening.
+Intersection of restrictions and $\KP$ give $H_i=t_i$ in
+$H$. At every omission of $E$, equation (4) makes every
+$H_i$ agree with $[b]B$. Projection to the $b$-cone on that
+order is bounded by independent advance with the other part
+fixed. Thus $B_E\to Z$ and $\Lambda$ hold, and $Z$ is
+equivalent to the target. This proves the first step.
+
+Now let $m>1$. It suffices to consider
+$B=T(\mathbf V,\mathbf C)$ a generator of $K_m$, where
+$V_l\in K_{m-1}$ and the $C_j$ are regular bits. Indeed at
+a point containing $L_{n+m}$ where the target fails, the
+$b$-restriction must omit some such generator. We can include
+one unused input $\top$ so the input list is nonempty.
+
+Use ordinary placeholders $\theta,t_i,z_l$ and put
+\[
+ \begin{aligned}
+ E&=g_a\lor g_b,& D&=E\lor\bigwedge_l z_l,&
+ H_i&=[(a\setminus\{i\})\cup b]t_i,\\
+ \Delta&=\bigwedge_{i\in a}
+                    \big(\theta\leftrightarrow(D\lor H_i)\big).
+ \end{aligned}
+\]
+Take $\widehat T$ to be the relative translation with bottom
+$E$ and input readings $z_l,[b]C_j$. In the translation each
+reading is disjoined with $E$. We claim that
+\[
+             \big(\Delta\land(\widehat T\to\theta)\big)
+                                       \to\theta                 \tag{9}
+\]
+is valid on both sorts of model.
+
+At a purported failure, $D$ is false. Minimize the nonempty
+$a$-part keeping $D$ false at the mixed team and fixing
+the $b$-part. During the successive changes of colours
+$\theta$ stays false, since $H_i$ is independent of the
+vertices of colour $i$ and $D$ stays false. From the minimum
+consider all mixed successors. Those with unchanged $a$-part
+at the original level give arbitrary nonempty $b$-subteams
+with the inherited valuations of $\mathbf z$. Every proper
+reduction of the $a$-part still retaining it makes all $z_l$
+true, by minimality and persistence. A move to a second
+level does the same. The regular readings are just the
+$b$-colour tests throughout.
+
+If neither move is possible, this is a simplex on the
+$b$-part. Otherwise map the unchanged part at the original
+level to level zero of the two-level model on the $b$-part,
+and all the other mixed successors to level one, retaining
+the $b$-subteam. This is a bounded projection. At any level
+zero team one can make the extra move independently of
+shrinking the $b$-part. At level one the $b$-part can still
+be shrunk arbitrarily. In both cases validity of $T$ gives
+$\widehat T$, a contradiction.
+
+Use the following inputs in (9):
+\[
+ \theta=[a]A\lor[b]B,\qquad
+ t_i=[a\setminus\{i\}]A_i\lor[b]B,\qquad
+ z_l=[a]A\lor[b]V_l .
+\]
+They belong to $L_{n+m-1}$ by induction, using also
+$A\in L_{n-1}$. Thus (9) belongs to $L_{n+m}$. In $H$
+we have $H_i=t_i$. If $[a]A$ fails, (4) makes each $H_i$
+agree with $[b]B$. Moreover if all $V_l$ hold at the
+$b$-restriction, then $B$ holds there by validity in guards
+alone with all inputs true. This proves $\Delta$ in $H$.
+
+For clarity, at a mixed point with $[a]A$ false the value of
+$\widehat T$ agrees with $B$ on the $b$-restriction. To see
+this, use induction for all subformulas. As long as $[a]A$
+fails, the readings are the $b$-readings, and every advance
+on that side lifts keeping the $a$-part fixed. At a mixed
+successor where $[a]A$ holds, all ordinary readings are
+permanently true. The remaining theory depends only on
+the $b$-support, by projection onto its nonempty subsupports.
+It is realized above the original $b$-restriction by taking
+a further extension of the new $b$-restriction with the
+same support forcing all $V_l$. This uses $V_l\in\ML$.
+It accounts for all additional witnesses for an implication.
+Thus $\widehat T\to\theta$ holds in $H$. Formula (9) gives
+the target, completing the induction.
+\end{proof}
+
+\section{A bound independent of the number of factors}
+
+For a word $w$ let $|w|$ be its length and $p(w)$ the number
+of occurrences of $\PP$. Either operation can occur at
+any position. This freedom matters when several factors
+are replaced by thin teams simultaneously.
+
+\begin{proposition}\label{word}
+Suppose $x_i$ contains $L_{w_i}$ for $1\le i\le h$. Then
+\[
+ j(x_1*\cdots*x_h)
+                  \le\sum_i|w_i|+\max_i p(w_i).                 \tag{10}
+\]
+\end{proposition}
+\begin{proof}
+Write $N=\sum|w_i|$, $D=\max p(w_i)$. Induct on $N+D$,
+using fewer factors in case of ties. A factor with empty
+word contains $\ML$. It can be dropped for this upper bound
+by \cite[Lemma 6]{two}, which preserves each $J_t$ under
+a product with such a factor. A single empty word is
+immediate. Hence all words may be assumed nonempty.
+Write $w_i$ as an outer operation applied to $v_i$.
+
+To prove membership in $J_{N+D+1}$ take a proposed failed
+generator with ordinary inputs $F\in J_{N+D}$ and regular
+parameters. Each $F$ holds on every proper nonempty retained
+subproduct. Indeed deleting a coordinate drops $N$ by at
+least one, and the induction applies at the root of the
+remaining product. Consider now the tuples retaining all
+coordinates. For fixed entries in the other cones, the
+section of $F$ in coordinate $i$ is a formula of $L_{v_i}$
+on the full free model. It is a formula by the finite
+rectangle calculation. It belongs to $L_{v_i}$ because
+replacing $w_i$ by $v_i$ drops $N$ by one and does not
+increase $D$. With any point containing $L_{v_i}$ and the
+other entries fixed, induction proves $F$ at the product
+root.
+
+Here are details ensuring that all section tests can be
+used at once. On the product of the cones each $F$ is a
+finite meet of expressions
+\[
+                         P_1\lor\cdots\lor P_h ,                 \tag{11}
+\]
+where $P_i$ is read on the $i$th entry and belongs to
+$L_{v_i}$. For any false tuple $u$ take for $P_i$ the union
+of all $i$-sections, with other entries in their cones,
+which omit $u_i$. There are only finitely many distinct
+sections by the rectangle calculation. The union is
+nonempty as a list, since the section at the other entries
+of $u$ occurs. Formula (11) is false at $u$.
+Any tuple failing it can be reached from $u$ by changing
+one entry at a time, preserving failure of $F$. Indeed the
+current section omits the original, as yet unchanged,
+$i$th entry and so is included in $P_i$. Thus (11) follows
+from $F$. Taking the finitely many distinct clauses proves
+the assertion. A constantly true $F$ needs no clauses.
+
+Use all sides in (11) as letters in finite matches of the
+factors under Lemma~\ref{thin}. Include the individual guards
+for the regular parameters, which on any retained tuple are
+their conjunction over the retained entries. The matches can
+be required to preserve the proposed failure on the product,
+computing each $F$ by its clauses when all factors remain
+and by truth on proper subproducts. These prescriptions
+are persistent. To justify the finite requirement, use the
+implication depth of the proposed observation. At any fixed
+depth, the types in finitely many recorded letters and guards
+are finite in number. At depth zero they are given by the
+atomic values. At the next depth one also records the set
+of preceding types attained by successors. Equality of
+formula theories to the new depth forces equality of these
+sets by implications from lists of truths to disjunctions
+of omissions. Thus one can request finitely many formulas
+ensuring equality of the needed types. For products, matching
+successors one depth lower on each retained factor, with
+the same deletions, gives equality for the observation by
+induction. This works equally for two-level matches.
+
+Whenever one retained factor enters its second level,
+all $F$ are true. On a full tuple this follows because every
+clause (11) has a side in that factor. We show that from
+every tuple entirely on the original levels one can also
+reach simultaneous truth of all $F$ on the original levels,
+preserving every retained colour set. Shrink each team to
+one vertex per present colour. For a proper subproduct
+truth is automatic. For a full tuple Lemma~\ref{thin}
+supplies entries in the original cones with just these
+side values and with words $w_i'$ as in (6).
+If some outer operation was $\OO$, the sum of lengths drops
+and the maximum count cannot increase. Otherwise every
+outer operation was $\PP$, the lengths stay fixed and the
+maximum count drops by one. In both cases the induction
+bound is at most $N+D-1$. Thus all $F$ hold simultaneously
+at that tuple by the clause representation.
+
+Now discard the second levels of the matches. The truth of
+every subformula of the proposed observation at the original
+levels is unchanged. Indeed at a successor involving a
+second level, all ordinary inputs are permanently true,
+so its theory is determined by its terminal colours. Every
+nonempty subsupport is accessible there. The successor
+obtained by keeping its teams at the original levels and
+then thinning them as above has the same colours and all
+ordinary inputs permanently true. It realizes that same
+theory above the starting tuple in the smaller model.
+This supplies any implication witness lost by discarding
+second levels. The other direction uses the original-level
+successors and induction on the subformula.
+The remaining product is a simplex on the disjoint union
+of the vertex sets with the intended regular parameters.
+A failure contradicts the outer Medvedev theorem. This proves
+(10).
+\end{proof}
+
+\section{Repetition and consequences}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For $w_i=\PP^{\rk(x_i)}$ the hypothesis of (10) holds by
+definition. This gives the upper bound on $j$ in (1).
+For disjoint terminal sets choose a missed formula at the
+last failing $K$-stage of each factor, using bottom at
+index zero. Bracket each formula on its own support. The
+disjunction fails on the product and belongs to $K_N$
+by (7). When applying (7) repeatedly, rebracketing the
+previous disjunction on the union of its regions leaves
+it unchanged by $\KP$ and intersection of restrictions.
+This gives $\rk(z)\ge N$. Starting instead with a missed
+$J$-formula at one factor and then adding the other
+$K$-formulas gives the lower bound on $j$ in (2).
+
+For arbitrary terminal sets repeat the entire list of factors
+$q$ times. Give each list its own constant tag on every
+pure factor within the list. A tag may be coded by fresh
+Boolean letters. The product still has all mixed raw letters
+false. Restriction to a list recovers $z$ on the old
+alphabet. Bracket a missed $K_{\rk(z)}$-formula on each
+of the $q$ list regions and apply (7). Using (10) on all
+the individual factors gives
+\[
+                        q\rk(z)\le qN+D .
+\]
+Taking $q>D$ proves $\rk(z)\le N$ by integrality.
+This proves (1) and (2). Apply (2) to a list of copies
+of one factor to obtain (3).
+Finally $j(x)\le2\rk(x)$ follows by taking one factor in
+(1). Every point containing $K_t$ therefore contains
+$J_{2t-1}$. The free-model criterion proves
+$J_{2t-1}\subseteq K_t\subseteq J_t$.
+\end{proof}
+
+\begin{corollary}\label{linear}
+For every point $x$ there are integers $b$ and $h_0$ with
+\[
+ j(x)-\rk(x)\le b\le\rk(x),\qquad
+ j(x^{[h]})=h\rk(x)+b\qquad(h\ge h_0).
+\]
+In particular $\rk(x)$ is also the eventual first difference.
+\end{corollary}
+\begin{proof}
+The ranks do not depend on the choice of distinct tags.
+One bit for each copy is definable by the regular guard for
+that copy, since no mixed tuple has all its terminals in it.
+Conversely a bit true on several copies is their disjunction
+of individual bits, still false on mixed tuples. Use
+substitution closure in both directions.
+
+In the product of $h+1$ copies restrict to the first $h$
+and to the last. These restrictions have the two prescribed
+product theories up to tags and constant extra letters.
+Using (7) on a missed $J$-formula of the first and a missed
+$K$-formula of the last gives
+\[
+                  j(x^{[h+1]})\ge j(x^{[h]})+\rk(x).
+\]
+Thus the integers $j(x^{[h]})-h\rk(x)$ are nondecreasing
+and bounded above by $\rk(x)$ by (3). They are eventually
+constant. This argument gives no uniform starting index.
+\end{proof}
+
+\begin{corollary}\label{equal}
+The following assertions are equivalent for the given $H$.
+\begin{enumerate}
+\item $J_t=K_t$ for every $t$.
+\item $j$ is additive on products with disjoint terminal sets.
+\item $j(x^{[2]})=2j(x)$ for every point on every finite alphabet.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+The first implies the second by (2), and the second gives
+the third. For the converse one needs care with tags.
+Form a binary tree of products of the same point, introducing
+two fresh tag letters at each split, one true constantly
+on each entire child cone and the other false there. The
+hypothesis gives rank $2^q j(x)$ at height $q$.
+On the product of all $2^q$ original factors, use the
+corresponding constant path tags on pure factors and zero
+mixed values. Each tree tag can be read as the double
+negation of the bit indicating its child subtree, using
+one distinct bit per edge. This is true exactly when all
+retained leaves lie in that subtree. On a mixed tuple
+diverging above the subtree it is false. If tags at one
+height are reused across the disjoint subtrees, use the
+disjunction of these double negations for the corresponding
+edges. This realizes the tree valuation by substitution
+on the flat product. The old raw valuations agree.
+The flat product therefore has $j$ at least $2^q j(x)$ by
+substitution closure. By (1) it has $j$ at most
+$(2^q+1)\rk(x)$. Letting $q$ grow gives $j(x)=\rk(x)$.
+Equality of the stages follows by the free-model criterion.
+\end{proof}
+
+\section{Consequences for formulas and admissibility}
+
+Use the minimum rank over omissions for the rank of a formula,
+with minimum $\infty$ for an empty set. Thus
+$\rk(A)\ge t$ exactly when $A\in K_t$, and similarly for $j$.
+Take new tag bits disjoint from the letters of formulas
+$A_1,\ldots,A_h$, and let $a_i$ be disjoint nonempty regions
+of their tag assignments. Put
+\[
+                       F=\bigvee_{i=1}^h [a_i]A_i .
+\]
+For finite $k_i=\rk(A_i)$ and $N=\sum_i k_i$ we have
+\[
+ \rk(F)=N,\qquad
+ N+\max_i(j(A_i)-k_i)\le j(F)\le N+\max_i k_i .                 \tag{12}
+\]
+The lower bounds follow from (7). For the upper bounds take
+for each $A_i$ a point attaining its minimum $\rk$, assigning
+any unused letters constants. Give it constant tags in $a_i$.
+The product omits $F$ and satisfies (1). If any $A_i$ is in
+$H$, so is $F$. In particular taking every $A_i=A$ gives
+a formula version of (3). The differences $j(F)-h\rk(A)$
+in this case are again eventually constant. Indeed take
+the regions to partition the palette. A change of such a
+partition preserves formula ranks by Boolean substitution in
+both directions. Grouping the first $h$ regions against the
+last one and applying (7) gives the same monotonicity as
+in Corollary~\ref{linear}. For a partial partition the ranks
+are unchanged, since enlarging one region strengthens $F$,
+and the partial expression specializes to the partition
+expression by a Boolean substitution on the fresh tags.
+
+\begin{corollary}\label{rules}
+Suppose $H\subsetneq\ML$. For the same binary Medvedev
+premise $Q_A$, fixed binary Medvedev conclusion $Z_*$ and
+substitution $\sigma_A$ as in \cite[Sections 2--4]{cost},
+\[
+ \begin{aligned}
+     Q_A/Z_*\text{ is admissible in }K_t
+         &\iff t\le \rk(A)+1,\\
+           \sigma_A Q_A\in H,\qquad
+                 \rk(\sigma_A Z_*)&=\rk(A)+1.
+ \end{aligned}                                                   \tag{13}
+\]
+For $A\notin H$ the rule is underivable at all $t\ge2$.
+\end{corollary}
+\begin{proof}
+Recall the two properties of the encoding, also summarized
+in \cite[Section 6]{two}. If $\rho Q_A\in K_t$ and a prime
+$K_t$-theory omits $\rho Z_*$, its restrictions to
+$\rho(\neg q)$ and $\rho(\neg\neg q)$ omit respectively an
+instance of $A$ and an instance of a fixed Medvedev theorem.
+Indeed the argument takes a maximal omission on the second
+side and reads $A$ on the first side at this fixed second
+entry. It uses substitution closure, $\KP$ and strong union,
+and so applies to $K_t$. By (7) the two omissions preclude
+membership of $K_{\rk(A)+1}$ when the rank is finite.
+For infinite rank the first omission is impossible. This
+gives the forward bound on admissibility and the lower bound
+on the rank of the substituted conclusion.
+
+For the reverse bound the substitution of \cite{cost}
+proves the premise in $H$. Starting with any point omitting
+$A$ it refutes the substituted conclusion on a product of
+three factors. The first two are the original cone and
+a two-assignment witness to a missing Medvedev theorem,
+each prefixed by one least point. The third is a valued
+finite simplex. The tags and unused inputs on the first
+two old cones are constants. All mixed raw values are false.
+
+Prefixing in this way does not increase $\rk$. At stage one
+use ordinary simplex matching. At $K_t$ for $t>1$ the old
+values of the $K_{t-1}$-inputs are still given by formulas
+of that stage, since new letters are constant there.
+Match the subformulas on the old cone and duplicate one
+vertex of the matching simplex. Send the enlarged full team
+at level zero to the new least point, using its prescribed
+ordinary input values there. On proper teams use the old
+values at the team obtained by identifying the duplicates.
+Every old team is available from the new root. If a second
+level is present, project all of it by the same identification
+to the old second level. This covers the prefixed match
+boundedly and preserves support. The new ordinary values are
+persistent since they hold at the old root whenever true at
+the new point. Implication at the new point checks just that
+point and the old cone, so the subformula matches suffice.
+Thus every generator holds after prefixing.
+
+Choose a point minimizing $\rk$ among omissions of $A$.
+By Lemma~\ref{delete} the second factor has rank at most one,
+and the third has rank zero. By (1) the product has rank
+at most $\rk(A)+1$. This proves (13). Finally the rule
+implication fails in $H$ for $A\notin H$ by the very same
+substitution. On two letters $K_t$ agrees with $H$ for
+$t\ge2$ since $K_t\subseteq J_t$ and the latter already
+agrees there \cite[Section 6]{two}.
+\end{proof}
+
+\paragraph{Examples and scope.}
+Let $c$ be the greatest number of disjoint bad restrictions,
+a bad restriction being one missing an $\ML$-theorem.
+Then $c\le\rk\le j$ by (7). All three coincide on points
+with $c=j$. More generally in the simultaneous construction
+of \cite[Proposition 5]{two}, $\rk=j$ on every face.
+Indeed its level-one test is an ordinary Medvedev theorem,
+and every subsequent use of the freezing formula (8) is
+valid on both kinds of model, with inputs from the preceding
+$K$-stage by the same induction. Thus under strict inclusion
+$\rk$ too can be arbitrarily large at capacity one.
+No strict inequality between $\rk$ and $j$ is asserted.
+Even their equality would require a further argument to imply
+$H=\ML$. The rank computation does not prove that all ranks
+are zero.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\setlength{\itemsep}{1pt}
+\bibitem{two}
+\emph{Two ranks for the same binary rule in the Medvedev
+uniqueness problem}, \texttt{ml-two-ranks.tex}.
+\bibitem{binary}
+\emph{Detecting proper extensions by admissible rules with
+a fixed two-letter conclusion}, \texttt{ml-binary-extension.tex}.
+\bibitem{packing}
+\emph{Structural incompleteness at every finite stage of a
+descending sequence of logics}, \texttt{ml-packing-stages.tex}.
+\bibitem{common}
+\emph{A common terminal colour and finite simplex realization},
+\texttt{ml-common-colour.tex}.
+\bibitem{descent}
+\emph{Decreasing intermediate logics with the same extensions
+having the disjunction property}, \texttt{ml-descent.tex}.
+\bibitem{cost}
+\emph{A rule between two binary Medvedev theorems and
+the cost of a counterexample by substitution},
+\texttt{ml-binary-cost.tex}.
+\end{thebibliography}
+\end{document}

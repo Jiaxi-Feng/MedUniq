@@ -1,0 +1,642 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={Finite multiplication tables for successive elimination rounds},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}Multiplication tables}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 27 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Req}{\mathcal J}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\Ter}{\operatorname{Ter}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\nil}{\mathord{\partial}}
+\newcommand{\rr}{\mathbin{\upharpoonright}}
+\newcommand{\st}{\mathbin{\ast}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\rightI}{\mathcal R_I}
+\newcommand{\finit}{\mathcal W}
+\newcommand{\extcl}{\mathcal E_I}
+\newcommand{\univI}{T_I}
+\newcommand{\fml}{\mathcal L}
+\newcommand{\al}{\Sigma}
+\newcommand{\mo}{m_i}
+\newcommand{\kw}{k}
+\newcommand{\oi}{\overline i}
+\newcommand{\RI}{\mathcal R_i}
+\newcommand{\vis}{\mathcal V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cw}{\operatorname{cw}}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\RG}{\mathcal R_G}
+\newcommand{\EG}{\mathcal E_G}
+\newcommand{\TG}{T_G}
+\newcommand{\mg}{m_G}
+\newcommand{\cls}{\mathcal C}
+\newcommand{\fs}{\mathcal S}
+\newcommand{\paral}{\mathrel{\Vert}}
+\newcommand{\ade}{\mathord{+}}
+\newcommand{\terset}{D}
+\newcommand{\full}{K}
+\newcommand{\tc}{\mu}
+\newcommand{\ineq}{\mathrel{\not\le}}
+\newcommand{\ep}{\mathcal E}
+\newcommand{\proj}{\rho}
+\newcommand{\rk}{\lambda}
+\newcommand{\rrf}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\amin}{a_*}
+\newcommand{\bmin}{b_*}
+\newcommand{\ma}{\mathcal M}
+\newcommand{\ca}{\mathcal A}
+\newcommand{\cb}{\mathcal B}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\Min}{\operatorname{Min}}
+\newcommand{\bx}{\mathsf X}
+\newcommand{\by}{\mathsf Y}
+\newcommand{\bp}{\mathsf P}
+\newcommand{\bq}{\mathsf Q}
+\newcommand{\bn}{\mathsf N}
+\newcommand{\bb}{\mathsf B}
+\newcommand{\nr}[1]{\neg_{#1}}
+\newcommand{\HG}{H_0}
+\newcommand{\pro}{\mathbin{\odot}}
+\newcommand{\ii}{\mathsf I}
+\newcommand{\jj}{\mathsf J}
+\newcommand{\mone}{m}
+\newcommand{\fail}{\not\Vdash}
+\newcommand{\fla}{\mathsf T}
+\newcommand{\Sb}{\mathcal S}
+\newcommand{\pen}{\mathcal P}
+\newcommand{\htest}{\mathsf H}
+\newcommand{\br}[1]{[#1]}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ax}{\mathsf A}
+\newcommand{\tp}{\mathrm{tp}}
+\newcommand{\NW}{\mathsf W}
+\newcommand{\halt}{\mathbf 0'}
+\newcommand{\data}{\mathsf D}
+\newcommand{\slot}{\mathsf S}
+\newcommand{\aux}{\mathsf L}
+\newcommand{\HH}{\mathsf{H}}
+\newcommand{\VV}{\mathsf{V}}
+\newcommand{\TT}{\mathsf{T}}
+\newcommand{\FR}{\mathsf{F}}
+\newcommand{\CPC}{\mathsf{CPC}}
+\newcommand{\FP}{\mathsf{A}^{\flat}}
+\newcommand{\leg}{\mathsf{Leg}}
+\newcommand{\gen}{\mathcal{W}}
+\newcommand{\dd}{\delta}
+\newcommand{\cst}{\operatorname{cost}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\KP}{\mathsf{KP}}
+\newcommand{\om}{\mathrel{\not\Vdash}}
+\newcommand{\ham}{\mathbin{\#}}
+\newcommand{\gd}{G}
+\newcommand{\SU}{\mathsf{SU}}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\Km}{K}
+\newcommand{\Rol}{\mathcal R}
+\newcommand{\Ax}{\mathcal D}
+\newcommand{\CI}{\mathcal C}
+\newcommand{\Fm}{\mathrm{Fm}}
+\newcommand{\ups}{\operatorname{Up}}
+\newcommand{\Cl}{\operatorname{cl}}
+\newcommand{\Om}{\Omega}
+\newcommand{\Good}{\mathcal G}
+\newcommand{\tabm}{\mathcal M}
+\newcommand{\bad}{\mathcal B}
+\newcommand{\topf}{\mathsf e}
+\newcommand{\lab}{\lambda}
+\newcommand{\rquest}{\mathcal J}
+\newcommand{\ctx}{\mathrm{ev}}
+\newcommand{\Sx}{X^\partial}
+\newcommand{\gx}{g^\partial}
+\newcommand{\Diag}{\mathrm{Diag}}
+\newcommand{\Fr}{\mathrm{Fr}}
+\newcommand{\suppc}{\mathrm{supp}}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 27 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries Finite multiplication tables for successive elimination rounds\par}
+\vspace{5pt}
+{\large\color{slate}A local lifting condition and a repeated obstruction at incomparable entries\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+From a missing Medvedev theorem at a sufficiently late finite
+stage we obtain a finite ordered commutative monoid. Each
+entry records a label in every multiplicative context. The
+entries admitting a simplex realization form a submonoid.
+A maximal entry outside this submonoid must have two strictly
+larger incomparable realizable entries whose product fails
+to dominate it. We can take a finite system above this
+bad entry into the next survival step. Its root is its only
+unrealizable label, and its root has strictly advanced in
+the old labelling. The construction can be repeated any
+prescribed finite number of times starting from $K_\omega$.
+The orders in which the advances are made can change.
+
+\section{Finite systems and their local test}
+
+An increasing labelling $g:Y\to P$ takes values in a finite
+poset. For each $p\in P$ fix a list $\rquest(p)$ of downsets
+$J$ containing $p$. A \emph{request} at $p$ asks, at each
+occurrence of $p$, for an extension labelled by some
+$q>p$ in $J$. A realization satisfies every request at every
+point. In spaces of prime theories all labellings are required
+to have clopen fibres. We use the request formalism of
+\cite{requests,cover}. A simplex $M_V$ has the nonempty
+subsets of a nonempty finite set $V$ as worlds, ordered
+towards smaller subsets. A simplex solution at $p$ is a
+realization on some $M_V$ with label $p$ at the whole team.
+
+\begin{lemma}\label{weak}
+On a finite order, a request at $p$ is satisfied at all
+occurrences if and only if each occurrence has a
+\emph{strictly later point} whose label lies in $J$,
+possibly still with label $p$. On a simplex it is enough,
+and necessary, to be able to delete one vertex while keeping
+the label in $J$ and the team nonempty.
+\end{lemma}
+\begin{proof}
+Repeat the move as long as the label does not change.
+Finiteness precludes infinite strict advances. In the other
+direction a witness on a proper subteam gives a one-vertex
+deletion towards that subteam by downward closure.
+\end{proof}
+
+For a given increasing labelling $h:X\to S$ onto a finite
+poset, take \emph{all} requests valid on $h$. Thus at $s$
+include $J$ if every $x$ labelled $s$ has an extension
+labelled strictly above $s$ in $J$. Write $D(h)$ for this
+finite system. We will also restrict to an upper cone of
+$S$, intersecting all relevant requests with that cone.
+
+\begin{lemma}\label{cert}
+Suppose that above any point of $X$ there is a maximal
+point of its own fibre. An increasing labelling of a finite order
+ $l:Y\to S$ realizes $D(h)$
+if and only if for each $u\in Y$ there exists $x\in X$ with
+$h(x)=l(u)$ such that
+\begin{equation}\label{weakness}
+  y>x \quad\Longrightarrow\quad
+          \exists v>u\quad l(v)\le h(y).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For sufficiency apply \eqref{weakness} to a witness at $x$,
+then use Lemma~\ref{weak}. Conversely, if a strict successor
+of $u$ has label $l(u)$, any representative works. Otherwise
+let $J$ be the complement of the upward closure of the labels
+of all strict successors of $u$. This is a downset containing
+$l(u)$, and it cannot be a request at that label. Hence some
+representative $x$ has no extension with strictly larger
+label in $J$. One needs here a representative with no
+\emph{point} above it still having the same label. Use the
+hypothesis to take a maximal representative above $x$ instead. Then \eqref{weakness} follows directly.
+\end{proof}
+
+The maximal representative property holds for a compact space
+with closed order and clopen fibres by the chain upper bound
+argument.
+
+\section{Taking all multiplicative contexts}
+
+Let $X$ be a compact zero-dimensional ordered space with
+closed order and least point $o$. Adjoin an isolated greatest
+element $\nil$ for deletion, giving $\Sx$. Suppose that
+$\Sx$ has a continuous associative commutative increasing
+operation $\st$ with identity $\nil$, satisfying
+\begin{equation}\label{backm}
+      x\st y\le x,y,\qquad
+      \up(x\st y)=\{x'\st y': x'\ge x,\ y'\ge y\}.
+\end{equation}
+Extend $g:X\to P$ by $g(\nil)=\nil$ in the enlarged target,
+where $\nil$ is new and greatest. Form the finite table
+\begin{equation}\label{profile}
+          m(x)(v)=g(x\st v)\quad(v\in\Sx),\qquad
+          S=m[\Sx],\qquad \ctx(b)=b(\nil).
+\end{equation}
+The order on $S$ is pointwise. Write $1=m(\nil)$,
+$0=m(o)$ and $S_*=S\setminus\{1\}$. These symbols denote
+the top and bottom of the table. In particular $1$ is not
+a world. Equality of rows is a congruence. Indeed the row for
+$x\st z$ is read from that for $x$ by evaluating at $z\st v$.
+The same argument applies to inequalities. Compactness gives
+a finite clopen rectangle partition of the product on which
+the labels are constant, so $m$ has finite range and clopen
+fibres \cite{idem}. The induced multiplication on $S$ is
+increasing, with $bc\le b,c$. The least element $0$ is
+absorbing. The original least label $r=g(o)$ occurs as
+$\ctx(b)$ only for $b=0$, since every entry of a row is at
+most its value at $\nil$.
+
+Write $D_m$ for $D(m|_X)$ on $S_*$. Define
+\[
+  \Good=\{1\}\cup
+  \{b\in S_*:D_m\text{ has a simplex solution at }b\}.
+\]
+If $g$ realizes a given system, any simplex solution at $b$
+for $D_m$ gives a simplex realization of that system at
+$\ctx(b)$. In fact, for each request $J$ at $\ctx(b)$, its
+inverse image under $\ctx$ is a valid request at $b$. A strict
+increase of rows alone need not change the output. At every
+occurrence use Lemma~\ref{cert} for its row, and choose an
+original witness at the representative. This gives a proper
+subteam still in the inverse image of $J$. Repeat when the
+output is unchanged, as in Lemma~\ref{weak}, using the
+request at the new row.
+
+\begin{proposition}\label{monoid}
+The set $\Good$ is a submonoid. If $x\in X$ has a
+continuous bounded cover of its cone by a finite simplex,
+then $m(x)\in\Good$.
+\end{proposition}
+\begin{proof}
+Take disjoint simplices on $V,W$ giving solutions for two
+actual rows $b,c$. On $V\cup W$, label each team by the
+product of its two labels, reading a missing part as $1$.
+At a team choose representatives $u,v$ for its two labels by
+Lemma~\ref{cert}, using $\nil$ for a missing part. For any
+$z>u\st v$ write $z=u'\st v'$ by \eqref{backm}. At least
+one coordinate strictly advances. If that advance is to
+$\nil$, delete that whole part. Otherwise use
+\eqref{weakness} there. Keep any unchanged part. This
+provides a nonempty proper subteam with label at most $m(z)$
+for $z\in X$. It proves \eqref{weakness} for the combined
+labelling, as required. For the last assertion compose the
+cover with $m$. Every required witness lifts in the given
+cone by boundedness.
+\end{proof}
+
+\begin{theorem}\label{cross}
+Suppose $0\notin\Good$. For \emph{every} maximal element
+$a$ of $S\setminus\Good$ there exist incomparable $b,c\in\Good$
+such that
+\begin{equation}\label{defect}
+           a<b,\qquad a<c,\qquad a\not\le bc .
+\end{equation}
+There are at least two covers of $a$ in $S$, and \emph{every}
+two distinct covers of $a$ satisfy \eqref{defect}.
+In particular $a^2<a$, $a>0$ and $\ctx(a)>r$. The restricted
+system $(D_m)|_{\up a\cap S_*}$ has exactly one label at
+which no simplex solution exists, namely its root $a$.
+It is realized on a principal cone of $X$ rooted at an
+occurrence of $a$.
+\end{theorem}
+\begin{proof}
+Choose $x$ maximal with $m(x)=a$. Every $y>x$ in $X$ has
+a strictly higher row, necessarily in $\Good$. The point
+$x$ is not terminal, by Proposition~\ref{monoid}. Let $B$
+be the antichain of minimal rows of the strict successors of
+$x$ in $X$. 
+There is no $h\in\Good$ with $a\le h\le d$ for all $d\in B$.
+Otherwise take a simplex solution at $h$ and duplicate one
+vertex. Read the old labels by projection on all proper teams
+and put $a$ on the new whole team. This is increasing.
+The old local tests still hold on proper teams, because a
+proper subteam of their projection lifts to a proper subteam.
+At the new whole team use $x$ as representative. Every strict
+successor of $x$ has row at least $h$, which occurs after
+deleting the duplicate. Lemma~\ref{cert} gives a contradiction.
+
+Choose an inclusion-minimal $B'\subseteq B$ with no such
+common lower bound in $\Good\cap\up a$. It has at least two
+members. For each $d\in B'$ let $b_d\in\Good\cap\up a$ be a
+common lower bound of $B'\setminus\{d\}$. Any two different
+indices give rows with no common lower bound in
+$\Good\cap\up a$, since such a bound would work on all of
+$B'$. They are therefore incomparable and their product,
+which is good, cannot be above $a$. This proves
+\eqref{defect}, in fact for every such pair. Monotonicity
+gives $a^2\le bc$, hence $a^2<a$. As $0$ is idempotent this
+gives $a>0$, and the uniqueness of the row with least output
+gives $\ctx(a)>r$.
+
+A unique cover would give a good lower bound of $B$.
+Any two distinct covers have only $a$ as a common lower
+bound in $\up a$. Their product is good, so it cannot be
+such a lower bound.
+
+For the last assertions restrict the original labelling $m$
+to $\up x$. Every requested witness is still available.
+Restriction to the label cone does not affect solutions at
+labels in the cone, by monotonicity. All strict successors
+of $a$ in the table are good by maximality.
+\end{proof}
+
+\begin{corollary}\label{test}
+If for every $a\in S_*$ and all distinct covers $b,c$ of $a$ one
+has $a\le bc$, the original system has a simplex solution at
+$r$. It suffices to check $a$ with $a^2<a$.
+\end{corollary}
+
+In fact the proof of Theorem~\ref{cross} needs only that $a$
+be maximal outside $\Good$. Thus the test in the corollary
+ensures all rows are good. It applies in particular if the
+table is idempotent. The test uses just the finite
+multiplication and order, without deciding membership in
+$\Good$.
+
+\section{Returning to a free space}
+
+Recall the derivative on logics of \cite{game,first}. The
+space $K_0$ consists of intermediate logics with disjunction
+property contained in Medvedev logic $\ML$, the logic of all
+finite simplices. Write $[B]$ for membership of $B$. With
+closure taken in the topology of finite signed membership
+tests, the stages are
+\[
+ K_{i+1}=\bigcap_{A,B}\overline{K_i\cap
+     \left([A\to B]\cup\bigcup_\sigma
+                   ([\sigma A]\setminus[\sigma B])\right)},
+ \qquad K_\omega=\bigcap_{i<\omega} K_i .
+\]
+If $L\in K_{i+1}$ omits $A\to B$, any finite list of
+membership and omission facts in $L$ is preserved by some
+$M\in K_i$ having a substitution with $\sigma A\in M$ and
+$\sigma B\notin M$. Include the omission of $A\to B$ itself.
+
+For $L\in K_3$ take $X$ the prime filters of its free Heyting
+algebra on finitely many letters. Disjunction makes its theorem
+filter the least point. The order is inclusion, with the compact
+zero-dimensional topology of membership and omission. Clopen
+upsets are formula values, also by restriction on a principal
+cone. This follows by separating each member from each
+nonmember by a formula and using compactness twice.
+
+\begin{lemma}\label{source}
+This $X$ has the operation in \eqref{backm}. If $g$ records
+truth of a list of formulas on $n$ letters of implication depth
+at most $d$, the size of $S_*$ is at most $t_d$, where
+\[
+             t_0=2^n,\qquad t_{i+1}=2^{n+t_i}.
+\]
+\end{lemma}
+\begin{proof}
+Here we use the product construction of
+\cite{idem,cover}. We recall its hypotheses to indicate
+the stage cost. All logics of $K_3$ contain Kreisel--Putnam
+and strong union by \cite[Theorems 5 and 7]{first}.
+For complementary guards $I=\neg t$, $C=\neg\neg t$, a
+point has least restrictions to the two guards when they
+exist. Adjoining a guard to the filter gives a prime filter
+by Kreisel--Putnam. Record an absent side by $\nil$.
+
+The two restrictions can be advanced independently,
+including deletion of a side, provided some side remains.
+For clarity let $x$ be the starting point with both sides
+present, and prescribe larger prime filters $y,z$ on the
+two sides. Generate a filter from $x$ and all $I\to A$
+for $A\in y$ and $C\to B$ for $B\in z$. Require it to omit
+all elements outside $y$ or outside $z$. A finite conflict
+would give
+\[
+       ((I\to A)\land(C\to B))\to(R\lor Q)\in x,
+           \quad A\in y,\ B\in z,\ R\notin y,\ Q\notin z .
+\]
+Strengthen the antecedent by using
+$U=I\land A$, $V=C\land B$ in
+$((\neg U\to V)\land(\neg V\to U))$.
+This implies the displayed antecedent since $I$ excludes $V$
+and $C$ excludes $U$. Strong union now gives $U\to R$ or
+$V\to Q$ in $x$, impossible at $y$ or $z$. Prime separation
+supplies the desired extension. Deletion uses the prescribed
+point on the retained side directly.
+
+Use a larger free alphabet with fresh $t$ and then forget
+the tag on each side. Forgetting is bounded by the truth
+lemma and compactness, and it is onto on each chosen side
+by assigning the tag a constant. Thus the product of the
+two free spaces allowing deletion is a bounded image
+of a free space. The same holds for its principal cones by
+lifting their roots. Read each old letter conjunctively over
+the present factors. These values pull back to the formulas
+$(I\to p)\land(C\to p)$. Send a pair to its resulting theory.
+The map sends each cone onto its image cone, since if an
+extension were missing it could be separated from the compact
+image by finitely many true and false formulas. The implication
+forbidding that pattern would hold at the pair but fail at the
+extension. This gives \eqref{backm}. The construction iterates
+on products, giving commutativity and associativity by regrouping
+and boundedness.
+
+A depth-zero type records the atomic valuation. At the next
+step keep the atomic valuation and the set of preceding types
+of all successors. This gives the displayed bound. A product
+type is determined by the corresponding factor types by
+induction, since successors advance or delete factors
+independently. The type fibres are clopen, as occurrence
+of a preceding type is tested by failure of the implication
+excluding that type. This also proves continuity of the
+product and the bound on the number of profiles.
+\end{proof}
+
+\begin{lemma}\label{change}
+If $L\in K_{j+1}$ and a finite system with least label $a$
+is realized at $a$ on a cone of its finite free space,
+there is $M\in K_j$ with a realization at $a$ on a
+\emph{whole} finite-alphabet free space. We may retain
+arbitrary finitely many signs of $L$.
+\end{lemma}
+\begin{proof}
+Name each principal upset of labels by a letter $p_b$ and
+let $e_b=\bigvee_{c>b}p_c$. Forbid all truth patterns of
+the names not given by a label, using an implication from
+the conjunction of the positive names to the disjunction
+of the negative ones. For the request $J$ at $b$ impose
+\[
+      \left(p_b\land\bigwedge_{c>b,\ c\in J}
+                      (p_c\to e_c)\right)\to e_b.
+\]
+These clauses together form $\Delta$. The name pattern
+determines a unique label, increasing under extension.
+At a point labelled $b$, a missing $p_c\to e_c$ means
+that a point labelled exactly $c$ is accessible. Thus the
+clauses encode precisely the requests.
+The original clopen labelling refutes $\Delta\to e_a$ in
+the cone. Extend its name values to the free space, so this
+formula is missing in $L$. One survival step gives a proof
+of the substituted $\Delta$ in $M$ together with omission
+of the substituted $e_a$. Take all the finitely many letters
+used by those images. At the theorem filter the root label
+is $a$ and the clauses hold everywhere. Unused labels may
+be dropped or left in the specified finite system.
+\end{proof}
+
+\section{Iterating the construction}
+
+\begin{theorem}\label{tower}
+Let $F\in\ML\setminus L$ and $L\in K_{3+n}$ for $n\ge0$.
+Starting with the subformula records of $F$ in $L$, one
+can form $n+1$ successive tables $S_0,\ldots,S_n$ as in
+\eqref{profile}, for which the following hold.
+\begin{enumerate}[label=(\roman*)]
+\item The least row in every table is not in $\Good_i$.
+A maximal row $a_i$ outside $\Good_i$ satisfies
+Theorem~\ref{cross}. The first table has the bound of
+Lemma~\ref{source} for $F$.
+\item For $i<n$ the next labelling takes its values in
+$\up a_i\cap (S_i)_*$, starts at $a_i$ and realizes the
+restricted system from Theorem~\ref{cross}. In particular
+\[
+               \ctx_{i+1}(a_{i+1})>a_i,\qquad
+               \ctx_{i+1}(a_{i+1})\in\Good_i.
+\]
+One may use logics in $K_{3+n-i}$ at step $i$, preserving
+any finite earlier commitments including the omission of
+$F$.
+\item At each step, the diagram implication of
+Lemma~\ref{change} for the restricted system belongs to
+$\ML$ and is omitted by the current logic.
+\end{enumerate}
+Consequently a second element of $K_\omega$ supplies
+such sequences of every prescribed finite length, with
+the same initial labelling and initial table.
+\end{theorem}
+\begin{proof}
+Label the free points of $L$ by the truth bits of all
+subformulas of $F$, ordered by inclusion. For each
+$A\to B$ absent at a label where $A$ is also absent,
+request the downset on which \emph{both} $A\to B$ and
+$B$ are absent. An actual witness forces $A$ and omits
+$B$, so its label is strictly larger and in this downset.
+In any finite realization these requests give all the
+required witnesses. In fact keep seeking a strict increase
+as long as $A$ is absent. Eventually $A$ holds while $B$
+is still absent. Present implications persist and every
+record obeys modus ponens. The usual induction on subformulas
+now reads every bit correctly, using also the lattice truth
+tables at each label.
+
+A simplex solution at the initial root would refute $F$,
+so $0\notin\Good_0$ by the projection after \eqref{profile}.
+Apply Theorem~\ref{cross}. Its restricted system has a
+realization in a cone but no simplex solution at its least
+label. The diagram implication is therefore absent from
+the current logic and valid on every simplex. If another
+step is wanted, apply Lemma~\ref{change} and form the next
+table. Its least row is again bad by projection, giving the
+induction. The strict inequality in (ii) follows from
+$a_{i+1}>0$ and the uniqueness of the least output. The
+membership in $\Good_i$ follows from maximality of $a_i$.
+\end{proof}
+
+\section{What can be seen in the first table}
+
+The rows of $S_i$ may be evaluated on $S_i$ itself. In
+\eqref{profile} equal context rows give equal outputs by
+commutativity. Thus $a(v)=\ctx_i(av)$ for $a,v\in S_i$.
+For each $a_i$ define a table with labels in the original
+poset $P$ by successive evaluations
+\[
+ T_i(v_0,\ldots,v_i)
+       =(\cdots(a_i(v_i))(v_{i-1})\cdots)(v_0).
+\]
+Write $T_{-1}=r$ for the original least label. The variables
+$v_j$ range over $S_j$ including the formal identity.
+Only actual rows are returned in intermediate steps.
+
+\begin{proposition}\label{arrays}
+These arrays are increasing in every argument. Setting $v_j=0$
+reduces $T_i$ to $T_{j-1}$ independently of all arguments
+after $j$. For each $i$ and any two distinct covers $b,c$ of
+$a_i$, there are $v_i$ and a tuple $\mathbf v$ of earlier
+arguments such that
+\[
+ \begin{aligned}
+ T_i(\mathbf v,v_i)&\not\le
+            (\cdots(\ctx_i(bcv_i))(v_{i-1})\cdots)(v_0),\\
+ T_i(\mathbf v,v_i)&>T_{i-1}(\mathbf v),\\
+ T_i(\mathbf v,a_i v_i)&<T_i(\mathbf v,v_i).
+ \end{aligned}
+\]
+For $i=0$ the first right side means $\ctx_0(bcv_0)$.
+\end{proposition}
+\begin{proof}
+Monotonicity follows from pointwise order, and evaluating
+any actual row at zero returns the least label at that
+stage. By \eqref{defect} some $v_i$ distinguishes $a_i$
+from $bc$ in the indicated direction. At each earlier
+stage choose another argument witnessing the remaining
+noncomparison, down to $P$. The right side of the first
+comparison dominates $T_{i-1}(\mathbf v)$ by the reset at
+zero. This proves the second inequality. Finally $a_i^2\le bc$
+and $a_iv_i\le v_i$ give the third.
+\end{proof}
+
+Thus each step must change some entry even when observed
+in the original finite alphabet. The original output on the
+all-identity arguments can increase strictly at most
+$\operatorname{height}(P)-1$ times, counting height in points.
+All other steps require a change at some earlier nonidentity
+argument. The arguments distinguishing different steps need
+not be the same. For example, just monotonicity, the reset
+property and a strict change at each step allow arbitrarily
+long arrays even with values in $\{0,1\}$. On the three-point
+chain $0<u<1$, read the first coordinate different from $u$,
+returning zero if none exists. This example is only about
+arrays. It does not assert the covering, multiplication or
+realization properties of the theorem.
+
+For a structurally complete logic with disjunction one may
+stay in that same logic at every use of
+Lemma~\ref{change}, so that an actual infinite sequence would
+follow from a missing Medvedev theorem. For $K_\omega$ the
+sequences established here have arbitrarily large finite
+lengths. Neither the possibility of arbitrarily long sequences
+satisfying all the restrictions nor the original uniqueness
+question is decided.
+
+\begin{thebibliography}{9}
+\small\raggedright\setlength{\itemsep}{2pt}
+\bibitem{game} Supplied research note
+\texttt{ml-implication-game.tex}, Section 2.
+\bibitem{first} Companion draft
+\emph{The first rounds of elimination below Medvedev logic},
+\texttt{first-rounds.tex}, 27 December 2026.
+\bibitem{requests} Supplied research note
+\emph{A common terminal for successor requests in the
+Medvedev uniqueness problem}, \texttt{ml-common-terminal.tex}.
+\bibitem{cover} Companion draft
+\emph{Successor requests at the root and its covers},
+\texttt{cover-transfer.tex}, Sections 2--3.
+\bibitem{idem} Supplied research note
+\emph{Idempotent prime theories and a single witness condition
+for Medvedev logic}, \texttt{ml-idempotent-logic.tex}.
+\end{thebibliography}
+\end{document}

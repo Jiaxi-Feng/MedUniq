@@ -1,0 +1,445 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype,booktabs}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\nf}{\not\Vdash}
+\title{Six assignments and three forced rows\\
+for a two-colour implication}
+\author{Research note}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compute the exact Boolean support of a substitution witness
+for the three-row implication $\Psi_B$ of the companion review.
+Under a strict separation from Medvedev logic it takes six
+assignments, including two sharing a true input. Independent
+choices on cross-colour edges leave an unavoidable row of each
+of the three types. The rows forced positive in both columns
+already support a separation. The result concerns this particular
+implication. The analogous lower bound for the whole class of
+conclusions considered here is four by \cite{one} and the two-column construction of \cite{review}.
+\end{abstract}
+
+\section{The statement}
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. Write $\ML$ for validity on finite
+simplices, the orders of nonempty subsets of finite nonempty
+sets under reverse inclusion. We assume
+\[
+ B(u,v)=\bigl(\neg\neg u\land(v\to u)\bigr)\to L(u,v)
+                                                \in\ML\setminus H .
+\]
+The companion review \cite{review} reduces strict inclusion to
+this assumption. We retain its notation for the test in the
+section on one dense and one regular proposition:
+\[
+\begin{aligned}
+ C&=\neg\neg q,& I&=\neg q,& e&=C\lor I,\\
+ d&=I\to p,& E&=I\lor d,& F_0&=E\lor(C\to p),\\
+ w&=e\lor p,& n&=w\to e,& j&=(n\to e)\to w .
+\end{aligned}
+\]
+A point omitting $e$ is mixed. A point omitting $E$ is active.
+Put $[D]=E\lor(d\to(e\lor D))$ and define
+\[
+\begin{gathered}
+ R=[n\to e],\quad Q=[n],\quad P=[j],\quad T=[j\to(w\lor n)],\\
+ N=R\to E,\qquad J=N\to T,\qquad M=N\to P,\\
+ G=E\lor N\lor J\lor M,\qquad F_1=G\lor(R\to P),\\
+ V=M\to P,\qquad U=J\to(M\lor V),\qquad
+ \Gamma=((T\to E)\to E)\land(Q\to E).
+\end{gathered}
+\]
+Write $B^*$ for the translation with bottom $G$ and inputs
+$G\lor U,G\lor V$. It evaluates $B$ on the induced order
+of points omitting $G$. Set
+\[
+ A=\neg\neg p\land\Gamma\land(F_1\to F_0)\land(B^*\to F_1),
+ \qquad \Psi_B=A\to F_0.
+\]
+By the finite decoding in \cite{review}, $\Psi_B\in\ML$.
+
+For a nonempty set $S$ of Boolean assignments on a finite
+input alphabet let $g_S$ be the double negation of a Boolean
+description of $S$. An adjacent pair consists of distinct
+assignments having some letter true in both.
+
+\begin{theorem}\label{main}
+A substitution $\sigma$ in the indicated inputs satisfying
+\[
+             g_S\to\sigma A\in H,\qquad
+             g_S\to\sigma F_0\notin H
+\]
+exists exactly when $|S|\ge6$ and $S$ contains an adjacent pair.
+This remains true with $F_1\to F_0$ strengthened to
+$F_1\leftrightarrow F_0$. Three input letters are necessary and
+sufficient without a guard.
+\end{theorem}
+
+\section{The lower bound and the forced rows}
+
+Use the canonical prime-filter model $X$ of the free $H$-algebra.
+Write $x_D$ for the least point forcing $g_D$ for nonempty $D$.
+We use least restriction to consistent regular guards and the
+bounded projection onto products with deletion of pure factors
+as in \cite[Section 2]{step}. Such a product retains a nonempty
+list of coordinates and can advance or delete them independently.
+Guarded premise theorems apply to the valuations below.
+The pure inputs are the canonical inputs. A finite simplex can
+replace one of the factors, since it is a bounded image of a
+free model by recording the support of a finite partition.
+Valuations prescribed on it pull back by finite disjunctions of
+guard tests.
+
+Start with any witness and suppress the substitution on the
+output letters. The support $S$ splits into classes $S_C,S_I$
+by the terminal sign of $\sigma q$. The least points
+$t=x_{S_C}$ and $x_{S_I}$ both omit $p$. Choose $z\ge x_{S_I}$
+maximal omitting $p$, by unions of chains.
+On $(\up t)\star(\up z)$ take all mixed inputs false at first.
+The root omits $F_0$ and hence $F_1$. The active points are
+precisely $(y,z)$ for $y\ge t$.
+
+\begin{lemma}\label{fork}
+The cone of $z$ consists of its root and two distinct terminals
+$i_1,i_2$ which differ on the input alphabet.
+\end{lemma}
+\begin{proof}
+We recall the argument of \cite{review}. For any terminal
+$c\ge t$, $\Gamma$ gives $T$ and failure of $Q$ at $(c,z)$,
+a maximal active point. The truth of $p$ at $(c,y)$ is a formula
+of $y$ in the original inputs by the rectangle calculation
+\cite[Section 3]{eight}. Write it as $a_c$. At every $y>z$
+the test $T$ gives
+$(\neg\neg a_c\to a_c)\to(a_c\lor\neg a_c)$ on the slice.
+Scott's law in $H$ makes the terminal values of $a_c$ constant
+above each such $y$. If they were constant over $z$ for each
+$c$, they would all be positive by failure of $Q$.
+Then $R$ would hold at every active point, giving $J$ and
+contradicting the omission of $F_1$.
+
+For a disagreeing $c$ use the two complementary sign guards of
+$a_c$. Neither least restriction of $z$ can be advanced strictly,
+since pasting this advance with the other restriction would
+give a strict point seeing both signs. Each strict point is
+above one of the two restrictions. This proves the fork assertion.
+The two terminals disagree on a formula in the input alphabet,
+so their assignments there differ.
+\end{proof}
+
+Identify these terminals with their assignments when specifying
+rows. At every pair $(s,i_\ell)$ with $s\in S_C$ assign each
+input bit independently, subject to persistence to the two
+vertices. Call a row \emph{forced} of a given type when its two
+values of $\sigma p$ have that type for every permitted choice.
+The choices are simultaneous. At a mixed pair put a selected
+true input exactly when both coordinates force that input and
+their terminal supports are contained in the respective singleton
+assignment classes of the chosen edge. Take the disjunction over
+the edges where the input was selected. This gives precisely
+the desired input values at terminal pairs. The conditions pull
+back by guard tests and conditional coordinate truths as in
+\cite[Section 6]{eight}. In particular they are finite unions
+of rectangles of formula upsets, so the slice calculation still
+applies. The pure values remain unchanged.
+
+\begin{lemma}\label{core}
+For every choice of the edge inputs, the only row types are
+$11,10,01$, and each occurs. Let $D$ be the set of rows of
+type $11$. Let $\lambda_\ell$ be the formula reading $p$ at
+$(y,i_\ell)$ as a function of $y$. Then
+\[
+                  g_D\to(\lambda_1\land\lambda_2)
+                                                  \in\ML\setminus H.
+\]
+In particular $D$ contains an adjacent pair.
+\end{lemma}
+\begin{proof}
+At maximal active points failure of $Q$ excludes $00$. On the
+active order, $R$ says the row support lies in $D$ and $N$
+says it is disjoint from $D$. Indeed the two inactive mixed
+slices use the relative double negation of $p$ there.
+Failure of $R\to P$ implies $D\ne\varnothing$ and gives
+failure of $\lambda_1\land\lambda_2$ at $x_D$. On the all-positive
+part $j$ in either column just reads its value of $p$.
+Failure of $J$ requires both remaining types, since on a single
+row type each column is either dense or everywhere negative,
+which implies $T$. These tests hold for every choice because
+the pure root still omits $F_0$.
+
+Put $b_0=x_{S_C\setminus D}$. Both $J,M$ fail at $(b_0,z)$:
+their active $N$ witnesses above $(t,z)$ lie above this point.
+Choose $b_1\ge b_0$ maximal keeping both failures there. This
+uses the definability of slices and unions of chains. Suppose a
+simplex $Y$ with all terminal assignments in $D$ omits
+$\lambda_1\land\lambda_2$ at its root. Form the product with
+deletion of $Y,\up b_1,\up z$. Keep the chosen values on
+the two subproducts with the last factor and put all input
+letters false on tuples containing both of the first two
+factors. The prescription is persistent and definable by the
+same coordinate tests. On the simplex factor the slice formulas
+still read the intended values. For example with a fixed terminal
+$i_\ell$ the implication recursion of \cite[Section 2]{step}
+uses the specified mixed atomic tests in place of the conjunctive
+atomic clause and otherwise stays unchanged.
+
+The order omitting $G$ is exactly
+\[
+                             (y,b_1,z),\qquad y\in Y .
+\]
+Indeed activity requires $z$ and at least one other coordinate.
+There $R$ says the second factor is absent and $N$ says the first
+is absent. Keeping both, the active $N$-successors are obtained
+by dropping the first factor and advancing the second. Thus $J,M$
+read just their values on the second factor paired with $z$.
+A strict advance there makes at least one true. With the second
+factor absent $J$ holds, and with the first absent $N$ holds.
+The root of this copy omits $R\to P$, witnessed by dropping
+the second factor. Hence $F_1$ fails there and $B^*$ fails
+by the premise. This is a refutation of $B$ on the actual
+simplex $Y$, a contradiction. The adjacent pair assertion
+follows from \cite[Lemma 1]{assignment}.
+\end{proof}
+
+\begin{corollary}\label{forced}
+The rows forced to be $11$ contain an adjacent pair. There
+is at least one forced row of type $10$ and at least one of
+type $01$.
+\end{corollary}
+\begin{proof}
+Choose a non-$11$ outcome separately on every row admitting
+one. The resulting $D$ is exactly the forced $11$ set. Apply
+Lemma~\ref{core}. Avoiding $10$ wherever possible and then
+avoiding $01$ wherever possible proves the other claims.
+\end{proof}
+The two external assignments lie outside $S_C$. Counting them,
+the two forced positive rows and the two other forced rows
+proves necessity in Theorem~\ref{main}.
+
+\section{Using a single assignment for a two-point chain}
+
+Take an adjacent pair $D$ and partition the rest of $S$ into
+four nonempty classes $\alpha,\beta,1,2$, where $\alpha$ is a
+singleton assignment having a true bit $a$. There is at most
+one all-zero assignment, so this is possible. On $Y=\up x_D$
+use $u=s$, $v=s\land t$ for a shared bit $s$ and a distinguishing
+bit $t$. Then $r=B(u,v)$ fails at $x_D$ and
+$v\le u\le r$, with $u$ dense, as in \cite[Section 3]{step}.
+
+Project the least $\alpha$-cone onto a chain $\alpha_0<\alpha_1$
+by the value of $a$. Its root omits $a$, since a two-vertex
+simplex with identical assignment $\alpha$ and $a$ false at
+the pair refutes $g_{\{\alpha\}}\to a$. Every point seeing
+only this assignment has an extension forcing $a$. This proves
+boundedness and surjectivity. Collapse each of the other three
+classes to one point. Joint least restriction now maps
+$\up x_S$ boundedly onto
+\[
+      (Y\star\{\alpha_0<\alpha_1\}\star\{\beta\})
+                         \star M_{\{1,2\}}.
+\]
+Each table entry below pulls back to a formula in the original
+inputs by testing the allowed classes and using conditional
+coordinate truths. In particular the chain test is $a$ at the
+least $\alpha$-restriction.
+
+Give $q$ exactly the pure first side, called the $C$-side.
+Write $W=\{1,2\}$. On the pure $I$-side let $p$ fail precisely
+at $W$. On the pure $C$-side let $p$ fail just at tuples
+$(y,\alpha_0,\beta)$ with $r(y)$ false. At mixed tuples
+retaining $W$ set $p$ false. The other mixed values are as follows:
+\[
+\begin{array}{lcc}
+\toprule
+ C\text{-coordinate}&1&2\\ \midrule
+ y&r(y)&r(y)\\
+ \alpha_0&0&0\\
+ \alpha_1&1&0\\
+ \beta&0&1\\
+ (y,\alpha_1)&u(y)&0\\
+ (y,\beta)&0&v(y)\\
+ \text{all other tuples}&0&0\\ \bottomrule
+\end{array}
+\]
+Persistence uses $v\le u\le r$. The active points keep $W$ and
+a nonempty first side. Every maximal active point forces $T$
+and omits $Q$, giving $\Gamma$. The test $N$ holds exactly if
+$Y$ is absent. On the marker part, $T$ tests the absence of
+one of the two marker kinds, since both signs in a column
+give failure of $T$ by Scott's law. Thus $J$ holds exactly
+when at least one marker kind is absent. The only defect on
+a positive marker part occurs at $\alpha_0$ in column 1, so
+$M$ holds exactly when $\alpha_0$ is absent. Consequently
+$G$ fails exactly on the copy $(y,\alpha_0,\beta,W)$.
+
+On that copy $R\to P$ reads $r$ by dropping the two marker
+coordinates. The test $V$ checks all $M$-successors. Their
+maximal positive parts in the two singleton columns test
+$u$ and $v$, respectively, by advancing $\alpha_0$ to
+$\alpha_1$ or retaining $\beta$ with $y$. The pure internal
+test $r$ follows from either input. Thus $V$ reads $u\land v=v$.
+For $U$, a successor with $J$ true and $M$ false keeps
+$\alpha_0$ and drops $\beta$. There $V$ reads $u$ if the
+internal factor remains and is true otherwise. Thus $U$ reads
+$u$. Both $F_0$ and $F_1$ agree with $r$ on the copy and hold
+everywhere else. Hence $B^*\to F_1$ and $F_1\leftrightarrow F_0$
+hold throughout, and $F_0$ fails at the root. This proves
+sufficiency.
+
+The construction uses one assignment to supply a chain with
+two points. It therefore changes the count for substitutions
+without changing the simplex calculation of \cite{review}.
+A finite simplex realizing that chain with its terminal assignment
+held fixed needs at least two vertices. The present separation
+assumption supplies no simplex countermodel to $\Psi_B$.
+
+
+\section{All possible minima for the two fixed conclusions}
+
+We finish by combining the constructions. For a rule $A/B$
+count the least cardinality of $S$ allowing a substitution
+proving $A$ under $g_S$ and leaving $B$ unproved there, allowing
+the input alphabet to vary. Consider only rules with
+$A\to B\in\ML\setminus H$. Under strict inclusion, the following
+two sets of minima are exact:
+\[
+\begin{array}{l|c}
+\text{form of the implication}&\text{possible minima}\\ \hline
+ D(p,q)\to\rho(q),\quad
+        \rho(q)=C\lor(C\to q)&3,4,5,\ldots\\
+ (\neg\neg p\land D(p,C))\to F_0&4,5,6,\ldots
+\end{array}
+\]
+Here $D$ is arbitrary in the indicated arguments. Every listed
+integer $m$ is achieved by a rule for which the supports are
+exactly the sets of size at least $m$ containing an adjacent
+pair. For those same implications a local failure under a guard,
+requiring only $g_S\to\sigma(A\to B)\notin H$, needs just an
+adjacent pair. If $H=\ML$, both sets of minima are empty.
+
+\begin{proof}
+For the unary conclusion a witness needs a negative terminal
+and a nonempty set of positive terminals. On the guard of
+the positive assignments $\sigma q$ fails at the least point.
+It is valid on simplices under this guard. Otherwise adjoin
+one negative vertex to a refuting simplex, leaving the old
+values on its face and setting all mixed inputs false.
+The guarded premise remains true and $\rho(\sigma q)$ fails
+at the new root. Thus the positive assignments contain an
+adjacent pair by \cite[Lemma 1]{assignment}. All minima from
+three onwards are realized by \cite[Theorem 3]{step}.
+
+For $F_0$ the lower bound four is \cite[Theorem 1]{one}.
+For attainment of four, use the two-column test $\Lambda_K$
+in \cite[section on a two-column test with one negative
+entry]{review}, with
+\[
+             K(u,v)=\neg\neg u\to D_*(u,\neg\neg v)
+                                  \in\ML\setminus H.
+\]
+This separator exists by the dense and regular reduction of
+that review. Its witness uses a pure positive cone with $u$
+dense, $g$ regular, $r=u\lor K(u,g)$, and two external
+vertices. The pure values of $p$ are $r$ on the first side
+and truth just at the singleton teams on the second. For
+an internal point $y$ the three mixed values at the two
+singletons and the external pair are
+\[
+                    u(y),\qquad g(y)\land r(y),\qquad 0 .
+\]
+On any prescribed support with four or more assignments and
+an adjacent pair take that pair for the positive cone. Use a
+shared bit for $u$ and double-negate a distinguishing bit for
+$g$. Specializing all other bits to Boolean functions of the
+distinguishing bit shows $K(u,g)$ fails at the least point.
+The value $u$ fails there too, since it can be false on a pair
+of vertices. Split the remaining assignments into two nonempty
+classes and project to their support simplex. This is exactly
+the stated table and proves sufficiency. Necessity of adjacency
+for any separated implication follows from the independent-set
+lemma.
+
+For $m\ge5$ first take $m-5$ ordinary steps of
+\cite{step} from the dense subordinate base. Denote the resulting
+pair by $A',B'$ and let its two inputs be $u,v$. Its implication
+is in $\ML\setminus H$ and its witnesses require $m-3$
+assignments including an adjacent pair. With zero steps one
+can use the base on the pair alone. Apply the three-assignment
+operation of \cite[section on an exact increase in the number
+of terminal assignments]{review} as the last step, omitting
+the auxiliary conjunct $q\to p$ from its output. That conjunct
+was needed to repeat the operation. It is unused in the decoding.
+For precision define
+\[
+ S'=[j\lor(n\to e)],\quad G'=E\lor R\lor N,\quad
+ F'=G'\lor S',\quad U'=R\to P,\qquad V'=P.
+\]
+Use a prime on the translation operator $\tau'$ to indicate
+bottom $G'$ and inputs $G'\lor U',G'\lor V'$. The new premise is
+\[
+ \neg\neg p\land\Gamma\land J\land(F'\to F_0)
+       \land\tau'(A')\land(\tau'(B')\to F').
+\]
+The conclusion is $F_0$. Only the regular marker is used.
+
+Here are the support details of that last step. Decoding over
+$x_S$ gives the external fork as in Lemma~\ref{fork}, since
+universal positivity would imply $R$ and hence $F'$. The
+internal rows include $11$ and at least one other type since
+$R,N$ both fail. The test $J$ makes the latter type unique,
+say $10$, by Scott's law on the non-$11$ restriction.
+An omission of $S'$ requires a positive defect in column 2
+above a point also seeing a negative in that column. Thus
+the least restriction to the $11$ rows omits $p$ in column 2.
+In the three-factor construction take this restriction, one
+terminal of type $10$, and the external fork root. Now the
+order omitting $G'$ is exactly the copy of the $11$ cone:
+the marker and the external root must remain, as must some
+internal coordinate. At its root $S'$ still fails by the
+defect and the negative marker. This gives an $A',B'$ witness
+on the $11$ assignments, with three distinct assignments outside
+them. The slice formulas use just the original inputs.
+The same decoding on a simplex uses an inclusion-minimal team
+omitting $F_0$ under the premise to obtain the fork, and one
+marker vertex with the entire $11$ part to obtain the mixed
+copy. Hence a simplex refutation would refute $A'\to B'$.
+
+Conversely take a witnessing subset of size $m-3$, and split
+the remaining assignments into three nonempty classes for one
+marker and the two external vertices. Use the three-assignment
+table from the review. Explicitly put $r=B'(u,v)$ on the
+original cone. With the marker and internal point both present
+the pure $C$-value is $r$, and otherwise it is true. Use the
+same pure external and full external mixed values as above.
+The two singleton columns are $(u,r)$ on the internal factor,
+$(1,0)$ on the marker and $(v,0)$ on their pair. The readings
+are $u,v$ by $v\le u\le r$, and $F',F_0$ agree with $r$ on
+the copy and hold elsewhere. This gives the requisite witness.
+Finally every displayed realizing premise implies density of
+$p$. A shared true bit for $p$ and a distinguishing bit for
+$q$ suffice for local failure by the specialization argument
+of \cite[Theorem 3]{step}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{review}\emph{Finite frames and free algebras in
+Friedman's Problem 41}, \texttt{friedman41-followup-review.tex}.
+\bibitem{step}\emph{One additional assignment at a time in the
+Medvedev uniqueness problem}, \texttt{ml-one-step.tex}.
+\bibitem{eight}\emph{Eight vertices for a two-colour fragment of
+the Medvedev uniqueness problem}, \texttt{ml-eight-vertices.tex}.
+\bibitem{assignment}\emph{Two edges and two disjoint edges in the
+Medvedev uniqueness problem}, \texttt{ml-assignment.tex}.
+\bibitem{one}\emph{Two terminal assignments on each side of a
+fixed conclusion in Medvedev logic}, \texttt{ml-one-assignment.tex}.
+\end{thebibliography}
+\end{document}
+

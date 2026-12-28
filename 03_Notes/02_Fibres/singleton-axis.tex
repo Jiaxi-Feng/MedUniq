@@ -1,0 +1,425 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={A five-level case with a singleton axis},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}A singleton axis}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 26 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Req}{\mathcal J}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\Ter}{\operatorname{Ter}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\nil}{\mathord{\partial}}
+\newcommand{\rr}{\mathbin{\upharpoonright}}
+\newcommand{\st}{\mathbin{\ast}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\rightI}{\mathcal R_I}
+\newcommand{\finit}{\mathcal W}
+\newcommand{\extcl}{\mathcal E_I}
+\newcommand{\univI}{T_I}
+\newcommand{\fml}{\mathcal L}
+\newcommand{\al}{\Sigma}
+\newcommand{\mo}{m_i}
+\newcommand{\kw}{k}
+\newcommand{\oi}{\overline i}
+\newcommand{\RI}{\mathcal R_i}
+\newcommand{\vis}{\mathcal V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cw}{\operatorname{cw}}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\RG}{\mathcal R_G}
+\newcommand{\EG}{\mathcal E_G}
+\newcommand{\TG}{T_G}
+\newcommand{\mg}{m_G}
+\newcommand{\cls}{\mathcal C}
+\newcommand{\fs}{\mathcal S}
+\newcommand{\paral}{\mathrel{\Vert}}
+\newcommand{\ade}{\mathord{+}}
+\newcommand{\terset}{D}
+\newcommand{\full}{K}
+\newcommand{\tc}{\mu}
+\newcommand{\ineq}{\mathrel{\not\le}}
+\newcommand{\ep}{\mathcal E}
+\newcommand{\proj}{\rho}
+\newcommand{\rk}{\lambda}
+\newcommand{\rrf}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\amin}{a_*}
+\newcommand{\bmin}{b_*}
+\newcommand{\ma}{\mathcal M}
+\newcommand{\ca}{\mathcal A}
+\newcommand{\cb}{\mathcal B}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\Min}{\operatorname{Min}}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 26 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries A five-level case with a singleton axis\par}
+\vspace{5pt}
+{\large\color{slate}A simplex construction with one exceptional facet\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+We prove simplex coverability for a class of finite frames
+in the Medvedev uniqueness problem. The two pure parts are
+two-point chains, the mixed root is alone over the initial
+projection pair, the three other fibres have maxima, and one
+of the two intermediate fibres is a singleton. We assume that
+a mixed chain has at most five points. The proof replaces
+a product with one unrestricted factor by a product with a
+finite first factor having a greatest point. Some rows must
+keep an entire family of teams at a fixed minimal value.
+We provide the missing lifts using a second layer of choices
+on pairs of omitted vertices.
+
+\section{The statement and input from earlier results}
+
+A simplex $M_V$ consists of all nonempty subsets of a finite
+nonempty set $V$, ordered by reverse inclusion. We call its
+points teams. A cover of an order is an increasing surjection
+mapping each principal upset onto the principal upset of its
+image. A cover of this kind is also called a bounded surjection.
+The notation $p\prec q$ means an order cover, with no
+intermediate point.
+
+Let $F$ be a finite rooted frame with exactly two terminals.
+Each pure part, the set of points seeing just one specified
+terminal, is a two-point chain. For a mixed point $x$, write
+$\pi(x)$ for the pair of least pure extensions, assumed to
+exist. Code the lower and upper points on each pure chain
+by $0$ and $1$. Use the notation
+\[
+    K=\{x:x\text{ sees both terminals}\},\quad
+    K_{00}=\{r\},\quad K_{10}=A,\quad K_{01}=B,\quad K_{11}=R .
+\]
+The singleton condition at $00$ is a hypothesis.
+Assume $A,B,R$ have greatest elements $\amin,\bmin,z$ respectively.
+
+\begin{theorem}\label{main}
+Suppose $F$ validates an intermediate logic $H$ with disjunction
+and finitary single-conclusion structural completeness.
+If one of $A,B$ is a singleton and every chain in $K$ has
+at most five points, then $F$ has a finite simplex cover.
+\end{theorem}
+
+The theorem concerns a restricted finite case. The original
+uniqueness question allows frames of unbounded height and
+makes no assumption of a finite model property.
+
+\subsection*{Reduction to a product}
+
+Assume for a contradiction that $F$ has no simplex cover.
+We use the asymmetric alternative of \cite[Theorem 4]{two}
+and the preceding results of that note. Interchanging the
+axes as necessary, $|A|\ge2$, so $B=\{b\}$. There is a
+bounded surjection
+\[
+                 h:X\times M_V\longrightarrow K
+\]
+with the following properties.
+\begin{itemize}
+\item The first bit is zero precisely at the root $o$ of $X$,
+the second precisely at the full team $V$. We have $|V|\ge3$.
+Every strict point of $X$ lies above an order cover of $o$.
+There is a terminal $\tau$ of $X$ above all these covers.
+\item At every terminal $u$ of $X$ one has $h(u,V)=\amin$,
+and $h(u,\{v\})=z$ for every vertex $v$. The set
+$R\cap\up\amin$ contains a point other than $z$.
+\end{itemize}
+These properties are the only uses of the hypotheses on $H$.
+All subsequent steps work for arbitrary orders with this
+product input. In particular $b$ is below every member of $R$,
+since $h(o,S)=b$ for every nonempty proper $S\subset V$.
+Every member of $A$ lies below $\amin$, and $z$ dominates $K$.
+
+For $a\in A$ put
+\[
+       M(a)=\Min(R\cap\up a),\qquad
+       U=\Min R,\qquad D=M(\amin).
+\]
+A facet of a simplex is the team obtained by omitting one vertex.
+For $x>o$ and $a=h(x,V)$, every $q\in M(a)$ occurs at
+some facet in row $x$. Indeed lift $q$ from $(x,V)$, then
+retreat the row to $x$ and the column to a facet containing
+the answering team. The result is in $R$ between $a$ and $q$.
+We call this the facet observation.
+
+\section{Restrictions on the exceptional value}
+
+Because $|A|\ge2$ and $R\cap\up\amin$ contains a non-top point,
+the chains
+\[
+                r<a<\amin<\beta<z
+             \qquad(a\in A\setminus\{\amin\},\ \beta\in D)
+\]
+already have five points. Consequently $A\setminus\{\amin\}$
+is an antichain, and each $\beta$ is a coatom of $K$.
+The chain $r<b$ below $R$ also shows that $R$ has height
+at most three, counting points. Every strict non-top
+successor within $R$ is a coatom.
+
+For each $\beta\in D$ take a facet $V\setminus\{i\}$ in
+row $\tau$ with that value. For any $\alpha\in U$ choose
+$v\ne i$ and lift $\alpha$ from $(o,\{v\})$. Retreat the
+first position to a root cover $x$. Then
+$h(x,\{v\})=\alpha$ by minimality. As $x\le\tau$ we get
+\[
+      \alpha=h(x,V\setminus\{i\})\le \beta .
+\]
+This holds for all pairs. If equality occurs, both $U$ and
+$D$ must be the same singleton. In that case the finite test
+of \cite[Theorem 1]{two} passes with row $\amin$, column $b$
+and common entry $\alpha$, giving a cover. We may assume
+\begin{equation}\label{sep}
+              \alpha<\beta\qquad(\alpha\in U,\ \beta\in D).
+\end{equation}
+
+\begin{lemma}\label{exception}
+For each $\alpha\in U$ there are $a\in A\setminus\{\amin\}$
+and $\delta\in U$, possibly $\delta=\alpha$, such that
+\[
+        M(a)=\{\alpha,\delta\},\qquad
+        \delta<t\in R\ \Longrightarrow\ \alpha\le t .
+\]
+\end{lemma}
+\begin{proof}
+Choose $v$ such that $h(\tau,V\setminus\{v\})=\beta\in D$.
+Take a root cover $x$ with $h(x,\{v\})=\alpha$, as above.
+Put $a=h(x,V)$, so $a\le\alpha$. By \eqref{sep} we have
+$a\ne\amin$.
+Every facet containing $v$ has value $\alpha$. By the facet
+observation the only possible other member of $M(a)$ is
+$\delta=h(x,V\setminus\{v\})$. If none is needed put
+$\delta=\alpha$. Otherwise $\delta\le\beta$, with equality
+impossible since $a\le\alpha<\beta$. Thus $\delta\in U$,
+as any smaller point in $R$ would give six points on a
+chain through $r,b,\delta,\beta,z$.
+
+Suppose $\delta<t$ and $\alpha\nleq t$. A lift of $t$ from
+$(x,V\setminus\{v\})$ cannot use a smaller team. Every such
+team lies in a facet also containing $v$, forcing a value
+at least $\alpha$. Thus the lift has form $(x',V\setminus\{v\})$.
+If $h(x',V)=a$, the facet observation forces an occurrence
+of $\delta$ on that row. All other facets have values at
+least $\alpha$, and the exceptional one now has value $t$.
+This is impossible since $\delta$ and $\alpha$ are distinct
+minima. The only remaining value at $(x',V)$ is $\amin$.
+Then $t\ge\beta'$ for some $\beta'\in D$, contradicting
+\eqref{sep}. This proves the lemma.
+\end{proof}
+
+\section{A finite first factor}
+
+We construct a new representation on $P\times M_W$. The
+finite order $P$ has least and greatest elements $0,1$.
+Between them place the branches described below, incomparable
+across branches. At $(0,W)$ use $r$ and elsewhere on the
+bottom row use $b$. At $(1,W)$ use $\amin$. Write
+$F_i=W\setminus\{i\}$. On the top row give $F_i$ a prescribed
+value $c_i$, using one separate index for each $\beta\in D$
+and putting $c_i=z$ at the remaining indices. Give all
+smaller teams value $z$. This row lifts every increase,
+since all $\beta$ are coatoms.
+
+For $q\in R$ write $L(q)=\{t:q<t<z\}$, consisting entirely
+of coatoms. Put $k=\max_{q\in R}|L(q)|$, which is positive
+by \eqref{sep}. Choose $W$ of size
+\[
+  N\ \ge\ \max\left(5,\ 2k+2,\ |D|+(2k+1)
+                  \max_{a\in A}|M(a)|\right).
+\]
+We use the following elementary choice on any set of at
+least $2k+1$ indices. Given a nonempty list of at most $k$
+colours, colour all unordered pairs so that each index is
+incident to every colour. Number the indices cyclically
+and give the first distinct cyclic distances the successive
+colours, using the first colour at all remaining distances.
+Any one prescribed pair can be given any prescribed colour
+by permuting the names of the colours. For an empty list
+use $z$ on all pairs.
+
+\subsection*{Rows for the first axis}
+
+For each $a\ne\amin$ in $A$ add a branch consisting of a
+single row. Give the full team value $a$. Choose
+$q_i\in M(a)$ with $q_i\le c_i$ and put $q_i$ on $F_i$.
+This is possible since $a\le\amin\le c_i$. At the free
+indices with $c_i=z$, make sure each $q\in M(a)$ is chosen
+at least $2k+1$ times.
+
+On a team omitting two indices $i,j$ give $z$ when
+$q_i\ne q_j$. In each group with $q_i=q_j=q$, use the pair
+colouring above with list $L(q)$. At smaller teams give
+$z$. The row is increasing and below the top row. From
+a facet one sees all strict non-top successors of its value
+by omitting a second index, and $z$ at a vertex. At the full
+team all members of $M(a)$ occur on facets, and $\amin$
+is reached on the top row. Hence all increases lift.
+
+\section{Rows for the second axis}
+
+For each $\alpha\in U$ and each $v\in W$ introduce a branch
+with the $a,\delta$ furnished by Lemma~\ref{exception}.
+The branch must realize $\alpha$ at the vertex $\{v\}$.
+Its order consists of three successive nonempty levels.
+Every point of an earlier level is below every point of
+a later level. Within each level distinct points are
+incomparable.
+\begin{enumerate}
+\item One initial row.
+\item One row for each $t\in L(\alpha)$.
+\item One row for each colouring of pairs of $W\setminus\{v\}$
+by $L(\alpha)$ having all colours incident to every index.
+\end{enumerate}
+Here $L(\alpha)$ is nonempty by \eqref{sep}. The size of
+$W$ ensures that level 3 exists, and every prescribed pair
+can receive any prescribed colour on some row of that level.
+
+\subsection*{The entries}
+
+Throughout the branch use $a$ at $W$ and $\delta$ at $F_v$.
+At teams omitting exactly $v$ and one other vertex $j$,
+use values in $L(\delta)\cup\{z\}$, independent of the row,
+making every member of $L(\delta)$ occur. Use $z$ on all
+smaller teams missing $v$. Every one of these values below
+size $N-1$ is at least $\alpha$ by Lemma~\ref{exception}.
+
+The remaining entries are for proper teams containing $v$.
+In the table, $i,j$ are omitted indices and $f$ is the
+colouring of a third-level row.
+\[
+\begin{array}{lccc}
+\toprule
+\text{Row} & |S|=N-1 & |S|=N-2 & |S|\le N-3\\
+\midrule
+\text{Initial} &\alpha &\alpha &\alpha\\
+\text{Level 2, choice }t &\alpha &\alpha &t\\
+\text{Level 3, choice }f &\alpha &f(\{i,j\}) &z\\
+\bottomrule
+\end{array}
+\]
+
+\subsection*{Verification}
+
+In each row the entries increase when the team shrinks
+while retaining $v$, and they increase on teams missing $v$.
+Dropping $v$ from a proper team gives either a team of
+size $N-2$ with value at least $\alpha$, reached from a
+facet of value $\alpha$, or a smaller team of value $z$.
+Comparisons in the row order follow from the table.
+At every facet both $\alpha$ and $\delta$ lie below $c_i$
+by \eqref{sep}. Thus every branch row lies below the top
+row and above the bottom row.
+
+At $W$ the axis value $a$ lifts to $\amin$ on the top row,
+and both members of $M(a)$, or its sole member, occur on
+facets. The lifts from $F_v$ are provided by omitting a
+second vertex and then by $z$. Other entries on teams
+missing $v$ are coatoms or $z$.
+
+For proper teams containing $v$, a coatom can always
+reach $z$ on the top row, since it occurs only at size
+at most $N-2$. To lift from $\alpha$ to any given
+$t\in L(\alpha)$, proceed according to the team size.
+\begin{itemize}
+\item At a facet $F_i$ use a third-level row and omit a
+second index $j\ne v,i$ with $f(\{i,j\})=t$.
+\item At a team of size $N-2$ still labelled $\alpha$,
+choose a third-level row with colour $t$ at that particular
+pair of omitted indices.
+\item At a smaller team still labelled $\alpha$, the row
+must be initial. Move to the second-level row for $t$.
+\end{itemize}
+These moves also give access to $z$. In particular, the
+second-level choice does not prevent other lifts at size
+$N-2$. Keeping that size at $\alpha$ until the third level
+is essential to this verification.
+
+Finally from the bottom row at any proper team $S$, choose
+$v\in S$. For every $\alpha\in U$ the initial row of its
+branch for $v$ has value $\alpha$ at $\{v\}$. These are
+all the minimal elements of $R$, so every successor of
+$b$ is accessible. At the root all of $A,B,R$ are now
+accessible. This proves boundedness of the new representation.
+
+\subsection*{Return to a simplex}
+
+A finite order with bottom and top is covered by a simplex.
+Use one vertex for each interior point and two markers.
+If either marker is missing, or the omitted interior points
+contain incomparable elements, use the top. Otherwise use
+the greatest omitted point, defaulting to the bottom.
+Deleting the vertex of a larger interior point, or deleting
+a marker, lifts every required increase.
+
+Pull back $P$ in the representation along this cover. Take
+the simplex on the disjoint union of its vertices with $W$.
+On mixed teams use the representation. On pure teams use
+the corresponding bit, zero at the full team of that side
+and one at proper teams. These readings are independent of
+the other coordinate. Deleting a whole side lifts to the
+least corresponding pure extension, and if necessary
+deleting a further vertex lifts to its terminal. The sizes
+of both sides exceed one. Thus the whole map is a cover of
+$F$, contradicting the assumption. This proves
+Theorem~\ref{main}.\hfill$\square$
+
+\section{A five-level test case}
+
+Let $A=\{a<\amin\}$, $B=\{b\}$ and
+$R=\{u,v,p,q,s,z\}$. Put $a,b$ below $u,v$, put
+$u,v,\amin$ below each of $p,q$, and put $u$ below $s$.
+Use $r$ as least and $z$ as greatest in $K$, with only
+the further comparisons required by transitivity.
+Here $M(a)=\{u,v\}$ and $D=\{p,q\}$. The earlier test
+with two greatest endpoints fails. The exceptional-value
+condition works for $\alpha=u,\delta=v$, but fails for
+$\alpha=v,\delta=u$ because $u<s$ and $v\nleq s$.
+To obtain a positive example, add a second atom $a'$ of
+$A$ below $\amin,v$ and no other generators. We can now
+take $a'$ and $\delta=v$ for $\alpha=v$. The earlier
+test still fails at $u$. The construction gives a cover,
+using a genuine exceptional facet for $u$. The accompanying
+script checks this case directly and also checks a variant
+with several nontrivial choices on both branches.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{two}\emph{Two pure chains and a finite test for a cover},
+companion draft, \texttt{two-pure-chains.pdf}.
+\end{thebibliography}
+\end{document}

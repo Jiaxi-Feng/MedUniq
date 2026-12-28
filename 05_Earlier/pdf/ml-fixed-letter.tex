@@ -1,0 +1,304 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype}
+\usepackage[margin=1.06in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\KP}{\mathsf{KP}}
+\newcommand{\Var}{\operatorname{Var}}
+\title{Two vertices and one fixed letter\\in the Medvedev uniqueness problem}
+\author{Research note}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The uniqueness question for structurally complete intermediate
+logics with the disjunction property reduces to a single question
+about substitutions fixing one letter. For each binary Medvedev
+theorem, can its other letter be replaced so as to obtain a theorem
+while retaining both Boolean values of that letter when the fixed
+letter is true? A conclusion with a two-vertex refutation tests
+exactly these values. If the first image may instead use one
+arbitrary variable, a conclusion with a three-vertex refutation
+suffices. Both sizes are optimal. The positive answer to the
+restricted substitution question remains to be proved.
+\end{abstract}
+
+\section{The two conclusions}
+
+Write $\ML$ for validity on the frames of nonempty subsets of finite
+nonempty sets in reverse inclusion order. We call these frames
+simplices and their points teams. Let $H$ be an intermediate logic
+with structural completeness and the disjunction property. We
+use $\KP\subseteq H\subseteq\ML$ \cite{woj}. Structural completeness
+means that $A\to B\notin H$ gives a substitution $\sigma$ with
+$\sigma A\in H$ and $\sigma B\notin H$.
+
+For a binary formula $F(p,q)$ and a fixed conclusion $C(p,q)$,
+a witness means such a substitution for $F\to C$. We consider
+two restrictions on the first image:
+\[
+             \sigma p=p,\qquad\text{or}\qquad
+                         |\Var(\sigma p)|\le 1 .
+\]
+In either case arbitrarily many variables are permitted in
+$\sigma q$, including any that occur in $\sigma p$. Put
+\[
+ \begin{split}
+ e_q&=\neg q\lor\neg\neg q,\\
+ C_0&=\neg(p\land q)\lor\neg(p\land\neg q),\\
+ C_1&=\neg\neg p\ \lor\
+             \bigl((\neg\neg p\land(p\to e_q))\to e_q\bigr).
+ \end{split}                                                     \tag{1}
+\]
+The first test concerns just two Boolean assignments. The second
+requires a failure of $p$ despite its density on a subteam, as
+well as a terminal failure elsewhere.
+
+\begin{theorem}\label{main}
+The following are equivalent.
+\begin{enumerate}
+\item $H=\ML$.
+\item For every $F(p,q)\in\ML$ there is a witness for $F\to C_0$
+fixing $p$.
+\item For every $F(p,q)\in\ML$ there is a witness for $F\to C_1$
+with at most one variable in the first image.
+\end{enumerate}
+In item 2, omission of $\sigma C_0$ means precisely that $\sigma q$
+takes both Boolean values on assignments making $p$ true.
+The minimum simplex sizes of the two conclusions are two and
+three respectively. If $H\subsetneq\ML$, in neither item can
+one use a conclusion refutable on a smaller simplex to distinguish
+$H$ from $\ML$.
+\end{theorem}
+
+Notice that for every $F\in\ML$ both implications $F\to C_i$
+are outside $\ML$ and hence outside $H$. Ordinary structural
+completeness therefore supplies unrestricted witnesses to both.
+
+\section{Retaining a free letter}
+
+The following argument applies to every intermediate logic.
+For substitutions $\delta,\sigma$ write $\delta\sigma$ for
+first applying $\sigma$ and then $\delta$.
+
+\begin{lemma}\label{recover}
+Suppose
+\[
+                    A(p,q)=\neg\neg p\to B(p,\neg\neg q).
+                                                                  \tag{2}
+\]
+If $\sigma p=p$ and $\sigma q$ takes both Boolean values on
+assignments with $p$ true, then $A$ is intuitionistically
+equivalent to an instance of $\sigma A$. In particular,
+$\sigma A\in H$ implies $A\in H$.
+\end{lemma}
+\begin{proof}
+Choose Boolean assignments $\epsilon_0,\epsilon_1$ with $p=1$
+and with values $0,1$ respectively on $\sigma q$. Fix $p$ under
+$\delta$. Send each other input letter $b$ to
+$\bot,q,\neg q,\top$ according as
+$(\epsilon_0(b),\epsilon_1(b))=00,01,10,11$. Only the letters
+of $\sigma q$ need be treated. Classically,
+$p\to(\delta\sigma q\leftrightarrow q)$ is valid.
+Consequently
+\[
+ \IPC\vdash \neg\neg p\to
+        (\neg\neg\delta\sigma q\leftrightarrow\neg\neg q).
+\]
+Indeed apply Glivenko's theorem to the two classical implications
+with the input $p$ adjoined, and use that double negation preserves
+finite meets. Substitution of equivalents under $\neg\neg p$
+now gives $\IPC\vdash\delta\sigma A\leftrightarrow A$.
+\end{proof}
+
+For any formula $D$, $\neg D\in H$ exactly when $D$ is
+classically unsatisfiable. This uses Glivenko's theorem and
+classical soundness. Thus by disjunction, for any $\sigma$,
+omission of $\sigma C_0$ is equivalent to the simultaneous
+availability of the output assignments $11,10$. This proves
+the additional assertion about item 2.
+
+\begin{lemma}\label{unary}
+If $\sigma C_1\notin H$ and $|\Var(\sigma p)|\le1$, then
+$\sigma p$ is equivalent in $H$ to its single input letter,
+and $\sigma q$ takes both Boolean values when that letter is true.
+\end{lemma}
+\begin{proof}
+We recall why a simplex suffices here. A right formula is
+generated from the constants by conjunction, disjunction and
+implication with arbitrary antecedent and right consequent.
+These formulas are closed under substitution and $H$ agrees
+with $\ML$ on them. For a disjunction this follows by induction
+and disjunction in $\ML$, proved by placing two refutations on
+disjoint faces. For an omitted implication use structural
+completeness to prove its substituted premise while leaving
+the substituted right consequent unproved. By induction this
+consequent is also unproved in $\ML$, excluding validity
+of the original implication. This proves agreement.
+
+The formula $C_1$ is right. In a simplex refuting its image
+there is a vertex omitting $\sigma p$ and a subteam with all
+vertices forcing $\sigma p$ while $\sigma e_q$ fails and
+$\sigma(p\to e_q)$ holds. This subteam omits $\sigma p$.
+Its vertices realize both signs of $\sigma q$. Thus
+$\sigma p$ is Boolean nonconstant and cannot be equivalent
+to a regular formula, that is, a formula equal to its double
+negation.
+
+For clarity, the unary calculation uses Scott's law
+\[
+ ((j\to(b\lor\neg b))\to(\neg b\lor\neg\neg b)),
+                       \qquad j=\neg\neg b\to b .
+\]
+It is right and holds on simplices, since opposite terminal
+signs give a pair forcing $j$ and omitting $b\lor\neg b$.
+Classify a point of the canonical model by the first true
+entry in $b,\neg b,\neg\neg b,j,\top$. The sets of accessible
+classes are $1,2,13,124,12345$, using concatenation to list
+indices. These follow from the definitions, with Scott's
+law supplying class 4 above class 5. Consequently each unary
+truth depends only on class. If a formula is true just at
+the negative Boolean terminal among the two terminal classes,
+it is equivalent to $\neg b$. If true just at the positive
+one, it is equivalent to $b$ or $\neg\neg b$ according to
+whether class 3 is excluded or included. Only $b$ survives
+the preceding restrictions. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of the equivalences in Theorem~\ref{main}]
+Under equality the identity works for both tests. For $C_0$
+use vertices $11,10$. For $C_1$ add a vertex $00$, letting
+$p,q$ be true only on their designated singleton teams. On
+the first pair $p$ is dense, $e_q$ fails and $p\to e_q$
+holds. This refutes the second disjunct, and the last vertex
+refutes the first. Conversely every refutation of $C_1$
+requires three vertices by the argument of Lemma~\ref{unary}.
+
+Assume strict inclusion. The dense and regular reduction
+of \cite[section on one dense proposition and one regular
+proposition]{review} gives a formula $A$ of form (2)
+in $\ML\setminus H$. More explicitly one can take the
+test with conclusion $(\neg q\to p)\lor(\neg\neg q\to p)$
+there and curry its density hypothesis. A fixed-letter
+witness for $A\to C_0$ contradicts Lemma~\ref{recover}.
+For a witness to $A\to C_1$ as in item 3 use
+Lemma~\ref{unary}, replace the equivalent image by its
+single input letter and rename that letter to $p$
+by a permutation. Lemma~\ref{recover} again applies.
+\end{proof}
+
+\section{Sharpness and the difference between the two tests}
+
+For a conclusion refutable at one vertex, specialize $q$ to
+the constant prescribed at that vertex and keep $p$ fixed.
+Every binary Medvedev theorem becomes a unary Medvedev
+theorem and hence belongs to $H$. Indeed the five classes
+in Lemma~\ref{unary} can all be realized at roots of simplices:
+use constant truth or falsity, a pair with $p$ true only at
+singletons, a pair with one true vertex, or a triple with two
+true vertices and no larger true teams. The chosen terminal
+assignment still refutes the conclusion.
+
+More generally, if $C$ fails on a simplex with $n$ vertices,
+take $k=\lceil\log_2 n\rceil$ fresh letters and a surjective
+labelling of their Boolean assignments by those vertices.
+For each set $U$ of vertices let $g_U$ be the double negation
+of a Boolean description of its inverse image. Replace each
+letter by the disjunction of $g_U$ over its true teams $U$.
+In the free model the map to the set of available labels at
+terminals is a bounded surjection onto the simplex. Indeed
+every smaller nonempty label set is achieved by least restriction
+to its regular guard using $\KP$. Hence all Medvedev theorems
+hold after this substitution and $C$ still fails. For $n\le2$
+only one input letter is needed for both images together.
+This proves the remaining sharpness claim in Theorem~\ref{main}.
+
+In particular if $H\subsetneq\ML$, a separator $A$ of form
+(2) has the following exact behaviour. It has a witness for
+$A\to C_0$ using one variable in total, but none fixing $p$.
+For $A\to C_1$ it has a witness on two variables and no witness
+with at most one variable in the first image, even if the
+second image has no bound. The terminal count forces two
+variables in total for $C_1$ regardless of $H$.
+
+\begin{corollary}\label{arith}
+There is a computable map $D\mapsto A_D$ of arbitrary formulas
+to the form (2), independent of $H$, such that
+\[
+\begin{aligned}
+ D\in H
+  &\iff\text{there is a witness for } A_D\to C_0
+                  \text{ fixing }p,\\
+ \min_{\sigma A_D\in H,\ \sigma C_1\notin H}
+             |\Var(\sigma p)|
+  &=\begin{cases}1 & D\in H,\\2 & D\notin H.\end{cases}
+\end{aligned}
+\]
+In particular the existence of a witness under either restriction
+is at least as hard as theoremhood in $H$, even when an unrestricted
+witness is guaranteed in advance.
+\end{corollary}
+\begin{proof}
+Use the shortened binary translation in \cite[proof of the
+corollary in the section on a single unary conclusion]{review}
+followed by $\Psi$ of equation (26) there. Equivalently use
+the intermediate formula $A$ in the proof of
+\cite[Theorem 7]{binary}, before forming $F_A$.
+This yields $A_D\in H$ exactly when $D\in H$, with $A_D$
+of form (2) and with final consequent
+$(\neg q\to p)\lor(\neg\neg q\to p)$ up to intuitionistic
+equivalence. It holds on every simplex with at most three
+vertices. A failure requires a team on which $p$ is dense
+and each pure sign part omits $p$. Each part must then
+contain at least two vertices. Thus the labelling argument
+on the two specified countermodels supplies unrestricted
+witnesses for every $D$, with at most two input variables.
+If $D\in H$ use the identity, noting that a constant first
+image cannot refute $C_1$. Otherwise apply
+Lemmas~\ref{recover} and~\ref{unary} as before.
+\end{proof}
+
+\section{What the reduction requires}
+
+There is an elementary obstruction to removing $F\in\ML$
+from the question. Take
+\[
+ A_*=\neg\neg p\to
+          \bigl(((p\to e_q)\to e_q)\to(e_q\lor p)\bigr)
+\]
+as in \cite[final section]{null}. It fails on a three-vertex
+simplex with both signs of $q$ and $p$ true on all proper
+teams. At the root $p$ and $e_q$ fail and each team omitting
+$e_q$ contains a proper mixed pair forcing $p$, so
+$(p\to e_q)\to e_q$ holds. In contrast, on the refuting
+pair of $C_0$ with $p$ true just at the vertices, $p\to e_q$
+holds and $A_*$ holds. Ordinary structural completeness thus
+gives a witness for $A_*\to C_0$ even in $\ML$. A witness
+fixing $p$ is impossible by Lemma~\ref{recover}.
+
+The open step is therefore to retain the first letter and
+both Boolean signs for the second, using the full hypothesis
+of Medvedev validity. In particular a substitution taking
+$p$ to a regular description of a finite valuation generally
+loses the required freedom of $p$. The two-vertex test makes
+this distinction explicit.
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman
+and its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{review} \emph{Finite frames and free algebras in
+Friedman's Problem 41}, \texttt{friedman41-followup-review.tex}.
+\bibitem{null} \emph{A four-variable test for nullary exact
+unification in the Medvedev uniqueness problem},
+\texttt{ml-nullary.tex}.
+\bibitem{binary} \emph{Binary nullary unification and the
+uniqueness of Medvedev logic}, \texttt{ml-binary-nullary.tex}.
+\end{thebibliography}
+\end{document}

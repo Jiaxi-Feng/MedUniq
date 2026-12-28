@@ -1,0 +1,393 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hmargin=1.03in,vmargin=.95in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\sig}{\sigma}
+\newcommand{\nr}{\neg_R}
+\newcommand{\Bag}{\mathcal B}
+\newcommand{\sigm}{\Sigma}
+\newcommand{\tst}{\mathcal T}
+\newcommand{\kk}{\kappa}
+\newcommand{\gd}{\gamma}
+\title{An exact depth threshold for one proposition\\with regular parameters in Medvedev logic}
+\author{Research note}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We consider structurally complete intermediate logics with
+the disjunction property. Counting regular parameters as atoms,
+agreement with Medvedev logic holds through implication depth
+three for formulas with one unrestricted proposition. At depth
+four agreement is equivalent to unrestricted equality. All
+depth-four tests needed for this reduction have the same
+additional premise, a condition on deleting one vertex. The
+other premises have depth at most two, and all their varying
+values are restrictions of the same proposition. For a formula
+with $m$ distinct letters and implication subformulas in total,
+the translation adds exactly $k+2$ vertices to the least finite
+simplex refutation, where $k$ marker positions supply
+$m$ distinct nonempty sets of equal size.
+\end{abstract}
+
+\section{A threshold with an unbounded number of parameters}
+
+Let $\ML$ be validity on the simplices $M_V$ of nonempty
+subsets of a finite nonempty set ordered towards smaller
+subsets. Let $H$ be a structurally complete intermediate logic
+with the disjunction property. We use $H\subseteq\ML$.
+Consider formulas in $p$ and finitely many regular parameters
+$\neg\neg a_j$. Their \emph{relative depth} counts $p$,
+the parameters and the constants as atoms. Take the maximum
+at meets and joins, and add one to the maximum at implications.
+It is convenient also to count each double negation of a
+Boolean test as a single guard. Such a guard is true exactly
+where all accessible terminals pass its test. The proof
+through depth three allows these dependencies directly.
+For the reduction at depth four we explain in Section 5 how
+to use independent regular parameters.
+
+\begin{theorem}\label{threshold}
+Agreement between $H$ and $\ML$ holds for every such formula of
+relative depth at most three. Agreement through relative depth
+four is equivalent to $H=\ML$. The latter still holds for the
+specific family in Section~\ref{code}, with $p$ required to be
+true on every one-colour team.
+\end{theorem}
+
+The number of available parameters varies with the formula.
+In particular this theorem is compatible with the higher
+depths obtained for two colours under additional premises
+in \cite{depth,columns}. The construction below uses the deletion
+condition from \cite[Section 8]{joint}. It eliminates the
+independent letters for the names of subformulas, and preserves
+membership in each logic separately.
+
+\subsection*{Proof through depth three}
+
+Use the guard extension of the simultaneous transfer theorem
+\cite[Theorem 2 and Corollary 4]{joint}, with all letters
+assigned to the lower valuation. We recall the part needed
+here. A right formula is built from constants using meets,
+joins and implications with arbitrary antecedent and right
+consequent. The class $\Bag$ contains letters and right
+formulas, and is closed under meets, joins and $g\to B$
+for a regular guard $g$ and $B\in\Bag$. The class $G$
+contains $\Bag$ and is closed under meets, joins and
+$B\to G$ for $B\in\Bag$. The last class contains $G$
+and is closed under meets, joins and implication with
+antecedent in $G$ and consequent in the last class.
+Agreement holds throughout this last class. Finite lists of
+truths in $G$ and omissions in the last class at a prime
+$H$-theory are realized together on a finite simplex.
+
+Every depth-one formula in our language is equivalent to
+a member of $\Bag$. Indeed a lattice expression $L$ is
+equivalent to $L_0\lor(p\land L_1)$ with $L_0\le L_1$,
+where $L_i$ substitutes the corresponding constant for $p$,
+leaving the regular parameters untouched. Thus
+\[
+       L\to K\quad\longleftrightarrow\quad
+       (L_0\to K)\land((p\land L_1)\to K_1).
+\]
+The second implication is right since regular parameters
+have right representatives. Write $L_0$ as a join of meets
+of regular parameters. Each meet is a regular guard, so the
+first implication is a meet of permitted guard implications.
+The empty cases use the constants. This proves the assertion.
+Consequently relative depth two lies in $G$ up to equivalence,
+and depth three in the last class, proving the first part.
+In fact the entire relative depth-two type at a point is
+simultaneously realizable, since over a fixed finite alphabet
+there are only finitely many formulas up to equivalence at
+each fixed depth.
+
+\section{One fixed premise}\label{code}
+
+For a formula $A$ in the ordinary language
+$\bot,\top,\land,\lor,\to$, let $m$ count its distinct letters
+and its distinct subformulas whose principal connective is
+$\to$, counting the two sets together. Use a set $W$ of $k$
+marker colours with $k\ge1$ and enough nonempty subsets of one
+size for $m$ indices. For example one can take the least
+positive $k$ for which
+$\binom{k}{\lceil k/2\rceil}\ge m$.
+Assign distinct such sets $S_i$ to the indices. Write
+\[
+     \Omega=\{X,0,\xi\}\cup W,\qquad
+     [U]=\gd_U\to p,\qquad
+     E=\bigvee_{j\in\Omega}\gd_{\Omega\setminus\{j\}},
+     \qquad g=\gd_{\Omega\setminus\{\xi\}} .
+\]
+Here $\gd_U$ tests that the support is contained in $U$.
+Use a surjective Boolean partition into the colours $\Omega$
+and take the double negation of the Boolean description of
+each union. Thus $E$ means that a colour is absent. In set
+subscripts we abbreviate unions by juxtaposition.
+The colour $X$ is used for the original model, and $0$ is
+reserved for testing its conclusion. The following formula
+is the same for all $A$, up to the name of the guard $g$:
+\[
+              D(g,p)=\big((g\to p)\to(p\lor g)\big)
+                                              \to(p\lor g).
+\tag{1}
+\]
+One may always take $g=\neg a$ using a dedicated bit $a$
+for $\xi$.
+
+Define lattice expressions $Z_B$ for the subformulas of $A$.
+Use the constants themselves, preserve meets and joins, and
+put
+\[
+ Z_b=[XS_b]\quad\text{for a letter }b,\qquad
+ Z_i=[XS_i\xi],\quad K_i=[XS_i]\quad\text{for }i=(B\to F).
+\]
+We use $Z_i$ also for $Z_{B\to F}$. Put $\rho=[X0]$.
+For two expressions write $U\preceq V$ for the formula
+$U\to(E\lor V)$, and $U\simeq V$ for both comparisons.
+These comparisons constrain every successor with all colours
+present.
+
+Let $\sigm_A$ be the conjunction of the following formulas.
+\begin{enumerate}
+\item Include $[\{j\}]$ for every colour $j$ and $[X\xi]$.
+For each arrow index $i$, also include
+\[
+             [S_i\xi],\qquad
+             [X(S_i\setminus\{s\})\xi]\quad(s\in S_i).
+\tag{2}
+\]
+\item For every $i=(B\to F)$ include
+\[
+              Z_i\land Z_B\preceq Z_F,\qquad
+              Z_F\preceq Z_i,\qquad
+              K_i\simeq Z_B\lor Z_i.
+\tag{3}
+\]
+\item Include $Z_A\preceq\rho$.
+\end{enumerate}
+The output is
+\[
+                 \tst_A=(\sigm_A\land D(g,p))\to(E\lor\rho).
+\tag{4}
+\]
+Only (1) in the premise has depth greater than two. All
+symbols except $p$ are regular parameters, abbreviations
+or logical symbols.
+
+\begin{theorem}\label{exact}
+For $J=H$ and for $J=\ML$ separately,
+\[
+                        A\in J\quad\Longleftrightarrow\quad
+                                      \tst_A\in J.
+\]
+Write $\kk(A)$ for the least size of a simplex refuting $A$,
+or infinity if none exists. Then
+$\kk(\tst_A)=\kk(A)+k+2$, with infinity unchanged.
+\end{theorem}
+
+\section{Encoding a refutation}
+
+Take a simplex refuting $A$ at the root, or the prime-filter
+model of the countably generated free $H$-algebra if $A\notin H$.
+The latter has a least point by disjunction. Call the model $Y$.
+Give it colour $X$ and adjoin one vertex of every other colour
+by product with deletion. Thus a point retains an optional
+$y\in Y$ and a subset of the new vertices, at least one
+coordinate in total. Successors advance the coordinate and
+may delete vertices and the coordinate. This is a simplex
+in the finite simplex case. For a free cone we use the
+product lemma as in \cite[Section 2]{shared}. Every $H$-theorem
+holds for persistent input tables whose slices over fixed
+sets of new vertices are formula values on the cone. The
+marker bits can be taken constant on each factor with the
+required terminal assignment.
+
+Define $p$ by imposing the following requirements together.
+A requirement whose triggering coordinates are missing is
+vacuous.
+\begin{enumerate}
+\item If $y$ and $0$ are present, require $A$ at $y$.
+If $0$ and $\xi$ are both present, set $p$ false.
+\item For a letter $b$, when all of $S_b$ are present,
+require $b$ at $y$ if $y$ is present. If $S_b$ and $\xi$
+are retained together, set $p$ false even without $y$.
+\item For $i=(B\to F)$, when $y$ and all of $S_i$ are
+present, require at $y$
+\[
+                 \begin{cases}
+                 B\lor(B\to F)&\text{if $\xi$ is absent},\\
+                 B\to F&\text{if $\xi$ is present}.
+                 \end{cases}
+\]
+\end{enumerate}
+These conditions are persistent. In particular deleting $\xi$
+weakens the last requirement. Because the codes are nonempty
+and incomparable, each individual slice used in (2) imposes
+no requirement. All one-colour teams force $p$. At a full
+point the restriction to $XS_i$ or $XS_i\xi$ keeps just
+the indicated coordinates. No other code is retained there.
+It follows by induction that $Z_B$ reads $B$ at $y$,
+$K_i$ reads $B\lor(B\to F)$, and $\rho$ reads $A$.
+Thus (3) and the last comparison hold at every full point.
+The root omits $E\lor\rho$.
+
+To verify (1), take any point omitting $p\lor g$. It retains
+$\xi$. If it retains $0$ or an entire letter code, drop
+everything except $\xi$ and that vertex or code. The resulting
+point still omits $p\lor g$ and forces $g\to p$, since
+deleting $\xi$ removes the obstruction. Otherwise an arrow
+requirement fails. Keep $y,S_i,\xi$ for that arrow and advance
+$y$ to a witness forcing $B$ and omitting $F$. This point
+still omits $p\lor g$. On deleting $\xi$ the arrow requirement
+holds by $B$, so $g\to p$ holds at the point before deletion.
+This supplies the required successor in every case, proving
+(1). Thus $\tst_A\notin J$ whenever $A\notin J$, with the
+stated upper bound in the finite case.
+
+\section{Recovering the original refutation}
+
+We give the common part of the decoding first. Assume a
+product of a pure $X$-cone $P$ and one vertex of each colour
+in $W\cup\{\xi\}$, by deletion. At $w\in P$ read
+$[XS]$ as the value of $p$ at $(w,S)$ for the indicated set
+of vertices $S$. These are persistent readings. Suppose
+(1) and (2) hold, the comparisons (3) are satisfied as
+ordinary pointwise inequalities on $P$, and $Z_A$ is false
+at its root.
+
+Give each original letter $b$ its reading $Z_b$ on $P$.
+Then $Z_B$ agrees with $B$ there. Only the reverse direction
+at an implication needs proof. Suppose $Z_i$ fails at $w$.
+At $(w,S_i,\xi)$ the formula $p\lor g$ fails. By (1) there
+is a successor forcing $g\to p$ and still omitting $p\lor g$.
+It retains the entire code and a core coordinate $w'\ge w$
+by (2), as well as $\xi$. Consequently $Z_i$ is false at
+$w'$ while $K_i$ is true by deleting $\xi$. By (3), $Z_B$
+holds and $Z_F$ fails at $w'$. Conversely if $Z_i$ holds,
+the first comparison and persistence give $Z_B\to Z_F$.
+This proves the induction and the failure of $A$.
+
+\subsection*{From a finite simplex}
+
+Start at a team forcing the premise of (4) and omitting its
+conclusion. Every colour occurs. Keep all vertices of colours
+$X,0$ and choose one vertex of each other colour. The omission
+of $\rho$ is preserved since the entire $X0$ part is unchanged.
+For every nonempty team of $X$-vertices restore all the selected
+external vertices and all the $0$-vertices. This gives a full
+team on which (3) holds. The readings of (3) ignore the
+$0$-vertices, so they give the required pointwise comparisons
+on the simplex $P$ of $X$-vertices. At the whole $X$-team
+$Z_A$ fails by the last comparison. Dropping $0$ leaves (1)
+and (2) true. Decoding now gives a failure of $A$ on $P$.
+There was at least one vertex of each of the $k+2$ other
+colours, proving the lower bound.
+
+\subsection*{From a failure in $H$}
+
+By structural completeness substitute to make the premise
+of (4) a theorem while leaving $E\lor\rho$ unproved.
+Use the resulting formula values at the free root. Terminal
+colours are now given by the substituted Boolean tests.
+Every colour occurs. Let $y_0$ be the least restriction
+of the root to $X0$. It omits $p$ by failure of $\rho$.
+Put $Y=\up y_0$. For each other colour choose a singleton
+with the raw Boolean assignment of a terminal of that colour.
+Adjoin them by product with deletion. Retain all raw input
+values on $Y$ and set raw letters false on the new nonsingleton
+combinations. The product validates the substituted premise.
+Its root still omits $\rho$, since the whole $Y$ factor alone
+has been kept. It has all colours, so $Z_A$ fails there.
+
+Write $P$ for the cone at the least $X$-restriction of $y_0$.
+Every $w\in P$ is the least $X$-restriction of a point
+$y\in Y$ retaining both $X$ and $0$. This is the lifting of
+separate pure advances by the strong union law
+\cite[Section 2]{shared}. Retain all the new vertices with
+this $y$. Since $[XS]$ in (3) excludes $0$, it reads the
+substituted $p$ at $(w,S)$, the least restriction to those
+colours. Thus (3) gives the pointwise comparisons on $P$.
+At its root use $y_0$ itself to obtain the failure of $Z_A$.
+Restrict to the product with $P$, dropping colour $0$.
+All readings on $P$ are formula values: the slices of a
+formula on the product with the finitely many singletons
+are formula values on the principal cone, by induction on
+the formula or the product calculation of \cite{shared}.
+The decoded failure therefore refutes membership of $A$ in
+$H$. This proves Theorem~\ref{exact}.
+
+\section{Ordinary depth and a finite formulation}
+
+First take independent regular parameters $r_j=\neg\neg a_j$,
+one per colour. Replace $\gd_U$ by $\bigwedge_{j\notin U}r_j$.
+Add to the premise of (4) the last two conditions below.
+For an ordinary depth-four formula use fresh letters $r_j$
+instead and add all three conditions.
+\[
+  \bigwedge_j(\neg\neg r_j\to r_j),\qquad
+  \neg\bigwedge_j r_j,\qquad
+  \bigwedge_{j\ne l}\neg\neg(r_j\lor r_l).
+\]
+These conditions require each terminal to omit exactly one
+parameter, and regularity then gives the desired guards.
+Conversely the missing-colour parameters satisfy these
+conditions. In the free-model decoding these requirements
+are among the theorems after substitution, so the same
+partition is available on the products. Thus the proof of
+Theorem~\ref{exact} works in both versions. With independent
+regular parameters the added conditions have relative depth
+at most two, completing Theorem~\ref{threshold}. With fresh
+letters the ordinary depth is at most four. The relative lower
+bound does not apply to arbitrary formulas in unrestricted
+letters.
+
+For clarity we state exactly what remains concerning (1).
+Call a vertex inside if its colour differs from $\xi$. Write $K$
+for the family of teams omitting $p$. This family is closed
+under enlargement. By the deletion lemma \cite[Lemma 10]{joint},
+(1) holds precisely when each minimal inside member $T$ of $K$
+and each vertex $v$ of colour $\xi$ satisfy
+\[
+ \exists t\in T\qquad (T\setminus\{t\})\cup\{v\}\in K .
+\tag{5}
+\]
+Indeed a minimal omission of $p\lor g$ must contain a $\xi$
+vertex. If it still omits $g\to p$, its inside part already
+omits $p$, so only one $\xi$ vertex is present. Minimality
+then gives exactly a violation of (5). The converse is
+immediate by adjoining the offending vertex to $T$.
+
+Without (1), every failure of (4) in $H$ has a finite
+realization by the relative depth-three result. With (1)
+present the remaining issue is to arrange (5) simultaneously
+with the comparisons, retaining the failure of $\rho$.
+The depth reduction does not prove this simultaneous assertion.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{joint} \emph{Two valuations on one simplex and a
+dependency test for the Medvedev uniqueness problem},
+\texttt{ml-joint-transfer.tex}.
+\bibitem{shared} \emph{One shared implication for all disjunctions
+and arrows in the Medvedev uniqueness problem},
+\texttt{ml-shared-clause.tex}.
+\bibitem{depth} \emph{Six vertices for depth-three observations
+in the Medvedev uniqueness problem}, \texttt{ml-depth-three.tex}.
+\bibitem{columns} \emph{Changing columns and exact depth-four types
+in a test for Medvedev uniqueness}, \texttt{ml-changing-columns.tex}.
+\end{thebibliography}
+\end{document}

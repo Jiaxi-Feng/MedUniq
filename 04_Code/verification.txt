@@ -1,0 +1,284 @@
+﻿Finite checks for the new papers | 28 December 2026
+Python 3.12.14 / NumPy 2.3.5 / Windows / PYTHONHASHSEED=0
+All 31 scripts exited normally. Assertion checks were enabled.
+These computations are finite examples and regression tests. See the papers for proofs.
+
+$ python -B fixed_premise.py --tiles example_wang.json --output example_wang_formula.json
+JSON matches example_wang_formula.json
+$ python -B binary_witnesses.py --tiles example_wang.json --output binary_wang.json
+JSON matches binary_wang.json
+$ python -B graph_unifiers.py --vertices 5 --edges 12 23 34 45 51 --out graph_cycle5.json
+JSON matches graph_cycle5.json
+$ python -B graph_kernels.py --vertices 2 --complete --out kernel_2.json
+JSON matches kernel_2.json
+
+$ python -B review_formula.py
+Example p -> * : all 35 clauses, description true, Omega false, 2047 points.
+Read back both evaluations on all 3 data teams. The translated formula fails at the full data team.
+Duplicating a marker: (4095, True)
+Templates 13 data valuations 130 including 35 countermodels.
+Checks succeeded.
+Exit code = 0
+
+$ python -B review_three_vertices.py
+tested all tags, repeated marks, ordinary and hatted inputs on 3 data vertices 126 cases 113 negative
+control clash rejected
+Exit code = 0
+
+$ python -B binary_witnesses.py --self-test
+Six-vertex valuations: 64
+Full simplex code test, teams: 4095 active: 90
+Symmetric two-face tests: 2 x 4095 teams
+Data test 8 x 8 designated teams 3529 tiling True
+Data test 8 x 8 designated teams 3529 tiling True
+Data test 8 x 8 designated teams 3529 tiling False
+Two-tile binary DAG nodes: 5372
+Exit code = 0
+
+$ python -B check_admissible_implications.py
+Nine points, SU verified over 21 upsets
+Prefix pairs on nine points 441
+P0 bounded maps and guard readings on 51 rooted orders
+Additional prefix tests 4510
+Mixed implication tests 65812
+Quantitative inequalities checked 7315
+Exit code = 0
+
+$ python -B check_binary_input.py
+23 checks passed on 884,735 points
+No ML separator is assumed in this finite test. Base input A_1 = h.
+Exit code = 0
+
+$ python -B check_bounded_disjunction.py
+k=2, smallest n=7169, d=11: directed differences and disjoint paths OK
+k=3, smallest n=2883585, d=19: directed differences and disjoint paths OK
+k=4, smallest n=326417514497, d=35: directed differences and disjoint paths OK
+k=5, smallest n=2582544170319337226241, d=67: directed differences and disjoint paths OK
+P_1: 10 points, 25 generated upsets, 8 diagram tests OK, simplex teams checked: 1023
+P_2: 13 points, 35 generated upsets, 8 diagram tests OK, simplex teams checked: 8191
+P_3: 16 points, 45 generated upsets, 8 diagram tests OK, simplex teams checked: 65535
+P_4: 19 points, 55 generated upsets, 8 diagram tests OK, simplex teams checked: skipped
+P_5: 22 points, 65 generated upsets, 8 diagram tests OK, simplex teams checked: skipped
+P_6: 25 points, 75 generated upsets, 8 diagram tests OK, simplex teams checked: skipped
+P_7: 28 points, 85 generated upsets, 8 diagram tests OK, simplex teams checked: skipped
+P_8: 31 points, 95 generated upsets, 8 diagram tests OK, simplex teams checked: skipped
+8 labels: both links on 2040 nonempty mask/label pairs OK
+All listed finite checks passed.
+Exit code = 0
+
+$ python -B check_branching.py
+17 mixed points, 128 rows, 4095 columns.
+524160 mixed cells verified for both projection bits and exact cone images.
+Exit code = 0
+
+$ python -B check_cofinal.py
+Sharp example A,E,B,D = (2, 1, 3, 2)
+26 roots, 1334 active teams, 321 with both pure successors.
+All assertions passed.
+Exit code = 0
+
+$ python -B check_downsets.py
+2 vertices: 1 families
+3 vertices: 8 families
+4 vertices: 113 families
+5 vertices: 6893 families
+21036 family/colour cases, 14660 satisfy both decisions. No sharp instance.
+All nine constructions passed. (*,*) meets the sharp test on six vertices.
+Exit code = 0
+
+$ python -B check_facets.py
+depth, payload size, total positions: (0, 2, 147454)
+depth, payload size, total positions: (1, 2, 1179646)
+depth, payload size, total positions: (2, 1, 147454)
+depth, payload size, total positions: (3, 1, 589822)
+Exit code = 0
+
+$ python -B check_five_point.py
+The principal definitions are exact.
+suborder empty lifts 1
+suborder i lifts 2
+suborder c lifts 2
+suborder ci lifts 4
+suborder *i lifts 1
+suborder +ci lifts 2
+suborder -ci lifts 3
+suborder *ci lifts 2
+suborder +-ci lifts 1
+suborder *+ci lifts 1
+suborder *-ci lifts 1
+suborder *+-ci lifts 0
+masks 01 00 delay True edge signs [1]
+masks 01 10 delay True edge signs [0]
+masks 11 00 delay False edge signs [0]
+masks 11 10 delay False edge signs [0, 1]
+abstract endpoint budget 2 possible shapes []
+abstract endpoint budget 3 possible shapes []
+abstract endpoint budget 4 possible shapes [(2, 2), (3, 1)]
+combined simplex checks 63 teams
+All finite checks passed.
+Exit code = 0
+
+$ python -B check_indices.py
+Triangle (words, points, passes): [((1, 7, True), 4), ((2, 13, True), 6), ((3, 19, False), 4), ((4, 27, False), 1)]
+Rectangle outputs 4 full points 54 tested full cones 567
+Rectangle outputs 6 full points 126 tested full cones 1323
+Rectangle outputs 9 full points 294 tested full cones 3087
+Collapsed corners outputs 7 full points 156 tested full cones 1701
+Exit code = 0
+
+$ python -B check_joins.py
+Numbered frames through 7 points: 5232 {'covered': 464, 'restriction': 3855, 'advance': 686, 'join': 175, 'cube': 52}
+Covers verified: {'teams': 27274, 'largest simplex': 10, 'fails without markers': 270}
+Flags 2 (1, 2, 3, 3, 3) frame size 36
+Flags 3 (3, 5, 6, 7) frame size 25
+Flags 4 (7, 11, 13) frame size 25
+Additional finite checks: {'teams': 102397, 'largest simplex': 16}
+Exit code = 0
+
+$ python -B check_kernel_generation.py
+96 formulas
+1 points, 1 labelled orders, 1536 tuple comparisons, 16 block comparisons OK
+2 points, 1 labelled orders, 7776 tuple comparisons, 81 block comparisons OK
+3 points, 2 labelled orders, 84576 tuple comparisons, 881 block comparisons OK
+4 points, 7 labelled orders, 1630176 tuple comparisons, 16981 block comparisons OK
+Exit code = 0
+
+$ python -B check_lifts.py
+81 intervals passed, including one-point intervals
+All three possible realizing colours of t are excluded
+All 63 cones of the six-vertex simplex passed
+Exit code = 0
+
+$ python -B check_multiplicative_input.py
+24 checks passed on 884,735 points
+No ML separator is assumed in this finite test. Base input A_1 = h.
+Exit code = 0
+
+$ python -B check_projection.py
+{'models': 350, 'common sets': 19474, 'default choices': 2914, 'max indices': 9}
+Exit code = 0
+
+$ python -B check_projective_covers.py
+n=1: 1 increasing rooted frames
+n=2: 1 increasing rooted frames
+n=3: 2 increasing rooted frames
+n=4: 7 increasing rooted frames
+188 formulas, 71252 cases, 1368 used the second part.
+All finite checks passed.
+Exit code = 0
+
+$ python -B check_pure_chains.py
+Passed 16 labels, 6 vertices, 63 teams, full height 5, test True.
+Passed 11 labels, 5 vertices, 31 teams, full height 4, test False.
+Exit code = 0
+
+$ python -B check_quotient_iterations.py
+1 posets of size 1 in reverse topological numbering, triples, extra interval tuples and fixed masks = (8, 20, 4)
+2 posets of size 2 in reverse topological numbering, triples, extra interval tuples and fixed masks = (91, 511, 30)
+7 posets of size 3 in reverse topological numbering, triples, extra interval tuples and fixed masks = (1474, 17086, 376)
+40 posets of size 4 in reverse topological numbering, triples, extra interval tuples and fixed masks = (33891, 761691, 7375)
+357 posets of size 5 in reverse topological numbering, triples, extra interval tuples and fixed masks = (1099986, 0, 217474)
+All 256 Boolean actions, 65536 compositions OK
+Positive iteration and chain tests through 64 OK
+Exit code = 0
+
+$ python -B check_regions.py
+2406 small models with both pure regions, 595 minimal-part instances, 49 balanced G-failures.
+1091 instances of the two-marker construction, 212407 active teams.
+All assertions passed.
+Exit code = 0
+
+$ python -B check_residual_substitutions.py
+specialization M1: 16 assignments, 0 nontop
+specialization M2: 625 assignments, 8 nontop
+specialization M3: 130321 assignments, 1848 nontop
+common disjunct recursion: 15625 assignments
+bottom source n=0: only the full team fails (2 vertices, 3 teams)
+bottom source n=1: only the full team fails (4 vertices, 15 teams)
+bottom source n=2: only the full team fails (8 vertices, 255 teams)
+bottom source n=3: only the full team fails (16 vertices, 65535 teams)
+All finite checks passed.
+Exit code = 0
+
+$ python -B check_residual_tables.py
+Five codes: ['1011', '0101', '0010', '0001', '0000']
+Index tests: 96
+Comparable dense pairs on M2 and M3 with proper u: [4, 95]
+All table checks passed.
+Exit code = 0
+
+$ python -B check_shared_disjunct.py
+Translation tests by slot count 1 to 4: [879, 153, 103, 52] total 1187
+Active teams and marks: [(128, 353), (256, 690), (128, 353), (256, 690), (128, 353), (256, 690), (128, 353), (256, 690), (128, 353), (256, 690)]
+Exit code = 0
+
+$ python -B check_singleton_axis.py
+Asymmetric 100 rows, 25500 positions, 3032705 comparable pairs. Passed.
+Symmetric 115 rows, 29325 positions, 3669510 comparable pairs. Passed.
+Exit code = 0
+
+$ python -B check_tree.py
+{'cones': 99852, 'attachments': 5913, 'trees': 874}
+Exit code = 0
+
+$ python -B fixed_premise.py --self-test
+All persistent p,q valuations on simplices of sizes 1..4: 28279 of which 3677 force the premise
+Selector roots: 24 auxiliary order: 59 tested states of two copies: 3480
+Ternary decoding on 1151 product points, active slice size 15
+Data test 4 x 4 designated teams 349 tiling True
+Data test 8 x 4 designated teams 1087 tiling True
+Data test 8 x 4 designated teams 1087 tiling False
+Two-tile ternary DAG nodes: 2486
+Exit code = 0
+
+$ python -B graph_kernels.py --test
+shared stages, graph-valuation pairs 1099372
+full simplex: graph m = 1 vertices 4 nonempty teams 15
+full simplex: star m = 1 vertices 8 nonempty teams 255
+full simplex: graph m = 2 vertices 8 nonempty teams 255
+full simplex: star m = 2 vertices 20 nonempty teams 1048575
+full simplex: graph m = 3 vertices 12 nonempty teams 4095
+full simplex: graph m = 3 vertices 12 nonempty teams 4095
+full simplex: small m = 1 vertices 3 nonempty teams 7
+full simplex: triple m = 1 vertices 13 nonempty teams 8191
+all checks passed
+Exit code = 0
+
+$ python -B graph_unifiers.py --test
+vertices 1 edges 0 graph mask 0 valuations 28279
+vertices 2 edges 0 graph mask 0 valuations 6992
+vertices 2 edges 1 graph mask 1 valuations 6992
+vertices 3 edges 0 graph mask 0 valuations 130962
+vertices 3 edges 1 graph mask 1 valuations 130962
+vertices 3 edges 1 graph mask 2 valuations 130962
+vertices 3 edges 2 graph mask 3 valuations 130962
+vertices 3 edges 1 graph mask 4 valuations 130962
+vertices 3 edges 2 graph mask 5 valuations 130962
+vertices 3 edges 2 graph mask 6 valuations 130962
+vertices 3 edges 3 graph mask 7 valuations 130962
+vertices 4 edges 6 valuations 3157
+vertices 4 edges 4 valuations 3157
+vertices 5 edges 10 valuations 15689
+vertices 5 edges 5 valuations 15689
+Passed 15 graphs and 1127651 graph-valuation pairs.
+Exit code = 0
+
+$ python -B one_letter_changes.py
+Sharpness checked on 9 pairs through m=k=3.
+(1,) 2 tables checked.
+(2,) 4 tables checked.
+(3,) 8 tables checked.
+(2, 2) 16 tables checked.
+(2, 3) 64 tables checked.
+(2, 2, 2) 256 tables checked.
+Interval checks (points, images, upsets): (25, 9, 48)
+Rectangle lower bound checked on 25 pairs.
+Exit code = 0
+
+$ python -B row_unifiers.py --self-test
+Persistent pairs tested 28279 premise true 14778
+Table and linear formulas compared 5331 plus all designated edges for k=1..5
+Separator 1 vertices 4 teams 15 A true, B_n false, both images recovered
+Separator 2 vertices 8 teams 255 A true, B_n false, both images recovered
+Separator 3 vertices 13 teams 8191 A true, B_n false, both images recovered
+Exit code = 0

@@ -1,0 +1,575 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\Un}{\operatorname{Un}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\title{A countable rule in two letters\\
+and the uniqueness of Medvedev logic}
+\author{Research note}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $H$ be a structurally complete intermediate logic with
+the disjunction property. We show that $H=\ML$ is equivalent
+to compactness of substitutional consequence between Medvedev
+theorems on two letters. Under strict inclusion there is a
+decreasing sequence of binary Medvedev theorems whose simultaneous
+$H$-unifiers are precisely the unifiers of one binary formula
+$F\in\ML$. No finite part has this property. We give the exact
+Boolean supports required by the finite counterexamples and
+a countable family of independent binary Medvedev theorems over
+$H$. Their truth values map one cone of the two-generated
+prime-filter space boundedly onto the countable Boolean cube. The construction identifies one vertex of a finite simplex
+with a cone that carries another valuation. A definable test
+recovers the original simplex on the overlap.
+\end{abstract}
+
+\section{What compactness would be sufficient}
+
+Write $\ML$ for the intuitionistic logic of the finite simplices,
+whose worlds are the nonempty subsets of a finite nonempty set,
+ordered by reverse inclusion. For a set of formulas $\Sigma$ put
+\[
+      \Un_H(\Sigma)=\{\sigma:\ \sigma A\in H\ 
+                                      \text{for every } A\in\Sigma\}.
+\]
+All substitution images are finite formulas, with any finite
+number of fresh letters allowed on the two displayed arguments.
+Abbreviate $\Un_H(\{F\})$ to $\Un_H(F)$. A rule $\Sigma/F$
+is admissible if $\Un_H(\Sigma)\subseteq\Un_H(F)$. Ordinary
+structural completeness identifies admissibility with derivability
+for \emph{finite} premise sets. We use the bounds
+$\mathsf{KP}\subseteq H\subseteq\ML$ of \cite{woj}.
+
+\begin{theorem}\label{main}
+For such an $H$ the following are equivalent.
+\begin{enumerate}
+\item $H=\ML$.
+\item Whenever $\Sigma\cup\{F\}\subseteq\ML$ uses only $p,q$
+and $\Sigma/F$ is admissible in $H$, some finite subset of
+$\Sigma$ already gives an admissible rule with conclusion $F$.
+\item If $T_1,T_2,\ldots,F\in\ML$ use only $p,q$ and
+\[
+ H\vdash F\to T_k,\qquad H\vdash T_{k+1}\to T_k,\qquad
+ \bigcap_{k\ge1}\Un_H(T_k)=\Un_H(F),
+\]
+then $H\vdash T_k\to F$ for some $k$.
+\end{enumerate}
+\end{theorem}
+
+Here compactness means that admissibility is witnessed by a finite
+subset of the premises. In particular this property is a question
+about substitutions with values in a free algebra, beyond ordinary
+compactness of syntactic derivability.
+
+The first implication is immediate since every substitution
+preserves membership in $\ML$. For the second take the largest
+index in a nonempty finite part and apply structural completeness.
+An empty part can be enlarged. The rest of the note proves the
+last implication by contrapositive. In the sequence we construct
+the two individual entailments in item 3 even hold in $\IPC$.
+
+\section{A sequence independent of the separator}
+
+Use the ordinary operation of \cite{step}, with variables $u,v$.
+Put
+\[
+ \Delta=\neg\neg u\land(v\to u),\quad C=\neg\neg v,\quad
+ e=C\lor\neg v,\quad W=C\lor(C\to u).
+\]
+For a formula $T(u,v)$ let $T^+$ replace bottom by $e$, $u$ by
+$e\lor(C\to v)$ and $v$ by $e\lor u$, preserving the three binary
+connectives. It holds at all points forcing $e$. On the order
+omitting $e$ it reads $T$ at the indicated inputs. Write
+\[
+        D_0=\Delta,\qquad D_{k+1}=\Delta\land D_k^+
+                                             \land(W^+\to W).
+        \tag{1}\label{iteration}
+\]
+By induction $D_{k+1}$ entails $D_k$ intuitionistically. The
+translation preserves intuitionistic implications between
+formulas by its induced-order semantics.
+
+For a nonempty finite set $S$ of Boolean assignments on some
+finite input alphabet, $g_S$ denotes the double negation of
+a Boolean description of $S$. A witness on $S$ for $A/B$
+has $g_S\to\sigma A\in H$ and $g_S\to\sigma B\notin H$,
+using only the indicated input alphabet.
+
+\begin{lemma}\label{sizes}
+Every witness for $D_k/W$ on $S$ needs $|S|\ge k+2$.
+Every team of a simplex forcing $D_k$ and omitting $W$ has at
+least $k+3$ vertices. There is such a simplex on exactly $k+3$
+vertices. There is also such a model made by the product with
+deletion of a two-point chain and $k+1$ singleton factors.
+\end{lemma}
+\begin{proof}
+For $k=0$ a witness needs the two terminal signs of $v$.
+On a simplex the positive part must omit the dense $u$, so has
+at least two vertices, and a negative vertex is needed as well.
+Use two positive vertices and one negative vertex, $u$ just on
+singletons and $v$ just on the two positive singletons.
+For the alternative model use a chain with $u=v$ true only at
+its top and a negative singleton with $u$ true and $v$ false,
+both letters false on mixed pairs.
+
+For the first bound apply Theorem 1 of \cite{step} repeatedly.
+Each step removes at least one assignment. To recall the
+argument, from a witness take the least restriction to the
+positive assignments and pair it with any one negative terminal.
+On this product the mixed part is a copy of the positive cone.
+The translated premise holds and the translated conclusion
+fails at its root by $W^+\to W$. The two readings are formulas
+on the original input alphabet. In the simplex case keep all
+positive vertices and one negative vertex. The same mixed part
+is precisely the positive simplex, giving the vertex bound.
+
+In either construction enlarge the old model by one singleton
+using the following table. Write $a,b$ for the previous values
+of $u,v$. The symbol $\star$ denotes the product in which
+coordinates can independently advance or be deleted, retaining
+at least one coordinate.
+\[
+\begin{array}{c|cc}
+              &u&v\\ \hline
+  y\ \text{alone}& W(a,b)(y)&a(y)\\
+  *\ \text{alone}&1&0\\
+  (y,*)&b(y)&0
+\end{array}
+\tag{2}\label{table}
+\]
+This is persistent by $b\le a\le W(a,b)$. Since $a$ is dense,
+the pure old side is exactly $C$. The mixed copy reads $a,b$.
+At a mixed point the new $W$ reads the old $W(a,b)$.
+This proves \eqref{iteration} and preserves failure at the root.
+The product of simplices here is the simplex on the disjoint
+union. In the other construction the original chain remains
+one factor.
+\end{proof}
+
+\section{Using the same two letters twice}
+
+Suppose $H\ne\ML$. The dense and regular reduction of
+\cite[section on one dense and one regular proposition]{review}
+gives a fixed
+\[
+                     Z_0=\neg\neg p\to L(p,\neg\neg q)
+                                             \in\ML\setminus H .
+\]
+In the next formulas the order of the two letters is intentional.
+Put
+\[
+ \begin{gathered}
+ h=\neg\neg q,\qquad E=(q\to p)\to p,\qquad
+ U=E\to q,\qquad V=E\to p,\\
+ Z=Z_0(E,q),\qquad R=h\to W(U,V),\qquad G_k=h\to D_k(U,V),\\
+ F=Z\lor R,\qquad T_k=F\lor G_k\quad(k\ge1).
+ \end{gathered}
+ \tag{3}\label{rule}
+\]
+Thus $F,T_k\in\ML$ and the sequence decreases. We shall need
+the following way to place the two valuations on a common frame.
+
+\begin{lemma}\label{overlap}
+Let $X$ be a canonical cone with formula values $s,t$, where
+$s$ is dense and $L(s,\neg\neg t)$ fails at the root.
+Suppose both terminal signs of $t$ occur.
+For either model $Y$ constructed in Lemma~\ref{sizes} at a
+stage $k\ge1$, write $Y=Y'\star\{b\}$ where $b$ is the
+original negative singleton at stage zero. There is a definable
+valuation on $X\star Y'$ for which $Z$ fails at the root and
+the cone of points satisfying $h$ maps boundedly onto $Y$,
+with $U,V$ exactly the pullbacks of $u,v$. In particular
+$G_k$ holds and $F$ fails at the product root.
+\end{lemma}
+\begin{proof}
+Temporarily call the letters on $Y$ $q_Y=u$ and $p_Y=v$.
+The point $b$ forces both, since at the first added step
+$b$ lies on the pure old side and both new values there are
+true. It retains these values at every later step. All
+terminals of $Y$ force $q_Y$.
+
+A key property of the table is
+\begin{equation}\tag{4}\label{E}
+             Y\Vdash(q_Y\to p_Y)\to p_Y .
+\end{equation}
+Any team retaining the last singleton sees that singleton
+forcing $q_Y$ and omitting $p_Y$. It remains to check the
+pure old side in the last step. There $p_Y=a$ and
+$q_Y=W(a,b')$ with $b'$ the previous second letter. If $a$
+fails but $W(a,b')$ holds, the implication $q_Y\to p_Y$
+already fails. If $W(a,b')$ fails, some successor forces
+$\neg\neg b'$ and omits $a$. It forces $W(a,b')$, so again
+the implication fails.
+
+On $X$ put $p=s$ and $q=s\land\neg\neg t$. Then $q\to p$ holds throughout $X$, so $E$ reads $s$ and
+$Z$ fails at the root of $X$. On $Y'$ retain $p_Y,q_Y$. At a pair $(x,y)$
+use the conjunction of the values at $x$ with the values
+at $(b,y)$ in $Y$, separately for each letter. This is
+persistent since $(b,y)$ can drop $b$. The assignments at
+$x$ are formula upsets and the finite-coordinate tests are
+definable. Thus this is a permitted product valuation as
+in \cite[Section 2]{step}. In particular the two-point chain
+can be obtained by mapping a two-vertex simplex to its bottom
+at the pair and to its top at the singletons. The pure
+$X$ refutation keeps $Z$ false at the product root.
+
+The $h$-region consists of the whole $Y'$ and those tuples
+where any retained $X$ coordinate forces $\neg\neg t$.
+Indeed $s$ is dense and $q_Y$ holds at every terminal.
+Let $X_+$ be the cone of the least restriction of $X$ to
+$\neg\neg t$. The $h$-region is precisely $X_+\star Y'$.
+Collapsing $X_+$ to $b$ gives the desired bounded surjection
+$\pi$ to $Y$. On this region the raw values at a tuple $w$
+are $p_Y(\pi w),q_Y(\pi w)$ conjoined with the same condition
+$M$, that the $X$ coordinate is absent or forces $s$.
+
+We claim that $E$ is exactly $M$ here. If $M$ holds, all
+successors still have $M$, so \eqref{E} and boundedness give
+$E$. If $M$ fails, drop the other coordinate if present.
+On this pure $X_+$ cone $p=q=s$ is dense and fails at the
+chosen point. Thus $q\to p$ holds but $p$ fails, refuting $E$ at the original tuple. Finally every tuple
+can advance to one satisfying $M$ without changing its image
+under $\pi$, by advancing $s$ to truth. Consequently $E\to q$
+reads precisely $q_Y$ and $E\to p$ reads precisely $p_Y$.
+The least $h$-point maps to the root of $Y$. This proves
+all the assertions.
+\end{proof}
+
+Such an $X$ exists. For instance use the least point satisfying
+$\neg\neg p$ in the free model with $s=p,t=q$.
+It omits $L(s,\neg\neg t)$ by the choice of $Z_0$, and both
+signs of $t$ are available. The lemma also applies to any
+$L$ for which the indicated cone exists, independently of
+Medvedev validity.
+
+\section{One countable rule and its finite parts}
+
+\begin{theorem}\label{exact}
+For the fixed formulas of \eqref{rule},
+\[
+           \bigcap_{k\ge1}\Un_H(T_k)=\Un_H(F).
+\]
+A witness on $S$ for $T_k/F$ exists exactly when $|S|\ge k+3$
+and two different members of $S$ share a true input bit.
+\end{theorem}
+\begin{proof}
+Suppose first that a substitution proves all the $T_k$ and
+leaves $F$ unproved. The disjunction property gives every
+$\sigma G_k$ in $H$. The regular formula $\sigma h$ is
+equivalent to the guard of a nonempty set of assignments on
+the finite input alphabet of $\sigma p,\sigma q$. Indeed
+$\sigma R$ would be a theorem were that guard inconsistent.
+On this fixed set the images $\sigma U,\sigma V$ witness every
+$D_k/W$, contrary to Lemma~\ref{sizes}. The other inclusion
+is immediate.
+
+For a witness to a single $T_k/F$ on $S$, work at $x_S$, the
+least canonical point forcing $g_S$. This point exists by
+$\mathsf{KP}$. Its theory consists of the formulas $A$ with
+$g_S\to A\in H$. Thus failure of $F$ gives $G_k$ there, and
+the part of $S$ where $\sigma q$ is true has size at least
+$k+2$ by the same argument. If that part were all of $S$,
+then $Z$ there would reduce to
+an instance of $\neg\neg p\to L(p,\top)$ with $E$ in
+place of $p$. This is a substitution instance of a unary
+Medvedev theorem and hence holds in $H$ by unary agreement \cite{review}. So an additional assignment is
+necessary. An adjacent pair is necessary by the independent-set
+lemma \cite[Lemma 1]{assign}, since $F\in\ML$. In that lemma
+with no shared bit the canonical model factors into single
+assignment cones with all mixed input values false. Each
+such cone can be filtered with a greatest point and realized
+on a simplex for any finite list of observations.
+
+Conversely choose an adjacent pair in $S$, a bit $s$ true at
+both, and a bit $t$ distinguishing them. Use the least
+restriction to this pair as the root of $X$ in
+Lemma~\ref{overlap}. There $s$ is dense and $L(s,\neg\neg t)$
+fails. Otherwise specialize every other bit to a Boolean
+function of $t$ matching the two assignments. Under $\neg\neg s$
+this specialization forces the guard of the pair, giving
+$Z_0\in H$ after renaming.
+
+Use the chain version of $Y$ in Lemma~\ref{sizes}.
+After removing $b$ there are $k$ singleton factors and
+one chain to supply. Of the remaining at least $k+1$
+assignments choose a nonzero assignment for the chain.
+This is possible since $k\ge1$. A bit true at that assignment
+maps its least cone boundedly onto the chain. It fails at the
+least point by the simplex with two identically labelled
+vertices and this bit false on the pair, and every point has
+a successor forcing the bit. Partition the rest into $k$
+nonempty classes and collapse each to a singleton.
+
+The simultaneous least restrictions to these classes and to
+the original pair map $\up x_S$ boundedly onto $X\star Y'$
+by repeated two-guard pasting \cite[Section 2]{step}.
+All required tests pull back to formulas in the input alphabet.
+An absent factor is tested by a regular guard and truth in
+a retained factor by implication from its guard. For the
+finite part any upset is a finite union of principal upsets,
+specified by permitted factors and the chain bit. In the
+mixed prescription of Lemma~\ref{overlap} each true finite
+slice requires the corresponding pure value on $X$. The
+slices are persistent and agree with the pure conditions upon
+deletion, so the conditional coordinate tests give their
+pullbacks. Thus we have actual substitution images proving
+$G_k$ under $g_S$ and missing $F$ there, as required.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{main}]
+Take a full Boolean cube of cardinality at least $k+3$.
+Theorem~\ref{exact} gives an unguarded witness for $T_k/F$.
+Hence $T_k\to F\notin H$ for every $k$, contradicting item 3
+under strict inclusion.
+\end{proof}
+
+In algebraic language let $K$ be the filter in the two-generated
+free $H$-algebra generated by the $T_k$. It lies strictly inside
+the principal filter generated by $F$, and both are contained
+in the kernel filter of the natural map to the free
+$\ML$-algebra. The same homomorphisms to the countably generated
+free $H$-algebra send either filter to the top element. In
+particular the quotient by $K$ has a proper element, the class
+of $F$, which every such homomorphism sends to the top. Every
+finite stage still admits a homomorphism separating this class
+from the top.
+
+\section{Independent implications in the two-letter language}
+
+There is a further consequence within the prime-filter space.
+For $j\ge1$ put $P_j=T_j\to T_{j+1}$. Each $P_j$ belongs to
+$\ML$ since $T_{j+1}$ does.
+
+\begin{theorem}\label{independent}
+For every subset $M$ of the positive integers there is a prime
+filter $x$ of the two-generated free $H$-algebra satisfying
+\[
+                         P_j\notin x\quad\Longleftrightarrow\quad j\in M.
+\]
+Consequently the $P_j$ freely generate a bounded distributive
+sublattice on countably many generators, and there are
+$2^{\aleph_0}$ distinct filters between the theorem filter of
+$H$ and the filter of Medvedev theorems in these two letters.
+\end{theorem}
+
+\begin{proof}
+First take a finite nonempty $M$. Use the actual simplex $Y_j$
+of Lemma~\ref{sizes} for each $j\in M$ and identify their
+vertices $b$, with the other vertices disjoint. Write $n_j$
+for the last added vertex of block $Y_j$. In this proof on
+each block we again use $p_j=v$ and $q_j=u$. At the vertices
+$q_j$ is true everywhere and $p_j$ is false just at $n_j$.
+
+On the simplex $Y$ on the union give $p_Y$ the conjunction
+of the $p_j$ values on its intersections with the blocks,
+counting empty intersections as true. Give $q_Y$ truth exactly
+on teams contained in a single block and forcing its $q_j$.
+These definitions are persistent. They preserve the block
+valuations since both letters hold at $b$. The formula
+\eqref{E} is still true on $Y$. If $p_Y$ fails, some block intersection omits $p_j$. On that block \eqref{E} supplies a subteam forcing
+$q_j$ and omitting $p_j$. This also witnesses failure of
+$q_Y\to p_Y$ in the whole team.
+
+We claim that any team forcing $D_1(q_Y,p_Y)$ and omitting
+$W(q_Y,p_Y)$ lies in one block. Call a vertex positive when
+it forces $p_Y$. The positive part is nonempty and omits $q_Y$ by failure of
+$W$. It therefore omits $p_Y$ as well by $\Delta$.
+If it contains vertices other than $b$ from two different
+blocks, their pair forces $p_Y$ and omits $q_Y$, contradicting
+$\Delta$. So the positive part is contained in a block $Y_j$,
+and contains a vertex other than $b$.
+
+Suppose now there is a negative vertex $n_i$ with $i\ne j$.
+Keep just this vertex and all positive vertices. The new team
+still omits $W$. In its mixed order the two inputs of the
+translation in \eqref{iteration} are $p_Y$ on the positive
+part and $q_Y$ on the current team. The second input can be
+true only when the current positive part is $\{b\}$, because
+the team retains $n_i$. Wherever its relative double negation
+holds the positive part must also be $\{b\}$: any other
+positive vertex gives a mixed edge on which the second input
+is permanently false in the mixed order. The first input
+holds at $\{b\}$. Thus $W^+$ holds at the new team,
+contradicting $W^+\to W$. This proves the claim.
+
+In a block $Y_j$, all teams force $D_j$ and no team omitting
+$W$ can force $D_{j+1}$ by the sharp vertex bound. Therefore
+for any team of $Y$ and any $\ell\ge1$,
+\[
+      D_\ell(q_Y,p_Y)\text{ true},\quad W(q_Y,p_Y)\text{ false},
+       \quad D_{\ell+1}(q_Y,p_Y)\text{ false}
+       \quad\Longrightarrow\quad \ell\in M.
+\]
+Indeed the claim puts the team inside one block, where the
+only possible index is its own.
+
+Use the product of Lemma~\ref{overlap} with this $Y$, deleting
+the common $b$ from its finite factor. The proof applies since
+it uses only truth of both letters at $b$, density of $q_Y$
+and \eqref{E}. For $j\in M$, restrict the finite factor to
+the full team of $Y_j$ without $b$ and retain the whole of
+$X$. Here $Z$ still fails by the pure $X$ witness. The least
+$h$-point projects onto the full $Y_j$. Thus $F$ fails,
+$G_j$ holds and $G_{j+1}$ fails, giving a failure of $P_j$
+at the product root.
+
+Conversely, a witness against $P_\ell$ has $F$ false,
+$G_\ell$ true and $G_{\ell+1}$ false. Its least $h$-extension
+exists. To see this directly, use the available pure restrictions
+to $X_+$ and the retained finite team, dropping any impossible
+coordinate. At least one remains since $R$ fails. This least
+point omits $W(U,V)$, forces $D_\ell(U,V)$ and omits
+$D_{\ell+1}(U,V)$. Its image in $Y$ thus gives $\ell\in M$.
+This proves the specified pattern for every finite nonempty $M$.
+
+Each product theory is a prime filter of the free $H$-algebra
+when restricted to $p,q$, by the formula pullback and the
+Kripke clauses. For any prescribed finite list of truth values
+we can use a finite nonempty $M$, adding an index outside
+the list if necessary. Membership and omission are clopen in
+the compact prime-filter space. Compactness now gives the
+assertion for every $M$.
+
+All binary truth assignments on the proposed generators
+therefore occur under bounded lattice homomorphisms to the
+two-element lattice. These assignments separate distinct
+bounded distributive lattice terms. Finally the filters
+generated by distinct subsets of the $P_j$ are distinct by
+the same prime-filter witnesses. They are contained in the
+Medvedev filter, and the algebra is countable.
+\end{proof}
+
+
+\section{A single cone mapping onto the countable cube}
+
+There is an order-theoretic strengthening. Let $X_H(2)$ denote
+the prime-filter space of the two-generated free algebra with
+the topology of membership and omission. Order the power set
+of the positive integers by inclusion and give it the product
+topology. A bounded map is increasing and lifts every advance
+in the target to an advance in the source.
+
+\begin{theorem}\label{cube}
+Under strict inclusion there is $x\in X_H(2)$ such that
+\[
+                  y\longmapsto \{j:P_j\in y\}
+\]
+is a continuous bounded surjection from $\up x$ onto
+$\mathcal P(\mathbb N_{>0})$.
+\end{theorem}
+\begin{proof}
+Use first the product for a finite nonempty $M$ in the proof
+of Theorem~\ref{independent}. Make a small change off the
+$h$-region. At a pair $(x',A)$ set
+\[
+ p(x',A)=s(x')\land\bigl(p_Y(A\cup\{b\})\lor
+                         (\neg t(x')\land p_Y(A))\bigr)
+\]
+where $\neg t(x')$ means forcing the negation, and retain the
+previous value of $q$. This is persistent, respects both pure
+projections and uses the same definable coordinate tests.
+It does not change the $h$-region or the valuation there.
+The pure $X$ refutation of $Z$ also remains. Consequently the
+proof of the independent patterns applies without change.
+
+Now $E$ holds on the entire product precisely when the $X$
+coordinate is absent or forces $s$. An $X$ coordinate omitting
+$s$ supplies a pure failure of $E$ as before. With $X$ absent
+use \eqref{E}. With $s$ true it suffices to see that any
+remaining failure of $p$ has a successor forcing $q$ and
+omitting $p$. If the $X$ coordinate forces $\neg t$, drop it
+and use \eqref{E} at $A$. Otherwise advance it to a point
+forcing $\neg\neg t$, retaining $A$. The value of $p$ there
+is still false by the displayed rule. On that $h$-region $E$
+holds, which gives the desired successor. A pure $X$ point
+forcing $s$ already forces $p$.
+
+The formula $h$ holds precisely when the $X$ coordinate is
+absent or forces $\neg\neg t$. Therefore at a tuple retaining
+both coordinates $Z=Z_0(E,q)$ is insensitive to the choice of
+the nonempty finite team. Indeed the projection collapsing the
+whole second factor to a singleton is bounded and preserves
+$E,h$, and only these two inputs occur in the evaluation of $Z$.
+
+At a tuple with first coordinate $x'$ and second coordinate
+$A$, the missing indices $j$ are exactly those $j\in M$ for
+which
+\begin{enumerate}
+\item $Z$ fails at the tuple and $x'$ has a positive extension
+forcing $\neg\neg t$,
+\item $A$ contains the whole vertex set of $Y_j$ except for $b$.
+\end{enumerate}
+For necessity the witness against $P_j$ must give a team
+in block $j$ with $D_j$ true and $W$ false. By the size bound
+this is the whole block, including $b$. Thus the positive
+restriction must be possible. Sufficiency follows by retaining
+$x'$ and just the indicated nonempty second part. The value
+of $Z$ is unchanged. As before the least $h$-restriction
+projects to the whole block, witnessing the omission of $P_j$.
+Pure points have no missing indices, since the whole block
+would require both factors.
+
+Every subset of the missing indices can now be retained by
+an advance. For a nonempty subset keep exactly the associated
+blocks with $b$ removed. For the empty subset take a terminal
+extension. In particular for finite disjoint sets $I,J$ of
+positive integers the formula
+\[
+       \left(\bigwedge_{i\in I}P_i\to\bigvee_{j\in J}P_j\right)
+                              \to \bigvee_{j\in J}P_j
+                  \tag{5}\label{back}
+\]
+holds throughout every such product. Indeed at a failure of
+the disjunction one can keep the failures in $J$ while making
+all members of $I$ true. Use the empty disjunction as bottom.
+
+In $X_H(2)$ require all formulas \eqref{back} and omission
+of all $P_j$. Every finite part holds at a product root for
+a sufficiently large $M$, so compactness gives a point $x$.
+For $y\ge x$ and any superset $B$ of its true indices, require
+an extension of $y$ containing exactly the indices of $B$.
+Each finite part follows from \eqref{back}, taking $I$ inside
+$B$ and $J$ outside it. Compactness of $\up y$ gives the
+extension. This proves the back condition, and $x$ maps to
+the empty set. Continuity is immediate from the clopen tests.
+\end{proof}
+
+\section{Scope of the criterion}
+
+The filters just constructed are ordinary lattice filters.
+There is no claim that they are closed under substitution
+or that they define structurally complete intermediate logics.
+Likewise the last proof uses compactness of the prime-filter
+space, which provides points satisfying infinitely many
+conditions. It does not turn those points into a single
+substitution with finite formula images. Theorem~\ref{exact}
+identifies precisely such a failure if $H$ is strictly weaker.
+Deriving item 3 of Theorem~\ref{main} from ordinary structural
+completeness and disjunction, or producing a strict candidate,
+remains necessary to settle uniqueness.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman and
+its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{review}\emph{Finite frames and free algebras in
+Friedman's Problem 41}, \texttt{friedman41-followup-review.tex}.
+\bibitem{step}\emph{One additional assignment at a time in
+the Medvedev uniqueness problem}, \texttt{ml-one-step.tex}.
+\bibitem{assign}\emph{Two edges and two disjoint edges in the
+Medvedev uniqueness problem}, \texttt{ml-assignment.tex}.
+\end{thebibliography}
+\end{document}
+

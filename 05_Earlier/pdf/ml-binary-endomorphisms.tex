@@ -1,0 +1,523 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\sig}{\sigma}
+\title{Testing theoremhood by endomorphisms\\ of the two-letter language}
+\author{Research note}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose a structurally complete intermediate logic with the disjunction
+property is strictly weaker than Medvedev logic. Theoremhood in this
+logic reduces to recognizing unifiers of a single fixed binary
+Medvedev theorem. Both substitution images use only the two original
+letters. The second image is fixed. All substitutions in the reduction
+have identical action on two vertices and every composition of two
+gives the same substitution modulo intuitionistic logic. One further
+member of the family unifies all binary Medvedev theorems. Under the
+hypothesis, another agrees with it on every valued simplex yet fails
+on the fixed theorem. The existence of a strict candidate is left open.
+\end{abstract}
+
+\section{Statement}
+
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. We use $\mathsf{KP}\subseteq H\subseteq
+\ML$ \cite{woj}. A simplex $M_V$ consists of the nonempty subsets
+of a finite nonempty set $V$, ordered by reverse inclusion.
+Medvedev logic $\ML$ is validity on the simplices. For a pair
+of terms $\sig=(s,t)$, write $\sig A=A(s,t)$ for its action on
+formulas in $p,q$. It unifies $A$ in $H$ when $\sig A\in H$.
+
+\begin{theorem}\label{main}
+There is an effective family $\sig_A$ of substitutions on $p,q$,
+indexed by arbitrary formulas $A$, and a fixed substitution
+$\sig_+$ on these letters. They use no other inputs.
+\begin{enumerate}
+\item $\sig_+$ unifies every binary Medvedev theorem in $H$.
+\item The entire family, including $\sig_+$, has one common
+second image and agrees on every valuation of the two-vertex
+simplex. Any ordered composition of two of its members gives
+the same pair modulo $\IPC$.
+\item For $J=H,\ML$ we have
+$\sig_A\equiv_J\sig_+$ coordinatewise if and only if $A\in J$.
+\item If $H\ne\ML$, there is a single $F(p,q)\in\ML$, depending
+on the choice of a separator for $H$, such that for every $A$,
+\begin{equation}\label{target}
+                         \sig_A F\in H\iff A\in H .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Theorem 4 of \cite{upper} uses three inputs with a regular
+second image. Here the second image can vary on a mixed region.
+It will both supply the two colours required in a matrix
+argument and identify one point where the test has to fail.
+
+\section{Two translations}
+
+For a formula $D$ let $j_D(z)=(z\to D)\to D$. For a formula
+$L$ write $L_D(a,b)$ for the translation replacing bottom by
+$D$ and the two letters by $D\lor a,D\lor b$ and preserving
+the three binary connectives. It holds on $D$ and elsewhere
+evaluates $L$ on the induced order omitting $D$. We write
+\[
+                e_z=\neg\neg z\lor\neg z,\qquad
+                \rho(z)=\neg\neg z\lor(\neg\neg z\to z).
+\]
+Use the effective comparable-letter translation of
+\cite[section on a single unary conclusion]{review}. For every
+$A$ it gives $L_A(u,v)$ with
+\begin{equation}\label{comp}
+ A\in J\quad\Longleftrightarrow\quad
+        (\neg\neg u\land(v\to u))\to L_A(u,v)\in J
+                            \qquad(J=H,\ML).
+\end{equation}
+We arrange that $u$ is a disjunct of $L_A$. If the original
+implication fails, take a witnessing canonical cone (a simplex
+for $\ML$) and adjoin a new least point with $u,v$ false.
+The premise still holds and the old consequent still fails,
+so adding this disjunct preserves failure. The extension uses
+the prefix lemma of \cite{review}. For a simplex duplicate one
+vertex and map the enlarged whole team to the new root, using
+the old projection on all proper teams. This is a bounded
+surjection.
+
+The second translation is the unary-conclusion theorem of
+\cite{review}, interchanging the displayed letters there.
+Set
+\begin{align}
+ L_A^\circ&=(L_A)_{e_q}(\neg\neg q\to p,\ p),\label{circ}\\
+ N_A&=\big(\neg\neg p\land(L_A^\circ\to\rho(q))\big)\to\rho(q).
+                                                               \label{N}
+\end{align}
+Then
+\begin{equation}\label{Nspec}
+                  N_A\in J\quad\Longleftrightarrow\quad A\in J .
+\end{equation}
+Here is the argument for $H$. If $N_A$ fails, structural
+completeness gives a substitution proving its premise and
+leaving $\rho(q)$ unproved. In the free prime-filter model take
+the least positive $q$-restriction of the root and adjoin one
+negative terminal by product with deletion. Use the original
+substitution inputs internally, compatible Boolean values
+making $q$ false externally, and false inputs on mixed pairs.
+The pair of the restriction and the terminal omits $\rho(q)$
+while the substituted premise holds by product validity.
+The mixed cone reads $u$ on the pure positive restriction and
+$v$ at the mixed point, with $v\le u$ and $u$ dense.
+Each reading is definable on the first factor by the slice
+calculation. This refutes \eqref{comp}. Conversely a refutation
+of the implication in \eqref{comp} can be placed on the positive
+side of such a product. Prefix that side by one new point copying
+the old root, make $q$ true throughout the old side only and set
+$p$ to $u$ on the positive side, $v$ at mixed points and true
+at the negative terminal. Then $\rho(q)$ fails only at the
+new pair and \eqref{circ} fails there. These are the product
+and prefix arguments of \cite{review}.
+
+\section{The endomorphisms}
+
+Use the following terms with $e=e_p$.
+\begin{align*}
+ J_0&=j_e(q), & U&=\neg\neg p\to p, & D&=\neg\neg p\to q,\\
+ B_2&=(J_0\land D\land U)\to(e\lor q),\\
+ B_1&=(J_0\land D\land B_2)\to(e\lor q),\\
+ Q_*&=\neg\neg q\land J_0\land(B_1\lor B_2).
+\end{align*}
+Define
+\begin{equation}\label{family}
+ \sig_+=(\neg\neg p,Q_*),\qquad
+ \sig_A=(\neg\neg p\land N_A,Q_*),\qquad
+ \pi=(\neg\neg p,\neg\neg q\land J_0).
+\end{equation}
+
+\begin{lemma}\label{alg}
+The claims in parts 2 and 3 of Theorem~\ref{main} hold.
+Every indicated composition is $\pi$ modulo $\IPC$.
+\end{lemma}
+\begin{proof}
+All substitutions fix the Boolean assignments and thus preserve
+double negations of the letters and the guards up to intuitionistic
+equivalence. Indeed $\rho(q)$ holds classically, and
+\[
+             q\to Q_*,\qquad Q_*\to J_0
+\]
+are intuitionistic theorems. At a point of any two-vertex
+simplex $\rho(q)$ holds. If both terminal values of $q$ are
+true the first disjunct holds, and otherwise every point in
+the cone forcing $\neg\neg q$ forces $q$. Consequently $N_A$
+is true there. This proves the edge assertion.
+
+Let $\tau$ be any member of the family including $\sig_+$.
+We have
+\[
+           \IPC\vdash
+        (\neg\neg p\land\neg\neg q)\to\tau p
+\]
+since $\neg\neg q$ implies $\rho(q)$ and hence $N_A$ for any
+$A$. Thus under $\neg\neg p$ the first reading of
+$\tau L_A^\circ$ is true. As $u$ is a disjunct of $L_A$,
+the premise of $\tau N_A$ implies $\tau\rho(q)$, so
+$\IPC\vdash\tau N_A$.
+
+For $\tau Q_*$ we may work under $\neg\neg q$. There $\tau U$
+holds, so $\tau B_1$ follows directly from the definition of
+$\tau B_2$. Also $j_e(Q_*)$ is equivalent to $J_0$ by the two
+implications above and idempotence of relative double negation.
+This computes $\tau Q_*$ and proves the composition formula.
+Finally $N_A$ is equivalent to $\neg\neg p\to N_A$ by
+\eqref{N}. Thus equivalence of the first images is exactly
+theoremhood of $N_A$. Use \eqref{Nspec}.
+\end{proof}
+
+\begin{lemma}\label{success}
+The substitution $\sig_+$ unifies every binary Medvedev theorem
+in $H$.
+\end{lemma}
+\begin{proof}
+A product with deletion retains a nonempty subset of the
+coordinates. A successor may advance or delete coordinates
+independently as long as one remains. Consider a cone in the
+free prime-filter model. Restrict to the two classes of terminals
+where $q$ is true and where it is false. Taking the least
+available restrictions gives a bounded surjection onto the
+product with deletion of the two pure cones, by $\mathsf{KP}$
+and the two-colour pasting lemma of \cite{review}.
+Absent classes are omitted. A regular test is true precisely
+when all present parts force it, by the union of their
+terminal sets. Thus $\neg\neg p$ has the conjunctive product
+reading. The second output is false whenever the negative
+$q$-part occurs, and otherwise has its given pure value.
+
+On the negative $q$-part only a regular letter and a constant
+remain. The cone is represented by a simplex on the one or
+two available terminal signs of $p$. On the positive $q$-part
+the second output is true wherever $e_p$ holds, since $J_0$
+and $B_1,B_2$ then hold. Thus we have one regular colour and
+one letter true on both pure sides. The two-constant-side
+calculation of \cite[last section]{side} gives a finite simplex
+realizing the entire pointed theory there. In detail, on the
+mixed part the five unary types are determined by the first
+true entry among the letter, its relative negation, its relative
+double negation, the implication from its relative double
+negation to the letter, and top, all read with bottom $e_p$.
+Their respective mixed successor lists are
+$1,2,13,124,12345$. Access to type 4 from type 5 uses the
+relative Scott law, available in $H$ by right-fragment
+agreement. Every type has a simplex representative with
+at most four vertices, and the pure types are fixed.
+The corresponding maps onto the orders of types take each
+cone onto the cone of its type.
+
+Take the deletion product of the finite simplex representatives.
+The product is a simplex on the disjoint union. Its pure
+readings and the two product rules give the same pointed
+theory, by mapping both products boundedly to the product of
+the types. Therefore a failure in $H$ would give a simplex
+refutation.
+\end{proof}
+
+\section{A test on three classes of terminals}
+
+Assume strict inclusion from now on. Fix once and for all
+a separator
+\[
+ B=(\neg\neg u\land(v\to u))\to B_0(u,v)\in\ML\setminus H
+\]
+using \eqref{comp}. We use the test $K_B(h,C)$ of
+\cite[Sections 2--4]{one}. Its two properties needed here are
+as follows.
+\begin{enumerate}
+\item On $M_X\times M_T$, with neither coordinate deletable,
+$K_B$ holds if $h$ is pulled back from an arbitrary upset of
+$M_X$ and $C$ means that the retained rectangle in a fixed
+zero-one matrix on $X\times T$ consists of ones. This is
+Proposition 3 of \cite{one}.
+\item There is a model of $H$ in which the root omits $K_B$
+for the marker valuation described in \cite{one}. We recall
+the features needed for modifying it in the next section.
+\end{enumerate}
+
+Name the four possible terminal values of $(p,q)$ by
+$X=11,S=10,T=01,O=00$. For a set $V$ of such masks let
+$g_V$ be the double negation of their disjunction of
+conjunctions of literals. Write $[V]z=g_V\to z$. We use
+concatenation for union and the bar for complement in all four
+masks. Define
+\begin{align}
+ E&=g_{\bar X}\lor g_{\bar S}\lor g_{\bar T},
+ &P&=[XS]p, & Q&=[XT]q,\qquad C=j_E(Q),\label{guards}\\
+ W&=E\lor C\lor\big(C\to(E\lor Q)\big). \notag
+\end{align}
+The test is the following fixed binary formula.
+\begin{equation}\label{test}
+              F=[XST]\big( ((K_B)_E(P,C)\to W)\to W\big).
+\end{equation}
+
+\begin{lemma}\label{valid}
+$F\in\ML$ and $\sig_+F\in\IPC$.
+\end{lemma}
+\begin{proof}
+Suppose a simplex refutes $F$. Pass to a team without an
+$O$-vertex forcing $(K_B)_E(P,C)\to W$ and omitting $W$.
+It retains all three classes $X,S,T$, whose vertex sets we
+denote by the same letters. The order omitting $E$ above it
+is $M_X\times M_S\times M_T$. There $Q$ reads $q$ on the
+retained $XT$-team and so is independent of the $S$-coordinate.
+Consequently $C$ means that every retained pair from $X,T$
+forces $q$ on its two-vertex team. Both $C$ and $W$ are
+independent of the $S$-coordinate. For the last implication
+in $W$ this follows by bounded projection forgetting that
+coordinate, since the implication is automatic on $E$.
+
+Keep all $X,T$ vertices and just one $S$-vertex. The resulting
+team still omits $W$. The order omitting $E$ there is
+$M_X\times M_T$. Now $P$ reads $p$ on the retained $X$-team
+together with the one fixed $S$-vertex. The first property
+of $K_B$ applies and gives $(K_B)_E(P,C)$, a contradiction.
+
+For the intuitionistic assertion, $\sig_+P$ is a theorem,
+since $g_{XS}$ entails $\neg\neg p$ and the guards are
+preserved. With $h$ true the formula $K_B$ is intuitionistically
+true by its definition in \cite{one}. The same is true of its
+relative version with this input. This proves the assertion.
+\end{proof}
+
+\section{A model carrying two independent refutations}
+
+Suppose $A\notin H$. Write $\FF$ for the prime-filter model
+of the countably generated free $H$-algebra, with least point
+$o_F$. Structural completeness applied to \eqref{comp} gives
+clopen upsets $u,v$ on $\FF$ such that
+\[
+ \FF\models\neg\neg u\land(v\to u),\qquad o_F\nf L_A(u,v).
+\]
+In particular $u,v$ both fail at $o_F$ since $u$ is a disjunct
+of $L_A$.
+
+\begin{lemma}\label{core}
+There is a rooted deletion product $\RR$ with least point $r$,
+validating $H$ on clopen upsets, with clopen upsets $h,C_0,u_0,v_0$
+and points $b,c$ satisfying the following conditions.
+\begin{enumerate}
+\item $C_0$ is regular, $h$ is dense, and $r\nf K_B(h,C_0)$.
+\item $v_0\le u_0\le h$, $u_0$ is dense, and $L_A(u_0,v_0)$
+fails wherever $h$ fails.
+\item Both $b,c$ force $h$ and have terminals of both colours
+of $C_0$. We have $b\nf u_0$ and $c\Vdash u_0$.
+The downsets $\dn b,\dn c$ are clopen, with intersection $\{r\}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Use the marker countermodel of \cite{one} for $B$ with two
+indices. Its factors are a rooted model $Y$ with isolated root,
+the four singletons $\delta,\zeta,\tau,o$, and the three
+disjoint pairs $\Gamma_i,\mu_i,L_i$ for each $i=1,2$.
+A pair is a two-vertex simplex. The colour $C_0$ means that
+only vertices of $\{\tau,o\}\cup L_1\cup L_2$ are retained.
+The upset $h$ says a marker is missing. A marker requires
+at least one intact pair of its index. The conditions (G),
+(M), (L) of \cite{one} and $C_0$ depend on a pair only through
+absence, partial retention or whole retention. In particular
+the two members of a pair are interchangeable.
+
+Leave all six vertices of index 1 as individual singleton
+factors. For each pair of index 2 map its simplex onto the
+two-point chain, sending the whole pair to the lower point
+and both singletons to the upper one. Now replace each such
+chain by a separate copy of $\FF^\sharp$, obtained from $\FF$
+by adding an isolated new least point $*$, using the prefix
+lemma of \cite{review}. Map $*$ to the lower point and all old
+points to the upper. The two maps to the chain are continuous
+bounded surjections. Their products have this property too,
+by independent lifting on the retained factors. Thus the new
+product $\RR$, with an index 2 pair intact just at $*$,
+still refutes $K_B$ at the root. Regularity and density also
+transfer. Product validity follows from Lemma 3 of \cite{context}.
+
+For a second map collapse $*$ in each new factor to $o_F$
+and leave its old space fixed. Send every other factor constantly
+to the same maximal point $m$ of $\FF$. These component maps
+are continuous and bounded. Combine their images in $\FF$ by
+the product of theories \cite[equation (43)]{review}, as in
+\cite[Lemma 2]{upper}. Explicitly a tuple is sent to its theory
+in the deletion product with conjunctive atomic valuation.
+The resulting map $d:\RR\to\FF$ is continuous and bounded.
+A tuple containing $o_F$ in its image coordinates maps to
+$o_F$, since dropping all other coordinates takes it to $o_F$.
+A tuple consisting of copies of $m$ maps to $m$, since its
+entire cone has constant atomic values. Pull $u,v$ back along
+$d$ to obtain $u_0,v_0$. Whenever $h$ fails an index 2 pair
+is intact, so $d$ has value $o_F$. This proves the second
+assertion.
+
+For $c$ retain exactly one member of each of the three index 1
+pairs and nothing else. For $b$ retain exactly the complementary
+factors at their least points. Both points have index 1 missing
+and both retain terminals of each colour. We have $d(b)=o_F$
+and $d(c)=m$. Their downsets are clopen since the requirements
+are retention of specified factors at isolated least points.
+Together they require the full root. This proves the lemma.
+\end{proof}
+
+\section{The evaluation of the two images}
+
+Use $\RR\star M_{\{s,t_+,t_-\}}$ with product validity as
+before. For $x\in\RR$ write
+\[
+ q_+(x)=h(x)\land [x\notin\dn b\cup\dn c],\qquad
+ q_-(x)=h(x)\land C_0(x).
+\]
+Both are clopen upsets. For a nonempty set $T'\subseteq
+\{t_+,t_-\}$ let $q_{T'}$ be the conjunction of the
+corresponding ones. The following table specifies the raw
+valuation. A row containing $x$ retains a core coordinate.
+\[
+\begin{array}{lcc}
+\toprule
+\text{Retained parts} &p&q\\
+\midrule
+x & u_0(x)&h(x)\\
+s &1&0\\
+T'&0&1\\
+x,s&v_0(x)&0\\
+x,T'&0&q_{T'}(x)\\
+s,T'\text{ with or without }x&0&0\\
+\bottomrule
+\end{array}
+\]
+Persistence follows from $v_0\le u_0$ and $q_\pm\le h$.
+By density all core terminals have mask $X$. The other masks
+are $S$ at $s$ and $T$ at $t_\pm$. They do not change under
+$\sig_A$. In the rest of the proof read $P,Q,C,E,W$ on the
+outputs, and $J_0,U,D,B_1,B_2$ on the raw inputs.
+
+The order omitting $E$ consists of $(x,s,T')$. On this
+order $P$ reads $\sig_A p$ at $(x,s)$ and $Q$ reads $\sig_A q$
+at $(x,T')$, since these are the respective least restrictions.
+
+\begin{lemma}\label{read}
+At every $(x,s,T')$ one has
+\begin{align*}
+ P&=h(x),\\
+ C&=\begin{cases}
+ 1 &t_-\notin T',\\
+ C_0(x)&t_-\in T',
+ \end{cases}\\
+ Q&=C\land [\,x\ne r\ \text{or}\ t_+\notin T'\,].
+\end{align*}
+\end{lemma}
+\begin{proof}
+At $(x,s)$ the guard $\neg\neg p$ holds. The pure core
+forces $\neg\neg q$, and $s$ forces $\neg q$. Hence $\rho(q)$
+at this pair reads $h(x)$. The order omitting $e_q$ in this
+cone is a copy of $\up x$ and the inputs to $L_A^\circ$
+there read $u_0,v_0$. On either pure part $\rho(q)$ holds.
+At each pair with $h$ false, $L_A^\circ$ fails by
+Lemma~\ref{core}. Thus $L_A^\circ\to\rho(q)$ holds throughout
+the cone. Formula \eqref{N} now gives the assertion about $P$.
+
+At $(x,T')$ we have $\neg\neg q$. The order omitting $e_p$
+in this cone consists of pairs $(y,T'')$ with $y\ge x$ and
+$\eps\ne T''\subseteq T'$. At these points $D$ reads $h(y)$
+and $U$ reads $u_0(y)$. The maximal pairs have a terminal
+core coordinate and a single external vertex. Every such
+pair with $t_+$ forces $q$ since no terminal lies below $b$
+or $c$. For $t_-$ the sign is $C_0$ of the terminal. Thus
+$J_0$ reads $1$ for $t_+$ alone and $C_0(y)$ whenever $t_-$
+occurs, by regularity.
+
+The pairs forcing $J_0\land D$ and omitting $e_p\lor q$
+are exactly
+\begin{equation}\label{bad}
+       (y,\{t_+\}),\qquad h(y)=1,\quad
+                         y\in\dn b\cup\dn c .
+\end{equation}
+Indeed, if $t_-$ occurs, $J_0$ requires $C_0(y)$, which
+excludes both downsets and makes $D$ sufficient for $q$.
+Among \eqref{bad} no point over $\dn b$ forces $U$, while
+the point over $c$ forces $U$. Consequently $B_2$ fails at
+$(x,T')$ exactly when $t_+\in T'$ and $x\le c$. Among
+\eqref{bad} no point over $\dn c$ therefore forces $B_2$,
+while the point over $b$ does. It follows that $B_1$ fails
+exactly when $t_+\in T'$ and $x\le b$. Their disjunction
+fails just when $x=r$ and $t_+\in T'$.
+
+This computes $Q$ by \eqref{family}. Taking $j_E(Q)$ checks
+only maximal triples, so the exception at $r$ disappears.
+It gives the stated value of $C$ and hence the formula for $Q$.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+The implication $C\to(E\lor Q)$ fails at an active triple
+precisely when $x=r$ and $t_+\in T'$. Indeed, a witness must
+have $x=r$ and $T'=\{t_+\}$, and this triple is accessible
+exactly in the stated case. As $C_0(r)=0$, the only omission
+of $W$ is therefore the full root $(r,s,\{t_+,t_-\})$.
+
+Drop $t_+$ alone. The order omitting $E$ above the resulting
+point is a copy of $\RR$, and $P,C$ read $h,C_0$ by
+Lemma~\ref{read}. Thus $(K_B)_E(P,C)$ fails at this point
+by Lemma~\ref{core}, and hence also at the full root.
+Consequently $(K_B)_E(P,C)\to W$ holds at the full root,
+which omits $W$ and forces $g_{XST}$. This refutes $\sig_A F$
+in a model validating $H$. Conversely, if $A\in H$, use
+Lemmas~\ref{alg} and \ref{valid}. The other assertions were
+proved in Lemmas~\ref{alg} and \ref{success}.
+\end{proof}
+
+\begin{corollary}
+Under strict inclusion two endomorphisms of the binary language
+agree on every valued finite simplex, while just one unifies
+$F$ in $H$. The successful one unifies all binary Medvedev
+theorems. Both input and output alphabet sizes are minimal
+for this phenomenon.
+\end{corollary}
+\begin{proof}
+Take $A\in\ML\setminus H$ and use $\sig_A,\sig_+$. Every
+unary Medvedev theorem belongs to $H$ by unary agreement
+\cite{review}. Thus a unary test in $\ML$ always remains
+in $H$ after substitution. Also a substitution using at most
+one input takes any Medvedev theorem to a unary Medvedev
+theorem or a truth constant equivalent to top.
+\end{proof}
+
+The reduction concerns recognition of a specified substitution.
+It gives no method of finding an appropriate unifier with an
+additional prescribed value. In particular the strict
+hypothesis used to choose $B$ has neither been established
+nor contradicted.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{woj} P. Wojtylak, \emph{On a problem of H. Friedman
+and its solution by T. Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{review} \emph{Finite frames and free algebras in
+Friedman's Problem 41}, \texttt{friedman41-followup-review.tex}.
+\bibitem{side} \emph{One constant pure side and the four conditions
+in the Medvedev uniqueness problem}, \texttt{ml-one-side.tex}.
+\bibitem{one} \emph{One varying edge and an entire Boolean class
+in Medvedev unification}, \texttt{ml-one-column.tex}.
+\bibitem{context} \emph{Testing a substitution in an arbitrary
+context by two copies of each factor}, \texttt{ml-context.tex}.
+\bibitem{upper} \emph{An arbitrary upper cone and a fixed binary
+test for Medvedev unification}, \texttt{ml-upper-cones.tex}.
+\end{thebibliography}
+\end{document}

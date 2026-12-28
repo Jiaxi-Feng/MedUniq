@@ -1,0 +1,465 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\sig}{\sigma}
+\newcommand{\nr}{\neg_R}
+\newcommand{\ka}{\kappa}
+\newcommand{\ga}{\Gamma}
+\newcommand{\gt}[1]{g_{#1}}
+\newcommand{\dec}{\mathsf{D}}
+\newcommand{\col}{\mathcal C}
+\title{A fixed binary test for Medvedev uniqueness\\
+by restricting to two external vertices}
+\author{Research note}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. We give an explicit formula $B(p,q)$ such
+that $H=\ML$ if and only if the two logics agree on the relative
+double negations $(D\to B)\to B$ for all binary $D$. Only a
+specified family of these tests is needed. At the first step a
+ternary formula with one dense letter above another is read using
+two external vertices. At the second step arbitrary ternary formulas
+can be used as input. The composite translation adds exactly four
+vertices to the least simplex refutation of any classically valid
+ternary formula outside $\ML$. We give a direct extension to
+arbitrary finite alphabets. The criterion does not decide whether
+agreement always holds.
+\end{abstract}
+
+\section{The test}
+
+Write $M_V=(2^V\setminus\{\eps\},\supseteq)$ for a finite simplex
+on a nonempty vertex set $V$, and $\ML$ for validity on all
+these orders. Let $\ka(A)$ be the least size of a vertex set
+refuting $A$, with value $\infty$ if there is none. One may
+always take a refutation at the full team by restriction.
+Put
+\begin{align*}
+ C&=\neg\neg(p\land q),&
+ J&=(\neg p\to\neg q)\lor(\neg q\to\neg p),\\
+ E&=J\lor\neg(p\land q),&
+ B&=J\lor(C\to p).
+\end{align*}
+In particular $E$ implies $B$. The main criterion is
+\begin{theorem}\label{main}
+For every such $H$,
+\[
+ H=\ML\quad\Longleftrightarrow\quad
+ \text{for every $D(p,q)$,}\quad
+ ((D\to B)\to B)\in\ML\ \Longrightarrow\ ((D\to B)\to B)\in H .
+\]
+For each $A$ on at most three variables the construction gives a
+binary test $T_A$ of this form with
+\[
+ T_A\in H\ \Longleftrightarrow\ A\in H,\qquad
+ T_A\in\ML\ \Longleftrightarrow\ A\in\ML,\qquad
+ \ka(T_A)=\max\{2,\ka(A)\}+4 .
+\]
+\end{theorem}
+
+We use the inclusion $H\subseteq\ML$ and the canonical product
+construction recalled below. All reductions will work for every
+such $H$ separately. The proof of Theorem~\ref{main} is completed
+in Section~\ref{sec:many}.
+
+\section{Models and a restriction of the implication clause}
+
+Let $X$ be the prime-filter space of the countably generated
+free $H$-algebra, ordered by inclusion. Its least point $o$ is the
+set of theorems, by disjunction. Truth sets of formulas are clopen
+upsets, and every clopen upset is a formula value. On a principal
+cone the relatively clopen upsets are restrictions of formula
+values, by separating the two compact parts of the cone with
+finitely many formula upsets. Thus every $H$-theorem holds on
+these cones for such valuations. Structural completeness gives
+the following useful convention. If $U\to V\notin H$, we can
+interpret the letters on $X$ by formulas so that $U$ holds
+everywhere and $V$ fails at $o$.
+
+Here are the product facts used in the proof. For orders $Y,Z$
+the order $Y\star Z$ consists of pure points of either order
+and pairs. One may advance either coordinate or delete it,
+retaining at least one. For simplices this gives the simplex on
+the disjoint union. We will use the following two consequences
+of the canonical product argument in \cite{review,three}.
+\begin{enumerate}
+\item There is a continuous operation $*$ on $X$, given by
+conjunction of letter values on pairs, with
+\[
+ s*t\le s,t,\qquad
+ \up(s*t)=\up s\ \cup\ \up t\ \cup\
+     \{s'*t':s'\ge s,\ t'\ge t\}.
+\]
+It is increasing in each variable. We can join an internal
+point to any finite list of fixed Boolean points. The successors
+are obtained by advancing or dropping the internal point and
+retaining any subset of the fixed points, including the empty
+subset if the internal point remains. The terminal assignments
+above each product are exactly the union of the assignments
+above its factors.
+\item On $X\star M_W$, for $W$ finite and nonempty, all
+$H$-theorems hold for persistent valuations whose restriction
+to each internal slice is clopen. An internal slice fixes a
+subset of $W$, possibly empty, with the internal point retained.
+\end{enumerate}
+For recall, two complementary regular guards on a fresh letter
+give least pure restrictions by the Kreisel--Putnam axiom.
+The strong union schema, obtained by structural completeness
+and disjunction, lifts advances of the two restrictions
+independently. Forgetting the fresh letter on either side is
+bounded and onto by prime-filter separation and specialization
+to a constant. This gives a bounded surjection from the enlarged
+free space to the deletion product of two copies of $X$. A
+bounded map here maps each upper cone onto the cone of the
+image. For the second assertion one can map the second copy
+onto $M_W$ by the set of terminal colours present, using a
+finite Boolean partition. Inverse images of the slice upsets
+are definable using implications from the two guards on the
+appropriate regions. For the first assertion read theories under
+the conjunction valuation on the product. Their cone images are
+compact, since truth through a fixed implication depth on a
+finite alphabet depends only on the two types through that depth,
+by induction on formulas. A missing successor can therefore be
+separated from the image by a truth and an omission, contradicting
+the implication clause. This also proves continuity.
+
+A Boolean colour test is extended to its regular guard by double
+negation. The guard for a set of colours says that every terminal
+above the point has one of those colours. For instance $C$ says
+that only $11$ occurs, $J$ that $10$ or $01$ is absent, and $E$
+that one of $11,10,01$ is absent. A fourth colour $00$ is
+harmless. For $J$, a witness to failure of $\neg p\to\neg q$
+has an extension of colour $01$, and conversely.
+
+For any formula $L$ and any upset test $e$, write $L^{[e]}$
+for evaluation on the points omitting $e$. Replace bottom by
+$e$ and each variable $v$ by $e\lor R_v$ for a specified
+reading $R_v$. Keep top and all binary connectives. At points
+forcing $e$ the result is true. Elsewhere it computes $L$ on
+the induced order of omissions with the indicated readings.
+Both assertions follow by the implication clause.
+
+\begin{lemma}\label{slice}
+Suppose the terminal colours include $c$ and a finite nonempty
+list of further distinct colours. Let $e$ say that at least
+one of these required colours is absent. Let $g_c$ be the guard
+for $c$ alone and $P$ any formula. Put $b=e\lor(g_c\to P)$.
+Suppose, on $X$ with formula values or on a simplex, that
+\[
+                 L^{[e]}\to b\quad\text{holds everywhere},
+                  \qquad b\quad\text{fails at the root}.
+\]
+Then there is a cone of $c$-points with a valuation refuting
+$L$ at its root. At that root $P$ is false. In the simplex
+case the cone is a simplex using only vertices of colour $c$.
+\end{lemma}
+\begin{proof}
+Choose a $g_c$-point $x$ omitting $P$. Fix one terminal of
+each other required colour, writing $W$ for the list.
+For $z\ge x$ form $f(z)$ by adjoining the fixed terminals,
+using $*$ on $X$ or disjoint union on a simplex. At $f(x)$
+the test $b$ fails since $x$ is a successor. Thus $L^{[e]}$
+fails there. Every successor of $f(z)$ omitting $e$ retains
+the internal point and \emph{each} fixed terminal, since each
+is the only source of its colour. These successors are exactly
+$f(z')$ for $z'\ge z$. The readings pulled back by $f$ are
+persistent and relatively clopen in the canonical case.
+An induction on $L$ proves the assertion.
+\end{proof}
+The test $g_c\to P$ is essential to this argument. It keeps
+the failure when all but one of the external representatives
+of each required colour are discarded.
+
+\section{The last two vertices}
+
+For a formula $F(d,y,z)$ put
+\[
+       \ga=\neg\neg d\land(y\to d),\qquad
+       L_F=\ga\to(F\lor z).
+\]
+Use the following readings in $F^{[E]}$:
+\[
+       R_d=C\to q,\qquad R_y=\neg\neg q\to q,\qquad
+       R_z=\neg\neg p\to p.
+\]
+Define $\dec(F)=(F^{[E]}\to B)\to B$.
+
+\begin{theorem}\label{two}
+For $K=H$ and for $K=\ML$ separately,
+\[
+  \dec(F)\in K\quad\Longleftrightarrow\quad L_F\in K
+        \quad\Longleftrightarrow\quad (\ga\to F)\in K .
+\]
+Moreover
+\[
+                   \ka(\dec(F))=\max\{2,\ka(L_F)\}+2 .
+\]
+In the size formula the disjunct $z$ in $L_F$ is retained.
+\end{theorem}
+
+\begin{proof}
+Suppose $\dec(F)$ fails. In $H$ apply structural completeness
+to obtain the hypothesis and failure of Lemma~\ref{slice} on
+$X$. In $\ML$ take a witnessing team. Apply the lemma with
+$c=11$, the two external colours $10,01$, and $P=p$.
+At $f(t)$ for $t\ge x$ the three readings are precisely the
+following tests:
+\[
+ \begin{array}{c|l}
+ d&q\text{ at }t\\
+ y&q\text{ at }t\text{ with just the }01\text{ terminal attached}\\
+ z&p\text{ at }t\text{ with just the }10\text{ terminal attached}.
+ \end{array}
+\]
+For example the successors satisfying $\neg\neg q$ are
+exactly those obtained after dropping the $10$ terminal, so
+they have the indicated least member. This uses the product
+description, with no assumption that the old point itself was
+a product. The first reading holds at every internal terminal,
+and the second implies the first. The last fails at $x$ by
+persistence to the pure internal part. Thus $\ga$ holds and
+$F\lor z$ fails at $x$. On a simplex this uses at least two
+internal vertices since $p$ holds at every $11$ vertex.
+This proves one implication and the lower size bound.
+
+Conversely let $L_F$ fail. Obtain a rooted internal model $Y$
+with $\ga$ true and $F,z$ false at the root, using structural
+completeness on $X$ or restriction to a witnessing team.
+We need a persistent upset $P$ on $Y$ containing every
+terminal and the truth sets of $F,z$, but missing the root.
+If $F\lor z$ holds at all terminals, take its truth set.
+Otherwise a terminal gives a one-point refutation of $L_F$.
+In that case take a two-vertex simplex copying this Boolean
+valuation constantly, and put $P$ on the vertices alone.
+The latter construction is available in the $H$ case as well
+since $H\subseteq\ML$. This avoids any assumption that the
+root of $X$ is isolated.
+
+Use $Y\star M_{\{a,b\}}$ and write $t$ for the internal
+point when present. The valuation is
+\[
+\begin{array}{c|cc}
+\toprule
+\text{position}&p&q\\ \midrule
+t & P(t)&d(t)\\
+a &1&0\\
+b &0&1\\
+(t,a)&z(t)&0\\
+(t,b)&0&y(t)\\
+\text{all other positions}&0&0\\
+\bottomrule
+\end{array}
+\]
+It is persistent by $z\le P$ and $y\le d$. The internal
+terminal colour is $11$. Exactly the positions $(t,\{a,b\})$
+omit $E$, and there the readings give $d,y,z$ on $Y$.
+At these same positions $B$ says $P(t)$. Consequently
+$F^{[E]}\to B$ holds throughout and $B$ fails at the root.
+This also gives the asserted upper size bound.
+
+For the last logical equivalence, both logics have disjunction
+and the substitution
+\[
+                  d\ \mapsto\ d\lor\neg d\lor y
+\]
+fixing the other letters makes $\ga$ a theorem and is equivalent
+to the identity under $\ga$. Applying it to $L_F$ gives a
+theorem with disjunct $z$, which alone is not a theorem.
+Thus the substituted $F$ is a theorem and $\ga\to F$ follows.
+The other implication is immediate.
+\end{proof}
+
+\section{Supplying three unrestricted inputs}\label{sec:many}
+
+Write $A=A(u_1,u_2,u_3)$, allowing dummy letters. Now use the
+pair $(y,z)$ for colours and require $c=11,a=01,b=10$. Write
+$g_c$ for the regular guard of $c$, and $e$ for the absence
+of at least one required colour, as in Section 1 with $(y,z)$
+in place of $(p,q)$. Set
+\begin{align*}
+ b_0&=e\lor(g_c\to y),\\
+ U_1&=\neg\neg z\to d,& U_2&=\neg\neg y\to d,&
+ U_3&=\neg\neg z\to z,\\
+ F_A&=\bigl(\ga\land(A^{[e]}\to b_0)\bigr)\to b_0 ,
+\end{align*}
+where $U_i$ is the reading for $u_i$.
+
+\begin{proposition}\label{three}
+For $K=H,\ML$ we have $A\in K$ if and only if $L_{F_A}\in K$.
+Furthermore
+\[
+                \ka(L_{F_A})=\max\{2,\ka(A)\}+2 .
+\]
+\end{proposition}
+\begin{proof}
+A failure of $L_{F_A}$ implies failure of $F_A$.
+Apply structural completeness to $F_A$ or pass to a witnessing
+team, then use Lemma~\ref{slice} with $P=y$ and the displayed
+readings. On a simplex the resulting internal team has at least
+two vertices, since its vertices force $y$ but it does not.
+There are also two external vertices.
+
+Conversely start with $A$ false at the root of $X$ or a
+witnessing simplex. Take an internal upset $P$ containing all
+terminals and all points satisfying $A$ but omitting the root,
+as in Theorem~\ref{two}. If a terminal refutes $A$ use a
+constant two-vertex simplex. On adjoining $a,b$ use the table
+\[
+\begin{array}{c|ccc}
+\toprule
+\text{position}&d&y&z\\ \midrule
+t&1&P(t)&1\\
+a&1&0&1\\
+b&1&1&0\\
+(t,a)&u_1(t)&0&u_3(t)\\
+(t,b)&u_2(t)&0&0\\
+\text{all other positions}&0&0&0\\
+\bottomrule
+\end{array}
+\]
+The table is persistent and satisfies $\ga$ everywhere.
+On the positions retaining all three colours the three readings
+are exactly the original values, and $b_0$ says $P(t)$.
+Thus the premise of $F_A$ holds at the root and $b_0$ fails.
+There $z$ is false as well. This refutes $L_{F_A}$ with
+the required number of vertices.
+\end{proof}
+
+Taking $T_A=\dec(F_A)$ proves the asserted translation of
+Theorem~\ref{main}. No equality between two different readings
+of a letter is required. The two implication tests ensure that a
+refutation can be read with the two external vertices fixed.
+
+\subsection*{Larger alphabets}
+
+For four inputs use all four colours of $(y,z)$, adjoining
+$00$ as a third external vertex. In Proposition~\ref{three}
+change $e$ to require all four colours. Keep the three readings
+and read $u_4$ by the implication from the regular guard of
+$\{11,00\}$ to $d$. On the new vertex set $d=1,y=z=0$,
+and on its pair with $t$ put $d=u_4(t),y=z=0$. Use zeros
+on larger positions involving it. This adds one more external
+vertex in both directions of the proof.
+
+For $n>4$ take the least $m$ with
+$\binom{m}{\lfloor m/2\rfloor}\ge n$ and put
+$k=\lceil\log_2(m+1)\rceil$. Use $k$ marker letters to
+distinguish a core colour $c$ of all ones and $m$ further
+colours $W$. Let $g_U$ denote the regular guard for a set of
+these colours and $e$ the disjunction of the tests for absence
+of one required colour. Here tests for absence are negations
+of the corresponding Boolean patterns, so any unused colours
+are immaterial. For the first marker $w$ and one additional
+letter $d$ put
+\[
+ b_0=e\lor(g_{\{c\}}\to w),\qquad
+ R_i=g_{\{c\}\cup T_i}\to d,\qquad
+ A'=(A^{[e]}\to b_0)\to b_0 ,
+\]
+where the $T_i\subseteq W$ are distinct and all have size
+$l=\lfloor m/2\rfloor$. Lemma~\ref{slice} applies without
+any restriction on the readings. Again $w$ fails at the
+internal root and holds at each internal terminal.
+
+For the reverse construction use the upset $P$ from
+Proposition~\ref{three} for $w$ internally, with every other
+marker true internally. Use the assigned bits at the external
+vertices, and make the markers false on all remaining points.
+Make $d$ true on both pure factors. At $(t,T)$ with $T$
+nonempty set $d$ true for $|T|<l$, use the original $u_i(t)$
+for $T=T_i$, and set it false otherwise. This is persistent
+because no two designated subsets properly contain one
+another. Each reading on $(t,W)$ now gives $u_i(t)$, since
+$(t,T_i)$ is the least extension satisfying its guard.
+Thus $A'$ on $k+1<n$ letters preserves and reflects membership
+in both logics, with
+$\ka(A')=\max\{2,\ka(A)\}+m$.
+
+It follows by recursion that agreement on the tests in
+Theorem~\ref{main} implies agreement on all formulas.
+The converse is immediate. The construction on $n$ letters
+has exact size $\max\{2,\ka(A)\}+c(n)$, where
+\[
+ c(n)=\begin{cases}
+ 4& n\le3,\\
+ 5& n=4,\\
+ m+c(k+1)&n>4.
+ \end{cases}
+\]
+In particular, using the standard central binomial estimate,
+\[
+ c(n)=\log_2 n+\tfrac12\log_2\log_2 n+
+               O(1+\log_2\log_2\log_2 n)
+ \qquad(n\to\infty).
+\]
+Indeed $m=\log_2 n+\frac12\log_2\log_2 n+O(1)$ and
+$k+1=O(\log\log n)$. The recurrence first gives
+$c(n)=O(\log n)$ by induction, which suffices for the error term.
+No optimality among all possible translations is asserted.
+
+\section{What a separating substitution must do}
+
+\begin{corollary}\label{obstacle}
+Suppose a binary test $(D\to B)\to B$ belongs to $\ML\setminus H$.
+Let $\sigma$ be any substitution with $\sigma(D\to B)\in H$
+and $\sigma B\notin H$. Then both terminal colours $10,01$
+for $(\sigma p,\sigma q)$ occur, and
+\[
+             \sigma(C\to p)\in\ML\setminus H .
+\]
+In particular there is a $C$-point omitting $p$ under $\sigma$,
+but no valued finite simplex has such a point under $\sigma$.
+\end{corollary}
+\begin{proof}
+The colour assertions and the failure of $\sigma(C\to p)$
+follow at $o$ by the failure of $\sigma B$. Modus ponens in
+$\ML$ gives $\sigma B\in\ML$. If a valued simplex had a
+$\sigma C$-point omitting $\sigma p$, restrict to that team
+and add two vertices carrying the raw Boolean assignments that
+yield colours $10$ and $01$. Keep all old input values on the
+old team and put them false on new nonsingletons. Each old
+successor cone is unchanged. At the new full team $J$ fails
+under $\sigma$ and the old point still witnesses failure of
+$\sigma(C\to p)$. This contradicts $\sigma B\in\ML$.
+\end{proof}
+
+In the free model on $p,q$, an equivalent condition for
+$H=\ML$ is that every point maximal among the omissions of
+$B$ contain all $\ML$-theorems in these two letters.
+Indeed if this holds and a test of Theorem~\ref{main} fails,
+take a point forcing $D\to B$ and omitting $B$, then extend it
+to a maximal omission by compactness. The same test fails at
+that point, so cannot belong to $\ML$. The converse follows
+from equality. The remaining difficulty is to establish this
+condition or give a logic and a point violating it.
+Corollary~\ref{obstacle} concerns instances under a substitution,
+whose input alphabet is unrestricted.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{review} \emph{Finite frames and free algebras in
+Friedman's Problem 41}, companion review, sections on the
+canonical product, reading a proposition and the exact change
+in simplex size, \texttt{friedman41-followup-review.tex}.
+\bibitem{three} \emph{Three simultaneous witness conditions
+and a sharp four-vertex bound for Medvedev logic},
+\texttt{ml-triple.tex}, Section 3.
+\end{thebibliography}
+\end{document}

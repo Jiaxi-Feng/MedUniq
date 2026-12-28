@@ -1,0 +1,678 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype,booktabs}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\col}{\mathcal C}
+\newcommand{\Gm}{\Gamma}
+\newcommand{\Dm}{\Delta}
+\title{When two columns cannot be replaced by one\\in a test for Medvedev uniqueness}
+\author{Research note}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An attempted induction for Medvedev uniqueness would replace the
+mixed part of a two-colour model by one simplex with a dense
+letter and a regular letter below it. We exhibit a formula
+of relative implication depth five valid on these simplices,
+and in every candidate logic, that fails on a rectangle with
+four rows and two columns. Two rows change sign. Each of the
+three counts is least possible. With at most one changing row
+there is an explicit bounded projection. With at most three
+rows there are exactly nineteen theories, each realized on at
+most six vertices. In the depth convention of the earlier
+classification the first failure of the one-column representation
+is at outer depth five. This separates two representations within
+finite simplex semantics. It leaves open uniqueness among
+structurally complete intermediate logics with disjunction.
+\end{abstract}
+
+\section{The two evaluations}
+
+For a nonempty finite set $R$, let $M_R$ be the set of its
+nonempty subsets ordered by reverse inclusion. Call its members
+teams. A letter has a persistent truth set, so its truth passes
+to subteams. The logic of these simplices is $\ML$. Throughout,
+$H$ is an intermediate logic with the disjunction property in
+which every admissible single-conclusion rule with finitely many
+premises is derivable. We use $H\subseteq\ML$ \cite{woj}.
+The question is whether this inclusion is always equality.
+
+In the first evaluation we use letters $u,v$, with
+\[
+ \Gm=\neg\neg u\land(\neg\neg v\to v)\land(v\to u),\qquad
+ i=\neg v.
+\]
+Thus $u$ holds on singletons and $v$ holds just when every
+vertex of the team is positive, with all positive teams forcing $u$.
+In the second evaluation the order is $M_R\times M_K$, where
+$K$ is a nonempty finite set of columns. The valuation has the form
+\begin{equation}\label{matrix}
+ (S,J)\Vdash u\ \Longleftrightarrow\ S\in U,\qquad
+ (S,J)\Vdash v\ \Longleftrightarrow\ S\subseteq\bigcap_{j\in J}B_j.
+\end{equation}
+Here $U$ is an upset of $M_R$ containing all singletons,
+and each $B_j\subseteq R$ is either empty or belongs to $U$.
+A row is positive in column $j$ if it belongs to $B_j$.
+It changes sign if it is positive in some columns and negative
+in others. The formula $\Gm$ holds throughout the product.
+With one column we recover precisely the first evaluation.
+
+This comparison arises from the following test of uniqueness
+\cite{active,columns}. Take $C=\neg\neg q$, $I=\neg q$,
+$e=I\lor C$, and put
+\[
+ d=I\to p,\quad n=p\to e,\quad l=n\to e,\qquad
+ \Dm=\neg\neg p\land(C\to p)\land(l\to(e\lor p)).
+\]
+On a simplex satisfying $\Dm$, call the $I$-vertices rows and
+the $C$-vertices columns. The mixed teams contain at least one
+vertex of each kind. Their induced order is the above product.
+Read $u=d$, $v=p$, $i=n$ there. Indeed $d$ reads the truth of
+$p$ on the row part, and $l$ requires all mixed edges to force
+$p$. By $\Dm$ this is exactly $p$ on mixed teams. Conversely,
+every instance of \eqref{matrix} comes from such a simplex.
+Give $p$ to all pure column teams, read $U$ on pure row teams,
+and use $v$ on mixed teams. Give $q$ to pure column teams only.
+Persistence follows from the hypothesis on $B_j$.
+
+Depth counts $u,v,i$ as atoms on the product and $p,C,I$ as
+atoms on the original simplex. For each $k$, two mixed points
+agree on all outer formulas through depth $k+1$ exactly when they
+agree on all inner formulas through depth $k$ \cite[Lemma 3]{columns}.
+For convenience, at outer depth one the available pure values
+are the two successful pure types and, just when $d$ fails,
+a row failure. The current mixed value is $p$, and a mixed
+truth of $p$ is available just when $n$ fails. This gives the
+initial correspondence. Subsequently a record at depth $k+1$
+is determined by the current bits and the set of accessible
+depth-$k$ records. Absence of a record is expressed by an
+implication from its finitely many representative truths to
+the disjunction of its representative omissions. Hence the
+description works in both directions.
+
+\begin{theorem}\label{main}
+Some product of the form \eqref{matrix} has a depth-four
+record unrealizable on any simplex satisfying $\Gm$. Four
+rows, two columns and two changing rows suffice simultaneously.
+All three lower bounds hold even for agreement on the entire
+language. On the simplex satisfying $\Dm$, this gives a mixed
+point whose outer depth-five record has no one-column realization.
+\end{theorem}
+
+The preceding one-column theorem \cite[Theorem 1]{columns}
+gives such a realization through outer depth four, also on the
+free model of $H$. Thus the depth threshold is exact, subject
+to that earlier result. The negative example below does not
+depend on the earlier classification.
+
+\section{A law of the first evaluation}
+
+For the next formulas let $m=v\lor i$. Set
+\begin{align*}
+ a&= i\to u,& w&=u\to m,& b&=w\to m,\\
+ \alpha&=w\to(m\lor a),&
+ \beta&=b\to(m\lor a),&
+ \gamma&=a\to(w\lor u),\\
+ \rho&=(\alpha\land\gamma)\to(m\lor a\lor b).
+\end{align*}
+Finally put
+\begin{equation}\label{law}
+ P=\beta\to(\alpha\lor\gamma),\qquad
+ Q=\alpha\to(\rho\lor\beta),\qquad
+ L=(P\land Q)\to(\rho\lor\beta).
+\end{equation}
+The depths of $a,w,b$ are $1,1,2$. Those of
+$\alpha,\beta,\gamma,\rho$ are $2,3,2,3$, so $L$ has depth five.
+Here and below a point is called two-sign if it omits $m$.
+
+On a simplex satisfying $\Gm$, colour a positive-negative pair
+red if it omits $u$ and blue if it forces $u$. This terminology
+concerns pairs within the first evaluation. A two-sign team
+forces $w$ precisely when all its opposite pairs are red. It
+forces $b$ precisely when all those pairs are blue. Indeed a
+two-sign truth of $u$ supplies a blue pair, and a two-sign truth
+of $w$ supplies a red pair. Conversely these pairs themselves
+witness the failures. Also $a$ fails precisely when the team
+contains a negative subteam omitting $u$.
+
+\begin{proposition}\label{simplex}
+The formula $\Gm\to L$ belongs to $\ML$.
+\end{proposition}
+\begin{proof}
+Suppose $P,Q$ hold whereas $\rho,\beta$ both fail. A witness
+to failure of $\rho$ forces $\alpha,\gamma$ and omits $m,a,b$.
+It also omits $w$ by $\alpha$. Thus it contains red and blue
+pairs. Within it, each negative vertex has a fixed colour
+against all positive vertices. Otherwise that vertex and the
+two positive vertices would force $a$ and omit $w,u$, contrary
+to $\gamma$. Choose two negative vertices $r,s$ of different
+colours and a positive vertex $t$. Assume $rt$ red and $st$
+blue. The pair $rs$ must omit $u$, since otherwise $rst$
+again contradicts $\gamma$.
+
+On this triple $\rho$ fails. In fact $m,a,b$ fail and
+$\alpha,\gamma$ hold. For $\alpha$ only the whole triple has
+both signs and fails $a$, and it has a blue pair. For
+$\gamma$ each proper two-sign subteam is a pair, either forcing
+$u$ or forcing $w$. The whole triple omits $a$.
+
+Every other positive vertex $t'$ has opposite colours against
+$r,s$. If both pairs were red, the four vertices $r,s,t,t'$
+would force $\beta$. A negative omission needs both $r,s$, and
+each positive vertex present then has a red pair. But
+$rst'$ refutes $\alpha$, and $stt'$ refutes $\gamma$,
+contradicting $P$. If both pairs were blue, the four vertices
+would force $\alpha$ since each available positive vertex has
+a blue pair to $rs$. They see the original failure of $\rho$
+and a failure of $\beta$ at $rst'$, contradicting $Q$.
+
+Now take a two-sign witness to failure of $\beta$. It has a
+positive vertex $c$ and a negative subteam $D$ omitting $u$,
+with all pairs to $c$ blue. The team $D\cup\{c,r,s\}$ forces
+$\alpha$, since at most one of its negative vertices has a red
+pair to $c$ and a singleton forces $u$. It sees a failure of
+$\beta$ on $D\cup\{c\}$ and a failure of $\rho$ on $rsc$,
+by the same triple calculation. This contradicts $Q$.
+\end{proof}
+
+\section{The same law in a candidate logic}
+
+\begin{theorem}\label{candidate}
+For every $H$ as above, $\Gm\to L\in H$.
+\end{theorem}
+
+\begin{proof}
+Use the prime-filter space of the free $H$-algebra on countably
+many letters. Forcing is membership and the least point is the
+theorem filter by disjunction. A terminal is a maximal filter,
+so evaluates all letters classically. Every point reaches a
+terminal. By structural completeness a missing implication gives
+a substitution proving its antecedent and leaving its consequent
+unproved. We call the letters used by such a substitution its raw
+letters. Its proved conditions hold on every valued simplex since
+$H\subseteq\ML$.
+
+Suppose the result fails. By currying and structural completeness
+take a substitution $\sigma$ proving $\Gm,P,Q$ and leaving
+$\rho,\beta$ unproved. We give the details needed to replace
+the two finite teams in Proposition~\ref{simplex} separately.
+
+\paragraph{The three vertices.}
+By failure of $\sigma\rho$ take a further substitution $\tau$
+proving the $\sigma$-images of $\alpha,\gamma$ and omitting the
+image of $m\lor a\lor b$. With this composite substitution $w$
+is unproved by $\alpha$. Consequently there are two-sign
+points forcing $w$ and $u$, respectively, by the failures of
+$b$ and $w$. Each supplies a valued edge in the inputs of the
+composite, red in the first case and blue in the second.
+
+Indeed for $D=w$ or $D=u$, apply structural completeness to
+the missing instance of $D\to m$. The next substitution proves
+$D$ and leaves the two signs possible. Both signs occur at
+Boolean assignments because $v$ is regular under $\Gm$ and
+$i=\neg v$. Put those assignments on a two-vertex simplex,
+giving no raw truths to the pair itself. Evaluate the last
+substitution on this edge to obtain the desired inputs for
+$\tau\sigma$. The condition $w$ at a two-sign pair implies
+omission of $u$.
+
+We can prescribe raw masks on distinct pairs independently
+provided each mask is contained in the intersection of the
+endpoint assignments. Use no further truths on larger teams.
+If a negative raw assignment could give both colours, two
+positive partners with separate masks would violate the
+proved $\gamma$ on a three-vertex simplex, exactly as in
+Proposition~\ref{simplex}. Copies of an assignment are permitted.
+Therefore there are two negative assignments giving different
+colours to one common positive partner. The negative pair
+must omit $u$ by $\gamma$. Evaluating $\tau$ on this triple
+gives the triple $r,s,t$ of Proposition~\ref{simplex} in the
+inputs of $\sigma$. Its three vertex assignments need no longer
+be distinct.
+
+For every positive assignment in the inputs of $\sigma$ and
+every pair of compatible masks to $r,s$, the two colours differ.
+Indeed adjoin a new vertex with precisely these data to the
+fixed triple. The four-vertex argument uses only $\Gm,P,Q$,
+which $\sigma$ proves.
+
+\paragraph{The negative omission.}
+Failure of $\sigma\beta$ supplies a further substitution
+$\theta$ proving the image of $b$ and leaving the images of
+$m,a$ unproved. There is a negative point omitting $u$ in
+the composite valuation, and a positive terminal $c$.
+Write $Y$ for the entire cone of the negative point in the
+inputs of $\theta\sigma$.
+
+We use the product with deletion $Y\star M_{\{c,r,s\}}$.
+One may advance or drop either coordinate, keeping at least
+one. This product validates $H$ on persistent valuations
+clopen on each part with a fixed set of retained coordinates
+\cite[Lemma 3]{context}. Here clopen refers to the topology
+generated by formula truths and their complements. Briefly, the
+least restrictions to complementary regular guards give a bounded
+map from a free model to the product of two free models, by
+Kreisel--Putnam and strong union. A finite simplex is obtained
+by projection to the set of available terminal colours.
+Restricting to the indicated cones and using the implications
+from the guards pulls the clopen valuations back to formula
+values. This also gives the product with just $c$.
+
+First evaluate $\theta$ on $Y\star\{c\}$ with the original
+inputs on $Y$, the chosen assignment on $c$ and no input
+truths on mixed points. This prescribes the inputs of $\sigma$
+there. The value of $b$ holds throughout by choice of $\theta$.
+Thus every terminal of $Y$ gives a blue pair with $c$.
+The pure root of $Y$ still omits $u$. On the three-vertex
+face keep the assigned input values at $c$ and the old raw
+pair $rs$ with its endpoints. Choose compatible masks to $c$
+and no further raw truths. The colours to $c$ differ by the
+preceding paragraph. Make the remaining inputs false on
+all combinations retaining $Y$ and at least one of $r,s$.
+These prescriptions are persistent and clopen on each part.
+They leave the two specified submodels unchanged.
+
+The product root forces $\alpha$ in the $\sigma$-valuation.
+In fact every two-sign point retaining $Y$ reaches a blue pair
+with $c$, the only positive vertex. At a two-sign point not
+retaining $Y$, omission of $a$ requires both $r,s$, again giving
+a blue pair. The face $rsc$ refutes $\rho$ and the part
+$Y\star\{c\}$ refutes $\beta$. This contradicts the theorem
+$\sigma Q$ on the product.
+\end{proof}
+
+\section{The rectangle}
+
+Take rows $x,y,r,s$ and columns $0,1$. The positive sets are
+$B_0=\eps$ and $B_1=\{x,y\}$. A row set belongs to $U$ precisely
+when it contains at most one member of $\{x,r,s\}$. Thus the
+inclusion-minimal omissions are $xr,xs,rs$, where concatenation
+denotes a team. Both columns satisfy \eqref{matrix}.
+
+\begin{lemma}\label{example}
+At the root of this product $P,Q$ hold and $\rho,\beta$ fail.
+\end{lemma}
+\begin{proof}
+The following table lists all inclusion-minimal rectangles
+where the respective formulas fail. The left string gives the
+rows, the right string the columns. Omissions are closed under
+taking larger rectangles.
+\[
+\begin{array}{c|l}
+\toprule
+ \text{formula}&\text{minimal omissions}\\
+\midrule
+ a &(xr,0), (xs,0), (rs,0), (rs,1)\\
+ w &(x,01), (y,01), (yr,1), (ys,1)\\
+ b &(xr,1), (xs,1)\\
+ \alpha &(xrs,1)\\
+ \beta &(yrs,1)\\
+ \gamma &(xyr,1), (xys,1)\\
+ \rho &(xr,01), (xs,01)\\
+\bottomrule
+\end{array}
+\]
+For $a$ retain a negative column on an omitted row pair.
+For $w$ a two-sign truth of $u$ needs a changing row or one
+of the two good opposite pairs in column 1. A two-sign truth
+of $w$ therefore needs column 1 alone with $x$ and one of
+$r,s$, proving the row for $b$. Such a truth omits $a$ just
+when both $r,s$ remain, giving $\alpha$. A two-sign truth of
+$b$ omitting $a$ must use $y$ with both $r,s$, since $x$
+with either would violate $b$. This gives $\beta$.
+
+A violation of $\gamma$ without column 0 needs $x,y$ and
+exactly one of $r,s$. In the presence of column 0 every
+omission of $u$ already omits $a$. For $\rho$, an omission
+of $b$ needs $x$, column 1 and a member of $rs$. With only
+column 1, omission of $a$ would require both $r,s$ and
+contradict $\alpha$. With both columns each indicated pair
+of rows is a witness.
+
+Any common omission of $\alpha,\gamma$ contains $(yrs,1)$,
+so $P$ holds. Any common omission of $\rho,\beta$ contains
+$(xrs,1)$, so $Q$ holds. Both $\rho$ and $\beta$ fail at
+the root, as required.
+\end{proof}
+
+The complete depth-four record already distinguishes this
+root from every simplex under $\Gm$, since it includes the
+truths of $P,Q$ and omissions of $\rho,\beta$. By
+Theorem~\ref{candidate} the record is also impossible at an
+ordinary point of the free model under $\Gm$. It occurs on
+the mixed part of a six-vertex simplex satisfying $\Dm$.
+In particular the inference from validity in $H$ to validity
+on such mixed parts fails even with the specified readings
+of both letters.
+
+\section{A single changing row}
+
+A bounded map is increasing and maps each upper cone onto
+the cone of its image. Pullback along such a map preserves and
+reflects all formulas by induction. Write $Y\star Z$ for the
+product with deletion used in Section 3. In particular
+$M_D\star M_E$ is a simplex on the disjoint union.
+
+\begin{proposition}\label{one}
+If at most one row changes sign, the complete theory at every
+point of \eqref{matrix} is realized on a simplex satisfying
+$\Gm$. At the full rectangle $|R|+1$ vertices suffice.
+\end{proposition}
+\begin{proof}
+With no change just forget the columns. Otherwise write $x$ for
+the changing row. Replace it by two vertices $x^+,x^-$ in a
+simplex on the other rows and these two vertices. Send $(S,J)$
+to $S$ if $x\notin S$. If $x\in S$, send it to $S\setminus\{x\}$
+together with the copies representing the signs of $x$ in $J$.
+This is increasing. To realize a subteam with surviving copies
+shrink $S$ on the other rows and keep just the columns with
+the requested signs. When no copy survives, drop $x$ and keep
+the columns unchanged. This proves boundedness. Give $v$ its
+vertex signs and read $u$ after identifying the copies again.
+Both readings pull back correctly. In particular they satisfy
+$\Gm$ by boundedness and surjectivity.
+\end{proof}
+
+The same argument has a version for an infinite row factor.
+It gives a criterion for reducing depth \emph{within} $H$.
+
+\begin{proposition}\label{factor}
+Let $Y$ be a principal cone of the free model of $H$. Use the
+row factor $Y\star\{x\}$ and any nonempty finite column simplex
+$M_K$. Give $u$ a persistent value on the row factor, clopen
+on each part and true at all terminals. Give the terminals of
+$Y$ fixed signs by a formula, and give $x$ a sign in each
+column. Read $v$ by universal positivity of the accessible
+terminal pairs, and assume $v\le u$. Then all formulas
+$B(u,v)$ with $\Gm\to B\in H$ hold throughout this product.
+\end{proposition}
+\begin{proof}
+Let $D$ be the set of available signs for $x$. The same bounded
+map has target $Y\star M_D$. It keeps the $Y$ coordinate if
+present, and replaces a retained $x$ by the set of its current
+signs. Shrink the columns exactly as before to realize an
+advance. On the target, read $u$ by collapsing the nonempty
+sign set to $x$. Read $v$ by requiring the regular positive
+guard on the retained $Y$ coordinate and only positive signs
+in the retained sign set. Missing coordinates impose no
+conditions. These are clopen on each part. The product lemma
+\cite[Lemma 3]{context} applies, and the map pulls both
+values back correctly.
+\end{proof}
+
+\section{Three rows at arbitrary depth}
+
+\begin{proposition}\label{small}
+Over all the rectangles \eqref{matrix} on at most three rows,
+there are exactly nineteen full theories in $u,v$. Each has a
+simplex realization with at most six vertices. Six are necessary
+in general.
+\end{proposition}
+
+\begin{proof}
+We give the complete finite calculation, with a recurrence for
+verifying both tables. Repeated equal columns can be identified
+by the bounded projection to their distinct masks. Thus even
+with arbitrarily many columns there are at most eight distinct
+ones. A row omission means a nonempty row set outside $U$.
+In the first table each line gives the inclusion-minimal row
+omissions up to permutations. Write $12$ for $\{1,2\}$, etc.,
+and use a dash for the empty list. The column masks are exactly
+the permitted subsets, namely $\eps$ and all members of $U$.
+Here $k$ counts the available masks, and the last column
+lists all possible root indices for nonempty selections
+from them.
+\[
+\begin{array}{ccll}
+ \toprule
+ |R|& k &\text{minimal omissions}&\text{indices}\\
+ \midrule
+ 1,2,3 &2^{|R|}& - & 0,1,4\\
+ 2&3&12&2,3,6,7,12\\
+ 3&7&123&2,9,14\\
+ 3&6&12&2,7,8,12,13,17\\
+ 3&5&12,13&2,3,6,7,12\\
+ 3&4&12,13,23&2,5,10,11,15,16,18\\
+ \bottomrule
+\end{array}
+\]
+Each index below specifies one theory. Its code consists of
+the atom bits and the set of indices of all its distinct
+strict successor theories. Use bits $(u,v,i)$ equal to
+$101,110,001,000,100$ at indices $0,1,2,3,4$, respectively,
+and $000$ at all later indices. In the final column $0{:}j$
+denotes the inclusive interval. The middle two columns give
+a simplex realization. Vertex 1 is the only positive vertex,
+except at indices 0 and 2 where all vertices are negative.
+\[
+\begin{array}{ccll}
+\toprule
+\text{index}&\text{size}&\text{minimal omissions}&
+   \text{other accessible indices}\\
+\midrule
+0&1&-&\eps\\
+1&1&-&\eps\\
+2&2&12&0\\
+3&2&12&0,1\\
+4&2&-&0,1\\
+5&3&12,13,23&0{:}3\\
+6&3&12,23&0{:}4\\
+7&3&12&0,1,3,4\\
+8&3&23&0,1,2,4\\
+9&3&123&0,1,4\\
+10&4&12,13,23,24,34&0{:}6\\
+11&4&12,13,23,24&0{:}7\\
+12&4&12,13,24&0{:}4,6,7\\
+13&4&12,23,34&0{:}4,6,7,8\\
+14&4&123,124,134,234&0,1,2,4,9\\
+15&5&12,13,23,14,24,25,35&0{:}7,10,11,12\\
+16&5&12,13,23,14,25,45&0{:}7,11,12\\
+17&5&12,13,24,35,45&0{:}4,6,7,8,12,13\\
+18&6&12,13,23,14,24,15,35,26,36&0{:}7,10,11,12,15,16\\
+\bottomrule
+\end{array}
+\]
+
+Here are precise instructions to check the entries by finite
+set operations. Denote by $D_j$ the last column of the second
+table and put $E_j=D_j\cup\{j\}$. For each row set $S$ and
+nonempty family $J$ of distinct column masks, calculate in
+order of increasing $|S|+|J|$. Let $D$ be the union of
+$E_j$ for the indices $j$ already assigned after deleting
+one row or one column, keeping both sets nonempty.
+Use the bits
+\[
+  h=\left({\bf1}_{S\in U},\
+      {\bf1}_{S\subseteq\bigcap J},\
+      {\bf1}_{S\cap\bigcup J=\eps}\right).
+\]
+If $D=E_j$ with bits $h$ at $j$, assign $j$. Otherwise
+assign the index with bits $h$ and $D_j=D$.
+For a shortened row set the column masks may be intersected
+with it and repetitions removed. For the first table one
+can run the following shorter version, as all smaller row
+sets are then already included.
+\begin{quote}\small
+For each row size $1,2,3$, use the indicated minimal omissions
+and their permutations. For each nonempty family $J$ of
+permitted masks in increasing order of size, compute $D$
+from the full row set with one mask removed and from each
+one-row deletion with all masks restricted. Omit empty
+coordinates from this list of deletions. Insert the resulting
+index in the set for this line.
+\end{quote}
+Counting distinct labelled row families, the number of
+nonempty selections in this calculation is
+\[
+ 3+15+7+255+127+3\cdot63+3\cdot31+15=704 .
+\]
+For the second table use the same recurrence on the given
+simplex with a single column, retaining the original signs
+on all faces. For example the last line of the first table
+with all four masks gives index 18. Dropping the empty
+mask gives 16, dropping a singleton gives 15, and dropping
+a row gives 12. Their three $E$ sets have union $D_{18}$.
+
+For the justification, $D$ is exactly the set of theories
+available strictly above the point. If an accessible point
+with the same bits already sees this whole set including
+itself, assigning its index preserves the bits and all
+successor lists. Otherwise a fresh pattern has precisely
+the list $D$ of other accessible patterns. The two tables
+give the required assignments without a further pattern.
+Reading the indices as an ordered model with cones $E_j$
+therefore gives bounded maps. The indices are distinct as
+theories. Induct on their maximum index. Two earlier
+inequivalent theories can be distinguished in finite depth.
+If a new point had the theory of an earlier one, all its
+strict successor theories would be accessible at that earlier
+point and conversely, apart from a possible repetition of its
+own theory. This follows by comparing finite-depth records
+at a depth separating all the finitely many different theories.
+Its $D$ would equal $D_j$ or $E_j$ for that earlier index
+with the same bits, contrary to the table.
+
+Finally the successive indices $18,15,11,6,4,0$ form a chain
+of six distinct theories. Any finite realization of the
+initial theory must realize that chain, by matching successors
+at sufficiently large finite depth. A simplex on fewer than
+six vertices has no such chain.
+\end{proof}
+
+Propositions~\ref{one} and \ref{small} give both lower bounds
+on rows. A single column is itself the first evaluation.
+Together with Lemma~\ref{example} this proves
+Theorem~\ref{main}.
+
+\section{Separating the changing rows}
+
+There is a version with no bound on the total size of the
+matrix. It also gives a sufficient condition for a single
+step of the depth induction in the free model.
+
+\begin{theorem}\label{large}
+Suppose all changing rows are in a nonempty set $T$ of at
+most three rows, and every inclusion-minimal row omission
+of $U$ lies either in $T$ or in $R\setminus T$. The entire
+theory in \eqref{matrix} is realized on a simplex with at most
+$|R\setminus T|+6$ vertices.
+\end{theorem}
+\begin{proof}
+Put $Y=M_{R\setminus T}$, omitting this factor if empty.
+Regard each row team as a point of $Y\star M_T$. There is
+a bounded surjection
+\[
+        (Y\star M_T)\times M_K
+                   \longrightarrow Y\star(M_T\times M_K).
+\]
+Retain the columns in the second factor exactly when some
+row of $T$ is present. To lift an advance, keep the columns
+unchanged if that factor is dropped and otherwise use its
+requested column set. Both $u$ and $v$ pull back from the
+conjunction of their readings on the retained factors.
+For $u$ this uses the condition on minimal omissions.
+For $v$ it uses the fixed signs outside $T$.
+
+By Proposition~\ref{small} the second factor and a simplex on
+at most six vertices have bounded maps onto the same order
+of indices, with both letters read on that order. Such a map
+remains bounded after adjoining $Y$ by the product with
+deletion, since the advances are independent. The two
+products therefore have the same theory. The product of the
+two simplices is the simplex on the disjoint union.
+\end{proof}
+
+Equivalently, form a graph on the rows by joining two rows
+whenever they occur together in a minimal omission. A failure
+of representation requires the union of components meeting
+the changing rows to have at least four members. In the
+example the components are $\{x,r,s\}$ and $\{y\}$. The
+isolated row $y$ has to be counted because it changes sign.
+
+\begin{corollary}\label{canonical}
+Take a mixed point of the free model satisfying $\Dm$, with
+formula values for $p,q$. Partition its row terminals by regular
+guards into a nonempty fixed part and $1\le |T|\le 3$ other
+nonempty classes. Partition the column terminals similarly
+into finitely many classes $K$. Suppose the following hold.
+\begin{enumerate}
+\item At each maximal mixed point the sign of $p$ is determined
+by its row terminal alone on the fixed part, by a regular test
+$v_0$ there. Elsewhere it is determined by the pair of classes.
+\item On the pure row cone the value of $p$ is the conjunction
+of its reading at the least restriction to the fixed part
+and an upset $U_T$ of the class supports in $M_T$. An absent
+part contributes truth.
+\end{enumerate}
+Then the inner theory is the theory of a product with deletion
+of the fixed pure cone $Y$, with letters $u_0=p,v_0$, and
+a simplex on at most six vertices. It satisfies every $B$
+such that $\Gm\to B\in H$. If the depth-$k$ record of
+$(Y,u_0,v_0)$ has a simplex realization satisfying $\Gm$, the original
+outer depth-$(k+1)$ record has a one-column realization.
+\end{corollary}
+\begin{proof}
+On mixed points project to the least restriction on the fixed
+part when present, and the sets of retained classes in $T,K$.
+This is a bounded surjection onto $(Y\star M_T)\times M_K$.
+Indeed the complementary-guard lifting property first lifts
+row and column advances independently. Apply it again within
+the rows to separate the fixed part. Restriction to a union
+of classes realizes every nonempty subset of the available
+classes. These uses of lifting are the usual consequences
+of Kreisel--Putnam and strong union \cite[Section 2]{context}.
+
+The letter $d$ is given by the second hypothesis. Each pair
+of accessible row and column terminals occurs at a maximal
+mixed extension, by lifting and then maximizing an omission
+of $e$. Thus $p$ on the mixed order is exactly universal
+positivity by $\Dm$ and the first hypothesis. The two readings
+on each factor satisfy $\Gm$. In particular the positive
+class sets for the columns belong to $U_T$ when nonempty,
+by restricting to those classes and keeping the indicated
+column. We can now use the proof of Theorem~\ref{large}
+without changing $Y$. The product lemma gives the assertion
+for $H$.
+
+Matching depth-$k$ records in one factor suffices to match
+them in a product with the same second factor and conjunction
+valuation. At depth zero, $i$ holds exactly when it holds at
+each retained coordinate, since each can be retained alone.
+Induct on depth, matching retained coordinates
+and advances separately. At the root of each product, a
+matching depth-$k$ record on the first factor thus gives a
+matching inner record. Taking a single new column and using
+the depth correspondence of Section 1 proves the last claim.
+\end{proof}
+
+\paragraph{Scope.}
+The rectangle refutes a proposed intermediate step on an
+actual finite simplex. It cannot distinguish $H$ from $\ML$.
+In particular the one-column reduction cannot by itself
+continue the earlier depth induction. A transfer argument
+must permit several columns, or impose hypotheses ensuring
+that they can be eliminated.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{woj} P. Wojtylak, \emph{On a problem of H. Friedman and
+its solution by T. Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{columns} \emph{Changing columns and exact depth-four types
+in a test for Medvedev uniqueness}, \texttt{ml-changing-columns.tex}.
+\bibitem{active} \emph{One required sign still suffices for the full
+Medvedev uniqueness problem}, \texttt{ml-one-active-sign.tex}.
+\bibitem{context} \emph{Testing a substitution in an arbitrary
+context by two copies of each factor}, \texttt{ml-context.tex}.
+\end{thebibliography}
+\end{document}

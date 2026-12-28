@@ -1,0 +1,356 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hmargin=1.03in,vmargin=.94in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\kp}{\mathsf{KP}}
+\newcommand{\fail}{\not\Vdash}
+\newcommand{\emptyv}{\varnothing}
+\newcommand{\pp}{\mathcal P}
+\newcommand{\fr}{\mathcal F}
+\title{Terminal assignments and vertex covers\\in the Medvedev uniqueness problem}
+\author{Research note}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $H$ be a structurally complete intermediate logic with
+disjunction. Consider the sequence starting at Medvedev logic
+obtained by using theorems of the preceding stage as inputs
+to Medvedev theorems, with regular parameters allowed.
+If $H$ is strictly weaker, we determine the last possible
+stage of failure on every prescribed set of terminal assignments.
+It is the minimum vertex cover number of the graph joining
+two assignments when they share a true letter. A single valuation
+works on every face simultaneously. The proof uses one binary
+separating formula. It gives a short proof of the exact
+stabilization stage on each alphabet without the scalar iteration
+construction.
+\end{abstract}
+
+\section{The question on a prescribed set of assignments}
+
+A simplex $M_V$ consists of the nonempty subsets of a finite
+nonempty set $V$, called teams, ordered by reverse inclusion.
+Write $\ML$ for validity on all simplices. Assume throughout that
+$H$ has the properties in the abstract. In particular
+$\kp\subseteq H\subseteq\ML$ \cite{woj}.
+Set $J_1=\ML$. Define $J_{n+1}$ to be the intermediate logic
+generated over $H$ by
+\[
+           B(A_1,\ldots,A_l,\neg\neg Q_1,\ldots,\neg\neg Q_s),
+\]
+where $A_i\in J_n$, the $Q_j$ are arbitrary, and
+$B(p_1,\ldots,p_l,\neg\neg q_1,\ldots,\neg\neg q_s)\in\ML$
+on disjoint lists of distinct letters. This is the decreasing
+sequence of \cite{descent}. Each $J_n$ is contained in $\ML$.
+For convenience set $J_0$ equal to all formulas. With this convention
+the same generator rule applies from stage zero to stage one.
+
+Fix a finite raw alphabet $P$. Identify a Boolean assignment with
+the set of letters true in it. For nonempty $S\subseteq\pp(P)$
+let $g_S$ be the double negation of a Boolean description of
+$S$. Write $G_S$ for the graph on $S$ in which
+\[
+       a\sim b\quad\Longleftrightarrow\quad
+                         a\ne b\text{ and }a\cap b\ne\emptyv .
+\]
+Let $\tau(S)$ be the smallest size of a vertex cover of $G_S$.
+Equivalently, $\tau(S)$ is the number of vertices minus the
+largest size of a family of pairwise disjoint assignments in $S$.
+
+\begin{theorem}\label{main}
+Suppose $H\subsetneq\ML$. For every $S$ as above and $n\ge1$,
+\[
+ \big(\text{for every $A\in J_n$ on $P$, }g_S\to A\in H\big)
+                    \quad\Longleftrightarrow\quad n>\tau(S).
+ \tag{1}
+\]
+For each $1\le n\le\tau(S)$ one can realize a failure with
+terminal assignments exactly $S$. For all sets of nonempty
+assignments the failures can be made to occur only at the root
+of the corresponding face of one model.
+\end{theorem}
+
+The implication from right to left uses no strictness assumption.
+We recall its proof from \cite[Lemma 5]{descent}. In the
+prime-filter model of the free $H$-algebra let $T$ be the
+terminal assignments at a point. If $\tau(T)=0$, all Medvedev
+theorems on $P$ hold there by the disjoint assignment lemma
+\cite{step}. For the induction consider a generator for $J_{n+1}$
+failing at a point with $1\le\tau(T)\le n$. Choose $b$ outside
+a maximum independent set of $G_T$. By the common colour theorem
+\cite{common} there is an extension omitting some input $A_i$
+and having lost $b$. Indeed otherwise the simultaneous observations
+of the inputs and guards are realized on a simplex, contrary to
+the outer theorem. The new support has vertex cover number
+at most $\tau(T)-1$. This contradicts the induction hypothesis.
+The estimate passes to the generated logic by substitution closure
+of the generators and modus ponens. Letters outside $P$ in a
+derivation can first be sent to constants. At a point satisfying
+$g_S$ we have $T\subseteq S$, as required.
+
+\section{A formula for holding the other colours fixed}
+
+Use a partition of terminal assignments into finitely many colours.
+For a set of colours $D$ let $g_D$ also denote the corresponding
+regular test and put $[D]A=g_D\to A$. We write $[i]$ for a
+singleton and $[ij]$ for a pair. A bracket on a simplex reads
+the formula at the whole part of the team with the indicated
+colours, with truth for an empty part. All tests can be expressed
+using regular parameters alone, by taking the double negations
+of the marker bits before evaluating the Boolean description
+and double negating the result. Thus an outer theorem using these
+tests is permitted in the definition of the sequence.
+
+Partition the colours into a nonempty set $W$ and one more colour
+$c$. For ordinary placeholders $r,t_i$ ($i\in W$) and a list
+$\mathbf z$ put
+\[
+ \begin{aligned}
+ E&=g_W\lor g_{\{c\}}\lor[W]r,&
+ H_i&=[(W\setminus\{i\})\cup\{c\}]t_i,\\
+ Z&=E\lor H_{i_0},&
+ \Lambda&=\bigwedge_{i\in W}\big(Z\leftrightarrow(E\lor H_i)\big)
+ \end{aligned}
+\]
+for a fixed $i_0\in W$. For a formula $L$ write $L_E(\mathbf z)$
+for the translation using bottom $E$ and inputs $E\lor z_j$,
+preserving $\land,\lor,\to$. This reads $L$ on the induced
+order omitting $E$, and holds everywhere else, by induction.
+
+\begin{lemma}\label{freeze}
+For $L\in\ML$ the following belongs to $\ML$:
+\[
+        \big(\Lambda\land(L_E(\mathbf z)\to Z)\big)\to Z .
+                                                               \tag{2}
+\]
+\end{lemma}
+\begin{proof}
+This is the first choice of the formula in \cite[Section 3]{rank}.
+At a purported counterexample on a simplex take a team forcing
+the antecedent and omitting $Z$. Keep its nonempty $c$-part
+unchanged and choose a minimal subteam of its $W$-part still
+omitting $r$. Shrink to it one colour at a time. At intermediate
+steps $E$ stays false by persistence towards subteams.
+When shrinking colour $i$ the term $H_i$ is unchanged, so
+$\Lambda$ keeps $Z$ false. At the last team every extension
+omitting $E$ retains the entire chosen $W$-part. The order of
+such extensions is a simplex on the $c$-part. Hence $L_E$ holds,
+a contradiction.
+\end{proof}
+
+\section{One valuation on all faces}
+
+Here are the earlier inputs used for the lower bound.
+By \cite[Theorem 1]{side}, under strict inclusion there is a
+binary $L(u,w)\in\ML$ failing on a rooted $H$-model with
+$u$ dense and $w\le u$. Indeed use the implication $J_L$ of
+that theorem with the regular parameter written as $\neg\neg w$,
+pass to a cone witnessing failure, and take the value of $w$
+to be that regular parameter. Use the implication itself as
+our binary formula. Adjoin a new least point with the same
+values as the old one. Collapsing the two roots is bounded,
+so $L$ still fails. Write $X$ for this space, $o$ for its new
+root and $h$ for the upset $X\setminus\{o\}$. We have
+\[
+               X,o\fail L(u,w),\qquad w\le u,\qquad w\le h .
+                                                               \tag{3}
+\]
+Indeed if $w$ held at $o$ both letters would be constantly
+true and $L$ would hold. Both $u,h$ hold at every terminal.
+
+Concretely we use clopen upsets in a cone of the prime-filter
+space of a countable free $H$-algebra. The prefix lemma of
+\cite{review} permits the new root and the additional coatom
+$h$. We use the deletion product lemma of
+\cite[Section 2]{context} for finitely many copies of this space.
+Points retain any nonempty selection of coordinates, with
+an element of $X$ at each. An extension may advance or delete
+coordinates, keeping at least one. Persistent valuations clopen
+on each retained set validate $H$. Restriction to a set of
+colours simply forgets all other coordinates, so the bracket
+convention of Section 2 applies. Each face consisting of tuples
+using only a given set of coordinates is a generated submodel.
+
+Use one coordinate for each nonempty assignment on $P$.
+For each such $a$ choose a distinguished letter $d_a\in a$.
+If $|a|\ge2$, choose a second letter $e_a\in a\setminus\{d_a\}$.
+On the pure $a$-part give each letter $p$ the following
+value $p^a$:
+\[
+    p^a=\begin{cases}
+        0& p\notin a,\\
+        h& p=d_a,\\
+        u& p=e_a\text{ when defined},\\
+        1&\text{otherwise}.
+    \end{cases}                                                  \tag{4}
+\]
+Orient each edge in an arbitrary direction $c\to i$ subject
+to $|c|\ge2$. This is possible since distinct singleton
+assignments are disjoint. Choose a letter $p_{ci}\in c\cap i$.
+On the mixed pair $ci$ give this letter the value
+\[
+                          w(x_c)\land p_{ci}^{\,i}(x_i).         \tag{5}
+\]
+Give all other letters value zero there. On a nonedge or a
+tuple with three or more coordinates all letters are false.
+Each mixed definition is separate, even if the same letter is
+chosen on several edges. By (3), $w$ implies every pure value
+for a letter of $c$, so (5) respects deletion of $i$. Deletion
+of $c$ is respected by the second conjunct. These are therefore
+allowed valuations. Their terminal assignments are precisely
+the labels of the retained coordinates.
+
+Write $o_T$ for the tuple of roots on a nonempty face $T$.
+On that face colour the assignments of $T$ by themselves,
+extending this map arbitrarily to other Boolean assignments
+when writing the formula. The guards have the intended meaning
+because every point has a terminal extension and the terminal
+assignments are given by (4). In particular
+\[
+                      R_T=\bigvee_{a\in T}[a]d_a               \tag{6}
+\]
+fails at $o_T$ and nowhere else on the face.
+
+\begin{lemma}\label{read}
+For every oriented edge $c\to i$ the two formulas
+\[
+ U_c=[c]e_c,\qquad
+ V_{ci}=[ci]\big([i]p_{ci}\to
+         (g_{\{c\}}\lor g_{\{i\}}\lor p_{ci})\big)               \tag{7}
+\]
+read $u(x_c),w(x_c)$ respectively at every tuple retaining
+$c,i$.
+\end{lemma}
+\begin{proof}
+The first equality is (4). For the second restrict to the pair.
+On pure extensions the disjunction of guards holds.
+When $w(x_c)$ holds, every mixed extension satisfying
+$[i]p_{ci}$ satisfies (5). When it fails, leave $x_c$ unchanged
+and advance $x_i$ to a terminal. Then $[i]p_{ci}$ holds by
+(4), and (5) is false. This refutes the implication.
+\end{proof}
+
+\section{The induction}
+
+\begin{proposition}\label{sim}
+For every nonempty set $T$ of nonempty assignments and every
+$0\le n\le\tau(T)$ there is a formula $A_{T,n}\in J_n$ on
+$P$ failing precisely at $o_T$ on the face $T$.
+\end{proposition}
+\begin{proof}
+Use (6) for $n=0$. Fix $n>0$ and a set $T$ as stated.
+Choose any edge of $G_T$, with its chosen orientation
+$c\to i_0$, and put $W=T\setminus\{c\}$. For every $a\in T$,
+\[
+                         \tau(T\setminus\{a\})\ge n-1,
+\]
+since a cover of the smaller graph can be enlarged by adding
+$a$. By induction take
+\[
+          r=A_{W,n-1},\qquad t_i=A_{T\setminus\{i\},n-1}
+                                               \quad(i\in W).
+\]
+Use these formulas in (2), with the $L$ of (3), and put
+\[
+          z_1=[W]r\lor U_c,\qquad z_2=[W]r\lor V_{ci_0}.
+\]
+All ordinary inputs are in $J_{n-1}$, including $z_1,z_2$
+because $r$ belongs to it. The colour tests are regular
+parameters on the raw alphabet. Thus the instance of (2) is
+a member of $J_n$. The different face formulas may extend
+their colour maps differently off their own faces. They
+are only read on those faces.
+
+On $T$ the points omitting $E$ are exactly the tuples
+\[
+                 (o_W,x_c),\qquad x_c\in X.                     \tag{8}
+\]
+This uses the induction hypothesis on $r$ and both absence
+tests in $E$. On (8) every $H_i$ fails precisely when $x_c=o$,
+by the induction hypothesis on $t_i$. Thus $\Lambda$ holds
+everywhere and $Z$ fails only at $o_T$. On (8) the two inputs
+in (7) read $u,w$, and the whole induced order (8) is a copy
+of $X$. By (3), $L_E(\mathbf z)$ fails at $o_T$. Consequently
+$L_E(\mathbf z)\to Z$ holds throughout the face. Formula (2)
+now has precisely the asserted failure set.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+If $\emptyv\notin S$, use Proposition~\ref{sim} on $T=S$.
+Otherwise delete the isolated empty assignment, which leaves
+$\tau$ unchanged. When $1\le n\le\tau(S)$ the remaining set
+$T$ is nonempty. Add a singleton factor with all letters false,
+using false on tuples meeting this factor as well. On the
+enlarged face the formula $g_T\to A_{T,n}$ belongs to $J_n$
+and fails at its root by restriction. In either case the point
+forces $g_S$ and is in a model validating $H$, proving the
+required nonmembership. Its theory also gives a point of the
+free model with exactly this support, since the absence of
+each assignment is expressed by negating its conjunction of
+literals.
+\end{proof}
+
+\section{Consequences}
+
+\begin{corollary}\label{stage}
+If $H\subsetneq\ML$, the first stage agreeing with $H$ on
+$k\ge1$ letters is $2^k-k$. All earlier consecutive stages
+differ on those letters.
+\end{corollary}
+\begin{proof}
+The full set of assignments has a maximum independent set
+consisting of the empty assignment and the $k$ singletons.
+Its cover number is $2^k-k-1$. For each $1\le n\le2^k-k-1$,
+take the $k$ singletons and any $n$ assignments of size at
+least two. This set has cover number exactly $n$. At the
+point given by (1) some member of $J_n$ fails and all
+members of $J_{n+1}$ on that alphabet hold.
+\end{proof}
+
+For example, the assignments $\{p,q\},\{q,r\},\{r,p\}$
+form a triangle. No one letter is shared by all three.
+The lower bound in \cite[Theorem 7]{rank} obtained by
+partitioning into groups with a common letter gives only
+one step. Here (1) gives exactly two. For the edges of an
+odd cycle of length $2m+1$, viewed as two-letter assignments
+on its vertices, (1) gives exactly $m+1$ steps.
+
+\paragraph{Scope.}
+The lower bound starts with a separation as in (3).
+It says that if one such separation exists, then all the
+patterns of failure prescribed by the theorem exist. It
+does not produce the initial separation. Conversely, earlier
+agreement on even one set $S$ with $\tau(S)>0$ would suffice
+for uniqueness. No such earlier agreement has been proved here.
+
+\begin{thebibliography}{9}
+\raggedright\small\setlength{\itemsep}{1pt}
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman
+and its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{descent} \emph{Decreasing intermediate logics with the
+same extensions having the disjunction property},
+\texttt{ml-descent.tex}.
+\bibitem{step} \emph{One additional assignment at a time in the
+Medvedev uniqueness problem}, \texttt{ml-one-step.tex}.
+\bibitem{common} \emph{A common terminal colour and finite simplex
+realization}, \texttt{ml-common-colour.tex}.
+\bibitem{rank} \emph{Exact stabilization on finite alphabets
+in a decreasing sequence of intermediate logics},
+\texttt{ml-rank-stabilization.tex}.
+\bibitem{side} \emph{One constant pure side and the four conditions
+in the Medvedev uniqueness problem}, \texttt{ml-one-side.tex}.
+\bibitem{review} \emph{Finite frames and free algebras in
+Friedman's Problem 41}, companion review, prefix lemma.
+\bibitem{context} \emph{Testing a substitution in an arbitrary
+context by two copies of each factor}, \texttt{ml-context.tex}.
+\end{thebibliography}
+\end{document}

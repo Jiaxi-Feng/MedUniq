@@ -1,0 +1,517 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={A positive implication with confined failures},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}Confined failures}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 26 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Req}{\mathcal J}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\Ter}{\operatorname{Ter}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\nil}{\mathord{\partial}}
+\newcommand{\rr}{\mathbin{\upharpoonright}}
+\newcommand{\st}{\mathbin{\ast}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\rightI}{\mathcal R_I}
+\newcommand{\finit}{\mathcal W}
+\newcommand{\extcl}{\mathcal E_I}
+\newcommand{\univI}{T_I}
+\newcommand{\fml}{\mathcal L}
+\newcommand{\al}{\Sigma}
+\newcommand{\mo}{m_i}
+\newcommand{\kw}{k}
+\newcommand{\oi}{\overline i}
+\newcommand{\RI}{\mathcal R_i}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 26 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries A positive implication with confined failures\par}
+\vspace{5pt}
+{\large\color{slate}A partial result on the uniqueness of Medvedev logic\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+Let $H$ be a structurally complete intermediate logic with
+the disjunction property. If a Medvedev theorem is absent
+from $H$, fix the first step at which the theorem becomes
+valid when successive Boolean assignments are required to
+be represented by finite sets of independent vertices.
+We locate a proper positive implication of the original
+formula. Above one strict successor of a maximal omission,
+all failures of this implication lie in one interval
+of points agreeing on every finite-width formula. The
+same Boolean assignment controls strict movements at the
+initial omission and at two adjacent points of this interval.
+This gives a necessary condition for a separation, without
+a finite model hypothesis.
+
+\section{The theories along a finite chain}
+
+Let $\IPC\subseteq H\subseteq\mathsf{CPC}$ have the two
+properties in the abstract. We assume closure under substitution
+and modus ponens and use finitary single-conclusion rules.
+Let $\ML$ be validity on finite simplices $M_V$, the nonempty
+subsets of a finite nonempty set $V$ ordered by reverse inclusion.
+We use $H\subseteq\ML$ \cite{woj}. A space below is a rooted
+Esakia space, using clopen upset valuations. An $H$-space
+validates $H$. The product $U\odot V$ permits each factor to
+advance or disappear, keeping at least one. The absent position
+is $\nil$. The products of $H$-spaces used here validate $H$
+by \cite[Lemma 1]{remove}. A bounded map sends each cone onto
+the cone of the image.
+
+Fix a finite alphabet. Let $X$ be the space of prime theories
+of $H$ on it with the inclusion order and topology of formula
+truths and omissions. Write $o$ for the least point, the theory
+of $H$. Its terminal points are the Boolean assignments $\al$.
+For $S\subseteq\al$ use the models
+\[
+             Y\odot M_V,\qquad
+   \text{terminal masks in $Y$ outside $S$, vertex masks in $S$},
+\]
+where $Y$ is any $H$-space and $V$ is finite. Either part may
+be absent, leaving a nonempty product. Call these the models
+for $S$, and let $T_S$ be their common theory. Each $T_S$ is
+a point, approximable on every finite list by such models.
+For any finite list of omissions combine their witnesses by
+a product with the input letters false on mixed tuples.
+The new model has the required form by grouping the $Y$ parts.
+This proves both claims. The class is closed under cones.
+Every point above $T_S$ is approximable on finite lists as
+well. If a truth and omission pattern were missing, the
+implication excluding it would hold on the class.
+
+The theories increase with $S$. They start at $T_\emp=o$
+and end at the Medvedev theory $T_\al$. For any $i\in\al$ let
+$I_i$ be the negation of the conjunction of literals specifying
+$i$, so $I_i$ says that $i$ is not visible. For $w\in X$ let
+$w[\oi]$ be the least extension forcing $I_i$, allowing
+absence. This is restriction to the remaining terminals.
+
+Use the following two classes of formulas.
+\begin{itemize}
+\item $\finit$ consists of the formulas of finite width. Width
+counts the greatest possible number of principal free cones in
+a deletion product on which a clopen valuation falsifies the
+formula but removing any one factor restores it. For one factor
+only failure is required. Use the supremum, allowing infinity.
+\item $\RI$ is generated from $\finit$ and $I_i\to A$ by
+meets, joins and implications with arbitrary antecedent and
+consequent in the class. Here $A$ is arbitrary.
+\end{itemize}
+The classes include all negations and are closed under meets,
+joins and implications into the class. For $\finit$ this follows
+by retaining the factors needed by a failed conjunct, taking
+the union for a join and moving to a witness for an implication
+\cite[Section 3]{width}. For $w\in X$, let $\kw(w),\mo(w)$ be
+the greatest extensions agreeing with $w$ on $\finit,\RI$,
+respectively. The prime filter argument of \cite[Lemma 2]{rel}
+gives both maps. They are increasing, extensive, idempotent and
+preserve terminal sets. In particular
+\[
+ w\le\mo(w)\le\kw(w),\quad
+ \mo(w)[\oi]=w[\oi],\qquad
+ w\le v\le\kw(w)\ \Longrightarrow\ \kw(w)=\kw(v).
+\]
+The restriction identity follows since all inside predicates
+can be tested by the starting cases $I_i\to A$.
+
+\begin{lemma}\label{step}
+For $i\notin S$, the points $T_S,T_{S\cup\{i\}}$ agree on
+$\RI$. Consequently $\mo(w)\ge T_{S\cup\{i\}}$ for every
+$w\ge T_S$.
+\end{lemma}
+\begin{proof}
+Take $R\in\RI$ absent from $T_S$ and a witnessing model for
+$S$. Keep its old external vertices as fixed columns. If
+there is no remaining factor the model already suffices.
+Otherwise record all subformula values at all columns,
+including absence, on the $Y$ factor. Use the row diagram of
+\cite[Section 3]{rel} to transfer to the whole of a free
+space. In detail, name the principal upsets of the finite
+row order and forbid nonprincipal patterns by implications.
+Visibility of any specified set of rows at a given record is
+expressible by the diagram clauses. Require all witnesses to
+the omitted implications in the table. Pure column data stay
+fixed. Structural completeness transfers the diagram and
+its least record to a free root. Recombining with the old
+columns gives genuine truth tables. Record also the terminal
+guards and their negations so the remaining factor still
+has no terminal of a colour in $S$.
+
+At the full column the test $R$ has a relative definition
+on the free factor by the slice calculation of \cite[Section 3]{rel}.
+Its guard is the pure reading of $I_i$, now a regular formula
+$G$ in the raw alphabet of the transfer. In particular a
+finite-width slice still has finite width. The omission at the
+free root persists at the relative least theory for $G$ by
+\cite[Lemma 2]{rel}. Approximate this theory by an inside
+$H$-space with finitely many outside vertices, keeping the
+same record. Read the original letters by the row entries and
+restore the old columns. The new outside vertices have colour
+$i$ and the inside terminals have colours outside $S\cup\{i\}$.
+This gives the required omission. For the last assertion,
+$T_{S\cup\{i\}}\le\mo(T_S)$ and $\mo$ is increasing.
+\end{proof}
+
+\section{The obstruction}
+
+Occurrences start positive, change sign in an antecedent
+and keep their sign elsewhere. A cover $v$ of $w$ is written
+$w\prec v$. We write $\Ter(w)$ for the terminals above $w$.
+
+\begin{theorem}\label{main}
+Let $F$ be any formula with
+\[
+                  F\notin T_S,\qquad F\in T_{S\cup\{i\}} .
+\]
+For every maximal $x\ge T_S$ omitting $F$ there are a proper
+positive occurrence $J=P\to Q$ of $F$ and points $b,a,t$ with
+\begin{align}
+ &x\prec b\le a\prec t,\quad b\le\mo(x),\label{branch}\\
+ &a\holds F,\quad a\not\holds P\lor J,\quad
+         t\holds P,\quad t\not\holds Q,\label{bits}\\
+ &\mo(a)\holds J,\qquad
+    \{y\ge a:y\not\holds J\}\subseteq [a,\kw(a)] .\label{trap}
+\end{align}
+Every strict extension of $a$ forces $P\lor J$. The same map
+$\mo$ moves $x,a,t$ strictly, and $\mo(t)$ forces both $P,Q$.
+In particular $i$ is visible at all three points.
+Every extension of $a$ omitting $J$ has exactly its terminal
+set and agrees with it on \emph{all} finite-width formulas.
+\end{theorem}
+
+Any $F\in\ML\setminus H$ has such a step along every ordering of
+the finitely many Boolean assignments. The formula and alphabet
+are fixed before the step is chosen. The earlier positive
+implication test in \cite[Theorem 15]{exact} localizes the
+terminal sets at arbitrary maximal omissions. Here the step
+specifies a common direction of motion and gives the interval
+of finite-width agreement at every maximal omission above $T_S$.
+
+\section{Constructing the finite records}\label{records}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Fix finite lists $\mathcal D\subseteq\finit$ and
+$\mathcal L\subseteq\RI$, including $\mathcal D$ in
+$\mathcal L$. For each positive implication $J$ of $F$ and
+each $R\in\mathcal D$ include the formula
+\[
+                               R\to J
+\tag{4}\label{aux}
+\]
+in the observations. Take $F$, the lists, the terminal
+guards, all these observations and their subformulas.
+On $\up x$ record their truth sets, using the actual finite
+range $P_0$ ordered by inclusion. Only $x$ has the least
+record $r$, since all its strict extensions force $F$.
+Require genuine formula evaluation by the upper diagram
+$\Gamma$, with a witness at every omitted implication.
+The relations at a point, including modus ponens, already
+hold by using the actual range.
+
+We will need lower requirements only for $F$. For every
+positive $J=P\to Q$ and every label omitting $P,J$ require
+a strict increase still omitting $J$. An actual witness
+meets the requirement. If a rooted increasing labelling
+meets all of them, read the input letters from its labels.
+Then $F$ is false at its root. Indeed an absent positive
+occurrence is false and a present negative one true by
+induction. For an absent positive implication follow the
+strict increases to a label still omitting it and containing
+its antecedent. Finiteness ensures termination and the
+consequent is absent there. For a present negative implication
+every greater label respects modus ponens, which gives the
+other direction of the induction. Atoms and lattice
+connectives give the initial and remaining cases.
+
+There is a model for $S$ evaluating the records genuinely
+and with the specified least record. To see this,
+include in the approximation at $x$ the implications excluding
+all patterns outside $P_0$ at every extension. These implications
+hold at $x$ and $x\ge T_S$. We can maximize the occurrence
+of the least record on that model and restrict to its cone.
+Write $M_L$ for the remaining external simplex, possibly
+absent. The remaining $H$-factor must be present since
+$F\in T_{S\cup\{i\}}$.
+
+Record the rows on that factor with columns all $A\subseteq L$,
+including the empty column. Transfer the row diagram to an
+entire free space $X'$ as in Lemma~\ref{step}, keeping the
+pure columns. Denote the resulting map by
+\[
+                         h:X'\odot M_L\longrightarrow P_0 .
+\]
+The formula tables of $\Gamma$ hold everywhere. The
+remaining pure factor still omits all terminal colours in
+$S$ and every pure external vertex keeps its specified
+colour. These assertions can be imposed by recording
+the guards for absence of colours. Let $G$ be the regular
+formula reading $I_i$ on the pure free factor.
+All tests in $\mathcal L$ have relative slice definitions
+with respect to $G$, and all in $\mathcal D$ have finite-width
+slices. Indeed they are actual formulas of the indicated
+fragments in the full labelling. The row argument for the
+width uses only the upper diagram and pure column entries
+\cite[Section 3]{rel}.
+
+Let $T'$ be the relative least theory for $G$ in $X'$ and
+let $s=h(T',L)$. This record is strictly above $r$. Otherwise
+approximation with $G$ as the inside guard, followed by
+restoration of the old columns, refutes $F$ in a model for
+$S\cup\{i\}$. Choose such an approximation preserving $s$,
+with domain $V$, and write $w_v$ for its theory map,
+sending absence to absence. Let $v_0$ be its root.
+Use the fixed domain $Z=V\odot M_L$ and the labelling
+\[
+                 f(y,(v,A))=h(y\st w_v,A)
+\tag{5}\label{prod}
+\]
+on $X'\odot Z$, allowing all legitimate deletions.
+This is bounded pullback on the domain before reading $h$,
+by the theory map and multiplication property. Its pure
+$Z$ root has value $s$.
+
+For $z_0=(v_0,L)$ choose $u$ maximal with $f(u,z_0)=r$.
+The free root qualifies by absorption. Write
+\[
+          A_s=\{d\in P_0:\text{some }r<d'\le d,s\}.
+\]
+On $\up u$ record the rows of \eqref{prod} at every position
+of $Z$, with absence included. These have finite range by
+clopen rectangles. Only $u$ has the least row. In each strict
+row the entry at $z_0$ is strictly above $r$ and at most $s$.
+Thus every entry of every strict row and each pure $Z$ entry
+belongs to $A_s$.
+
+\subsection*{Applying the relative two-labelling theorem}
+
+Attach to a row the set of original rows reachable from it,
+ordered by reverse inclusion. These sets have clopen fibres.
+At every augmented record require the upper map to reach each
+attached original row. Protect all the tests in $\mathcal L$
+at every entry and the pure guard. The guard on the row factor
+is the restriction of $G$. Only finitely many distinct slice
+predicates occur. We impose two types of lower requirements.
+\begin{enumerate}
+\item In the least row and at an entry $d\notin A_s$, consider
+the strict requirements for $F$ above. No new test is needed
+if an answer occurs in this row or at a pure $Z$ extension.
+Otherwise choose an answer using a strict actual row. Moving
+its column back to the original column keeps $J$ absent by
+persistence, and the label remains strictly above $d$
+by membership in $A_s$. At the least row ask for a strict
+increase within the downset testing absence of $J$ at this
+original column. Every strict original row in that downset
+supplies the desired increase.
+\item At each augmented record and for each attached original
+row, ask to reach an original row at most that target, keeping
+all tests from $\mathcal D$ true at the target on every entry.
+Take the inverse image of the principal downset of the target
+on forgetting the attachment. This is a list request of finite
+width. In particular, actual rows satisfy the entire list by
+using the target row itself.
+\end{enumerate}
+
+The hypotheses of \cite[Theorem 1]{rel} hold. Apply it
+and combine its row maps with the fixed domain $Z$.
+Read the pure $Z$ part without change. Write $l,u^+$ for the
+resulting lower and upper labels in $P_0$. The full domain is
+a model for $S\cup\{i\}$ when the input letters are read
+from either map. Here is the check of the colours.
+For the upper map the inside portion has no terminal of
+colour $i$, and the new vertices have colour $i$ by the
+pure row guard. No row terminal has a colour in $S$ since
+the old pure row records exclude them. The fixed part $V$
+has the same division and the original $L$ vertices keep
+their colours. At terminals the two maps agree by the
+equalizing-extension property of the theorem. Thus the
+lower valuation has the same terminal masks. Regroup the
+inside factors to get the required form.
+
+The upper labelling gives genuine truth tables. Any witness
+at representative rows in \eqref{prod} is recovered by
+moving to the attached target row in the upper labelling
+and to the original later column independently, with deletion
+of the row allowed. We also have $l\le u^+$, agreement on
+$\mathcal L$, and an extension of each position where both
+labels equal its original upper label. The lower labelling
+meets all the indicated strict requirements outside $A_s$
+by the first type of lower request.
+
+In particular some lower requirement for $F$ fails, since
+otherwise the signed induction would refute $F$ in a model
+for $S\cup\{i\}$. For the next argument it is convenient to
+choose a failed occurrence more carefully. From a failed
+strict requirement for $J=P\to Q$ at a position, take a
+maximal extension still omitting $J$ under $l$. At the
+starting position $P$ was absent and no strictly greater
+record still omitting $J$ was accessible. Therefore this
+maximal extension has the original record $a_0$, still
+omitting $P,J$. Every strict extension now has $J$ under $l$.
+The point is an actual row position, since the pure $Z$
+part is unchanged. We have $a_0\in A_s$. Its upper label
+contains $J$, since otherwise the upper witness to failure
+and the equalizing extension would give a lower position
+with $P$ present and $J$ absent.
+
+The following consequence uses the whole list request and
+maximality. For every $R\in\mathcal D$,
+\[
+                    R\notin a_0\quad\Longrightarrow\quad
+                                (R\to J)\in a_0 .
+\tag{6}\label{lock}
+\]
+If not, take an original witness to the failure of
+\eqref{aux} above the representative of the lower row at
+its current column. The target entry has $R$ and lacks
+$J$. If pure, this witness is still available. Otherwise
+use the second lower requirement to reach a row at most the
+target row, keeping $R$ true at the target column. Move
+to that column as well. The resulting lower entry still
+omits $J$ and contains $R$. This is impossible by maximality
+and $R\notin a_0$. This proves \eqref{lock}.
+
+\section{Passing to all tests}
+
+For each choice of lists take representatives in $\up x$
+of the four records $a_0$, its upper label, $s$, and a
+record strictly above $r$ below $a_0,s$ given by $A_s$.
+All representatives exist by the definition of $P_0$.
+Let the two lists increase to exhaust $\finit,\RI$. There
+are finitely many occurrences in $F$, so on an infinite
+subsequence the occurrence $J=P\to Q$ is fixed. Pass to
+a further subsequence on which the four representatives
+converge, respectively to $w,v,s_*,b_*$. The free space is
+compact metrizable. The least record is excluded at the
+last representative by truth of $F$, a clopen test. Thus
+\[
+                x<b_*\le w,s_*,\qquad w\le v .
+\]
+Comparisons here follow by including all raw formulas in
+the observation lists as additional bits, exhausting the
+alphabet's formulas, with all their truth tables in the
+upper diagram. These extra bits make no extra lower
+requirements. More precisely we take this enlargement at
+the start of each of the finite constructions. The finite
+strict requirements for $F$ still ask for a strict increase
+of the enlarged record, which is sufficient for the signed
+induction.
+
+The points $w,v$ agree on $\RI$ by the protected tests,
+and $v$ forces $J$ while $w$ omits $P,J$. The points $x,s_*$
+also agree on $\RI$, by agreement at the free root and the
+relative least theory for the full column in the first
+transfer. Therefore
+\[
+ b_*\le s_*\le\mo(x),\qquad v\le\mo(w),\qquad
+                         \mo(w)\holds J .
+\]
+By \eqref{lock}, $R\notin w$ implies $(R\to J)\in w$
+for every $R\in\finit$. Thus every $y\ge w$ omitting $J$
+agrees with $w$ on $\finit$, which gives
+\[
+                    \{y\ge w:J\notin y\}\subseteq[w,\kw(w)] .
+\]
+This inference uses the implications \eqref{aux} in the
+finite lists, so it does not presume that representatives
+of comparable records there were comparable points.
+
+Choose $a\ge w$ maximal omitting $P\lor J$, possible by
+compactness. A witness to failure of $J$ at $a$ is strictly
+above $a$. Below that witness choose a minimal strict successor
+$t$ of $a$. This is possible since the strict part of
+$\up a$ is cut out there by the clopen truth set of $P\lor J$.
+It follows that $P$ holds at $t$ and $Q$ fails there. Both
+points are in the displayed interval, so their $\kw$ values
+are $\kw(w)$. Monotonicity gives $\mo(a)\holds J$, and
+$\mo(t)$ forces $P$ and $J$, hence $Q$. Similarly choose
+a cover $b$ of $x$ below $b_*$, using truth of $F$ for
+the strict part. The implication is proper since $w$ forces
+$F$ and omits $J$. The strict motions follow from
+\eqref{branch}--\eqref{trap}, and a moved point must see
+$i$ since $\mo$ fixes the inside region. This proves the
+theorem.
+\end{proof}
+
+\begin{corollary}\label{syntax}
+In the situation of Theorem~\ref{main} both $P$ and $Q$
+are dense above $a$. Neither is equivalent over $H$ to a
+finite-width formula. In addition $J$ is not equivalent
+over $H$ to any formula in $\RI$.
+\end{corollary}
+\begin{proof}
+The four points $a,t,\mo(a),\mo(t)$ lie in
+$[a,\kw(a)]$. They have the same terminal set, and the
+last forces $P,Q$, proving the double negations at $a$.
+The first two differ on $P$ and the last two points used
+for $Q$ are $t,\mo(t)$. All agree on finite-width formulas.
+The points $a,\mo(a)$ agree on $\RI$ and differ on $J$.
+\end{proof}
+
+There is also a direction, possibly different from $i$,
+in which dropping one terminal already suffices for both
+truths. Indeed the cover $a\prec t$ preserves the terminal
+set. The single-terminal interpolation of \cite[Theorem 4]{exact}
+gives a terminal $j$ with $a[\overline j]=t[\overline j]$.
+An extension of $a$ losing $j$ is above $t$ and forces $J$
+by \eqref{trap}, since its terminal set changed. It therefore
+forces $P,Q$. For the specified direction $i$ we have the
+stronger common motion at all three points, with
+$\mo(a)[\oi]=a[\oi]$, but do not infer $a[\oi]=t[\oi]$.
+
+This argument isolates a necessary configuration in the
+free model. It neither excludes that configuration nor
+realizes a strictly weaker logic. In particular, a witness
+$t$ can still differ from $a$ on formulas of infinite width
+within the indicated interval.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman and its
+solution by T.~Prucnal}, Reports on Mathematical Logic 38 (2004), 69--86.
+\bibitem{remove} \emph{Removing a terminal at the root},
+companion draft.
+\bibitem{width} \emph{Essential factors and finite simplex bounds},
+companion draft.
+\bibitem{rel} \emph{Keeping one part of a model unrestricted},
+companion draft.
+\bibitem{exact} \emph{Preserving restrictions to terminal colours
+in the Medvedev uniqueness problem}, supplied note
+\texttt{ml-exact-restrictions.tex}.
+\end{thebibliography}
+\end{document}

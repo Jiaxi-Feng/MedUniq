@@ -1,0 +1,616 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\nf}{\mathrel{\not\Vdash}}
+\newcommand{\supp}{\operatorname{supp}}
+\title{Two terminal assignments on each side\\
+of a fixed conclusion in Medvedev logic}
+\author{Research note}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider a structurally complete intermediate logic with the
+disjunction property. Suppose a substitution witnesses the
+failure of a Medvedev theorem whose conclusion says that one
+of two pure colour classes forces a given letter. Under density,
+at least two Boolean assignments of the input letters are
+needed in each colour. We prove a finite realization theorem
+for the case of a single row in the matrix of terminal pairs.
+When the positive restriction on the column side is not an
+immediate successor, nine vertices suffice without any
+assumption on the number of input assignments.
+We also treat permutation matrices with at least three rows,
+and the two-row permutation matrix under a condition on the
+terminal assignments within each class.
+\end{abstract}
+
+\section{The lower bound}
+Write $\ML$ for validity on all simplices $M_W$, the nonempty
+subsets of a finite nonempty set $W$ ordered by reverse inclusion.
+A valuation is persistent under taking nonempty subteams.
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. Put
+\[
+ C=\neg\neg q,\qquad I=\neg q,\qquad
+ e=C\lor I,\qquad F_0=(C\to p)\lor(I\to p).
+\]
+The formula $A(p,C)$ may have arbitrary implication depth.
+The only use of $q$ in $A$ is through $C$ or its definable
+consequences, including $I$.
+
+Let $\sigma$ substitute formulas in a finite alphabet of input
+letters for $p,q$. For a nonempty set $D$ of Boolean assignments
+on the alphabet, write $g_D$ for the double negation of a
+Boolean description of $D$. Partition $D$ into $D_C,D_I$
+according to the classical value of $\sigma q$.
+\begin{theorem}\label{main}
+Suppose
+\[
+ (\neg\neg p\land A(p,C))\to F_0\ \in\ML,\qquad
+ g_D\to\sigma(\neg\neg p\land A(p,C))\ \in H,\qquad
+ g_D\to\sigma F_0\ \notin H .
+\]
+Then $|D_C|\ge2$ and $|D_I|\ge2$.
+\end{theorem}
+This counts assignments available to a substitution. Many
+vertices may have the same assignment in a simplex. The theorem
+permits $D$ to be the entire Boolean cube.
+
+\section{The product and its strict parts}
+We recall the product facts used in the proof
+\cite[Sections 2--3]{eight}. Work in the canonical prime-filter
+model of the countably generated free $H$-algebra. Its least
+point is the theorem filter. Its maximal points, called terminals,
+are Boolean assignments. Every point has a terminal extension.
+A regular guard meeting the terminal support of $x$ has a least
+restriction above $x$. For two complementary guards, any advances
+of their least restrictions can be pasted as the two least
+restrictions of a successor of $x$. The first assertion uses the
+Kreisel--Putnam axiom in $H$ \cite{woj}, and the second follows
+from the strong union schema as proved in \cite[Section 2]{eight}.
+
+Let $x_D$ be the least point satisfying $g_D$. The hypotheses
+of Theorem~\ref{main} give two points above $x_D$, one forcing
+$\sigma C$ and the other forcing $\sigma I$, both omitting
+$\sigma p$. Maximize each subject to these requirements by
+unions of chains. Denote the resulting points by $t,z$ and write
+\[
+       U=(\up t)\setminus\{t\},\qquad
+       V=(\up z)\setminus\{z\}.
+\]
+Both sets are nonempty by density. In the product with deletion
+of the two cones one may advance or drop either coordinate,
+retaining at least one. Use the canonical input valuation on
+each pure cone and make all input letters false at pairs.
+This valuation validates every theorem of $H$. Indeed the two
+least restrictions for a fresh marker, followed by forgetting
+the marker, give a bounded surjection onto the product of two
+free models. The indicated input values pull back to formulas
+by conjoining each original input with the disjunction of the
+two guards. Restricting to a preimage of $(t,z)$ gives the
+required cones \cite[Section 2]{eight}.
+
+Suppress $\sigma$ in the output language. The guard $g_D$ holds
+throughout the product, so its root forces the premise and omits
+$F_0$. The guards $C,I$ pick out the pure sides. On these sides
+$p$ holds precisely off the two roots. At mixed points it can
+hold only in $U\times V$, which we call the upper part. The
+two lateral parts are $U\times\{z\}$ and $\{t\}\times V$.
+
+The value of any output formula on the pairs is a finite union
+of rectangles of formula upsets in the two coordinates
+\cite[Section 3]{eight}. One proof uses the finitely many
+intuitionistic types through its implication depth. Inclusion
+of depth-$d$ types permits matching of successors in the reverse
+direction with equal depth-$(d-1)$ types, since absence of a
+specified type is expressed by an implication. Independent
+moves and deletions then preserve inclusion of types in the
+product. Taking the finitely many principal type conditions for
+truth gives the rectangles. In particular each slice is a formula
+upset, and even an intersection of slices over an arbitrary
+subset of the other cone uses only finitely many distinct slices.
+
+\subsection*{Unary types}
+For a formula upset $a$ of a cone classify a point by the first
+applicable entry in the list
+\[
+       a,\quad\neg a,\quad\neg\neg a,\quad
+          j=(\neg\neg a\to a),\quad\top .
+\]
+Negations refer to the order under consideration. The respective
+sets of accessible types, including the current type, are
+\[
+     1,\qquad 2,\qquad 13,\qquad 124,\qquad 12345 ,
+     \tag{1}\label{types}
+\]
+where strings denote sets of digits. The only additional witness
+needed beyond the definitions is type 4 above type 5. This is
+Scott's law
+\[
+       (j\to(a\lor\neg a))\to(\neg a\lor\neg\neg a).
+\]
+We also use this calculation for $p$ on the upper part with
+bottom $e$, equivalently with atom $e\lor p$ and negation
+$B\to e$. Both laws belong to $H$ by right-fragment agreement
+\cite[Section 3]{eight}. For the relative law on a simplex, two
+cross-colour edges disagreeing on $p$ can be connected by
+changing one endpoint at a time. The union of two consecutive
+disagreeing edges has just those two strict mixed successors.
+It forces $j$ but neither sign. The law therefore holds on the
+mixed order, and restricting to its upper upset preserves it.
+
+We use the following table for the strict part of a nontrivial
+cone \cite[Section 3]{eight}. The first row gives all possible
+sets of types there. The remaining rows realize them on the
+proper nonempty teams of a simplex. Except in the first column
+the predicate holds only at the indicated number of singletons.
+\[
+\begin{array}{c|ccccccc}
+  \text{types} &1&2&12&13&124&1234&12345\\ \hline
+  \text{vertices}&2&3&2&3&3&3&4\\
+  \text{positive singletons}&\text{all teams}&0&1&3&1&2&2
+\end{array}
+\tag{2}\label{boundary}
+\]
+In fact the root sees one of the five sets in \eqref{types}.
+Deleting it can remove only its own type. Moreover in case $12$
+the original strict cone consists of exactly two terminals.
+Paste two terminals of opposite signs using the guards
+$\neg\neg a,\neg a$. Any strict point seeing both signs would
+see type 4. Thus the pasted point is the root, and both least
+restrictions there are terminal. Every strict point lies above
+one of them. The entries of the table follow by inspecting
+singletons, pairs and triples.
+
+\section{A matrix with identical rows}
+Form the matrix of values of $p$ on terminal pairs. Suppose
+all rows are identical and both signs occur. The column signs
+are Boolean tests on the second terminal assignments by the
+rectangle calculation. For a point $y\ge z$ call it positive,
+negative or mixed according as the signs above it are all
+positive, all negative or both. These labels concern the
+column factor alone. Use $y_+$ and $y_-$ for its available
+least sign restrictions. Put
+\[
+ Z=z_+,\qquad W=\up Z,\qquad
+ L=\{v\in W:\text{some mixed }y\in V\text{ satisfies }y\le v\}.
+\]
+Call $Z$ marked if it is an immediate successor of $z$.
+Then
+\[
+             L=W\quad\text{if $Z$ is unmarked},\qquad
+             L=W\setminus\{Z\}\quad\text{if $Z$ is marked}.
+             \tag{3}\label{mark}
+\]
+Indeed a strict intermediate point below $Z$ must be mixed
+by leastness. For $v>Z$ paste $v$ with $z_-$, giving a strict
+mixed point with positive restriction $v$. In the unmarked
+case the intermediate point has positive restriction $Z$.
+Thus $L$ is exactly the set of positive restrictions of strict
+mixed points. In the marked case $z_-$ is terminal, since a
+strict advance there could be pasted with $Z$.
+
+Define
+\[
+ b(x)=p(x,Z),\qquad
+ b'(x)=\bigwedge_{v\in L}p(x,v) \quad(x\in U),\qquad
+ c(v)=\bigwedge_{x\in U}p(x,v)\quad(v\in W).
+ \tag{4}\label{readings}
+\]
+Empty conjunctions are true. These are formula upsets by the
+rectangle calculation, and $b\le b'$. In the unmarked case
+$b=b'$.
+
+\begin{theorem}\label{row}
+The product root has a realization on a finite simplex for
+every finite list of formulas of $p,C$ in either of the
+following cases.
+\begin{enumerate}
+\item $Z$ is unmarked. In this case a single simplex with at
+most nine vertices realizes the entire theory.
+\item $Z$ is marked and the pair of values $(b,b')$ is the
+same at all terminals of the first factor.
+\end{enumerate}
+\end{theorem}
+
+\subsection*{Information at the lateral points}
+At an upper pair the unary type of $p$ relative to $e$
+determines the entire theory in $p,C$. Its upper successors
+have exactly the types in \eqref{types}, and its pure successors
+are successes on both sides. A positive second coordinate gives
+type 1 or 3, a negative one gives type 2, and a mixed one gives
+type 4 or 5.
+
+At $(x,z)$ with $x\in U$, the accessible upper types are
+described by the following conditions.
+\[
+\begin{array}{c|ccccc}
+ \text{type}&1&2&3&4&5\\ \hline
+ \text{condition}&\top&\top&b(x)\text{ false}&L\ne\varnothing&
+                                          b'(x)\text{ false}
+\end{array}
+\tag{5}\label{left}
+\]
+For type 3 use the least positive restriction $Z$. A type 5
+has a type 3 successor with positive coordinate in $L$.
+Conversely a failure at $(x,v)$ with $v\in L$ gives type 5
+at a strict mixed predecessor in the second coordinate,
+retaining $x$. Any mixed column gives type 4 or sees it by
+\eqref{types}. The pure statuses are fixed, and successors
+within this lateral part simply advance $x$.
+
+On the other lateral part $(t,y)$ the following data suffice.
+\begin{itemize}
+\item A negative $y$ sees only upper type 2.
+\item A positive $y$ sees upper type 1, and also 3 exactly
+when $c(y)$ fails. Record its unary $c$-type on $W$.
+\item A mixed $y$ sees upper types $1,2,4$, and also $3,5$
+exactly when $c(y_+)$ fails. Record the unary $c$-type of $y_+$.
+Indeed any failure at $(x,y_+)$ gives type 5 at $(x,y)$.
+\end{itemize}
+The mixed case sees the negative status and the positive and
+mixed statuses for every $c$-type accessible from $y_+$.
+For the mixed statuses paste each advance of $y_+$ with $y_-$
+above $y$. Positive successors follow directly by leastness.
+A positive point reaches precisely the indicated positive
+types and a negative point remains negative. As before all
+pure statuses are fixed. Thus the data on this lateral part
+determine exact successor lists.
+
+Consequently it suffices to preserve the unary $c$-type sets
+on $W$ and $L$, and the truth at $Z$ when marked, together with
+the required observations of $(b,b')$ on $U$. To spell out
+the last requirement, every observed formula at $(x,z)$
+translates to a formula on $U$ in $b,b'$. Atoms are constant
+on this part. For an implication take the implication of the
+two translations and conjoin the conditions excluding any
+off-part successor that refutes it. By \eqref{left} and the
+fixed pure statuses these conditions are constants, $b$ or
+$b'$. At the product root one needs, for every subformula
+implication, whether some point of $U$ forces its translated
+antecedent and omits its translated consequent. Preserving
+all realized records of the finitely many translations therefore
+suffices, by induction at the root, including its local truth
+condition. For the whole unary theory in case 1, the sets of
+types in \eqref{types} suffice instead.
+
+\subsection*{Proof of Theorem~\ref{row} in the unmarked case}
+Realize $b$ on the boundary of a simplex by \eqref{boundary}.
+Realize the rooted unary $c$-type of $Z$ on a full positive
+simplex with at least two and at most three vertices. For
+types 1 and 2 take two vertices with constant truth or falsity.
+For type 3 use two vertices with truth just at the singletons.
+For types 4 and 5 use three vertices with truth at just one
+or just two singletons, respectively. Add two negative vertices
+to the positive simplex to make the second factor. Its full
+positive team has a strict mixed predecessor, as required.
+
+Take the simplex on the disjoint union of both vertex sets,
+with the first factor of colour $C$ and the second of colour $I$.
+Make $p$ true on each pure side exactly off the full team of
+that side. Among mixed teams it may hold only at upper pairs
+$(A,B)$ of nonempty proper teams with $B$ entirely positive.
+There set
+\[
+        p(A,B)= b(A)\lor c(B)\lor (|A|=|B|=1).
+        \tag{6}\label{glue}
+\]
+These instructions are persistent. They give both projections
+in \eqref{readings}. Indeed $b$ holds everywhere exactly when
+$c$ does. Otherwise $c$ fails at the full positive team, a
+nonsingleton, so \eqref{glue} recovers $b$ there. Every failure
+of $c$ can be paired with a nonsingleton failure of $b$ except
+possibly in column $12$ of \eqref{boundary}. In that column
+all original first coordinates in $U$ were terminal, so $c$
+holds at every positive terminal. The chosen full model then
+has no singleton failure of $c$. A singleton failure of $b$
+works for every remaining failure of $c$. This verifies
+\eqref{readings} and proves the first assertion, with at most
+$4+3+2=9$ vertices. \hfill$\square$
+
+\subsection*{A boundary with a common terminal record}
+For the marked case we need a finite approximation of the
+two predicates on $U$. Filter $U$ by the finitely many
+translations used above, closed under subformulas and including
+$b,b'$. Order records by inclusion of their truths. The usual
+filtration argument preserves the list. A true implication
+persists in larger records and respects their local condition,
+and a failed implication has an actual witness. The finite
+poset $Q$ of records has a greatest point. All terminals have
+identical atomic values and hence identical records, and every
+point has a terminal extension.
+
+There is a bounded surjection from the nonempty proper teams
+of a simplex onto $Q$. Use one vertex for every nongreatest
+element of $Q$ and three spare vertices. If the omitted vertices
+form a nonempty chain of labelled elements, use its greatest
+element. In every other case use the top of $Q$. This map is
+increasing under further omissions. From a chain one can append
+any desired larger nontop element, or omit a spare to reach the
+top. Each element occurs on a nonsingleton team by omitting
+one vertex, and every singleton maps to the top. Pull back
+$b,b'$ along this map. This preserves $b\le b'$, the terminal
+record, and all the required observations on $U$.
+
+\subsection*{Proof of Theorem~\ref{row} in the marked case}
+Use the preceding boundary for the first factor. When $L$
+is empty take one positive vertex. Otherwise realize $c$ on
+$L=W\setminus\{Z\}$ by \eqref{boundary} on the proper teams of
+a positive simplex. In either case give its full positive team
+$Z^*$ the original $c(Z)$ value. This is persistent and
+preserves the rooted unary type since the strict type set and
+the truth at the root are preserved. Add one negative vertex.
+Thus $Z^*$ is marked, and its strict cone is exactly the new
+$L$.
+
+Use the same pure valuations and the same restrictions on
+possible mixed truth as before. At the allowed pairs set
+\[
+ p(A,Z^*)=b(A),\qquad
+ p(A,B)=b'(A)\lor c(B)\lor (|A|=|B|=1)
+                     \quad(\varnothing\ne B\subsetneq Z^*).
+\]
+Persistence at $Z^*$ uses $b\le b'$. If $Z^*$ is a singleton
+then $b$ holds at every original terminal by positivity of
+terminal pairs. It therefore holds at the new singletons too.
+
+The projection $c(Z^*)$ is correct since $c(Z)$ says exactly
+that $b$ holds everywhere. The other projections are vacuous
+if $L$ is empty. Otherwise $b'$ and $c|_L$ are either both
+everywhere true or both have failures. In the second case each
+failure of $c|_L$ can be paired with a nonsingleton failure
+of $b'$ by the construction of the first boundary. Conversely
+a failure of $b'$ can be paired with a nonsingleton failure
+of $c|_L$ except possibly in column $12$ of \eqref{boundary}.
+There all original members of $L$ were terminal. Thus $b'$
+holds at every terminal in the first factor, and no singleton
+there requires a failing partner. This proves the projections.
+The lateral calculation completes the proof. \hfill$\square$
+
+\section{Permutation matrices}
+Merge equal rows and equal columns of the terminal matrix.
+Each resulting class is given by a Boolean test on the input
+assignments. Suppose the resulting matrix is the identity
+matrix of order $k\ge2$ after reordering. Thus the sign of a
+terminal pair is positive precisely when its two labels coincide.
+
+\begin{theorem}\label{permutation}
+For $k\ge3$ the product root has a finite simplex realization
+of its entire theory in $p,C$. For $k=2$ every finite list
+of observations at the product root has a finite simplex
+realization if each row and column class contains just one
+input assignment.
+\end{theorem}
+
+\begin{proof}
+Write $T_i=t[i]$ and $Z_i=z[i]$ for the least restrictions to
+label $i$. Put $X_i=\up T_i$ and $Y_i=\up Z_i$. A point in
+one factor is called multicoloured if its terminal support in
+these labels has at least two members. For $x$ with label $i$
+in its support write $x_i=x[i]$, and similarly for $y_i$.
+Let $L_i^X$ consist of the $i$-restrictions of multicoloured
+points of $U$, and let $L_i^Y$ be defined similarly using $V$.
+For $k=2$ these sets are given by \eqref{mark} separately
+for each label. For $k\ge3$ they are the full cones $X_i,Y_i$.
+Indeed one may paste an arbitrary advance in label $i$ with
+the least point of just one other label, omitting a third.
+
+On the diagonal blocks use four tests
+\[
+\begin{array}{ll}
+ b_i(x)=p(x,Z_i),&
+ b'_i(x)=\displaystyle\bigwedge_{y\in L_i^Y}p(x,y)
+                       \qquad(x\in X_i),\\[4pt]
+ c_i(y)=p(T_i,y),&
+ c'_i(y)=\displaystyle\bigwedge_{x\in L_i^X}p(x,y)
+                       \qquad(y\in Y_i).
+\end{array}
+\tag{7}\label{blocks}
+\]
+All are formula upsets. In the case $k=2$ the hypothesis on
+assignments will be used only to ensure a common terminal
+value of $(b_i,b'_i)$ within each $X_i$ and of $(c_i,c'_i)$
+within each $Y_i$. For $k\ge3$ the two tests in each pair
+coincide.
+
+\smallskip\noindent
+\emph{Joint projections.}
+The tuples of restrictions available above a point of support
+$S$ consist of an arbitrary nonempty sublist of its coordinates,
+advanced independently. In fact one first restricts to the
+requested support and then applies complementary pasting
+repeatedly, splitting off one label at a time. Successive
+restrictions intersect their sets of labels, by leastness.
+Conversely a restriction in a retained label can only increase.
+
+It follows that the tuples appearing in $U$ consist of all
+nonempty tuples from the $X_i$, with one possible exception,
+the complete tuple $(T_1,\ldots,T_k)$. This tuple appears
+precisely if some strict point preserves every least restriction.
+The identical alternative applies independently to $V$.
+In particular for $k=2$, if the complete tuple is absent then
+$T_i$ is marked precisely when the other cone $X_j$ is a
+singleton. Indeed a strict two-label point preserving $T_i$
+must then advance the other coordinate, and any such advance
+is available by pasting. If the complete tuple is present
+then neither restriction is marked. These observations will
+ensure that the two sides can be realized separately.
+
+\smallskip\noindent
+\emph{Lateral information.}
+For $x\in X_i$ the accessible upper types from $(x,z)$
+are as in \eqref{left}, replacing $b,b'$ by $b_i,b'_i$
+and the condition $L\ne\varnothing$ by $L_i^Y\ne\varnothing$.
+For this calculation all column labels other than $i$ are
+negative. In particular a column containing $i$ and another
+label gives type 4 or sees it, and any type 5 requires a
+failure on its $i$-restriction. If $x\in U$ is multicoloured
+with support $S$, the upper types always include $1,2,4$.
+Pair $x$ with $Z_i$ for any $i\in S$ to see both signs.
+Types 3 and 5 are both accessible exactly when
+\[
+                  b_i(x_i)\text{ fails for some }i\in S .
+\]
+Indeed an all-positive support rectangle must be confined
+to one diagonal block. A defect there implies the indicated
+failure by leastness. Conversely such a failure gives type 3
+at $(x_i,Z_i)$ and type 5 at $(x,Z_i)$. The opposite lateral
+part is described by the same rules using $c_i,c'_i$.
+
+Thus for finite observations it suffices to match, within each
+single-label cone, the bounded-depth types of its two tests,
+both at the root and on the strict part. To see this explicitly,
+fix an implication depth $d$ at least that of every observation.
+At depth zero match truth of the two tests. At depth $r+1$
+also match the sets of depth-$r$ types at successors.
+For a lateral point record its support and the corresponding
+types of all retained restrictions. Equal records match
+successors in the same lateral part to one smaller depth by
+joint projection, and match the accessible upper types exactly
+by the preceding calculation. Pure statuses agree automatically.
+At the product root all lateral records on each side match
+by the complete-tuple alternative, distinguishing roots and
+strict points for this comparison. Upper types at the product
+root are the union of those visible from the lateral parts.
+Induction on formulas now gives the required comparison.
+For $k\ge3$ one can match all depths at once using the unary
+types in \eqref{types}.
+
+\smallskip\noindent
+\emph{Realizing the factors.}
+Represent an original singleton cone by one vertex. For each
+nontrivial cone realize its strict part on the boundary of a
+simplex, and assign the original root values to the full team.
+For $k\ge3$ use \eqref{boundary} for the single test.
+For $k=2$ use the filtration with three spares from the preceding
+section for the two tests. Include representatives through depth
+$d$, closed under subformulas. There are finitely many types
+at each depth since there are only two tests, and each set of
+accessible preceding types is recovered from the implications
+testing their absence. The terminal record is common within
+the given cone. Every strict record is therefore realized by
+a nonsingleton proper team, and every singleton represents a
+terminal record. Adding the full team preserves the root type
+by induction, using the strict types and the original root
+values. The resulting tests are persistent.
+
+Take the disjoint union of the vertex sets for all labels
+on each side. If the complete tuple is absent strictly, retain
+these models as they stand. The complete tuple of full teams
+is then absent strictly as well. If the complete tuple occurs
+strictly, duplicate one vertex in each label of that side
+and pull the tests back by identifying the duplicates. This
+projection on teams is bounded, and now even the complete tuple
+of original full teams can be obtained on a proper subteam.
+In this case every $L_i$ was a full cone and is still full.
+In the other case \eqref{mark} and the singleton criterion
+above show that membership in $L_i$ agrees exactly with the
+original root or strict designation for $k=2$. For $k\ge3$
+it is automatic. This proves the required matching of tuple
+records, including the marks. In all cases each new singleton
+has the atomic values of some original terminal of its label.
+
+\smallskip\noindent
+\emph{Realizing the four projections.}
+Now form the simplex on the union of the two sides. Use the
+usual pure values of $p$. Allow mixed truth only on diagonal
+blocks, that is, at pairs of nonempty teams $A,B$ confined
+to the same label $i$ in the two sides. Suppress the subscript
+$i$ in the following rule. Inside such a block prescribe
+failure of $p$ exactly when all four conditions hold:
+\begin{enumerate}
+\item $b(A)$ and $c(B)$ both fail,
+\item if $B\in L^Y$ then $b'(A)$ fails,
+\item if $A\in L^X$ then $c'(B)$ fails,
+\item the two teams are not both singletons.
+\end{enumerate}
+Here $L^X,L^Y$ refer to the new models. Failure is downward
+closed since both sets are upsets. Each diagonal block lies
+in the upper part, so the pure values are respected. The
+terminal matrix is unchanged.
+
+The first three conditions guarantee the positive directions
+in \eqref{blocks}. If $b(A)$ fails, choose an original point
+with the same two bits and the same membership in $L^X$,
+choosing a terminal if $A$ is a singleton. Pairing that point
+with $Z_i$ gave a failure. Thus $A$ paired with the new full
+$i$-team on the other side satisfies the first three conditions.
+If this other team is a singleton then $Z_i$ was terminal,
+so $A$ cannot also be a singleton. This recovers $b$.
+
+If $L^Y$ is full this also recovers $b'=b$. If it is empty,
+$b'$ is identically true. Otherwise the only remaining case
+is $k=2$ with $L^Y$ the nonempty strict part. For a failure
+of $b'(A)$ take an original point with the indicated bits
+and membership as before. It had a failing partner in the
+strict part on the other side. Represent that partner by a
+nonsingleton proper team of the same record, available by the
+three-spare construction. The first three conditions hold
+by the original failure, and the fourth holds by the size of
+the partner. This recovers $b'$. Interchanging the sides gives
+the two other projections. The preceding comparison proves
+the theorem.
+\end{proof}
+
+\begin{corollary}\label{zero}
+Theorem~\ref{permutation} still holds if one diagonal entry
+of the identity matrix is changed to zero.
+\end{corollary}
+\begin{proof}
+Call its label inactive. Use constant true tests on the
+two inactive cones, keeping the rules for recording their
+roots, strict parts and joint projections. A lateral point
+confined to the inactive label sees only upper type 2.
+Every multicoloured support still has at least one active
+label, so the calculation for such supports is unchanged
+when the test for a defect ranges over active labels only.
+On an active single-label cone the opposite inactive label
+is one of the negative labels as before. The rule for the
+four projections is needed only on active blocks. Set $p$
+false throughout the inactive block. All the remaining
+comparisons in the proof apply unchanged.
+\end{proof}
+
+\section{Conclusion}
+\begin{proof}[Proof of Theorem~\ref{main}]
+If one side has only one input assignment, exchange the two
+sides if needed to make it the first. The terminal rows coincide
+since the mixed inputs are false and each terminal pair has
+only its two pure terminals as strict successors. Constant
+matrices already have finite simplex realizations by
+\cite[Theorem 1 and its proof]{eight}. For a nonconstant
+matrix, the two predicates $b,b'$ have identical values at
+all terminals of the first factor. Indeed they are formulas
+in the first input alphabet by the rectangle calculation.
+Theorem~\ref{row} now gives a finite simplex forcing the premise
+and omitting $F_0$, contrary to validity in $\ML$. If the sides
+were exchanged, use the original colours when interpreting $C$.
+\end{proof}
+
+The result concerns this particular conclusion with a regular
+marker. The two-column construction in
+\cite[Section on a two-column test with one negative entry]{review}
+uses two assignments on each side under the hypothesis $H\ne\ML$.
+The argument here does not exclude that matrix.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman
+and its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{eight}\emph{Eight vertices for a two-colour fragment
+of the Medvedev uniqueness problem}, companion note,
+\texttt{ml-eight-vertices.tex}.
+\bibitem{review}\emph{Finite frames and free algebras in
+Friedman's Problem 41}, companion review,
+\texttt{friedman41-followup-review.tex}.
+\end{thebibliography}
+\end{document}

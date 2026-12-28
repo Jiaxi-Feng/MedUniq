@@ -1,0 +1,565 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={Filling the interval between two rows},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}Intervals of rows}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 26 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Req}{\mathcal J}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\Ter}{\operatorname{Ter}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\nil}{\mathord{\partial}}
+\newcommand{\rr}{\mathbin{\upharpoonright}}
+\newcommand{\st}{\mathbin{\ast}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\rightI}{\mathcal R_I}
+\newcommand{\finit}{\mathcal W}
+\newcommand{\extcl}{\mathcal E_I}
+\newcommand{\univI}{T_I}
+\newcommand{\fml}{\mathcal L}
+\newcommand{\al}{\Sigma}
+\newcommand{\mo}{m_i}
+\newcommand{\kw}{k}
+\newcommand{\oi}{\overline i}
+\newcommand{\RI}{\mathcal R_i}
+\newcommand{\vis}{\mathcal V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cw}{\operatorname{cw}}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\RG}{\mathcal R_G}
+\newcommand{\EG}{\mathcal E_G}
+\newcommand{\TG}{T_G}
+\newcommand{\mg}{m_G}
+\newcommand{\cls}{\mathcal C}
+\newcommand{\fs}{\mathcal S}
+\newcommand{\paral}{\mathrel{\Vert}}
+\newcommand{\ade}{\mathord{+}}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 26 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries Filling the interval between two rows\par}
+\vspace{5pt}
+{\large\color{slate}A partial result on the uniqueness of Medvedev logic\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+We give a finite test for lowering one row of a product
+while preserving all successor requests, at every label.
+It is implemented by duplicating a vertex of the upper
+model and changing only the layer in which the old part
+is fully present. In a minimal product for an obstruction
+to Medvedev uniqueness, each nontrivial factor must have
+two incomparable values in a single column. One comes
+from the same pure label as the initial row, and the
+other is obtained by moving the initial row while
+preserving a relative formula fragment. We also locate
+the conflict below answers to a particular request.
+
+\section{A finite test with a fixed second factor}
+
+Let $\ML$ be validity on finite simplices $M_W$ of
+nonempty subsets ordered by reverse inclusion. Fix an
+intermediate logic $H$ with the disjunction property and
+finitary single-conclusion structural completeness, closed
+under substitution. Then $H\subseteq\ML$. We use the
+conventions and reduction of \cite{cover}. The finite
+insertion test below generalizes the vertex-copy construction
+of \cite[Theorem 2]{restore} to an arbitrary compact second
+factor. We use it with a bound on the allowed pure labels.
+
+A finite system has a finite poset $P$ with least label $r$.
+At any label $d$ there is a finite list $\Req(d)$ of
+downsets containing $d$. A realization is an increasing
+labelling with clopen fibres, starting at $r$. From every
+position labelled $d$ one must be able to reach a label
+in $J$ strictly above $d$, for every $J\in\Req(d)$.
+For finite frames use $J=\dn t$ for each cover $d\prec t$.
+This requires exactly that the labelling be bounded,
+sending each cone onto the cone of its image.
+
+Take a fixed column space $V$, a rooted compact Esakia
+space, and allow its absence $\nil$ as an isolated greatest
+position. Write $V^+=V\cup\{\nil\}$. Denote the root by
+$v_0$. In products $U\odot V$ each factor may advance or
+disappear, with at least one remaining. A vertex is a
+one-point factor. We take a fixed pure column labelling
+$C(v)$ for $v\in V$. A row $A$ is an increasing clopen
+labelling on $V^+$ with $A(v)\le C(v)$ for actual $v$.
+A row is ordered pointwise, including the value $A(\nil)$
+on the pure first factor.
+
+Suppose there is an upper model on $Z\odot V$ with these
+pure columns and least row $B$, satisfying all requests
+where they apply. Its root label need not be $r$. Here $Z$
+is a product with deletion having an isolated root $z_0$
+and containing a vertex as one of its factors. Fix an initial
+row $A_0\le B$ with $A_0(v_0)=r$. We aim to start at that
+row. Use a finite collection $\mathcal A$ of candidate rows
+in $[A_0,B]$ containing the endpoints.
+
+Starting with $\mathcal A$, delete a row $A\ne B$ whenever
+for some $v\in V^+$ with $A(v)<B(v)$ and some
+$J\in\Req(A(v))$ neither of the
+following is possible.
+\begin{enumerate}
+\item Some actual $w\ge v$ has $A(v)<C(w)\in J$.
+\item For a remaining $D\ge A$ and $w\ge v$, allowing absence,
+we have $A(v)<D(w)\in J$.
+\end{enumerate}
+Never delete $B$. At $B$ one can pass to the upper model.
+There are finitely many rows, and for each row only finitely
+many distinct tests. The greatest surviving set $\mathcal A_*$
+is independent of the order of deletion. Indeed no subset
+containing $B$ and closed under the displayed witness
+conditions at its other members can lose a member.
+
+\begin{theorem}\label{gate}
+If $A_0$ survives, the upper model can be changed to a
+realization with initial row $A_0$ by adding finitely many
+vertex factors to $Z$. The pure columns and the pure
+readings of all the old factors are unchanged.
+
+Conversely, suppose one uses an added finite order with
+least and greatest elements, taking values in $\mathcal A$
+at the full old position $z_0$, with first row $A_0$ and
+last row $B$, and all pure columns as specified above. Suppose every exit from that layer except
+to the pure columns has value at least $B(w)$ at its
+resulting column $w$. If this model satisfies all requests
+then $A_0$ survives.
+\end{theorem}
+
+\begin{proof}
+Let $Q=\mathcal A_*$ with the pointwise order. It has least
+and greatest elements $A_0,B$. It is a bounded image of
+a simplex. To see this, take one vertex for each interior
+point and two more markers. If either marker is missing,
+or the missing interior points contain an incomparable
+pair, output the greatest point. Otherwise take the largest
+missing interior point, using the least point when none
+is missing. This is increasing. Greater interior values
+are obtained by deleting the corresponding vertices, and
+the greatest by deleting a marker. This proves boundedness
+also when the order has just one or two elements.
+
+First adjoin $Q$ to $Z$ by the product with deletion. Use
+the indicated old vertex of $Z$ as present if it was present
+or the $Q$ coordinate is present. Keep all other coordinates
+as they were. This is a bounded map to $Z$ since one may
+drop both copies or keep the current nonempty choice.
+It also acts on the product with $V$, with a pure $V$
+position unchanged. Pull back the upper model. Change the
+row only at points with old coordinate precisely $z_0$ and
+$Q$ present. There use the row named by the point of $Q$.
+This is a clopen downset of the first-coordinate domain
+and each new value is bounded by the old one. Comparisons
+within the layer hold by the two orders. The new labelling
+is therefore increasing with clopen fibres.
+
+At a changed row $A$ with $A(v)<B(v)$ the surviving
+conditions give all answers, using independent advances of the two coordinates
+and deletion when specified. If $A(v)=B(v)$ move to $B$ without changing the entry.
+At $B$ drop the $Q$ coordinate
+while retaining $z_0$ to keep the row and see an unchanged
+upper cone. At every unchanged point the cone is unchanged.
+Finally pull back along the simplex cover of $Q$. No old
+pure factor has been altered.
+
+For the converse take the rows used in the added order
+and $B$. A witness in the layer or at a pure column gives
+one of the two required alternatives. An exit of value
+$e\in J$ at column $w\ge v$, in a cell that needs to be
+tested, has $A(v)<B(v)\le B(w)\le e$. Thus $B$ at $w$
+works by downward closure. These rows survive all deletions.
+\end{proof}
+
+\section{A sufficient comparison and a necessary conflict}
+
+Assume now that $h:Y\odot V\to P$ is an original realization
+with least row $A_0$ and pure columns $C$. Write $H_y$ for
+its actual rows. Assume an upper model as in Theorem~\ref{gate}.
+We use the order on $P\times P$ and write $p\paral q$ for
+incomparability. Form the upset
+\[
+ E=\up\{(H_y(w),B(w)):H_y(w)\paral B(w),\
+                              y\in Y,\ w\in V^+\}.
+\]
+Use the following rows, together with $B$, as candidates:
+\begin{equation}\label{choice}
+ D_y(v)=
+ \begin{cases}
+ H_y(v)& H_y(v)<B(v),\quad (H_y(v),B(v))\notin E,\\
+ B(v)&\text{otherwise}.
+ \end{cases}
+\end{equation}
+At pairs outside $E$ this takes the minimum, which exists
+there. On passing to $E$ it takes the second coordinate.
+The operation is increasing on the pairs actually used.
+Thus $D_y$ are rows and increase in $y$. Their least row
+$D_0$ may differ from $A_0$ but still starts at $r$:
+no incomparable pair has first entry at most $r$.
+For this test use $D_0$ in place of $A_0$ in Theorem~\ref{gate}.
+
+\begin{proposition}\label{comp}
+If $H_y(w)$ and $B(w)$ are comparable for all $y,w$,
+there is a realization with the first factor replaced by
+$Z$ and finitely many vertices. More generally, suppose
+no such replacement is possible. Then there are $y,v$,
+$d=H_y(v)<B(v)$ and $J\in\Req(d)$ such that $B(v)\notin J$
+and the following hold for \emph{every} original answer
+to this request at $(y,v)$.
+\begin{enumerate}
+\item The answer retains an actual row, say with value
+$t=H_{y'}(w)$, $y'\ge y$ and $w\ge v$. It satisfies
+\[
+              d<t,\qquad B(w)\nleq t .
+\]
+\item There is an incomparable pair in one column
+\[
+        p=H_z(u)\paral q=B(u),\qquad p\le t,\quad q\le B(w)
+\]
+for some $z\in Y$, $u\in V^+$. The column $u$ need not
+be the answering column $w$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The indicated finite rows cannot all survive the test,
+so take the first deletion. At the failed entry we have
+$D_y(v)=H_y(v)=d<B(v)$ by \eqref{choice}. No pure column
+can answer and $B(v)\notin J$. Hence $B(w)\nleq t$ since
+$B(v)\le B(w)$ and $t\in J$. If $(t,B(w))$ were outside
+$E$, we would have $t<B(w)$ and $D_{y'}(w)=t$. This would
+pay the test since $D_{y'}\ge D_y$. Thus $(t,B(w))\in E$,
+which gives the pair. All collections used here are finite
+by clopen rectangles on compact products.
+\end{proof}
+
+When all entries are comparable this is the pointwise
+minimum construction. In particular its use involves no
+hypothesis on which labels have requests.
+
+\subsection*{An alternative test using a meet}
+
+For a finite frame suppose that whenever $H_y(v)$ and
+$B(v)$ occur together they have a meet in the frame.
+Use the candidate $D_y(v)=H_y(v)\land B(v)$ instead.
+It is again increasing, with original initial row $A_0$.
+In this case a failure of the test has one of the following
+two forms:
+\begin{enumerate}
+\item The first deleted row has a failed entry strictly
+below both original entries. It is a meet introduced by
+an incomparable pair.
+\item For some $d=H_y(v)<B(v)$, a cover $t$ of $d$ has
+$B(v)\nleq t$, and every original lift $H_{y'}(w)=t$ at
+that cell has $t\land B(w)=d$. No pure column lifts $t$.
+\end{enumerate}
+Indeed the first deletion must have a failed entry below
+$B(v)$. If the entry equals $H_y(v)$, the meet at an
+answer lies between $d$ and its cover $t$, and cannot be
+$t$. This proves the assertion. In the second case
+$t\paral B(v)$, since $t\le B(v)$ would force
+$t\le B(w)$. In applications one can run both tests,
+as well as using the union of their candidate rows.
+
+\section{Consequences for a minimal product}
+
+For a finite system realized on an $H$-space consider
+realizations on products of rooted $H$-spaces. Here a
+space is an Esakia space and validity uses clopen upset
+valuations. Order $P$ by a linear extension, smaller
+labels first. Count non-vertex factors by the label of
+each factor at its pure root and minimize the vector of
+counts lexicographically. This can equally be done over
+products of free cones and vertices, by recording rows
+and transferring to free spaces one factor at a time.
+Restrict to a maximal occurrence of $r$. The vector can
+only improve and so stays minimal. Only the joint root
+now has label $r$. If the system has no simplex solution,
+some non-vertex factor remains. For a separation from
+$\ML$ there is such a system by \cite[Section 2]{cover}.
+
+Choose any non-vertex factor $Y$. Let $c$ be its pure
+root label and let $V$ be the product of the other factors.
+It is nonempty by \cite[Theorem 3]{pure}. Write $H_y$ for
+the original rows as before. The following notation in
+the finite-frame case gives a further restriction. Set
+\[
+                  N=P\setminus\dn c .
+\]
+On the finite frame $P$ consider the formula class
+$\mathcal R_N$ of \cite{guard}, with guard $N$ and arbitrary
+upset parameters. Its starting cases are finite-width
+formulas and implications $N\to U$, for arbitrary upsets
+$U$. Close under meets, joins and implications with
+arbitrary antecedent into the class. Width counts the
+maximum possible number of factors in a product of free
+cones with a valuation falsifying the formula at the root
+but restoring it on deleting any factor \cite{width}.
+Use the supremum, counting one for a single failing factor.
+
+Let $m_N(d)$ be the greatest extension of $d$ agreeing
+with it on $\mathcal R_N$ under all these readings. The
+prime filter argument of \cite[Lemma 2]{guard} applies to
+the algebra of all upsets of $P$. Indeed it uses only
+closure of the specified class under lattice operations
+and arrows into it. Every prime filter of that finite
+algebra is evaluation at a point. Thus $m_N$ is increasing,
+extensive, idempotent and fixes $N$.
+
+\begin{theorem}\label{conflict}
+For each chosen factor there is a row $B$ from the
+original table such that Proposition~\ref{comp} gives
+a failed request and incomparable entries. Every original
+answer $t=H_{y'}(w)$ to the specified request at $(y,v)$
+satisfies
+\[
+             H_y(\nil)=H_{y'}(\nil)=c,\qquad t\le c .
+\]
+The associated conflict $p=H_z(u)\paral B(u)=q$ satisfies
+\[
+    H_z(\nil)=c,\qquad p\le t,\qquad
+             A_0(u)<p,q\le B(\nil).
+\]
+Here $A_0$ is the original least row. The column $u$
+is actual. If $c$ is maximal in $P$ then $p\le t<c$
+and $q<c$. In particular the two incomparable values
+then lie strictly between their common lower bound
+and the pure label.
+
+If the system requires boundedness onto a finite frame
+$P$, the following additional bounds hold for this
+same row $B$, at \emph{all} entries:
+\begin{equation}\label{bound}
+   A_0(v)\le B(v)\le m_N(H_y(v))\qquad(y\in Y,\ v\in V^+).
+\end{equation}
+Thus $m_N$ strictly increases $A_0(u)$, $p$, and the
+requesting label $d$ in Proposition~\ref{comp}.
+The answer $t$ is a cover of $d$.
+\end{theorem}
+
+\begin{proof}
+Attach to every original row the set of original rows
+accessible from it, ordered by reverse inclusion. These
+are finite records with clopen fibres. Require visibility
+of every attached original row. Transfer this diagram
+to a whole free space $X$ of prime $H$-theories on a finite
+alphabet, keeping the least record, by structural
+completeness as in \cite[Section 1]{pure}. The resulting
+rows $h(x,-)$, together with the fixed pure columns,
+satisfy all original requests on $X\odot V$. Indeed the
+attached rows and an independent column advance lift any
+answer from a representative. Every original row occurs
+since each is attached to the least record.
+
+Let $o$ be the free root. Use the guard $G$ given by the
+clopen upset $h(x,\nil)>c$ in $X$. By \cite[Section 2]{guard}
+the least theory $T_G$ of products whose non-vertex factors
+all satisfy $G$ at their pure roots is a point of $X$.
+It is below all terminal points and all points satisfying
+$G$. It is idempotent for the product of theories $\st$,
+given by conjunction on all retained coordinates.
+Multiplication is continuous, increasing, below each
+factor and bounded on products with deletion. Let
+\[
+                          B(v)=h(T_G,v).
+\]
+Consequently $B\le H_y$ for every original row whose
+pure value exceeds $c$.
+
+There exists a product $Z$ as required by Theorem~\ref{gate}
+with this upper row, in which each non-vertex factor has
+pure label strictly above $c$. In detail, approximate
+$T_G$ on the full row by a product in its defining class.
+To guarantee a vertex, multiply its root theory by any
+fixed terminal $\tau$ of $X$. This preserves the required
+row for a close enough approximation since $T_G\st\tau=T_G$.
+Use the product valuation, leaving each pure coordinate
+unchanged. For each non-vertex constituent one may insert
+an isolated predecessor mapping to its old root, by the
+prefix lemma of \cite{review}. The bounded pullback of
+the valuation retains its pure reading. The resulting
+product has isolated root. Its theory map, combined
+with $V$ and followed by $h$, gives the upper model,
+since the theory map lifts all extensions of its image.
+
+Thus any replacement in Proposition~\ref{comp} would
+improve the vector. In that proposition the answering
+row cannot have pure value greater than $c$, since
+otherwise $B(w)\le t$. Its pure value and that of the
+requesting row are therefore $c$. Likewise the conflict
+row cannot have pure value greater than $c$, since
+otherwise $B(u)\le p$. At absence $c\le B(\nil)$, so
+the conflict is at an actual column. The initial row lies
+below both entries and neither can equal that lower bound.
+Both lie below $B(\nil)$. If $c$ is maximal, $B(\nil)=c$,
+so $B(v)\notin J$ implies $c\notin J$, giving $t<c$.
+
+In the finite-frame case the transferred map is bounded
+onto $P$ because all covers lift. At any fixed column,
+each $\mathcal R_N$ test on the labels has a relative
+definition on $X$ with guard $G$. To see this, pull back
+the test by the bounded map and take the slice as in
+\cite[Lemma 3]{guard}. The pure row guard is indeed $G$,
+since all pure row labels dominate $c$. For any original
+row choose $x$ with $h(x,-)=H_y$. The greatest relative
+extension $m_G(x)$ agrees with $x$ on all these slices
+and is above $T_G$. Hence
+\[
+                 B(v)\le h(m_G(x),v)\le m_N(H_y(v)).
+\]
+This proves \eqref{bound}. Incomparability gives the
+first two strict motions at $u$, and $d<B(v)$ gives
+the last one.
+\end{proof}
+
+\section{One request with all answers incomparable}
+
+A different choice of rows yields a condition with the
+incomparability at the requesting column, if we allow its
+answer to occur at a later column. It is useful to distinguish
+this from the same-column pair in Theorem~\ref{conflict}.
+
+For $v\in V^+$ let $E_v$ be the set of labels in the
+original cone at $(y_0,v)$, where $y_0$ is the least point
+of $Y$. Thus later columns and deletions are allowed.
+Use the same $B$ as in Theorem~\ref{conflict}.
+
+\begin{theorem}\label{all}
+There exist a column $v\in V^+$, a label $d\in E_v$ and
+a request $J\in\Req(d)$ with
+\[
+ A_0(v)\le d<B(v),\qquad B(v)\notin J,\qquad
+ \varnothing\ne E_v\cap J\cap\{t:t>d\}
+                 \ \subseteq\ \{t\le c:t\paral B(v)\}.
+\]
+Every point of the cone witnessing a label on the left
+retains an actual row of pure label $c$. The column $v$
+is actual. If $c$ is maximal, all the displayed answers
+are strictly below $c$.
+
+For a finite frame system this gives, with $q=B(v)$,
+\[
+ d\prec t,\qquad d<q\le m_N(d),\qquad
+            t\paral q,\qquad t\le c,\qquad q\le m_N(t).
+\]
+\end{theorem}
+
+\begin{proof}
+The column profiles $(A_0(v),B(v),E_v)$ have clopen fibres
+and are increasing with reverse inclusion on the last
+component. For clopenness use the downclosure of each
+clopen label class in the product, then restrict the
+first coordinate to $y_0$. Order the finite set of profiles
+componentwise. Consider all increasing rows on this set
+taking values between $A_0$ and $B$ and belonging to $E_v$
+at each profile. They include both endpoints, and pure
+column bounds follow from the upper row.
+
+Apply Theorem~\ref{gate} and consider a first deleted row
+$D$. At the failed cell $d=D(v)<B(v)$, the downset $J$
+excludes $B(v)$. Since $d\in E_v$, an original occurrence
+gives some $t>d$ in $E_v\cap J$. No such $t$ can dominate
+$B(v)$. If $t\le B(v)$, keep $D$ at the strict predecessor
+profiles of the profile of $v$, take $t$ at that profile,
+and take $B$ elsewhere. This is an increasing candidate
+above $D$ and would pay the request. This use of the
+predecessor profiles is the finite-column argument of
+\cite[Proposition 5]{restore} applied after taking the
+finite quotient of the columns.
+
+Consequently each such $t$ is incomparable with $B(v)$.
+A witnessing pure column or an actual row with pure label
+above $c$ would give $t\ge B(v)$, proving the claimed
+restriction on the rows. At absence every $t\le c$
+satisfies $t\le B(\nil)$, which excludes this case.
+If $c$ is maximal then $B(v)\le c$. Finally, in the
+finite-frame case use \eqref{bound} at $y_0$ and
+monotonicity of $m_N$, noting that $A_0(v)\le d<t$.
+\end{proof}
+
+\section{An ordinary alternative on the given factor}
+
+There is a separate test that needs no change of alphabet.
+Take $Y=\up x$ in the original finite-alphabet free space
+and let $T$ be the point of Medvedev theorems. For \emph{every}
+$z\ge x,T$ the row $B=H_z$ must yield a conflict as in
+Proposition~\ref{comp}. In particular this applies to
+$z=k(x)$, the greatest extension agreeing on all finite-width
+formulas. Existence and $k(x)\ge T$ follow from
+\cite[Lemma 2]{guard} with false guard.
+
+Here is the approximation argument for this assertion.
+Express the principal row predicates on $\up x$ by raw
+formulas, extending the clopen upsets to the ambient free
+space. Attach reachable rows as before and include their
+predicates. The finite diagram forbids nonprincipal
+patterns and imposes visibility of the attached originals.
+It holds at $z$ since the entire cone lies above $x$.
+Approximate $z$ by a valued simplex retaining that diagram
+and its initial pattern. This uses $z\ge T$, since any
+missing finite pattern in all simplices would be excluded
+by a Medvedev implication. Reading the rows on this simplex
+and keeping $V$ gives the required upper model with pure
+columns unchanged. A successful replacement would remove
+the non-vertex factor altogether.
+
+For $z=k(x)$ the incomparable entry $H_y(u)\paral H_z(u)$
+requires $y\nleq k(x)$ and hence a finite-width formula
+true at $y$ but false at $x$. The same holds at each
+answering row of Proposition~\ref{comp}. This final test
+does not assert that its conflict coincides with the one
+in Theorem~\ref{conflict}. None of the tests here rules
+out all incomparable pairs in a minimal product.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{cover}\emph{Successor requests at the root and its covers},
+companion draft.
+\bibitem{pure}\emph{Products with prescribed pure parts},
+companion draft.
+\bibitem{guard}\emph{A transfer theorem for arbitrary guards},
+companion draft.
+\bibitem{restore}\emph{Restoring omitted labels on a finite simplex
+in the Medvedev uniqueness problem}, supplied note
+\texttt{ml-restoring-labels.tex}.
+\bibitem{width}\emph{Essential factors and finite simplex bounds},
+companion draft.
+\bibitem{review}\emph{Finite frames and free algebras in Friedman's
+Problem 41}, supplied note \texttt{friedman41-followup-review.tex}.
+\end{thebibliography}
+\end{document}

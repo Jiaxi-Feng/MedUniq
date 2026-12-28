@@ -1,0 +1,774 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={A transfer theorem for arbitrary guards},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}Arbitrary guards}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 26 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Req}{\mathcal J}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\Ter}{\operatorname{Ter}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\nil}{\mathord{\partial}}
+\newcommand{\rr}{\mathbin{\upharpoonright}}
+\newcommand{\st}{\mathbin{\ast}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\rightI}{\mathcal R_I}
+\newcommand{\finit}{\mathcal W}
+\newcommand{\extcl}{\mathcal E_I}
+\newcommand{\univI}{T_I}
+\newcommand{\fml}{\mathcal L}
+\newcommand{\al}{\Sigma}
+\newcommand{\mo}{m_i}
+\newcommand{\kw}{k}
+\newcommand{\oi}{\overline i}
+\newcommand{\RI}{\mathcal R_i}
+\newcommand{\vis}{\mathcal V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cw}{\operatorname{cw}}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\RG}{\mathcal R_G}
+\newcommand{\EG}{\mathcal E_G}
+\newcommand{\TG}{T_G}
+\newcommand{\mg}{m_G}
+\newcommand{\cls}{\mathcal C}
+\newcommand{\fs}{\mathcal S}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 26 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries A transfer theorem for arbitrary guards\par}
+\vspace{5pt}
+{\large\color{slate}A partial result on the uniqueness of Medvedev logic\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+We extend the relative transfer argument to an arbitrary
+upward closed test $G$. The output is a product of vertices
+and factors whose pure roots satisfy $G$. It has two increasing
+labellings. The lower one preserves all specified witnesses
+in $G$, as well as strict root requests and requests with
+finite-width tests. The upper one preserves the full diagram.
+They agree on a relative fragment. In a minimal family of
+permitted sets of terminal assignments we obtain a single
+movement preserving \emph{all} proper restrictions of a
+critical set simultaneously. This is a necessary condition for
+a difference from Medvedev logic.
+
+\section{Model classes and the result}
+
+Let $H$ be a substitution-closed intermediate logic with
+disjunction and finitary single-conclusion structural completeness.
+A space is a rooted Esakia space with clopen upset valuations.
+An $H$-space validates $H$. Write $X$ for the free space of
+prime $H$-theories on any specified finite alphabet, with
+least point $o$ and compact topology of truths and omissions.
+A bounded map sends each cone onto the cone of its image.
+Use the product with deletion $U\odot V$, with independent
+advances or deletions of any retained factors and at least one
+factor present. Write $\nil$ for absence. A vertex is a one-point
+factor. A product of vertices is a finite simplex.
+We use the clopen product, diagram, and multiplication facts
+recalled in \cite[Section 1]{pure}. In particular finite products
+of $H$-spaces are $H$-spaces. The product of theories $x\st y$
+reads letters by conjunction on retained factors. It is
+continuous, associative, commutative, below each argument and
+has bounded lifting, with absence as identity.
+
+For a formula $G$ take $\EG$ to consist of valued products
+of finitely many $H$-spaces in which each factor is either a
+vertex or satisfies $G$ at its pure root. We do not require
+$G$ on mixtures. For a record test $G$ the same convention
+uses its label reading. A pure position of a factor retains
+only that factor.
+
+For a formula $R$, its width counts the supremum of numbers
+of factors on which $R$ fails at a joint root while deleting
+any one factor restores it. Use arbitrary clopen valuations on
+products of principal free cones. For one factor only failure
+is required. Write $\finit$ for finite-width formulas, and use
+\[
+ \RG:\qquad R::=W\mid (G\to A)\mid R\land R\mid R\lor R
+                                     \mid (A\to R),
+           \qquad W\in\finit .
+\]
+Here $A$ can be arbitrary, with clopen parameters on a space.
+No regularity of $G$ is assumed. We use the full width from
+\cite{width}, without restricting to the products in $\EG$.
+
+A rooted labelling into a finite poset $P$ is increasing
+with clopen fibres and starts at its least label $r$.
+Let $G$ be an upset of $P$. A visibility requirement at $a$
+prescribes a set of labels, one of which must occur above
+each occurrence of $a$, allowing the occurrence itself.
+Let $\Gamma$ be a finite list of such requirements.
+Protect a finite list of upward tests on $P$ with
+$\RG$ definitions under a given labelling $h$, using
+$h^{-1}(G)$ as the guard. Include the finite-width
+tests used in the following statement.
+
+\begin{theorem}\label{pair}
+Suppose $h$ is a rooted labelling of an $H$-space satisfying
+$\Gamma$ and the following finite lists.
+\begin{enumerate}[label=\textnormal{(\alph*)}]
+\item At $r$, each of $k$ downsets containing $r$ must contain
+a strictly greater accessible label.
+\item At arbitrary labels, a request $(J,D)$ asks to see a
+label in the downset $J$ passing the finite list $D$ of
+finite-width tests.
+\item At arbitrary labels, a visibility requirement can have
+any target set contained in $G$.
+\end{enumerate}
+There is one product of $H$-spaces with increasing clopen
+labellings $l,u$ into $P$ such that
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+\item $l$ is rooted and satisfies \textnormal{(a)--(c)}.
+Each non-vertex factor has pure root in $G$ under $l$.
+\item $u$ satisfies $\Gamma$.
+\item $l\le u$ and they agree on the protected tests.
+When $l$ takes a value in $G$, $l=u$ at that position.
+\item Every position $x$ has an extension $y$ with
+$l(y)=u(y)=u(x)$.
+\end{enumerate}
+\end{theorem}
+
+The extra equality in (iii) can itself be imposed using
+the protected tests $G\to p_a$, where $p_a$ names the principal
+upset of $a$. At a label in $G$, this test under the original
+labelling is exactly $p_a$. More precisely include their truth
+bits in the enlarged record, ensuring this equivalence pointwise.
+When the lower label is in $G$, use (iii) for all these bits.
+We give the proof also tracking when equality is needed.
+
+\section{The relative point}
+
+Let $\TG$ be the common root theory of $\EG$ in the specified
+alphabet. It is prime and approximable on arbitrary finite
+lists. Indeed combine finitely many models by a product using
+false inputs on mixtures to retain their omissions. Flatten
+the products. All original pure factors still qualify.
+The class is closed under cones. A point extending $\TG$ is
+approximable by the same models, by the implication excluding
+an absent finite pattern. Closure under products with the
+conjunction valuation gives $\TG\st\TG=\TG$. The point is
+below all terminal points and all points of $X$ forcing $G$.
+Also $\TG$ is below the Medvedev point, since every valued
+simplex is allowed.
+
+\begin{lemma}\label{mg}
+The points $o$ and $\TG$ agree on $\RG$. Each $x$ has a
+greatest extension $\mg(x)$ agreeing with it on this fragment.
+The map $\mg$ is increasing, extensive and idempotent,
+fixes points satisfying $G$, and $\mg(x)\ge\TG$.
+\end{lemma}
+
+\begin{proof}
+A missing finite-width formula has a simplex refutation by
+\cite[Theorem 1]{width}. Failure of $G\to A$ is witnessed
+on a cone rooted at a point satisfying $G$. For lattice steps
+use primality. At an implication into the fragment, structural
+completeness provides a substitution proving the antecedent
+over $H$ and leaving the consequent unproved. Induct with the
+substituted guard. Width does not increase by substitution,
+and reading the substituted letters in an $\mathcal E_{\sigma G}$
+model gives an $\EG$ model. This proves agreement.
+For greatestness use the collection of formulas whose every
+upper bound in $\RG$ in the free algebra belongs to $x$.
+It is an upward closed prime filter. If $B\land C$ entails
+$R\in\RG$ and $B,C$ belong to the collection, then $B$ entails
+$C\to R$ and $C$ entails $(C\to R)\to R$. Both bounds hold
+at $x$, giving $R$ there. Primeness follows by joining two
+missed upper bounds. The filter extends $x$ and has precisely
+its relative truths. Monotonicity and idempotence follow.
+At $G$ all tests $G\to A$ read $A$, proving the fixed-point
+assertion. Agreement at the least point proves the stated bound.
+\end{proof}
+
+\begin{lemma}\label{slice}
+In a product with one coordinate varying, the slice of a relative
+test is relative to the guard on that pure coordinate. This holds
+even when the guard at a tuple is an arbitrary increasing clopen
+predicate. Also, on a pair as in \textnormal{(iii)--(iv)}, an upper
+definition of a protected test can use the lower guard in place
+of the upper one provided each parameter in its guarded starting
+cases is read from the upper record.
+\end{lemma}
+
+\begin{proof}
+An implication at a fixed column is a conjunction of the
+slice implications at later columns, including deletion,
+plus constant conditions from pure column positions. Only
+finitely many different slices occur by clopen rectangles.
+For a guarded starting case write $G_v,A_v$ for the two slices,
+and $G_0$ for the pure row guard. Since $G_v$ implies $G_0$,
+\[
+               G_v\to A_v\quad\equiv\quad
+                          G_0\to(G_v\to A_v).
+\]
+This replaces the use of a regular guard in \cite{relative}.
+Finite-width slices have at most the same width by the
+row diagram argument of \cite[Section 3]{width}. In that argument
+one fixes the other factor and records all entries on it,
+asking for visibility of all attached reachable original rows.
+A new row valuation recombines with the fixed factor. If the
+pure row still fails the test, take the row factors alone.
+Otherwise the fixed column is essential too, and the same
+bound follows. Single factors are immediate.
+
+For the guard change let $A(u)$ denote the upper parameter.
+The tests $G(u)\to A(u)$ and $G(l)\to A(u)$ coincide.
+One direction is monotonicity of the guard. A failure of the
+first implication has a witness with upper guard true and
+upper parameter false. Pass to its equalizing extension by
+(iv). The same upper record still occurs and the lower guard
+is now true. This proves the converse. Replacing these
+starting cases preserves the remaining formula operations.
+\end{proof}
+
+\section{Proof of Theorem~\ref{pair}}
+
+We give the changes and the descent explicitly. The finite
+width calculations used below are proved in
+\cite[Sections 3--4]{width}. A finite diagram on an $H$-space
+transfers to a whole free space with the same least label by
+the diagram implication and structural completeness
+\cite[Section 1]{pure}. Before using this step restrict to a
+maximal point of least label. Include in the records the
+parameter and subformula truth bits of the protected tests,
+and the tests $G\to p_a$ described after the statement.
+Use actual records ordered by inclusion of truths together
+with the old order. Require witnesses to all omitted implications
+under the upper labelling. Lattice tables and modus ponens
+are pointwise data. The transfer to a whole $X$ uses all
+requirements, including the lower ones, as visibility tests.
+The raw guard in this alphabet is the formula value of the
+given label upset. If the least label belongs to $G$ we can
+already use the whole transferred space with the two maps equal.
+
+\subsection*{Lists and weights}
+
+For a finite-width formula $R$ of positive width, write $R_v$
+for its slice in a conjunction product with a fixed point $v$
+of the free space. Put
+\[
+             M(R)=\{R\to R_v:v\holds R\},
+\]
+using one formula for each different clopen test in this finite
+family. Its members have strictly smaller width. A failure of
+$R\to R_v$ with all factors essential goes to a witness retaining
+all these factors. Adjoining $\up v$ with conjunction readings
+there gives one extra essential factor for $R$, by persistence
+of $R$ in the original coordinates. In a product satisfying $R$,
+replacement of the present factors preserves $R$ if in each factor
+we retain $R$ and every member of $M(R)$ originally true there.
+Change one factor at a time with $v$ the product of the others.
+
+For (b) omit bits true at the current root and drop empty lists,
+whose requests are automatic by downward closure. A child
+inherits from a remaining list $D$ only lists of the form
+\[
+                D\cup L,\qquad L\subseteq\bigcup_{R\in D}M(R).
+\]
+Members of different lists with the same origin are translated
+consistently. Old widths do not increase and new bits have
+width strictly below the current maximum in $D$. A gain occurs
+if a whole nonempty old list is true at the new root. Along
+a branch all old truths persist on the pure entries used to
+form new lists. Infinitely many gains would give one initial
+list with descendants gained infinitely often. After the first
+such gain all its original bits have been dropped throughout
+its descendants. Of the finitely many remaining descendants
+there, some one with smaller maximum width would still have
+infinitely many gains below it. This is impossible by descent.
+Thus no infinite branch has each step a gain or a strict
+decrease in $k$, allowing any new $k$ at a gain.
+
+\subsection*{No strict requests}
+
+Use the finite tree of \cite[Section 3]{requests} with two
+additions. At each node choose a depth reading the required
+types, the guard, the records and all current lists. A type
+is the set of truths through the specified implication depth,
+using finite representatives. Product types preserve inclusion:
+at positive depth, inclusion implies that each type one level
+lower above the larger point occurs above the smaller one, by
+the implication excluding a missing pattern. Match product
+extensions coordinatewise and induct on depth.
+
+For each remaining list and each type satisfying it, choose
+a child by structural completeness. Its substitution takes
+a free root to that type by inverse image. Pass the inherited
+lists, the substituted guard and enough depth to read all
+translated parent types. Each edge gives a gain, so the tree
+is finite by finite branching. If the guard is true at a
+node root, stop there and take that whole free space with
+its two readings equal. The first addition is this: also
+supply at each other node one actual cone per type satisfying
+the guard. Take a representative of the type and use its
+whole cone with both assignments equal. These factors are
+permitted without any further descent.
+
+For the second addition take as extra model at each nonstopping
+node an approximation to $\TG$ through the chosen depth,
+where $G$ is the current guard. Use the product of this model,
+the child blocks, the actual cones just specified and one
+further vertex of any Boolean type. Read each child by its
+substitution and use conjunction on mixtures. This upper
+valuation belongs to $\EG$, since each qualifying pure factor
+remains qualified under substitution. The upper theory at the
+full position has the type of $\TG$, using the extra model
+to retain every required omission.
+
+We can take every root used in this construction isolated.
+For a non-vertex component adjoin an isolated least predecessor
+mapping to its former root. This preserves $H$ by the prefix
+lemma of \cite{review} and preserves all the pure tests by
+bounded pullback. The lower assignment takes $o$ at the
+whole block of a nonstopping node. Elsewhere use the same
+product as above with the lower child points. The assignments
+are continuous, increasing and ordered. At a pure constituent
+of the product they coincide, since that position cannot be
+the full block of any nonstopping node. This proves the
+required lower purity.
+
+For agreement insert the intermediate assignment which uses
+$\TG$ at the whole block and intermediate child assignments in
+all other products. It has the chosen type of the upper
+assignment by the product calculation. It agrees with the
+lower point on \emph{all} relative formulas: at the full
+position use Lemma~\ref{mg}, and otherwise change one child
+at a time by Lemma~\ref{slice}, with the substituted guard.
+The slices here are on whole free spaces with their raw
+parameters. At a full block the extra model alone gives a
+proper position with both assignments of the original upper
+type. At proper positions equalize each present child with
+the upper type unchanged. This gives (iv) on the finite records.
+
+We spell out the lifting supplied by the lower assignment.
+Each extension of a lower point passing a current list is
+matched by a domain extension with a lower type included in
+the target type and still passing the list. At a full block
+use the indicated child or stay put for a discarded list.
+Elsewhere lift through multiplication and inverse substitutions.
+In each retained child use its list augmented by the true
+auxiliary tests at the lifted factor. The replacement property
+and type inclusion give the claim. There is in addition an
+\emph{exact} match of the target type whenever the target
+satisfies the guard. At a full block use the added actual
+cone, and elsewhere every retained factor of the lifted target
+satisfies the guard at its pure point. Hence induction gives
+exact type matches for all these factors. The extra pieces
+use bounded lifting. This proves (b) and (c), and the upper
+valuation has the diagram by its free-space theory map.
+
+\subsection*{Strict requests and the arbitrary guard}
+
+Suppose a failure with $k>0$ is given. We reduce it to one
+with a gain or with fewer strict requests. In the transferred
+alphabet add to the record all the auxiliary tests just
+specified, with parameters and subformulas, protecting them
+and keeping their upper truth tables. Write $h_0$ for this
+expanded reading and $\pi$ for projection back to the previous
+records. Work on
+\[
+                         (\up d)\odot V ,
+\]
+with $d$ idempotent below $\TG$ and $\up d$ clopen. Maintain
+a pair $L,U$ with (ii)--(iv), all lower requirements on
+$g=\pi L$, and the required lower purity on $V$. The pure
+free readings of both maps are $h_0$ there. Also assume
+\[
+                 L(w,v)=h_0(w\st t_v),
+\]
+for some $t_v$ depending on $v$, absent exactly on absence.
+Start with $d=o$, $V$ absent and $L=U=h_0$. Write $b$ for
+the least position of $V$ or absence. If $g(\TG,b)=r$,
+use an approximation in $\EG$ preserving this label and
+membership in $\up d$. Its bounded theory map combined with
+the unchanged $V$ gives the conclusion, including purity
+by the free reading.
+
+Otherwise use the proof of \cite[Lemma 2]{pure}, now with
+$\TG$ as idempotent bound and $g(-,b)$ as the test.
+It uses only idempotence and the fact that every point of
+the guard is above the bound. This gives $d<e\le\TG$,
+$s$ maximal outside $\up e$ in $\up d$, $p=s^n$ and
+$z=s^{n-1}\st e$ with
+\[
+       g(p\st e,b)=r,\qquad Z=g(z,b)>r,\qquad h_0(p)\notin G .
+\]
+On the row factor $\up p$ and column domain $(\up e)\odot V$
+multiply the free coordinates. Every entry of a strict row,
+including deletion, is at least $Z$ in lower projection.
+
+All protected tests agree at the two displayed positions.
+For an upper definition use $n$ copies of $\up d$ and the
+column domain, and take a slice varying one copy from $s$.
+The pure guard there is $G$. Extend the slice definition
+to the whole free space. Ordinary clopen parameters extend
+by order separation and compactness. For a finite-width
+starting case defined on $\up d$, use $A_d\to B$ with
+$A_d$ defining the clopen cone and $B$ extending the case.
+This has the same width bound: a failure with essential
+factors moves to a witness in the cone keeping every factor,
+then uses the slice diagram there as in
+\cite[Section 3]{relative}. Lemma~\ref{mg} lets us change
+$s$ to $\mg(s)\ge\TG\ge e$, which is absorbed by $e$,
+proving the agreement, also for the lower readings.
+
+\subsection*{The two sets of replacements}
+
+Use the rows and columns of the pair $(L,U)$, attaching the
+sets of reachable original records as in \cite[Section 3]{pure}.
+The upper map must reach each attached original record.
+For a lower list require a record at most the specified
+reachable target on forgetting the attachment, keeping the
+list on the pure entry and all its true auxiliary tests there,
+whenever the target pure entry passes the list. Use the upper
+tests for these pure bits, which agree with the lower ones.
+For (c) require the \emph{exact} original target whenever
+its pure lower entry satisfies the guard. In the child use
+that pure lower guard. Protect the upper slices of the tests
+by Lemma~\ref{slice}: first replace the guard of each guarded
+starting case by its lower reading, then take the slice.
+All upper parameters in the original starting cases are
+in the expanded record. Slices of the necessary tests can
+be included before each child transfer with their own
+parameters and subformulas.
+
+Recombine using the lower records for $L$ and upper ones for
+$U$. A witness on the old product gives independently reachable
+rows and columns. This gives upper visibility and (iv), using
+an old equalization and then equalizing each factor without
+changing its upper record. It gives (c) exactly because a
+lower target satisfying the guard does so on all present
+pure coordinates. For (b) the old joint value has the form
+$h_0(y'\st w'\st t_{v'})$. The two pure factors
+$y',w'\st t_{v'}$ pass the list if present, and preservation
+of their true auxiliary bits gives the list on the new joint
+entry. This entry is at most the old one, as required.
+Agreement follows by first using old agreement, then changing
+one upper slice at a time. All non-vertex constituents pass
+the required lower test by the pure entries of their respective
+replacement. Restriction to a cone preserves that condition.
+
+The alternatives for strict requests are as follows.
+\begin{enumerate}
+\item If an outstanding list is true at the pure row $p$,
+replace only the rows. At every occurrence of $r$ in the
+initial row require, for each strict request needing a strict
+actual row, a strict increase within the downset at that
+column. Returning an old answer to the original column keeps
+it strict by $Z>r$. There are finitely many tests, and a
+failure of this row instance is a gain.
+\item Otherwise, if all strict downsets contain $Z$, use
+the case $k=0$ on the cone at $(z,b)$ with the pair as
+record. Attach the reachable originals, enforcing their
+upper visibility, exact lower targets in the guard and
+lower matches for each list up to a decrease. Every answer
+for (c) at $r$, and every one for an outstanding list there,
+can be found above $(z,b)$ since it cannot retain $p$.
+The attachments retain them. Project the lower and upper
+components as in recombination. Duplicate a spare vertex
+and lower just the full position to $r$ on the lower map.
+A proper position still represents the old root and its
+cone. If the zero case starts in the guard, use a whole
+free space after transfer and two spare vertices, with
+multiplication as in \cite[Section 3]{pure}, prefixing for
+isolation if needed. Agreement at the two displayed positions
+and the proper copy give the result. No pure position is
+changed.
+\item In the remaining case some downset misses $Z$ and
+the pure row root is strictly above $r$ in projection. If
+every strict request at every $r$ can be paid in that row
+or at one of the current pure positions, replace just the
+rows with no new strict tests.
+\item Otherwise advance the column of an unavailable request
+maximally retaining $r$. The request stays unavailable and
+only the joint root has label $r$. Drop strict tests paid
+by the two pure roots. Assign each remaining test to the
+rows if an answer uses a strict row, by moving the column
+back, and to the columns otherwise. A test missing $Z$
+cannot go to the rows and the unavailable one must do so.
+The two lists are strictly shorter. On successful replacement
+restrict each product to a maximal occurrence of its least
+lower record and recombine. Only the full position gives
+$r$, and all its strict requests are satisfied.
+\end{enumerate}
+
+After replacing only the rows, the new free coordinate starts
+at $e$. Adjoin the replacement product to $V$. For each new
+position take a representative of its original lower row and
+multiply its free entry into $t_v$, taking $p$ at its root.
+This preserves the lower formula for the contexts and leaves
+the pure free readings unchanged. These steps terminate, since
+the functions $w\mapsto\pi h_0(d\st w)$ form a finite family
+and strictly increase at each step, as tested at $t_b$.
+Thus every failure leads to a gain or to a strict decrease in
+$k$, contradicting the descent. This proves Theorem~\ref{pair}.
+\hfill$\square$
+
+\section{Simultaneous preservation of restrictions}
+
+Fix the original finite alphabet, with Boolean assignments
+$\al$. For $A\subseteq\al$ let $g_A$ be the regular guard
+saying that all terminal assignments belong to $A$. For
+example use the negation of the disjunction of the complete
+literal conjunctions for the excluded assignments. Write
+$x[A]$ for the least extension satisfying $g_A$, with absence
+allowed. Existence is the restriction lemma of
+\cite{exact}. Answers to all tests $g_A\to D$ determine this
+restriction including absence.
+
+Take a downward closed family $\cls\subseteq 2^\al$ and let
+$T_{\cls}$ denote the least theory of products in which each
+factor is a vertex or its terminal set belongs to $\cls$.
+This is the case of the guard $\bigvee_{A\in\cls}g_A$.
+The full family gives the theory of $H$, and the empty family
+gives the Medvedev theory. If $F\in\ML\setminus H$, choose
+an inclusion-minimal family for which $F\notin T_{\cls}$.
+Every maximal member of this family is nonempty.
+
+\begin{theorem}\label{both}
+Fix any maximal $x\ge T_{\cls}$ omitting $F$. For \emph{each}
+maximal $L\in\cls$ put
+\[
+       G=\bigvee_{i\in L}g_{\al\setminus\{i\}},\qquad
+       B=g_{\al\setminus L}.
+\]
+There are a proper positive occurrence $J=P\to Q$ of $F$
+and points $b,a,t$, possibly depending on $L$, such that
+\begin{align}
+ &x\prec b\le a\prec t,\qquad b\le\mg(x),\label{branch}\\
+ &a\holds F,\qquad a\not\holds P\lor J,\qquad
+              t\holds P,\quad t\not\holds Q,\label{bits}\\
+ &\mg(a)\holds J,\qquad
+     \{y\ge a:y\not\holds J\}\subseteq[a,m_B(a)] .\label{lock}
+\end{align}
+Here $\prec$ denotes a cover. Every strict extension of $a$
+forces $P\lor J$. The same map $\mg$ strictly increases
+$x,a,t$. All three see every assignment in $L$, and for
+$w=x,a,t$ simultaneously
+\[
+       w[A]=\mg(w)[A]\qquad (A\subseteq\al,\ L\nsubseteq A).
+\]
+In addition $a,t$ agree on all of $\mathcal R_B$, in particular
+on the entire restriction to $\al\setminus L$.
+\end{theorem}
+
+Occurrences start positive and reverse sign on entering an
+antecedent. We give the details that allow a set of assignments
+to be treated at once. They include a different choice of
+lists for the two parts of the transfer in \cite{confined}.
+
+\begin{proof}
+Set $\cls'=\cls\setminus\{L\}$, so $F\in T_{\cls'}$.
+Take finite lists $\cD\subseteq\mathcal R_B$ and
+$\fml\subseteq\RG$, with $\cD\subseteq\fml$ up to equivalent
+formulas. This is possible since $B$ implies $G$, whence
+$B\to A$ is equivalent to $G\to(B\to A)$.
+On $\up x$ record an arbitrary finite list of observations,
+including $F$, the lists, all terminal guards, and
+$R\to J$ for every $R\in\cD$ and positive implication $J$ of
+$F$. Include their subformulas. Use the actual records ordered
+by inclusion, with least record $r$ only at $x$. The upper
+diagram asks for genuine truth tables. The lower requests for
+$F$ at each record lacking both $P$ and $J=P\to Q$ ask for
+a strict increase still lacking $J$, for every positive $J$.
+Satisfying all these requests at all applicable records
+suffices to refute $F$ at $r$. Indeed follow increases to
+an omission of $J$ with $P$ present, where $Q$ is absent.
+Induction gives falsity of omitted positive occurrences and
+truth of present negative ones. For present negative
+implications use persistence of their bits and the recorded
+modus ponens tables.
+
+Approximate $x$ on these observations and on the implications
+excluding every unlisted pattern in its cone. Thus only the
+specified records occur in the new product. Combine all
+non-vertex factors with full terminal set $L$ into one
+factor $Y$. It is present since otherwise this product is
+permitted by $\cls'$. Its pure terminal assignments are in
+$L$. The remaining product $C$, possibly absent, is permitted
+by $\cls'$.
+
+Use the row records on $Y$ over all positions of $C$ including
+absence. Transfer to a whole free space $X'$ by the diagram
+argument, holding $C$ fixed. Write $h$ for the map on
+$X'\odot C$ with genuine observations so obtained. Here and
+below one ensures this by attaching to each row the set of
+reachable original rows and requesting upper visibility of
+each of them. The row records and attachments are finite
+with clopen fibres by clopen rectangles and the Esakia
+property. The pure free factor satisfies $g_L$. Write $G'$
+for its reading of $G$ in the free alphabet.
+
+We need two properties of slices on this factor, also valid
+on any such row factor with all its pure terminal assignments
+in $L$. First the $\fml$ slices are relative to $G'$ by
+Lemma~\ref{slice}. Second the $\cD$ slices are of finite
+width. For the latter, $B$ is false wherever the row is
+present because that row still sees some terminal in $L$.
+Thus the slice of $B\to A$ at any fixed column is constant,
+depending only on the pure column extensions. Now apply the
+finite-width slice assertion and closure under meets, joins
+and implications into the class. This second property is why
+the interval in \eqref{lock} uses $m_B$.
+
+Let $c_0$ be the root of $C$ or absence. We have
+\[
+              s=h(T_{G'},c_0)>r .
+\]
+Indeed approximate $T_{G'}$ by its permitted product $V$,
+keeping the full row. Its theory map $v\mapsto w_v$ is
+bounded onto the cone of the root theory. Reading $h$ after
+this map, each non-vertex factor of $V$ has pure terminal
+set properly contained in $L$. It satisfies both $g_L$ and
+the disjunction $G$ there. Thus $s=r$ would give a refutation
+permitted by $\cls'$. Also $r,s$ agree on $\fml$ by the
+first slice property and Lemma~\ref{mg}.
+
+On $X'\odot Z$ with $Z=V\odot C$ use the bounded pullback
+\[
+                 f(y,(v,c))=h(y\st w_v,c).
+\]
+At the root $z_0$ of $Z$ choose $u$ maximal with $f(u,z_0)=r$.
+It exists since the free root absorbs $w_v$. Use rows on
+$\up u$ and put
+\[
+      A_s=\{d:\text{some }d'>r\text{ satisfies }d'\le d,s\}.
+\]
+Every entry of a strict row lies in $A_s$, by its entry
+at $z_0$. Every pure $Z$ entry also belongs to $A_s$.
+Only $u$ has the least row.
+
+Apply Theorem~\ref{pair} to the augmented row records over
+$Z$. The guard is the pure reading of $G$, and we protect
+$\fml$ at all entries by the first slice property. Ask for
+upper visibility of all attached original rows. For each
+attached target ask on the lower side for an original row
+at most the target keeping every true $\cD$ bit at every
+entry, possible as a request of type (b) by the second slice
+property. For each entry outside $A_s$ in the least row,
+a strict request of $F$ already answered in that row or by
+a pure column needs no extra condition. Otherwise an answer
+uses a strict row. Returning the column to its original
+position keeps $J$ absent and still gives a strict increase
+by membership in $A_s$. Impose the strict row request of
+type (a) to keep $J$ absent at this column.
+
+Recombine the resulting maps with $Z$ to give $l,u^+$.
+The upper diagram is genuine by the attached rows. The
+maps agree on $\fml$, and each position has an extension
+with both records equal to the old upper record. Every new
+non-vertex row factor has lower pure root satisfying the
+guard bit, hence also the upper bit. Its upper pure terminal
+set is a proper subset of $L$, since $g_L$ holds on all
+pure rows. The two maps agree at terminals. Consequently
+the valuation given by the lower input letters is permitted
+by $\cls'$ as well. This argument needs no lower truth table
+for the compound guard.
+
+Some lower request for $F$ fails. From the failed position
+pass to a maximal extension with its $J$ still absent.
+Its record $a_0$ is unchanged by failure of the strict
+request, so it lacks $P,J$. It belongs to $A_s$ by the
+root requests on rows. Its upper record contains $J$,
+since otherwise an upper witness and an equalizing extension
+would give a lower extension containing $P$ but lacking $J$.
+Moreover
+\[
+         R\in\cD,\quad R\notin a_0
+                       \quad\Longrightarrow\quad R\to J\in a_0.
+\]
+Otherwise take an original witness at the representative
+row and column. Reach a row below its target row preserving
+$R$ at the target column by the lower list request, and
+advance the column accordingly. A pure column witness can
+be used directly. The new entry contains $R$ but lacks $J$,
+contradicting maximality.
+
+Exhaust all formulas by the observations and both fragments
+by their lists. Pass to a subsequence fixing the occurrence
+$J$ and on which representatives in $\up x$ of $a_0$,
+its upper record, $s$, and a common strict lower bound over
+$r$ as in $A_s$ converge to $w,v,s_*,b_*$ respectively.
+The space is compact metrizable. Comparisons now hold on
+all formulas, and strictness above $x$ is retained by $F$.
+Thus
+\[
+    x<b_*\le w,s_*,\qquad s_*\le\mg(x),\qquad
+             w\le v\le\mg(w),\qquad v\holds J .
+\]
+Every extension of $w$ omitting $J$ agrees with it on all
+$\mathcal R_B$ by the displayed implication. Choose $a\ge w$
+maximal omitting $P\lor J$, and take a cover $t$ of $a$
+below a witness for the failure of $J$. Take a cover $b$
+of $x$ below $b_*$. These choices use compactness, since
+the strict parts of the corresponding cones are cut out by
+$P\lor J$ and $F$. We obtain \eqref{branch}--\eqref{lock}
+by monotonicity and idempotence. In particular $J$ is proper
+since $a$ forces $F$. At $\mg(t)$ both $P$ and $J$ hold,
+so $Q$ holds. The three motions are strict. The moved points
+cannot satisfy $G$, and every test $g_A\to D$ for
+$L\nsubseteq A$ is equivalent to a guarded starting case
+$G\to(g_A\to D)$. This proves the simultaneous assertions.
+\end{proof}
+
+When the minimal family has several maximal members, the
+same $x$ in Theorem~\ref{both} works for all of them.
+The proof does not imply that $a=t$ on every proper
+restriction of $L$. It compares each with its own image
+under $m_G$. This distinction still leaves open the
+existence of a separation.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{pure}\emph{Products with prescribed pure parts}, companion draft.
+\bibitem{width}\emph{Essential factors and finite simplex bounds},
+companion draft.
+\bibitem{relative}\emph{Keeping one part of a model unrestricted},
+companion draft.
+\bibitem{requests}\emph{Right formulas and strict requests},
+companion draft.
+\bibitem{confined}\emph{A positive implication with confined failures},
+companion draft.
+\bibitem{review}\emph{Finite frames and free algebras in Friedman's
+Problem 41}, supplied note \texttt{friedman41-followup-review.tex}.
+\bibitem{exact}\emph{Preserving restrictions to terminal colours
+in the Medvedev uniqueness problem}, supplied note
+\texttt{ml-exact-restrictions.tex}.
+\end{thebibliography}
+\end{document}

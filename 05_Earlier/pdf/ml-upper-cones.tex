@@ -1,0 +1,457 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\inv}{\mathcal T}
+\title{An arbitrary upper cone and a fixed binary test\\ for Medvedev unification}
+\author{Research note}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A pair of indistinguishable vertices in a marker construction
+can be replaced by a copy of the free prime-filter model with
+an isolated predecessor. One projection keeps the original
+two-state behaviour of the pair, while another recovers the
+whole free model. This extends a one-edge test of unifiers
+from finite upper simplices to arbitrary upper cones, including
+cones refuting a Medvedev theorem. Under strict inclusion,
+membership of any formula in the candidate logic is equivalent
+to unification of a single fixed binary Medvedev theorem by a
+specified substitution on three input letters. The two-letter
+test has only one varying image. These results leave open
+whether strict inclusion is possible.
+\end{abstract}
+
+\section{Invariance below an upper cone}
+
+Let $H$ be a structurally complete intermediate logic with
+disjunction. As usual $\mathsf{KP}\subseteq H\subseteq\ML$
+\cite{woj}, with $\ML$ the logic of the simplices $M_S$ of
+nonempty subsets of finite nonempty $S$, ordered by reverse
+inclusion. Use the contexts of \cite{context}, namely pointed
+closed cones of prime-filter spaces of countably generated
+Heyting algebras validating $H$, with their clopen upsets.
+All finite rooted $H$-frames are included. Write $P\oplus\XX$
+for the ordinal sum with $P$ below $\XX$, and use the disjoint
+union topology, with finite factors discrete. The product
+$\star$ allows independent advances and deletions of factors
+with at least one coordinate retained. Use clopen persistent
+valuations, with separate clopen pieces for each retained set.
+Such products of contexts validate $H$ by
+\cite[Lemma 3]{context}.
+
+For a tuple $\boldsymbol\alpha$ in any finite raw alphabet use
+$\lambda(r)$ for the classical output mask on input $r$.
+Let $\mathcal E(r,s)$ be the possible output masks at the
+root of the two-vertex simplex for fixed terminal inputs $r,s$
+and arbitrary compatible input at the root. Given the set
+$\mathcal B$ of terminal input masks of a model, call a mask
+$s$ with index $\ell$ a partner if
+\[
+ \lambda(s)\notin\lambda[\mathcal B],\qquad
+ \text{bit $\ell$ varies in $\mathcal E(r,s)$ for every }
+               r\in\mathcal B .
+\]
+Count partners with distinct output masks only.
+
+\begin{theorem}\label{main}
+Assume $H\ne\ML$. Take the very same $\inv_m$ of
+\cite[Theorem 1]{one} and $\mathcal U_m$ of
+\cite[Theorem 1]{context}. Both are in $\ML$. Let $P$ be a
+nonempty finite rooted order and let $\XX,\ZZ$ be arbitrary
+contexts. Write $o$ for the root of $\XX$.
+\begin{enumerate}
+\item In any valued $P\oplus\XX$, if $\inv_m(\boldsymbol\alpha)
+\in H$ and one partner exists, the output at every $a\in P$
+equals the output at $o$.
+\item In any valued $(P\oplus\XX)\star\ZZ$, if
+$\mathcal U_m(\boldsymbol\alpha)\in H$ and four partners exist,
+the output at $(a,z)$ equals the output at $(o,z)$ for all
+$a\in P$ and all $z$ including an absent coordinate.
+\end{enumerate}
+\end{theorem}
+
+The upper cone may have several terminal assignments. It may
+also carry a failure of a Medvedev theorem, so replacing it by
+a finite simplex while preserving all tested values would be
+unjustified.
+
+\section{Two projections of the same factors}
+
+Let $\FF$ denote the prime-filter model of the countably
+generated free $H$-algebra, with least point $o_F$. Let
+$\FF^\sharp$ add one new isolated point $*$ below $o_F$.
+This is again a context by the prefix lemma of \cite{review}.
+On $\FF$ the product of theories \cite[equation (43)]{review}
+gives a continuous bounded map
+\begin{equation}\label{product}
+            \FF\star\cdots\star\FF\longrightarrow\FF
+\end{equation}
+identical on each pure copy. It gives a tuple the theory of
+the product with the conjunctive valuation on its coordinates.
+In particular, any tuple containing $o_F$ goes to $o_F$.
+For boundedness the image of a cone is compact by continuity,
+and a missing extension would be separated by a finite list
+of truths and omissions, contradicting the forcing clause for
+implication. Continuity follows by matching finite formula
+types in the finitely many retained coordinates. We may use
+constant maps to fixed maximal points as component maps, since
+these are bounded.
+
+We recall precisely the features of \cite[Sections 2--4]{one}
+used next. There is a fixed $K_B(h,C)$ valid on simplices with
+a regular colour, and a countermodel for each finite number
+$n\ge2$ of markers. Its deletion product has one factor $Y$,
+four singleton factors, and three disjoint pairs of vertices
+$\Gamma_i,\mu_i,L_i$ for every $i\in[n]$. It is useful to group
+each pair into its own two-vertex simplex factor. A marker
+requires at least one intact pair of its index. For any chosen
+set of indices one can disable just those present indices by
+breaking all their intact pairs, retaining one member of each.
+The three marker conditions (G), (M), (L) in \cite{one} use the
+two members of any pair symmetrically. More precisely, they
+use only absence, nonempty proper retention and whole retention
+of each pair, along with the other coordinates. The same is
+true of the regular colour $C$. The value $h$ says that some
+marker is missing.
+
+\begin{lemma}\label{two}
+For every $P$ in Theorem~\ref{main} there is a product
+$\mathcal R$ of contexts, with regular clopen colour $C$, and
+a continuous bounded surjection
+\[
+                  f:\mathcal R\longrightarrow P\oplus\FF
+\]
+such that for $h$ the inverse image of the complement of the
+least point,
+\[
+                      \mathcal R,\min\mathcal R\nf K_B(h,C).
+\]
+The product has no new restrictions on the upper inputs.
+\end{lemma}
+\begin{proof}
+Use one ordinary marker for each point of $P$ except its least
+one, and two spare markers. First replace each pair factor by
+a two-point chain. Sending the pair to the lower point and
+both singletons to the upper point is a bounded surjection.
+Products of bounded surjections are bounded by independent
+lifting on retained factors. Since $h,C$ factor through this
+map, the chain model still refutes $K_B$.
+
+Now replace each chain by $\FF^\sharp$. One projection sends
+$*$ to its lower point and all of $\FF$ to its upper point.
+It is again a continuous bounded surjection, so the new product
+$\mathcal R$ refutes $K_B$ with the pulled-back $h,C$. A
+retained pair is intact exactly when its coordinate equals $*$.
+
+For a second projection send each $\FF^\sharp$ onto $\FF$ by
+collapsing $*$ to $o_F$ and fixing all old points. This is
+continuous and bounded. Send each of the remaining factors,
+including $Y$, constantly to a fixed maximal point of $\FF$.
+Apply \eqref{product} after these component maps, giving a
+continuous bounded map $d:\mathcal R\to\FF$.
+
+For the missing marker set $J$ put
+\[
+ f(w)=
+ \begin{cases}
+ \min P & J=\eps,\\
+ \max J & J\text{ is a nonempty chain of ordinary point labels},\\
+ d(w)&\text{otherwise}.
+ \end{cases}
+\]
+The first two cases are clopen and leave both spare markers
+present, hence at least one retained coordinate equals $*$.
+In these cases $d(w)=o_F$. The last case persists and gives
+boundedness by $d$. From a lower case one may adjoin any
+strictly higher ordinary label to $J$ by advancing all intact
+pairs of its index from $*$ to $o_F$. This implements exactly
+the original operation of breaking the pairs. To reach any
+$z\in\FF$, keep just one intact coordinate and advance it to
+$z$. Every marker is then missing and the second projection
+is $z$. This proves boundedness and surjectivity. The map is
+increasing since the missing set can only grow, and is continuous
+by the clopen cases. Finally $h$ is precisely the stated inverse
+image.
+\end{proof}
+
+\section{Moving a finite list of observations to the free root}
+
+\begin{lemma}\label{free}
+For any finite list of formulas on a valued
+$(P\oplus\XX)\star\ZZ$ one may replace $\XX$ by $\FF$ with a
+clopen valuation, preserving the listed values at every $(a,z)$
+and $(o,z)$ as in Theorem~\ref{main} with $o$ replaced by $o_F$.
+No new terminal masks need be introduced. The same holds if
+the context factor $\ZZ$ is omitted entirely.
+\end{lemma}
+\begin{proof}
+On $\XX$ use finitely many supplementary letters to express
+all raw values there and on $\XX\times\ZZ$. On the mixed
+part each raw value is a finite union of rectangles of clopen
+upsets, so one letter per first-coordinate upset suffices.
+Include all pure first-coordinate raw values. We describe how
+to change the valuation of these letters at the first factor.
+
+On the upper mixed part each subformula is expressible by a
+finite union of rectangles whose first-coordinate terms are
+formulas in the supplementary letters and whose second-coordinate
+terms are fixed clopen upsets. The description works uniformly
+for a change of the first model preserving persistence of the
+input. For an implication, partition the two coordinates by
+truth patterns of the finitely many component terms for its
+children. The forbidden combinations of patterns are rectangles.
+For a pattern with positive tests $A_i$ and negative tests $B_j$,
+absence of a successor with that pattern is the formula
+\[
+                       \bigwedge_i A_i\to\bigvee_j B_j .
+\]
+Absence of a mixed successor in a forbidden rectangle means
+absence of its pattern on at least one factor. Conjoin these
+alternatives and the two pure implications, which also account
+for deletion. Distribute finite joins and meets. This proves
+the assertion by induction.
+
+At the root of $\XX$ record the truths and omissions of all
+the first-coordinate terms so obtained, including pure formulas
+and atomic tests. Require in addition each first-coordinate
+factor of a raw mixed rectangle with nonempty second side to
+imply its pure raw input. The corresponding containment on the
+second side holds whenever the first side is nonempty, and we
+discard empty rectangles initially. Record also the regular
+guard describing the allowed pure terminal masks on $\XX$.
+
+The implication from the conjunction of the recorded truths to
+the disjunction of the omissions fails in $H$. By structural
+completeness a substitution realizes all these root values on
+$\FF$. The indicated containments ensure persistence on the
+upper product. Keep the input on $P$, on $P\times\ZZ$ and on
+the pure context unchanged. Its persistence towards the new
+upper part follows from the preserved input values at the
+upper root at each context position, including absence.
+The recorded rectangle terms preserve the listed truths there.
+
+Finally evaluate formulas on the lower part by induction.
+When an implication checks the entire upper first coordinate,
+it suffices to check the implication itself at the upper root
+with the current context position. All allowed advances and
+deletions there are then covered. Lower successors use the
+induction for the children of the implication. This gives the
+claimed preservation. The terminal guard guarantees the mask
+condition. For a missing context factor only the pure tests
+are needed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+It suffices to exclude a bit true at the upper root and false
+below. Apply Lemma~\ref{free} to the outputs. In the first
+assertion pass to the cone of a maximal omission of this bit
+in $P$. Its upper part remains $\FF$. Pull back along the map
+of Lemma~\ref{two}. The output bit is precisely $h$.
+
+For clarity, the last step uses the single external vertex of
+\cite[Section 4]{one}. Give it the partner input $s$. At a
+mixed point with core part having uniform terminal input $r$
+and uniform colour, intersect the actual raw core mask with a
+compatible edge input giving the corresponding sign of $\ell$.
+Otherwise give the empty input mask. These are persistent
+clopen choices since uniformity is a regular test. The
+external output type $\lambda(s)$ distinguishes the new
+vertex. Relative to the mixed order the test reads the bit
+on the pure core as $h$ and the relative double negation of
+the edge bit as $C$. Lemma~\ref{two} therefore refutes the
+corresponding conjunct of $\inv_m$, a contradiction.
+
+For the second assertion with $z$ present choose a maximal
+mixed omission above the indicated lower point, by compactness.
+Its first coordinate is still in $P$. Restrict both factors
+to the new cones. The mixed output bit fails exactly at the pair
+of roots. Use the proof of \cite[Theorem 1]{context} with
+$\mathcal R$ of Lemma~\ref{two} in the first row and
+$P\oplus\FF$ in the second, and two copies of the restricted
+context. The second row is an allowed factor. Indeed it is a
+continuous bounded image of $\mathcal R$ by Lemma~\ref{two},
+so its clopen upsets validate $H$. Equivalently, for that
+row one may use a second copy of $\mathcal R$ with all values
+pulled back. In that version its inverse image of $\min P$
+is retained rather than a single point. The projection onto
+the first row is still bounded since the extra restriction
+is independent of that row.
+
+To spell out the latter version, on each row and each context
+copy pull back the original pair valuation. Tag the first
+row according to the two signs of $C$, the second row with its
+own tag and the context copies with their two tags, using the
+four external vertices and the five even parity words of
+\cite[equation (3)]{context}. The two required omissions on
+the second row keep both context roots and a second-row point
+over $\min P$. On this induced order the readings from the
+first row coincide and are $h$ of its coordinate. The
+regular colour there is $C$ of the same coordinate. Keeping
+the other coordinates unchanged lifts every advance in the
+first row. Thus the relative test fails by bounded projection
+and Lemma~\ref{two}. All factors used in this version are
+products of contexts, so the product lemma applies. For absent
+$z$ use the first assertion, as $\mathcal U_m$ includes $\inv_m$.
+\end{proof}
+
+\section{A binary theorem with one varying substitution image}
+
+Use the effective uniform translation
+\[
+                      A^\dagger(q,r)=\neg\neg q\to L_A(q,r)
+\]
+preserving and reflecting theoremhood in $H$ and $\ML$, from
+\cite[sections on two terminal types and a dense proposition,
+and on a single unary conclusion]{review}. As in \cite{context},
+one can simply take $A^\dagger=A$ if beginning with formulas
+already of this shape.
+
+Use three letters $p,q,r$ and let $G$ be the disjunction of
+the eight regular guards of individual assignments to these
+letters. Write $j(X)=(X\to G)\to G$. Put
+\begin{align*}
+   \sigma p&=\neg\neg p\land j(p),&
+   \sigma q&=\neg\neg q,&\sigma r&=\neg\neg r,\\
+   N_A&=p\lor(p\to G)\lor(\neg\neg q\to q)\lor A^\dagger,\\
+   \sigma_Ap&=\sigma p\land N_A,&
+   \sigma_Aq&=\sigma q,&\sigma_Ar&=\sigma r .
+\end{align*}
+Other letters are fixed. Only the first two images are used
+on the binary test.
+
+\begin{theorem}\label{test}
+Under strict inclusion the single binary Medvedev theorem
+$\inv_2(p,q)$ of \cite{one} satisfies
+\begin{equation}\label{target}
+       \inv_2(\sigma_Ap,\neg\neg q)\in H
+                        \quad\Longleftrightarrow\quad A\in H .
+\end{equation}
+The following hold without assuming strict inclusion.
+\begin{enumerate}
+\item $\sigma$ unifies every Medvedev theorem on the three
+letters in $H$. Every $\sigma_A$ agrees with $\sigma$ on
+all valuations of every one- or two-vertex simplex and on
+every cone of uniform terminal input.
+\item Any two substitutions from $\{\sigma\}\cup\{\sigma_A\}$
+compose to $\sigma$ modulo $H$.
+\item For $J=H,\ML$, $\sigma_A$ agrees with $\sigma$ modulo
+$J$ if and only if $A\in J$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The images under $\sigma$ are right formulas, built from constants
+by conjunction, disjunction and implications with arbitrary
+antecedent and right consequent. Simultaneous unification follows
+from right-fragment agreement as in \cite[Theorem 5]{context}.
+On a uniform cone $G$ holds and hence $p\to G$ holds.
+On a two-vertex simplex, either $p$ holds at the root or all
+successors forcing $p$ force $G$. This proves the first assertion.
+
+Every substitution in the family fixes the three guards
+$\neg\neg p,\neg\neg q,\neg\neg r$ and $G$ up to intuitionistic
+equivalence by its Boolean action. We have $j(N_A)$
+intuitionistically, since $p\lor(p\to G)$ has relative double
+negation. The operation $j$ preserves finite meets and is
+idempotent, so applying any family member to $\sigma p$ gives
+\[
+          \neg\neg p\land j(\neg\neg p)\land j(p)
+                  \ \equiv_{\IPC}\ \sigma p .
+\]
+Each family member makes $N_A$ true by the third disjunct.
+This proves the composition assertion.
+
+When $A\in J$ we have $N_A\in J$. This proves one direction
+of assertion 3 and the implication from right to left in
+\eqref{target}. For the converse first suppose $A\notin H$.
+Take a canonical cone with $\neg\neg q$ true and $L_A$ false
+at its root. It is convenient to have both signs of $r$ among
+its terminals. This is automatic at the least $\neg\neg q$
+point of the free model, which still omits $L_A$ by the
+least-restriction property. Both signs are possible there
+by Boolean specialization. Adjoin an isolated predecessor
+with $q,r$ false, using the prefix lemma, and call the new
+cone $\XX$. Make $p$ true throughout $\XX$. Then at the root
+of $\XX$ the guard $G$ fails, $p$ holds, $\neg\neg q$ holds,
+$q$ fails, and $A^\dagger$ still fails by persistence.
+
+Put one more point $a$ below $\XX$ with all three letters
+false. At $a$, $j(p)$ holds because $p$ holds at every strict
+successor and the root of $\XX$ forces $p$ and omits $G$.
+Also $\neg\neg p$ holds. But every disjunct of $N_A$ fails
+at $a$, using the root of $\XX$ for the second and third
+disjuncts. Consequently
+\[
+      a\Vdash\sigma p,\qquad a\nf\sigma_Ap,\qquad
+                    \min\XX\Vdash\sigma_Ap .
+\]
+This proves failure of agreement modulo $H$. If $A\notin\ML$,
+begin instead with a refuting simplex cone. If necessary add
+one vertex with $q$ true and the missing terminal sign of $r$,
+retaining the refutation on the old face. Make the other new
+atomic values on nonsingleton teams false. The two added
+predecessors are covered by a simplex together with the old
+upper simplex as in \cite[Section 2]{context}. This proves
+failure of agreement modulo $\ML$.
+
+For \eqref{target} take the binary output tuple
+$(\sigma_Ap,\neg\neg q)$. The terminal inputs of the first
+construction are $110$ and $111$ in the order $p,q,r$,
+both with output $11$. Take $s=100$ with output $10$.
+At an edge from either input to $s$, $G$ fails at the root
+and holds at both vertices, so $j(p)$ reads $p$ on the edge.
+Both root values of $p$ are possible, and $N_A$ holds there
+by the first assertion. This is a partner with varying first
+bit. Part 1 of Theorem~\ref{main} now excludes the observed
+change at $a$ if the tuple unifies $\inv_2$ in $H$. This proves
+the remaining direction.
+\end{proof}
+
+\begin{corollary}
+If $H\ne\ML$, two substitutions from two letters to three
+letters can agree at every point of every valued simplex,
+have the same regular second image and differ on unification
+of one fixed binary Medvedev theorem in $H$. The first
+substitution unifies all binary Medvedev theorems in $H$.
+\end{corollary}
+\begin{proof}
+Use any $A\in\ML\setminus H$ in Theorem~\ref{test} and restrict
+the domain to $p,q$.
+\end{proof}
+
+This result reduces the output alphabet in \cite[Theorem 5]{context}
+from four to two and the input alphabet from four to three.
+The extra input $r$ is used both in $G$ and in $A^\dagger$.
+We have not eliminated it in this construction. More generally
+the results give necessary conditions on unifiers if $H$ is
+strictly weaker. They do not supply a strict candidate or a
+proof of uniqueness.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{woj} P. Wojtylak, \emph{On a problem of H. Friedman
+and its solution by T. Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{review} \emph{Finite frames and free algebras in
+Friedman's Problem 41}, \texttt{friedman41-followup-review.tex}.
+\bibitem{one} \emph{One varying edge and an entire Boolean class
+in Medvedev unification}, \texttt{ml-one-column.tex}.
+\bibitem{context} \emph{Testing a substitution in an arbitrary
+context by two copies of each factor}, \texttt{ml-context.tex}.
+\end{thebibliography}
+\end{document}

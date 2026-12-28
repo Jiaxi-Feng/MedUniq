@@ -1,0 +1,422 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={Simultaneous interpolation and finite extensions},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}Simultaneous interpolation}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 27 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Req}{\mathcal J}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\Ter}{\operatorname{Ter}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\nil}{\mathord{\partial}}
+\newcommand{\rr}{\mathbin{\upharpoonright}}
+\newcommand{\st}{\mathbin{\ast}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\rightI}{\mathcal R_I}
+\newcommand{\finit}{\mathcal W}
+\newcommand{\extcl}{\mathcal E_I}
+\newcommand{\univI}{T_I}
+\newcommand{\fml}{\mathcal L}
+\newcommand{\al}{\Sigma}
+\newcommand{\mo}{m_i}
+\newcommand{\kw}{k}
+\newcommand{\oi}{\overline i}
+\newcommand{\RI}{\mathcal R_i}
+\newcommand{\vis}{\mathcal V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cw}{\operatorname{cw}}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\RG}{\mathcal R_G}
+\newcommand{\EG}{\mathcal E_G}
+\newcommand{\TG}{T_G}
+\newcommand{\mg}{m_G}
+\newcommand{\cls}{\mathcal C}
+\newcommand{\fs}{\mathcal S}
+\newcommand{\paral}{\mathrel{\Vert}}
+\newcommand{\ade}{\mathord{+}}
+\newcommand{\terset}{D}
+\newcommand{\full}{K}
+\newcommand{\tc}{\mu}
+\newcommand{\ineq}{\mathrel{\not\le}}
+\newcommand{\ep}{\mathcal E}
+\newcommand{\proj}{\rho}
+\newcommand{\rk}{\lambda}
+\newcommand{\rrf}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\amin}{a_*}
+\newcommand{\bmin}{b_*}
+\newcommand{\ma}{\mathcal M}
+\newcommand{\ca}{\mathcal A}
+\newcommand{\cb}{\mathcal B}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\Min}{\operatorname{Min}}
+\newcommand{\bx}{\mathsf X}
+\newcommand{\by}{\mathsf Y}
+\newcommand{\bp}{\mathsf P}
+\newcommand{\bq}{\mathsf Q}
+\newcommand{\bn}{\mathsf N}
+\newcommand{\bb}{\mathsf B}
+\newcommand{\nr}[1]{\neg_{#1}}
+\newcommand{\Us}{\mathsf U}
+\newcommand{\br}{\mathsf b}
+\newcommand{\ev}{\eta}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\seta}{\mathscr A}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 27 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries Simultaneous interpolation and finite extensions\par}
+\vspace{5pt}
+{\large\color{slate}A product of finite trees for each finite list of lifts\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+We give a single construction for all the diagonals of a
+finite tree, followed by an extension procedure at arbitrary
+off-diagonal positions. A prescribed extension is attained
+without altering any earlier entry. This applies to finite
+bounded images and to finite observations with specified
+witnesses. The construction yields a countable model satisfying
+all the witnesses. A finite stopping argument is still missing.
+
+\section{The statements}
+
+Let $H$ be an intermediate logic with structural completeness
+for single-conclusion finite rules and the disjunction property.
+An increasing map is bounded if it sends each upper cone
+onto the cone of the image. A cover is a bounded surjection.
+Take a finite rooted frame $F$ validating $H$. Its terminals
+are the maximal points, forming a set $D$. Support consists
+of the terminals above a point. The full part $K$ consists
+of the points with support $D$. Write $r$ for the root.
+On a nonempty part $A$ of the support write $\rho_A a$ or
+$a\rr A$ for the least extension with support contained in
+$A$. Use a formal greatest point $\nil$ for empty support,
+and put $\pi_i=\rho_{D\setminus\{i\}}$ on $K$.
+
+A tree is a finite rooted order whose predecessor sets are
+chains. For a tree $T$, let $\Us(T)$ be its nonempty upsets
+ordered by reverse inclusion. In the Cartesian product
+$\Us(T)^D$ call a map to $K$ compatible if it is increasing
+and changing a single input $i$ preserves $\pi_i$.
+An enlargement of a tree adds children and their descendants,
+preserving all old predecessor sets. The inclusion used on
+upsets is
+\[
+     \iota_{T,T'}(A)=\up_{T'} A,\qquad T\subseteq T'.
+\]
+This is an order embedding. We use it also componentwise,
+and the embeddings compose.
+
+\begin{theorem}\label{tree}
+Given a tree $T$ and an increasing $a:T\to K$ taking the
+root to $r$, there is a compatible map
+\[
+              h:\Us(T)^D\longrightarrow K,\qquad
+              h\big((\up_T s)_{i\in D}\big)=a(s)
+                                \quad(s\in T).
+\]
+It may be chosen with the following repeatable extension
+property. For finitely many positions $B$ and targets
+$t\in K$ with $h(B)\le t$, there is an enlargement $T'$
+and a compatible $h'$ with $h'\iota_{T,T'}=h$. For each
+listed pair some $C\subseteq\iota_{T,T'}(B)$ has $h'(C)=t$.
+The new map again supports the same extension procedure.
+\end{theorem}
+
+The inclusion here uses the indicated embedding, even when
+a previous leaf gets children. The extension property is
+for the constructed maps. An arbitrary compatible array is
+not assumed to have it.
+
+\begin{lemma}\label{team}
+For every finite tree $T$, a simplex covers $\Us(T)$.
+\end{lemma}
+\begin{proof}
+For a finite nonempty set $V$, its simplex $M_V$ consists
+of all nonempty subsets towards smaller subsets. Take a
+vertex $v_s$ per node and choose a leaf $\ell_s\ge s$.
+For a nonempty team, write $A$ for the set of nodes whose
+vertices are present. Output
+\[
+                 b(A)=\{s:\up s\subseteq A\}
+                         \cup\{\ell_s:s\in A\}.
+\]
+This is a nonempty upset and the map is increasing. For any
+nonempty upset $C\subseteq b(A)$, delete from $A$ all nodes
+$s$ with $\ell_s\notin C$ and all nonleaves in
+$b(A)\setminus C$. Each nonleaf in $C$ keeps its whole cone
+of vertices. A leaf in $C$ either keeps its own vertex or
+is represented by some $s\in A$ with $\ell_s\in C$. If this
+representative is deleted as a nonleaf of $b(A)$, the leaf's
+own vertex was present and remains. The new output is $C$,
+as required.
+\end{proof}
+
+In particular each finite stage lives on a finite simplex,
+using a disjoint copy per colour. Fill missing colours to
+arbitrary nonempty teams, apply the map to a full position,
+then restrict the result to the actual support. Compatibility
+and composition of restrictions give independence of the
+fillings. Taking nested fillings gives monotonicity. If one
+finite stage were to lift \emph{all} full successors at
+\emph{every} position, the resulting simplex would cover
+$F$ by \cite[Lemma 2]{full}. Theorem~\ref{tree} has a
+different order of quantifiers.
+
+\section{Free spaces and a finite approximation step}
+
+Use the prime theory space $X$ of the countably generated
+free $H$-algebra. Its least point $o$ is the theorem set, by
+disjunction. We use the following facts about free spaces
+\cite[Sections 2--3]{cover}. Their proofs use finite formula
+conditions and compactness, so apply on a countable alphabet.
+
+\begin{enumerate}
+\item A clopen partition of the terminals into finitely many
+colours gives least restrictions to sets meeting the support.
+These retain precisely the indicated colours and compose by
+intersection. They are continuous and increasing, with
+absence $\nil$ when nothing remains. On disjoint parts of
+the support one can advance restrictions independently.
+In particular every point $u$ of support $A$ is $w\rr A$
+for some full $w$, by filling the other colours at the root.
+These are the regular guard and strong union facts.
+\item On $X^+=X\cup\{\nil\}$ there is an increasing continuous
+commutative associative product $\st$ with identity $\nil$.
+Its value on actual factors is the theory of their product
+with deletion, reading each letter conjunctively on the
+retained factors. Absence is isolated and greatest. The
+support is the union, restrictions act componentwise, and
+every extension of a product lifts to extensions of its
+factors, allowing deletion. The product lies below each
+factor, so $o$ is idempotent. Also $o\rr A$ is idempotent
+and absorbs all its extensions.
+\item A substitution induces a continuous bounded map
+$\psi:X\to X$ by inverse image of theories. Indeed its image
+of each cone is compact. If a larger theory were missing,
+a basic truth pattern would separate that theory from the
+image. The implication excluding this pattern, after applying
+the substitution, gives a contradiction. The map takes
+terminals to terminals. With the colouring pulled back from
+the target it preserves support and restrictions, by lifting
+the least restriction. Extend it by $\psi(\nil)=\nil$.
+\end{enumerate}
+
+\begin{lemma}\label{approx}
+For any full $w\in X$ and any neighbourhood of it, one can
+choose $\psi$ as in item 3 with $\psi(o)$ full and belonging
+to that neighbourhood.
+\end{lemma}
+\begin{proof}
+Fullness is clopen by regular guards. Inside the neighbourhood
+and the full part, take a basic clopen $[A]\setminus[B]$
+containing $w$. Since $A\to B\notin H$, structural completeness
+gives a substitution proving $A$ and still omitting $B$.
+\end{proof}
+
+Use a continuous cover $g:X\to F$. Its existence follows
+by structural completeness applied to the finite diagram
+\cite[Section 2]{cover}. Briefly, name the principal upsets
+by $p_b$, ban all unintended patterns by implications and,
+for $b\le c$, impose
+\[
+       (p_b\wedge(p_c\to d_c))\to d_b,\qquad
+                       d_b=\bigvee_{t>b}p_t .
+\]
+The diagram holds in $F$ with $d_r$ false at the root.
+A substitution proving the diagram and still omitting $d_r$
+gives the desired map on $X$. Colour the terminals by $g$.
+
+\section{The interpolating array}
+
+Give each node $s$ a copy $X_s$ of $X$. A nonroot node $c$
+with parent $s$ is equipped with a substitution map
+$\psi_c:X_c^+\to X_s^+$. Write $g_s$ for $g$ composed
+with all the maps on the path from $s$ to the root.
+Take $g_s(o_s)=a(s)$, where $o_s$ is the least point of
+$X_s$. This can be done down the tree. Given $g_s$, boundedness
+lifts $a(c)$ to a full point of $X_s$. Use
+Lemma~\ref{approx} for its clopen label to choose $\psi_c$.
+Use the colouring pulled back along each edge. Every node
+now has all colours at its least point.
+
+Temporarily allow empty components in input tuples $B=(B_i)_i$
+of upsets. For each node put $I_s(B)=\{i:s\in B_i\}$.
+With empty products equal to absence, define
+\begin{equation}\label{eval}
+    \ev_s(B)=(o_s\rr I_s(B))\st
+           \mathop{\ast}_{c\in\ch(s)}\psi_c(\ev_c(B)) .
+\end{equation}
+Here $\ch(s)$ is the set of children. This evaluation depends
+only on the subtree of $s$. It has support the set of colours
+whose inputs meet that subtree. For the root $l$ set
+$h(B)=g(\ev_l(B))$ when the support is nonempty. The map is
+increasing and removing all input coordinates outside $A$
+acts by restriction to $A$, by induction in \eqref{eval}.
+This gives compatibility. At the diagonal $\up s$, the factor
+$o_s$ absorbs all children, and only its path to the root
+contributes farther up. Thus the value is $a(s)$.
+
+\begin{lemma}\label{old}
+Attach any new child of $s$ with its own subtree, using the
+same colour convention and a full image of its least point.
+All old evaluations in the old copies $X_b$ are unchanged
+on embedded inputs.
+\end{lemma}
+\begin{proof}
+Under the embedding the colours in the new subtree are
+precisely $I_s(B)$. Its contribution in \eqref{eval} is
+therefore above $o_s\rr I_s(B)$, including the case of
+absence. The idempotent absorbs it. Earlier evaluations on
+the path are unchanged.
+\end{proof}
+
+\section{A lift at an arbitrary position}
+
+Let $B$ be an input, with empty components allowed, and let
+$t\ge h(B)$. Lift $t$ to $u\ge\ev_l(B)$ using $g$.
+We will realize its label with one new leaf or none at each
+old node. The assertion includes targets of smaller support.
+
+In \eqref{eval} first lift the chosen extension of the
+product at the root to extensions of all factors. Each
+extension of a child factor in turn lifts through the
+corresponding substitution map, then through the product at
+the child. Recursing gives a point
+\[
+                 v_s\ge o_s\rr I_s(B)
+                 \quad\text{in }X_s^+
+\]
+at every node such that replacing all the first factors of
+\eqref{eval} by these $v_s$ gives precisely $u$ at the root.
+Write $A_s$ for the support of $v_s$. Thus $A_s\subseteq I_s(B)$
+and $\bigcup_s A_s$ is the support of $t$.
+
+The value of $g$ at the last product is unchanged if each
+$v_s$ is varied in a sufficiently small neighbourhood,
+by continuity and the clopen fibres of $g$. Use product
+neighbourhoods, keeping absences fixed. When $A_s\ne\emp$
+choose a full $w_s$ with $w_s\rr A_s=v_s$. By continuity of
+restriction and Lemma~\ref{approx}, attach a fresh leaf $c_s$
+to $s$ so that
+\[
+             \psi_{c_s}(o_{c_s})\rr A_s
+              =\psi_{c_s}(o_{c_s}\rr A_s)
+\]
+is in the indicated neighbourhood. Take as input $C_i$ just
+the set of new leaves $c_s$ with $i\in A_s$. It is an upset
+contained in $\iota_{T,T'}(B_i)$ since $s\in B_i$ for each
+such leaf. It is nonempty precisely for colours in the target
+support. Each old node now has empty first factor, and its
+new leaf, when present, supplies the approximating factor.
+Therefore $h'(C)=t$.
+
+Repeat for a finite list, embedding each new answer at all
+subsequent steps. Lemma~\ref{old} preserves all earlier
+entries and answers. The new array has the same form, proving
+Theorem~\ref{tree}.\hfill$\square$
+
+\paragraph{A size bound for one step.}
+A single lift on an $m$-node tree takes at most $m$ additional
+nodes. For $b$ prescribed lifts on the original tree, prepare
+a separate fresh set of leaves for each lift, all attached
+to the original nodes. In the input giving one answer leave
+all other new leaves absent. This gives at most $(b+1)m$
+nodes, and hence at most $|D|(b+1)m$ simplex vertices by
+Lemma~\ref{team}. The statement uses positions in the upset
+array. The embedding need not be inverse image under a map
+of simplex vertex sets.
+
+\section{Two consequences}
+
+\paragraph{A countable order fixed in advance.}
+At each stage add all lifts at all current positions. Give
+each old node also at least one extra child, using the
+identity substitution, so that the union tree is isomorphic
+to $\mathbb N^{<\mathbb N}$ ordered by extension. The union
+of the upset orders under the indicated embeddings is the
+order of nonempty finitely generated upsets of this tree.
+Indeed any finite generating set occurs at a finite stage,
+and containment is already decided on the generators.
+
+Thus $K$ has a compatible bounded surjection from the $D$-fold
+Cartesian product of this fixed countable order. With absent
+components allowed except for the completely empty tuple,
+one obtains a bounded surjection onto all of $F$. Every input
+and every requested lift at it were dealt with at some finite
+stage. In fact the root label can be prescribed together with
+any finite interpolating tree as in Theorem~\ref{tree}.
+
+\paragraph{Finite observations.}
+The extension argument needs only an increasing clopen
+labelling $g$ on the whole free space with exact support and
+projection labels, and a prescribed finite list of true
+visibility clauses. A clause at a given label asks for an
+accessible label in some specified set. To meet it at $B$,
+take for $u$ any actual answer above $\ev_l(B)$ and retain
+its label in the approximation step. There is no need to lift
+arbitrary inequalities between labels. Starting with the
+one-node tree, iteration therefore realizes such a diagram
+on the same countable order with deletions. A clopen diagram
+on a compact rooted space validating $H$ transfers first to
+a whole free space by naming the labels and requiring visibility
+of their projections \cite[Section 2]{obs}.
+
+In particular, for a single colour one can use the finite
+truth vectors of the subformulas of any formula outside $H$.
+For each missing implication require visibility of a vector
+forcing the antecedent and omitting the consequent. Induction
+on subformulas preserves the truth vector at each position.
+This gives a countervaluation on the countable order.
+No claim that \emph{all} its valuations validate $H$ is needed.
+For the uniqueness question the obstruction in this construction
+is that adding the leaves also introduces new combinations
+whose own lifts have yet to be supplied. The countable order
+has no maximal points, and passing to a finite subtree does
+not preserve the lifting assertion by itself.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{cover}\emph{Successor requests at the root and its covers},
+companion draft, \texttt{cover-transfer.pdf}.
+\bibitem{full}\emph{Lifting at points seeing every terminal},
+companion draft, \texttt{full-support.pdf}.
+\bibitem{obs}\emph{Finite observations on possibly infinite cones},
+companion draft, \texttt{finite-observations.pdf}.
+\end{thebibliography}
+\end{document}

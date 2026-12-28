@@ -1,0 +1,564 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\sig}{\sigma}
+\newcommand{\pr}{\pi}
+\newcommand{\aL}{\alpha}
+\newcommand{\bL}{\beta}
+\newcommand{\Top}{\mathord{\top}}
+\title{A linear simplex cover for two-terminal frames\\
+with linearly ordered projection fibres}
+\author{Research note}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. We prove that a finite rooted $H$-frame
+with two maximal points is a bounded image of a finite simplex
+if the mixed points with each fixed pair of least pure extensions
+form a chain. For $m$ mixed points the construction uses $2m$
+vertices. The order of all mixed points need not be a lattice.
+A second construction permits fibres with least lifts and a
+greatest member even when their binary joins do not exist.
+It combines two interval factorizations with a labelling of
+the two sides by the same finite set of indices. Requiring an
+index only after its removal on both sides makes every specified
+advance possible without imposing any other new index.
+\end{abstract}
+
+\section{A finite order condition}
+
+Let $P$ be a finite rooted poset with two maximal points $c,d$.
+Write $A$ for the points seeing only $c$, $B$ for the points
+seeing only $d$, and $K$ for the mixed points, those seeing
+both. Seeing means having the point as an extension, with
+equality permitted. Assume each $x\in K$ has least extensions
+$\alpha x\in A$ and $\beta x\in B$ on the respective sides.
+Then the projections are increasing, and $A,B$ have least
+points given by the projections of the least point $r$ of $P$.
+Their greatest points are $c,d$. Write
+\[
+            \pi x=(\alpha x,\beta x),\qquad
+            K_{ab}=\{x\in K:\pi x=(a,b)\}.
+\]
+
+Assume the following two order properties:
+\begin{enumerate}
+\item[(L)] If $x\in K$ and $(a,b)\ge\pi x$, some $y\ge x$
+in $K$ satisfies $\pi y=(a,b)$.
+\item[(C)] If $x\le y$ in $K$, their interval contains points
+of both projections $(\alpha x,\beta y)$ and $(\alpha y,\beta x)$.
+\end{enumerate}
+In particular $\pi$ is onto by (L) at $r$. Consider two further
+conditions:
+\begin{enumerate}
+\item[(J)] Each fibre $K_{ab}$ has binary joins in its own
+order.
+\item[(M)] For $x\in K$ and $a\ge\alpha x$, there is a least
+member $\lambda_A(x,a)$ of $K_{a,\beta x}$ above $x$. For
+$b\ge\beta x$ there is likewise a least member $\lambda_B(x,b)$
+of $K_{\alpha x,b}$ above $x$.
+\end{enumerate}
+Both (J) and (M) are automatic for chain fibres by (L) and
+finiteness. In (M) we only compare lifts with exactly the
+prescribed projection.
+
+\begin{theorem}\label{cover}
+Under (L), (C), (J), (M), if $m=|K|$, there is a bounded
+surjection from the simplex on $2m$ vertices onto $P$.
+\end{theorem}
+
+A simplex $M_V$ consists of the nonempty subsets of a finite
+nonempty vertex set $V$, ordered by reverse inclusion.
+A bounded surjection is a surjective increasing map taking
+each cone onto the cone of its image.
+
+\section{A least table on the recorded projections}
+
+Take subsets $I\subseteq A$, $J\subseteq B$ containing
+$\alpha r,\beta r$ respectively. Let $D\subseteq K$ have
+$\pi[D]\subseteq I\times J$. A table is an increasing map
+$f:I\times J\to K$ such that
+\begin{equation}\label{table}
+        \pi f(i,j)=(i,j),\qquad
+        z\le f(\pi z)\quad(z\in D).
+\end{equation}
+Order the tables pointwise.
+
+\begin{lemma}\label{least}
+There is a least table. On enlarging $I,J,D$, its old
+entries can only increase.
+\end{lemma}
+\begin{proof}
+Process $I\times J$ in any linear extension from smaller to
+larger pairs. At $(i,j)$ take the join inside $K_{ij}$ of
+the following contributions:
+\begin{enumerate}
+\item the points of $D\cap K_{ij}$,
+\item $\lambda_A(f(i',j),i)$ for all $i'<i$ in $I$,
+\item $\lambda_B(f(i,j'),j)$ for all $j'<j$ in $J$.
+\end{enumerate}
+Also include $r$ at the least pair. The list is always
+nonempty. These joins exist by (J) and (M). The resulting
+map increases along each coordinate and hence on the product.
+Inductively any competing table dominates every contribution
+at the given pair: for instance its value dominates
+$f(i',j)$, so dominates the least lift into $K_{ij}$.
+It therefore dominates the join there. This proves leastness.
+Restriction of any enlarged table satisfies the old conditions,
+giving monotonicity under enlargement.
+\end{proof}
+
+\begin{lemma}\label{corner}
+If $x\le y$ in $K$ and $a\ge\alpha y$, then
+$\lambda_A(x,a)\le\lambda_A(y,a)$. If $a=\alpha y$ in
+particular, $\lambda_A(x,\alpha y)\le y$. Both statements
+hold with the sides interchanged.
+\end{lemma}
+\begin{proof}
+Apply (C) in the interval from $x$ to $\lambda_A(y,a)$.
+It contains a lift of $x$ with projection $(a,\beta x)$.
+Leastness gives the inequality. For the special case use
+$\lambda_A(y,\alpha y)=y$.
+\end{proof}
+
+\begin{lemma}\label{advance}
+Suppose $I,J$ have greatest members $a,b$. Let $f$ be the
+least table for $(I,J,D)$. Given $z\ge f(a,b)$ in $K$, put
+$a'=\alpha z$, $b'=\beta z$. The least table for
+\[
+                 (I\cup\{a'\},J\cup\{b'\},D\cup\{z\})
+\]
+has entry exactly $z$ at $(a',b')$.
+\end{lemma}
+\begin{proof}
+Construct one competing table with that entry. Keep the old
+table except at the target pair. If $a'>a$, fill the new
+line at $(a',j)$ for $j\in J$ with
+$\lambda_A(f(a,j),a')$, omitting the target position.
+If $b'>b$, use $\lambda_B(f(i,b),b')$ at $(i,b')$ in
+the same manner. Each new line is increasing by
+Lemma~\ref{corner} and dominates the corresponding old line.
+Every new entry is at most $z$ by the same lemma, since
+$f(a,j),f(i,b)\le z$. Now put $z$ at the target. This also
+works if neither set grows, when only the old greatest entry
+is changed. The result satisfies all the constraints.
+The least table is at most this competitor and must itself
+dominate $z$ at the target, proving equality.
+\end{proof}
+
+It matters that the intermediate values in $I,J$ are kept.
+For instance (C) does not produce a point of every
+intermediate $A$-projection in an arbitrary interval whose
+$B$-projection is constant. Lemma~\ref{advance} needs only
+the two endpoint projections for each application of (C).
+
+\section{Two copies of the same indices}
+
+\begin{proof}[Proof of Theorem~\ref{cover}]
+Take two disjoint copies of $K$, one per side. We describe
+the information read on a nonempty part $S$ on side $A$,
+identifying its vertices with their indices in $K$. Use the
+copy of $r$ as a marker. Put
+\[
+ D_A(S)=
+ \begin{cases}
+ K\setminus S & r\in S,\\
+ K & r\notin S.
+ \end{cases}
+\]
+If $r\notin S$, set $a(S)=c$. Otherwise, inspect the set
+of values $\{\alpha z:z\in D_A(S)\}$. For the empty set take
+$a(S)=\alpha r$. For a nonempty chain take its greatest
+member. In all other cases take $a(S)=c$. In particular
+\[
+                  \alpha z\le a(S)\qquad (z\in D_A(S)).
+\]
+Both $D_A$ and $a$ increase under deletion. Define $D_B(T)$
+and $b(T)$ on the other side in the same way.
+
+We record the exact effect of one deletion. If
+$z\in K$ and $\alpha z\ge a(S)$, one can pass to a nonempty
+$S'\subseteq S$ such that
+\begin{equation}\label{one}
+          a(S')=\alpha z,\qquad
+          D_A(S')\setminus\{r\}
+             =(D_A(S)\cup\{z\})\setminus\{r\}.
+\end{equation}
+If $r$ is absent, $\alpha z=c$ and there is nothing to do.
+If $z=r$, the inequality forces $a(S)=\alpha r$ and again
+nothing is needed. Otherwise, with the marker present, remove
+$z$ if present. The marker keeps the part nonempty. A chain
+of earlier values stays a chain with greatest value $\alpha z$.
+An earlier incomparable pair already forces $a(S)=c=\alpha z$.
+This also proves the assertion for an empty earlier list.
+The symmetric statement holds on side $B$.
+
+For a mixed team with parts $S,T$ use the sets
+\[
+ \begin{split}
+ I(S)&=\{\alpha r,a(S)\}\cup\alpha[D_A(S)],\\
+ J(T)&=\{\beta r,b(T)\}\cup\beta[D_B(T)],\\
+ D(S,T)&=D_A(S)\cap D_B(T).
+ \end{split}
+\]
+All three sets increase on deleting vertices while retaining
+both sides. Indeed, a value $a(S)$ arising from an omission
+remains recorded by its index, and a greatest value forced by
+incomparability or loss of the marker stays greatest.
+The greatest elements of $I(S),J(T)$ are $a(S),b(T)$.
+
+On the mixed team use the entry at $(a(S),b(T))$ of the least
+table for these sets. On pure teams use $a(S)$ or $b(T)$.
+Lemma~\ref{least} and monotonicity within each table show
+persistence on mixed advances. The exact projections give
+persistence to pure teams. The full team has image $r$ since
+the initial two projection sets are singletons and no index
+is required.
+
+Let $z$ be a prescribed mixed successor of the current value.
+Use \eqref{one} on both sides. The projection sets have added
+exactly $\alpha z,\beta z$, allowing repetitions. The common
+indices have added just $z$ if it was absent, up to $r$ which
+makes no difference to any table. Lemma~\ref{advance} gives
+exactly $z$ at the new team.
+
+Any pure advance $a'\ge a(S)$ is obtained by \eqref{one}
+using any $z$ with $\alpha z=a'$, available by (L).
+From a mixed team first discard the other side. The other
+pure coordinate works in the same way. This proves the
+back condition and hence surjectivity from the root.
+\end{proof}
+
+\section{Application to a structurally complete logic}
+
+Let $H$ be a structurally complete intermediate logic with
+the disjunction property. By an $H$-frame we mean a frame
+validating every formula of $H$ under every upset valuation.
+
+\begin{theorem}\label{logic}
+Let $P$ be a finite rooted $H$-frame with two maximal points.
+The least pure projections exist and satisfy (L) and (C).
+Consequently, if all $K_{ab}$ are chains, a simplex on $2|K|$
+vertices maps boundedly onto $P$. The same conclusion holds
+under (J) and (M). In either case $P$ validates $\ML$.
+\end{theorem}
+\begin{proof}
+We include the details justifying (L) and (C). They are
+special cases of the restriction and interval arguments
+of \cite{review}. We use $\mathsf{KP}\subseteq H$ \cite{woj}.
+On a cone the two pure regions are the regular guards for
+the two maximal points. A nonempty such region has a least
+point: otherwise one could cover it by two proper upsets,
+contradicting the Kreisel--Putnam axiom on that cone.
+For instance remove one or the other of two distinct minimal
+points to obtain the two upsets. The projections are therefore
+defined. The strong union formula
+\[
+ (((\neg A_0\to B_0)\land(\neg B_0\to A_0))\to(R\lor S))
+       \ \to\ ((A_0\to R)\lor(B_0\to S))
+\]
+belongs to $H$ by structural completeness and disjunction
+\cite[Lemma 3]{colours}. At $x\in K$ take $a\ge\alpha x$,
+$b\ge\beta x$. Use $\up a,\up b$ for $A_0,B_0$ and the
+complements of $\dn a,\dn b$ for $R,S$. The conclusion fails.
+Hence some $w\ge x$ lies below $a,b$ and forces both
+implications with negated antecedents. Every pure extension
+on the first side is above $a$ and on the other above $b$.
+This proves (L).
+
+Fix $x\le y$ in $K$. We use a bounded surjection
+$h:X\to\up x$ from the prime-filter model of the countably
+generated free $H$-algebra. To obtain it, introduce letters
+for every upset of $\up x$ and let $\Delta$ assert their
+Heyting operation tables by equivalences, including constants.
+Let $d_x$ name the upset excluding $x$. The identity valuation
+on the cone refutes $\Delta\to d_x$, so structural completeness
+gives a substitution proving $\Delta$ and leaving $d_x$
+unproved. The substituted names on $X$ give at each point
+a prime filter of the finite upset algebra, hence evaluation
+at a unique point of $\up x$. This defines an increasing
+map $h$ with $h(o)=x$ at the least point $o$. For back,
+if $t\ge h(v)$ then the implication from the name of
+$\up t$ to the name of $\up t\setminus\{t\}$ fails at $v$
+by the table. A witnessing extension maps to $t$.
+
+Use the product of prime theories with conjunction of letter
+values and deletion of either coordinate
+\cite[Section 3]{triple}. It is increasing, satisfies
+$u*v\le u,v$ and has
+\begin{equation}\label{product}
+     \up(u*v)=\up u\cup\up v\cup
+                    \{s*t:s\ge u,\ t\ge v\}.
+\end{equation}
+For recall, in an enlarged free model use two complementary
+regular tags. Take the least restrictions to the tags which
+are present, and forget the fresh letter in each. The two
+restrictions lift independently by the same strong union
+argument with prime-filter separation \cite[Lemma 3]{colours}.
+Forgetting the fresh letter lifts extensions by prime-filter
+separation along the inclusion of the old free algebra.
+On each pure tag its range contains the old least point
+by specializing the tag to a constant. Thus the product
+valuation pulls back to formulas, using for each letter the
+conjunction of the two implications from the tags. Its theories
+belong to $X$. The images of cones are compact, since product
+truth on each finite alphabet through any fixed implication
+depth depends only on the two types through that depth by
+independent advances. A missing extension could be separated
+from the image by a formula truth and omission, contradicting
+the implication clause. This gives \eqref{product}.
+
+Choose $s,v$ with $h(s)=\alpha x$ and $h(v)=y$.
+Since $h$ takes its values in $\up x$ we have
+$x\le h(s*v)\le y,\alpha x$. It follows that
+$\alpha h(s*v)=\alpha x$. Lift $\beta h(s*v)$ above $s*v$.
+No representation retaining the internal coordinate is
+possible, for its image would have a pure first-side
+successor above $h(s)$. The lift must be above $v$, so
+$\beta h(s*v)\ge\beta y$. The reverse inequality holds by
+monotonicity. This is the required corner. Interchanging sides
+proves (C). Theorem~\ref{cover} applies. Validity of $\ML$
+follows by pulling valuations back along the bounded surjection.
+\end{proof}
+
+\section{Removing the join assumption}
+
+There is a second construction when the fibres have greatest
+elements but binary joins may fail. It uses more vertices.
+Write $1_{ab}$ for the greatest point of $K_{ab}$.
+
+\begin{theorem}\label{paths}
+Suppose (L), (C), (M) hold and every projection fibre has
+a greatest element. Then $P$ is a bounded image of a finite
+simplex.
+\end{theorem}
+
+\subsection*{Histories on the two sides}
+
+An $A$-history $I$ is a strictly increasing finite sequence
+beginning at $\alpha r$, with last element $a(I)$.
+Order these histories by the initial segment relation.
+Adjoin one further history $*$ above all ordinary histories,
+with $a(*)=c$. Let $V(I)$ be the set of entries in $I$,
+using $V(*)=A$. The least history is the one-term sequence.
+Use the corresponding definitions for $B$, with last
+projection $b(J)$ and $b(*)=d$.
+
+Use on the first side the finite order of pairs
+\[
+             (I,S),\qquad S\subseteq K,\quad
+                             \alpha[S]\subseteq V(I),
+\]
+ordered by history extension and inclusion of sets. Its
+least element has the least history and empty set, and its
+greatest element is $(*,K)$. Use the analogous order of pairs
+$(J,T)$ on the second side. We will label the product with
+deletion of these two orders. Pure labels are $a(I)$ and
+$b(J)$. Mixed tuples are read using only the data
+\[
+             H_0=(I,J,D),\qquad D=S\cap T.
+\]
+Here and below a data triple is allowed whenever
+$\pi[D]\subseteq V(I)\times V(J)$. Triples are ordered by
+history extension and inclusion in every coordinate.
+For brevity write $a=a(I)$, $b=b(J)$ at a given triple.
+
+\subsection*{The recursive assignment}
+
+We construct an increasing $F$ on these triples with
+$F(I,J,D)\in K_{ab}$ above every member of $D$.
+Set $E=D\cap K_{ab}$. If $E$ is nonempty, take
+\[
+                 t=F(I,J,D\setminus E).
+\]
+Use the following rule in $K_{ab}$:
+\begin{enumerate}
+\item If $E$ is a chain and every member of $E$ is comparable
+with every element of $K_{ab}$ at most $t$, take
+$F(I,J,D)=\max(\{t\}\cup E)$.
+\item In every other case take $F(I,J,D)=1_{ab}$.
+\end{enumerate}
+Testing the whole downset of $t$ makes a failed comparison
+persist when $t$ increases.
+
+It remains to prescribe the value when $E$ is empty. Call
+$I$ available for shortening if it is an ordinary history of
+at least two terms and no element of $D$ has first projection
+$a$. Write $I^-$ for the sequence obtained by removing its
+last term. The same convention applies to $J$. When possible
+use either of
+\begin{align}
+ F(I,J,D)&=\lambda_A(F(I^-,J,D),a),\label{shorta}\\
+ F(I,J,D)&=\lambda_B(F(I,J^-,D),b).\label{shortb}
+\end{align}
+If neither applies, use $r$ when both histories are least,
+and $1_{ab}$ in all other cases. These definitions proceed
+by induction on the finite ordered set of data triples.
+
+\begin{lemma}\label{rec}
+The assignment is well defined, increasing, and above the
+members of $D$.
+\end{lemma}
+\begin{proof}
+The two operations of lifting on opposite sides commute.
+In fact, for $x\in K$ and $(a',b')\ge\pi x$, applying
+$\lambda_A$ to $a'$ and then $\lambda_B$ to $b'$ gives
+the least lift of $x$ with projection $(a',b')$. For
+any competing lift $y$, condition (C) in $[x,y]$ first
+puts $\lambda_A(x,a')$ below $y$. Leastness of the second
+lift then gives the assertion. Interchanging the sides
+gives the same least element. If both histories can be
+shortened, shortening one leaves the other available.
+Both computations therefore start from the same smaller
+triple with both histories shortened and give the same result.
+
+The prescribed projection and the inequalities for elements
+of $D$ are immediate by induction. For monotonicity compare
+a smaller triple $(I',J',D')$ to the current triple $(I,J,D)$,
+assuming monotonicity below the current one.
+If $E\ne\eps$ and $D'$ avoids $E$, the smaller triple is
+at most $(I,J,D\setminus E)$. Otherwise some element of $E$
+belongs to $D'$, forcing both final projections to agree
+with $a,b$. Thus $E'=D'\cap K_{ab}\subseteq E$ and
+$t'=F(I',J',D'\setminus E')\le t$. A failed chain test
+or a failed comparison at $(t',E')$ remains failed at
+$(t,E)$. If both tests pass at the larger triple, the
+two maxima are ordered since $t'\le t$ and $E'\subseteq E$.
+This proves the assertion for nonempty $E$.
+
+Suppose $E$ is empty. A value $1_{ab}$ dominates every
+point with projections at most $(a,b)$ by (L).
+The least-history case giving $r$ has no smaller triple.
+Otherwise suppose \eqref{shorta} applies. If $I'$ is a
+proper prefix of $I$, the smaller triple is at most
+$(I^-,J,D)$, which suffices. The only other possibility
+is $I'=I$. Since $D'\subseteq D$, the first history is
+also available for shortening there. Use induction on
+the two shortened triples and Lemma~\ref{corner} with the
+same target $a$. This proves the desired inequality.
+The proof for \eqref{shortb} interchanges the sides.
+\end{proof}
+
+\subsection*{Lifting the successors}
+
+\begin{proof}[Proof of Theorem~\ref{paths}]
+Use $F(I,J,S\cap T)$ as the mixed value. This is increasing
+by Lemma~\ref{rec} and its projections agree with the pure
+labels. The least tuple maps to $r$. A pure advance is
+obtained by appending a strict new projection to an ordinary
+history, keeping the set of indices unchanged. At a special
+history the pure projection is already greatest.
+
+Suppose $z\ge F(I,J,S\cap T)$ is mixed. Append $\alpha z$
+to $I$ if strictly greater than $a$, and append $\beta z$
+to $J$ if strictly greater than $b$, keeping the other
+histories unchanged. Denote the new histories by $I_1,J_1$.
+Add $z$ to both sets of indices. This is allowed by the
+choice of histories. The common set becomes $D\cup\{z\}$
+for $D=S\cap T$.
+
+If at least one history grew, no old index in $D$ has
+the new projection pair. Before adjoining $z$ the new
+value $t=F(I_1,J_1,D)$ is below $z$: undo the appended
+steps by \eqref{shorta} and \eqref{shortb} and use leastness
+of the lift with projection $\pi z$. The new final set $E$
+is the singleton $\{z\}$, so the assignment gives $z$.
+
+If neither history grew, the case $z=F(I,J,D)$ needs no
+advance. Otherwise the former value is strictly below $z$.
+With $E=D\cap K_{ab}$ take $t=F(I,J,D\setminus E)$.
+The former value could not have resulted from a failed
+test, since $1_{ab}$ has no strictly larger member in the
+fibre. Thus $E$ is a chain, possibly empty, passing the
+comparison test. Its members and $t$ are below $z$.
+Adding $z$ preserves both tests and gives maximum $z$.
+This proves back in all cases.
+
+Each of the two finite orders of histories with indices
+has a least and a greatest element, hence is a bounded
+image of a finite simplex. To recall the construction,
+use the interior elements and two markers as vertices.
+A team maps to the greatest element when the omitted
+vertices contain a marker or incomparable elements.
+Otherwise take the largest omitted element, using the
+least element for no omission. Each larger interior
+element can be reached by omitting its vertex, and a marker
+gives the greatest. The singleton order is immediate.
+Taking disjoint vertex sets on the two sides gives a
+bounded surjection onto their product with deletion,
+by lifting the retained parts independently. Composing
+with the labelling just proved gives the result.
+\end{proof}
+
+The auxiliary histories use the initial segment order.
+Allowing insertion of an earlier projection into an existing
+history would invalidate the shortening argument in
+Lemma~\ref{rec}. The special greatest history permits a
+simplex cover on each side without any requirement that
+different paths to the same pure endpoint have equal values.
+
+\section{A small example and the scope of the result}
+
+Take the first pure order $A$ to have levels
+$\{0\},\{p,q\},\{s,t\},\{1\}$, every earlier level below
+every later one, with no other strict comparisons. For $B$
+take a two-point chain. Use the product order
+$K=A\times B\times\{0,1\}$ with projection onto the first
+two coordinates. Put each mixed point below the pure points
+above its projections and use no other comparisons.
+The two lifting conditions are immediate. Every projection
+fibre is a two-element chain, but the mixed order is not a
+lattice since the pair with first coordinates $p,q$ and
+common least other coordinates has no join. Theorem~\ref{cover}
+still applies.
+
+In the more general construction one can replace the last
+chain by any finite lattice, including a nondistributive
+one. The hypotheses of Theorem~\ref{cover} do not require
+distributivity of the mixed order. The bound is an upper
+bound and need not equal the minimum size of a cover.
+
+Theorem~\ref{paths} also permits a last factor with a least
+and a greatest element in which two points have no join.
+For example, take the same six-element order as $A$ above
+as the last factor. For the one-coordinate lifts just keep
+the last entry. In this example (J) fails.
+
+Theorem~\ref{logic} concerns finite frames validating $H$.
+An arbitrary finite range of labels on its free model need
+not be such a frame. The proof does not imply the finite
+model property. It also leaves open fibres in which a
+required least lift or a greatest member does not exist.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{woj} P. Wojtylak, \emph{On a problem of H. Friedman
+and its solution by T. Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{review} \emph{Finite frames and free algebras in
+Friedman's Problem 41}, \texttt{friedman41-followup-review.tex}.
+\bibitem{colours} \emph{Simultaneous realization of labels on
+finite simplices by separating the terminal colours},
+\texttt{ml-terminal-colours.tex}.
+\bibitem{triple} \emph{Three simultaneous witness conditions
+and a sharp four-vertex bound for Medvedev logic},
+\texttt{ml-triple.tex}.
+\end{thebibliography}
+\end{document}

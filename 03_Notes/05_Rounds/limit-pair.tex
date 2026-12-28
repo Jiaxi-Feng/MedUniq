@@ -1,0 +1,712 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={Two valuations at the first limit stage},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}Clopen representation}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 27 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Req}{\mathcal J}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\Ter}{\operatorname{Ter}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\nil}{\mathord{\partial}}
+\newcommand{\rr}{\mathbin{\upharpoonright}}
+\newcommand{\st}{\mathbin{\ast}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\rightI}{\mathcal R_I}
+\newcommand{\finit}{\mathcal W}
+\newcommand{\extcl}{\mathcal E_I}
+\newcommand{\univI}{T_I}
+\newcommand{\fml}{\mathcal L}
+\newcommand{\al}{\Sigma}
+\newcommand{\mo}{m_i}
+\newcommand{\kw}{k}
+\newcommand{\oi}{\overline i}
+\newcommand{\RI}{\mathcal R_i}
+\newcommand{\vis}{\mathcal V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cw}{\operatorname{cw}}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\RG}{\mathcal R_G}
+\newcommand{\EG}{\mathcal E_G}
+\newcommand{\TG}{T_G}
+\newcommand{\mg}{m_G}
+\newcommand{\cls}{\mathcal C}
+\newcommand{\fs}{\mathcal S}
+\newcommand{\paral}{\mathrel{\Vert}}
+\newcommand{\ade}{\mathord{+}}
+\newcommand{\terset}{D}
+\newcommand{\full}{K}
+\newcommand{\tc}{\mu}
+\newcommand{\ineq}{\mathrel{\not\le}}
+\newcommand{\ep}{\mathcal E}
+\newcommand{\proj}{\rho}
+\newcommand{\rk}{\lambda}
+\newcommand{\rrf}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\amin}{a_*}
+\newcommand{\bmin}{b_*}
+\newcommand{\ma}{\mathcal M}
+\newcommand{\ca}{\mathcal A}
+\newcommand{\cb}{\mathcal B}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\Min}{\operatorname{Min}}
+\newcommand{\bx}{\mathsf X}
+\newcommand{\by}{\mathsf Y}
+\newcommand{\bp}{\mathsf P}
+\newcommand{\bq}{\mathsf Q}
+\newcommand{\bn}{\mathsf N}
+\newcommand{\bb}{\mathsf B}
+\newcommand{\nr}[1]{\neg_{#1}}
+\newcommand{\HG}{H_0}
+\newcommand{\pro}{\mathbin{\odot}}
+\newcommand{\ii}{\mathsf I}
+\newcommand{\jj}{\mathsf J}
+\newcommand{\mone}{m}
+\newcommand{\fail}{\not\Vdash}
+\newcommand{\fla}{\mathsf T}
+\newcommand{\Sb}{\mathcal S}
+\newcommand{\pen}{\mathcal P}
+\newcommand{\htest}{\mathsf H}
+\newcommand{\br}[1]{[#1]}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ax}{\mathsf A}
+\newcommand{\tp}{\mathrm{tp}}
+\newcommand{\NW}{\mathsf W}
+\newcommand{\halt}{\mathbf 0'}
+\newcommand{\data}{\mathsf D}
+\newcommand{\slot}{\mathsf S}
+\newcommand{\aux}{\mathsf L}
+\newcommand{\HH}{\mathsf{H}}
+\newcommand{\VV}{\mathsf{V}}
+\newcommand{\TT}{\mathsf{T}}
+\newcommand{\FR}{\mathsf{F}}
+\newcommand{\CPC}{\mathsf{CPC}}
+\newcommand{\FP}{\mathsf{A}^{\flat}}
+\newcommand{\leg}{\mathsf{Leg}}
+\newcommand{\gen}{\mathcal{W}}
+\newcommand{\dd}{\delta}
+\newcommand{\cst}{\operatorname{cost}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\KP}{\mathsf{KP}}
+\newcommand{\om}{\mathrel{\not\Vdash}}
+\newcommand{\ham}{\mathbin{\#}}
+\newcommand{\gd}{G}
+\newcommand{\SU}{\mathsf{SU}}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\Km}{K}
+\newcommand{\Rol}{\mathcal R}
+\newcommand{\Ax}{\mathcal D}
+\newcommand{\CI}{\mathcal C}
+\newcommand{\Fm}{\mathrm{Fm}}
+\newcommand{\ups}{\operatorname{Up}}
+\newcommand{\Cl}{\operatorname{cl}}
+\newcommand{\Om}{\Omega}
+\newcommand{\Dom}{\mathfrak B}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\Clop}{\operatorname{Clop}}
+\newcommand{\GA}{\mathcal A}
+\newcommand{\tr}{\mathrm{Th}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\kk}{\mathcal K}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\mi}{\mathord{-}}
+\newcommand{\pl}{\mathord{+}}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 27 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries Two valuations at the first limit stage\par}
+\vspace{5pt}
+{\large\color{slate}Simultaneous restrictions and agreement on a smaller clopen region\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+For a logic $L$ surviving all finite rounds, we build on a
+single countable atomless Boolean algebra two team valuations
+with root theories $L$ and $\ML$. Both allow every clopen
+region as a named regular parameter. Truth of every formula
+in the first reading implies truth in the second, including
+at every subregion. For any finite partition there is a proper
+part of every cell on whose combined cone the two readings
+agree completely. Every union of the selected parts retains
+the original upper theory of the corresponding cells with
+the old parameters. The complementary parts retain both
+original theories. This uses finite rounds with a different
+responding logic allowed at each round. It gives no substitution
+in $L$ representing an arbitrary region.
+
+\section{The two readings}
+
+Let $K_0$ consist of intermediate logics with the disjunction
+property (DP) contained in Medvedev logic $\ML$. Use the topology
+of agreement on finitely many formulas. Define, as in \cite{game},
+\[
+ O_{A,B}=[A\to B]\cup\bigcup_\sigma
+                      ([\sigma A]\setminus[\sigma B]),\qquad
+ K_{j+1}=\bigcap_{A,B}\overline{K_j\cap O_{A,B}},
+ \qquad K_\omega=\bigcap_{j<\omega} K_j .
+\]
+Here $[F]$ means membership of $F$. A survival step from
+$M\in K_{j+1}$ for $A\to B\notin M$ gives $M'\in K_j$
+preserving any specified \emph{finite} list of membership and
+nonmembership facts about $M$, and a substitution $\gamma$
+with $\gamma A\in M'$ and $\gamma B\notin M'$. Indeed include
+the omission of $A\to B$ in the list. Each $K_j$ contains
+$\ML$, which has DP and structural completeness (SC).
+We use \cite[Theorem 5]{first} that all $M\in K_1$ agree
+with $\ML$ on right formulas. These are built from constants
+by $\land,\lor$ and implication with arbitrary antecedent
+and right consequent.
+
+For a Boolean algebra $\Dom$, a world is a nonzero element,
+with successors its nonzero Boolean subelements. In the
+clopen presentation these are nonempty clopen subregions.
+We use ordinary letters $p_0,p_1,\ldots$ and, for each
+$b\in\Dom$, a name $g_b$ true at $U$ exactly when
+$U\subseteq b$. Negation of $g_b$ is $g_{\bar b}$.
+For a subalgebra $E$ write $\LL(E)$ for the formulas
+allowing all ordinary letters and the names from $E$.
+
+\begin{theorem}\label{main}
+For every $L\in K_\omega$ there are a countable atomless
+Boolean algebra $\Dom$ and two persistent valuations
+on $\Dom\setminus\{\emp\}$ with the following properties.
+Denote the theories at $U$ by $P(U)$ and $Q(U)$, respectively.
+\begin{enumerate}[label=(\alph*)]
+\item On ordinary letters alone, the root theories are $L$
+and $\ML$. Under arbitrary replacements of letters by
+formulas with names, all theorems of $L$ hold everywhere
+in the first reading, and all theorems of $\ML$ in the second.
+\item $P(U)\subseteq Q(U)$ for all $U$ in the whole language.
+Right formulas with names allowed as additional starting
+cases agree. For every formula $A$ the test $\neg\neg A$
+is a name $g_b$ in both readings, with the same $b$.
+\item Let $E\subseteq\Dom$ be a finite Boolean subalgebra.
+There exists $W$ meeting and splitting every cell of $E$
+such that, for all nonzero $U\in E$, in the language $\LL(E)$
+we have
+\begin{align}
+ P(W\cap U)&=Q(W\cap U)=Q(U),\label{cap}\\
+ P(U\setminus W)&=P(U),\qquad Q(U\setminus W)=Q(U).\label{keep}
+\end{align}
+Moreover $P(V)=Q(V)$ for \emph{all} nonzero $V\subseteq W$
+in the \emph{whole} language, including later names.
+\item For either reading, if $A\to B$ fails at $U\in E$
+with $A,B\in\LL(E)$, one can take a witness $W\subseteq U$
+such that \eqref{keep} holds with every nonempty element
+of $E$ in place of $U$. For the upper reading one may
+also require complete agreement on every subregion of $W$.
+\item For each such $E$ there is a separate split by a region
+$D$ dividing every cell in two. For every nonempty $V$ in
+the algebra $E[D]$ generated by $E$ and $D$, let $s(V)$
+be the least element of $E$ containing $V$. Then in $\LL(E)$
+\begin{equation}\label{clone}
+      P(V)=P(s(V)),\qquad Q(V)=Q(s(V)).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+The names in this statement are allowed as values of
+substitution inputs. They are not further free generators.
+In \eqref{cap} the language restriction matters. The new
+name $g_W$ distinguishes $W$ from the old root.
+
+\section{Records before the limit}
+
+We use the split of \cite{split}, with both a changing lower
+logic and a fixed upper logic. At a finite stage take a raw
+countable alphabet, a substitution $\pi$ for the ordinary
+letters, and a finite Boolean algebra of regions defined by
+Boolean conditions on the raw letters. Each condition $U$
+has a regular guard $G_U$ given by its double negation.
+Equivalent Boolean descriptions give intuitionistically
+equivalent guards. Inclusion of regions gives implication
+of guards. For $A$ involving available names let $A^\pi$
+use $\pi$ on ordinary letters and substitute $G_b$ for $g_b$.
+The two records at $U\ne\emp$ are
+\begin{equation}\label{records}
+     A\in P_*(U)\ \Longleftrightarrow\
+                G_U\to A^\pi\in M,\qquad
+     A\in Q_*(U)\ \Longleftrightarrow\
+                G_U\to A^\pi\in\ML ,
+\end{equation}
+where $M\in K_j$, $j\ge1$. In particular $M\subseteq\ML$.
+
+These are records of truth values. It is not assumed
+that implications are already evaluated correctly in the
+order of the finitely many regions. The following facts hold.
+\begin{enumerate}[label=(\roman*)]
+\item Both records are increasing under shrinking the
+region, agree with the prescribed names, respect the
+lattice operations and satisfy modus ponens. For joins
+use DP and projectivity of consistent regular guards
+\cite[Lemma 2]{first}. A failed Boolean containment of
+guards gives a classical refutation.
+\item Each record has its own theoremhood under replacement
+of the inputs. For the lower record this assertion uses the
+\emph{current} $M$. Inclusion of records and the right
+agreement in Theorem~\ref{main}(b) follow from the choice
+of $M$. In particular a guarded right test is again right
+after the indicated replacements.
+\item The Boolean truth set of $A^\pi$ can be added to
+the finite algebra as a new region. Its guard is equivalent
+to $\neg\neg A^\pi$. The old regions and formulas do not
+change. It suffices to add the Boolean truth sets of the
+images of the finitely many ordinary letters involved.
+\end{enumerate}
+
+\subsection{Splitting and preserving a remainder}
+
+Let $\gamma$ be any substitution in the raw letters. Rename
+the raw alphabet by a disjoint copy $\iota$, introduce a
+new bit $t$ and put $h_0=\neg t$, $h_1=\neg\neg t$. Define
+\[
+       \beta x=(h_0\land\iota x)\lor(h_1\land\iota\gamma x).
+\]
+Replace $\pi$ by $\beta\pi$. Old regions go to the Boolean
+conditions given by $\beta G_U$, and the new algebra
+also contains the region $W$ given by $h_1$. All old
+names are interpreted by the transformed guards. There is
+a left inverse to $\beta$ obtained by setting $t$ false
+and undoing $\iota$. At the same logic, for either record,
+\begin{equation}\label{remainder}
+       \text{old record at }U
+          =\text{new record at }U
+          =\text{new record at }U\setminus W
+\end{equation}
+on all old formulas. Indeed substitution gives the forward
+membership and the left inverse gives the reverse. Every old
+nonempty region retains a nonempty remainder. On $W$ the
+old formulas read as $\iota\gamma A^\pi$ under the guard
+$h_1$. Setting $t$ true undoes that guard, so the record
+there tests $\gamma A^\pi$ in the respective logic.
+If $\gamma G_U$ is classically valid, $W$ lies inside
+the transformed $U$.
+
+For a change of $M$ to $M'$ keep the finite list of old
+record values required so far by including their guarded
+formulas among the commitments. Change the logic \emph{before}
+performing the split, so \eqref{remainder} applies at $M'$.
+All previously required equalities on the list then hold.
+Upper records require no commitments since $\ML$ stays fixed.
+
+\section{Three kinds of extension}
+
+\subsection{Witnesses in the lower record}
+
+Suppose $A\to B$ is missing from $P_*(U)$ and $j>1$. Apply
+a survival step to
+\[
+                   (G_U\land A^\pi)\to B^\pi
+\]
+with all required finite commitments. We obtain
+$M'\in K_{j-1}$ and $\gamma$ with $\gamma G_U,\gamma A^\pi\in M'$
+and $\gamma B^\pi\notin M'$. The split of the preceding section
+gives $W\subseteq U$ with $A$ present and $B$ absent in the
+new lower record at $W$. Equation~\eqref{remainder} supplies
+the extra requirement on remainders in (d).
+
+\subsection{Witnesses and simultaneous tests in the upper record}
+
+In a finite simplex on a nonempty finite vertex set $S$,
+the worlds are nonempty subsets of $S$, ordered towards smaller
+subsets. For any valuation on such a simplex we can realize its
+root theory by a substitution $\gamma$ tested in $\ML$.
+To do this, take enough fresh bits for a surjection from
+their Boolean masks onto $S$. For $T\subseteq S$ let $H_T$
+be the regular guard for the masks mapping into $T$. Put
+\[
+           \gamma x=\bigvee_{\emptyset\ne T\subseteq S,\,
+                                    T\holds x} H_T .
+\]
+An empty disjunction means $\bot$. At any team of any
+finite simplex with a valuation of the bits, map the team
+to the set of labels in $S$ of the singleton masks occurring
+there. This map is order preserving and every nonempty
+subset of the image is the image of a subteam. The images
+of variables above therefore give, by induction, exactly the
+pullback of the given valuation for all formulas. There is
+also a test simplex realizing all the masks. Consequently
+\begin{equation}\label{fold}
+            \gamma C\in\ML\quad\Longleftrightarrow\quad S\holds C.
+\end{equation}
+
+There is a further benefit of this choice. \emph{Every}
+$\gamma C$ is equivalent in $\IPC$ to a right formula, since
+the images of all letters are right, and the right formulas
+are closed under all connectives on right inputs. Following
+a split with this $\gamma$, each new $\pi p$ is equivalent
+under $G_W$ to a right formula, provably in $\IPC$. This
+persists after subsequent substitutions, as the right grammar
+is substitution invariant and the guard of the resulting
+$W$ is equivalent to the transformed guard. All new names
+also read as right formulas. Hence at every later stage with
+$j\ge1$, for every available $V\ne\emp$ inside $W$, both
+records agree on all available formulas. Indeed under $G_V$
+one may replace every input by its right equivalent and
+then use right agreement at the root.
+
+If $A\to B$ is missing from $Q_*(U)$, choose a simplex with
+$G_U,A^\pi$ true and $B^\pi$ false at its root, by restricting
+to a witnessing subteam. Use \eqref{fold} and split. This
+gives (d) in the upper record, with the stronger agreement.
+
+For (c), take any finite list of upper tests on the regions
+of $E$. At the root these ask about $G_U\to A^\pi$. Form
+the disjunction of all such tests absent from $\ML$, together
+with $\neg G_U$ for every nonempty $U\in E$. Each disjunct
+is absent, so by DP there is a single simplex refuting this
+disjunction at its root. All the positive tests hold there.
+Use \eqref{fold} and split with this one simplex. Every
+$W\cap U$ for $U\ne\emp$ in $E$ is nonempty by the extra
+disjuncts. The new upper record there tests
+$\gamma(G_U\to A^\pi)$ in $\ML$, as is seen by putting $t$
+true on the selected side. This proves \eqref{cap} on the
+finite list. The remainders satisfy \eqref{keep}. The size
+of the simplex is allowed to depend on the entire list.
+
+\subsection{Splitting without changing the two records}
+
+For (e), take an independent fresh bit $d$ and add its
+Boolean region $D$, leaving all existing inputs unchanged.
+A renaming first frees such a bit even when the countable
+alphabet is fully used. For $V\in E[D]$ with $V\ne\emp$,
+the inclusion $V\subseteq s(V)$ gives one implication in
+\eqref{clone}. For each atom of $E$ inside $s(V)$ choose a
+side of the split included in $V$ on that atom. Substitute
+for $d$ the guard of the union of atoms assigned the true
+side. This takes $G_V$ to a guard equivalent to $G_{s(V)}$
+and fixes the old inputs. Substitution closure gives the
+converse implication for either record.
+
+\section{Compactness with named regions}
+\begin{proof}[Proof of Theorem~\ref{main}]
+We describe the ground requirements in detail because the
+number of survival steps, the substitutions and the finite
+simplices need not have any uniform bounds.
+
+Begin with a Boolean algebra language with constants $c_i$
+for the Boolean truth sets of $p_i$. Work with Boolean
+ground terms. For each finite tuple of terms let $E$ be
+the algebra they generate. Its elements can be listed by
+the finitely many Boolean functions of the tuple, allowing
+coincidences. Introduce a new constant for each of the
+choices in (c) and (e). For (d) introduce a separate constant
+for every choice of the tuple, the element $U$, the reading
+and the formulas $A,B$ over the tuple. Require (d) only
+when $U\ne\emp$ and the indicated failure occurs. Iterate
+this introduction of fresh constants over all finite stages.
+Every constant has only finitely many ancestors.
+
+Use propositional variables for equalities of Boolean terms
+and membership of a formula in either record at a term.
+Impose the Boolean algebra identities, $0\ne 1$, congruence
+including for the names in formulas, and the following
+countably many conditions at nonzero terms.
+\begin{enumerate}[label=\arabic*.]
+\item Require persistence to subregions, the intended meaning
+of names and constants, the lattice truth tables, and modus
+ponens. Require (a) and (b), using for the Boolean region of
+$\neg\neg A$ the ordinary Boolean evaluation of $A$ with
+inputs $c_i$ and $b$ for $p_i$ and $g_b$, respectively.
+\item Impose (c)--(e) for the designated constants. Each
+displayed equality of theories is a list of separate tests,
+one per formula. The condition on \emph{all} subregions
+of a designated region is imposed at every ground term,
+including terms added after the region, with formulas
+allowing arbitrary names. In (d) include truth of $A$ and
+failure of $B$ at the nonempty witness in the given reading.
+\end{enumerate}
+All conditions are finitary propositional requirements, using
+Boolean term equalities to express the side conditions. For
+example $s(V)$ is the join of the finitely many cells with
+nonzero intersection with $V$, so it can be specified by a
+finite case distinction. At zero one can assign all record
+memberships the value true.
+
+Consider a finite part of this specification. Include the
+finite ancestry of its constants. The special choices in
+(c)--(e) can be made in their order of introduction. If
+there are $m$ lower witness choices in this finite construction,
+start with the identity substitution at $L\in K_{m+1}$.
+Use the Boolean truth sets of the initially needed letters
+for the $c_i$. These are carried to the correct sets at
+each subsequent substitution. Retain from the beginning all
+requested root signs for the ordinary language and membership
+in the lower logic of the finitely many laws of $L$ whose
+instances are requested in (a). Such membership ensures the
+instances even with names introduced later.
+
+At each choice in (c) use the finite list of upper tests
+needed for that choice in the specification. For (d) first
+record whether the failure occurs, retaining that sign.
+If a witness is called for, use the appropriate construction
+of Section~3. Otherwise assign its symbol zero. For (e) use
+the independent bit. After each choice retain the finitely
+many signed lower record values at old and new regions
+involved in the required equalities or witness tests, as
+soon as those tests are defined. Each subsequent change of
+logic includes these guarded tests in its commitments at
+their \emph{current} translations. Boolean equalities and
+inequalities persist because the embeddings in the splits
+have left inverses. Complete agreement inside the selected
+upper regions even with future names follows directly from
+the right equivalences of Section~3. No advance commitments
+on future names are needed for this.
+
+There are at most $m$ decreases of stage. The final logic
+still belongs to $K_1$, so the general record properties and
+the retained commitments realize the finite specification.
+By propositional compactness all the ground conditions are
+simultaneously satisfiable. Quotient the terms by the asserted
+equality. The resulting Boolean algebra is countable and
+atomless by (e). The two records give genuine Kripke valuations
+by induction on formulas. For an implication that is present,
+persistence and modus ponens give its semantic truth. For
+one that is absent, apply (d) with a tuple containing the
+region and all the parameter names of the implication.
+\end{proof}
+
+By the representation of countable atomless Boolean algebras
+we may take $\Dom=\Clop(2^{\NN})$. Alternatively one can
+match successive finite partitions with those of Cantor
+space, extending the matching in both directions by splitting
+atoms. Neither representation asserts that any selected
+region has finite cardinality.
+
+\section{The quotient and its exceptional sets}
+
+Let $\GA^-$ and $\GA^+$ be the Heyting subalgebras of upsets
+of the world order generated by the respective letter values
+and all the names. Write $a^-(C)$ and $a^+(C)$ for the
+sets of worlds satisfying $C$ in these two readings. For a
+set $a$ of worlds put
+\[
+    \widehat a=\{H\in\XX:\ H\subseteq U
+                         \text{ for some } U\in a\},
+    \qquad \XX=\{H\subseteq 2^{\NN}:H\ne\emp,\ H\text{ closed}\}.
+\]
+Give $\XX$ the Vietoris topology. Basic neighborhoods specify
+the cells of a finite clopen partition met by the compact
+set. Thus $\widehat a$ is open, and for upward persistent
+$a$ its restriction to the nonempty clopens is precisely
+$a$. The clopen worlds are dense in $\XX$.
+
+\begin{proposition}\label{quot}
+The algebras $\GA^-,\GA^+$ have respective logics $L,\ML$.
+There is a surjective Heyting homomorphism
+\[
+   q:\GA^-\longrightarrow\GA^+,\qquad
+       a^-(C)\longmapsto a^+(C)
+\]
+fixing all names and satisfying $a\subseteq q(a)$.
+The regular elements of each algebra are exactly the names.
+Let $J=q^{-1}(1)$. A world $U$ belongs to $\bigcap J$ if and
+only if both readings agree throughout its cone, on all formulas
+with parameters. For each $a\in\GA^-$,
+\begin{equation}\label{closures}
+   \overline{\widehat a}=\overline{\widehat{q(a)}}
+               =\overline{\widehat{\,a\cap\bigcap J\,}} .
+\end{equation}
+In particular $\widehat{\bigcap J}$ is dense open in $\XX$.
+\end{proposition}
+\begin{proof}
+The logic assertions follow from (a) and the valuation of the
+ordinary letters. Equality of two lower values is truth of a
+biconditional at the root. By (b) this implies equality of
+the upper values. This proves well-definedness and the remaining
+homomorphism claims follow from evaluation of formulas.
+For regular elements use the double negations in (b).
+
+Agreement throughout the cone clearly implies membership
+in every element of $J$. Conversely, if $V\subseteq U$ is
+a world with $C\in Q(V)\setminus P(V)$, the formula
+$g_V\to C$ is true at the upper root and false in the lower
+reading at $U$. Its lower value belongs to $J$.
+To prove \eqref{closures} take a clopen world $U\in q(a)$
+and any partition defining a basic neighborhood of it.
+Include $U$, the partition and the parameters of a term for
+$a$ in $E$. By (c), $W\cap U$ meets exactly the same cells,
+belongs to $a$ and lies in $\bigcap J$. This suffices by
+openness and density of the clopen worlds. The other
+inclusions follow from $a\cap\bigcap J\subseteq a\subseteq q(a)$.
+\end{proof}
+
+The hat operation here is an open extension of a truth set.
+No preservation of Heyting implication on the full hyperspace
+is needed or asserted.
+
+\begin{corollary}\label{perfect}
+If $F\in\ML\setminus L$ in ordinary letters, the compact set
+$\XX\setminus\widehat{a^-(F)}$ is nonempty and nowhere dense.
+Inside every clopen world failing $F$ there are continuum
+many pairwise disjoint nonempty compact sets $H$ such that
+no clopen neighborhood of $H$ forces $F$ in the lower reading.
+One can require each $H$ minimal with this property.
+\end{corollary}
+\begin{proof}
+Apply \eqref{closures} with $q(a^-(F))=1$. The full Cantor
+space is a member of the exceptional set. Starting at any
+failed world, use (e) repeatedly to obtain a binary tree
+of failed worlds, with disjoint children covering each parent.
+For each infinite branch, the intersection is compact and
+nonempty. If it were contained in a clopen forcing $F$, then
+some region on the branch would already be contained there
+by compactness. Distinct branches have disjoint intersections.
+Within each intersection take an inclusion-minimal exceptional
+compact set. Every decreasing chain has an exceptional
+intersection by the same compactness argument, so the minimal
+choice is justified by Zorn's lemma.
+\end{proof}
+
+\section{A closed subspace detecting the ordinary formulas}
+
+The zero sections in \cite{cantor} suggest preserving the
+Boolean assignments of the \emph{initial} language. We can
+do this here simultaneously in both readings, without any
+uniform bound on the alphabets of the later witnesses.
+
+\begin{theorem}\label{points}
+The model in Theorem~\ref{main} can be chosen with a closed
+copy $Y$ of $2^{\NN}\times 2^{\NN}$ in its Cantor space.
+On $Y$ the initial names $c_i$ for $\neg\neg p_i$ are given
+by the corresponding bits of the first coordinate. Let
+$I$ be a finite set of letter indices, $A$ an ordinary
+formula on $I$ and $H$ any nonempty compact subset of $Y$.
+Let $S\subseteq 2^I$ be exactly the first-coordinate masks
+represented in $H$ on $I$ and $G_S$ their regular guard.
+Then
+\begin{align*}
+  H\in\widehat{a^-(A)}
+     &\quad\Longleftrightarrow\quad (G_S\to A)\in L,\\
+  H\in\widehat{a^+(A)}
+     &\quad\Longleftrightarrow\quad (G_S\to A)\in\ML .
+\end{align*}
+\end{theorem}
+\begin{proof}
+In the compactness construction start also with countably
+many extra independent Boolean constants $e_i$. Interpret
+them initially using a reserve of raw bits $z_i$ disjoint
+from the $p_i$. For every ground Boolean term $U$ define
+$r(U)$ by sending $c_i$ to the bit $p_i$, $e_i$ to the
+bit $z_i$, and every special choice from (c)--(e) to zero.
+Require that equal terms have equal images in the free Boolean
+algebra on the two sequences. For each ordinary $A$ require
+\[
+ A\in P(U) \ \Longrightarrow\ (G_{r(U)}\to A)\in L,
+ \qquad
+ A\in Q(U) \ \Longrightarrow\ (G_{r(U)}\to A)\in\ML.
+\]
+These are ground conditions since the right sides have fixed
+truth values. They preserve finite satisfiability. Indeed,
+in the construction of a finite part, each special choice
+has a left inverse sending its new region to zero. For (e)
+set the independent bit false. For an unused conditional
+choice take the region zero. Composing the inverses returns
+the original inputs and acts on regions by $r$. For each
+negative right side concerning $L$ keep the omission of the
+fixed original test $G_{r(U)}\to A$ in the changing logic
+from the start, in addition to the commitments of Section~4.
+Membership in the final record would contradict this omission
+by the composed inverse. The upper argument uses the fixed
+logic $\ML$.
+
+Thus $r$ is a Boolean retraction onto the algebra generated
+by $c_i,e_i$ after identification with the free Boolean algebra.
+For each pair of bit streams, evaluation after $r$ gives an
+ultrafilter. These form the required embedded compact space
+$Y$. If a right side in the statement holds, the clopen
+specified by the masks $S$ using the $c_i$ contains $H$ and
+forces $A$ in the corresponding reading, by (a),(b).
+Conversely let $U$ contain $H$ and force $A$. Apply the
+new condition for $r(U)$. For each mask in $S$ choose one
+point of $H$ with that mask. Every bit outside $I$ occurring
+in $r(U)$, including any $z_i$, can be replaced by the
+regular guard of those masks whose chosen point has that bit
+true. The substitution fixes $A$. Its image of $G_{r(U)}$
+is implied by $G_S$ in $\IPC$ by Boolean comparison. This
+gives the required membership.
+\end{proof}
+
+\begin{corollary}
+For an ordinary $F\in\ML\setminus L$ on $n$ letters there
+are $1\le k\le 2^n$ pairwise disjoint closed Cantor sets
+$Y_1,\ldots,Y_k$ such that \emph{every} transversal
+$\{y_1,\ldots,y_k\}$ with $y_i\in Y_i$ is a minimal member
+of $\XX\setminus\widehat{a^-(F)}$.
+\end{corollary}
+\begin{proof}
+Take an inclusion-minimal nonempty set of masks $S$ with
+$G_S\to F\notin L$. All masks together work initially.
+Use the corresponding cylinders of $Y$. Theorem~\ref{points}
+applies to a transversal and each of its nonempty proper
+subsets.
+\end{proof}
+
+For a fixed finite set of letters, the generic boxes argument
+of \cite{cantor} puts a restriction on such transversals.
+A tuple of distinct points avoiding all boundaries of the
+open tests for letters on subtuples has disjoint clopen
+neighborhoods on whose union the valuation factors through
+the finite simplex of the boxes. Indeed positive tests
+persist on smaller boxes and a negative test off its boundary
+excludes every team meeting precisely the indicated boxes.
+Thus exceptional transversals lie on the union of these
+boundaries. That is compatible with a product of closed
+Cantor sets contained in a nowhere dense set. Nor has the
+construction provided finite detection at \emph{arbitrary}
+clopens using bounds independent of the lower substitutions.
+The issue of whether the exceptional transversals can exist
+with all the simultaneous requirements above remains open.
+
+\begin{thebibliography}{9}
+\small\raggedright\setlength{\itemsep}{2pt}
+\bibitem{game} Supplied research note
+\emph{Simultaneous substitution requirements and a finite test
+for agreement with Medvedev logic},
+\texttt{ml-implication-game.tex}.
+\bibitem{first} Companion research draft,
+\emph{The first rounds of elimination below Medvedev logic},
+27 December 2026, \texttt{first-rounds.tex}.
+\bibitem{split} Supplied research note
+\emph{Realizing substitution theories on the clopens of
+Cantor space}, \texttt{ml-split-clopen.tex}.
+\bibitem{cantor} Supplied research note
+\texttt{ml-cantor-maps.tex}, sections on finite detection
+and generic tuples.
+\end{thebibliography}
+\end{document}

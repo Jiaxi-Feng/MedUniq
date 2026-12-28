@@ -1,0 +1,130 @@
+% !TeX root = ../main.tex
+Our first theorem shows that the inclusion in $\Med$ given by Prucnal's theorem can be strict.
+
+\begin{theorem}[Main theorem]\label{thm:main}
+    There is a structurally complete intermediate logic $H_*$ with the disjunction property such that
+    $$\IPC\subsetneq H_*\subsetneq\Med\subsetneq\CPC.$$
+\end{theorem}
+
+We shall obtain $H_*$ by extending a logic with DP.
+To see which additional axiom will be useful, suppose that $P\to R$ and $Q\to S$ both fail at a point.
+Choose a successor forcing $P$ and omitting $R$, and a successor forcing $Q$ and omitting $S$.
+A common predecessor of these two witnesses must omit $R\vee S$.
+We seek such a predecessor above the original point, with one more property.
+Wherever $P$ becomes impossible, $Q$ should hold, and wherever $Q$ becomes impossible, $P$ should hold.
+The two requirements are expressed by $\neg P\to Q$ and $\neg Q\to P$.
+
+The \textit{strong union axiom} studied by Chen \parencite{Chen} expresses the resulting implication
+\begin{equation}\label{eq:su}
+    \bigl(((\neg P\to Q)\wedge(\neg Q\to P))\to(R\vee S)\bigr)
+    \to\bigl((P\to R)\vee(Q\to S)\bigr).
+\end{equation}
+Indeed, a common predecessor as above, lying above the original point, witnesses failure of the antecedent whenever the consequent fails.
+Let $\D$ be the class of intermediate logics with DP containing all instances of \eqref{eq:su}.
+
+\begin{theorem}[Extension theorem]\label{thm:extension}
+    If $K\in\D$ and $K\subsetneq\Med$, there is a structurally complete logic $H(K)\in\D$ such that
+    $$K\subseteq H(K)\subsetneq\Med.$$
+\end{theorem}
+
+If $K$ is already structurally complete, we may take $H(K)=K$.
+
+\subsection{Admissible Rules and Extensions}
+
+We describe one step of the construction.
+For an intermediate logic $K$ put
+$$\Adm(K):=\{P\to Q\mid\forall\sigma\,(\sigma P\in K\Rightarrow\sigma Q\in K)\}.$$
+We test admissibility in $K$ and then take $K^+$ to be the least intermediate logic containing $\Adm(K)$.
+
+To see that $K^+$ exists, it suffices to show that $\CPC$ contains $\Adm(K)$.
+If a classical valuation refutes $P\to Q$, replace each true letter by $\top$ and each false letter by $\bot$.
+By induction on formulas, the resulting $\sigma P$ is intuitionistically equivalent to $\top$ and $\sigma Q$ to $\bot$.
+Hence, $\sigma P\in K$ and $\sigma Q\notin K$.
+This excludes $P\to Q$ from $\Adm(K)$.
+We can therefore take the intersection of all intermediate logics containing $\Adm(K)$.
+
+For $P\in K$ every substitution sends $P$ into $K$, so $\top\to P\in\Adm(K)$.
+By modus ponens, $K\subseteq K^+$.
+Now \eqref{eq:sc} says exactly that $K$ is structurally complete iff $K=K^+$.
+
+Three assertions suffice for both theorems.
+\begin{enumerate}[label=(\Roman*),leftmargin=2.3em]
+    \item
+    There are $K_0\in\D$ and $B_*\in\Med\setminus K_0$.
+    \item
+    For each $K\in\D$ we have $K\subseteq\Med$ and $K^+\in\D$.
+    \item
+    For each $B\in\Med$ there is a formula $F_B\in\Med$ with $B$ as a conjunct such that, for every $K\in\D$,
+    \begin{equation}\label{eq:omit}
+        F_B\in K^+\ \Longrightarrow\ F_B\in K.
+    \end{equation}
+\end{enumerate}
+The order of the quantifiers in (III) is important.
+Once we have chosen $B$, the same $F_B$ works for all the logics that occur in the construction.
+
+\begin{proof}[Proof of Theorems~\ref{thm:main} and~\ref{thm:extension} assuming \textup{(I)--(III)}]
+    We prove the extension theorem first.
+    Given $K\in\D$ strictly below $\Med$, choose $B\in\Med\setminus K$.
+    Since $B$ is a conjunct of $F_B$, we have $F_B\notin K$.
+
+    Starting with $L_0:=K$, define $L_\alpha$ for the countable ordinals by transfinite recursion.
+    \begin{itemize}
+        \item
+        At a successor stage put $L_{\alpha+1}:=L_\alpha^+$.
+        \item
+        At a nonzero limit stage put $L_\lambda:=\bigcup_{\alpha<\lambda}L_\alpha$.
+    \end{itemize}
+    We show by induction that the sequence is increasing and that each stage belongs to $\D$ and omits $F_B$.
+    At a successor stage we have $L_\alpha\subseteq L_\alpha^+$ by construction and $L_\alpha^+\in\D$ by (II).
+    If $F_B$ belonged to $L_\alpha^+$, then \eqref{eq:omit} would put it in $L_\alpha$.
+
+    At a limit stage, the two premises of any application of modus ponens in the union already belong to a common earlier stage.
+    A disjunction in the union belongs to some stage, where one of its disjuncts belongs as well.
+    Closure under substitution, the strong union axiom and the omission of $F_B$ pass directly to the union.
+    The bounds $\IPC$ and $\CPC$ are preserved throughout.
+
+    Some countable ordinal $\alpha$ satisfies $L_{\alpha+1}=L_\alpha$.
+    Otherwise, fix an enumeration of $\Lang$ and take the first formula of $L_{\alpha+1}\setminus L_\alpha$ for each countable $\alpha$.
+    The sequence is increasing, so these formulas would be pairwise distinct.
+    This contradicts the countability of $\Lang$.
+
+    Take $H(K):=L_\alpha$ for the least such $\alpha$.
+    Equality with its successor gives structural completeness.
+    By (II), $H(K)\subseteq\Med$, and $F_B$ witnesses strict inclusion.
+
+    Now apply the extension theorem to $K_0$ from (I) and put $H_*:=H(K_0)$.
+    To separate $H_*$ from $\IPC$, take $P=Q=\neg p$ in \eqref{eq:su}.
+    For a negation $G$, the formula $\neg G\to G$ implies $\neg\neg G$ and hence $G$ by triple negation.
+    Conversely, $G$ implies $\neg G\to G$.
+    Thus, the indicated instance of \eqref{eq:su} gives the \textit{Kreisel--Putnam axiom}
+    \begin{equation}\label{eq:kp}
+        (\neg p\to(R\vee S))\to((\neg p\to R)\vee(\neg p\to S)).
+    \end{equation}
+
+    Take a frame consisting of a root and three incomparable maximal successors.
+    Choose distinct letters $p,R,S$ and make each true at a different one of the three successors and nowhere else.
+    Exactly the two points forcing $R$ or $S$ force $\neg p$.
+    The root therefore forces $\neg p\to(R\vee S)$, but each disjunct of the consequent fails there.
+    By soundness, \eqref{eq:kp} is outside $\IPC$.
+    Finally, $p\vee\neg p\in\CPC\setminus\Med$ by Example~\ref{ex:two}.
+\end{proof}
+
+\subsection{A Single Omitted Formula}
+
+The distinction between one step and a limit stage explains the form of (III).
+Suppose we have a translation $\Tr$ sending each formula $A$ to a formula $\Tr(A)$ such that for every $K\in\D$,
+\begin{equation}\label{eq:reflection}
+    \Tr(A)\in K^+\ \Longrightarrow\ A\in K.
+\end{equation}
+Starting with $B\notin L_0$, we can infer $\Tr(B)\notin L_1$, then $\Tr(\Tr(B))\notin L_2$, and so on.
+This calculation leaves open the possibility that $B$ enters $L_1$, that $\Tr(B)$ enters $L_2$, and that each subsequent formula enters one stage later.
+In that case the union at $\omega$ would contain them all.
+
+We shall construct $\Tr$ in Section~\ref{sec:reflection}.
+To use it at every stage, we look for a formula $F_B$ such that any logic in $\D$ containing $F_B$ also contains $\Tr(F_B)$.
+Applying this requirement to $K^+$ and then using \eqref{eq:reflection} gives
+$$F_B\in K^+\ \Longrightarrow\ \Tr(F_B)\in K^+\ \Longrightarrow\ F_B\in K.$$
+We must also ensure that $F_B$ belongs to $\Med$.
+From a simplex refuting $F_B$ we shall obtain a smaller one refuting $\Tr(F_B)$.
+A second construction will give a still smaller simplex refuting $F_B$.
+A refutation with the fewest vertices would then be impossible.

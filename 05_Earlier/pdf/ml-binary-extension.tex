@@ -1,0 +1,598 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hmargin=1.02in,vmargin=.94in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\KP}{\mathsf{KP}}
+\newcommand{\SU}{\mathsf{SU}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\blank}{\circ}
+\newcommand{\mtest}{\mathcal Z}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\tail}{\mathcal T}
+\newcommand{\br}[2]{[#1]#2}
+\newcommand{\Fml}{\mathop{\rm Form}}
+\title{Detecting proper extensions by admissible rules\\with a fixed two-letter conclusion}
+\author{Research note}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. Every proper intermediate extension $J$ of $H$
+that agrees with it on two letters is structurally incomplete.
+More precisely, each $A\in J\setminus H$ gives a rule on two
+letters admissible in $J$ whose implication fails in $H$ with
+just the terminal assignments $10,11$. The conclusion is independent
+of $A,H,J$. This applies without disjunction in $J$.
+The same formulas give a continuous surjection from the maximal
+omissions of the fixed conclusion in the two-generator prime-filter
+space of $H$ onto its entire countably generated prime-filter space.
+On the relevant part of every cone the decoding map is bounded.
+\end{abstract}
+
+\section{The statement}
+
+An intermediate logic is closed under substitution and modus ponens.
+A rule $P/Z$ is admissible in a logic if each substitution making
+$P$ a theorem also makes $Z$ a theorem. It is derivable if $P\to Z$
+is a theorem. Structural completeness says that admissibility
+implies derivability for all finite rules. The disjunction property
+says that a theorem $A\lor B$ has a theorem as a disjunct.
+We write $\ML$ for Medvedev logic, the logic of the nonempty
+subsets of a nonempty finite set, ordered towards smaller subsets,
+over all such finite sets. We call each such frame a simplex.
+
+Fix two letters $p,q$. Put
+\[
+  I=\neg q,\qquad C=\neg\neg q,\qquad [D]B=D\to B,\qquad f=p\land q .
+\]
+Use the following three formulas without any dependence on the
+input or the logic:
+\begin{align}
+ d&=(p\to f)\lor\big(((p\lor q)\to f)\to f\big),\notag\\
+ E&= I\lor C\lor [C]d,\qquad Z=E\lor [I]p .                 \tag{1}
+\end{align}
+For a formula $A$ on the alphabet $r_1,r_2,\ldots$ write
+$A_E(\mathbf R)$ for the translation replacing $\bot$ by $E$
+and $r_i$ by $E\lor R_i$, preserving the binary connectives.
+In any model this gives truth at every point forcing $E$ and
+ordinary evaluation of $A$ on the induced order omitting $E$,
+with $r_i$ read as $R_i$ there. This follows by induction, since
+an implication cannot have a counterexample at a point forcing $E$.
+
+\begin{theorem}\label{main}
+There is a computable sequence of formulas $R_i(p,q)$ with the
+following properties. Write
+\[
+       \widehat A=A_E(\mathbf R),\qquad
+       P_A=\widehat A\to Z,\qquad B_A=P_A\to Z .
+\]
+\begin{enumerate}
+\item If an intermediate logic $J$ contains Kreisel--Putnam
+and strong union, then for every $A\in J$ the rule $P_A/Z$
+is admissible in $J$.
+\item For every structurally complete intermediate logic $H$
+with disjunction,
+\[
+         A\in H \quad\Longleftrightarrow\quad
+         P_A/Z\text{ is admissible in }H
+          \quad\Longleftrightarrow\quad B_A\in H .              \tag{2}
+\]
+When $A\notin H$, there is a counterexample to $B_A$
+in the free two-letter model of $H$ with terminal assignments
+exactly $10,11$ in the order $p,q$.
+\end{enumerate}
+\end{theorem}
+
+The forward argument works for \emph{arbitrary} binary $R_i$.
+It fixes one of two factors at a maximal omission of $d$.
+For the reverse argument we construct the second factor so that
+$d$ fails precisely at its root. Its strict successors let one
+letter record arbitrarily many different inputs from the first
+factor. The construction uses the same formula for each $r_i$
+regardless of which other variables occur.
+
+\begin{corollary}\label{proper}
+Suppose $H$ satisfies part 2 and $J\supsetneq H$ is an
+intermediate logic. For each $A\in J\setminus H$ either
+$B_A\in J\setminus H$ or $P_A/Z$ is admissible and underivable
+in $J$. In particular the latter holds for every such $A$ if
+$H$ and $J$ agree on the two-letter formulas.
+It suffices that they agree on the formulas
+$\neg\neg p\to B_A$ for these $A$.
+\end{corollary}
+\begin{proof}
+We use $\KP\subseteq H\subseteq\ML$ \cite{woj} and the
+strong union law in $H$, recalled below. Thus part 1 applies
+to $J$. Part 2 excludes $B_A$ from $H$, even under the guard
+$\neg\neg p$, since both terminal assignments make $p$ true.
+If $B_A\in J$ then $\neg\neg p\to B_A\in J$ as well.
+\end{proof}
+
+\section{The admissibility argument}
+
+We give the free-model details, since assuming a least point for
+the free model of $J$ would impose an extra hypothesis on the
+extension. Write $X_J$ for the prime-filter model of the free
+$J$-algebra on a countable alphabet. Points are prime theories
+ordered by inclusion. The topology is generated by membership
+and omission of individual formulas. It is compact with closed
+order. Clopen upsets are exactly the formula values, by prime
+filter separation and compactness. On a closed cone any relatively
+clopen upset is the restriction of one of these values, by the
+same separation argument. Hence every theorem of $J$ holds
+on every cone for these valuations, by substitution. The
+downward closure of a clopen set is clopen. Indeed for a basic set
+$[A]\setminus[B]$ its downward closure is the omission set of
+$A\to B$. We use $[A]$ alone here for the truth set of $A$.
+
+The two laws needed are
+\[
+\begin{aligned}
+\KP&:\quad (\neg a\to(b\lor c))\to
+                 ((\neg a\to b)\lor(\neg a\to c)),\\
+\SU&:\quad
+ (((\neg a\to b)\land(\neg b\to a))\to(u\lor v))
+                \to((a\to u)\lor(b\to v)).
+\end{aligned}
+\]
+For clarity, strong union follows for $H$ by structural
+completeness and disjunction \cite[Section 12]{review}.
+If both implications in the conclusion are unproved at an
+instance, take substitutions making $a,b$ theorems respectively
+while leaving $u,v$ unproved respectively. Paste the two
+substitutions on complementary fresh tags $\neg t,\neg\neg t$,
+using the join of the two tagged images for each letter.
+Where the new $a$ is impossible only the second tag can occur
+at terminals, so the second tag holds and $b$ holds. The other
+case is symmetric. Thus a theorem premise gives the pasted
+$u\lor v$ as a theorem. Disjunction and specialization of $t$
+contradict the choice of the two substitutions. This proves
+admissibility of the rule, hence its derivability in $H$.
+
+For any complementary guards $D=\neg T$, $D'=\neg\neg T$ and
+a point $x$ with both kinds of terminals, there are least
+extensions $x[D]$, $x[D']$ forcing the respective guards.
+Adjoin each guard to the prime filter and use $\KP$ for
+primality. Brackets evaluate at these extensions when present,
+and give truth in the absence of the relevant terminals.
+
+\begin{lemma}\label{split}
+The map taking a point above $x$ to its available least
+restrictions is a continuous bounded surjection
+\[
+       \up x\longrightarrow
+            (\up x[D])\star(\up x[D']) .
+\]
+The product retains one or both entries, with independent
+advances and deletions provided some entry remains.
+A bounded map takes each upper cone onto the upper cone of
+its image.
+\end{lemma}
+\begin{proof}
+At a mixed point $w$ prescribe advances $y,z$ of its two
+restrictions. Adjoin to $w$ all $D\to a$ for $a\in y$
+and all $D'\to b$ for $b\in z$, and exclude the ideal generated
+by the complements of $y,z$. A conflict would give
+\[
+    ((D\to a)\land(D'\to b))\to(u\lor v)\in w
+             \quad(a\in y,\ b\in z,\ u\notin y,\ v\notin z).
+\]
+Apply $\SU$ with antecedent letters replaced by $D\land a$
+and $D'\land b$. Its inner conjunction entails the conjunction
+on the left of this display. Primality now gives a contradiction
+at $y$ or $z$. Prime filter separation gives a point above $w$
+contained in $y\cap z$ with precisely the prescribed least
+restrictions. Pure lifts are obtained directly by passing to
+one of the two prescribed pure points. The formulas for
+presence and the bracket tests give continuity on each of
+the three clopen pieces. This also proves the assertion from
+the root $x$ of the cone.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}, part 1]
+Let $\sigma P_A\in J$ and suppose that $x\nf\sigma Z$ in $X_J$.
+Use the guards $\sigma I,\sigma C$ and write $a,b$ for the two
+least restrictions. Then $a\nf\sigma p$ and $b\nf\sigma d$.
+Choose a maximal $v\ge b$ still omitting $\sigma d$, using
+compactness and the closed order. In
+\[
+                     (\up a)\star(\up v)
+\]
+use the original raw letters on pure parts and give them value
+false on mixed pairs. This is a cone in the product of
+Lemma~\ref{split}. On the larger product the specified valuation
+pulls back to the formula
+$(\sigma I\land s)\lor(\sigma C\land s)$ for each raw letter $s$.
+Consequently the new model satisfies $\sigma P_A$ everywhere.
+
+The two pure factors still have their original theories.
+The substituted guards are read from the terminal assignments,
+so the root $(a,v)$ omits $\sigma Z$. The induced order omitting
+$\sigma E$ above it consists exactly of
+\[
+                          (y,v),\qquad y\ge a .
+\]
+A pure point forces one guard, and at a mixed pair the bracket
+$[\sigma C]\sigma d$ tests the second entry.
+Every strict advance of $v$ therefore forces $\sigma E$.
+
+On this copy of $\up a$, the readings $\sigma R_i$ are relatively
+clopen upsets. To check clopenness, each formula value in a
+two-factor product is clopen on the three pieces. At implication
+take the complement of the downward closure of the violations.
+A clopen set on pairs is a finite union of clopen rectangles,
+and downward closure acts on their sides separately. On pure
+pieces use the corresponding one-factor calculation, including
+the pairs with an arbitrary other entry below a pure violation.
+Taking the slice at $v$ gives the assertion. These upsets on
+$\up a$ thus come from formulas of the raw alphabet. Since
+$A\in J$, this cone satisfies $A$ in those readings. Hence
+$(a,v)\Vdash\sigma\widehat A$, contradicting $\sigma P_A$
+and the omission of $\sigma Z$.
+\end{proof}
+
+\section{A finite auxiliary frame for any number of inputs}
+
+The next construction supplies a sequence of tests, each of
+which identifies a separate point. A test $(U,V)$ selects a
+point if $U$ holds and $V$ fails there. This use of failure
+does not mean forcing $\neg V$. Within a formula, $U\to V$
+says that no selected point is accessible.
+
+\begin{lemma}\label{marks}
+There are computable tests $(U_i,V_i)$ on $p,q$ such that,
+for every $N\ge1$, there is a finite rooted frame $Y_N$
+with a greatest point, valued in $p,q$, satisfying the
+following conditions.
+\begin{enumerate}
+\item Both letters hold at the greatest point. The only
+omission of $d$ is the root $b$.
+\item For $1\le i\le N$ the test selects just one point
+$m_i$. The points $m_i$ are pairwise incomparable.
+\item Each $m_i$ has a successor $s_i$ forcing $p$ which
+is inaccessible from all other $m_j$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We first describe a finite frame without its eventual greatest
+point, using ordinary bottom. The basic terminal points $a,b'$
+have just $p$ and just $q$ respectively. Add points $a',b''$
+of empty valuation with sole strict successors $a,b'$
+respectively. Form four incomparable points indexed by
+$S\subseteq\{1,2\}$ at level zero. The point indexed by $S$
+sees both terminal points and also $a'$ if $1\in S$ and
+$b''$ if $2\in S$, with no other strict successors.
+Its valuation is empty.
+
+At each level from $1$ through $N$, use four continuing points
+and one distinguished point $m_i$ at level $i$. Each of the
+five has as immediate successors a different pair of the
+previous four continuing points, with all four points at level
+zero regarded as continuing. For definiteness order the four
+points at level zero by their masks and use the first five
+pairs in lexicographic order at every step, reserving the fifth
+pair for $m_i$. None of the $m_i$ is used to form the next
+level. Give each $m_i$ also its own terminal successor $s_i$
+with just $p$ true. All new nonterminal points have empty
+valuation. The extra terminal has the same theory as $a$.
+
+Add a terminal $\blank$ with neither letter true, and a root
+$b$ with neither letter true below the whole frame. Every
+point except $b,\blank$ forces $D=\neg\neg(p\lor q)$.
+The formula
+\[
+                       \neg p\lor D
+\]
+fails precisely at $b$. To finish the frame add a greatest
+point with both letters true. All formulas in this paragraph
+and the tests below on the old frame are read with bottom
+$f=p\land q$ and inputs $f\lor p,f\lor q$. These inputs
+are equivalent to $p,q$, and the old order is exactly that
+omitting $f$. The displayed formula becomes $d$ up to
+intuitionistic equivalence.
+
+Here are explicit tests on the old order. Put
+\[
+  M=\neg p\lor\neg q,\qquad
+  L_1=\neg q\to p,\qquad L_2=\neg p\to q .
+\]
+For each $S$ use the test
+\[
+ \left(
+ D\land\bigwedge_{j\notin S}L_j
+  \land\left(\left(\bigvee_{j\in S}L_j\right)\to M\right),
+ \quad M\right),                                                 \tag{3}
+\]
+with indices in $\{1,2\}$. At a selected point and all successors
+still omitting $M$, the exact set of omitted $L_j$ is $S$.
+At level zero this is precisely the index of the point.
+All higher levels see at least two different level-zero
+indices. They cannot be selected. The root and the blank
+terminal fail $D$, and the other lower-level points outside
+the four indices force $M$.
+
+Given the tests $(U'_j,V'_j)$ for the previous four continuing
+points, write $B_j=U'_j\to V'_j$. For each new pair $T$
+use
+\[
+         \left(D\land\bigwedge_{j\notin T}B_j,\quad
+                              \bigvee_{j\in T}B_j\right).         \tag{4}
+\]
+This tests that the exact set of accessible points among
+the previous four is $T$. A point at an earlier level
+sees at most one of the four, and one at any later level sees
+at least three, since two distinct pairs have union of size
+at least three. Thus each test selects exactly its designated
+point. Apply the relative-bottom convention above to the
+tests for $m_i$ to obtain $(U_i,V_i)$. At the greatest point
+both entries are true. The definitions through level $i$ do
+not involve $N$.
+\end{proof}
+
+The frame $Y_N$ validates $\ML$. We recall the short proof for
+any finite frame with a least and a distinct greatest point
+\cite[Section 4]{review}. Take one vertex per interior point
+and two additional vertices. A team has as label the greatest
+element of its set of omitted vertices if this set is a
+nonempty chain of interior points. Give the full team the
+least label. In all remaining cases use the greatest label.
+This map is increasing towards subteams. At an interior label
+or the least label one can obtain any prescribed greater
+interior label by omitting it as one more vertex. Dropping
+one additional vertex gives the greatest label. This proves
+boundedness and surjectivity.
+
+\section{Reading a whole valuation}
+
+Define the following fixed sequence using Lemma~\ref{marks}:
+\begin{align}
+  T_i&=[C]U_i\to\big([C]V_i\lor([C]p\to p)\big),\notag\\
+  R_i&=[I]p\to T_i .                                            \tag{5}
+\end{align}
+All brackets in (5) have the single formula immediately
+following them as scope.
+
+Let $X$ be a rooted cone of a free $H$-model and
+$A_i$ clopen upset values on $X$, $1\le i\le N$.
+Add a new isolated least point $o$ below $X$ to obtain $X'$.
+Write $\pi:X'\to X$ for the bounded map sending $o$ to the
+old root and fixing $X$. Put $h=X\subseteq X'$ and let $a_i$
+be $A_i$ on $X$ and false at $o$.
+
+We use the prefix lemma \cite[Section 22]{review} and the
+product lemma \cite[Lemma 3]{context}. For reference, the
+prefix construction preserves validity of $H$ for clopen
+valuations. For any finite test its old root diagram can be
+realized by a substitution at the free root, by structural
+completeness applied to the conjunction of recorded truths
+and the disjunction of omissions. Adding the new point with
+the same prescribed atomic values reproduces the test.
+For the free root itself one can adjoin a coatom to the
+countably generated free algebra. With a fresh $c$, take a
+filter maximal subject to omitting $c$ and containing $b\to c$
+for every old proper $b$. Finite consistency follows by
+specializing $c$ to the finite join of these $b$'s and using
+disjunction. In the quotient all old proper elements remain
+proper and the old algebra embeds by testing implications.
+Each proper element lies below $c$ by maximality, and
+$c\to b=b$ for old proper $b$. No old proper element is
+greatest, by adding a fresh disjunct. This gives the required
+coatom extension, which is the algebra of the prefixed model.
+
+Products of two such cones validate $H$ for persistent valuations
+clopen on each retained piece. Indeed their clopen algebras
+are countably generated $H$-algebras. By taking quotients
+of free algebras, both spaces embed as closed cones in free
+models. To combine the free spaces use a fresh Boolean tag
+in one larger free model and apply Lemma~\ref{split} at
+its root. On each pure side forget the tag and the unused
+letters. These projections are bounded onto the respective
+free spaces by prime filter separation, since fixing the tag
+to the indicated constant preserves the old algebra.
+Products of bounded surjections are bounded and onto by
+independent lifting. Pass to the cone over the chosen pair
+of embedded roots. The inverse images of the specified
+upsets are clopen upsets, hence formula values. This proves
+the product assertion also when one factor is $Y_N$.
+
+On $X'\star Y_N$ give $p,q$ the following values:
+\[
+\begin{array}{c|cc}
+             &p&q\\ \hline
+ x\text{ alone}&h(x)&0\\
+ y\text{ alone}&p_Y(y)&q_Y(y)\\
+ (x,y)&h(x)\land p_Y(y)\land
+                     \displaystyle\bigwedge_{\{i:\,y\le s_i\}}a_i(x)&0 .
+\end{array}                                                       \tag{6}
+\]
+Use the empty meet as truth. The set of required indices can
+only shrink when $y$ advances. Each mixed truth persists to
+both pure parts. This is an allowed valuation. Its terminals
+have exactly the two indicated assignments, and $I,C$ hold
+precisely on the respective pure parts.
+
+\begin{lemma}\label{read}
+The order omitting $E$ in (6) consists of $(x,b)$ for $x\in X'$.
+Only $(o,b)$ omits $Z$. For every $i\le N$ and $x\in X'$,
+\[
+                 (x,b)\Vdash R_i
+                        \quad\Longleftrightarrow\quad
+                             \pi(x)\in A_i .
+\]
+\end{lemma}
+\begin{proof}
+The first assertions follow from (1) and the unique omission
+of $d$ at $b$. At a mixed point, $[C]U_i$ holds and $[C]V_i$
+fails at once exactly when $y=m_i$. Pure points cause no
+violation of $T_i$. On the first side $[C]V_i$ holds by
+absence, and on the second $[C]p\to p$ holds.
+
+At $(x,m_i)$ the formula $[C]p\to p$ holds exactly when
+$a_i(x)$ holds. If $a_i(x)$ holds then $h(x)$ holds, and
+no $s_j$ for $j\ne i$ is accessible from $m_i$. Thus every
+mixed successor with $p_Y$ true has $p$ true, and the pure
+successors also satisfy the implication. If $a_i(x)$ fails,
+$(x,s_i)$ witnesses the failure. It follows by persistence
+of $a_i$ that $T_i$ reads $a_i(x)$ at $(x,b)$, and also
+at every $(x,y)$ with $y\le m_i$.
+
+For the last implication in (5), pure successors force $T_i$,
+and at $(x',y)$ with $x'\ge x$, the antecedent $[I]p$ holds
+exactly when $x'\in X$. Testing $T_i$ at $(x',b)$ suffices
+by persistence. Thus $R_i$ asks for $A_i$ at every old point
+above $x$, equivalently at $\pi(x)$.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+If $A\in H$, part 1 and structural completeness give
+$B_A\in H$. Conversely suppose $A\notin H$. Take its failure
+at the free root, using in (6) the canonical values of its
+letters and $N$ large enough for their indices. By
+Lemma~\ref{read} and boundedness of $\pi$, $\widehat A$
+fails at $(o,b)$. Only this point omits $Z$. Thus $P_A$
+holds there and $B_A$ fails. The product validates $H$,
+so its root theory in $p,q$ is a point of the free two-letter
+model. Its terminal assignments are the given two, since
+absence of each assignment is tested by negating its
+conjunction of literals. Derivability implies admissibility
+and structural completeness supplies the converse, proving (2).
+\end{proof}
+
+\section{All countable theories from the same binary conclusion}
+
+Write $X_H(P)$ for the free prime-filter space on the alphabet
+$P$, and put $X_2=X_H(\{p,q\})$, $X_\omega=X_H(\{r_i:i\ge1\})$.
+Consider the closed set
+\[
+ \mtest=\{z\in X_2:z\Vdash\neg\neg p,\quad
+                      z\text{ is maximal among omissions of }Z\}.
+\]
+Indeed maximality at an omission of $Z$ says that for every binary
+formula $B$, either $B$ or $B\to Z$ belongs to the theory.
+This is an intersection of clopen conditions.
+
+\begin{theorem}\label{onto}
+The map
+\[
+                   \delta(z)=\{A:z\Vdash\widehat A\}
+\]
+is a continuous surjection from $\mtest$ onto $X_\omega$.
+For every $z\in\mtest$ the same prescription gives a
+continuous bounded surjection
+\[
+        \{y\ge z:y\nf E\}\ \longrightarrow\ \up\delta(z).
+                                                               \tag{7}
+\]
+\end{theorem}
+
+\begin{proof}
+If $A\in H$ then $B_A\in H$ by (2). At a maximal omission of
+$Z$ this forces $\widehat A$, since otherwise $P_A$ would hold.
+Hence $\delta(z)$ contains $H$. The relative semantics show
+that this is a prime theory, since $z\nf E$. All points
+of the domain in (7) have the same property by persistence.
+Preimages of membership tests are the corresponding translated
+tests, so the maps are continuous.
+
+For boundedness take $y$ in the domain of (7) and a prime
+theory $t\supseteq\delta(y)$. Any finite list of required
+members and omissions of $t$ is realized above $y$ within
+the domain. Otherwise the implication from the conjunction
+of members to the disjunction of omissions would belong to
+$\delta(y)$, hence to $t$, an impossibility. Compactness of
+the closed part of the domain above $y$ realizes the entire
+theory. This proves (7).
+
+Finally take any $t\in X_\omega$ and any finite list of
+formulas. Use $X=\up t$ with its canonical valuation in (6),
+and take the indices through the largest one used on the list.
+The binary theory $z$ of $(o,b)$ contains $\neg\neg p$,
+omits $Z$ and is maximal among its omissions. Indeed every
+binary formula absent at $(o,b)$ implies $Z$ there, since
+all strict successors force $Z$. Lemma~\ref{read} gives
+agreement of $\delta(z)$ with $t$ on the entire list.
+The image of $\mtest$ is compact, hence closed. This proves
+surjectivity.
+\end{proof}
+
+In particular a single $z$ gives the whole countably generated
+space as the image in (7), by taking $t$ to be the theorem
+filter of $H$. The order on the left of (7) is an induced
+suborder. Implication there is evaluated with the relative
+bottom $E$.
+
+\section{Consequences for decreasing sequences}
+
+Suppose $H\subsetneq\ML$ as well as the assumptions on $H$
+above. Let $J$ be any proper extension of $H$ agreeing on
+two letters. Corollary~\ref{proper} gives structural
+incompleteness witnessed on two letters, without any condition
+on how $J$ is generated. When $J\subseteq\ML$ the failed
+implications $B_A$ are Medvedev theorems, by (2) for $\ML$
+or directly by minimizing the $C$-part of a simplex.
+The premise $P_A$ itself need not be a Medvedev theorem.
+
+For example this applies to both of the following families.
+\begin{enumerate}
+\item Let $M_t$ be generated over $H$ by
+$\bigvee_{i=1}^t[D_i]A_i$, with $D_i$ pairwise disjoint
+regular guards and $A_i\in\ML$. For every $t\ge2$ this
+logic agrees with $H$ on two letters and properly extends it
+\cite[Lemma 1 and Corollary 2]{packing}.
+\item Start from any $H\subsetneq J_1\subseteq\ML$. Given $J_n$,
+generate $J_{n+1}$ over $H$ by all instances of Medvedev
+theorems in ordinary letters and regular parameters with
+ordinary inputs taken from $J_n$ and parameters arbitrary
+double negations. All stages properly extend $H$ and all
+$n\ge2$ agree with $H$ on two letters
+\cite[Theorem 1]{descent}.
+\end{enumerate}
+For either family any intermediate logic between $H$ and one
+of these later stages, with $H$ excluded, is structurally
+incomplete. More generally this holds below the largest
+extension agreeing with $H$ on two letters. It consists of
+all formulas all of whose two-letter instances are in $H$.
+This description gives a logic by substitution and modus
+ponens. Every extension with the stipulated agreement is
+contained in it.
+
+\paragraph{Scope.}
+The argument requires a theorem $A$ of the extension missing
+from $H$. For this same $A$, the rule $P_A/Z$ is
+\emph{inadmissible} in $H$ by (2). A prime theory obtained
+by compactness in Theorem~\ref{onto} need not be the inverse
+image of the theorem filter under a single substitution.
+These observations leave open whether a structurally complete
+intermediate logic with disjunction strictly below $\ML$ exists.
+
+\begin{thebibliography}{9}
+\raggedright\small
+\setlength{\itemsep}{1pt}
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman
+and its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{review}
+\emph{Finite frames and free algebras in Friedman's Problem 41},
+\texttt{friedman41-followup-review.tex}.
+\bibitem{context}
+\emph{Testing a substitution in an arbitrary context by
+two copies of each factor}, \texttt{ml-context.tex}.
+\bibitem{packing}
+\emph{Structural incompleteness at every finite stage of
+a descending sequence of logics}, \texttt{ml-packing-stages.tex}.
+\bibitem{descent}
+\emph{Decreasing intermediate logics with the same extensions
+having the disjunction property}, \texttt{ml-descent.tex}.
+\end{thebibliography}
+\end{document}

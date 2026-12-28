@@ -1,0 +1,341 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hmargin=1.05in,vmargin=.97in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\sig}{\sigma}
+\newcommand{\nr}{\neg_R}
+\newcommand{\ga}{\gamma}
+\newcommand{\om}{\Omega}
+\newcommand{\uu}{\mathcal U}
+\newcommand{\Thh}{\Theta}
+\title{One missing colour on a three-colour support\\and a composition test for Medvedev uniqueness}
+\author{Research note}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Use three visible terminal colours and one proposition.
+Whenever at most one colour is present, require the proposition
+to hold. If the proposition is replaced by a Medvedev theorem,
+does every Medvedev theorem in this observation language hold
+in a structurally complete intermediate logic with disjunction?
+We show that this requirement is equivalent to equality with
+Medvedev logic. Three colours suffice, even when the inner
+formula has only one unrestricted letter and three regular
+parameters. The proof uses a fourth, hidden colour to test a
+second variable by a single implication. We also obtain a
+disjunction of two membership conditions for the composite.
+\end{abstract}
+
+\section{The question}
+
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. Use $H\subseteq\ML$, where $\ML$ is
+validity on the simplices $M_V$ of nonempty subsets of
+finite nonempty sets, ordered towards smaller subsets.
+A regular guard $\ga_T$ for a set of colours $T$ is the double
+negation of the Boolean test for $T$ in a finite partition of
+the terminal assignments. Thus it says that only colours in
+$T$ occur. Put
+\[
+       [T]R=\ga_T\to R,\qquad
+       m_T=\bigvee_{i\in T}\ga_{\om\setminus\{i\}},
+       \qquad \om=\{a,b,c\}.
+\]
+The palette is understood from the formula. In a set subscript
+or bracket, a string of letters denotes the set of those colours.
+Use $B(p)$ for an observation in one letter $p$ and the visible
+guards for $\om$. Substitution for $p$ leaves the guards fixed.
+
+\begin{theorem}\label{main}
+The following are equivalent.
+\begin{enumerate}
+\item $H=\ML$.
+\item For every $B(p)\in\ML$ as above and $u\in\ML$,
+\[
+          \bigwedge_{i\in\om}[i]u\quad\to\quad B(u)
+                                                     \ \in H.
+\tag{1}
+\]
+\item $B(u)\in H$ for all such pairs with
+$[i]u\in\IPC$ for each $i\in\om$.
+\end{enumerate}
+In item 3 it suffices to use a common alphabet of one
+unrestricted letter and three regular parameters for the
+inner formula and the colour tests together. The observation
+itself still has access only to $p$ and the three visible
+colours.
+\end{theorem}
+
+At a full point the premise of (1) says that every failure
+of $u$ omits at most one of the three colours. If the point
+has smaller support the requirement only becomes stronger.
+This addresses the one-missing-colour issue in
+\cite[final paragraph]{common}. A later iteration construction
+\cite{tree} already has stages at which failures miss at most
+one colour from a larger palette. Here the issue is reduced
+to three visible colours. We use the unary conclusion and
+the test on proper faces of \cite[Sections 2 and 4]{tree}.
+No minimality of three is claimed.
+
+\section{The outer test}
+
+Given a formula $P(v,s)$ in two letters, put
+\[
+ \rho(v)=\neg\neg v\lor(\neg\neg v\to v),\qquad
+ R_P=P(v,s)\to\rho(v).
+\]
+Use the formulas
+\[
+\begin{aligned}
+ E&=\ga_{ab}\lor[ab]p,& V&=[bc]p,& U&=[ac]p,\\
+ M&=[ab]p\land[ac]p\land[bc]p,&
+ D&=M\to p,& F&=E\lor U .
+\end{aligned}
+\]
+For any formula $L(v,s)$ let $L_E(V,D)$ replace bottom by
+$E$ and the letters by $E\lor V,E\lor D$. It is true where
+$E$ holds and reads $L$ on the order omitting $E$.
+Set
+\[
+ \Thh_P(p)=
+ \big((F\leftrightarrow\rho_E(V))\land P_E(V,D)\big)\to F .
+\tag{2}
+\]
+
+\begin{lemma}\label{simplex}
+If $R_P\in\ML$, then $\Thh_P(p)\in\ML$.
+\end{lemma}
+\begin{proof}
+Suppose the premise holds and $F$ fails on a team.
+The $c$-part is nonempty and the $ab$-part omits $p$.
+Minimize the $b$-part, possibly making it empty, subject to
+preserving that omission on the $ab$-part, leaving all other
+vertices unchanged. The value of $U$ is unchanged. In the
+remaining order omitting $E$ the $b$-part is fixed. A further
+deletion there keeping the omission would still keep it
+after restoring all deleted $a$-vertices.
+
+On this order projection to nonempty $c$-teams is bounded:
+one may change just the $c$-part to any nonempty subteam.
+The reading $V$ depends only on that projection since it
+ignores $a$ and the $b$-part is fixed. Therefore the failure
+of $\rho_E(V)$, given by the equivalence in (2), persists on
+minimizing the $a$-part subject to the same omission. So $F$
+still fails. Both external parts are now fixed throughout
+the order omitting $E$. It is a simplex on the $c$-vertices,
+where $P(V,D)$ holds but $\rho(V)$ fails. This is impossible.
+\end{proof}
+
+\section{Reading a second letter on the full support}
+
+Refine $a$ into two hidden colours $a_1,a_2$. The visible
+$a$ is their union. Let $A$ be a formula in an independent
+alphabet and let $v,s$ be fresh letters. Define
+\[
+ K=[a_1]A,\qquad H_a=K\lor m_{a_2},\qquad H_b=[b]A .
+\]
+Here $m_{a_2}$ means absence of $a_2$ in the refined palette.
+Consider the conjunction
+\[
+\begin{aligned}
+ \uu_A(v,s)={}&(m_{ab}\lor H_a\lor H_b)\\
+ &{}\land(m_{bc}\lor H_b\lor[c]v)\\
+ &{}\land(m_{ac}\lor H_a\lor[c]\rho(v))\\
+ &{}\land(m_{abc}\lor K\lor[c]s).
+\end{aligned}
+\tag{3}
+\]
+Every one-colour restriction forces (3) in $\IPC$. If $A\in J$
+for an intermediate logic $J$, then (3) is in $J$.
+
+\begin{theorem}\label{composition}
+For every classically valid $A$ and every $P$, with independent
+alphabets as specified, for $J=H$ and $J=\ML$ separately,
+\[
+       \Thh_P(\uu_A(v,s))\in J
+          \quad\Longleftrightarrow\quad
+                 A\in J\ \text{or}\ R_P\in J .
+\tag{4}
+\]
+\end{theorem}
+
+\begin{proof}
+On simplices the coordinates are the nonempty parts of the
+four colours, with empty coordinates discarded. In the
+free prime-filter model of $H$ use least restrictions to
+the available colours. We recall from \cite[Sections 2--3]{depth}
+that projection to these pure cones is bounded for independent
+advances and deletion of coordinates. This follows from
+Kreisel--Putnam and strong union, splitting one group at a
+time. A bracket reads its argument at the least restriction
+if available, and is true otherwise. On the product the
+coordinates have exactly these readings. In particular (3)
+and the visible guards depend only on the projected coordinates,
+so this is true of all outer observations by boundedness.
+
+Now set $p=\uu_A(v,s)$. A point omitting $E$ retains all
+four coordinates. Its $a_1$ and $b$ coordinates both omit $A$.
+Conversely these requirements suffice. On this order $V$
+reads $v$ on the $c$-coordinate and $U$ reads $\rho(v)$
+there. We claim that $D$ reads $s$ there as well.
+When $s$ holds at the $c$-coordinate, the last conjunct of
+(3) holds throughout the cone. The other three follow from
+$M$ by their respective restrictions. When $s$ fails,
+keep $c$ and $a_1$ fixed, drop $a_2$ and advance $b$ to
+a terminal. Classical validity gives $A$ there. Thus
+$H_a,H_b$ are true and $K$ is still false. All three proper
+face tests in $M$ are true, but the last conjunct of (3)
+fails. This witnesses failure of $D$. The witness for this
+implication is allowed to leave the order omitting $E$.
+
+Projection of the order omitting $E$ to the pure $c$-cone
+is bounded. Hence $F\leftrightarrow\rho_E(V)$ holds there
+and (2) on that order reads precisely $R_P$ on the $c$-cone.
+Outside the order (2) always holds. Thus either theorem on
+the right of (4) suffices. In the free case the pure cone
+carries restrictions of formula values, so any failure of
+$R_P$ there refutes membership in $H$.
+
+Conversely take two copies of a rooted failure of $A$ for
+$a_1,b$, a singleton for $a_2$ and a rooted failure of
+$R_P$ for $c$. For $H$ use principal free cones, and for
+$\ML$ take simplices. Their product with deletion validates
+$J$ for the indicated valuations, by the finite product
+lemma in the free case. Use the specified values on each
+factor and empty inputs on combinations, assigning the
+terminal colours by the marker bits. The preceding calculation
+gives failure of (2) at the root. This proves (4).
+\end{proof}
+
+\section{Three regular parameters altogether}
+
+We give the details of the restricted alphabet claim. By
+\cite[Theorem 1]{side}, under $H\ne\ML$ choose
+\[
+ A(t,h)=(\neg\neg t\land(h\to t))\to L(t,h)
+                                       \quad\text{in }\ML\setminus H
+\tag{5}
+\]
+where $h$ is a regular parameter. There is a principal free
+cone $X$ with values $t,h$ satisfying the premise and omitting
+$L$ at its root. At each terminal $L$ holds by (5).
+
+For letters $v,s$ put $C=\neg\neg v$ and
+$e=C\lor\neg v$. Let $L^\circ$ have bottom $e$ and arguments
+$e\lor(C\to s),e\lor s$. Write $\Delta^\circ$ for the
+translation with the same arguments of
+$\Delta(t,h)=\neg\neg t\land(h\to t)\land(\neg\neg h\to h)$.
+Use
+\[
+             P(v,s)=\Delta^\circ\land(L^\circ\to\rho(v)).
+\tag{6}
+\]
+Then $R_P\in\ML$. Indeed at a failure of $\rho(v)$, $C$
+fails and a successor forces $C$ but omits $v$. Thus both
+terminal colours occur and the whole positive part omits $v$.
+Keep this part and one negative vertex. The failure of $\rho$
+persists and the order omitting $e$ is now a simplex. The
+first conjunct of (6) enforces $\Delta$ there. In particular
+the second reading is regular, as required by (5). Thus
+$L^\circ$ holds, contradicting the second conjunct.
+
+For a failure of $R_P$ in $H$, take $X\star\{*\}$, the
+product with deletion of a singleton. Give the values
+\[
+\begin{array}{c|cc}
+ &v&s\\ \midrule
+ y\in X & L(t,h)(y)& t(y)\\
+ * &0&1\\
+ (y,*)&0&h(y)
+\end{array}
+\]
+These are persistent by $h\le t$. The value $C$ selects just
+the pure $X$ points, since $L$ holds at their terminals.
+On mixed pairs the readings of $L^\circ$ are $t,h$, and
+$\rho(v)$ reads $L(t,h)$ at $y$: the $C$-restriction is
+precisely $y$. Pure points force $\rho(v)$. Thus (6) holds
+and $\rho(v)$ fails at the mixed root. With independent
+letters this and Theorem~\ref{composition} already give
+the desired failure of (1).
+
+To use the smaller alphabet, give the eight assignments
+of three regular bits the following names:
+\[
+   a_{11},a_{12},a_2,\quad b_1,b_2,\quad c_1,c_2,c_*.
+\]
+The first two form $a_1$, the first three form $a$, the
+next two form $b$ and the last three form $c$. All unions
+are regular guards in the bits, using double negation of
+a Boolean description. Set
+\[
+ h_*=\ga_{\{a_{11},b_1,c_1\}},\qquad
+ v_*=\ga_{\{c_1,c_2\}}\land L(t,h_*),\qquad s_*=t.
+\]
+Use $A(t,h_*)$ in (3) with $v_*,s_*$. Denote this single
+formula by $u$. It is a theorem of $\ML$ by (5), and its
+one-colour restrictions are still intuitionistically valid.
+By Lemma~\ref{simplex}, $B(p)=\Thh_P(p)$ belongs to $\ML$.
+
+Take three copies of the cone $X$ for $a_1,b$ and the first
+two $c$-colours, each carrying $t$ and split by the terminal
+values of $h$ in the order true, false. Use singletons for
+$a_2,c_*$. In the $c$-part set $t$ by the column for $s$
+of the preceding table, and use any persistent extension to
+the outer product, for instance false across different
+outer factors. The marker assignments exist as admissible
+valuations since the splits use the regular guard $h$.
+Equivalently, choose marker bits on the factors by the
+Boolean tests and give the bits empty values on combinations
+before taking the regular guards.
+
+At each of $a_1,b$ the formula $A(t,h_*)$ fails at its
+factor root. On the $c$-part $v_*,s_*$ have exactly the
+values in the table. The calculation in Theorem~\ref{composition}
+uses independence of the alphabets only to supply the factors.
+Here these factors have just been supplied explicitly. It
+follows that $B(u)\notin H$. This proves the contrapositive
+of item 3 implying item 1 in Theorem~\ref{main}. The other
+implications follow by substitution closure and modus ponens.
+
+\section{What the colour restriction achieves}
+
+If in the same problem every failure must have \emph{all}
+visible colours, agreement is unconditional
+\cite[Lemma 1]{iteration}. More generally it suffices that
+all failures in the cone retain one particular common colour
+\cite[Theorem 1]{common}. Formula (3) explains the difference:
+its three proper two-colour restrictions can each carry
+information, and the test $D$ additionally reads a value by
+moving to a full point where all three restrictions are true.
+The construction is conditional on a starting separation.
+It does not provide a strictly weaker candidate logic.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{common} \emph{A common terminal colour and finite
+simplex realization}, \texttt{ml-common-colour.tex}.
+\bibitem{tree} \emph{Asymptotically sharp iteration of a single
+letter in the Medvedev uniqueness problem}, \texttt{ml-scalar-tree.tex}.
+\bibitem{depth} \emph{Six vertices for depth-three observations
+in the Medvedev uniqueness problem}, \texttt{ml-depth-three.tex}.
+\bibitem{side} \emph{One constant pure side and the four conditions
+in the Medvedev uniqueness problem}, \texttt{ml-one-side.tex}.
+\bibitem{iteration} \emph{Iterating a single substitution with
+regular parameters in the Medvedev uniqueness problem},
+\texttt{ml-iteration.tex}.
+\end{thebibliography}
+\end{document}

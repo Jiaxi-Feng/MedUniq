@@ -1,0 +1,357 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\wdt}{\operatorname{wd}}
+\newcommand{\nf}{\not\Vdash}
+\title{The number of inputs at minimum disjunction width\\
+in the Medvedev uniqueness problem}
+\author{Research note}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Assume that a structurally complete intermediate logic with the
+disjunction property is strictly weaker than Medvedev logic.
+For a sequence of two-variable implications with a fixed unary
+conclusion, we determine the least number of substitution inputs
+compatible with the two minimum widths. At depth $d$ the answer
+is $1+\lceil\log_2(d+1)\rceil$ for $d\ge2$, and three for $d=1$.
+The upper bound replaces certain conclusions by weaker formulas
+of width one. Each extra letter is required on only about half
+as many terminal assignments as the preceding one.
+\end{abstract}
+
+\section{Statement}
+
+Let $H$ be as in the abstract. Recall that $\ML$ is validity
+on the frames of nonempty subsets of finite nonempty sets,
+ordered by reverse inclusion, with arbitrary persistent valuations.
+Throughout we assume $H\subsetneq\ML$. All conclusions about
+witnesses are conditional on this assumption.
+
+Use the syntactic width of \cite{step}. A letter and $\bot$
+have width one. Conjunction takes the maximum of the widths,
+disjunction their sum, and implication the width of its consequent.
+In particular negations and regular guards have width one.
+For a set $D$ of Boolean assignments on the input letters,
+$g_D$ denotes the double negation of any Boolean description of $D$.
+
+We specify the sequence, including its initial choice. Write
+\[
+ \Delta(u,v)=\neg\neg u\land(v\to u),\qquad
+ C=\neg\neg q,\quad e=C\lor\neg q,\quad
+ W=C\lor(C\to p),\quad \rho(q)=C\lor(C\to q).
+\]
+For a formula $T(u,v)$ define $T^+$ by replacing $\bot$ by $e$
+and $u,v$ by $e\lor(C\to q),e\lor p$ respectively. For $T^\circ$
+use $e\lor(C\to p),e\lor p$. Both translations preserve the
+three binary connectives. Use the following operations on a pair
+$(A,B)$, renaming variables after each operation.
+\begin{align*}
+ \mathcal P(A,B)&=
+ \bigl(\Delta(p,q)\land A^+\land(B^+\to W),\ W\bigr),\\
+ \mathcal U(A,B)&=
+ \bigl(\neg\neg p\land A^\circ\land(B^\circ\to\rho(q)),\
+                                      \rho(q)\bigr).
+\end{align*}
+In particular, the clauses involving the translated $B$ are
+implications. Replacing them by equations would require a separate
+upper-bound argument.
+
+Choose $L(u,v)$ of width at most two such that
+\begin{equation}\label{initial}
+ \Delta\to L\in\ML\setminus H,\qquad H\vdash(\Delta\land u)\to L.
+\end{equation}
+This choice is available under our hypothesis. The reduction to
+one dense and one subordinate letter in \cite{review} gives
+$\Delta\to L_0\in\ML\setminus H$. On $u$ the consequent reduces
+to a unary Medvedev theorem, hence $H\vdash(\Delta\land u)\to L_0$
+by unary agreement. Apply $\mathcal P$ once to $(\Delta,L_0)$.
+Let $K$ be the implication between the resulting premise and
+conclusion, with $p,q$ renamed $u,v$. The one-step theorem of
+\cite{step} gives $K\in\ML\setminus H$. Its premise entails
+$\Delta$, its conclusion follows from $u$, and only its conclusion
+contributes to the width. Take $L=\Delta\to K$, equivalent to
+$K$ and fixed independently of $d$.
+
+For $d\ge1$ put $(A_d,B_d)=(\Delta,L)$ and set
+\[
+ (A_{j-1},B_{j-1})=\mathcal P(A_j,B_j)\quad(d\ge j\ge2),
+ \qquad (A_0,B_0)=\mathcal U(A_1,B_1).
+\]
+Thus $B_0=\rho(q)$. A witness is a pair of formulas $P_0,Q_0$
+in the input letters for which
+\[
+             A_0(P_0,Q_0)\in H,\qquad \rho(Q_0)\notin H .
+\]
+
+\begin{theorem}\label{answer}
+Among witnesses with
+\[
+      \wdt(P_0)\le1+\lceil d/2\rceil,\qquad \wdt(Q_0)=1 ,
+\]
+the minimum number of input letters is
+\[
+             n_d=\max\{3,\ 1+\lceil\log_2(d+1)\rceil\}.
+\]
+These two widths are individually minimal by \cite{step}.
+The lower bound on the number of letters uses only the restriction
+on $Q_0$.
+\end{theorem}
+
+\section{The lower bound}
+
+We recall the support argument of \cite{step} to explain the
+extra restriction at $d=1$. The canonical model of the free
+$H$-algebra has a least point, by the disjunction property, and
+its maximal points are Boolean assignments. By the
+Kreisel--Putnam axiom in $H$, a consistent regular guard has
+a least restriction above any point where it is possible.
+In particular the least point $x_D$ forcing $g_D$ satisfies a
+formula $Z$ precisely when $g_D\to Z\in H$. Its maximal
+extensions have exactly the assignments in $D$ on the inputs.
+
+Let $S$ consist of all assignments making $Q_0$ true. Failure of
+$\rho(Q_0)$ gives a nonempty $S$ with nonempty complement and
+$x_S\nf Q_0$. Take an inclusion-minimal nonempty $D\subseteq S$
+with $x_D\nf Q_0$. For $i\notin S$ the same substitution witnesses
+the outer pair on $D\cup\{i\}$, since the least positive
+restriction there is $x_D$. The support lower bound of
+\cite{step} gives $|D|\ge d+1$.
+
+We also have
+\begin{equation}\label{harrop}
+                    g_D\to Q_0\in\ML\setminus H .
+\end{equation}
+Indeed a simplex counterexample with terminal assignments in
+$D$ could be enlarged by the single vertex $i$, leaving all old
+input values unchanged and making the inputs false on mixed
+teams. At the whole team the positive restriction would still
+omit $Q_0$, contradicting $A_0\to\rho(q)\in\ML$ since
+$A_0(P_0,Q_0)\in H\subseteq\ML$.
+
+A formula of width one is intuitionistically equivalent to a
+finite conjunction of implications ending in a letter or $\bot$.
+Distribute implications over conjunction in the consequent
+and combine consecutive antecedents. Apply this to $Q_0$ and
+choose a clause $R\to a$ failing at $x_D$. At some $y\ge x_D$
+we have $R$ true and $a$ false. The support of $y$ equals $D$
+by minimality. Every maximal extension satisfies the clause by
+\eqref{harrop}. Hence $a$ is a letter true on all of $D$.
+Thus $2^{n-1}\ge|D|$ for $n$ input letters.
+
+Finally, if there were at most two input letters, every clause
+of \eqref{harrop}, after adjoining $g_D$ to its antecedent,
+would be in $H$. For an atomic consequent this is the binary
+atomic-conclusion theorem in \cite[section on a single unary
+conclusion]{review}. For $\bot$ it follows already from agreement
+on negations. This contradicts \eqref{harrop} and proves the
+bound three, including when $d=1$.
+
+\section{Choosing the inputs}
+
+Set $k=\max\{1,\lfloor\log_2 d\rfloor\}$. We use the $k+2=n_d$
+letters
+\[
+                   a_1,\ldots,a_k,\ x,\ y.
+\]
+Choose levels $s_1<\cdots<s_k$ and add a final index $s_{k+1}$
+by
+\begin{equation}\label{indices}
+ s_1=1,\qquad
+ s_t=d+2-\left\lfloor\frac{d}{2^{t-1}}\right\rfloor
+                   \quad(2\le t\le k),\qquad
+ s_{k+1}=d+1 .
+\end{equation}
+When $d=1$ these are just $1,2$. For $d\ge2$ the same floor
+formula gives $s_{k+1}$ as well.
+
+Choose distinct assignments $i_1,\ldots,i_d,c_0,c_1$. Write
+\[
+ D_j=\{i_{j+1},\ldots,i_d,c_0,c_1\},\qquad h_j=g_{D_j}
+                         \quad(1\le j\le d).
+\]
+Require that $c_b$ set all the $a_t$ and $x$ to one and $y$ to
+$b$. Require also that the first $t$ auxiliary letters
+$a_1,\ldots,a_t$ be true on $D_{s_t}$ for each $t\le k$.
+This is possible because
+\[
+ |D_{s_1}|=d+1\le2^{k+1},\qquad
+ |D_{s_t}|=\left\lfloor d/2^{t-1}\right\rfloor
+                       \le2^{k+2-t}\quad(2\le t\le k).
+\]
+Start with the two prescribed assignments and fill the nested
+sets from smallest to largest in the indicated subcubes.
+Choose $i_1$ outside $D_1$. Unused assignments will require no
+extra letters.
+
+\section{The witness}
+
+Start with
+\[
+              P_d=\neg\neg x\to x,\qquad Q_d=P_d\land y .
+\]
+For $j=d,\ldots,1$ let $Z_j=B_j(P_j,Q_j)$ and define $R_j$
+at this stage by
+\begin{equation}\label{R}
+ R_j=
+ \begin{cases}
+ (Z_j\to a_t)\to a_t & j=s_t,\quad 1\le t\le k,\\
+ Z_d                 & j=d\text{ and }j\notin\{s_1,\ldots,s_k\},\\
+ h_{j+1}\lor(h_{j+1}\to R_{j+1}) & \text{otherwise}.
+ \end{cases}
+\end{equation}
+Here and below $Z_j$ denotes the formula obtained by the stated
+substitution. With
+\[
+       T_h(Z,V)=(h\to Z)\land\bigl(h\lor(h\to V)\bigr)
+\]
+use
+\begin{align}
+ (P_{j-1},Q_{j-1})&=\bigl(T_{h_j}(R_j,Q_j),\, h_j\land P_j\bigr)
+                                               &&(j\ge2),\label{ord}\\
+ (P_0,Q_0)&=\bigl(T_{h_1}(P_1,Q_1),\,h_1\land R_1\bigr).
+                                                    \label{un}
+\end{align}
+
+\begin{lemma}\label{prem}
+For every $1\le j\le d$ we have
+$H\vdash A_j(P_j,Q_j)$ and $H\vdash Z_j\to R_j$.
+Also $H\vdash A_0(P_0,Q_0)$.
+\end{lemma}
+\begin{proof}
+The initial pair satisfies $\Delta$ intuitionistically.
+The first line of \eqref{R} always gives $Z_j\to R_j$.
+At the last line, $B_j$ is the ordinary conclusion $W$.
+By the previous application of \eqref{ord}, $\neg\neg Q_j$
+is equivalent in $H$ to $h_{j+1}$ since $P_{j+1}$ is dense.
+On that guard $P_j$ equals $R_{j+1}$. Hence $Z_j$ is
+equivalent to the last line of \eqref{R}.
+
+For the induction step, the hypothesis gives
+$Q_j\le P_j\le Z_j\le R_j$ and density of $P_j$ in the free
+algebra. As in the one-step proof of \cite{step}, take the
+least restrictions to $h_j$ and its complement and collapse
+the latter factor to a point. The product projection is bounded
+by two-guard amalgamation. The formulas \eqref{ord} on the
+positive side read $R_j,P_j$, on the other side $1,0$, and
+on mixed points $Q_j,0$ evaluated at the positive restriction.
+For \eqref{un} the two values on the positive side are
+$P_1,R_1$ and the other rows stay the same. In each case the
+new positive guard is $h_j$, and the two translated inputs on
+the mixed order read $P_j,Q_j$. Indeed that order in the
+product is a copy of the positive factor, with the opposite
+point retained. The translated premise therefore holds, and the
+implication from the translated conclusion to the new conclusion
+reads $Z_j\to R_j$. The required density and, for \eqref{ord},
+the ordering of the two inputs follow from the same table.
+This proves the induction.
+\end{proof}
+
+\begin{lemma}\label{failure}
+The formula $\rho(Q_0)$ is absent from $H$.
+\end{lemma}
+\begin{proof}
+Take a canonical cone $Y$ on which $\Delta(u,v)$ holds and
+$L(u,v)$ fails at the root, using \eqref{initial}. Give $x,y$
+the values of $u,v$ there. Then $P_d,Q_d$ read $u,v$.
+All terminals have $x=1$. For the choice of $L$ above both
+values of $v$ occur at terminals, since a witness to failure
+of its ordinary implication omits $W$.
+
+Adjoin the singleton factors $i_d,i_{d-1},\ldots,i_1$ by products
+with deletion. Denote by $Y_j$ the product of $Y$ with the
+factors $i_{j+1},\ldots,i_d$. In particular $Y_d=Y$.
+Prescribe $x,y$ at each extra singleton by its assignment,
+and make them false whenever two or more factors are present.
+At the terminals of $Y$ prescribe the assignment $c_b$
+according to the value $b$ of $y$. All guards $h_j$ now have
+prescribed meanings from these terminal data. On $Y_{j-1}$
+the guard $h_j$ selects the pure $Y_j$ side.
+
+For each $t$, on the whole of $Y_{s_t}$ give $a_t$ the value
+of $Z_{s_t}$ there. On the singleton factors outside $Y_{s_t}$
+use its prescribed bit. At all remaining points set $a_t$
+false. These prescriptions are well defined in decreasing
+order of $t$. Indeed, apart from their occurrences inside
+the regular guards, $Z_{s_t}$ involves only $x,y$ and the
+later auxiliary letters. In this calculation each guard can
+first be interpreted using its prescribed terminal data.
+The resulting value of $Z_{s_t}$ is true at every terminal. For $s_t<d$ this follows from the form of $W$, and for
+$s_t=d$ from \eqref{initial} and the initial pair. Thus
+the prescribed bits are respected and the regular guards
+really do have their stated meanings.
+
+All these valuations validate the theorems of $H$. For clarity,
+the product terms selecting factors are obtained by separate
+fresh tags in the canonical product construction of
+\cite{step,review}. A test on terminal assignments is available
+from these tags and the terminal bit $y$ on $Y$ by double
+negation. A definable value on a pure subproduct can be extended
+by false off that subproduct by conjoining its guard. Thus the
+successive definitions above pull back to formulas, which is
+sufficient for validity even when $Y$ is infinite.
+
+On $Y_j$ we have $R_j=Z_j$ in every case of \eqref{R}.
+In the first case use the assignment $a_t=Z_j$. In the last
+case use the equivalence in the proof of Lemma~\ref{prem}.
+At the root of $Y_d$ the formula $Z_d$ fails. Whenever $Z_j$
+fails at the root of $Y_j$, the table in Lemma~\ref{prem}
+makes the next conclusion fail at the root of $Y_{j-1}$.
+The last such conclusion is $\rho(Q_0)$, proving the lemma.
+\end{proof}
+
+\section{Counting the widths}
+
+Both initial inputs have width one. The first line of
+\eqref{R} has width one regardless of the width of $Z_j$.
+The second line has width at most two by the choice of $L$.
+Consequently, for $s_t\le j<s_{t+1}$ one has
+\[
+ \wdt(R_j)\le
+ \begin{cases}
+ 1&j=s_t,\\
+ 1+s_{t+1}-j&j>s_t .
+ \end{cases}
+\]
+For the last interval the extra index $d+1$ accounts for the
+possible width two at $d$. In particular $\wdt(Q_0)=1$.
+
+By \eqref{ord}, the widths of $P_{j-1},Q_{j-1}$ are
+$\max\{\wdt(R_j),1+\wdt(Q_j)\}$ and $\wdt(P_j)$.
+At \eqref{un} the width of $P_0$ is
+$\max\{\wdt(P_1),1+\wdt(Q_1)\}$. Hence
+\[
+ \wdt(P_0)\le
+ \max\left(\{1+\lceil d/2\rceil\}\cup
+  \{\wdt(R_j)+\lfloor(j-1)/2\rfloor:2\le j\le d\}\right).
+\]
+Indeed each contribution from $R_j$ first enters $P_{j-1}$
+and increases by one on every second subsequent step.
+Inside the interval $s_t<j<s_{t+1}$ the largest resulting
+bound is attained at $j=s_t+1$. It suffices to check
+\[
+           s_{t+1}-s_t-1+\lfloor s_t/2\rfloor
+                               \le\lceil d/2\rceil .
+\]
+For $t=1$ and $d\ge2$ the two sides are equal. For $t\ge2$ put
+$r=\lfloor d/2^{t-1}\rfloor$. The left side becomes
+$\lceil r/2\rceil+\lfloor(d-r)/2\rfloor$, which is at most
+$\lceil d/2\rceil$. The case $d=1$ uses only \eqref{un}.
+Together with Lemmas~\ref{prem} and~\ref{failure} this proves
+Theorem~\ref{answer}.
+
+\begin{thebibliography}{9}
+\bibitem{step} \emph{One additional assignment at a time
+in the Medvedev uniqueness problem}, companion research note,
+December 2026, \texttt{ml-one-step.tex}.
+\bibitem{review} \emph{Finite frames and free algebras in
+Friedman's Problem 41}, companion research note, December 2026,
+\texttt{friedman41-followup-review.tex}.
+\end{thebibliography}
+\end{document}

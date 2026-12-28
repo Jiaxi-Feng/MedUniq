@@ -1,0 +1,373 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\sig}{\sigma}
+\newcommand{\nr}{\neg_R}
+\newcommand{\mx}{\operatorname{Max}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\ka}{\kappa}
+\title{Fixing one part of a product in the\\
+Medvedev uniqueness problem}
+\author{Research note}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a finite rooted frame of a structurally complete intermediate
+logic with the disjunction property we find smaller frames of the
+same logic by holding one pure projection fixed. When a set of
+terminal colours is represented by single vertices, a cover of
+the smaller frame reconstructs an entire cone. It follows that
+in a smallest finite frame without a simplex cover, every immediate
+successor of the root sees every maximal point. We also give an
+exact reduction for arbitrary finite systems of successor requests.
+It uses two two-point chains as pure parts, two additional mixed
+labels, and exactly two additional vertices in a minimum simplex
+realization. This last reduction does not assume the finite model
+property.
+\end{abstract}
+
+\section{Products and restrictions}
+
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. An $H$-frame validates it under all upset
+valuations. A map is bounded if it takes the cone of each point
+onto the cone of the image. A cover is a bounded surjection
+from $M_V=(2^V\setminus\{\eps\},\supseteq)$, for $V$ finite
+nonempty. Such a frame validates Medvedev logic $\ML$ by
+pullback. We use the free prime-filter space $X$ with root
+$o=H$ and the continuous product of \cite[Section 2]{fixed}:
+\[
+ x*y\le x,y,\qquad
+ \up(x*y)=\up x\cup\up y\cup\{s*t:s\ge x,\ t\ge y\}.
+\tag{1}
+\]
+In particular its terminal assignments are precisely the
+union of those above the factors.
+
+For a finite rooted $H$-frame $F$ with root $r$ write
+$S=\mx F$ and $\supp(t)=S\cap\up t$. For $U\subseteq S$
+meeting $\supp(t)$ let $t[U]$ be the least successor having
+support contained in $U$. The regular guard for $U$ on a cone
+is the double negation of the upset of terminals in $U$.
+A nonempty such region has a least element by Kreisel--Putnam,
+since otherwise it is the union of two proper upsets.
+Consequently $t[U]$ exists with support $U\cap\supp(t)$,
+is increasing where defined, and restrictions compose by
+intersection when the intersection meets the support.
+Use $F_U=\up r[U]$ for nonempty $U$.
+
+There is a continuous bounded surjection $h:X\to F$.
+Indeed name the upsets of $F$ and impose their Heyting tables
+by equivalences. The implication from this diagram to the
+name of $F\setminus\{r\}$ fails in $H$ by the identity valuation.
+Apply structural completeness. The resulting values on $X$
+determine prime filters of the finite upset algebra and hence
+points of $F$, with image $r$ at $o$. If $p\ge h(x)$ the
+implication from the name of $\up p$ to that of
+$\up p\setminus\{p\}$ fails at $x$, giving a lift of $p$.
+Conversely any finite bounded image with clopen fibres of a
+principal cone of $X$ validates $H$. Indeed all pullback upsets
+are relatively clopen and extend as formula upsets on $X$ by
+order separation and compactness.
+
+A bounded map preserves terminal support, with the corresponding
+map on terminal colours. In particular a terminal above the
+image lifts to a point which can then be extended to a terminal.
+Consider $S=A\sqcup B$ with both parts nonempty. If $h(s)$
+is supported on $A$ and $h(t)$ on $B$, then
+\[
+             h(s*t)[A]=h(s),\qquad h(s*t)[B]=h(t).
+\tag{2}
+\]
+For example lift the first restriction above $s*t$. By (1)
+no representation retaining the second coordinate is possible,
+as it would still see a terminal in $B$. The lift must be
+above $s$, and the opposite inequality follows by leastness.
+
+\section{Fixing any pure label}
+
+\begin{theorem}\label{slice}
+For $a\in F_A$ and $b\in F_B$ there is a $z$ with
+$z[A]=a$, $z[B]=b$ for which the induced order
+\[
+ D_b(z)=\{w\ge z:\supp(w)\cap A\ne\eps,\
+                      \supp(w)\cap B\ne\eps,\ w[B]=b\}
+\]
+is an $H$-frame. Its map $w\mapsto w[A]$ is bounded onto
+$\up a$. If a simplex covers $F$, there is such a $z$ for
+which $D_b(z)$ has a simplex cover on at most the number of
+vertices of $A$-colours in that cover of $F$. In particular
+if the joint fibre is a singleton there is no choice of $z$
+in either statement.
+\end{theorem}
+\begin{proof}
+Take $h(s)=a$ and choose $t$ maximal in $h^{-1}(b)$ by
+compactness and closedness of the order. Set $z=h(s*t)$.
+By (2) the map $f(u)=h(u*t)$ from $\up s$ takes values in
+$D_b(z)$. A lift of a successor in $D_b(z)$ above $u*t$
+must retain both coordinates, hence is $u'*t'$ for
+$u'\ge u,\ t'\ge t$. By (2) it has $h(t')=b$, forcing
+$t'=t$. Thus $f$ is bounded onto the indicated order, and
+its fibres are relatively clopen. The composition with the
+$A$-restriction is $h$ on $\up s$, so that restriction is
+bounded onto $\up a$ as well.
+
+For a cover take teams of images $a,b$, the second minimal
+among those of image $b$. They have disjoint colour sets.
+Replace products by unions. A lift retaining image $b$ on
+the second part must retain that entire part. The same argument
+gives the asserted cover.
+\end{proof}
+
+For example if $z$ is the unique point with the two initial
+projections, $D_{r[B]}(r)$ must be an $H$-frame. This applies
+also when $r[B]$ is nonmaximal. The maximality used in the
+proof is in a fibre of the map on inputs.
+
+\section{Restoring single vertices}
+
+Take $S=A\sqcup W$ with both parts nonempty, and one terminal
+$v_i$ of $X$ mapping to each $i\in W$. Choose $s$ with
+$h(s)=r[A]$. Write $s*T$ for the product with the terminals
+indexed by $T\subseteq W$, using $s$ alone for the empty set.
+A pure nonempty product of terminals is written $v_T$. Put
+\[
+ z=h(s*W),\qquad
+ D=\{w\ge z: W\subseteq\supp(w),\ \supp(w)\cap A\ne\eps\}.
+\]
+
+\begin{theorem}\label{restore}
+The frame $D$ validates $H$, has fewer points than $F$, and
+$z[A]=r[A]$. A cover of $D$ on $n$ vertices gives a cover
+of $\up z$ on $n+|W|$ vertices, with one vertex of each
+colour in $W$. Conversely any cover of $\up z$ with one
+vertex of each colour in $W$ restricts to a cover of $D$ on
+the remaining vertices.
+\end{theorem}
+\begin{proof}
+By (1) every lift to $D$ retains the internal coordinate
+and every designated terminal. Hence
+$u\mapsto h(u*W)$ on $\up s$ is bounded onto $D$ with
+clopen fibres. No pure point lies in $D$. The same lifting
+argument as in (2) gives for $u\ge s$ and $T\subseteq W$
+\[
+ h(u*W)[A\cup T]=h(u*T),\qquad
+ h(u*W)[T]=h(v_T)\quad(T\ne\eps).
+\tag{3}
+\]
+In particular every $w\in D$ has the same restrictions to
+nonempty subsets of $W$. For every such $w$ the cone above
+$w[A\cup T]$ consists exactly of
+\[
+ w'[A\cup T']\quad (w'\in D,\ w'\ge w,\ T'\subseteq T),
+ \qquad
+ h(v_{T'})\quad(\eps\ne T'\subseteq T).
+\tag{4}
+\]
+Indeed choose $w=h(u*W)$, apply (1) to $u*T$ and then (3).
+The reverse inclusion uses monotonicity of restrictions.
+The cone above $h(v_T)$ consists of $h(v_{T'})$ for
+nonempty subsets $T'$ of $T$.
+
+Let $g:M_V\to D$ be a cover with vertices disjoint from $W$.
+On the enlarged simplex define
+\[
+ f(U\cup T)=
+ \begin{cases}
+      g(U)[A\cup T]&\eps\ne U\subseteq V,\\
+      h(v_T)&U=\eps,\ T\ne\eps .
+ \end{cases}
+\]
+Here $T\subseteq W$. The preceding cone identities and back
+for $g$ give back and monotonicity for every team of $f$.
+Its root value is $z$. For the converse restrict a cover to
+the teams $U\cup W$ with $U\ne\eps$. Their images are in $D$
+and every lift into $D$ must keep all of $W$ and at least
+one internal vertex.
+\end{proof}
+
+\begin{corollary}\label{minimal}
+Suppose $F$ has minimum cardinality among finite rooted
+$H$-frames without a simplex cover. For every nonempty proper
+$A\subset S$ there is a full-support point $z>r$ with
+$z[A]=r[A]$. It can be chosen with one external vertex per
+remaining colour in a cover of $\up z$. In particular every
+immediate successor of $r$ sees every terminal.
+\end{corollary}
+\begin{proof}
+The smaller $D$ has a cover by minimality. Theorem~\ref{restore}
+therefore rules out $z=r$. If a cover $j$ of $r$ missed $m$,
+take $A=S\setminus\{m\}$. Then $r<z\le r[A]\le j$, so $z=j$,
+contradicting full support.
+\end{proof}
+
+\section{A reduction without finite-frame assumptions}
+
+We now use finite labels with successor requests as in
+\cite[Section 1]{requests}. Let $P$ be a finite ordered set
+with least point $r$. At each $p$ prescribe finitely many
+subsets $L\subseteq\up p$. A realization is an increasing
+labelling of a rooted order taking its root to $r$, such
+that each point labelled $p$ sees a label in each prescribed
+$L$. On $X$ require clopen fibres. Write $\ka(P)$ for the
+least simplex size admitting such a realization, with value
+$\infty$ if there is none. This notation includes the requests.
+
+Assume at least one request at $r$ omits $r$. Otherwise the
+constant labelling is a realization. We also assume that $P$
+has more than one point, as holds automatically for the
+nonconstant cases realized on $X$.
+
+\subsection*{The enlarged system}
+
+Adjoin six labels. The two pure parts are chains
+$a_0<a_1$ and $b_0<b_1$. The two further mixed labels are
+$g_0<g_1$. Put $\pi(r)=0$ and $\pi(p)=1$ for $p>r$.
+Keep the order on $P$, calling its elements active. Complete
+the order by the following comparisons and transitivity:
+\[
+ \begin{array}{ll}
+ g_i\le a_i,\ b_1,& i=0,1,\\
+ p\le a_{\pi(p)},\ b_0,\ g_{\pi(p)},& p\in P .
+ \end{array}
+\]
+At each added label require every one of its upper labels
+individually. At $p\in P$ keep the original requests and
+require each added label above $p$ individually. Write
+$T(P)$ for this system. In particular $r$ is the only
+common lower bound of $a_0,b_0$.
+
+\begin{theorem}\label{unrestricted}
+There is a realization of $T(P)$ on $X$ if and only if
+there is a realization of $P$ on $X$. Moreover
+\[
+                         \ka(T(P))=\ka(P)+2.
+\]
+When the original requests lift every upper label individually,
+the same construction preserves and reflects validity of $H$
+on finite rooted frames and adds exactly two vertices to the
+minimum cover size.
+\end{theorem}
+\begin{proof}
+Let $l$ realize $P$ on $Y$, where $Y$ is $X$ or a simplex.
+Use $Y\star M_{\{i,j\}}$ with the following table:
+\[
+\begin{array}{c|c}
+\toprule
+\text{position}&\text{label}\\ \midrule
+t\in Y\text{ alone}&a_{\pi(l(t))}\\
+\{i,j\}\text{ alone}&b_0\\
+\{i\},\{j\}\text{ alone}&b_1\\
+(t,\{i,j\})&l(t)\\
+(t,\{i\})\text{ or }(t,\{j\})&g_{\pi(l(t))}\\
+\bottomrule
+\end{array}
+\]
+It is increasing. Every occurrence of $r$ has a strict
+advance with larger label by the assumption on its requests.
+This supplies every required change from index zero to index
+one, including on the pure first part. Deletion of coordinates
+and passage to a singleton supply the remaining added labels.
+The original requests are served with both vertices retained.
+
+For $Y=X$ the table gives a realization on $X$ by the canonical
+bounded surjection onto $X\star M_{\{i,j\}}$ recalled in
+\cite[Section 2]{fixed}, using fresh variables and renaming
+the enlarged countable alphabet. The pullback has clopen
+fibres. For a simplex the table adds exactly two vertices.
+
+Conversely let $h$ realize $T(P)$ on $X$ or a simplex.
+Choose $s,t$ of labels $a_0,b_0$ respectively, with $t$
+maximal of its label. Both exist by the requests at $r$.
+In the simplex case the two teams are disjoint since their
+terminal labels are disjoint, and the team $t$ has at least
+two vertices by its request for $b_1$.
+
+For $u\ge s$ set $l(u)=h(u*t)$ in $X$ and use union on
+a simplex. A common lower bound of $h(u)\in\{a_0,a_1\}$
+and $b_0$ must be active. At $u=s$ it is $r$.
+Any active successor lifted above $u*t$ has form $u'*t'$
+with $u'\ge u,t'\ge t$, since pure extensions are not active.
+It must see $b_0$ by the added requests. Such a witness
+cannot retain the first coordinate since that coordinate has
+an extension of label $a_1$. Hence $b_0$ occurs above $t'$,
+forcing $h(t')=b_0$ and $t'=t$. It follows that every
+original request is met by $l$ on $\up s$.
+On a simplex this saves at least two vertices. On $X$ it
+gives a relatively clopen realization on a cone.
+
+For clarity, such a cone realization gives one on $X$.
+Introduce letters $d_p$ for having label at least $p$,
+and put $e_p=\bigvee_{q>p}d_q$. Forbid each nonprincipal
+truth pattern $I$ by the implication from the conjunction
+of $d_p$ for $p\in I$ to the disjunction of the remaining
+letters. Here the allowed patterns are precisely the
+principal downsets of $P$. For each request $L$ at $p$ add
+\[
+        \left(d_p\land\bigwedge_{q\in L}(d_q\to e_q)\right)
+                                  \to e_p .
+\]
+Let $\Delta$ be the conjunction. The cone refutes
+$\Delta\to e_r$ by its relatively clopen values, so this
+implication is absent from $H$. Structural completeness
+yields a realization on $X$. Finally in the case of all
+singleton upper requests, a realization is exactly a bounded
+surjection. The observation of Section 1 proves the finite
+frame assertion.
+\end{proof}
+
+\begin{corollary}
+Equality $H=\ML$ is equivalent to simplex realization of
+every system $T(P)$ realized on $X$ as above. If equality
+fails on a finite $H$-frame, such a failure already occurs
+on a finite rooted $H$-frame with both pure parts two-point
+chains and precisely two mixed points whose least second
+projection is the upper element of its chain.
+\end{corollary}
+\begin{proof}
+If $H=\ML$, refute $\Delta\to e_r$ on a simplex and pass
+to a witnessing team, using the diagram in the preceding
+proof for the system in question. If $A\in\ML\setminus H$,
+label $X$ by the sets of true subformulas of $A$, ordered
+by inclusion. For each omitted implication require a label
+containing its antecedent and omitting its consequent.
+All requests hold, but a realizing simplex would refute $A$
+by the subformula induction. Some root request therefore
+omits the root label. Apply Theorem~\ref{unrestricted}.
+For a failure on a finite frame take a rooted refuting cone
+and require every higher label separately.
+\end{proof}
+
+In the last assertion the number of active points is
+unrestricted. Passing to the smaller active order in this
+particular construction recovers the original problem.
+The general restriction theorem does not by itself prove that
+every finite $H$-frame has a cover, and the finite-frame
+statement alone would still leave the general case open.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{fixed} \emph{A fixed binary test for Medvedev uniqueness
+by restricting to two external vertices},
+\texttt{ml-fixed-binary-test.tex}.
+\bibitem{requests} \emph{Removing one terminal from a minimal
+obstruction to the uniqueness of Medvedev logic},
+\texttt{ml-terminal-removal.tex}.
+\end{thebibliography}
+\end{document}

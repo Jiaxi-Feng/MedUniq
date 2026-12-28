@@ -1,0 +1,414 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\sig}{\sigma}
+\newcommand{\nr}{\neg_R}
+\newcommand{\bs}{\mathcal B}
+\title{Right parameters and a single exceptional point\\in two tests for Medvedev logic}
+\author{Research note}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two fixed conclusions for Medvedev uniqueness admit arbitrary
+right formulas as parameters of the premise, including formulas
+that use the principal letter. We give a bound in terms of the
+formula being tested. The first step treats an arbitrary
+principal cone with an extra letter false just at its root.
+In the second step minimizing the number of terminal assignments
+leaves a single exceptional point. A consequence identifies a
+copy of an internal cone by a formula when two different
+witnesses to one state are required.
+\end{abstract}
+
+\section{Formulas and bounds}
+
+Fix a structurally complete intermediate logic $H$ with the
+disjunction property. Write $\ML$ for validity on $M_V$, the
+order of nonempty subsets of a finite nonempty set $V$ in
+reverse inclusion, for all such $V$. We call $M_V$ a simplex
+and its points teams. We use $H\subseteq\ML$ and the facts
+about the prime-filter space $X$ of the countably generated
+free $H$-algebra recalled in \cite[Section 2]{types}.
+
+Right formulas have the grammar
+\[
+ T ::= \bot\mid\top\mid T\land T\mid T\lor T\mid B\to T
+\]
+with arbitrary $B$. Their weight $b$ is one at constants,
+maximum at conjunction, sum at disjunction and the weight
+of the consequent at implication. Use the notation of \cite{four}:
+\[
+\begin{gathered}
+ C=\neg\neg q,\quad I=\neg q,\quad e=C\lor I,\quad
+ d=I\to p,\quad R=e\lor d,\quad \nr B=B\to R,\\
+ n=p\to e,\quad l=n\to e,\quad j=l\to(e\lor p),\quad
+ W=(d\land j)\to(e\lor p\lor n),\\
+ N=n\to R,\quad G=l\to R,\quad
+ D=\neg\neg p\land(C\to p)\land((d\land l)\to(e\lor p)),\\
+ Z_2=(N\land\nr W)\to R,\qquad
+ Z_4=N\to(R\lor\nr W\lor\nr\nr W).
+\end{gathered}
+\]
+Write $F_i=(D\land G\land A)\to Z_i$.
+
+\begin{theorem}\label{main}
+For $i=2,4$, let $A$ be built by the usual connectives
+from $p$ and any right formulas. The latter can use $p,q$
+and arbitrary other letters, with arbitrary sharing. Then
+\[
+                     F_i\in H\quad\Longleftrightarrow\quad F_i\in\ML .
+\]
+View $F_i$ as a formula with leaves $p$, constants and
+the right parameters, including $C,I$. Let $\bs$ be the set
+of subformulas in this presentation, without descending
+into the leaves. Use weight one for $p$, the given weights
+for right leaves, and the same recursion at connectives.
+A failure has a simplex refutation on at most
+\[
+                s+1+2^s\sum_{B\in\bs} b(B)
+           \quad (s=1\text{ for }i=2,\quad s=3\text{ for }i=4)
+\]
+vertices.
+\end{theorem}
+
+For example $(r\to p)\to(\neg u\lor\neg v)$ is permitted
+as a parameter of weight two. The bound here serves arbitrary
+right parameters. For regular parameters there are sharper
+bounds \cite{reg}.
+
+\section{An exceptional root}
+
+Right formulas are closed under substitution with the same
+weight. On a simplex a failure of a right formula has a failing
+subteam of size at most its weight. At an implication shrink
+a witness to a failure of the consequent, retaining the
+antecedent. At a disjunction take the union of two failures.
+
+Recall agreement of $H$ and $\ML$ on right formulas.
+Induct on their construction uniformly in substitutions.
+For a disjunction, two simplex failures can be placed on
+disjoint faces of one simplex with the letters false elsewhere.
+For an implication absent from $H$, structural completeness
+gives a substitution proving the antecedent and leaving the
+consequent unproved. Apply induction to that substituted
+consequent, using $H\subseteq\ML$ on the antecedent.
+
+\begin{lemma}\label{max}
+If $x\in X$ is maximal omitting a right formula $T$, there
+is a bounded surjection from a simplex on at most $b(T)$
+vertices onto $\up x$, sending only its full team to $x$.
+\end{lemma}
+\begin{proof}
+For the conjunction $L$ of any finite list of members of $x$,
+the right formula $L\to T$ fails in $H$. Obtain a simplex
+forcing $L$ and omitting $T$ at its root, with at most $b(T)$
+vertices by shrinking. Duplicating vertices and pulling back
+along projection allows the use of exactly $b(T)$ vertices.
+The product over the letters of their finite valuation spaces
+on this simplex is compact. Each formula test is clopen, so
+some valuation forces all of $x$ and omits $T$ at the root.
+The root theory is $x$ by maximality. The map to theories
+takes values in $X$ and is bounded. Indeed, any missing
+extension could be separated from the finitely many images
+of subteams by a conjunction of its truths and a disjunction
+of its omissions. The resulting implication would hold at a
+team and fail at an extension of its theory. Finally restrict
+to a minimal team mapped to $x$.
+\end{proof}
+
+On $K=\up x$ let $z$ be a fresh letter true precisely off $x$.
+Its value need not be clopen. Other letters have their
+canonical values. Write $B^+$ for $B$ with $z$ replaced by $\top$.
+
+\begin{lemma}\label{simple}
+Any finite list of formulas built from $z$ and right formulas,
+which may themselves contain $z$, can be matched in truth
+at the root of a simplex where $z$ is true precisely off
+the root.
+\end{lemma}
+\begin{proof}
+Close the list under subformulas outside the right leaves.
+Give $z$ weight one and let $k$ be the largest resulting weight.
+If $K$ admits a cover as in Lemma~\ref{max} on at most $k$
+vertices, pull back the valuation. Otherwise, by that lemma,
+every right formula in the old letters of weight at most $k$
+omitted at $x$ is omitted at some strict successor.
+
+Each right leaf $T$ has the same root truth as $T^+$. If $T^+$
+fails, it fails strictly where the two readings agree. For
+the other direction use induction on the right construction.
+If $T=B\to U$ and $T^+$ holds but $T$ fails, the failure must
+be witnessed at $x$. Thus $B$ holds and $U$ fails there. By
+induction $U^+$ fails there. At a strict failure of $U^+$,
+persistence gives $B$, hence $B^+$, a contradiction.
+The lattice steps are immediate.
+
+Every $B^+$ in the expanded list is right. At an outer
+implication $B=L\to M$, truth at $x$ amounts to the truth
+of $B^+$ there together with the local condition that $L$
+fails or $M$ holds there. Indeed $B^+$ at $x$ is equivalent
+to the implication holding at all strict points, by the
+strict failures just obtained. Thus the root values of all
+$B^+$ determine the required answers.
+
+Match this list of right tests on a simplex using the right
+implication from the conjunction of the positive tests to
+the disjunction of the negative ones. It fails at $x$.
+Shrink the simplex to a witnessing team. Duplicate one
+vertex, pulling back the old valuation. A proper team still
+projects onto the entire original simplex, so every omitted
+old test has a strict failure. Put $z$ true precisely off
+the new root and use the same calculation.
+\end{proof}
+
+\section{External vertices}
+
+For a finite set $E$ the product $K\star M_E$ has the
+points $(u,S)$ with $u\in K$, $S\subseteq E$, and the
+nonempty external teams alone. One may advance or delete
+the internal point and shrink the external subset, retaining
+at least one coordinate. For $E=\eps$ take $K$ alone.
+A slice at $S$ is the value at $(u,S)$ as $u$ varies.
+
+\begin{lemma}\label{prod}
+Suppose each letter other than $p$ in the tests has on
+each slice an old formula as value. For $p$ use at each slice
+either $H_S$ or $H_S\land z$, where $H_S$ is an old right
+formula of weight one. Fix the external-only valuations.
+Suppose these prescriptions are persistent, including when
+$K$ is replaced by a simplex with arbitrary old inputs and
+$z$ true just off its root. Let $\bs$ be a finite nonempty
+list in $p$ and right leaves, closed under subformulas outside
+those leaves. Some replacement matches the values at $(x,S)$
+for all $S$ and all $B\in\bs$, with at most
+\[
+                     1+2^{|E|}\sum_{B\in\bs} b(B)
+\]
+internal vertices.
+\end{lemma}
+\begin{proof}
+Translate $B$ to a formula $B_S$ over $K$ using the prescribed
+values for letters, the lattice operations pointwise and
+\[
+ (L\to M)_S=c_S\land\bigwedge_{T\subseteq S}(L_T\to M_T).
+\]
+Here $c_S$ is the truth constant checking the local condition
+at all nonempty external-only subteams of $S$. This lists
+all extensions. A translated right leaf is right, allowing
+$z$ anywhere in its antecedents. Each $B_S^+$ is right of
+weight at most $b(B)$.
+
+Use the argument of Lemma~\ref{simple} with $k=\max b(B)$.
+For a small cover take its product with the external identity.
+Otherwise match all $B_S^+$ by one right implication as before
+and duplicate a vertex. The negative list costs at most
+the sum of its weights, or one vertex if empty. For each
+right leaf apply the right-leaf argument to its slice. At $p$
+use the matched $H_S$ and the false root value of $z$.
+At an outer implication $B=L\to M$, the strict failure property
+makes $B_S^+$ at the root equivalent to the conditions
+at strict internal points with external sets contained in $S$,
+together with the external-only checks. There is a strict
+internal point in both models. The remaining conditions at
+$(x,T)$ for $T\subseteq S$ are determined by the already
+matched values of $L_T,M_T$. This proves the bound without
+charging separately for every conjunct in the translation.
+\end{proof}
+
+\section{Choosing the product}
+
+Suppose $F_i\notin H$. Structural completeness gives a
+substitution proving $D,G,N,A$ with $Z_i$ unproved. We may
+include $N$ since a witness to either failure already forces
+it. Suppress the substitution and call the finitely many
+inputs raw letters. Use the products of \cite[Section 2]{types},
+which validate $H$ for valuations clopen on each slice. On
+the internal cone keep the canonical raw inputs. Set them
+false on positions meeting both factors. Use the specified
+raw simplex valuation on the external factor.
+
+We recall \cite[Sections 2--4]{four} and \cite[Section 2]{reg}.
+A mixed point sees both colours $I,C$ and is active when
+$R$ fails. State 1 means active with $W$ true. State 2 means
+active with no access to state 1. State 4 means access to both
+states 1 and 2. Under $D,G,N$ each active point sees both
+signs on its mixed edges, the sign given by $p$. With one
+external $C$-vertex $c$ and all other terminals of colour $I$,
+a mixed point is active exactly when its pure $I$-part omits
+$p$. Its mixed truth of $p$ is equivalent to pure $I$ truth
+and unanimity of the positive sign against $c$, by $D$ and
+persistence. The condition $W$ excludes access to an upper
+point (mixed with $d$ true) seeing both signs.
+
+The earlier existence argument gives a pure $I$-point $x$
+maximal omitting $p$ such that $(\up x)\star\{c\}$ has
+just one active point, its root, of state 2. To recall why,
+take $x$ above the pure restriction of a state 2 witness,
+available for either $i$. Its cone cannot be a fork with
+two terminal successors only. Such a fork gives a raw
+omitted pair. Against any fixed column the signs of its
+endpoints are opposite for all choices of the two masks by
+$N,G$ on triples, hence fixed independently of these masks.
+Lifting the fork with a terminal column above the original
+witness would give state 1. Now take the external singleton.
+If its product root forced $W$, no strict internal advance
+could see both signs, since such an advance forces $p$.
+The signs against $c$ are Boolean terminal tests. Taking
+least restrictions to either sign and advancing them
+independently would force the cone to be the excluded fork.
+For $i=4$ a state 1 witness also supplies a raw pure $I$-edge
+$ab$ omitting $p$ by \cite[Lemma 2]{four}.
+
+For $i=2$ keep the product with $c$. Its pure internal
+truth of $p$ is $z$, and with $c$ retained it is $z$
+conjoined with a regular sign guard. For $i=4$ the following
+choice controls the other slices. It works for arbitrary
+substituted premises $A$.
+
+\begin{lemma}\label{norm}
+For $i=4$ one can take a product with a principal internal
+cone $K=\up y$, the column $c$, and one or two external
+$I$-vertices, forcing the premises and with its root maximal
+of state 4. On $K$ alone $p$ is true except possibly at $y$,
+and $K\star\{c\}$ has no state 1. When both external rows
+are present their pure pair omits $p$. For one retained row
+$a$ and $u>y$, the pure value of $p$ at $(u,a)$ is true
+exactly when every terminal above $u$ forms a true pure
+pair with $a$. If there is only one external row this
+equivalence holds also at $y$.
+\end{lemma}
+\begin{proof}
+First consider products with principal internal $I$-cone
+$Y$, a raw omitted $I$-pair $ab$ and the column $c$. Use
+empty raw masks on the edges to $c$ and on the external
+triple. Allow the raw pair to vary. Require that $p$ on $Y$
+be true except possibly at its root, that $Y\star\{c\}$
+have no state 1, and that the full product see state 2.
+These products exist by taking $Y=\up x$ above. The root
+has state 4 since $abc$ witnesses state 1. Minimize the
+number of distinct assignments of the finite raw alphabet
+on terminals of $Y$.
+
+Take a maximal state 4 point of this product, using compactness
+and the clopen state test. It retains $c$, an internal
+point $y$, and at least one of $a,b$. Without the internal
+coordinate it cannot reach state 2, and without the external
+rows it cannot reach state 1. Restrict to its cone.
+Write $K=\up y$. A terminal $v$ is bad for $a$ when its
+pure pair with $a$ omits $p$. This depends only on its raw
+assignment since all cross masks are empty.
+
+At $(u,a,c)$ state 1 is accessible precisely when some
+terminal above $u$ is bad for $a$. A bad terminal gives a
+triple witnessing state 1. Conversely a state 1 witness
+must keep $a$ and the internal factor. A terminal of the
+opposite sign to $a$ must be bad, since otherwise it
+would give an upper triple seeing both signs, contrary to
+$W$. In particular if $(u,a)$ omits $p$ with no such bad
+terminal available, $(u,a,c)$ has state 2.
+
+If both rows are retained at the maximal point, such an
+omission cannot occur for $u>y$. Restoring $b$ would give
+access also to state 1 on $abc$, contrary to maximality.
+The same holds interchanging the rows.
+
+Suppose only $a$ is retained. There is a bad terminal $v$
+above $y$, since state 1 is accessible. If some $u\ge y$
+gives an omission with all terminals good, use $\up u$ as
+a new internal cone and $a,v$ as the new external pair,
+copying their raw edge. Keep $c$. The first two requirements
+persist by restriction. Dropping the new vertex $v$ gives
+exactly the old cone at $(u,a,c)$, hence state 2. But the
+new internal cone has lost at least the assignment of $v$,
+contrary to minimality. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Use the product just obtained. On the internal slice with
+a given set of rows but no column, start with the guard
+$\top$ for no rows, the regular guard requiring all terminals
+good for a specified single row, and $\bot$ for both rows.
+Conjoin $z$ whenever the original root value on that slice
+is false. With $c$ retained conjoin also unanimity of the
+positive sign, using false if an external row is negative.
+All guards are right of weight one, since they are double
+negations of Boolean tests or conjunctions of such tests.
+These prescriptions give the original $p$ on every slice.
+
+They remain persistent for arbitrary internal replacements.
+The guards decrease on adding rows. Whenever a smaller
+row set requires $z$, a larger one does too by original
+persistence. The sign test also respects deletion. On
+deleting the internal coordinate, a pure external singleton
+forces $p$, a pure omitted pair already has a false slice,
+and with $c$ the same sign condition holds on the remaining
+rows. The value at $c$ is true. For other letters take
+their original substitution formulas on the raw product,
+using empty masks across factors. This gives old formulas
+on each slice by the translation of Lemma~\ref{prod} and
+is persistent for every replacement. In particular $q$ is
+read by its actual formula even inside the right parameters.
+The lemma matches the failure of $F_i$. The product of the
+replacement simplex with the external simplex is a simplex
+on the disjoint union, giving the asserted bound.
+\end{proof}
+
+\section{Two distinct state 2 points}
+
+The following consequence no longer supposes that $A$ is
+in the language of Theorem~\ref{main}. Define
+\[
+                           E=R\lor W\lor\nr W.
+\]
+
+\begin{corollary}\label{copy}
+Suppose $F_4\notin H$ and on the product of Lemma~\ref{norm}
+the root sees two different state 2 points. Then both
+external rows $a,b$ remain and neither has a bad terminal
+in $K$. The points omitting $E$ are precisely $(u,a,b,c)$
+for $u\in K$, ordered as $K$.
+\end{corollary}
+\begin{proof}
+With just one row $a$ every active point retaining $a$ can
+reach state 1 by Lemma~\ref{norm}. Dropping it leaves at
+most one active point, so both rows must remain. A state 2
+witness keeps $y$, since any advance with both rows restored
+and $c$ retained still sees state 1 on $abc$. It drops at
+least one row. If a terminal is bad for $a$, a state 2
+witness cannot keep $a$. Nor can it drop both rows, for
+then restoring just $a$ gives a proper state 4 successor.
+Only $(y,b,c)$ remains, impossible. Likewise for $b$.
+
+Now state 1 is accessible exactly with both rows and the
+column retained. On $abc$ the formula $W$ holds. In the
+presence of any internal coordinate take an internal terminal
+and the external row opposite in sign. Their pair is true,
+so with $c$ they give an upper point seeing both signs.
+Thus $W$ fails precisely as required on the indicated copy.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{types} \emph{Which upper types suffice for the uniqueness
+problem for Medvedev logic?}, \texttt{ml-upper-types.tex}.
+\bibitem{four} \emph{Four fixed conclusions for Medvedev uniqueness
+and the cones of their maximal failures}, \texttt{ml-four-conclusions.tex}.
+\bibitem{reg} \emph{Regular parameters and one dense letter at
+two fixed Medvedev conclusions}, \texttt{ml-regular-conclusions.tex}.
+\end{thebibliography}
+\end{document}

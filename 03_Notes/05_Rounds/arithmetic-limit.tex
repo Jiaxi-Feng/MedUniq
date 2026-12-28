@@ -1,0 +1,786 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={Arithmetic models of the finite-round limit},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}Arithmetic representation}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 27 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Req}{\mathcal J}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\Ter}{\operatorname{Ter}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\nil}{\mathord{\partial}}
+\newcommand{\rr}{\mathbin{\upharpoonright}}
+\newcommand{\st}{\mathbin{\ast}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\rightI}{\mathcal R_I}
+\newcommand{\finit}{\mathcal W}
+\newcommand{\extcl}{\mathcal E_I}
+\newcommand{\univI}{T_I}
+\newcommand{\fml}{\mathcal L}
+\newcommand{\al}{\Sigma}
+\newcommand{\mo}{m_i}
+\newcommand{\kw}{k}
+\newcommand{\oi}{\overline i}
+\newcommand{\RI}{\mathcal R_i}
+\newcommand{\vis}{\mathcal V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cw}{\operatorname{cw}}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\RG}{\mathcal R_G}
+\newcommand{\EG}{\mathcal E_G}
+\newcommand{\TG}{T_G}
+\newcommand{\mg}{m_G}
+\newcommand{\cls}{\mathcal C}
+\newcommand{\fs}{\mathcal S}
+\newcommand{\paral}{\mathrel{\Vert}}
+\newcommand{\ade}{\mathord{+}}
+\newcommand{\terset}{D}
+\newcommand{\full}{K}
+\newcommand{\tc}{\mu}
+\newcommand{\ineq}{\mathrel{\not\le}}
+\newcommand{\ep}{\mathcal E}
+\newcommand{\proj}{\rho}
+\newcommand{\rk}{\lambda}
+\newcommand{\rrf}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\amin}{a_*}
+\newcommand{\bmin}{b_*}
+\newcommand{\ma}{\mathcal M}
+\newcommand{\ca}{\mathcal A}
+\newcommand{\cb}{\mathcal B}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\Min}{\operatorname{Min}}
+\newcommand{\bx}{\mathsf X}
+\newcommand{\by}{\mathsf Y}
+\newcommand{\bp}{\mathsf P}
+\newcommand{\bq}{\mathsf Q}
+\newcommand{\bn}{\mathsf N}
+\newcommand{\bb}{\mathsf B}
+\newcommand{\nr}[1]{\neg_{#1}}
+\newcommand{\HG}{H_0}
+\newcommand{\pro}{\mathbin{\odot}}
+\newcommand{\ii}{\mathsf I}
+\newcommand{\jj}{\mathsf J}
+\newcommand{\mone}{m}
+\newcommand{\fail}{\not\Vdash}
+\newcommand{\fla}{\mathsf T}
+\newcommand{\Sb}{\mathcal S}
+\newcommand{\pen}{\mathcal P}
+\newcommand{\htest}{\mathsf H}
+\newcommand{\br}[1]{[#1]}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ax}{\mathsf A}
+\newcommand{\tp}{\mathrm{tp}}
+\newcommand{\NW}{\mathsf W}
+\newcommand{\halt}{\mathbf 0'}
+\newcommand{\data}{\mathsf D}
+\newcommand{\slot}{\mathsf S}
+\newcommand{\aux}{\mathsf L}
+\newcommand{\HH}{\mathsf{H}}
+\newcommand{\VV}{\mathsf{V}}
+\newcommand{\TT}{\mathsf{T}}
+\newcommand{\FR}{\mathsf{F}}
+\newcommand{\CPC}{\mathsf{CPC}}
+\newcommand{\FP}{\mathsf{A}^{\flat}}
+\newcommand{\leg}{\mathsf{Leg}}
+\newcommand{\gen}{\mathcal{W}}
+\newcommand{\dd}{\delta}
+\newcommand{\cst}{\operatorname{cost}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\KP}{\mathsf{KP}}
+\newcommand{\om}{\mathrel{\not\Vdash}}
+\newcommand{\ham}{\mathbin{\#}}
+\newcommand{\gd}{G}
+\newcommand{\SU}{\mathsf{SU}}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\Km}{K}
+\newcommand{\Rol}{\mathcal R}
+\newcommand{\Ax}{\mathcal D}
+\newcommand{\CI}{\mathcal C}
+\newcommand{\Fm}{\mathrm{Fm}}
+\newcommand{\ups}{\operatorname{Up}}
+\newcommand{\Cl}{\operatorname{cl}}
+\newcommand{\Om}{\Omega}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\Nat}{\mathbb N}
+\newcommand{\AT}{\operatorname{Th}(\Nat)}
+\newcommand{\str}{\mathcal N}
+\newcommand{\Trc}{\operatorname{tr}}
+\newcommand{\Prefix}{\operatorname{Seg}}
+\newcommand{\Eqs}{\mathsf E}
+\newcommand{\UA}{\mathsf U}
+\newcommand{\Sub}{\operatorname{Sub}}
+\newcommand{\isform}{\operatorname{Form}}
+\newcommand{\iw}{\mathsf w}
+\newcommand{\ib}{\mathsf b}
+\newcommand{\bad}{\mathsf{Bad}}
+\newcommand{\OK}{\mathsf{OK}}
+\newcommand{\depth}{\operatorname{depth}}
+\newcommand{\tst}{\mathsf{Test}}
+\newcommand{\ar}{\mathsf{Ar}}
+\newcommand{\Bit}{\operatorname{bit}}
+\newcommand{\exs}{\mathsf{Ext}}
+\newcommand{\Natst}{\mathbb N_{\rm st}}
+\newcommand{\CN}{\mathcal C}
+\newcommand{\ARA}{\mathcal A}
+\newcommand{\fa}{\mathcal F}
+\newcommand{\Code}[1]{\ulcorner #1\urcorner}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 27 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries Arithmetic models of the finite-round limit\par}
+\vspace{5pt}
+{\large\color{slate}An exact correspondence with coded truth tables and bounded witness nesting\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+Let $K_\omega$ be the intersection of the finite derivatives
+of the space of intermediate logics with disjunction contained
+in Medvedev logic. We characterize its members as the standard
+traces of solutions to the substitution equations in models
+of true arithmetic. The truth predicate must admit a numerical
+code for its restriction to each internally finite initial
+segment. There is no requirement that a witness for a
+standard input be standard. We also characterize $K_{3+n}$
+by allowing $n$ nested calls to a witness function in ground
+tests over an arithmetic language. This distinguishes two
+ways of extending the finite games, by standard witnesses
+and by internal witnesses.
+
+\section{The arithmetic statement}
+
+Fix a primitive recursive coding of formulas in countably
+many letters, constants $\bot,\top$ and the connectives
+$\land,\lor,\to$. Use codes for simultaneous substitutions
+specified by finite lists, fixing all other letters. We index
+the substitution tests by the code $i$ of the implication
+$A\to B$ itself, with a vacuous test at other codes. Use
+the usual natural numbers for the coding. Arithmetic
+notations for parsing, finite sequences and bits abbreviate
+arithmetical definitions, including their fixed default values
+on malformed inputs.
+
+Let $\str\models\AT$. Thus the arithmetic part of $\str$
+satisfies every first-order sentence true in the usual
+natural numbers. The additional predicate $\UA$ is a set
+of elements of $\str$, with no definability assumption.
+Say that it is \emph{amenable} here if
+\begin{equation}\label{amen}
+  \forall k\ \exists s<2^k\ \forall i<k\
+       \big(\UA(i)\longleftrightarrow \Bit(s,i)=1\big).
+\end{equation}
+This condition includes nonstandard $k$ when the arithmetic
+model is nonstandard. It does not say that the predicate
+itself is coded by one number. We identify a string with
+its length and bit code, writing $s|k$ for a prefix where
+lengths are clear.
+
+The equations $\Eqs(\UA)$ require falsity off formula codes
+and, on internal formulas, the following conditions:
+\begin{equation}\label{eq}
+\begin{aligned}
+ &\neg\UA(p),\qquad\neg\UA(\bot),\qquad\UA(\top),\\
+ &\UA(A\land B)\ \longleftrightarrow\ \UA(A)\land\UA(B),\\
+ &\UA(A\lor B)\ \longleftrightarrow\ \UA(A)\lor\UA(B),\\
+ &\UA(A\to B)\ \longleftrightarrow\
+        \forall\sigma\big(\UA(\sigma A)\Rightarrow\UA(\sigma B)\big).
+\end{aligned}
+\end{equation}
+All quantifiers here are internal. In the first line $p$
+ranges over letter codes. These are the equations of
+\cite{game}, now with arithmetic coding. Put
+$\Trc(\UA)=\{A:\UA(\Code A)\}$ for the set of
+\emph{standard} formulas accepted by $\UA$.
+
+Write $[D]$ for membership of $D$ in an ordinary logic.
+With the product topology of finite signed memberships, set
+\[
+\begin{aligned}
+ K_0&=\{L\subseteq\ML: L\text{ is an intermediate logic with DP}\},\\
+ O_i&=[A\to B]\cup\bigcup_\sigma
+                        ([\sigma A]\setminus[\sigma B]),\\
+ K_{j+1}&=\bigcap_i\overline{K_j\cap O_i},\qquad
+ K_\omega=\bigcap_{j<\omega}K_j .
+\end{aligned}
+\]
+Here DP denotes the disjunction property. The nonvacuous
+line for $O_i$ uses $i=\Code{A\to B}$. Vacuous tests hold
+everywhere. Medvedev logic $\ML$ is validity on all finite
+simplices, the nonempty subsets of a finite nonempty vertex
+set ordered towards smaller subsets.
+
+\begin{theorem}\label{limit}
+For a set $L$ of ordinary formulas the following conditions
+are equivalent.
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+\item $L\in K_\omega$.
+\item $L=\Trc(\UA)$ in some model of
+$\AT+\eqref{amen}+\Eqs(\UA)$.
+\end{enumerate}
+A countable arithmetic model suffices. In (ii) one may
+even require the arithmetic reduct to satisfy the full
+true theory in any fixed countable expansion of the standard
+natural numbers by numerical relations and functions.
+\end{theorem}
+
+\begin{corollary}\label{proof}
+$K_\omega=\{\ML\}$ if and only if for each standard
+$F\in\ML$ there is a first-order proof
+\[
+         \AT+\eqref{amen}+\Eqs(\UA)\ \vdash\ \UA(\Code F).
+\]
+No induction scheme for arbitrary formulas in the expanded
+language with $\UA$ is included here.
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{limit} and first-order completeness. The
+ordinary predicate $\ML$ is a solution and the sets $K_j$
+are decreasing subsets of $K_0$. A proof can use only
+finitely many true arithmetic sentences. The collection
+of permitted arithmetic premises is not an effective axiom list.
+\end{proof}
+
+\section{The initial bound inside arithmetic}
+
+We first derive the upper bound by Medvedev logic directly
+from the equations. The argument matters because the input
+formulas and proof lengths may be nonstandard. True arithmetic
+by itself has no induction rule involving the new predicate.
+
+\paragraph{Bounded truth tables.}
+If $f(\mathbf u,i)$ is a fixed total arithmetically defined
+function in the base language, its values for $i<n$ have
+an upper bound in $\str$. This is a true first-order assertion
+of arithmetic. Hence tests of $\UA(f(\mathbf u,i))$ on a
+bounded interval can be replaced by bits of a single code
+from \eqref{amen}. The same works for finitely many such
+functions and internally finite arrays, by coding the indices.
+Ordinary arithmetic induction with the resulting numerical
+parameters then applies. We use this argument only when the
+needed queries are bounded independently of the truth predicate.
+
+\begin{lemma}\label{base}
+An amenable solution of \eqref{eq} respects substitution
+and modus ponens on internal codes, contains the conclusions
+of all internal proofs in Kreisel--Putnam logic, and accepts
+only formulas internally valid on finite simplices.
+\end{lemma}
+\begin{proof}
+For a fixed substitution $\theta$ prove
+$\UA(D)\Rightarrow\UA(\theta D)$ along the subformulas of
+one internal formula. The implication step follows from
+\eqref{eq} by composing each $\sigma$ with $\theta$. The
+other steps use the lattice equations and the constants.
+This induction uses only $D$ and $\theta D$ on a fixed
+internal list. In particular it does not induct on a statement
+universally quantified over new substitutions. Modus ponens
+follows by taking the identity.
+
+For the intuitionistic axiom schemes there is a useful
+external check. Take internal substitution codes as worlds,
+ordered by postcomposition, and read a letter with internal
+formula value $D$ at $\theta$ by $\UA(\theta D)$.
+This valuation persists by substitution closure. For every
+\emph{standard} formula scheme an external induction on the
+scheme, using \eqref{eq}, gives the same truth test on
+arbitrary internal formula inputs. The worlds form a preorder,
+which suffices for the intuitionistic semantics. This proves
+all instances of a fixed finite Hilbert basis for $\IPC$,
+including those on internal inputs. Induct on the lines of
+an internal proof using the bounded truth table on its lines.
+Thus $\UA$ contains every internally intuitionistically
+provable formula.
+
+Here is the extra axiom. For $G=\neg D$, if
+$\UA(G\to(B\lor C))$, then
+$\UA(G\to B)$ or $\UA(G\to C)$. If $G$ is internally
+classically inconsistent, use its intuitionistic refutation.
+Otherwise use the projective substitution for a regular guard
+\cite[Lemma 2]{first}. For an internal assignment satisfying
+$G$, put $\theta p=G\to p$ at its true letters and
+$\theta p=G\land p$ at its false letters, on the finite
+alphabet of $G$. Then $\theta G$ and
+$G\to(E\leftrightarrow\theta E)$ are internally provable
+in $\IPC$. The corresponding assertions about numerical
+proof codes are true arithmetic, by the ordinary projectivity
+argument. Apply $\theta$, modus ponens and the join equation,
+then the equivalences under $G$. This proves the rule for
+all internal instances. The implication equation turns the
+rule into the Kreisel--Putnam axiom. The proof-line induction
+applies again with that axiom included.
+
+Classical soundness on internal inputs follows by specialization
+to constants and the internal intuitionistic truth tables for
+closed formulas. We give details for the last step to $\ML$.
+The following statement about syntax and finite valuations
+is true in ordinary arithmetic:
+\begin{quote}\small
+For every formula $D$ with a finite simplex countervaluation
+there is a substitution $\theta$ for which Kreisel--Putnam
+logic proves $\theta D$ equivalent to a finite disjunction of
+classically invalid formulas, allowing the empty disjunction.
+\end{quote}
+To verify it, restrict to a counterexample at the whole
+vertex set $V$. Label the Boolean masks of sufficiently
+many bits onto $V$. Write $G_T$ for the regular test that
+the mask maps into $T\subseteq V$. Substitute for a letter
+the join of the $G_T$ on its true nonempty teams.
+Inductively the image of every formula is equivalent in
+Kreisel--Putnam logic to this same expression for its
+truth set. For meets use intersection of sets. For an
+implication distribute a join on the left and apply
+Kreisel--Putnam to distribute the joins on the right
+under each regular guard. Use
+\[
+                  G_S\to G_T\ \equiv_{\IPC}\ G_{(V\setminus S)\cup T}.
+\]
+This identity follows from regularity and Boolean
+comparison. After distribution a nonempty set $W$ satisfies
+the resulting expression exactly when for each antecedent
+team $S$, its intersection $W\cap S$ is empty or a
+consequent team. This is the simplex implication clause.
+Equivalently one can include the empty team in every
+downward closed list, since $G_\emptyset$ is bottom.
+No disjunct for $D$ uses $V$, so every disjunct is
+classically invalid by surjectivity.
+
+This arithmetical assertion holds in $\str$. If an internally
+refutable $D$ were accepted, substitution and the coded proof
+would give acceptance of the indicated disjunction.
+An accepted internally finite join has an accepted disjunct
+by the join equation and bounded truth tables for its partial
+joins. This contradicts classical soundness.
+\end{proof}
+
+\section{Arithmetic tests for extendibility}
+
+A set of formulas is viewed as a binary sequence with zeros
+off formula codes. For each standard $j$ let $P_j(k,s)$ say
+that string $s$ of length $k$ extends to a member of $K_j$.
+These predicates are arithmetical. We give the recursion
+because we will apply it to nonstandard prefix lengths.
+
+There is a recursive tree for $K_0$. At a string of length
+$m$ exclude witnessed violations of the following conditions,
+checking codes below $m$ and only using bits available there.
+Use zeros off the formulas, include all conclusions of
+intuitionistic proofs, require modus ponens and substitution
+closure, impose DP, and exclude any accepted formula with a
+finite simplex countermodel. Enumerate possible witnesses so
+that all checks made at a shorter length are kept. Each
+violation has a finite witness. Thus $P_0(k,s)$ is equivalent
+to existence of extensions on this tree to all lengths
+$m\ge k$, by finite branching.
+
+Let $\OK_i(l,u)$ mean that the bits in string $u$ already
+exhibit membership in $O_i$. This includes the vacuous case.
+For implications one either sees the positive bit for $i$
+or there is a substitution with both required bits present
+and of the right signs. The latter substitution may be
+arbitrarily large. Put
+\[
+ V_j(m,t,i)\quad\Longleftrightarrow\quad
+ \exists l\ge m\ \exists u<2^l\
+   \big(u|m=t\ \land\ P_j(l,u)\ \land\ \OK_i(l,u)\big).
+\]
+By openness this is exactly nonemptiness of
+$K_j\cap[t]\cap O_i$, where $[t]$ denotes the cylinder.
+We have the recursion
+\begin{equation}\label{next}
+\begin{split}
+ P_{j+1}(k,s)\ \Longleftrightarrow\
+      \forall m\ge k\ \exists t<2^m\ \big(
+       t|k=s\ \land\ P_j(m,t) \\
+                   {}\land\ \forall i<m\ V_j(m,t,i)\big).
+\end{split}
+\end{equation}
+Indeed a member of $K_{j+1}$ supplies all its prefixes.
+Conversely the displayed requirements on $t$ are inherited
+by prefixes down to length $k$. Take a branch by finite
+branching. Every initial neighborhood of the branch meets
+$K_j\cap O_i$ for every fixed $i$, by going to a sufficiently
+long prefix. Thus the branch belongs to $K_{j+1}$.
+This proves the recursion in ordinary arithmetic. Inside
+a model of true arithmetic we use these fixed definitions
+for each standard $j$. No satisfaction predicate for
+arithmetic is required.
+
+\begin{proposition}\label{prefix}
+For every standard $j$, in every model in
+Theorem~\ref{limit}(ii), all internal prefixes of $\UA$
+satisfy $P_j$.
+\end{proposition}
+\begin{proof}
+At $j=0$ each internal prefix lies on the tree by
+Lemma~\ref{base}, \eqref{eq} and \eqref{amen}. Its extensions
+to all internal lengths are given by the same predicate.
+Suppose the assertion holds at $j$. For every internal
+$m\ge k$ take $t$ to be the length-$m$ prefix. For any
+$i<m$, the equations supply either a positive implication
+or an internal substitution witnessing its omission, unless
+the test is vacuous. Take a longer prefix $u$ containing
+all the required bits. By the induction hypothesis it
+satisfies $P_j$, proving $V_j(m,t,i)$. Now apply
+\eqref{next}. This is an external induction on standard $j$.
+\end{proof}
+
+Every standard prefix is a pair of standard integers, and
+its $P_j$ test agrees with ordinary arithmetic. Closedness
+therefore gives $\Trc(\UA)\in K_j$ for every standard $j$.
+This proves one implication of Theorem~\ref{limit}.
+
+\section{Obtaining the internal witnesses}
+
+Expand the chosen base language of arithmetic by Skolem
+functions for its own formulas, interpreted on the standard
+natural numbers by the least witness, with default zero.
+The base language may already contain any countable list
+of additional numerical functions and relations with their
+fixed standard meanings. Use the full first-order theory of
+this standard expansion. Call the resulting theory $T_{\ar}$.
+The extra symbols in what follows are \emph{outside} the
+base language. In particular the arithmetic Skolem functions
+cannot search a set given by the new predicate.
+
+Introduce $\UA$, a function $\ib$ coding its initial segments
+as in \eqref{amen}, and a numerical function $\iw$. For a
+number $i$ coding $A\to B$, the condition $\tst(i)$ says
+\[
+ \neg\UA(i)\ \Longrightarrow\
+ \big(\iw(i)\text{ is a substitution }\sigma\ \land\
+                     \UA(\sigma A)\land\neg\UA(\sigma B)\big).
+\]
+It is vacuous otherwise. At this step it is useful to
+separate the reverse implication in the last equation of
+\eqref{eq} from all its other clauses.
+
+\begin{proof}[Proof of Theorem~\ref{limit}, from (i) to (ii)]
+Require the following first-order theory.
+\begin{enumerate}[label=\arabic*.]
+\item Take $T_{\ar}$, the initial segment condition with
+function $\ib$, and the prescribed standard trace $L$ by
+one assertion per standard formula.
+\item Take the equations \eqref{eq} except the direction
+requiring existence of witnesses. Retain all requirements
+on malformed codes.
+\item For each closed numerical term $t$ in the enlarged
+language, including $\iw,\ib$, require $\tst(t)$.
+\end{enumerate}
+
+Each finite part holds in the standard numbers with a
+suitable interpretation of the extra symbols. Here are the
+details of the dependence of these interpretations. List the
+subterms of the finitely many witness tests, including the
+calls returning their witnesses. Evaluate in dependency
+order. Start with $L\in K_m$, where $m$ is the total number
+of witness calls in this finite computation. Keep any
+prescribed finite trace signs. A call to a base function
+uses the fixed interpretation. A call to $\ib(k)$ records
+the actual prefix of the current logic, adding all its
+finitely many bits to the commitments.
+
+At a call to $\iw(i)$, reuse any previous answer on that
+same numerical input. Otherwise choose zero for a vacuous
+test or a present implication, retaining the positive sign
+in the latter case. For a missing implication apply a
+survival step from the current $K_j$ to $K_{j-1}$,
+preserving all earlier commitments and this omission.
+Record the resulting substitution and commit its two signs.
+There are enough rounds. Each subsequent change keeps all
+earlier evaluated term values correct. For consistency on
+repeated inputs, the same convention applies to prefixes.
+The final ordinary logic gives $\UA$ and the full function
+$\ib$. Complete the partially specified $\iw$ arbitrarily.
+Every ordinary logic in $K_0$ satisfies the universal
+direction and all other retained clauses of \eqref{eq}.
+
+Use compactness and take the substructure generated by
+the closed terms in a resulting model. Its arithmetic
+reduct is elementary in the larger arithmetic reduct
+by the arithmetic Skolem functions. Each of the universal
+conditions with the new predicate is retained. For the
+prefix condition one can use its universal form with
+$\ib$ specified. Every element now has a closed term, so
+all the witness requirements hold, giving the missing
+direction of \eqref{eq}. The structure is countable and
+has the prescribed trace.
+\end{proof}
+
+The arithmetic expansion in the theorem can name, for
+example, the actual truth values of any countable family
+of questions about ordinary finite codes. One cannot add
+a Skolem function for the entire expanded language with
+$\UA$ by this argument. Its value could change on altering
+the logic past every committed prefix.
+
+\section{Counting nested calls exactly}
+
+For the finite version we use the simultaneous witness
+theorem \cite[Theorem 7]{first}. From $L\in K_{j+1}$ with
+$j+1\ge3$ and a finite list of its omitted implications
+one may move to one $M\in K_j$, in any given neighborhood
+of $L$, with witnesses for the entire list. The substitutions
+may differ. This follows by combining failures with strong
+union and separating the responses under two complementary
+regular guards. Its use below is the reason for starting at
+stage three.
+
+A closed term has depth zero if no $\iw$ occurs in it. At
+a call of $\iw$ take one plus the input depth, and at
+every other function, including $\ib$, take the maximum
+input depth. Constants have depth zero. Write $T_n$ for
+the following theory, for $n\ge0$:
+\begin{enumerate}[label=\arabic*.]
+\item $T_{\ar}$ and the full prefix coding condition with
+$\ib$ for $\UA$.
+\item $\forall k\ P_3(k,\ib(k))$.
+\item $\tst(t)$ for every closed term $t$ of depth $<n$.
+\end{enumerate}
+In particular no witness tests are required in $T_0$.
+The term for the returned witness in a required test may
+have depth exactly $n$.
+
+\begin{theorem}\label{nested}
+The sets $\Trc(\UA)$ occurring in models of $T_n$ are
+exactly the members of $K_{3+n}$. The statement holds for
+any fixed countable arithmetic expansion as in Section~4.
+\end{theorem}
+\begin{proof}
+For $L\in K_{3+n}$ require its standard trace. In the finite
+satisfiability proof of Section~4, evaluate all depth-zero
+subterms first. At depth $j+1$ the arguments to all new
+witness calls have already been computed. Preserve all the
+truth values needed to distinguish the vacuous, present and
+failed cases. For the failed cases move in one step from
+$K_{3+n-j}$ to $K_{3+n-j-1}$ using simultaneous witnesses.
+Retain earlier answers and their signs, then complete the
+evaluation of all subterms of this depth before the next
+group of calls. If the group of failures is empty we may
+use the same logic in the lower stage. All $\ib$ calls of
+the given depth use these commitments as in Section~4.
+At the end the ordinary logic belongs to $K_3$, giving
+the universal requirement in item 2. Compactness gives
+a model of $T_n$ with the desired trace.
+
+Conversely in any model of $T_n$ we prove for $r=n,n-1,\ldots,0$
+that every closed term $k$ of depth at most $r$ satisfies
+\begin{equation}\label{depthtest}
+                  P_{3+n-r}(k,\ib(k)).
+\end{equation}
+The start is item 2. Suppose the assertion holds for
+$r+1$, and put $j=3+n-r-1$. If $P_{j+1}(k,\ib(k))$
+fails, \eqref{next} gives a failing length $m\ge k$.
+It can be chosen by an arithmetic Skolem function on
+$k,\ib(k)$, so $m$ is given by a term of depth at most
+$r$. The string $t=\ib(m)$ extends the required prefix
+and satisfies $P_j(m,t)$ by induction. Some $i<m$ must
+therefore fail $V_j(m,t,i)$. Again the arithmetic Skolem
+function on numerical parameters $m,t$ gives such an
+$i$ at depth at most $r$.
+
+The condition $\tst(i)$ is available. Using $\iw(i)$ if
+necessary, choose a length $l\ge m$ containing the required
+bits for $\OK_i(l,\ib(l))$. Parsing, applying a substitution
+and bounding the resulting codes are arithmetic functions,
+so the length is given by a term of depth at most $r+1$.
+Equation~\eqref{depthtest} at $r+1$ gives
+$P_j(l,\ib(l))$, contrary to the choice of $i$. At $r=0$
+all standard lengths are included, and closedness proves the
+claim.
+\end{proof}
+
+A useful feature of the converse is that unrestricted
+arithmetic searches \emph{on numerical parameters} cost
+no witness depth. With an already coded prefix as input,
+a search may examine every bit of that prefix at once.
+An unbounded search through $\UA$ is a different operation.
+
+\section{Uniform bounds within one internal batch}
+
+\begin{proposition}\label{collection}
+In each model satisfying Theorem~\ref{limit}(ii), for
+every internal $m$ there is an internal $b$ such that every
+omitted implication of code below $m$ has a substitution
+witness of code below $b$. The least witnesses on that
+interval, using zero for vacuous cases, form a coded list.
+\end{proposition}
+\begin{proof}
+By Proposition~\ref{prefix} every internal prefix satisfies
+$P_3$. In particular the standard strong union law is present.
+Indeed it is present in all members of $K_3$ and we can
+take a standard prefix containing its bit. Lemma~\ref{base}
+permits all internal instances of this law.
+
+Using the initial segment code form the internal list of
+omitted implications to be answered. For an empty list there
+is nothing to do. Combine two entries $A\to R$ and $B\to Q$
+to form
+\[
+  ((\neg t\to A)\land(\neg\neg t\to B))
+         \to((\neg t\to R)\lor(\neg\neg t\to Q))
+\]
+with a fresh letter $t$. It is omitted if both entries are
+omitted. This follows by strong union as in
+\cite[Theorem 7]{first}, using $\neg t\land A,\neg\neg t\land B$
+as the two inputs and the guarded conclusions as the two
+outputs. The two implications inside the strong union premise
+give the two guarded assumptions. DP and specialization of
+$t$ would otherwise yield one of the original implications.
+The internal list of successive combinations is computed by
+arithmetic alone from the coded list. Bounded truth tables
+therefore give omission at its last entry.
+
+Use \eqref{eq} once at that last entry. A witness at a combined
+test gives for each child an accepted $G\to A'$ and an omitted
+$G\to R'$, with $G$ a substituted regular guard. The guard
+is internally classically consistent, and the projective
+substitution in Lemma~\ref{base} recovers a child witness
+by composition. This decoding can use the first satisfying
+Boolean assignment, found arithmetically from the guard,
+with a fixed default for malformed data. The entire decoding
+is a total numerical computation on the list and its last
+witness, with no further search of $\UA$. Ordinary arithmetic
+supplies a code for the computation, also at nonstandard
+lengths. Induction using its bounded truth tables verifies
+all child witnesses. Bound the resulting list of codes by
+one plus its maximum. Testing all smaller candidates for
+least witnesses now also uses only a bounded table of
+predicate queries.
+\end{proof}
+
+This gives internal collection for the displayed witness
+relation. It does not supply a standard bound, even on a
+single standard input. Nor does it prove that an arbitrary
+internally long sequence of dependent batches has a numerical
+code.
+
+\paragraph{The difference from the original question.}
+In the standard natural numbers \eqref{amen} is automatic
+and \eqref{eq} is precisely structural completeness with
+disjunction for intermediate logics \cite{game}. On an
+arbitrary model a standard trace is structurally complete
+exactly when each of its omitted standard implications has
+a \emph{standard} witness. The implication from right to left
+uses the ordinary syntax on the standard part. In the other
+direction the trace itself supplies the standard substitutions.
+Thus the original problem concerns the standard model, whereas
+the limit conjecture asks for agreement on standard formulas
+over all the arithmetic models above. The representation theorems
+do not decide either assertion.
+
+\section{The first step beyond the limit}
+
+Name in the base arithmetic structure the relation
+$P_\omega(k,s)$ of extension to $K_\omega$. This is an
+allowed numerical relation in Theorem~\ref{limit}, without
+any assumption of arithmetical definability. Say
+that $d$ \emph{answers up to} $h$ if $d>h$ and every
+omitted implication of code below $h$ has a witness with
+both substituted formula codes below $d$. The witness
+itself need not have code below $d$.
+
+\begin{theorem}\label{cuts}
+For $n\ge0$ we have $L\in K_{\omega+n}$ if and only if
+there is a model as in Theorem~\ref{limit}(ii), with this
+base expansion and trace $L$, and numbers
+\[
+ c_0<c_1<\cdots<c_n,\qquad
+      P_\omega(c_n,\ib(c_n)),
+\]
+where $c_0$ exceeds every standard integer and, for each
+$r<n$, $c_{r+1}$ answers up to $f(c_r)$ for every
+parameter-free total unary function definable in the base
+arithmetic structure. Here $\ib(k)$ is the code in
+\eqref{amen}. These function requirements form a scheme,
+and include the identity.
+\end{theorem}
+\begin{proof}
+For necessity use the construction of Section~4 with new
+constants for these numbers. Express each answering requirement
+arithmetically on the coded prefix at the larger cutoff.
+In a finite part choose $c_0$ larger than all its prescribed
+standard bounds. For each successive pair take the maximum
+of $c_r$ and all finitely many required $f(c_r)$. Commit
+the current prefix up to that maximum. Apply the simultaneous
+witness step to all its omissions and choose the next cutoff
+containing their witness signs. The same step works at a
+successor of an infinite ordinal, since it uses only strong
+union, the derivative definition and decoding inside the
+previous stage. After $n$ steps the current logic belongs
+to $K_\omega$. Commit its prefix below $c_n$. Now evaluate
+the finitely many witness terms as in Section~4, with the
+constants already assigned. There are enough remaining finite
+stages. The cutoff conditions pass to the closed term hull
+by arithmetic elementarity and prefix coding.
+
+For sufficiency, \eqref{next} holds also at successors of
+$K_\omega$ by the same compactness proof. This defines each
+$P_{\omega+j}$ in the base expansion. We show by descending
+external induction on $r=n,\ldots,0$ that for every $k\le c_r$
+we have $P_{\omega+n-r}(k,\ib(k))$. The start follows by
+prefix closure. In the step put $\alpha=\omega+n-r-1$.
+If $P_{\alpha+1}$ fails at such a prefix, let $m$ be its
+first failing length in \eqref{next}. A base function of
+$c_r$ bounds $m$ by taking the maximum of these first
+failures, with default zero, over all strings of length at
+most $c_r$. Thus $c_{r+1}>m$ and all tests below $m$ have
+their required signs below $c_{r+1}$. By induction the
+prefixes of lengths $m$ and $c_{r+1}$ satisfy $P_\alpha$.
+They give the string $t$ and all the witnesses for
+$V_\alpha$ in \eqref{next}, a contradiction. At $r=0$ the
+standard prefixes therefore extend to $K_{\omega+n}$.
+\end{proof}
+
+For $n=1$ one may simply require one cutoff with $P_\omega$
+answering all standard tests. In the converse proof on a
+standard prefix the first failing length would be standard.
+For $n>1$ the extra growth condition handles searches on
+nonstandard prefixes. Proposition~\ref{collection} supplies
+the answers but does not supply $P_\omega$ at their length.
+
+\begin{thebibliography}{9}
+\small\raggedright\setlength{\itemsep}{2pt}
+\bibitem{game} Supplied research note,
+\emph{Simultaneous substitution requirements and a finite
+test for agreement with Medvedev logic},
+\texttt{ml-implication-game.tex}, Sections 1--2.
+\bibitem{first} Companion research draft,
+\emph{The first rounds of elimination below Medvedev logic},
+\texttt{first-rounds.tex}, 27 December 2026.
+\end{thebibliography}
+\end{document}

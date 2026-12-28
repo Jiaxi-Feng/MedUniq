@@ -1,0 +1,485 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\KP}{\mathsf{KP}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\Up}{\operatorname{Up}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\AAa}{\mathcal A}
+\newcommand{\tr}{\operatorname{tr}}
+\title{A construction of candidate logics by products\\
+and a finite obstruction to structural completeness}
+\author{Research note}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a finite rooted frame all of whose proper cones validate
+Medvedev logic, we characterize structural completeness of the
+logic of its deletion products by a finite frame condition and one diagram rule.
+We then prove an obstruction valid for every structurally complete
+intermediate logic with the disjunction property. It applies also to diagrams
+preserving selected joins. In the full-diagram case it excludes
+an arbitrary order of additional points under a local condition
+on the visible upper cone. A valuation on a finite simplex
+determines the ordinary part of a new model, and one duplicate
+vertex suffices to carry the remaining traces. Finally we
+give a search by finite extensions that is equivalent to
+nonuniqueness under the finite model property.
+\end{abstract}
+
+\section{The proposed family}
+For a finite nonempty vertex set $W$ let $M_W$ be the simplex of
+nonempty subsets of $W$, ordered by reverse inclusion. Let $\ML$
+denote validity on all such simplices. We use the finite-frame
+criterion that a finite rooted frame validates $\ML$ exactly when
+a finite simplex maps onto it by a bounded morphism \cite{vio}.
+A map is bounded if the image of the cone of each point is the
+cone of its image.
+
+The product with deletion $F_1\star\cdots\star F_l$ consists of
+tuples with any nonempty selection of the coordinates retained.
+Successors may advance retained coordinates and delete any of
+them, keeping at least one. Products of simplices are simplices
+on disjoint unions. Bounded surjections induce bounded surjections
+on products, by lifting each retained coordinate independently.
+
+Let $F$ be a finite rooted frame with root $r$ such that
+every proper cone is covered by a simplex, while $F$ is not.
+Let $\HH_F$ be validity on all nonempty finite products with
+deletion whose factors are copies of $F$ and one-point frames.
+Then $\HH_F$ is an intermediate logic strictly below $\ML$.
+It has the disjunction property. For two nontheorems place
+their refutations on the pure parts of a product, using false
+atomic values on the mixed part. The root refutes both.
+
+For each upset $U$ of $F$ use a letter $p_U$. The full diagram
+$\Delta_F$ asserts preservation of both constants and the tables
+of $\land,\lor,\to$ in $\Up(F)$, using equivalences. Write
+$d_F=p_{F\setminus\{r\}}$. A chart is a substitution $\sigma$
+with $\sigma\Delta_F\in\HH_F$ and $\sigma d_F\notin\HH_F$.
+
+Use the following finite condition on $F$. Above each point
+partition its terminal points into nonempty parts. A restriction
+to a part means the least successor whose terminal points all
+belong to that part.
+\begin{enumerate}
+\item[(R)] The restrictions exist. For any nonempty selection
+of parts and any prescribed advances of their restrictions, some
+successor retains just the selected parts with exactly those
+advanced restrictions.
+\end{enumerate}
+An advance may lose some of the terminals in its part. Condition
+(R) is tested on $F$ itself, so only finitely many orders and
+choices of points enter this condition.
+
+\begin{theorem}\label{candidate}
+$\HH_F$ is structurally complete if and only if $F$ satisfies
+{\rm(R)} and has a chart. In particular, for $F$ satisfying
+{\rm(R)} it suffices to show inadmissibility of the one rule
+$\Delta_F/d_F$.
+\end{theorem}
+\begin{proof}
+The rule is underivable by the identity valuation on $F$.
+Thus structural completeness gives a chart. We recall why (R)
+is necessary. Every structurally complete intermediate logic
+with the disjunction property contains $\KP$ and the strong
+union schema \cite{woj,review}
+\[
+ (((\neg a\to b)\land(\neg b\to a))\to(u\lor v))
+                    \to ((a\to u)\lor(b\to v)).
+\]
+A guard for a part of the terminal points is the double
+negation of that part as an upset. By $\KP$ its truth set
+in the cone cannot be covered by two proper subupsets, so has
+a least point by finiteness. Given two successors $s,t$ with
+disjoint sets of terminal extensions, apply strong union with
+$a,b$ their principal upsets and $u,v$ the complements of
+their respective principal downsets. The conclusion fails,
+so there is a common predecessor above the starting point
+forcing $\neg a\to b$ and $\neg b\to a$. Its terminal extensions
+are exactly the union of the two sets. Its restrictions to
+these sets are $s,t$, since points seeing just the first set
+force $\neg b$ and likewise for the second. Combine finitely
+many prescribed points this way. Restrictions compose by
+intersection where defined, by leastness. This proves (R).
+
+For the converse, (R) passes to products with deletion. A
+terminal point belongs to a single factor. Restrict in each
+coordinate to the local piece of a part, dropping a coordinate
+if this piece is empty. A prescribed advance for a part may
+itself drop coordinates. In each coordinate retained by at
+least one advance use (R) for the remaining local pieces, and
+drop the other coordinates. The resulting tuple has exactly
+the required restrictions.
+
+On every valued generating frame the chart reads the inverse
+images of the upsets of $F$ by a bounded morphism to $F$.
+Indeed the names holding at a point form a prime filter in
+the finite upset lattice, hence the filter of a single point.
+The implication table gives back, as detailed in the next
+section. On one valued generating frame the map is onto by
+failure of $d_F$. A simplex also has such a chart. Label the
+Boolean assignments of fresh letters by its vertices
+surjectively. The set of labels on terminal successors gives
+a bounded map by (R), and inverse images of principal upsets
+are the corresponding regular guards. Use the simplex itself
+with the specified vertex labels to obtain surjectivity.
+
+For a product of these target frames assign a distinct tag
+to each factor by partitioning the Boolean assignments on
+fresh letters. At any point take the least restrictions to
+the tags present and apply the individual charts on them.
+This gives a bounded map by (R) and back for the individual
+charts. To define the inverse image of a principal upset of
+a tuple with retained indices $I$, require the regular guard
+for $I$ and for each $i\in I$ the implication from its tag
+to the chart formula for its specified principal upset. This
+tests precisely the retained coordinates, by leastness. A
+finite disjunction gives any upset. Use disjoint chart inputs.
+On the product of the witnessing sources, giving each factor
+its own tag and its witnessing valuation, this map is onto.
+On mixed tuples one may take the other inputs false. Give the tag
+bits their assigned values at terminal points and false elsewhere.
+
+If an implication fails in $\HH_F$, take a witnessing cone
+where the premise holds at the root and the conclusion fails.
+This cone is a product of copies of $F$ and proper cones or
+singletons. Cover each proper cone by a simplex and pull the
+refutation back to a product of the chart targets above.
+Substitute the formulas defining inverse images of its atomic
+upsets. On every source the premise holds because each map
+is bounded. On the witnessing source the conclusion fails
+because the map is onto. This proves structural completeness.
+\end{proof}
+
+\section{The obstruction for diagrams with selected joins}
+
+Fix an arbitrary structurally complete intermediate logic $H$
+with the disjunction property. In particular $\KP\subseteq H
+\subseteq\ML$ \cite{woj}. For a finite rooted poset $P$ with
+root $r$, let $\AAa$ be any family of nonempty upsets containing
+all principal upsets. In the diagram keep the tables of constants,
+meet and implication. For every nonempty upset $L\notin\AAa$
+add the clause
+\[
+                  p_L\to\bigvee_{v\in\min L}p_{L\setminus\{v\}}.
+\]
+Write $\Delta$ for the result and $\alpha=\Delta\to d_P$.
+At points above which the diagram holds, the names true at
+a point form a proper lattice filter, generated by a nonempty
+upset $K$ called its trace. Thus $p_U$ means $K\subseteq U$.
+The traces decrease at successors and belong to $\AAa$.
+For each $v\in K$ there is a successor of trace $\up v$.
+Indeed the implication from $\up v$ to $\up v\setminus\{v\}$
+in the upset algebra is the complement of the downset of $v$.
+Its name fails, and a witness to this failure has the required
+trace. Conversely these trace conditions suffice for the
+diagram: any failure of inclusion in $U\to V$ yields a member
+of $K$ in $U\setminus V$ and hence a principal witness.
+The other clauses follow by inspection. The full diagram is
+the case of principal traces only.
+
+Right formulas are built from constants by meets, joins and
+implications with arbitrary antecedent and right consequent.
+The logic $H$ agrees with $\ML$ on right formulas, by induction
+using structural completeness at implications and the disjunction
+property of $\ML$ at joins \cite{cube}.
+
+Form a set $D$ of points of $P$ by the following finite procedure.
+Start with no points. Add $v$ whenever some set $B$ of already
+marked strict successors satisfies
+\[
+          K\in\AAa,\quad B\subseteq K\subseteq\up v
+                       \quad\Longrightarrow\quad K=\up v.
+\]
+Use the empty set for maximal points. For every marked $v$
+a right formula $R_v$ tests $v\notin K$. Indeed take
+\[
+                   R_v=p_{\up v}\to\bigvee_{b\in B}R_b .
+\]
+A witness to failure has exactly trace $\up v$ by the test
+for marking. Conversely membership of $v$ provides a principal
+witness. Empty disjunction means bottom.
+
+Given any proper $Y\in\AAa$ with $D\subseteq Y$, put
+\[
+ B_Y=\{v\in P:\text{no proper }L\in\AAa\text{ contains }
+                            Y\cup\{v\}\}.
+\]
+Certainly $r\in B_Y$, and $B_Y$ misses $Y$.
+Use $\up S$ for the upward closure of a set $S$ in $P$.
+
+\begin{theorem}\label{obstruction}
+If $\alpha\in\ML\setminus H$, then there are a proper
+$Y\in\AAa$ containing $D$ and a $K\in\AAa$ such that
+\[
+ K\cap B_Y\ne\varnothing,\qquad
+ K\setminus B_Y\not\subseteq\up(K\cap D).
+ \tag{1}
+\]
+Thus absence of such a pair is a finite sufficient test for
+agreement of $H$ and $\ML$ on the diagram.
+\end{theorem}
+
+\begin{proof}
+Take a substitution making $\Delta$ a theorem of $H$ and
+leaving $d_P$ unproved. Read the names throughout under this
+substitution. The free root has trace $P$. Let $Y$ be the
+union of all traces occurring on finite simplices under the
+substituted names. This union is itself attained on a simplex.
+Place a finite list of witnessing simplices on disjoint faces
+of one larger simplex and take all other input values false
+on mixed teams. Its root trace contains the union and by
+definition is contained in it. Thus $Y\in\AAa$, and $Y\ne P$
+since $\alpha\in\ML$. Also $D\subseteq Y$ by right agreement
+applied to each substituted $R_v$ at the free root.
+
+Fix such an external simplex on vertices $W$ with root trace
+$Y$. Take the product with deletion of the canonical free
+model and this simplex, with the indicated inputs on each
+factor and false inputs at pairs. The diagram holds throughout
+the product. To recall the justification \cite{review}, the
+free model with fresh tags maps boundedly onto this product
+by taking the least restrictions to the available tags,
+forgetting the tag variables on the internal side and reading
+the external terminal labels. Least restrictions use $\KP$.
+The two restrictions can be advanced independently by the
+strong union argument above, using compactness and finite
+conjunctions of membership and omission conditions in place
+of arbitrary principal upsets and downsets. Forgetting letters
+is bounded by prime-filter separation. Input values pull back
+to formulas by disjoining the tag-conjoined inputs on the
+pure sides, with external values expressed by finite unions of
+regular containment tests. Thus substitution justifies the
+diagram here.
+
+At $(x,S)$ with internal point $x$ and $S\subseteq W$, let
+$K(x,S)$ denote its trace, allowing $S=\varnothing$ for a
+pure internal point. Every formula on a slice $S$ is read
+by a formula on the internal model. At nonempty $S$ letters
+are false, meets and joins are pointwise, and for an
+implication take all implications on internal slices
+$T\subseteq S$, together with the Boolean checks for pure
+external successors. At the empty slice use the original
+formula. This calculation is uniform in the internal model.
+
+Choose $x$ maximal with $K(x,W)=P$. This is possible since
+the free root qualifies, the condition is clopen by slices,
+and the union of a chain belongs to its closure. Set
+$K_S=K(x,S)$. A principal witness for any $v\in K_S\cap B_Y$
+above $(x,S)$ must have the form $(x,T)$ for some $T\subseteq S$.
+Indeed it cannot be pure external. If its internal coordinate
+were $z>x$, the proper trace $K(z,W)$ would contain $Y$ and
+$v$. This is excluded by definition. In particular
+$K_T=\up v$.
+
+Take $c(x)$, the greatest extension of $x$ with the same
+right truths. We recall the proof of its properties
+\cite{cube}. In the free algebra let $c(x)$ consist of all
+elements whose right upper bounds belong to $x$. This set
+contains $x$, is upward closed, omits bottom and agrees with
+$x$ on right elements. If $a,b\in c(x)$ and $a\land b\le R$
+with $R$ right, first $b\to R\in x$ and then
+$(b\to R)\to R\in x$, giving $R\in x$. Primality follows by
+joining two right upper bounds missing from $x$. The operation
+is increasing. Moreover $c(x)$ contains every Medvedev theorem
+$L$, since $(L\to R)\to R$ is a Medvedev right theorem and
+therefore belongs to $H$.
+
+Put $L_S=K(c(x),S)$. Then
+\[
+                      \up(K_S\cap D)\subseteq L_S\subseteq K_S .
+\]
+Indeed the map which applies $c$ to the internal coordinate
+when present and fixes pure external points is increasing
+and inflationary. Every right formula agrees at a point and
+its image. For a failing implication, move a witness by this
+map, retaining its antecedent by persistence and failure of its
+consequent by induction. Apply this to $R_v$ for $v\in D$.
+
+One finite internal simplex on a set $V$ realizes all traces
+$L_S$ simultaneously, with $W$ kept fixed. Record all the
+substituted name formulas on all slices at $c(x)$. If no
+simplex root realized precisely this finite list of truths and
+failures, the implication from the conjunction of the truths
+to the disjunction of the failures would be in $\ML$ but absent
+from $c(x)$. The slice calculation therefore gives a simplex
+on $V\sqcup W$ with the prescribed traces at $V\cup S$.
+
+Suppose now that (1) fails for this $Y$ and all $K$. Duplicate
+one vertex of $V$, obtaining $V'$, and project all teams onto
+the old simplex. Keep the projected trace except at
+$V'\cup S$ with $K_S\cap B_Y\ne\varnothing$, where we use
+$K_S$ itself. This is decreasing on subteams. A changed
+subteam can occur only within a changed team, by monotonicity
+of the $K_S$. At an unchanged subteam of a changed team the
+projection is included in $V\cup S$. Its trace is therefore
+contained in $L_S\subseteq K_S$.
+
+At any unchanged team all old witnesses remain by boundedness
+of the projection on its cone. At a changed team, each member
+of $K_S\cap B_Y$ has its prescribed principal witness on a
+changed subteam $V'\cup T$. Each remaining member belongs
+to $\up(K_S\cap D)\subseteq L_S$ since (1) fails. Drop one
+copy of the duplicated vertex. This keeps the old image and
+gives an unchanged subteam, where the ordinary witnesses supply
+all these members. Thus the trace conditions hold everywhere.
+The whole team has trace $P$, contradicting $\alpha\in\ML$.
+\end{proof}
+
+\section{An application to the full diagram}
+For principal traces the marking condition has a simple
+interpretation. A point $v$ is marked precisely when the
+marked strict successors of $v$ have no least member.
+Indeed, if a proper principal trace inside $\up v$ contains
+them all, its generator $w>v$ lies below them all. By downward
+induction $w$ has a least marked successor allowing equality
+with $w$ itself, which then is the least marked strict successor
+of $v$. The converse uses the principal trace of that least
+member. In particular, in any upper cone whose nonmaximal points
+all have at least two immediate successors every point is marked.
+
+\begin{corollary}\label{cap}
+Let $P$ have root $r$ with an immediate successor $s$ which is
+marked in the full diagram. Suppose that for every $a$ outside
+$\up s$ each minimal element of $\up a\cap\up s$ is marked.
+If $P$ validates a structurally complete intermediate logic with
+the disjunction property, a finite simplex covers $P$.
+\end{corollary}
+\begin{proof}
+Otherwise the full diagram implication belongs to $\ML$ by
+the trace characterization, and fails in the logic by the
+identity valuation. In Theorem~\ref{obstruction}, $Y$ must be
+principal and contain $s$. As it is proper and $s$ covers $r$,
+it is $\up s$. No proper principal trace strictly contains $Y$,
+so $B_Y=P\setminus Y$. Every $K$ meeting $B_Y$ is $\up a$
+for some $a$ outside $Y$. Its intersection with $Y$ is generated
+by marked members of $K$, contrary to (1).
+\end{proof}
+
+For instance one may take any finite upper cone with no
+nonmaximal point having a single immediate successor, keep its
+root $s$ immediately above a new root, and attach an arbitrary
+finite partially ordered set of points outside this upper cone
+subject to these order requirements. The result covers all such
+attachments at once. It requires no a priori size bound on an
+ordinary simplex realizing $s$.
+
+The test is a restriction on possible counterexamples. When
+(1) has solutions it does not supply a chart. For the product
+construction of Theorem~\ref{candidate}, even after the finite
+frame tests succeed, the same substitution must still satisfy
+the diagram on products of every size and reach the root on at
+least one of them. We have not established the existence of such
+a substitution for a frame failing Medvedev logic.
+
+\section{A search by finite extensions}
+
+The frame in Section 1 was held fixed. One can allow a different
+frame at each stage to obtain an exact version of the construction
+under the finite model property. Here the finite model property
+means completeness with respect to finite frames validating the
+logic under all valuations.
+
+Fix a finite rooted frame $F_0$ with no simplex cover. A finite
+node of the search consists of a list $F_0,\dots,F_m$ of finite
+rooted frames and the term tables specified below for $n<m$.
+At step $n$ require the following.
+\begin{enumerate}
+\item In $F_{n+1}$ there are two disjoint principal cones
+isomorphic to $F_n$.
+\item For each principal cone $C$ of $F_n$, including $F_n$
+itself, specify a substitution $\sigma_{n,C}$ on the names of
+its full diagram. Require $F_{n+1}$ to validate
+$\sigma_{n,C}\Delta_C$ and to refute $\sigma_{n,C}d_C$
+under at least one valuation.
+\item Require $F_{n+1}$ to validate every substituted diagram
+identity $\sigma_{i,C}\Delta_C$ from earlier steps $i<n$.
+\end{enumerate}
+Every test on a given finite node can be made by finite search,
+since the supplied terms involve only finitely many letters.
+This observation treats the noncoverage of the fixed seed as
+a hypothesis. It does not give a uniform decision procedure for
+simplex coverage.
+
+\begin{theorem}\label{search}
+There exists a structurally complete intermediate logic with
+disjunction, the finite model property and strict inclusion in
+$\ML$ if and only if some such seed admits an infinite branch
+of these finite extensions.
+\end{theorem}
+\begin{proof}
+For an infinite branch take the logic of the $F_n$. It is
+intermediate and has the finite model property. Failure on
+any one frame persists on later frames by the first condition.
+For disjunction move two refutations to the same stage, take
+the two disjoint cones at the next stage, and extend the
+two valuations by false elsewhere. The new root refutes both
+formulas. All the substituted diagram identities hold at all
+stages, using the first condition for earlier frames and the
+third condition for later ones. If $A\to B$ fails, take a
+witnessing cone $C$ in some $F_n$. The truth sets of its
+letters are upsets of $C$. Replace each letter by the
+corresponding substituted name from $\sigma_{n,C}$. Every
+frame now validates the premise by the diagram, while at
+stage $n+1$ a valuation makes the diagram map onto $C$,
+refuting the conclusion. This proves structural completeness.
+Wojtylak's bound gives containment in $\ML$ and the seed
+gives strictness.
+
+Conversely let $H$ be such a logic. A finite rooted $H$-frame
+refuting a Medvedev theorem gives a seed. We justify closure
+of the finite rooted $H$-frames under products with deletion.
+Each such frame has a full diagram chart in $H$ by structural
+completeness. Use disjoint groups of chart letters in the
+canonical free model on sufficiently many letters, with fresh
+tags. Restrict to each available tag and forget the tag letters.
+These maps together give a bounded surjection onto the product
+of the free models with deletion, by the same complementary
+pasting used in Theorem~\ref{obstruction}. Compose with the
+individual chart maps. The pure free roots map onto the target
+roots and inverse images of upsets are definable by the tag
+formulas in Theorem~\ref{candidate}. Thus all valuations on
+the finite product pull back to formulas of the free algebra,
+and the product validates $H$.
+
+At stage $n$ choose one $H$-chart for each cone of $F_n$.
+For every chart, the finite model property supplies a finite
+rooted $H$-frame refuting its substituted coatom. Take the
+product of these finitely many witnesses and two copies of
+$F_n$. The result validates $H$ and contains the indicated
+frames as disjoint cones, giving all three requirements. This
+constructs the branch.
+\end{proof}
+
+For a fixed seed the tree can have infinitely many immediate
+extensions. The existence of arbitrarily long finite branches
+would therefore need a further argument to yield an infinite
+one. Theorem~\ref{obstruction} can be applied to a proposed
+seed or to any later cone. Failure to produce a branch for a
+particular seed does not address the case of a logic lacking
+the finite model property.
+
+\begin{thebibliography}{9}
+\bibitem{cube}\emph{Boolean cubes over a fixed set of maximal
+filters in the Medvedev uniqueness problem}, companion note,
+\texttt{ml-fibre-cubes.tex}.
+\bibitem{review}\emph{Finite frames and free algebras in
+Friedman's Problem 41}, companion review, sections on traces,
+the right fragment, and pasting in the canonical frame.
+\bibitem{vio} N.~Vio, \emph{Unification and Structural Completeness
+in Intermediate Logics}, doctoral thesis, Scuola Normale Superiore,
+2023, Chapter 6.
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman and
+its solution by T.~Prucnal}, Reports on Mathematical Logic 38
+(2004), 69--86.
+\end{thebibliography}
+\end{document}
+

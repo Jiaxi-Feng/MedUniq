@@ -1,0 +1,718 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={A construction with two branching axes},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}Two branching axes}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 26 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Req}{\mathcal J}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\Ter}{\operatorname{Ter}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\nil}{\mathord{\partial}}
+\newcommand{\rr}{\mathbin{\upharpoonright}}
+\newcommand{\st}{\mathbin{\ast}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\rightI}{\mathcal R_I}
+\newcommand{\finit}{\mathcal W}
+\newcommand{\extcl}{\mathcal E_I}
+\newcommand{\univI}{T_I}
+\newcommand{\fml}{\mathcal L}
+\newcommand{\al}{\Sigma}
+\newcommand{\mo}{m_i}
+\newcommand{\kw}{k}
+\newcommand{\oi}{\overline i}
+\newcommand{\RI}{\mathcal R_i}
+\newcommand{\vis}{\mathcal V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cw}{\operatorname{cw}}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\RG}{\mathcal R_G}
+\newcommand{\EG}{\mathcal E_G}
+\newcommand{\TG}{T_G}
+\newcommand{\mg}{m_G}
+\newcommand{\cls}{\mathcal C}
+\newcommand{\fs}{\mathcal S}
+\newcommand{\paral}{\mathrel{\Vert}}
+\newcommand{\ade}{\mathord{+}}
+\newcommand{\terset}{D}
+\newcommand{\full}{K}
+\newcommand{\tc}{\mu}
+\newcommand{\ineq}{\mathrel{\not\le}}
+\newcommand{\ep}{\mathcal E}
+\newcommand{\proj}{\rho}
+\newcommand{\rk}{\lambda}
+\newcommand{\rrf}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\amin}{a_*}
+\newcommand{\bmin}{b_*}
+\newcommand{\ma}{\mathcal M}
+\newcommand{\ca}{\mathcal A}
+\newcommand{\cb}{\mathcal B}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\Min}{\operatorname{Min}}
+\newcommand{\bx}{\mathsf X}
+\newcommand{\by}{\mathsf Y}
+\newcommand{\bp}{\mathsf P}
+\newcommand{\bq}{\mathsf Q}
+\newcommand{\bn}{\mathsf N}
+\newcommand{\bb}{\mathsf B}
+\newcommand{\nr}[1]{\neg_{#1}}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 26 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries A construction with two branching axes\par}
+\vspace{5pt}
+{\large\color{slate}A five-level case with incompatible minimal lifts\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+Consider a two-terminal frame in which both pure chains
+have two points and the mixed order has height at most five.
+We give a finite sufficient test for a simplex cover when
+both intermediate fibres branch. The test permits a different
+choice of row for each vertex on the opposite axis. It handles
+a frame on which the test for two greatest endpoints fails.
+For frames validating a structurally complete intermediate
+logic with disjunction we derive two necessary alternatives
+for failure in terms of the distribution of the minimal lifts.
+We also prove coverability when
+each required coatom from one axis dominates just one
+atom of the opposite axis and misses its maximum.
+This leaves part of the five-level case open.
+
+\section{The order and the finite test}
+
+A cover is an increasing surjection mapping each principal
+upset onto the principal upset of its value. A simplex
+$M_W$ is the order of all nonempty subsets of a finite
+nonempty set $W$, with smaller sets higher in the order.
+We call the subsets teams. A coatom is an immediate
+predecessor of the greatest point of the order in question.
+
+Use the four fibres of \cite[Section 1]{two}. More precisely,
+let $F$ be a finite rooted frame with two terminals, with each
+pure part a two-point chain. A pure point sees just one of
+the terminals. At each remaining point take the two least
+pure extensions, assumed to exist, and code each as zero or
+one in increasing order. The mixed order $K$ splits as
+\[
+       K_{00}=\{r\},\quad K_{10}=A,\quad K_{01}=B,\quad K_{11}=R.
+\]
+Assume greatest elements $\amin,\bmin,z$ in $A,B,R$
+respectively, with $z$ greatest in $K$. For $x\in A\cup B$
+write
+\[
+  M(x)=\Min(R\cap\up x),\quad D=M(\amin),\quad U=M(\bmin),
+  \qquad L(q)=\{t\in R:q<t<z\}\quad(q\in R).
+\]
+Assume $A_0=A\setminus\{\amin\}$ and $B_0=B\setminus\{\bmin\}$
+are nonempty, and $z\notin D\cup U$. Every point of $R$ must
+be above a point of $A$ and a point of $B$. Assume the height
+of $K$, counting points, is at most five.
+
+In particular $A_0,B_0$ are antichains of atoms, and
+$D,U$ consist of coatoms. Indeed for $a\in A_0,\beta\in D$
+we have $r<a<\amin<\beta<z$, and similarly on the other
+axis. Every point of $R$ dominates some atom of each axis.
+Thus $R$ has height at most three. If $L(q)$ is nonempty,
+$q$ is minimal in $R$, is above neither axis maximum,
+and each member of $L(q)$ is a coatom.
+
+\subsection*{Choices}
+
+Choose $b_\beta\in B$ for each $\beta\in D$ such that
+\begin{equation}\label{choice}
+            M(b_\beta)\subseteq\dn\beta .
+\end{equation}
+Use the index set $B_0\sqcup D$ and define
+\[
+     (b_s,C_s)=(s,z)\quad(s\in B_0),\qquad
+     (b_s,C_s)=(b_\beta,\beta)\quad(s=\beta\in D).
+\]
+For each $\alpha\in U$ and each index $s$, ask for
+$a\in A,\delta\in R$ satisfying all of the following.
+They may depend on both $\alpha$ and $s$.
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+\item $a,b_s\le\delta\le C_s$ and $a\le\alpha$.
+\item $M(a)\subseteq\dn\alpha\cup\{\delta\}$.
+\item For each $\beta\in D$ other than $s$, there is
+$q_\beta\in R$ with $a,b_\beta\le q_\beta\le\alpha,\beta$.
+\item If $\delta\nleq\alpha$, then for every
+$t\in L(\delta)$ other than $C_s$ at least one of the
+following holds.
+\begin{itemize}
+\item There is $q\in R$ with $a\le q\le\alpha,t$ and
+either $\bmin\le t$ or $b_s\le q$.
+\item $s\in B_0$ and $t\in D$.
+\end{itemize}
+\end{enumerate}
+If $\delta\le\alpha$ the first option in (iv) works with
+$q=\delta$. For $s\in D$, condition (iii) deliberately leaves
+out the prescribed position $s$. Giving that position
+the value $\delta$ can be necessary.
+
+\begin{theorem}\label{build}
+Under the stated order hypotheses, the existence of these
+choices implies that $F$ has a simplex cover.
+\end{theorem}
+
+\section{The two axes of the construction}
+
+We build a cover $P\times M_W\to K$ on the ordinary
+Cartesian product. The finite order $P$ has bottom $0$
+and top $1$. The first projection bit is zero exactly on
+row $0$, the second exactly at the full team $W$.
+We refer to the team $F_i=W\setminus\{i\}$ as a facet and
+to the omission of two indices as a pair.
+
+Take one prescribed index in $W$ for each $\beta\in D$,
+of kind $s=\beta$. For each $b\in B_0$ also take
+$10(1+|K|)^3$ free indices of kind $s=b$. For $i\in W$
+write $b_i,C_i$ for the data of its kind. In particular
+$C_i=z$ exactly at free indices.
+
+At $W$ put $r$ on the bottom row, $\amin$ on the top row.
+At $F_i$ give them $b_i,C_i$ respectively. Give the bottom
+row $b_i$ on a pair $\{i,j\}$ if $b_i=b_j$, and $\bmin$
+otherwise. Give it $\bmin$ on all smaller teams.
+On the top row use $z$ at all teams missing two or more
+indices. These rows are increasing and ordered as required
+by \eqref{choice}. The top row has all its lifts, since
+every $\beta\in D$ occurs and is a coatom.
+
+The interior of $P$ consists of mutually incomparable
+branches. Each starts with an initial row and has a
+level of incomparable colouring rows immediately above
+it. A marked branch can also have a final level of extra
+rows, above all its colouring rows and below $1$. Most rows of a branch will have the
+same values $a$ at $W$ and $q_i$ at $F_i$, with
+\begin{equation}\label{facets}
+       a,b_i\le q_i\le C_i,\quad q_i\in R,\qquad
+                     M(a)\subseteq\{q_i:i\in W\}.
+\end{equation}
+We specify these entries first.
+
+\subsection*{Ordinary branches}
+
+Introduce a branch for each $a\in A$. Also introduce one
+for each pair $\{i,j\}$ with $b_i=b_j=b\in B_0$ and
+each $q\in M(b)$. In the latter branch choose any
+$a\in A$ below $q$ and require $q_i=q_j=q$. This is
+permitted at either type of index by \eqref{choice}.
+
+Give all unused prescribed facets their $C_i$.
+Place every member $q$ of $M(a)$ on a fresh free facet
+of kind $b\in B_0$ with $b\le q$. Make the repetitions
+described below, then fill the remaining facets with $z$.
+These entries satisfy \eqref{facets}.
+
+\subsection*{Marked branches}
+
+For each $\alpha\in U$ and $v\in W$ add a branch which
+will realize $\alpha$ on the singleton $\{v\}$ in its
+initial row. Take $a,\delta$ for $\alpha$ and the kind
+$s$ of $v$. Use $q_v=\delta$. At every other prescribed
+index use the corresponding $q_\beta$ of (iii).
+Place each $q\in M(a)$ different from $\delta$ on a fresh
+free facet of kind $b\le q$, avoiding $v$. These entries
+are at most $\alpha$ by (ii).
+
+For every $t\in L(\delta)$ other than $C_s$, choose a
+witness as in (iv), also when $\delta\le\alpha$.
+For a witness of the first type place its $q$ on a
+distinct additional free facet $F_j$ away from $v$.
+Choose its kind to be $b_s$ if $\bmin\nleq t$, which
+implies $b_s\in B_0$ and $b_s\le q$. Otherwise choose
+any kind $b\in B_0$ below $q$. Reserve the pair
+$\{v,j\}$ for value $t$. A witness of the second type
+will use an extra row instead.
+
+Make the repetitions below, still avoiding $v$, and
+put $\alpha$ at all remaining free facets. Since
+$\alpha\ge\bmin,a$, the entries satisfy \eqref{facets}.
+In addition $q_i\le\alpha$ at every $i\ne v$.
+
+\subsection*{Repetition and pair colours}
+
+Put $k=\max(\{1\}\cup\{|L(q)|:q\in R\})$. In each branch
+consider all indices except the marked $v$ if there is one.
+For each occurring combination $(q_i,b_i)=(q,b)$ with
+$L(q)\ne\emp$, use further free facets of kind $b$ and
+value $q$ until that combination occurs at least $2k+1$
+times. Indeed $q$ cannot dominate $\bmin$, so $b\in B_0$.
+The reserved space suffices even in one kind. Before
+repetitions at most $3|K|+3$ indices are required, and
+each kind needs at most $2k|R|$ further copies. The final
+fillers $z,\alpha$ require no repetitions.
+
+Call each resulting set with a common combination and
+nonempty $L(q)$ a group. On the unordered pairs within
+a group choose colours from $L(q)$, giving every index
+an incident edge of every colour. This is possible by
+placing the indices on a cycle, assigning successive
+cyclic distances to the colours, and using one colour
+for spare distances. Permuting the colours allows any
+specified pair to have any specified colour. Take one
+row directly above the initial row for each simultaneous
+choice of such colourings, including the empty choice if
+there are no groups. These rows retain \eqref{facets}.
+
+\section{Entries and lifts}
+
+The entries for the initial row and for each colouring
+row of a branch are given in the table. The first three lines
+take precedence over the remaining lines. In a marked branch
+$v$ is excluded from all groups.
+\[
+\begin{array}{lcc}
+\toprule
+\text{Team description}&\text{Initial}&\text{Colouring}\\
+\midrule
+\text{Pair in one group }(q,b)&q&\text{pair colour}\\
+\text{Dedicated ordinary pair with }L(q)=\emp&q&q\\
+\text{Reserved pair }\{v,j\}&t&t\\
+\text{Other pair, marked branch, }v\text{ retained}&\alpha&z\\
+\text{Any remaining pair}&z&z\\
+\text{At least three omissions, marked, }v\text{ retained}
+     &\alpha&z\\
+\text{Any other team with at least three omissions}&z&z\\
+\bottomrule
+\end{array}
+\]
+
+For each use of the second option in (iv) place an extra
+row above all the colouring rows of that branch. Keep
+these extra rows mutually incomparable. Use the top row with just $F_v$
+changed to $t$. This is a free index and $\amin\le t$.
+All prescribed entries remain, so the extra row has
+every lift.
+
+\subsection*{Order comparisons}
+
+At a pair inside a group the two facet values are $q$,
+and both bottom facet values are $b$. The bottom pair
+value is therefore $b$. At a reserved pair, $t$ dominates
+both facet values. If $t$ does not dominate $\bmin$,
+the two bottom facet values coincide, so the bottom pair
+is again below $t$. At a dedicated ordinary pair with $L(q)=\emp$,
+both initial facets have value $q$ above $b$. All
+other pairs have value $z$ or $\alpha$, dominating the bottom entry. A pair of value
+$\alpha$ retains $v$, and therefore both facets are below
+or equal to $\alpha$. The comparisons with teams having
+at least three omissions follow since every pair
+retaining $v$ in an initial marked row has value at most
+$\alpha$. All entries increase from the initial row to
+each colouring row. Each colouring row is below each
+extra row since the latter dominates the original facets
+and gives $z$ at all smaller teams. All entries remain
+at most the top entries. Thus the map is increasing.
+
+\subsection*{Lifts on interior rows}
+
+From any cell of value less than $z$ one can reach $z$
+on the top row at a singleton. At a group facet every
+$t\in L(q)$ occurs on an incident pair in each colouring
+row. From the initial row one can first pass to such a row.
+From an initial group pair choose a colouring row giving
+that very pair the requested colour. Every other pair value
+is a coatom or $z$, as is every value at three or more
+omissions.
+
+At the marked facet $F_v$, each $t\in L(\delta)$ can be
+reached at the top facet if $t=C_s$, or at its reserved
+pair, or in its extra row. All colouring rows have access to the
+extra rows of their branch.
+
+All remaining facets have no strict non-top successor.
+At $W$, all of $M(a)$ occur by \eqref{facets} and one
+can pass to $\amin$ at the top. The only possible strict
+increase in $A$ is to $\amin$. This verifies all interior
+lifts, including those on extra rows as already observed.
+
+\subsection*{Lifts on the bottom row}
+
+At any proper team $S$ with bottom value $\bmin$, choose
+$v\in S$. Every $\alpha\in U$ occurs on $\{v\}$ in its
+marked initial row. This gives all the required lifts.
+A pair with bottom value $b\in B_0$ reaches $\bmin$ on
+a singleton. For each $q\in M(b)$ the initial row of the ordinary
+branch dedicated to this pair and $q$ gives $q$ at the pair
+itself. This uses the first line of the table if $L(q)$ is
+nonempty and the second line otherwise.
+
+At a facet of bottom value $b\in B_0$ omit a second index
+of the same kind of bottom value, available among the free
+indices, and use the pair lifts. All values of $A$ and
+$B$ occur on the axes, and every member of $R$ is above
+an axis value. This proves boundedness at the root.
+
+Finally cover $P$ by a simplex using one vertex for each
+interior point and two markers. If a marker is absent,
+or two incomparable interior points are absent, output
+$1$. Otherwise output the greatest absent interior point,
+defaulting to $0$. Further omissions lift every increase.
+Pull the representation back along this map and use
+the disjoint union of the two sets of vertices. At a team
+meeting just one side use its projection bit on the pure
+chain. Dropping the other side lifts to the least pure
+extension, and shrinking further reaches the terminal.
+The result is the required cover of $F$.\hfill$\square$
+
+\section{Consequences for structurally complete logics}
+
+Suppose $F$ validates a structurally complete intermediate
+logic $H$ with the disjunction property. Structural
+completeness here concerns finite single-conclusion rules.
+If no simplex covers $F$, the asymmetric representation
+theorem \cite[Theorem 4]{two} gives, after possibly switching
+axes, a cover
+\[
+                       h:X\times M_V\longrightarrow K.
+\]
+Only the root $o$ of $X$ and the full team $V$ have their
+respective bits zero. Every strict point of $X$ lies above
+an order cover of $o$, and a terminal $\tau$ lies above
+every such cover. Write $E_i=V\setminus\{i\}$ and
+$d_i=h(o,E_i)$. Then $h(\tau,V)=\amin$ and
+$h(o,\{i\})=\bmin$. We have $|V|\ge3$.
+
+For every $x>o$, each $q\in M(h(x,V))$ occurs on a facet
+in that row. Lift $q$ from $(x,V)$ and return to row $x$
+at any facet containing the answering team. The resulting
+entry is in $R$ between $h(x,V)$ and $q$, which forces $q$.
+Thus we can select distinct indices $i_\beta$ with
+$h(\tau,E_{i_\beta})=\beta$ for all $\beta\in D$.
+Call these indices prescribed and the others spare.
+
+\begin{corollary}\label{alternatives}
+If there is no simplex cover, every such selection has
+at least one of the following defects.
+\begin{enumerate}
+\item Some $b\in B_0$ has no spare index $i$ with $d_i\ge b$.
+\item There are distinct $\beta,t\in D$ and $\delta\in R$
+such that
+\[
+       \delta<\beta,t,\qquad
+       d_{i_\beta}\le\delta,\qquad
+       \bmin\nleq t,\qquad d_{i_\beta}\ne d_{i_t}.
+\]
+In particular $t$ dominates two distinct atoms of $B$
+without dominating $\bmin$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Put $b_\beta=d_{i_\beta}$. For any $q\in M(b_\beta)$, lift
+from $(o,E_{i_\beta})$. Retreat to a root cover of $X$
+under the answering row and restore the original facet.
+The value is still $q$ by minimality, and is below $\beta$
+since the root cover is below $\tau$. This proves
+\eqref{choice}.
+
+Suppose the first defect is absent. For $\alpha,s$ in
+the test choose $v=i_\beta$ if $s=\beta\in D$, otherwise
+choose a spare $v$ with $d_v\ge b_s$. Lift $\alpha$ from
+$(o,\{v\})$ and retreat to a root cover $x$ below the
+answering row. The singleton entry stays $\alpha$ by
+minimality over $\bmin$. Set
+\[
+                   a=h(x,V),\qquad\delta=h(x,E_v).
+\]
+Every other facet gives a value at most $\alpha$.
+Since $x\le\tau$, (i) holds. The facet observation gives
+(ii), and using $E_{i_\beta}$ for every remaining prescribed
+index gives (iii).
+
+Let $\delta\nleq\alpha$ and take $t\in L(\delta)$ with
+$t\ne C_s$. Lift $t$ from $(x,E_v)$. If the answering team
+also omits $j\ne v$, put $q=h(x,E_j)$. Then
+$a\le q\le\alpha,t$. If $\bmin\nleq t$, the bottom entry
+at the answering team dominates $d_v,d_j$ and lies below
+$t$. Hence $d_v=d_j\ge b_s$, proving $q\ge b_s$.
+
+The remaining possibility is an answer at $(x',E_v)$
+with $x'>x$. Since $L(\delta)$ is nonempty, $\delta$ is
+minimal in $R$ and belongs to $M(a)$. If $h(x',V)=a$,
+some facet in row $x'$ must give $\delta$. This cannot be
+$E_v$, and every other facet in row $x$ already has a
+value in $R$ at most $\alpha$, so cannot be below or equal
+to $\delta$. Therefore $h(x',V)=\amin$, whence $t\in D$.
+If $s\in B_0$ this is the second option in (iv).
+
+Otherwise $s=\beta$, $v=i_\beta$ and $t\ne\beta$.
+Use $q=h(x,E_{i_t})\le t,\alpha$. If $\bmin\le t$ or
+$d_{i_t}=d_{i_\beta}$ this gives (iv) as well. In the
+remaining case $\delta\le\beta$ is strict because $\beta$
+is a coatom, and the second defect holds. Thus avoiding
+both defects gives all the choices of Theorem~\ref{build},
+a contradiction.
+\end{proof}
+
+One consequence is a cover whenever no coatom in $D$ above
+two distinct atoms of $B$ fails to dominate $\bmin$ and
+each $b\in B_0$ occurs on more than $|D|$ bottom facets.
+The latter assumption can be weakened to the selection
+condition of the corollary. The conclusion in
+\cite{disagree} concerning exactly $|D|$ vertices uses a
+different argument.
+
+\section{When each prescribed coatom dominates just one atom}
+
+The need for spare indices can be removed in the following
+case. The axes here are ordered as in the representation
+of Section 4.
+
+\begin{theorem}\label{private}
+Suppose each $\beta\in D$ dominates just one member
+of $B_0$ and does not dominate $\bmin$. Then the
+representation of Section 4 gives a simplex cover.
+In particular if each coatom in $D$ dominates just one
+member of $B_0$, and $|B_0|\ge2$, the second condition
+is automatic.
+\end{theorem}
+
+\begin{proof}
+Keep the notation $d_i,E_i,i_\beta$ of Section 4.
+The second defect of Corollary~\ref{alternatives} is
+impossible. If any spare index has $d_i=\bmin$, the first
+defect is also impossible and we are done. Thus we may
+assume $d_i\in B_0$ for all $i$, since a prescribed index
+cannot have $d_i=\bmin$. Each $b\in B_0$ occurs as some
+$d_i$, by lifting it from the root and retreating.
+
+Call $i$ fixed if it is prescribed and no other index has
+the same $d_i$. If $i=i_\beta$ is fixed, then \emph{every}
+terminal row has value $\beta$ on $E_i$. Indeed every
+terminal row must give $\beta$ somewhere on the facets,
+and $d_j\le\beta$ implies $d_j=d_i$, hence $j=i$. Call a
+kind $b\in B_0$ fixed if its sole index is fixed.
+
+\subsection*{Using the old facets}
+
+Use $W$ consisting of all the old vertices $V$ together
+with sufficiently many new free vertices of each nonfixed
+kind. At old positions keep $b_i=d_i$, and $C_i=\beta$
+for $i=i_\beta$, $C_i=z$ otherwise. On new positions use
+$C_i=z$. We can, for instance, take
+$10(1+|V|+|K|)^3$ new vertices of each nonfixed kind.
+There are at least three old vertices. If all kinds were
+fixed, all terminal rows would coincide. In fact the facets
+would have distinct prescribed coatoms, all smaller teams
+would have $z$, and the full team would have $\amin$.
+In that case the finite order of actual rows has both
+endpoints and evaluation over $M_V$ is bounded by lifting
+from a representative. This suffices by the last paragraph
+of Section 3. We assume there is a nonfixed kind.
+
+Use the bottom and top rows of Section 2. All branches will
+start from a particular old root cover $x$, with full value
+$a=h(x,V)$. Retain the old facets at distinct positions
+$\iota(i)$ satisfying $b_{\iota(i)}=d_i$, by setting
+\[
+                         q_{\iota(i)}=h(x,E_i).
+\]
+Keep each fixed index in place. The copies provide every
+member of $M(a)$. The following choices ensure the
+remaining bounds of \eqref{facets}.
+
+For ordinary branches choose one $x$ for every $a\in A_0$
+with this axis entry, possible by lifting and retreating.
+The top row already provides $\amin$. For each fixed
+index $i$ also choose a branch for each $q\in M(d_i)$,
+taking $x$ with $h(x,E_i)=q$ as in Section 4. For every
+pair of indices of the same nonfixed bottom kind $b$
+and each $q\in M(b)$ use a dedicated ordinary branch
+as in Section 2. Start it with a root cover $x$ giving
+$q$ on any old facet of bottom value $b$. Such a root
+cover again exists by lifting and retreating. Set both
+dedicated entries to $q$. On all ordinary branches put
+the nonfixed old copies on fresh new indices, avoiding
+any dedicated pair. Thus unused prescribed facets may
+be set to $C_i$ and the final fillers are $z$ as before.
+
+For a marked branch at $\alpha,v$, choose an old index
+$u$ of the same bottom kind as $v$. If $v$ is old, use
+$u=v$. If $v$ is new prefer a spare $u$ if there is one
+of this kind. Lift $\alpha$ at $\{u\}$ and retreat to a
+root cover $x$. Send $u$ to $v$ and leave every other
+old index in place. In particular $\delta=q_v=h(x,E_u)$.
+All other copied facets are at most $\alpha$, and each
+retained prescribed value is below its bound since
+$x\le\tau$.
+
+If $v$ is new and $u=i_\beta$ is prescribed we need a
+new entry at $u$. The kind is nonfixed and all old
+indices of this kind are prescribed. Choose another,
+$j=i_\gamma$. Then
+\[
+             h(x,E_j)\le\alpha,\gamma .
+\]
+The two coatoms differ since $\bmin\nleq\gamma$.
+The entry is minimal in $R$, hence belongs to $M(d_j)$.
+As $d_j=d_u$, this entry lies below $\beta$ and may also
+be used at $u$. This completes the prescribed assignments.
+Use $\alpha$ as the final filler at the other unused facets.
+
+\subsection*{Lifting from fixed facets}
+
+For each fixed index $i$ in any branch and
+$q_i<t<z$ with $t\ne C_i$, lift $t$ at $(x,E_i)$ in
+the old representation. No lift can keep $E_i$ since all
+terminal rows there have value $C_i$. For a further
+omission $j$ the old bottom pair value is $\bmin$ because
+$d_i\ne d_j$. Thus $t\ge\bmin$ and
+\[
+                  h(x,V\setminus\{i,j\})=t.
+\]
+Indeed the left side is in $R$ between $\bmin$ and $t$,
+so must be $t$ by the height bound. Give the pair
+$\{i,\iota(j)\}$ this value throughout the initial and
+colouring rows. Multiple prescriptions of one pair agree
+by this equality. In a marked branch if the pair retains
+$v$, the old pair retained $u$, forcing $t\le\alpha$,
+so $t=\alpha$. It is therefore legitimate to keep that
+value on the colouring rows as well. No such pair is in
+a repeated group or is a dedicated ordinary pair.
+
+\subsection*{The marked facet when it is not fixed}
+
+For $t\in L(\delta)$ different from $C_v$, suppose first
+that $\delta\le\alpha$. Use a fresh copy of $\delta$ of
+the same nonfixed kind and reserve its pair with $v$ for
+$t$. Otherwise lift $t$ from $(x,E_u)$. If the answering
+team omits another $j$ of a nonfixed kind, use a fresh
+vertex of that kind with facet value $h(x,E_j)$ and
+reserve its pair with $v$ for $t$. Its bottom pair value
+is at most $t$ by the same argument as in Section 4.
+If only a fixed $j$ is available, use its actual position.
+The old pair then gives $t$ by the preceding equality
+using $d_u\ne d_j$. Thus this prescription is consistent
+with any already used for that pair.
+
+If the lift keeps $E_u$, the reasoning in Section 4 using
+$\delta\nleq\alpha$ gives $t\in D$. If $C_v=z$, use the
+extra row for $t$ from Section 3. Otherwise $v=u=i_\beta$
+and $t\ne\beta$. Since $t\ge d_u$ and $t$ dominates
+only one member of $B_0$, we have $d_{i_t}=d_u$.
+Use a fresh vertex of that kind and value $h(x,E_{i_t})$
+to reserve a pair with $v$ for $t$. The facet value is
+at most $\alpha,t$ because $i_t\ne u$.
+
+\subsection*{Completion}
+
+Apply the repetitions and colourings of Sections 2--3 on
+nonfixed indices, still excluding the marked index. There
+is room for the old copies, at most $|K|$ extra reservations
+at the marked facet and at most $2k|R|$ repetitions per
+kind. All pair prescriptions using a fixed index are
+retained as described above. In the table of Section 3
+these take priority over the default entries. The
+comparisons with their facets hold by copying the old
+pair, and a prescribed pair retaining the marked vertex
+has value $\alpha$ whenever that comparison is required.
+The upward lifts at these pairs require only $z$ since
+their values are coatoms.
+
+The other lifts are unchanged except that each bottom
+fixed facet now realizes every member of $M(d_i)$ on
+its dedicated ordinary rows directly. It reaches $\bmin$
+on a singleton. This verifies all required lifts and
+proves the theorem.
+\end{proof}
+
+For a condition independent of the orientation, assume
+both $A_0$ and $B_0$ have size at least two. If every
+$\beta\in D$ dominates just one atom of $B$ and every
+$\alpha\in U$ dominates just one atom of $A$, the theorem
+applies in either orientation.
+
+\section{An example with two branching axes}
+
+Take $A_0=\{a_0,a_1\}$ and $B_0=\{b_0,b_1\}$, with respective
+maxima $\amin,\bmin$ adjoined. Put six minimal points in $R$,
+namely $\gamma_{ij}$ above $a_i,b_j$ and $\delta_i$ above
+$a_i,b_i$ for $i,j\in\{0,1\}$. Use the following generators
+for three coatoms, adding $z$ above them and $r$ below the
+axes.
+\[
+ \begin{array}{c|l}
+  \text{Coatom}&\text{Points required below it}\\ \hline
+  \alpha &\bmin,\ \gamma_{ij}\quad(i,j\in\{0,1\})\\
+  \beta_j &\amin,\ \delta_j,\ \gamma_{0j},\ \gamma_{1j}
+                          \quad(j\in\{0,1\})
+ \end{array}
+\]
+There are no other comparisons except those forced by the
+order. The two pure chains are attached by the indicated
+bits. We have $U=\{\alpha\}$ and $D=\{\beta_0,\beta_1\}$.
+For every $a\in A$ the inclusion $M(a)\subseteq\dn\alpha$
+fails. Hence a representation on a product of two finite
+orders both with greatest elements is impossible by
+\cite[Theorem 1]{two}.
+
+Take $b_{\beta_j}=b_j$. For $s=b_i$ or $s=\beta_i$ use
+$a_i,\delta_i$ and $\gamma_{ij}$ for each required
+$q_{\beta_j}$. The only member of $L(\delta_i)$ is
+$\beta_i$, and $\gamma_{ii}$ supplies the first option
+of (iv) when needed. Theorem~\ref{build} gives a cover.
+
+The accompanying \texttt{check\_branching.py} verifies
+a smaller explicit representation for this example.
+There are six vertices per kind of bottom value, including
+one prescribed index in each group. For each same-kind
+pair in group $i$, an ordinary branch assigns $\delta_i$
+at its two facets and $\gamma_{ij}$ at all others of kind
+$j$. For a marked branch in group $i$ use $\delta_i$ only
+at the marked facet. Pairs of equal $\gamma$ values take
+the two available colours according to adjacency on a
+cycle and its complement, interchanging the colours
+on the two colouring rows. Each group of that type has
+at least four vertices. The script checks the two projection
+bits and the entire image of each principal upset at all
+$128\cdot4095=524160$ positions against the order on
+the 17 mixed points. It does not assume the general
+construction in performing these checks.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{two}\emph{Two pure chains and a finite test for a cover},
+companion draft, \texttt{two-pure-chains.pdf}.
+\bibitem{disagree}\emph{Disagreement on facets and the number of vertices},
+companion draft, \texttt{facet-disagreement.pdf}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1039 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={Finite residuals and independent binary axioms},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}Finite residuals}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 27 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\pro}{\mathbin{\odot}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\Jfin}{H_{\rm fin}}
+\newcommand{\ct}{2^{\aleph_0}}
+\newcommand{\negR}{\mathord{\sim}}
+\newcommand{\rhoF}{\rho_{\mathrm{fin}}}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 27 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries Finite residuals and independent binary axioms\par}
+\vspace{5pt}
+{\large\color{slate}How failure of finite approximation forces the largest possible FMP degree\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. If the free $H$-algebra has nontrivial finite
+residual, there are continuum many intermediate logics with exactly
+the finite models of $H$. In fact a single sequence of two-variable
+axioms generates an order copy of the power set of the natural numbers
+in this interval. A two-generator projective algebra detects the
+finite residual. Between its quotients every homomorphism either
+has image of size at most nine or is a canonical quotient, up to one
+involution. We use this restriction to control arbitrary valuations
+of the independent axioms. The results are conditional and do not
+assume a second solution to Friedman's problem.
+
+\section{The two gaps}
+
+Write $\ML$ for validity on the finite simplices $M_W$, the nonempty
+subsets of a finite nonempty set $W$ ordered towards smaller sets.
+Let $H$ be as in the abstract, with structural completeness understood
+for finitary single-conclusion rules. Throughout,
+\[
+ \Jfin=\Log\{A:A\text{ is a finite Heyting algebra validating } H\},
+ \qquad H\subseteq\Jfin\subseteq\ML .
+\]
+We use the usual upper bound $H\subseteq\ML$ \cite{woj}. We recall
+its short argument in Section~\ref{sec:models}.
+Write $\rhoF A$ for the intersection of the kernels of all
+homomorphisms from $A$ to finite algebras. For the countably generated
+free algebra $B=F_H(\omega)$ the natural maps give
+\[
+    \Delta_B\ \subseteq\ \rhoF B
+       =\ker(B\longrightarrow F_{\Jfin}(\omega))
+       \ \subseteq\ \ker(B\longrightarrow F_{\ML}(\omega)).
+\]
+Indeed a finite image of $B$ validates $H$, and evaluations in
+all finite $H$-algebras are homomorphisms out of $B$. Apply this
+to bi-implications. Thus $\rhoF B=\Delta_B$ is precisely the
+finite model property (FMP) of $H$.
+
+\begin{theorem}\label{th:main}
+Let $J=\Jfin$ or $J=\ML$. If $H\subsetneq J$, there are two-letter
+formulas $R_i\in J$ and two-generated subdirectly irreducible
+$H$-algebras $A_j$ for $i,j\ge 1$ such that
+\[
+                A_j\not\models R_i\quad\Longleftrightarrow\quad i=j.
+\]
+The sequence of formulas is computable given one formula in
+$J\setminus H$. If that formula has a finite $H$-countermodel,
+all $A_j$ can be taken finite.
+\end{theorem}
+
+\begin{corollary}\label{cor:degree}
+If $\rhoF B\ne\Delta_B$, the degree of the FMP of $H$ is $\ct$.
+If every finite $H$-algebra validates $\ML$ and $H\ne\ML$,
+the degree of the FMP of $\ML$ is $\ct$.
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{th:main} with $J=\Jfin$. The map
+$S\mapsto H+\{R_i:i\in S\}$ is order preserving and reflects
+inclusion by the algebras $A_j$. Here $+$ closes under substitution
+and modus ponens. All resulting logics have exactly the finite
+models of $H$. The degree counts logics with those finite models
+\cite{degree,ak}, and $\ct$ is the upper bound by countability.
+In the second case $\Jfin=\ML$.
+\end{proof}
+
+If instead $\Jfin\subsetneq\ML$, take a finite $H$-countermodel
+of a formula in $\ML\setminus\Jfin$ and use $J=\ML$. The logics
+$\ML\cap\bigcap_{j\in S}\Log A_j$ give continuum many distinct
+logics with the FMP between $\Jfin$ and $\ML$.
+In the independent family, adjoining any nonempty proper
+selection to $H$ loses at least one of disjunction and structural
+completeness, as shown in Corollary~\ref{cor:collapse}.
+
+\paragraph{Method.}
+We use the variable reductions from \cite{review}, the geometry
+of the two signs in \cite{five,normal}, and give details below.
+Three issues are essential. The induced orders used for decoding
+must themselves validate $H$ when passing to finite models.
+A copy of an arbitrary valued order must remain readable at the
+output. Finally, separation for the displayed valuation must
+survive \emph{every} reassignment in the algebra it generates.
+
+\section{Model facts}\label{sec:models}
+
+Our spaces are prime-filter spaces of Heyting algebras, with their
+clopen upsets as admissible truth sets. We allow closed principal
+cones. An $H$-space means validity of $H$ for these valuations.
+Every clopen upset on a closed upset extends to one on the ambient
+space, by finite separation of the compact true and false parts.
+For a finite space every upset is admissible. A point has
+maximal extensions and the maximal points in a free space are
+the Boolean assignments. The order is inclusion, and the set of
+points below a clopen set is clopen. These facts also follow from
+prime-filter separation, since the downclosure of $[U]\setminus[V]$
+is the complement of $[U\to V]$. Here $[U]$ denotes truth of $U$.
+For a finite alphabet the free $H$-space has a least point by
+disjunction. Structural completeness says that for $A\to B$
+outside $H$ there is a substitution proving $A$ and leaving $B$
+unproved. In particular every consistent prescription of finitely
+many truths and omissions at one point can be realized at a free
+root under a substitution, using their conjunction and disjunction.
+
+\paragraph{Regular guards.}
+An element $G$ is regular when $G=\neg\neg G$. Its truth means
+truth at all maximal extensions. In $H$ one has
+\[
+    (G\to(U\lor V))\to((G\to U)\lor(G\to V)).
+\]
+Indeed a counter-substitution gives the premise as a theorem and
+both implications as nontheorems. Choose a Boolean assignment
+$\beta$ satisfying the substituted $G$, since otherwise $\neg G$
+is provable even in intuitionistic logic. Suppress the substitution
+and replace each letter $z$ by
+$(G\land z)\lor(\neg G\land\beta(z))$. Under $G$ this preserves
+the inputs, and under $\neg G$ it gives the Boolean assignment.
+Thus the image of $G$ is dense and regular, hence provable.
+Disjunction gives an image of $U$ or $V$ as a theorem, a
+contradiction on restricting back to $G$.
+
+At a point $x$, a possible regular guard therefore gives a least
+extension, by adjoining it to the prime filter. This works on
+every $H$-space by the displayed law. Partition the terminal
+assignments into finitely many colours by Boolean tests. For
+a set $S$ of colours let $g_S$ be the double negation of the
+test for membership in $S$. The restriction $x[S]$ retains
+precisely the available colours in $S$, and restrictions compose
+by intersection. The set of colours present thus maps the space
+boundedly to a simplex, where bounded means sending each cone
+onto the cone of its image. Using a free root with all colours,
+every upset on that simplex pulls back to a finite disjunction
+of guards. This proves $H\subseteq\ML$.
+
+\paragraph{Two restrictions.}
+We will use strong union \cite{chen,review}
+\[
+    (((\neg a\to b)\land(\neg b\to a))\to(u\lor v))
+                          \to ((a\to u)\lor(b\to v)).
+\]
+If it fails, make its premise a theorem by substitution and
+retain both omissions. Take further substitutions $\sigma,\tau$
+proving $a,b$ and omitting $u,v$, respectively. On a fresh bit
+$t$ combine the two values of each input by
+$(\neg t\land\sigma z)\lor(\neg\neg t\land\tau z)$.
+The combined $a$ follows from $\neg t$ and the combined $b$
+from $\neg\neg t$. Thus both inner implications hold. Disjunction
+and specialization of $t$ to a constant contradict an omission.
+
+The product $Y\pro Z$ allows one coordinate to be absent, omitting
+the point with both absent. Successors advance or delete coordinates
+independently. Absence is an isolated greatest position in each
+augmented factor. At any point with both complementary regular
+guards $G,K$ possible, taking least restrictions is a bounded
+surjection onto the product of the two pure cones, with absence
+for an impossible guard. To lift prescribed advances $s,t$ of
+the pure restrictions at $x$, adjoin $G\to U$ for $U\in s$ and
+$K\to V$ for $V\in t$ to $x$, avoiding the ideal generated by
+the complements of $s,t$. A conflict would give
+\[
+ ((G\to U)\land(K\to V))\to(P\lor Q)\in x,\qquad
+ P\notin s,\quad Q\notin t.
+\]
+Apply strong union with $a=G\land U$, $b=K\land V$. Its two
+inner conditions imply the guarded assumptions. Primality now
+contradicts the choices of $s,t$. Prime separation gives the
+lift. With just one retained coordinate take that pure point.
+
+\begin{lemma}\label{lem:prod}
+Finite products with deletion of rooted $H$-spaces are $H$-spaces.
+The restriction to any fixed slice of a clopen upset of a product
+is a clopen upset on the remaining actual coordinate.
+\end{lemma}
+\begin{proof}
+First take two free spaces, using disjoint alphabets. A free space
+with an additional tag maps boundedly onto their product by the
+two restrictions and then by forgetting the other letters on
+each pure part. Forgetting is bounded by prime-filter separation
+for the embedding of the smaller free algebra. The pure roots
+map to the free roots by specializing the tag and unused letters.
+Preimages of clopen upsets are clopen. In particular, a required
+clopen truth on one coordinate, vacuous on absence, is read by
+implication from its tag. Presence or absence conditions are
+clopen, so continuity also follows for the whole product.
+Arbitrary prime-filter spaces arise as closed upsets of free
+spaces via quotient maps of algebras. Products of such upsets
+are closed upsets of the products. Equivalently the product is
+an Esakia space directly, since downclosures of clopen rectangles
+are clopen by the coordinate rule. Iterate the argument.
+The slice assertion follows by restriction to a fixed coordinate.
+\end{proof}
+
+For an upset defined by $E$, write $T^E$ for evaluation of $T$
+on the order omitting $E$. Replace bottom by $E$ and every input
+$z$ by $E\lor z$, preserving the binary connectives. This is
+true off the indicated order, and correct on it by induction.
+We also use specific readings in place of the inputs.
+
+\section{A projective algebra and maps between its quotients}\label{sec:rigid}
+
+Use letters $p,q$ and abbreviate
+\begin{equation}\label{eq:base}
+\begin{gathered}
+ C=\neg\neg q,\quad I=\neg q,\quad e=C\lor I,\quad
+ d=I\to p,\quad n=p\to e,\quad l=n\to e,\\
+ \Gamma=\neg\neg p\land(C\to p)\land((d\land l)\to p),
+ \qquad R=e\lor d,\qquad F=(n\to R)\lor(l\to R).
+\end{gathered}
+\end{equation}
+The notation in the rest of the paper uses $C$ as a regular
+generator. Set
+\[
+           D_H=F_H(p,q)/\langle(q\leftrightarrow C)\land\Gamma\rangle .
+\]
+The normalized pair in this algebra and in its quotients will
+be denoted by $p,C$. The algebra is projective, since it is a
+retract of the free algebra via the pair
+\[
+         (I\to(\neg\neg p\to p))\land l,\quad C .
+\]
+Indeed the new first value is dense, holds on $C$, and has
+$I$-restriction $\neg\neg p\to p$. Its relative double negation
+with bottom $e$ is below $l$, by monotonicity and idempotence.
+These facts give $\Gamma$ for the new pair. Under the relations
+it coincides with the original pair \cite{five}.
+
+On any cone under consideration, pure points are the $I$- or
+$C$-points and mixed points omit $e$. On pure $C$ the values
+are constant. Pure $I$ has two possible states, the terminal
+state with $p$ true and the delay state with $p$ false. In
+the latter state both states are accessible by density. These
+descriptions refer to complete theories in $p,C$, as is seen
+by induction. Every mixed point has a maximal mixed extension,
+by compactness. At a maximal mixed point both least pure
+restrictions must be terminal, since otherwise one could advance
+a restriction while retaining the other, by Section~\ref{sec:models}.
+Its theory is the theory of a fork with the two terminal states,
+positive or negative according as $p$ holds or fails at the fork.
+On mixed points $n$ means that only negative forks are accessible,
+and $l$ that only positive forks are accessible. Also $p=d\land l$,
+since the forward implication is intuitionistically valid.
+
+\begin{theorem}\label{th:rigid}
+For any two quotients of $D_H$ with their specified generators,
+a homomorphism from the first into the second either has image
+of at most nine elements or sends the normalized pair to
+\[
+                         (p,C)\qquad\text{or}\qquad(d\land n,C)
+\]
+of the target. Both possibilities in the display are surjective
+when defined. On $D_H$ the second assignment is an involution.
+More precisely, at any point where a new normalized pair of
+terms omits its own $F$, one of the displayed identifications
+holds throughout the cone and the old $F$ also fails there.
+\end{theorem}
+\begin{proof}
+Call a normalized valuation complete for this proof if the delay
+and both signs occur somewhere in its space. This condition
+need not be witnessed below a single point. Consider first a
+valuation missing a sign. Its mixed points have the sole
+available sign and are determined up to theory by $d$. A mixed
+point omitting $d$ reaches a mixed point forcing it, by advancing
+both pure restrictions to terminals. Thus all theories are
+given by the two terminals, the delay below the $I$ terminal,
+one sign below both terminals, and a possible least state below
+the delay and the sign. The indicated five-point order has
+nine upsets. The actual states are an upset in this order.
+If instead the delay is missing, mixed points are determined
+by the nonempty subset of signs they see, since $d$ holds.
+The two-sign state sees both one-sign states. With the two
+terminals this order has eight upsets. These counts bound the
+sizes of the algebras generated by the respective pairs.
+
+Suppose the image pair $U,V$ is complete. Its regular value $V$
+is determined by the old terminal values, so is constant, $C$
+or $I$. Constants cannot give mixed states. For $V=I$ the new
+delay would have to occur on the old pure $C$ part, where
+density and constancy force $U$. Hence $V=C$. The new delay
+requires $U$ to be false on the old delay state. Thus the pure
+values agree, giving $I\to U=d$. The two old fork signs must be
+sent to distinct signs, since the mixed order is unchanged and
+both output signs occur. Consequently the output $n,l$ either
+agree with the old ones or exchange places. The normalizing
+equation determines $U$ on the mixed order, giving exactly
+the two possibilities in the statement. The second assignment
+fixes the pure values and exchanges the signs, so satisfies
+the relations and squares to the identity. This argument works
+also in the absence of some states.
+
+If $F$ fails for the new pair, each sign occurs above an
+accessible mixed point omitting $d$ for that pair, hence its
+valuation on the cone is complete. Apply the argument there.
+The expression $F$ is invariant under the exchange of signs.
+\end{proof}
+
+In particular $D_H$ has no proper subalgebra generated by a
+normalized pair with more than nine elements. This observation
+alone cannot settle structural completeness, whose substitutions
+can take values in a free algebra with arbitrarily many generators.
+
+\section{Two finite transfer steps}\label{sec:finite}
+
+We prove the needed validity statements for induced finite orders
+directly. Induced suborders of $H$-frames need not in general be
+$H$-frames. For this reason the distinction between $H$ and $\Jfin$
+matters in both steps.
+
+\paragraph{The inner step.}
+For $h$ and a regular $w$ put
+\[
+ \begin{gathered}
+ e_0=w\lor\neg w,\quad d_0=\neg w\to h,\quad E_0=\neg w\lor d_0,
+       \qquad F_0=(w\to h)\lor d_0,\\
+ n_0=h\to e_0,\qquad l_0=n_0\to e_0,\qquad
+ j_0=l_0\to(e_0\lor h),\\
+ [T]_0=E_0\lor(d_0\to(e_0\lor T)),\qquad
+ S=[j_0\lor l_0]_0,\quad P=[j_0]_0 .
+ \end{gathered}
+\]
+For a binary formula $B(u,v)$ let $B'$ have readings $S,P$
+and bottom $E_0$. Define
+\[
+              D_B=(\neg\neg h\land(B'\to F_0))\to F_0 .
+\]
+
+\begin{lemma}\label{lem:inner}
+In a finite $H$-frame, above a maximal omission of $F_0$
+the order omitting $E_0$ validates $H$. Consequently
+$B\in J$ implies $D_B(h,\neg\neg w)\in J$ for
+$J=\Jfin,\ML$.
+\end{lemma}
+\begin{proof}
+For every $T\in H$ the formula $(T^{E_0}\to F_0)\to F_0$
+belongs to $H$, taking fresh letters for $T$ and always
+reading $w$ as regular. Otherwise a substitution proves its
+premise and leaves $F_0$ false at the free root. Take a pure
+$w$-point $a$ omitting $h$ and a pure $\neg w$-point $b$
+maximal omitting $h$. Use $\up a\pro\up b$ with the original
+raw inputs on the pure sides and false inputs on mixed points.
+The product validates the premise and its root omits $F_0$.
+The points omitting $E_0$ are precisely $(y,b)$ for $y\ge a$,
+since the second coordinate must omit $h$. Thus $T^{E_0}$
+holds at the root by slice restriction and validity on $\up a$,
+a contradiction.
+
+On the finite cone above a maximal omission, extend any valuation
+on the indicated order by truth elsewhere in the cone. A failure
+of $T$ on that order would make $T^{E_0}$ false at the root,
+the only omission of $F_0$, contradicting the formula just
+proved. This proves the first assertion. A failure of $D_B$
+persists as a failure of $B'$ at a maximal omission of $F_0$
+under its premise. This contradicts $B\in\Jfin$. On a simplex
+the same order consists of all teams retaining the whole
+$\neg w$-part and a nonempty subset of the $w$-part. Indeed
+minimality makes the omission of $h$ on each pure part unique
+to that whole part. This gives the assertion for $\ML$.
+\end{proof}
+
+\paragraph{The outer step.}
+Use \eqref{eq:base} and the following conditions from \cite{five}:
+\[
+ \begin{gathered}
+ j=l\to(e\lor p),\qquad W=(d\land j)\to(e\lor p\lor n),
+ \qquad \negR A=A\to R,\\
+ A_1=\negR n\land W,\quad A_2=\negR n\land\negR W,\qquad
+ \Phi=((A_1\to R)\lor(A_2\to R))\to(R\lor n\lor\negR n).
+ \end{gathered}
+\]
+For $D(h,w)$ write $D^\circ$ for its reading on the mixed
+order with bottom $e$ and inputs $e\lor d,e\lor n$.
+On this order $n$ is regular as a relative negation.
+
+\begin{lemma}\label{lem:outer}
+Above a maximal omission of $F$ in a finite $H$-frame satisfying
+$\Gamma,\Phi$, the mixed order validates $H$. In particular
+for $B\in J$ the binary formula
+\begin{equation}\label{eq:basefail}
+           K_B=(\Gamma\land\Phi\land(D_B^\circ\to F))\to F
+\end{equation}
+belongs to $J$ for $J=\Jfin,\ML$.
+\end{lemma}
+\begin{proof}
+First we show that for every $T\in H$ in fresh letters one has
+\begin{equation}\label{eq:tfree}
+              (\Gamma\land\Phi\land(T^e\to F))\to F\ \in H.
+\end{equation}
+Assume otherwise, prove the three premises by a substitution
+and leave $F$ false at the free root. Use a finite alphabet
+containing all raw inputs. From a witness to failure of $n\to R$
+take its least $I$-restriction, then advance to a pure point
+$x$ maximal omitting $p$. Keep a $C$-terminal of the witness
+with assignment $c$. Each terminal assignment over $x$ admits
+a negative fork with $c$. Indeed lift that terminal and $c$
+together above the witness, then take a maximal mixed extension.
+Similarly, failure of $l\to R$ gives a pure $I$-point $y$
+omitting $p$ and a $C$-assignment $c'$ admitting a positive
+fork with each terminal assignment over $y$.
+
+\emph{Alignment.} Every terminal over $x$ must give a negative
+fork against $c'$ for every compatible assignment at the fork.
+Otherwise use
+\[
+                       \up x\pro M_{\{c,c'\}}
+\]
+with two distinct external vertices even if the masks coincide.
+Keep the original pure internal inputs and put the prescribed
+assignments at the vertices. Against $c$ choose all signs negative
+and against $c'$ choose at least one positive. Such prescriptions
+are admissible. For each terminal assignment on the internal
+side choose a compatible set of true raw letters for the mixed
+edge with each vertex. At a mixed point retaining that one
+vertex, use this set intersected with the current internal
+truths if all internal terminals agree on the assignment.
+Use no raw truths otherwise or with both vertices retained.
+The tests for uniformity are regular guards, so this is clopen
+and persistent. Give no raw truths to the pure external pair.
+
+At the root $R,n,\negR n$ all fail, since retaining just $c$
+with $x$ gives $n$ without $R$, and the other column gives a
+positive edge. Every omission of $R$ must keep exactly $x$
+internally, by maximality. Of the three resulting mixed positions,
+both the full position and the one with $c$ alone can reach $n$
+without $R$. Only one position remains for the two incompatible
+witnesses $A_1,A_2$ without $R$ required by $\Phi$. This proves
+alignment.
+
+Now use $\up x\pro\up y\pro\{c'\}$ with its indicated pure
+valuations. Against the last vertex prescribe negative signs on
+the first cone and positive signs on the second by the same
+method, assigning no raw truths to other combinations. The two
+omissions persist with the respective cones, so $F$ fails at
+the root. The mixed order retains the last vertex and at least
+one of the two internal coordinates. It is exactly
+$\up x\pro\up y$. The slices of the substituted letters there
+are clopen upsets, so $T^e$ holds at the root by
+Lemma~\ref{lem:prod}. This contradicts the premise $T^e\to F$.
+The extension of arbitrary valuations by truth off the mixed
+order now gives the finite assertion from \eqref{eq:tfree} as in
+Lemma~\ref{lem:inner}. That lemma then gives \eqref{eq:basefail}
+for $\Jfin$.
+
+For $\ML$ one may use \eqref{eq:tfree} with $H=\ML$ by
+Prucnal's theorem \cite{woj}. Alternatively, in a simplex choose
+a minimal pure $I$-omission $X$ of $p$ with only negative edges
+to one vertex $c$, and a pure $I$-omission $Y$ with only positive
+edges to $c'$. The same three-position argument inside
+$X\cup\{c,c'\}$ gives only negative edges from $X$ to $c'$.
+On $X\cup Y\cup\{c'\}$ the mixed order is a simplex, and $F$
+still fails. Thus $D_B^\circ$ holds at a point omitting $F$,
+excluding a counterexample under the premise.
+\end{proof}
+
+\section{Encoding a fixed finite alphabet}\label{sec:code}
+
+We give the details of the reduction from \cite{review}, since
+both the relative bottom and preservation of finite models
+will be used. For a formula $T$ on a fixed list of input letters
+write $T^*$ for a translation substituting fixed readings for
+the letters and a fixed $E$ for bottom, preserving the three
+binary connectives. Each reading includes $E$ as a disjunct
+or is provably above it under the indicated premise.
+
+\begin{lemma}\label{lem:code}
+For any fixed finite input alphabet there are computable $D,E$
+and readings in $u,v$ with the following properties.
+\begin{enumerate}
+\item For $J=H,\Jfin,\ML$ one has
+\[
+                    T\in J\quad\Longleftrightarrow\quad
+                    B_T=(D\to T^*)\in J .
+\]
+\item A clopen valuation on any rooted $H$-space can be encoded
+on a rooted $H$-space $Y$ with $D$ true throughout,
+$u$ dense, $v\le u$ and both false at the root.
+The region omitting $E$ is the original valued order with
+its given readings, and includes the new root as a copy
+of the old root. Thus all $T^*$ read the original root values
+simultaneously. Finiteness is preserved. A simplex input gives
+a simplex output.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+All steps below are independent of the input formula.
+Two successive readings with respective premises $D_1,D_2$
+combine with premise $D_2\land D_1^{*2}$ and bottom $E_1^{*2}$.
+Each new region is a copy of the preceding space in the
+forward construction. We first prove the equivalence for $H$.
+
+\emph{Paired readings.}
+In a partition of the terminals by Boolean tests, single out a
+core colour $c$. Full points see every colour. Use bottom $E$
+equal to the disjunction of the guards for missing single
+colours. At a full point the reading indexed by $(a,z)$ is
+$E\lor(g_{\{c,a\}}\to z)$ for $a\ne c$. For each encoded
+letter choose two readings at distinct colours and equate
+them in the premise. Retained letters $t$ have reading
+$E\lor(g_{\{c\}}\to t)$. On the full region restriction to the
+core is bounded onto the core cone above the starting restriction.
+One lifts a core advance keeping the complement fixed.
+
+To reduce four letters to three, use the eight Boolean masks on
+the new letters for colours with core $111$. The second entry
+specifies which of the three letters is read:
+\[
+\begin{array}{c|cc}
+ &\text{first}&\text{second}\\ \hline
+ 1&(100,1)&(010,2)\\
+ 2&(001,3)&(110,1)\\
+ 3&(110,2)&(101,1)\\
+ 4&(101,3)&(011,2)
+\end{array}
+\]
+Form the product with one vertex per noncore colour. Assign
+the new letters true internally, their common vertex bits on
+each pure external team and the specified old truth on mixed
+points using the corresponding singleton and indicated bit.
+Other mixed bits are false. This is persistent because each
+listed bit is present and no slot is reused. Retained letters
+keep their values on the pure inside and are false elsewhere.
+The full region is the original space with all vertices
+retained. Iterate to reach three letters, padding if needed.
+
+For the converse take a substitution proving the premise but
+omitting the translated conclusion at the free root. This root
+is full. At any full point $x$ keep $x[\{c,a\}]$ for the first
+reading. In a product of the free space with external vertices
+of the remaining colours, combine this point with all the
+vertices. Keep the original raw inputs on the inside, realize
+the required colours by Boolean assignments externally and put
+all other raw inputs false. The equations hold in this product.
+The first reading has its original value, and the second,
+indexed by $(b,z')$, reads the substituted $z'$ at
+$(x[\{c\}],\{b\})$. This last reading is a clopen upset on
+the core independent of $x$, by the fixed slice. Thus the
+translated inputs factor through the bounded core projection,
+giving an $H$-countermodel to the original formula.
+
+Next encode the three letters by a single dense letter $s$ with
+five colours $c,1,2,3,4$ supplied by regular guards. Use the
+partitions
+\[
+                 12\mid34,\qquad13\mid24,\qquad14\mid23 .
+\]
+Read $s$ on the core together with the indicated two colours,
+equating the two readings of each line as before. On the product
+with four vertices, $s$ is true on the pure sides and the mixed
+singletons, has the corresponding old value on mixed pairs
+and is false on larger mixed teams. Include $\neg\neg s$ in
+the premise. The converse uses the same argument, keeping the
+core with the first pair of colours and adjoining vertices of
+the complementary pair. All occurrences of the five colours
+are through the guards.
+
+\emph{Reading the five colours.}
+In the new letters $u,v$ take
+\[
+ \begin{gathered}
+ g=\neg\neg v,\quad i=\neg v,\quad b=i\lor g,\quad
+ a=i\to u,\quad E=i\lor a,\quad z=(b\lor a)\to(b\lor u),\\
+ \psi_1(z)=z,\quad\psi_2(z)=\neg z,\quad
+ \psi_3(z)=\neg\neg z,\quad\psi_4(z)=\neg\neg z\to z,\qquad
+ Z_j=E\lor\psi_j^{b}(z).
+ \end{gathered}
+\]
+Read $s$ as $E\lor(g\to u)$. Read the guards as double
+negations relative to $E$ of the Boolean tests obtained by
+decoding the four bits $Z_j$. Use the five rows below as the
+five distinct codes, assigning all unused patterns arbitrarily.
+They are the values of the four unary tests at the whole
+four-vertex simplex for the indicated truth sets of $z$:
+\[
+\begin{array}{lc}
+ \toprule
+ \text{truth set}&\text{code}\\\midrule
+ M_4&1011\\
+ \varnothing&0101\\
+ \text{all four singleton teams}&0010\\
+ \text{the singleton team }\{1\}&0001\\
+ \text{the two singleton teams }\{1\},\{2\}&0000\\
+ \bottomrule
+\end{array}
+\]
+The last two rows differ since the pair $\{1,2\}$ witnesses
+failure of $\neg\neg z\to z$ only in the last of them.
+Include in the premise
+\[
+ \neg\neg u,\qquad v\to u,\qquad
+ \bigwedge_{j=1}^4
+ ((g\to(u\land v))\to(Z_j\lor(Z_j\to E))).
+\]
+
+On the product with four vertices let $u=s$ internally and
+$v=s\land\bigvee_k g_{\{k\}}^{\rm old}$ there. Elsewhere $v$
+is false. On the pure outside $u$ holds just at proper teams.
+On mixed points with proper external part $T$, let $u$ require
+$s$ internally and the old guard for colours whose indicated
+truth sets contain $T$. With the entire external part it is
+false. The order omitting $E$ is the old order with all four
+vertices. At a terminal core point the region retaining both
+sides is the four-vertex simplex. There $z$ reads the specified
+set on all proper teams. Its value on the full team requires
+truth on all proper teams, also correct in the table. Where
+the core forces $u\land v$, the colour is already fixed and
+$s$ holds, so the unary tests still factor through that simplex.
+This proves the decision clauses. The relative guards read the
+old ones by evaluation at maximal core points.
+
+Conversely obtain a substitution as before and let $x_0$ be
+the free root. It omits $E$. Above it the region omitting $E$
+projects boundedly to the $g$-cone as before, keeping the
+$i$-restriction when advancing the core. Fix $w=x_0[i]$.
+For each point $y$ of the region whose core $t=y[g]$ is
+terminal, combine $y,w$ in two copies of the free space with
+raw inputs false at pairs. At $(y,w)$ the decision clauses
+apply since the only core restriction is the terminal $t$
+where $u,v$ hold. Both $y$ alone and $(t,w)$ still omit $E$.
+Thus the four bits agree there. The values at $(t,w)$ are
+clopen readings on the core by the slice property. Every
+terminal core extension lifts to such a $y$, and these
+decisions persist in the region. The relative double
+negations therefore pull back the ordinary regular guards
+of the decoded core colours. This proves the converse by
+induction on the source formula.
+
+\emph{Finite transfer.}
+The equivalence for $H$ gives an embedding of the free
+$H$-algebra on the input list into the interval $[E,1]$
+of $F_H(u,v)/\langle D\rangle$, by applying it to
+bi-implications. A finite $H$-countermodel to $D\to T^*$
+may be restricted to a cone with $D$ true and $T^*$ false
+at the root. Its evaluation maps the interval into the
+corresponding finite interval, preserving the relative
+operations. The image of the embedded free algebra is a finite
+$H$-algebra refuting $T$, whether or not the entire target
+interval validates $H$. The converse uses the finite forward
+construction. For $\ML$ repeat the equivalence using its
+structural completeness and disjunction \cite{woj}. This
+finishes the lemma.
+\end{proof}
+
+\section{Keeping a readable copy}\label{sec:table}
+
+Fix $L\in J\setminus H$ and an input alphabet containing its
+letters and any fixed finite number of auxiliary letters. Use
+Lemma~\ref{lem:code} with this list and put $B=B_L$.
+Take any rooted valued $H$-space refuting $L$ at its root.
+Apply the forward encoding, obtaining a rooted $Y$ with root
+$y_0$ omitting $u,v,B$. We modify the table of \cite{five}
+to distinguish the old points from three auxiliary vertices.
+
+Form
+\[
+      X=Y\pro M_{\{\delta,m_1,m_2\}},\qquad
+      Z=X\pro M_{\{1,2,3\}} .
+\]
+Call $X$ left and the three-vertex simplex right. Before forming $X$, adjoin an isolated predecessor to $Y$ if
+needed, copying the root values of $u,v$. The collapse is
+bounded and preserves every root reading. We keep the names
+$Y,y_0$ for the resulting space and root. The prefix fact is
+proved just below. On $Z$ take $w$ to be the pure left side.
+Put $h$ true on each pure side except at its root. The isolated
+roots make these clopen prescriptions. Use the following complete table on mixed
+points, with every unlisted value false:
+\begin{equation}\label{eq:table}
+\begin{array}{lll}
+ \toprule
+ \text{left part}&\text{right part}& h\\\midrule
+ y\text{ alone in }Y&\{1\},\{2\}&u(y)\\
+ y\text{ alone in }Y&\{1,2\}&v(y)\\
+ \{m_j\},\ j=1,2 &\{1\},\{2\},\{3\}&1\\
+ \bottomrule
+\end{array}
+\end{equation}
+Persistence uses $v\le u$. Relative to the table in \cite{five}
+we made both auxiliary $m_j$ positive against \emph{every}
+right vertex. This will permit exact recovery.
+
+\begin{lemma}[Prefix, cf.\ \cite{review}]\label{lem:prefix}
+Adding an isolated new least point to a rooted $H$-space
+preserves validity of $H$.
+\end{lemma}
+\begin{proof}
+First use the countably generated free algebra $U=F_H(\omega)$.
+In the free algebra with an extra generator $z$, impose
+$b\to z$ for every proper $b$ of $U$ and maximize the filter
+subject to omitting $z$. This is possible by specializing
+$z$ to any finite join of the prescribed proper elements,
+which is proper by disjunction. In the quotient every old
+proper element remains proper and the image of $z$ is the
+greatest proper element by maximality. The old algebra embeds
+by testing inequalities. It has no greatest proper element
+since disjoining a fresh variable strictly increases any
+proper element. For old $b<1$ one has $z\to b=b$ in the
+quotient, since any proper element is below $z$. Thus the
+subalgebra with the extra coatom is precisely the algebra of
+clopen upsets for the prefixed free space.
+
+For a general space, any alleged countervaluation at the new
+point needs only the finite subformula pattern at the old
+root and compatible truth bits at the new point. Transfer
+the old pattern by structural completeness to the free root
+and copy those bits at the new point. An implication holds
+there just when it holds at the old root and meets its local
+truth condition. This reproduces the counterexample.
+\end{proof}
+
+Let $T_0=(n_0\lor l_0)\to E_0$ and for any source formula $A$
+define
+\[
+                  M_A=T_0\to (A^*)' ,
+\]
+with prime denoting the inner translation with readings $S,P$
+and bottom $E_0$ as in Section~\ref{sec:finite}.
+The root of $Z$ is the only omission of $F_0$. In the order
+omitting $E_0$, one retains a nonempty left part and the entire
+right side. At such a point $T_0$ holds exactly if the left
+part is $y$ alone. Indeed $\delta$ alone gives $n_0$ with the
+whole right side and either $m_j$ alone gives $l_0$.
+At $y$ alone all extensions still in this region have both
+positive and negative terminal pairs, by density of $u$
+and the negative third column.
+
+At these $y$ positions, $S,P$ read $u,v$. To check this,
+on right parts $\{1\},\{2\},\{1,2\}$ the relative double
+negation $l_0$ holds, and $j_0$ reads $u,u,v$ respectively.
+On $\{3\}$ one has $n_0$ and $j_0$. On the other two pairs
+$l_0$ fails and $j_0$ reads $u$ by the positive singleton.
+The brackets inspect precisely the proper right parts.
+Consequently
+\begin{equation}\label{eq:retrieve}
+ Z,\mathrm{root}\holds M_A\quad\Longleftrightarrow\quad
+             \text{the original root forces }A .
+\end{equation}
+Since $B$ fails at $y_0$, $B'$ fails at the root of $Z$.
+Thus $D_B$ fails there, using density of $h$ and uniqueness
+of the omission of $F_0$.
+
+\section{Controlling all valuations}\label{sec:all}
+
+Add one last vertex $c$ and use $Z\pro\{c\}$. Put $C$ true
+only at $c$ alone. Use
+\[
+   p(c)=1,\qquad p(x)=h(x),\qquad
+   p(x,c)=h(x)\land\neg w(x)\qquad(x\in Z),
+\]
+where the last entry uses truth of $\neg w$ on $Z$.
+On the mixed copy of $Z$, the tests $d,n,l$ read $h,w,\neg w$
+respectively. The mixed forks are negative on the left and
+positive on the right. Thus $\Gamma$ holds. Only the full root
+omits $F$, since the negative omission requires the full left
+part and the positive omission the full right part. Moreover
+$D_B^\circ$ fails there by the preceding section.
+
+For $\Phi$ consider an omission of $R,n,\negR n$. It retains
+$c$, the full left part and at least one right vertex $i$.
+For $A_1$ retain $\delta,i,c$. This point omits $R$, has
+no successor forcing $n$ without $R$ and forces $W$, since
+every strict mixed successor has just one sign. For $A_2$
+retain $y_0,i,c$ if $i=1,2$ and $m_1,m_2,i,c$ if $i=3$.
+Both choices omit $R$. Every successor still omitting $R$
+retains both inner sides, since both pure projections are
+proper. It therefore omits $n$. It also sees a position with
+a left terminal, $i$ and $c$ forcing $d,j$ and omitting
+$e,p,n$. Indeed $h$ holds at that terminal pair by the
+table, and both signs are available against $c$.
+So every such successor omits $W$, as required. This proves
+$\Phi$ throughout.
+
+\begin{theorem}\label{th:readout}
+Write $\Lambda=\Gamma\land\Phi\land(D_B^\circ\to F)$.
+For input formulas $A,A'$ on the chosen finite list put
+\[
+      R_{A,A'}=(\Lambda\land M_A^\circ)\to(F\lor M_{A'}^\circ).
+\]
+All these formulas belong to $J$. To every rooted valued
+$H$-space as above refuting $L$ at its root there corresponds
+a two-generated subdirectly irreducible $H$-algebra $A_X$,
+finite for finite input, with
+\[
+ A_X\not\models R_{A,A'}
+     \quad\Longleftrightarrow\quad
+ \text{at the input root $A$ holds and $A'$ fails}.
+\]
+In particular all formulas on the left have the same
+two available propositional letters.
+\end{theorem}
+\begin{proof}
+Membership in $J$ follows from Lemma~\ref{lem:outer} and
+$B\in J$. Let $A_X$ be the subalgebra of clopen upsets
+generated by $p,C$ on the last product. The value of $F$
+is the greatest proper element, since its unique omission
+is the root. Thus $A_X$ is subdirectly irreducible. The
+valuation just given realizes the indicated failure by
+\eqref{eq:retrieve} whenever the right side holds.
+
+Conversely a failure in $A_X$ uses two terms in $p,C$
+and some point with $\Lambda$ true and $F$ false under
+that assignment. By Theorem~\ref{th:rigid} the old $F$
+is false there, so this is the root and the normalized
+inputs agree with the originals or have switched signs.
+In the original orientation \eqref{eq:retrieve} applies.
+In the switched orientation $d$ is unchanged and $n,l$
+exchange. In the mixed copy of $Z$ this exchanges the roles
+of $w,\neg w$, leaving $h$ fixed. Now $F_0$ still fails
+only at the full root, while the region omitting $E_0$
+keeps the full original left part and any nonempty subset
+of the three right vertices. This region is a simplex.
+Thus $B'$ holds at the root since $B\in J\subseteq\ML$.
+It follows that $D_B$ holds everywhere in this orientation.
+This contradicts $D_B^\circ\to F$ at the root. The switched
+orientation cannot witness any failure.
+\end{proof}
+
+\begin{corollary}\label{cor:projective}
+$H=\Jfin$ if and only if $\rhoF D_H=\Delta_{D_H}$.
+If $H\ne\Jfin$, there is a single element $k\ne 1$ of
+$D_H$ identified with $1$ by every finite quotient, with
+the following additional property. For every input in
+Theorem~\ref{th:readout} the specified quotient $D_H\to A_X$
+takes $k$ to the greatest proper element of $A_X$.
+\end{corollary}
+\begin{proof}
+In the forward direction $D_H$ is a subalgebra of the
+two-generated free algebra by the retraction, and is
+residually finite. Otherwise take $J=\Jfin$ and let $k$
+be the value of $K_B$ in the normalized generators.
+Every finite image validates $K_B$. The construction above
+has $\Lambda$ true throughout and $F$ true just off the root,
+as asserted.
+\end{proof}
+
+\section{Independent indices and their joint realization}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Use $L\in J\setminus H$ as before. Take fresh letters
+$r,z,a,b,g$. Put $\psi_0=\bot,\ \psi_1=r,\ \varphi_1=\neg r$ and
+\[
+             \varphi_{k+1}=\varphi_k\to\psi_k,\qquad
+             \psi_{k+1}=\varphi_k\lor\psi_k\quad(k\ge1).
+\]
+On positive integers let the strict successors of $j$ be all
+$i\le j-2$, and let $r$ hold just at $1$. At $j$ the formula
+$\psi_k$ holds exactly for $j\le k$, and $\varphi_k$ for $j<k$
+or $j=k+1$. Indeed the only witness against
+$\varphi_k\to\psi_k$ is the index $k+1$. The two claims follow
+by induction and remain true on each cone.
+
+For a nonempty finite set $S$ of positive integers take the
+disjoint cones of the indices $j\in S$, add a common root and
+then a common greatest point. Call the resulting order $V_S$.
+Any finite order with least and greatest points is covered
+by a finite simplex. To see this, use a vertex for each interior
+point and two more vertices. If either extra vertex is missing
+or the missing interior vertices include an incomparable pair,
+output the greatest point. Otherwise output the largest missing
+interior point, using the least when none is missing.
+One can advance to any greater interior point by removing its
+vertex, and to the greatest by retaining just one extra vertex.
+This gives a bounded surjection and $V_S$ validates $H$.
+
+Let $z$ hold only at the greatest point. Use the indicated
+$r$ on each cone and also at the greatest point. Let $a$
+hold off the common root, and let $b$ hold strictly above
+the individual cone roots. Inside $V_S$ the formula
+\[
+                 U_i=(a\land\psi_i^z)\to(b\lor\psi_{i-1}^z)
+\]
+fails at the root exactly for $i\in S$. The two extra tests
+$a,b$ restrict its potential witnesses to the individual
+cone roots. For an empty finite list of desired failures one
+can use a singleton with $a$ false.
+
+Take the product with deletion of any rooted $H$-countermodel
+to $L$ and $V_S$. Retain the old inputs just on the old pure
+side and the new inputs just on the other pure side. Use $g$
+for the latter side. The root still refutes $L$ and omits
+$P_i=g\to U_i$ exactly for $i\in S$. The fixed finite alphabet
+does not depend on $S$. The formulas
+\[
+                         R_i=R_{\top,P_i}
+\]
+of Theorem~\ref{th:readout} are therefore independent by the
+singleton choices $S=\{j\}$. All constructions of the formulas
+use fixed finite syntactic operations. This proves the theorem.
+\end{proof}
+
+\begin{corollary}\label{cor:all}
+For each $S\subseteq\mathbb N_{>0}$ there is a two-generated
+subdirectly irreducible $H$-algebra $A_S$ with
+\[
+                         A_S\not\models R_i\iff i\in S.
+\]
+When $J=\Jfin$, all these algebras have nontrivial finite
+residual. They may all be taken as quotients of the same
+projective algebra $D_H$.
+\end{corollary}
+\begin{proof}
+Every finite selection of the membership and omission
+requirements on $P_i$, together with omission of $L$, occurs at
+an input root by the finite construction. By compactness of the
+prime-filter space on this one finite alphabet they all hold at
+a point. Use the cone of the point in Theorem~\ref{th:readout}.
+For $J=\Jfin$ the image of $k$ in Corollary~\ref{cor:projective}
+is proper and identified with $1$ by every finite homomorphism.
+\end{proof}
+
+The universal quantifier in $A_S\models R_i$ is important.
+Distinct marked quotients, distinguished only by a chosen pair
+of generators, would not suffice to distinguish their logics.
+Here the involution and the three-vertex simplex in the reverse
+orientation give separation under arbitrary assignments.
+
+\begin{corollary}\label{cor:collapse}
+For the same input $L$ and the sequence $R_i$, every structurally
+complete intermediate logic $G$ with disjunction satisfies
+\[
+                     L\in G\quad\Longleftrightarrow\quad
+                     R_i\in G\qquad(i\ge1).
+\]
+In particular adjoining a nonempty proper selection of the $R_i$
+to $H$ never yields another such logic.
+\end{corollary}
+\begin{proof}
+If $L\notin G$, use its own free countermodel and the singleton
+construction. The forward construction and the failing valuation
+use no assumption that $L$ belongs to the finite companion.
+If $L\in G$, then $B\in G$ by Lemma~\ref{lem:code}. In the
+first paragraph of the proof of Lemma~\ref{lem:inner}, take
+$T=B$ in fresh letters and then substitute the readings $S,P$.
+This gives $D_B\in G$ for regular $w$. In \eqref{eq:tfree}
+use this theorem with the second letter regularized, and
+substitute the outer readings. Since $n$ is regular on the
+mixed order, this proves $K_B\in G$ and hence $R_i\in G$.
+The last claim follows by independence.
+\end{proof}
+
+\section{What is left for uniqueness}
+
+There is a precise alternative. If some finite $H$-algebra
+refutes a theorem of $\ML$, finite witnesses can be chosen
+independently for an entire computable list of binary axioms.
+If every finite $H$-algebra validates $\ML$, then
+$\rhoF B$ equals the kernel of the map onto the free
+$\ML$-algebra. Any strict inclusion in that case gives the
+maximum degree of the FMP for $\ML$, even using extensions of $H$.
+The second case would be excluded by any upper bound on that
+degree strictly below the continuum. The present argument
+neither supplies such a bound nor rules out the finite case.
+
+\paragraph{Checks of the finite tables.}
+The accompanying \texttt{check\_residual\_tables.py} checks the five
+unary codes, the first 96 index tests and every comparable pair
+$u,v$ on $M_2,M_3$ with $u$ dense and proper (4 and 95 pairs).
+For each it checks both orientations of the inner table,
+the copy selected by $T_0$, the outer conditions, the unique
+omission of $F$ and the sign involution. These checks complement
+the proofs for general inputs.
+
+\begin{thebibliography}{9}
+\small\raggedright\setlength{\itemsep}{2pt}
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman
+and its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{degree} G.~Bezhanishvili, N.~Bezhanishvili
+and T.~Moraschini, \emph{Degrees of the finite model property:
+the antidichotomy theorem},
+\href{https://arxiv.org/abs/2307.07209}{arXiv:2307.07209}.
+\bibitem{ak} R.~N.~Almeida and S.~B.~Knudstorp,
+\emph{Medvedev logic is undecidable}, Problem 6.3,
+\href{https://arxiv.org/abs/2609.13359}{arXiv:2609.13359}.
+\bibitem{chen} Z.~Chen, \emph{An intermediate logic contained
+in Medvedev's logic with disjunction property},
+\href{https://arxiv.org/abs/2502.17242}{arXiv:2502.17242}.
+\bibitem{review} Supplied research note, \emph{Finite frames
+and free algebras in Friedman's Problem 41},
+\texttt{friedman41-followup-review.tex}, in particular the
+proofs on paired variable readings, the dense two-letter
+reduction, intervals, and prefixing.
+\bibitem{five} Supplied research note, \emph{Five points and the
+unification of Medvedev theorems},
+\texttt{ml-five-points.tex}, especially the two nested
+translations and the alignment premise.
+\bibitem{normal} Supplied research note, \emph{Three images
+of a normalized root and a rule with one premise},
+\texttt{ml-normalized-images.tex}, Section 2.
+\end{thebibliography}
+\end{document}

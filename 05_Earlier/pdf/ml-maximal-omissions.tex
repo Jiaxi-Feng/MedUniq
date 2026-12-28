@@ -1,0 +1,402 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\sig}{\sigma}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\col}{\mathcal C}
+\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\cov}{\operatorname{cov}}
+\title{Maximal omissions and finite tests\\for simultaneous realization in Medvedev logic}
+\author{Research note}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a necessary finite obstruction to a difference between
+Medvedev logic and a structurally complete intermediate logic with
+the disjunction property. We record the effect of adjoining any
+second factor, and specify which records may occur at minimal
+omissions of the resulting tests. The class of realizable records
+for these requirements is closed under products. A maximal
+unrealizable record yields a system in which every strictly
+larger record has a simplex realization. In every cone based
+at that record at least four downsets are needed to cover the
+remaining demands in the sense of Theorem~\ref{cover}.
+The number four follows from a simultaneous realization theorem
+for three relative double negations. No bound on the size of
+the initial records, or on the number of necessary downsets,
+is assumed.
+\end{abstract}
+
+\section{The problem and the number of conditions}
+
+Write $\ML$ for validity on all $M_V=(2^V\setminus\{\eps\},\supseteq)$
+for finite nonempty $V$. The elements of $M_V$ are teams.
+Let $H$ be a structurally complete intermediate logic with
+the disjunction property. Then
+$\mathsf{KP}\subseteq H\subseteq\ML$ \cite{woj}.
+A lattice expression uses only constants, letters, meets and
+joins. Consider
+\begin{equation}\label{rule}
+  \left(\Phi\land\bigwedge_{i=1}^m ((p_i\to q_i)\to q_i)\right)\to W
+\end{equation}
+where $\Phi$ is a finite conjunction of implications between
+lattice expressions, $W$ is a lattice expression, and $p_i,q_i$
+may be letters or lattice expressions. Write $\nu(H)$ for the
+least $m$ admitting \eqref{rule} in $\ML\setminus H$, with
+$\nu(H)=\infty$ if there is no such $m$.
+
+\begin{proposition}\label{nu}
+One has $\nu(H)=\infty$ precisely when $H=\ML$. Otherwise
+$4\le\nu(H)<\infty$.
+\end{proposition}
+\begin{proof}
+For a separator $A$ use names for its subformulas, with exact
+lattice equations and bottom. For an arrow with names $p,d$
+for the two arguments and $q$ for the result include
+$p\land q\to d$, $d\to q$ and $(p\to q)\to q$. At every
+point of a cone forcing the clauses, $q$ holds exactly when
+$p\to d$ holds. Indeed $p\to d$ gives $p\to q$, hence $q$.
+Use the name for $A$ as conclusion. The result belongs to
+$\ML$ by the equations. Substituting the actual subformulas
+makes every clause intuitionistically valid and leaves $A$
+unproved in $H$. The lower bound is Theorem~1 of \cite{three}.
+\end{proof}
+
+Fix any instance of \eqref{rule} outside $H$. Take a substitution
+making its premise a theorem and leaving its conclusion unproved.
+Write $P_i,Q_i$ for the substituted $p_i,q_i$. Let $X$ be
+the prime-filter model of the countably generated free $H$-algebra
+with root $o=H$. Thus
+\begin{equation}\label{xi}
+  Q_i\notin x\ \Longrightarrow\
+   \exists y\ge x\quad P_i\in y,\ Q_i\notin y .
+\end{equation}
+Keep a finite list $\VV$ of all substituted letters and
+the substituted $P_i,Q_i,W$ (using just $P_i,Q_i,W$ when
+already in the output notation). Include $\bot$.
+
+\section{A finite table and a condition on its labels}
+
+Use the continuous associative commutative product $*$ on $X$
+obtained by conjunction on pairs and deletion of either coordinate
+\cite[Lemma 3]{blocks}. It is increasing and satisfies
+\begin{equation}\label{prod}
+ x*y\le x,y,\qquad
+ \up(x*y)=\up x\cup\up y\cup\{u*v:u\ge x,v\ge y\}.
+\end{equation}
+The product proof is also given in \cite[Section 3]{three}.
+The arguments below apply to any product with these properties.
+
+Adjoin an isolated unit $1$ above $X$, with every listed value
+true. The row $[x]$ records
+\[
+            B\in x*z\qquad(B\in\VV,\ z\in X\cup\{1\}).
+\]
+Order rows by inclusion of truths. Use $S$ for the rows of
+actual points and $S^1$ for the rows with the unit.
+The unit is distinguished by $\bot$. The table lemma of
+\cite{tables} follows here directly. On the compact square
+each of the finitely many clopen tests is a finite union
+of clopen rectangles, giving finitely many rows with clopen
+fibres. Row order and row equality are preserved on multiplying
+by any row, by associativity and commutativity. Thus products
+of rows are well defined and at most either factor.
+The map $x\mapsto[x]$ is increasing. Write $s\models B$ for
+the entry at the unit.
+
+For each $i$ and $c\in S^1$ such that $c\models Q_i$ form
+the downset
+\[
+         D_{i,c}=\{s\in S:sc\nf Q_i\}.
+\]
+These include the tests $D_{i,1}$. Let $\col$ be the finite
+family of these downsets, removing duplicates. For $D\in\col$
+put
+\[
+       M(D)=\{[x]:x\in\Max\{u\in X:[u]\in D\}\}.
+\]
+This takes maximal elements \emph{before} passing to rows.
+Every point in the set extends to such a maximal point,
+by compactness of this clopen set and closedness of the order.
+A row in $M(D)$ can have some other representative with
+strict extensions still in $D$.
+
+Call an increasing assignment of rows to a finite simplex
+admissible here if for every $D\in\col$, each inclusion-minimal
+team with row in $D$ has its row in $M(D)$. Equivalently, whenever
+the current row belongs to $D$, some subteam has row in $M(D)$.
+Let $\GG\subseteq S$ consist of possible full rows.
+
+\begin{lemma}\label{pure}
+If the row of $o$ is in $\GG$, the original formula
+\eqref{rule} fails in $\ML$.
+\end{lemma}
+\begin{proof}
+Read the letters by the listed substituted values at the unit
+column. They are persistent, and the lattice comparisons hold
+since each row comes from a point of $X$. A minimal omission of
+$Q_i$ has row in $M(D_{i,1})$. A representative maximal among
+omissions of $Q_i$ contains $P_i$ by \eqref{xi}. The row
+therefore records $P_i$. Every omission contains a minimal
+one, which proves the required relative double negation.
+The conclusion fails at the full team.
+\end{proof}
+
+\section{Independent choices of maximal representatives}
+
+\begin{theorem}\label{closed}
+The set $\GG$ is closed under multiplication. If $s\in S$
+is idempotent and every strictly larger row belongs to $\GG$,
+then $s\in\GG$.
+\end{theorem}
+\begin{proof}
+Use disjoint vertex sets for two admissible assignments.
+On a team meeting both parts multiply their rows, and use
+the old assignments on pure teams. This is increasing.
+Fix a minimal team with row in $D_{i,c}$. The assertion on a
+pure team is automatic. Otherwise write its factor rows as
+$a,b$. By minimality,
+\[
+         abc\nf Q_i,\qquad ac\models Q_i,\qquad bc\models Q_i .
+\]
+The first part is minimal with row in $D_{i,bc}$, and
+the second part is minimal for $D_{i,ac}$. These tests belong
+to $\col$ by the last two entries. Choose representatives
+$x,y$ of $a,b$ maximal for these two tests in $X$, respectively.
+The choices are independent because only the rows of the other
+factors enter the tests.
+
+Then $x*y$ is maximal for $D_{i,c}$. A pure extension cannot
+work by the two true entries above. If $u*v$ works with
+$u\ge x,v\ge y$, then $u*y$ and $x*v$ work by monotonicity.
+Maximality forces $u=x,v=y$. Equation~\eqref{prod} proves
+the claim and therefore $ab\in M(D_{i,c})$.
+
+Suppose next that $s^2=s$ and all larger rows are realizable.
+For each $D$ with $s\in D\setminus M(D)$, choose a point
+maximal in the fibre of $s$. It is not maximal in the
+preimage of $D$, hence has an extension with row $t_D>s$
+still in $D$. Take a product of realizations of all the
+$t_D$. The product row is at least $s$ by idempotence,
+and belongs to every required $D$. Duplicate one vertex,
+use projection on proper teams, and change only the whole
+label to $s$. A proper team still has the old full label,
+so no new violation of minimality occurs. If there are
+no such $D$, a singleton of label $s$ suffices.
+\end{proof}
+
+\section{Covering the remaining requirements}
+
+Choose $s$ maximal in $S\setminus\GG$, if there is one.
+Then $s^2<s$. All rows strictly above $s$ are realizable
+with the same family of tests, and all rows of their
+realizations are themselves strictly above $s$. The following
+criterion uses just the finite part of the order above $s$,
+with some incidence information from the prime-filter space.
+
+Fix \emph{any} $x$ of row $s$ and set $V_x=\{[y]:y\ge x\}$.
+Use the demands
+\[
+         \EE_x=\{(a,D): a\in V_x,\ D\in\col,\
+                                      a\in D\setminus M(D)\}.
+\]
+The desired response at $a$ is an increase to some $b>a$
+still in $D$. For a downset $L$ of $V_x$ write
+\[
+       N_x(L)=\{[y]:y\in\Max\{z\ge x:[z]\in L\}\}.
+\]
+Say that $L$ covers $(a,D)$ if
+\begin{equation}\label{coverdef}
+            a\in L\setminus N_x(L),\qquad
+                      L\cap\up a\subseteq D.
+\end{equation}
+Here the cone is taken in $V_x$. Let $\cov(x)$ be the
+smallest number of downsets covering $\EE_x$, with value zero
+for an empty family. It is finite. In fact $D\cap V_x$ covers
+all demands with test $D$, since any successor of a point
+above $x$ is still above $x$.
+
+\begin{theorem}\label{cover}
+If \eqref{rule} belongs to $\ML\setminus H$, then
+$S\setminus\GG$ is nonempty. Every maximal $s$ in this
+difference and every point $x$ of that row satisfy
+\[
+                             \cov(x)\ge\nu(H)\ge4 .
+\]
+More generally the inequality holds at every row outside
+$\GG$, even when the initial rule itself is not in $\ML$,
+with the convention of Proposition~\ref{nu}.
+\end{theorem}
+
+\begin{proof}
+Nonemptiness in the stated case follows from Lemma~\ref{pure}.
+For any $s\notin\GG$ and $[x]=s$, let
+$L_1,\ldots,L_l$ cover the demands. We construct a formula
+of the form \eqref{rule} with $l$ conditions in $\ML\setminus H$.
+
+For each $a\in V_x$ use a letter $h_a$ saying that the
+current label is at least $a$. Force exactly the possible
+rows of this finite table using lattice comparisons.
+Explicitly, for every forbidden set $I$ of true letters
+include
+\[
+            \bigwedge_{a\in I} h_a\ \longrightarrow\
+                          \bigvee_{a\notin I}h_a .
+\]
+The allowed sets are the principal downsets in $V_x$.
+The induced label map is increasing by the order embedding
+$a\mapsto\dn a$. Put
+\[
+    B_a=\bigvee_{b>a} h_b,\qquad
+    q_j=\bigvee_{b\in V_x\setminus L_j}h_b .
+\]
+Thus $h_a$ true and $B_a$ false specify precisely $a$,
+and $q_j$ false specifies membership in $L_j$. Take fresh
+letters $p_j$ and for every demand $(a,D)$ covered by $L_j$
+include the lattice comparison
+\[
+                    h_a\land p_j\to B_a .
+\]
+Add the $l$ conditions $(p_j\to q_j)\to q_j$ and use
+$B_s$ for the conclusion.
+
+The cone of $x$ realizes the premise and omits $B_s$ at its
+root. Interpret the $h_a$ as specified by the actual rows,
+and use for $p_j$ the conjunction of $h_a\to B_a$ over
+the rows served by $L_j$. At a maximal omission of $q_j$
+none of those rows can occur, by \eqref{coverdef}. At a
+strict successor $q_j$ holds, which likewise excludes each
+of those rows. Thus the point forces $p_j$. Since each
+omission of $q_j$ extends to a maximal one, all the added
+conditions hold. The values used really are formula values:
+each $h_a$ is the restriction of a clopen upset on $X$,
+as is seen by conjoining the positive column tests of $a$.
+A clopen upset of a free prime-filter space is definable
+by order separation and compactness. The formulas for $p_j$
+work on the cone as well because it is upward closed.
+This gives a substituted failure in $H$.
+
+Conversely a simplex refutation would give, after passage
+to a witnessing team, an increasing labelling in $V_x$ with
+full label $s$. At any team of label $a$ with $(a,D)\in\EE_x$,
+choose a covering $L_j$. The failure of $q_j$ gives a subteam
+forcing $p_j$ and omitting $q_j$. Its label $b$ lies in $L_j$,
+is strictly above $a$ by the lattice comparison, and belongs
+to $D$ by \eqref{coverdef}. In particular no minimal team
+for $D$ can have a label in $D\setminus M(D)$. This is
+an admissible labelling and gives $s\in\GG$, a contradiction.
+Therefore the new formula witnesses $\nu(H)\le l$.
+\end{proof}
+
+\paragraph{A finite calculation.}
+The information needed in \eqref{coverdef} can be recorded by
+the finite family of sets $\{[z]:z\ge y\}$ for points $y\ge x$,
+grouped according to their rows. For a row $a\in L$ the test
+$a\notin N_x(L)$ is equivalent to requiring that each of
+the corresponding sets contain some $b>a$ in $L$. Indeed
+a maximal point of the given row above $y$ still belongs to
+the preimage of $L$. Unless maximal there, it has an extension
+of a strictly larger row still in $L$. The converse follows
+directly.
+
+In particular a proposed list $J\subseteq\EE_x$ can be covered
+by a single downset exactly when it can be covered by
+\[
+             L_J=V_x\setminus
+                  \bigcup_{(a,D)\in J}((\up a)\setminus D).
+\]
+The subtracted union is upward closed, and any possible
+covering downset is contained in $L_J$. Enlarging it to
+$L_J$ retains the strict advances just described.
+Thus the test requires only finite order and incidence data
+once those data have been supplied. It does not give a
+decision procedure for obtaining the data from $H$.
+
+\section{Two restrictions on the obstruction}
+
+\begin{proposition}\label{chain}
+If $[x]\notin\GG$, no cover of $\EE_x$ can be linearly
+ordered by inclusion, regardless of the number of sets.
+\end{proposition}
+\begin{proof}
+Suppose a chain of nonempty downsets $L_1\subseteq\cdots
+\subseteq L_l$ covers the demands. Each contains $[x]$.
+Starting at $x$ choose successively an extension maximal in
+the preimage of $L_j$ within the cone of $x$. Each next choice
+is possible by inclusion. The resulting increasing sequence
+of rows begins with $[x]$. For each $j$ the last row of the
+sequence that belongs to $L_j$ is in $N_x(L_j)$, since
+after the maximal choice any further point in that preimage
+must equal the chosen point. Give a team of size $l+1-i$
+the row at position $i$, starting at zero. If this row has
+a demand covered by $L_j$, passage to the last row in $L_j$
+gives a strictly larger row retaining the requested test.
+This excludes all violations of admissibility.
+\end{proof}
+
+\begin{proposition}\label{fork}
+For a maximal $s\notin\GG$ there are at least two demands at
+$s$ for which no one strict increase retains all the indicated
+tests. More precisely, take $x$ maximal among points of row $s$.
+There is a finite family $y_1,\ldots,y_k>x$ of strict successors
+with $k\ge2$ such that each test $D$ with $s\in D\setminus M(D)$
+is retained by some $[y_j]$, the rows $[y_j]$ are pairwise
+incomparable and
+\[
+                 s\nleq [y_1]\cdots[y_k].
+\]
+\end{proposition}
+\begin{proof}
+For each such $D$ an advance exists by maximality in the
+fibre. No single larger row retains them all, since it would
+be in $\GG$ and the duplication argument in
+Theorem~\ref{closed} would realize $s$. Without any demands
+a singleton suffices. Choose a minimal family of advances
+covering all demands. Comparable rows would permit deletion
+of the larger. The product belongs to $\GG$ and retains
+all the tests by downward closure. It cannot equal $s$ or
+exceed it by the same duplication argument.
+\end{proof}
+
+The two bounds address different sets of requirements.
+Proposition~\ref{fork} only uses the demands at the starting
+row. Theorem~\ref{cover} uses demands throughout an entire
+cone. It does not assert that every starting row needs four
+incomparable immediate successors. The construction leaves
+open whether the simultaneous obstruction in
+Theorem~\ref{cover} can occur in a structurally complete
+intermediate logic with disjunction.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{woj} P. Wojtylak, \emph{On a problem of H. Friedman
+and its solution by T. Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{three} \emph{Three simultaneous witness conditions
+and a sharp four-vertex bound for Medvedev logic},
+\texttt{ml-triple.tex}.
+\bibitem{blocks} \emph{Finite simplices for nested substitution
+witnesses in the Medvedev uniqueness problem},
+\texttt{ml-nested-blocks.tex}.
+\bibitem{tables} \emph{Finite products and simultaneous witnesses
+in the Medvedev uniqueness problem},
+\texttt{ml-contextual-products.tex}.
+\end{thebibliography}
+\end{document}

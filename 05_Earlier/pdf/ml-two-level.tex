@@ -1,0 +1,457 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\Fin}{\operatorname{Fin}}
+\newcommand{\forces}{\Vdash}
+\title{Two classes of infinite supports\protect\\
+and a failure of Medvedev logic}
+\author{Research note}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a union-closed family of sets containing all nonempty finite
+subsets of its largest member. Its members have no infinite strictly
+decreasing chain. Its infinite members form just two classes modulo
+finite sets, comparable by inclusion. Nevertheless, ordered by reverse
+inclusion, this family refutes a formula valid on all finite simplices.
+The obstruction uses teams omitting at most two elements at each of
+two levels. The same formula belongs to every structurally complete
+intermediate logic with the disjunction property.
+\end{abstract}
+
+\section{The frame}
+
+Write $A=\{a_n:n\ge1\}$, $B=\{b_n:n\ge1\}$, all points distinct,
+and $X=A\cup B$. Write
+\[
+    U_n=X\setminus\{a_n\},\qquad
+    V_n=X\setminus\{a_n,a_{n+1}\}.
+\]
+Consider the following family $\mathcal F$, ordered by reverse inclusion.
+\begin{enumerate}
+\item All nonempty finite subsets of $X$.
+\item All $(A\setminus D)\cup E$ with $D\subseteq A$, $|D|\le2$,
+and $E\subseteq B$ finite.
+\item $X$ and all $U_n,V_n$.
+\end{enumerate}
+This family is closed under binary unions. At the third level,
+restoring any omitted vertices leaves a team on the same level.
+At the second level the same is true for restoration of finitely many
+vertices. There is no infinite strictly decreasing sequence under
+ordinary inclusion. Within the third level one can omit at most two
+vertices. Within the second one can omit at most two $A$-vertices
+and only finitely many $B$-vertices. The two infinite levels are
+two distinct classes ordered by inclusion modulo finite sets.
+
+A simplex is the frame of all nonempty subsets of a finite nonempty
+set in reverse inclusion order. Medvedev logic $\ML$ is validity
+on all simplices, with all valuations by persistent truth sets.
+\begin{theorem}\label{main}
+There is a formula $\delta\in\ML$ refuted by $\mathcal F$.
+In particular, the logic of $\mathcal F$ is strictly contained
+in $\ML$.
+\end{theorem}
+The containment follows because every finite simplex occurs as
+a cone. The rest of the note specifies and verifies the formula.
+
+\section{Specifying the formula}
+
+Use three indices $i\in\mathbb Z/3\mathbb Z$. In clauses involving
+successive indices we write $j=i+1$. Give the vertices six colours,
+$A_i,B_i$, with colour letters $c_d$. Impose
+\[
+   \neg\neg\bigvee_d c_d,\qquad
+   \neg(c_d\land c_e)\quad(d\ne e).
+\]
+These conditions partition the vertices, which are the maximal points
+in all the frames used here. Write $A_i,B_i$ also for markers
+present when a vertex of the indicated colour occurs in the team.
+The associated formulas $p_{A_i},p_{B_i}$ are $\neg c_{A_i}$
+and $\neg c_{B_i}$.
+
+For each of the following additional markers use a distinct
+propositional letter $p_M$.
+\[
+    t,\ C,\ R_i,\ P_i,\ Z_i,\ H_i,\ G_i,\ M_i,\ \overline M_i,\ D_i,\ W_i,\ E_{ik}
+     \qquad (k\ne i\text{ for }E_{ik}).
+\]
+A marker $M$ is present when $p_M$ fails. Presence thus persists
+under enlargement of a team. To specify a conjunction $\Delta$
+of propositional formulas we use universal prohibitions and
+witness requirements. For finite sets of markers $L,K$ put
+\[
+  F(L;K)=\left(\bigwedge_{M\in K}p_M\right)\to
+                  \bigvee_{M\in L}p_M.
+\]
+Use the empty meet and join conventions. This formula forbids a
+successor with all markers in $L$ present and all those in $K$
+absent. A requirement that presence of $M$ entails a subteam of
+this pattern is expressed by $F(L;K)\to p_M$. Here and below
+a subteam may be the whole team.
+
+Call a team a witness for index $i$ when $Z_i,B_i$ are present,
+$H_i$ is absent and $B_k$ is absent for every $k\ne i$.
+Write
+\[
+            L_i=F(\{Z_i,B_i\};\{H_i\}\cup\{B_k:k\ne i\}).
+\]
+Thus $L_i$ fails just when a witness for $i$ is available.
+
+Include in $\Delta$ the partition conditions, and all the following
+clauses. Each implication between marker patterns forbids the
+corresponding contrary pattern by $F$. The nested witness request
+in clause 2 is written explicitly.
+\begin{enumerate}
+\item Presence of $t$ implies presence of each $R_i$.
+It also requires a subteam with $C$ present and every $B_i$ absent.
+\item Presence of $R_i$ requires a subteam with $P_i$ present,
+$D_i,D_j$ absent and witnesses for both $i$ and $j$ available
+within that subteam. The conjunct is
+\[
+     \bigl((p_{D_i}\land p_{D_j})\to(p_{P_i}\lor L_i\lor L_j)\bigr)
+                              \to p_{R_i}.
+\]
+\item Presence of $P_i,D_i$ implies presence of $R_j$.
+Presence of $R_i$ with $t$ absent implies absence of $W_i$.
+\item Include $\neg\neg p_{H_i}$. Presence of $H_i$ requires
+a subteam with $H_i$ present and only vertices of colour $B_i$.
+Impose both requirements also for $G_i$ in place of $H_i$ and
+$A_i$ in place of $B_i$.
+\item Presence of $C,B_i$ implies presence of $M_i$.
+Presence of $M_i$ requires a subteam with $M_i$ present
+with $A_i,B_i$ both present, all other colours absent and
+$G_i,H_i$ absent. Presence of $Z_i,M_i$ with
+$H_i$ absent implies presence of $D_i$.
+\item Presence of $B_i,B_k$ for $k\ne i$ implies presence of
+$E_{ik}$ or $E_{ki}$. If all three $H$ markers are absent,
+the markers $E_{ik},E_{kl},E_{li}$ cannot all be present
+for any three distinct indices $i,k,l$.
+\item Presence of $Z_i,Z_j,E_{ji}$ with $H_i,H_j$ absent
+implies presence of $W_i$.
+\item Presence of $A_i,B_i$ implies presence of $M_i$ or
+$\overline M_i$. These two markers cannot both be present
+when $G_i,H_i$ are absent. Similarly $E_{ik},E_{ki}$ cannot
+both be present when $H_i,H_k$ are absent. A bar in
+$\overline M_i$ names a distinct marker.
+\end{enumerate}
+In clauses 4 and 5, restricting colours to a list means requiring
+absence of all colour markers outside that list. Finally set
+\[
+                              \delta=\Delta\to p_t.
+\]
+
+\section{Validity on finite simplices}
+
+\begin{lemma}\label{walk}
+In an orientation of the complete tripartite graph with classes
+$0,1,2$ and no directed triangle, there is no directed closed walk
+whose colours advance by one modulo three at each step.
+\end{lemma}
+\begin{proof}
+Start such a walk at a vertex $x$ of colour $0$.
+Consecutive steps $2\to0\to1$ may be replaced by a step $2\to1$,
+since the reverse orientation gives a directed triangle.
+Remove all intermediate occurrences of colour $0$ this way.
+The resulting walk starts at $x$, alternates between colours $1,2$
+and returns to $x$ from colour $2$. By induction $x$ points to
+every intermediate vertex. Indeed it points to the first, and
+any first failure would give a directed triangle. This contradicts
+the orientation of the last edge.
+\end{proof}
+
+\begin{lemma}\label{finite}
+Every simplex validates $\delta$.
+\end{lemma}
+\begin{proof}
+Suppose otherwise and choose an inclusion-minimal team $T$
+forcing $\Delta$ with $t$ present. Clause 1 gives a subteam
+$C_0$ with $C$ present consisting of vertices of $A$-colours only.
+For each pair of vertices of distinct $B$-colours $i,k$ choose
+an orientation $i\to k$ or $k\to i$ whose marker is present
+on their edge, using clause 6. This orientation has no directed
+triangle. Indeed a triangle can only use three distinct colours.
+On this triple each $H_i$ is absent by clause 4, since a pure
+witness would have to be a singleton. The three oriented markers
+would persist to the triple, contrary to clause 6.
+
+For a vertex $z$ of colour $B_i$ in $T$, clause 5 on $C_0\cup\{z\}$
+gives a subteam $Q_z$ with $M_i$ present comprising $z$
+and vertices of colour $A_i$. We use only the containment
+\[
+                   Q_z\subseteq\{z\}\cup T_{A_i},
+\]
+where $T_{A_i}$ denotes all vertices of colour $A_i$ in $T$.
+
+Suppose $R_i$ is present on a subteam of $T$. By clause 2
+take a further subteam $V$ with $P_i$ present, $D_i,D_j$ absent,
+and witnesses $Y_i,Y_j\subseteq V$ for $i,j$ respectively.
+For each $k=i,j$ choose $z_k\in Y_k$ of colour $B_k$.
+There is no $H_k$ on $Y_k\cup Q_{z_k}$ since every pure witness
+for it would already lie in $Y_k$. Consequently clause 5 gives
+$D_k$ on that union. In particular $Q_{z_k}\not\subseteq V$,
+so $V$ omits at least one vertex of each of the two colours
+$A_i,A_j$.
+
+Restore to $V$ all vertices of colour $A_i$ in $T$ and denote
+the result by $U$. It contains $Y_i\cup Q_{z_i}$ and has $D_i$
+present. By clause 3 it has $R_j$ present. It still omits a
+vertex of colour $A_j$, so by minimality of $T$ it has $t$ absent.
+It contains the witness $Y_j$ and the vertex $z_j$.
+
+This starts an iteration since $R_i$ holds in the sense of
+presence at $T$ for every $i$. At any stage we have a proper
+subteam $U$ with $R_j$ present, a witness $Y_j\subseteq U$
+and its chosen vertex $z_j$. Repeat the construction with
+$j,k=j+1$ in place of $i,j$. In particular the new witness
+$Y_k$ lies in $U$, even though the next restored team need not
+lie there. Clause 3 excludes $W_j$ on $U$. On $Y_j\cup Y_k$
+the markers $H_j,H_k$ are absent, since the two witnesses use
+disjoint $B$-colours and clause 4 requires pure witnesses.
+Thus clause 7 excludes $E_{kj}$ there, and the chosen edge
+must point from $z_j$ to $z_k$. Iteration gives an infinite
+directed walk with cyclically advancing colours in a finite
+graph. A repeated vertex contradicts Lemma~\ref{walk}.
+\end{proof}
+
+\section{The valuation on the infinite frame}
+
+Give $a_n,b_n$ colours $A_i,B_i$ respectively for $n\equiv i$
+modulo three, and interpret each colour letter by the monochromatic
+teams of that colour. In the definitions below containment refers
+to ordinary set inclusion. Each presence condition is preserved
+under enlargement. Write
+\[
+   Y_{n,r}=\left(A\setminus\{a_n,a_r\}\right)\cup\{b_n\}
+             \qquad(n,r\ge1,\ |n-r|=1).
+\]
+Thus each witness omits $a_n$ and exactly one of its two possible
+neighbours. For $n=1$ the only choice is $r=2$.
+
+At a team $U$ use the following markers.
+\begin{itemize}
+\item $t$ means $U=X$, and $C$ means $A\subseteq U$.
+$R_i$ means $U_n\subseteq U$ for some $n\equiv i$.
+$P_i$ means $V_n\subseteq U$ for some $n\equiv i$.
+\item $Z_i$ means $Y_{n,r}\subseteq U$ for some $n\equiv i$.
+$D_i$ means $Y_{n,r}\cup\{a_n\}\subseteq U$ for such an index.
+$M_i$ means $\{a_n,b_n\}\subseteq U$ for some $n\equiv i$.
+\item $H_i$ means that $U$ contains at least two distinct vertices
+of colour $B_i$. Define $G_i$ likewise using $A_i$.
+The marker $\overline M_i$ requires $a_n,b_m$ with $n\ne m$
+and $n\equiv m\equiv i$. For distinct $i,k$, $E_{ik}$ means that $U$
+contains $b_n,b_m$ of colours $B_i,B_k$ respectively with $n<m$.
+\item $W_i$ means that $U$ contains $Y_{n,r}$ and $Y_{m,s}$
+for some $n\equiv i,m\equiv i+1$ with $m<n$.
+\end{itemize}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+It remains to verify $\Delta$ at $X$ under this valuation.
+Clause 1 is immediate, using the team $A$. If $R_i$ is present,
+choose $n\equiv i$ with $U_n\subseteq U$. The subteam $V_n$
+has $P_i$ present but neither $D_i$ nor $D_j$, since a witness
+to any $D$ contains all but one vertex of $A$. Its subteams
+$Y_{n,n+1}$ and $Y_{n+1,n}$ give the two witnesses for clause 2.
+
+For clause 3, a team with $P_i$ present contains some $V_n$
+with $n\equiv i$ and is one of $V_n,U_n,U_{n+1},X$.
+Neither $V_n$ nor $U_n$ has $D_i$ present. Indeed a witness
+$Y_{l,r}\cup\{a_l\}$ in $U_n$ would require $r=n$, impossible
+for $l\equiv n$ and $|l-r|=1$. Thus $D_i$ forces $R_j$ in
+this list. If $R_i$ is present and $t$ absent the team is $U_n$
+for some $n\equiv i$. A witness $Y_{l,r}$ contained in it
+requires $n=l$ or $n=r$. For $l\equiv i$ this forces $l=n$.
+For $l\equiv i+1$ this forces $l=n+1$. Hence $W_i$ is absent.
+
+Clause 4 follows by taking pairs, and the first two requirements
+of clause 5 follow by taking matched pairs. For its last requirement,
+if $Y_{n,r}$ and a matched pair of index congruent to $n$ occur
+with $H_i$ absent, the pair uses $b_n$ and thus supplies $a_n$,
+as required for $D_i$. Clause 6 follows from the linear order of
+the indices. For clause 7 the two $B$-colours occur only once
+each, so the reverse edge compares precisely the indices of the
+two witnesses. This gives $W_i$. Clause 8 holds since in each exclusion the
+two relevant colours have at most one vertex each. Finally $t$ is present at $X$,
+as required for the refutation.
+\end{proof}
+
+
+\section{The obstruction is uniform}
+
+\begin{theorem}\label{uniform}
+For every structurally complete intermediate logic $H$ with the
+disjunction property, the formula $\delta$ belongs to $H$.
+Consequently $\mathcal F$ is not a frame for any such $H$.
+\end{theorem}
+
+We use $\mathsf{KP}\subseteq H\subseteq\ML$ \cite{woj}. We also
+use the following three facts. We give the details relevant here.
+\begin{enumerate}
+\item In the free prime-filter model of $H$ on a finite alphabet,
+the filter of theorems is a least point by the disjunction property.
+The maximal points are the Boolean assignments. Write $D(w)$ for
+the nonempty set of maximal extensions of $w$. For each nonempty
+set $D$ of assignments, the guard
+$g_D=\neg\neg\bigvee_{\lambda\in D}\chi_\lambda$, where
+$\chi_\lambda$ is the conjunction of literals describing $\lambda$,
+has a least point $o_D$ and $D(o_D)=D$. This follows because
+the filter generated by $g_D$ is proper and prime by $\mathsf{KP}$
+and the disjunction property. In particular $D(w)\subseteq D$
+implies $o_D\le w$.
+\item For $u,v\ge w$ there is an $h$ with $w\le h\le u,v$
+and $D(h)=D(u)\cup D(v)$. In addition every successor of $h$
+incompatible with $u$ is above $v$, and conversely.
+Here is a proof accounting for the restriction to definable
+valuations. Use the strong union schema of \cite{review},
+\[
+ (((\neg A\to B)\land(\neg B\to A))\to(R\lor L))
+                 \to ((A\to R)\lor(B\to L)).
+\]
+For any finite conjunction $A$ from the theory of $u$ and $B$
+from the theory of $v$, and finite disjunctions $R,L$ of formulas
+absent at $u,v$ respectively, both conclusion disjuncts fail at
+$w$. Hence there is a successor omitting $R,L$ and satisfying
+both inner implications. Compactness of the prime-filter space,
+with formula membership clopen, gives a single $h\ge w$ satisfying
+these requirements simultaneously. For finite satisfiability
+conjoin the $A
+s and the $B
+s separately and disjoin the $R
+s
+and the $L
+s separately. The omissions ensure $h\le u,v$.
+If $z\ge h$ is incompatible with $u$, some finite conjunction
+$A$ from $u$ has $\neg A$ true at $z$ by prime-filter separation.
+Thus every $B$ from $v$ holds at $z$. This proves the additional
+property, and applying it to maximal extensions gives the asserted
+union. We call this operation combining $u,v$ above $w$.
+\item Every formula of the form
+$B\to\bigvee_{i=1}^m\neg C_i$ failing in $H$ fails on a finite
+simplex. Indeed structural completeness gives a substitution
+making the premise a theorem and leaving the disjunction
+unproved. Each substituted $C_i$ is then classically satisfiable,
+since a classically inconsistent formula is intuitionistically
+refutable. Give one vertex each of the resulting assignments,
+and set the input letters false on nonsingleton teams. The
+substituted premise holds by $H\subseteq\ML$, and the disjunction
+fails at the root.
+\end{enumerate}
+
+\begin{proof}[Proof of Theorem~\ref{uniform}]
+Suppose $\delta\notin H$. By structural completeness choose
+$\sigma$ with $\sigma\Delta\in H$ and $\sigma p_t\notin H$.
+Interpret all the markers and colour letters by this substitution,
+both in the free model on its finite input alphabet and on
+arbitrarily valued simplices. In particular each Boolean assignment
+has a definite colour. At the free root $t$ is present.
+
+We first justify that each pair of assignments of relevant colours
+has a well-defined edge label. The relevant pairs are
+$A_i,B_i$ with labels $M_i,\overline M_i$ and $B_i,B_k$
+with labels $E_{ik},E_{ki}$ for $i\ne k$.
+On a simplex edge of those colours exactly one label is present,
+by the totality and exclusion requirements and the pure witnesses
+for repeated colours. This label is independent of the input
+valuation at the edge itself. Otherwise take two copies of each
+endpoint in a four-vertex simplex. Give the edges between equal
+copies the common Boolean input, and two cross-edges the two
+disagreeing valuations. Use false for all still unspecified input
+values on nonsingleton teams. Each monochromatic part is constant
+on all its teams, so has no repetition marker by double negation
+of its absence. By the pure witness condition neither repetition
+marker occurs on the whole team. Both labels are present there,
+a contradiction.
+
+Moreover, at any free point $u$ the label of each relevant pair
+$\lambda,\mu\in D(u)$ is present. If its marker $M$ were absent,
+the formula
+\[
+  (g_{\{\lambda,\mu\}}\land \sigma p_M)\to
+                 (\neg\chi_\lambda\lor\neg\chi_\mu)
+\]
+would fail at a successor of $u$. Indeed the guard region above
+$u$ has a least point, obtained by adjoining the guard to $u$,
+again by $\mathsf{KP}$. It sees both assignments. The third
+fact now gives a finite simplex refutation. Choose one vertex
+of each of the two assignments in the witnessing team and
+retain their edge. The marker is absent there, contrary to
+its fixed label. In this argument $\sigma p_M$ denotes the
+interpreted letter. The guards and complete conjunctions use
+the input alphabet.
+
+Choose a point with $t$ present whose assignment set $D$ is
+inclusion-minimal, and replace it by $o_D$. At $o_D$ choose the
+witness $c$ for $C$ with no $B$-colour, as in clause 1.
+Every assignment $\lambda\in D$ of colour $B_i$ has a matched
+assignment $\alpha\in D$ of colour $A_i$. To see this combine
+$c$ and the terminal point $\lambda$ above $o_D$. Both $C,B_i$
+are present at the result, so clause 5 gives $M_i$ and a
+witness for it seeing both colours with both repetition markers
+absent. Its only possible $B_i$-assignment is $\lambda$.
+Take any $A_i$-assignment $\alpha$ there. If the edge were
+labelled $\overline M_i$ this second label would also be present
+at the witness, violating the exclusion requirement. This proves
+the claim. The directed edges between the $B$-colours have no
+directed triangle, by gluing the three edge valuations on a
+simplex as in Lemma~\ref{finite}.
+
+Now at any $s\ge o_D$ with $R_i$ present, clause 2 gives $v\ge s$
+with $P_i$ present, $D_i,D_j$ absent and witnesses $y_i,y_j\ge v$
+for $i,j=i+1$. For $k=i,j$ choose $\lambda_k\in D(y_k)$
+of colour $B_k$ and a matched $\alpha_k\in D$ as above.
+Then $\alpha_k\notin D(v)$. Otherwise combine $y_k$ with
+$\alpha_k$ above $v$. The result sees their matched edge,
+and has $Z_k$ present. It has $H_k$ absent since a pure
+$B_k$-witness would be incompatible with $\alpha_k$ and would
+therefore extend $y_k$. Clause 5 would give $D_k$ present,
+contrary to its absence at $v$.
+
+Set $s'=o_{D(v)\cup\{\alpha_i\}}$. The guard omits $\alpha_j$,
+so $t$ is absent there by minimality. We have $s'\le v$.
+Combining $y_i$ and $\alpha_i$ above $s'$ as before gives
+$D_i$ present at $s'$. Since $P_i$ is present, $R_j$ is present
+there. The witness $y_j$ with assignment $\lambda_j$ is still
+above $s'$.
+
+Starting at $o_D$, repeat this step at $s'$ with the next two
+indices $j,k=j+1$. The new witness $y_k$ and the previous
+witness $y_j$ are both above $s'$. Combine them there.
+Neither $H_j$ nor $H_k$ occurs at the result, since a pure
+witness of either colour must extend the corresponding witness.
+Clause 3 excludes $W_j$ at $s'$ and hence above it. Clause 7
+therefore excludes the reverse edge, so the assignment edge
+points from $\lambda_j$ to $\lambda_k$. This constructs an
+infinite walk advancing cyclically through the colours on the
+finite set of $B$-assignments in $D$. A repeated vertex violates
+Lemma~\ref{walk}, proving the theorem.
+\end{proof}
+
+The two classes of infinite teams in this example satisfy both
+the comparison modulo finite sets of \cite{cycle} and the
+stabilization condition of \cite{omissions}. Thus even for
+union-closed families containing all finite teams the two
+necessary conditions together are insufficient. The example
+does not supply a structurally complete logic with the
+disjunction property different from $\ML$.
+
+\begin{thebibliography}{9}
+\bibitem{cycle}\emph{A four-cycle obstruction for structurally
+complete intermediate logics with the disjunction property},
+companion note, \texttt{ml-four-cycle.tex}.
+\bibitem{omissions}\emph{Descending supports and finite omissions
+in Medvedev semantics}, companion note, \texttt{ml-omissions.tex}.
+\bibitem{review}\emph{Finite frames and free algebras in Friedman's
+Problem 41}, companion review, section on pasting,
+\texttt{friedman41-followup-review.tex}.
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman and
+its solution by T.~Prucnal}, Reports on Mathematical Logic 38
+(2004), 69--86.
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,281 @@
+% !TeX root = ../main.tex
+We prove (a) and (b) of Section~\ref{sec:describe}.
+In (a) we read a refutation of $\Tr(\bar A)$ from a given refutation of $\Req_A$ on a simplex.
+In (b) we start with a refutation of $\Tr(\bar A)$ and construct a valuation refuting $\Req_A$.
+
+Fix a template $A$ with $\bar A=A[\bullet:=\Desc_*(A)]$ and $\Req_A=(\Phi\wedge\Desc_*(A))\to\Omega$.
+Reserve $c,d,h$ for the translation and choose the marks outside $A$, $\Phi$, $\Omega$, $E$ and $Z$.
+
+\subsection{Reading a Refutation on a Simplex}
+
+Failure of $\Req_A$ gives a team containing all four colors.
+We shall keep only its vertices of color $0$.
+The other vertices will tell us which valuation to use on this smaller simplex.
+
+\begin{lemma}\label{lem:read}
+    If $\M_V$ refutes $\Req_A$, some $\M_W$ with $0<|W|\le |V|-3$ refutes $\Tr(\bar A)$.
+\end{lemma}
+
+\begin{proof}
+    Choose a team forcing $\Phi\wedge\Desc_*(A)$ and omitting $\Omega$.
+    Every $[i]\fflag$ fails there, so all four colors occur.
+    Let $W$ consist of the vertices of color $0$ in the team and $V'$ of its remaining vertices.
+    Then $0<|W|\le |V|-3$.
+    By \eqref{eq:prod} the generated subframe is $\M_W\odot\M_{V'}$, and failure of $[0]\fflag$ says that the pure team $W$ omits $\fflag$.
+
+    \textit{Reading the values.}
+    Choose the markers $v_i(t)$ of Lemma~\ref{lem:choose}.
+    Since $\Phi$ contains $\neg\neg\sgl$, each singleton in the team forces $\sgl$.
+    We first use only the marker in position $1$ for each subformula $t$.
+    For $S\in\M_W$ put
+    \begin{itemize}
+        \item
+        $S\in G_t$ iff $(S,\{v_1(t)\})\forces\regg$,
+        \item
+        $S\in L_t$ iff $(S,\{v_1(t)\})\forces\regl$,
+        \item
+        $S\in U_t$ iff $(S,\{v_1(t)\})\forces\regu$.
+    \end{itemize}
+    For each data letter $s$ put $d_s:=\{S\in\M_W\mid S\forces s\}$, using pure teams.
+    All these sets are upsets by persistence.
+
+    \textit{Verifying the equations.}
+    Fix $S\in\M_W$.
+    At $(S,V(t,t,t))$ the marker singletons force $\sgl$ and the marker triple forces $\Eq$.
+    Hence, $\Flt([J]\Eq)$ holds there.
+    Since $\Phi$ persists to this pair, both copy clauses in \eqref{eq:check} apply.
+    By Lemma~\ref{lem:fixed}, the readings in positions $2$ and $3$ agree with those in position $1$.
+    Thus, all three markers for $t$ give the same upsets.
+
+    Now pair $S$ with $V(k(t))$.
+    Each position gives the readings for its own subformula, since we kept the marker choices fixed across triples.
+    The first singleton forces $\Tag_{\ell(t)}$ by Lemma~\ref{lem:choose}.
+    The triple forces $\Eq$ for a leaf and $\Op$ for a compound.
+    At $k(A)$ we also have $\Out$.
+    Thus, \eqref{eq:check} and Lemma~\ref{lem:fixed} give the corresponding equations at $S$.
+    This works for every $S$, even if additional triples satisfy the relation letters.
+
+    \textit{The valuation on $\M_W$.}
+    We can now meet the hypotheses of Lemma~\ref{lem:values}.
+    Define a valuation $w$ by
+    \begin{itemize}
+        \item
+        $w(b):=d_{\widehat b}$ for $b\in\Bits\cup\{c,d,h\}$,
+        \item
+        $w(m_t):=U_t$ for each subformula $t$ of $A$,
+        \item
+        $w(p):=G_p$ for each ordinary letter $p$ of $A$.
+    \end{itemize}
+    The three sets of letters are disjoint.
+    Make all remaining letters false everywhere.
+    For example, we used the given values of $\regg$ at many different pairs to define the sets $G_t$.
+    If $\regg$ itself occurs in $A$, its new value on $\M_W$ is just $G_{\regg}$.
+
+    \textit{The output.}
+    At $(W,V(k(A)))$ the condition $\Flt([J]\Out)$ holds.
+    All four colors occur and $W$ omits $\fflag$, so both $M$ and $[0]\fflag$ fail.
+    By \eqref{eq:lastcheck}, $\blk{(G_1\to Z_0)\to Z_0}$ must fail there.
+    Lemma~\ref{lem:fixed} transfers the failure of the inner test to $W$.
+    Lemma~\ref{lem:values} identifies its truth set with that of $\Tr(\bar A)$ under $w$.
+    Hence, $W\fails_w\Tr(\bar A)$.
+\end{proof}
+
+\subsection{Building a Refutation on a Product}
+
+For the converse construction we may choose the markers ourselves.
+We give each subformula three distinct vertices, one of each marker color.
+Every implication in $\Phi$ must hold throughout the product, even at points with several markers of one color.
+
+\begin{lemma}\label{lem:build}
+    Suppose $x_0$ is the root of $(X,w)$ and $x_0\fails_w\Tr(\bar A)$.
+    Let $N$ be the set of distinct subformulas of $A$ and $V:=J\times N$.
+    There is a valuation on $X\odot\M_V$ refuting $\Req_A$ at the root.
+    If $x_0$ is represented over $K\in\D$, the product root under this valuation is also represented over $K$.
+\end{lemma}
+
+\begin{proof}
+    Write $v$ for the new valuation.
+    We shall make $\Phi$ and $\Desc_*(A)$ true at the product root.
+    At a point $(x,V)$, only the disjunct $[0]\fflag$ of $\Omega$ will be able to hold.
+    We give it the original value of $\Tr(\bar A)$ at $x$.
+    In defining $v$ we keep $w$ fixed, so every expression $\val{w}{H}$ refers to the original model on $X$.
+    Values left unspecified are false.
+
+    \textit{Pure markers.}
+    Give vertex $(i,t)$ color $i$ and label $\ell(t)$ using the two color letters and the four letters for the label.
+    Make each of these six letters true at a team iff it is true at every vertex of the team.
+    Let $m_t$ hold exactly at teams whose vertices all have second coordinate $t$.
+    Let $\sgl$ hold just at singleton teams and $\regg,\regl,\regu$ throughout the marker part.
+    On a marker team $U$ let $\fflag$ fail iff $U$ contains the entire set $\{i\}\times N$ for some $i\in J$.
+    Once true, $\fflag$ stays true as the team shrinks.
+
+    \Needspace{11\baselineskip}
+    For $\vec t=(t_1,t_2,t_3)$ write $T(\vec t):=\{(1,t_1),(2,t_2),(3,t_3)\}$.
+    To specify a persistent value of a relation letter on a larger team $U$, require that \textit{every} triple $T(\vec t)\subseteq U$ satisfy the indicated condition.
+    \begin{center}
+        \begin{tabular}{@{}ll@{}}
+            \toprule
+            Letter & Condition on $\vec t$\\
+            \midrule
+            $\Eq$ & $\vec t=(t,t,t)$ for some $t\in N$\\
+            $\Op$ & $\vec t=k(t)$ for some compound $t\in N$\\
+            $\Out$ & $\vec t=k(A)$\\
+            \bottomrule
+        \end{tabular}
+    \end{center}
+    A team containing no triple satisfies the universal condition vacuously.
+    At a single triple the condition specifies the relation exactly.
+
+    \textit{Pure data.}
+    Make both color letters false and $\sgl,\regg,\regl,\regu$ true throughout $X$.
+    To preserve the information from $w$, put
+    \begin{itemize}
+        \item
+        $v(\widehat b)\cap X:=w(b)$ for each $b\in\Bits\cup\{c,d,h\}$,
+        \item
+        $v(\regk)\cap X:=\val{w}{\Desc_*(A)^E}$,
+        \item
+        $v(\fflag)\cap X:=\val{w}{\Tr(\bar A)}$.
+    \end{itemize}
+
+    \textit{Mixed points.}
+    At $(x,\{(i,t)\})$ let $\regg,\regl,\regu$ have the values of $(\bar t)^E,\Desc(t)^E,m_t$, respectively, at $x$ under $w$.
+    At a pair with more than one marker make every letter false.
+    These clauses are persistent.
+    At a mixed successor retaining the one marker, persistence follows from the original model.
+    If either coordinate is dropped, all three letters hold on the resulting pure part.
+    This explains the choice of their pure values.
+
+    \textit{The description.}
+    We verify the clauses of $\Desc_*(A)$ at the product root.
+    In \eqref{eq:N}--\eqref{eq:pattern}, the conditions $\gamma_i$ for $i\in J$ and $\gamma_J$ exclude all points with a data coordinate.
+    A team of color $i$ omitting $\fflag$ must contain $\{i\}\times N$.
+    It therefore has a singleton forcing $m_t$ for every $t\in N$.
+    It cannot force $\neg m_t$, which verifies \eqref{eq:N}.
+    A team of color $1$ forcing $m_t$ is exactly $\{(1,t)\}$, which has the required tag.
+
+    For \eqref{eq:relation}, if a marker color is missing, the consequent holds by $\delta_J$.
+    Otherwise, if $[i]m_{t_i}$ holds for all $i\in J$, the part of color $i$ is precisely $\{(i,t_i)\}$.
+    The team is then $T(\vec t)$.
+    The table of relations gives each required letter, including $\Out$ at $T(k(A))$.
+    This proves $\Desc_*(A)$ at the root.
+
+    \Needspace{8\baselineskip}
+    \textit{The checks in $\Phi$.}
+    Every point has a pure data point or a singleton marker team as a successor.
+    Both kinds of points force $\sgl$, so $\neg\neg\sgl$ holds throughout.
+    Consider any successor of the root.
+    Where $M$ holds, every $\blk{Y}$ holds by Lemma~\ref{lem:rel}, as does the consequent of \eqref{eq:lastcheck}.
+    Where $M$ fails, the data coordinate and all three marker colors are present.
+    If $\Flt(D)$ also holds, each $[i]\sgl$ holds.
+    The part of color $i$ must be a singleton.
+    Thus, every remaining check takes place at a pair $(x,T(\vec t))$.
+
+    At such a pair $[1]\Tag_\ell$ holds iff $\ell=\ell(t_1)$.
+    The table of relations determines exactly which triples satisfy $[J]\Eq$, $[J]\Op$ and $[J]\Out$.
+    The values assigned at $(x,\{(i,t)\})$ are independent of $i$, so the copy equations hold.
+    The other equations follow from Lemma~\ref{lem:values} in the reverse direction.
+    Indeed, our assignments give \eqref{eq:values} directly, the hatted letters record $w$, and $U_t=w(m_t)$.
+    For each ordinary letter $p$, $G_p=\val{w}{p^E}$ agrees with $w(p)$ wherever $E$ fails.
+    All the hypotheses of the lemma are therefore satisfied.
+    Lemma~\ref{lem:fixed} now gives the required bracketed formulas in \eqref{eq:check}.
+
+    At the output the bracketed test in \eqref{eq:lastcheck} has exactly the value of $\Tr(\bar A)$ at $x$ under $w$.
+    This is the new value of $[0]\fflag$.
+    Hence, \eqref{eq:lastcheck} holds as well, completing the verification of $\Phi$.
+
+    \textit{Failure of $\Omega$.}
+    At $(x,V)$ every $[i]\fflag$ for $i\in J$ fails, since $\{i\}\times N$ is present.
+    Thus, $(x,V)\forces_v\Omega$ iff $x\forces_w\Tr(\bar A)$.
+    In particular, the root $(x_0,V)$ omits $\Omega$.
+    Since it forces $\Phi\wedge\Desc_*(A)$, it refutes $\Req_A$.
+
+    \textit{Representation.}
+    Suppose $x_0$ is represented over $K$ under $w$.
+    Every pure data value under $v$ is defined by a formula in $(X,w)$, possibly a truth constant.
+    Fix a marker team $U$ and a letter $p$.
+    If $U=\{(i,t)\}$ and $p\in\{\regg,\regl,\regu\}$, the set of $x$ with $(x,U)\forces_v p$ is defined by the corresponding formula $(\bar t)^E,\Desc(t)^E$ or $m_t$.
+    In every other case the set is empty.
+    Lemma~\ref{lem:simplices} gives representation at the root of the finite simplex $\M_V$ under every valuation.
+    Corollary~\ref{cor:finite} therefore gives representation at $(x_0,V)$.
+\end{proof}
+
+For (b), representation at the product root alone suffices, since that point forces every member of $K$.
+
+\begin{corollary}\label{cor:build}
+    For every $K\in\D$, $\Tr(\bar A)\notin K$ implies $\Req_A\notin K$.
+\end{corollary}
+
+\begin{proof}
+    Apply Lemma~\ref{lem:build} to the canonical model on $X_K$.
+    Its root is represented over $K$ and refutes $\Tr(\bar A)$ by the truth lemma.
+    The product root refutes $\Req_A$ and forces every member of $K$.
+\end{proof}
+
+\Needspace{15\baselineskip}
+We return to Example~\ref{ex:markers} to illustrate the role of the hatted letters in these two constructions.
+
+\begin{example}\label{ex:eleven}
+    Take $A=p\to\bullet$.
+    On $\M_{\{a,b\}}$ let $p,a_2$ hold everywhere, $c$ just at $\{b\}$, and all other letters nowhere.
+    The singleton $\{a\}$ forces $I$ and omits $h$.
+    The singleton $\{b\}$ forces $C$ and omits $d$.
+    Thus, $E$ and $Z$ hold at both singletons and fail at the root.
+
+    The order induced by the points omitting $E$ consists of the root alone.
+    In this one-point model the color bits are $01$, so $\gamma_1$ holds.
+    Also $\neg m_A$ holds and $\fflag$ fails.
+    The conjunct $(\gamma_1\wedge\neg m_A)\to\fflag$ of $\marktest(m_A)$ therefore fails, and so does $\Desc_*(A)$.
+    Since $p$ holds, $\bar A=p\to\Desc_*(A)$ fails there.
+    Lemma~\ref{lem:rel} gives failure of $(\bar A)^E$ at the original root.
+    This is the unique point omitting $Z$, so it refutes $\Tr(\bar A)$.
+
+    Lemma~\ref{lem:build} adds three marker vertices for each of the three subformulas.
+    By \eqref{eq:prod} the resulting simplex has $2+3\cdot3=11$ vertices and refutes $\Req_A$.
+    Both old vertices now have color $0$.
+    But $\widehat a_1,\widehat a_2$ retain the bits $01$, so the valuation in Lemma~\ref{lem:read} restores the original color on the two old vertices.
+\end{example}
+
+\Needspace{27\baselineskip}
+\subsection{One Formula for All Stages}
+
+For the template in \eqref{eq:template}, Lemma~\ref{lem:read} will give descent in the size of a simplex.
+Corollary~\ref{cor:build} will give the passage from one logic to its predecessor.
+
+\begin{proposition}\label{prop:diagonal}
+    For each $B\in\Med$ there is a formula $F_B\in\Med$ with $B$ as a conjunct such that
+    $$F_B\in K^+\iff F_B\in K\qquad(K\in\D).$$
+\end{proposition}
+
+\begin{proof}
+    Choose $c,d,h$ and all the letters used to write $\Phi$ and $\Omega$ outside $B$.
+    Form $A:=B\wedge((\Phi\wedge\bullet)\to\Omega)$.
+    Only now choose the marks for the distinct subformulas of $A$.
+    Form $\Desc_*(A)$ by \eqref{eq:description} and \eqref{eq:star} and put
+    $$F_B:=A[\bullet:=\Desc_*(A)]=B\wedge\Req_A.$$
+    Each node of the finite syntax tree of $A$ contributes one instance of \eqref{eq:pattern}, and \eqref{eq:star} adds the output relation.
+    A single replacement of $\bullet$ completes the formula.
+
+    Suppose $F_B\notin\Med$ and choose a refuting simplex with the fewest vertices.
+    Since $B\in\Med$, this simplex refutes the other conjunct $\Req_A$.
+    By Lemma~\ref{lem:read} a smaller simplex refutes $\Tr(\bar A)=\Tr(F_B)$.
+    By Lemma~\ref{lem:shrink}(1) a still smaller simplex refutes $F_B$, contradicting minimality.
+
+    Fix $K\in\D$.
+    By Lemma~\ref{lem:good}, $K^+\in\D$, so we can apply Corollary~\ref{cor:build} to $K^+$ itself.
+    We obtain
+    \begin{align*}
+        F_B\in K^+
+        &\ \Longrightarrow\ \Req_A\in K^+ &&\text{by conjunction elimination}\\
+        &\ \Longrightarrow\ \Tr(F_B)\in K^+ &&\text{by Corollary~\ref{cor:build}, contrapositively}\\
+        &\ \Longrightarrow\ F_B\in K &&\text{by Proposition~\ref{prop:T}.}
+    \end{align*}
+    The converse follows from $K\subseteq K^+$.
+\end{proof}
+
+This proves (III) and completes the proofs of Theorems~\ref{thm:main} and~\ref{thm:extension}.
+Take $B_*$ from Corollary~\ref{cor:separator} and write $F:=F_{B_*}$.
+Then $F\in\Med\setminus H_*$.
+By Section~\ref{sec:prelim}, both $H_*$ and $\Med$ satisfy Friedman's four conditions.
+Both are closed under substitution and omit $\bot$, so both omit every propositional letter.
+They disagree even on an implication, since $\top\to F$ belongs to $\Med$ and is absent from $H_*$.

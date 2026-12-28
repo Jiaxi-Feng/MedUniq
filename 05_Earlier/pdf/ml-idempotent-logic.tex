@@ -1,0 +1,510 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\om}{\not\Vdash}
+\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\Id}{\operatorname{Id}}
+\title{Idempotent prime theories and a single witness\\
+condition for Medvedev logic}
+\author{Research note}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a continuous commutative product on prime theories satisfying
+an exact condition on extensions, the subspace of idempotents has
+logic exactly Medvedev logic under clopen valuations. The product
+need not respect any given filtration by implication depth.
+We apply this to the translation with one extra hypothesis
+$(p\to q)\to q$. Only the image of $p$ at maximal idempotent
+failures of the image of $q$ needs to be checked. We give two
+three-vertex examples which together defeat every product on the
+original space for one fixed substitution, even for an intuitionistically
+provable instance of the hypothesis. The existence of a suitable
+choice of substitution for the full translation remains open.
+\end{abstract}
+
+\section{Products on theories}
+
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. We use $\mathsf{KP}\subseteq H\subseteq\ML$
+\cite{woj}. Here $\ML$ is validity on the frames $M_V$ of nonempty
+subsets of a nonempty finite set $V$, ordered by reverse inclusion.
+We call these frames simplices and their points teams. Write $X$
+for the prime filters of the countably generated free $H$-algebra,
+ordered by inclusion. We identify a filter with its theory.
+The least point is $o=H$. The topology of membership and omission
+is compact and zero-dimensional, the order is closed, and each
+clopen upset has the form $[A]=\{x:A\in x\}$. For the last fact,
+separate a point of the upset from each point outside it by a
+formula, and use compactness twice. The prime-filter truth lemma
+identifies $[A]$ with the forcing set for the membership valuation.
+
+Consider any continuous, commutative, associative operation $*$
+on $X$, increasing in each coordinate, with
+\begin{equation}\label{back}
+ x*y\le x,y,\qquad
+ \up(x*y)=\up x\ \cup\ \up y\
+             \cup\ \{u*v:u\ge x,\ v\ge y\}.
+\end{equation}
+We refer to such an operation as a product. Iteration gives the
+same description for a nonempty list. An extension of a product
+is a product over a nonempty sublist of independently advanced
+entries.
+
+The usual example takes the cones of $x,y$, with worlds consisting
+of one or both coordinates. Successors may advance each coordinate
+and delete either, retaining at least one. An atom holds at a
+pair exactly when it holds in both coordinates. Take the theory
+of the initial pair. We use the product lemma of \cite{blocks}
+and equation (43) of \cite{review}. Briefly, complementary fresh
+regular guards give a bounded map of a free model onto the
+two-coordinate model by taking the available least restrictions.
+Conjunction of the two implications from the respective guards
+gives the required atomic valuation. Thus the theories obtained
+belong to $X$. Matching successor types through each implication
+depth proves continuity. The image of each cone is compact.
+An omitted extension in $X$ would be separated from that image
+by a set $[A]\setminus[B]$, contradicting the truth lemma for
+$A\to B$. This gives \eqref{back}. Grouping coordinates computes
+the same valuation on tuples, giving associativity.
+
+Write
+\[
+        D=\Id(X,*)=\{x:x*x=x\},\qquad
+        \pi(x)=\bigcap_{n\ge1}x^n .
+\]
+
+\begin{lemma}\label{retract}
+$D$ is a compact meet-semilattice with meet $*$ and least
+point $o$. The map $\pi:X\to D$ is continuous and gives the
+greatest idempotent below each point. Moreover
+$\pi(x*y)=\pi(x)*\pi(y)$.
+\end{lemma}
+\begin{proof}
+Powers decrease, so they converge to their intersection, a prime
+filter. Continuity gives idempotence of the limit by taking the
+even subsequence. Every idempotent below $x$ lies below all its
+powers. The product formula follows from $(x*y)^n=x^n*y^n$.
+The idempotents form a closed set. For $d,e,f\in D$ with
+$d\le e,f$ one has $d=d*d\le e*f$, giving the meet assertion.
+
+Here is the finite quotient argument used for continuity. For
+any finite clopen partition of $X$ identify $x,y$ when $x*z$
+and $y*z$ have the same cell for every $z$, allowing also
+a formally adjoined isolated identity. This is a congruence
+by associativity and commutativity. It is clopen and of finite
+index. Indeed the cell of the product is constant on the rectangles
+of some finite clopen grid by continuity and compactness. Two
+points in the same row cell have identical tests for all $z$.
+Congruent points have congruent powers and hence congruent limits.
+The initial partition was arbitrary, proving continuity of $\pi$.
+\end{proof}
+
+For any point $x$ let $M(x)$ denote the set of maximal extensions,
+identified with Boolean assignments. We have
+\begin{equation}\label{max}
+ M(x*y)=M(x)\cup M(y),\qquad M(\pi x)=M(x).
+\end{equation}
+Indeed a maximal point represented as a product in \eqref{back}
+must equal each factor. For the second equality let a maximal
+assignment outside $M(x)$ be given. Some finite Boolean
+description of a neighbourhood of that assignment misses the
+compact set $M(x)$. Its negation belongs to every power and
+hence to $\pi x$. This excludes the assignment. The other
+inclusion uses $\pi x\le x$.
+
+\section{The logic of the idempotents}
+
+All valuations on $D$ in this section assign clopen upsets to
+letters. Implication is evaluated on $D$ with its inherited order.
+For a clopen upset $U$ of $D$ write $\widetilde U=\pi^{-1}U$.
+
+\begin{lemma}\label{imp}
+Clopen upsets of $D$ are closed under implication. For two such
+sets $U,V$ one has
+\[
+        U\Rightarrow_D V =
+               D\cap(\widetilde U\Rightarrow_X\widetilde V).
+\]
+\end{lemma}
+\begin{proof}
+A witness $y\ge d\in D$ to failure on $X$ projects to a witness
+$\pi y\ge d$ on $D$. A witness on $D$ is already one on $X$.
+The result follows since the two inverse images are clopen
+upsets of $X$.
+\end{proof}
+
+\begin{theorem}\label{logic}
+Under clopen valuations the logic of $D$ is exactly $\ML$.
+For any finite list of formulas and any $d\in D$ all their
+truth values at $d$ occur together at the root of a finite
+valued simplex.
+\end{theorem}
+\begin{proof}
+Suppose $d_i,f\in D$ and $f\ge\bigwedge_i d_i$ for a finite
+nonempty list. By \eqref{back} write $f$ as a product of
+advances $y_i\ge d_i$ over a nonempty sublist $J$.
+Apply $\pi$ to obtain
+\begin{equation}\label{split}
+             f=\bigwedge_{i\in J}f_i,\qquad f_i=\pi y_i\ge d_i .
+\end{equation}
+The assertion holds also within the cone of $d$ in $D$.
+
+Partition this cone by truth on the list and all its subformulas,
+including the letters involved. The cells are clopen by
+Lemma~\ref{imp}. Apply the finite quotient argument of
+Lemma~\ref{retract} to the cone with its meet. Obtain a finite
+meet-semilattice $S$ and a surjective meet map $h$ whose classes
+refine the partition. The map is increasing. Truth of every
+recorded formula is increasing on $S$. Indeed if $h(u)\le h(v)$
+then $h(u\wedge v)=h(u)$, and one can use persistence from
+$u\wedge v$ to $v$. If a recorded implication fails at
+$\bigwedge_i s_i$, take representatives $d_i$ of $s_i$. Find
+a witness $f$ above their meet in $D$. By \eqref{split} there
+are entries $t_i\ge s_i$ on a nonempty sublist such that
+$\bigwedge_{i\in J}t_i$ records the premise and omits the
+conclusion.
+
+For completeness we give the block construction of \cite{review}.
+For each $s\in S$ construct a finite block whose nonempty teams
+carry increasing labels under deletion of vertices, with whole
+label $s$. A maximal $s$ uses one vertex. Otherwise take disjoint
+copies of the blocks for all $t>s$, labelling a team by the
+meet of the labels on its nonempty parts. Duplicate one vertex,
+reading labels by projection, and change the whole enlarged
+block's label to $s$. This is monotone since all component
+labels dominate $s$. All labels above $s$ occur on subteams.
+
+Every team has a list of entries with meet its label such that
+the meet of any nonempty sublist advanced independently occurs
+on a subteam. At a whole block take the one-entry list. Otherwise
+project away the duplication and concatenate the lists of the
+nonempty parts. A witnessing subteam in the projection lifts
+inside the original proper team, so the change at the whole
+block does not interfere. This proves the assertion by induction.
+
+Use the block of $h(d)$ and read the recorded letters on the
+labels. Induction gives the recorded values of every subformula.
+A true implication persists to each label above it and respects
+modus ponens there. For a missing implication use the list at
+that team and the witness obtained from \eqref{split}. The block
+has at most $2^{|S|-1}$ vertices by induction along a linear
+extension with greater elements first.
+
+Conversely, for any finite nonempty $V$ partition the Boolean
+assignments into $|V|$ nonempty clopen colours. Map $e\in D$
+to the colours meeting $M(e)$. This is a bounded surjection onto
+$M_V$. The root has all colours. To retain just a prescribed
+nonempty subset of the current colours take the least extension
+in $X$ under the double negation describing that subset, then
+apply $\pi$. The least extension exists by $\mathsf{KP}$, since
+adjoining the consistent regular guard to the filter gives a
+prime filter. Its maximal extensions are exactly those retained.
+Projection preserves them by \eqref{max}. The inverse images of
+upsets are clopen by the regular tests for containment in each
+colour set. Pulling back any countervaluation on $M_V$ completes
+the proof.
+\end{proof}
+
+\section{An interior on the free algebra}
+
+Define $A^\circ$ up to $H$-equivalence by
+\[
+             [A^\circ]=\pi^{-1}([A]\cap D).
+\]
+Such a formula exists by Lemma~\ref{retract}. The operation
+preserves both lattice operations and constants, is increasing
+and idempotent, and satisfies $A^\circ\le A$. Here $\le$
+means entailment in $H$. By Lemma~\ref{imp} the fixed elements
+form a Heyting algebra with implication
+\[
+              A\Rightarrow B=(A\to B)^\circ .
+\]
+By Theorem~\ref{logic} its logic is exactly $\ML$. In general
+the modified implication must be used in this assertion.
+
+Call $A$ multiplicative for the given product if
+$A\in x*y$ whenever $A\in x,y$. The reverse implication is
+automatic. Every negation is multiplicative by \eqref{max}.
+The usual product also makes every Harrop formula multiplicative.
+Indeed atoms and constants have the property, and it is preserved
+by conjunction and by implication with arbitrary antecedent.
+For implication use \eqref{back}. At a mixed witness the
+antecedent holds in both factors and the consequent fails in
+at least one.
+
+\begin{proposition}\label{fixed}
+The following conditions on $A$ are equivalent.
+\begin{enumerate}
+\item $A=A^\circ$ in the free algebra.
+\item $A\in x$ implies $A\in x*x$ for every $x$.
+\item $A$ is equivalent in $H$ to a finite disjunction of
+multiplicative formulas for this product.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The first implies the second by $\pi(x*x)=\pi x$.
+Repeated squaring and closedness give the converse. For the
+third, apply the quotient argument on $D$ with the single test
+$A$. Its truth set there is the inverse image of an upset
+of a finite meet-semilattice. Write the upset as a finite union
+of principal upsets. Their inverse images on $X$, using first
+$\pi$ and then the quotient, are clopen upsets closed under
+the product since both maps preserve products. They therefore
+give the desired formulas when $A=A^\circ$. The third implies
+the second by primality.
+\end{proof}
+
+\begin{proposition}\label{test}
+Let $P,Q$ be arbitrary formulas. The following are equivalent.
+\begin{enumerate}
+\item In the model on $D$ where $p,q$ are read by membership
+of $P,Q$, respectively, the root forces $(p\to q)\to q$.
+\item Every maximal element of $D\setminus[Q]$ contains $P$.
+\item In the original free algebra,
+\begin{equation}\label{single}
+                    (P^\circ\to Q)^\circ\le Q .
+\end{equation}
+\end{enumerate}
+If $(P\to Q)\to Q\in H$ and $P=P^\circ$, all three hold.
+No such fixedness requirement on $Q$ is needed.
+\end{proposition}
+\begin{proof}
+The first condition asks that each $d\in D$ omitting $Q$
+can advance within $D$ to a point containing $P$ and omitting
+$Q$. Every such $d$ lies below a maximal omission by compactness
+and closedness of the order. This proves the equivalence with
+the second condition. For $e\in D$,
+\[
+ P^\circ\to Q\notin e\ \Longleftrightarrow\
+       \exists f\in D\ (f\ge e,\ P\in f,\ Q\notin f).
+\]
+For the forward direction project an ordinary witness by $\pi$.
+The omission persists downwards. The converse uses $f$ itself.
+This gives \eqref{single} on $D$. It extends to $X$ since
+the left side is fixed and a failure of $Q$ at $x$ persists at
+$\pi x$. The last assertion follows by $A^\circ\le A$.
+\end{proof}
+
+The maximality in the second condition concerns $D$. To describe
+a failure, take such a maximal $e$ with $P\notin e$ while
+$(P\to Q)\to Q\in H$. Extend $e$ to any maximal omission $y$
+of $Q$ in $X$. Then $P\in y$ and $\pi y=e$. In fact every
+$z\ge e$ omitting $Q$ has $\pi z=e$. Thus $P$ is lost on
+a finite power of $y$, while all fixed tests have the same
+values throughout this part of the cone.
+
+\section{Application to the one additional hypothesis}
+
+The following argument states exactly which properties of the
+translation in \cite[section on one additional hypothesis]{joint}
+are needed. Use output letters and separate marker bits. A guard
+is the double negation of a Boolean description in the bits.
+Lattice expressions use letters, guards, constants, meets and
+joins, with the bits used only inside guards. Consider a list
+$\Gamma$ consisting of
+\begin{itemize}
+\item implications between lattice expressions,
+\item clauses $(G\to L)\to L$ with $G$ a guard or a finite
+disjunction of guards and $L$ a lattice expression.
+\end{itemize}
+Equivalences between lattice expressions may be split into two
+implications. Let $W$ be a lattice expression and put
+\[
+           U=(p\to q)\to q,\qquad
+           F=(\bigwedge\Gamma\land U)\to W
+\]
+for two output letters $p,q$. The conjunction $\Pi\land V$
+of \cite{joint} has the required form, since a conjunction of
+implications with the same consequent is one implication from
+a disjunction. The negative guard $\neg C$ is equivalent to
+the complementary regular guard.
+
+\begin{theorem}\label{main}
+The following are equivalent.
+\begin{enumerate}
+\item $F\notin\ML$.
+\item There are a substitution $\sigma$ and a product satisfying
+\eqref{back} and the stated topological and algebraic hypotheses,
+such that
+\begin{equation}\label{witness}
+      \sigma(\bigwedge\Gamma\land U)\in H,\qquad
+      \sigma W\notin H,
+\end{equation}
+and every maximal idempotent omission of $\sigma q$ contains
+$\sigma p$.
+\item There is a substitution satisfying \eqref{witness} such
+that $\sigma p$ is a finite disjunction of regular guards
+up to $H$-equivalence, on a possibly new alphabet of bits.
+\end{enumerate}
+In particular a witness to \eqref{witness} with only $\sigma p$
+a finite disjunction of Harrop formulas suffices for $F\notin\ML$.
+\end{theorem}
+\begin{proof}
+Assume 2. On $D$ read each output letter by membership of its image
+under $\sigma$ and give each marker bit $b$ the clopen upset
+$D\cap[\neg\neg\sigma b]$. Guard truth at $d$ is then
+membership of the substituted guard at $d$.
+Indeed the maximal points of $D$ above $d$ are exactly the
+$\pi m$ for $m\in M(d)$. Every point of $D$ extends to one of
+these, and any point of $D$ above $\pi m$ has terminal set
+$\{m\}$ by \eqref{max}, hence is below $\pi m$ by the greatest
+property. At $\pi m$ the regularized bit has the Boolean value
+of $\sigma b$ at $m$ by \eqref{max}. Since the bits occur only in guards,
+this prescription gives exactly the desired guard readings.
+
+It follows by primality that all the lattice expressions have
+their membership readings. The pointwise implications hold by
+\eqref{witness}. For the guarded clauses the substituted premise
+$G$ is fixed, by \eqref{max} and Proposition~\ref{fixed}.
+Apply Proposition~\ref{test} to $\sigma G,\sigma L$.
+The same proposition supplies $U$ by assumption. Finally $W$
+is omitted at $o\in D$. Theorem~\ref{logic} yields 1.
+
+If 1 holds, restrict a refuting simplex to a team forcing the
+premise and omitting $W$. Use fresh bits whose Boolean
+assignments map onto the vertices of this team. Map each letter
+to the disjunction of the regular containment guards for the
+teams where it holds, taking bottom for an empty union.
+The support map on $X$ is bounded onto the simplex by the
+guard restriction argument of Theorem~\ref{logic} before applying
+$\pi$. This substitution pulls back the valuation and gives 3.
+Finally 3 implies 2 by using the usual product and
+Propositions~\ref{fixed} and \ref{test}. The same proof gives
+the Harrop assertion.
+\end{proof}
+
+\begin{corollary}\label{reduction}
+$H=\ML$ if and only if for every instance of the translations
+of \cite{joint} admitting \eqref{witness}, some such witness
+and some product pass condition 2 of Theorem~\ref{main}.
+\end{corollary}
+\begin{proof}
+In those translations $A$ belongs to $K$ exactly when the
+translated $F$ belongs to $K$, for $K=H,\ML$ \cite{joint}.
+Structural completeness gives \eqref{witness} whenever
+$F\notin H$. The result follows from Theorem~\ref{main}.
+\end{proof}
+
+\section{Two incompatible demands on one product}
+
+The substitution in Corollary~\ref{reduction} matters. Even when
+one can vary the product, a proof of $(P\to Q)\to Q$ alone
+need not give the maximal-omission property.
+
+\begin{theorem}\label{no}
+Use distinct raw letters $s,p_0,p_1,a,b,c,d$ and put
+\begin{align*}
+ B&=p_0\lor p_1,\\
+ P&=(s\land\neg d)\ \lor\
+                ((s\to B)\land\neg c),\\
+ R&=\neg a\lor\neg b\lor(\neg c\land\neg d),\qquad
+ Q=P\to R.
+\end{align*}
+Then $(P\to Q)\to Q\in\IPC$, but \eqref{single} fails for
+every product on $X$ as above, even for $H=\ML$.
+\end{theorem}
+\begin{proof}
+The intuitionistic assertion is contraction. Under $P\to Q$
+an assumption $P$ yields $Q=P\to R$ and hence $R$.
+
+Take the two simplices on $\{a,b,c\}$ and $\{a,b,d\}$.
+Each vertex marker holds just at its singleton, and $p_0,p_1$
+hold just at the singletons $a,b$, respectively. In the first
+simplex $s$ holds everywhere. In the second it holds just at
+the singletons $a,b$. Set every other letter false everywhere.
+In particular the maximal assignments $m_a,m_b$ are identical
+across the two models. Write $x_1,x_2$ for their root theories.
+These belong to $X$ since $H\subseteq\ML$, and their maximal
+extensions are exactly their vertex assignments. Indeed any
+other assignment is excluded by the negation of a finite
+Boolean description missing those vertices.
+
+Both roots force $P$ and omit $R$, hence omit $Q$. Suppose
+the condition of Proposition~\ref{test} holds. As $\pi x_i\le x_i$,
+we can find $f_i\in D$ above $\pi x_i$ with $P\in f_i$ and
+$Q\notin f_i$. In particular $R\notin f_i$. By \eqref{max}
+the maximal assignments at $f_i$ can only be those of $x_i$.
+Failure of $R$ requires both $m_a,m_b$ and at least one of
+the other two assignments. Thus each $f_i$ retains exactly
+its three original assignments.
+
+At $f_1$ the second disjunct of $P$ is excluded by $c$ at
+its third vertex, so $s\in f_1$. At $f_2$ the first disjunct
+is excluded by $d$ at its third vertex, so $s\to B\in f_2$.
+But
+\[
+            f_i=f_i*f_i\le m_a*m_b\le m_a,m_b
+                 \qquad (i=1,2).
+\]
+This common extension must contain $s$ and $s\to B$. It
+cannot contain $p_0$ or $p_1$, by the two terminal assignments.
+This contradicts primality.
+\end{proof}
+
+The argument uses no restriction on how the product reads the
+theories of its factors. It even excludes selecting two unrelated
+idempotent witnesses with the required terminal sets as soon
+as both must lie below a common product of $m_a,m_b$.
+
+\begin{proposition}\label{tag}
+With the notation of Theorem~\ref{no}, replace $s$ by
+$\neg t\lor B$ for a fresh $t$, fixing the other letters.
+Write $\tau$ for this substitution. Then $\tau P$ is a finite
+disjunction of Harrop formulas modulo $H$, and the two original
+valued simplices are simultaneously recoverable under $\tau$.
+In particular \eqref{single} holds for $\tau P,\tau Q$ and
+the usual product.
+\end{proposition}
+\begin{proof}
+The second disjunct uses
+\[
+  ((\neg t\lor B)\to B)\ \longleftrightarrow\
+    (\neg t\to B)\ \longleftrightarrow\
+    ((\neg t\to p_0)\lor(\neg t\to p_1)).
+\]
+The last equivalence uses $\mathsf{KP}$. Distribution of meets
+gives the asserted form. On the first simplex take $t$ constantly
+false and on the second constantly true. Then $\tau s$ has exactly
+the old value on every team. Truth of all original formulas is
+recovered by substitution. Apply Propositions~\ref{fixed}
+and \ref{test}.
+\end{proof}
+
+In this repair the copies of each shared vertex have become
+different assignments in the enlarged alphabet. The two
+witnesses are no longer required to have the same pair below
+their common terminals. The repair preserves the indicated
+finite observations. It need not preserve a non-theorem of
+$H$ which holds on every finite simplex. In particular it gives
+no proof that the omission of $\sigma W$ in
+Corollary~\ref{reduction} can always be preserved. This is
+the unresolved issue.
+
+\begin{thebibliography}{9}
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman and
+its solution by T.~Prucnal}, Reports on Mathematical Logic 38
+(2004), 69--86.
+\bibitem{blocks} \emph{Finite simplices for nested substitution
+witnesses in the Medvedev uniqueness problem}, companion note,
+\texttt{ml-nested-blocks.tex}.
+\bibitem{review} \emph{Finite frames and free algebras in
+Friedman's Problem 41}, section
+on finite meet-semilattices and substitution witnesses,
+\texttt{friedman41-followup-review.tex}.
+\bibitem{joint} \emph{Two valuations on one simplex and a dependency
+test for the Medvedev uniqueness problem}, companion note,
+\texttt{ml-joint-transfer.tex}.
+\end{thebibliography}
+\end{document}

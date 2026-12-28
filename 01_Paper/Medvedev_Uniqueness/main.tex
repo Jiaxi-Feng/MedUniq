@@ -1,0 +1,69 @@
+\documentclass[11pt,a4paper]{article}
+\newcommand{\mytitle}{Medvedev Logic Is Not the Unique Structurally Complete\texorpdfstring{\\}{ }Intermediate Logic with the Disjunction Property}
+\input{preamble.tex}
+\title{\bfseries\mytitle}
+\author{Jiaxi Feng \& Hexuan Zhang}
+% \date{28 December 2026}
+\date{}
+
+\begin{document}
+\maketitle
+
+\input{sections/abstract.tex}
+
+\subsection*{An invitation}
+We are posting this draft for discussion and are not seeking journal publication at present.
+We invite readers to work with us toward a better understanding of the problem.
+Our \hyperref[sec:ai]{Statement of AI Use} describes the research materials we have collected.
+
+\section{Introduction}\label{sec:intro}
+\input{sections/sec01.tex}
+
+\section{Preliminaries}\label{sec:prelim}
+\input{sections/sec02.tex}
+
+\section{The Main Results}\label{sec:main}
+\input{sections/sec03.tex}
+
+\section{A Proper Sublogic of Medvedev Logic}\label{sec:start}
+\input{sections/sec04.tex}
+
+\section{Representing Points by Substitutions}\label{sec:represent}
+\input{sections/sec05.tex}
+
+\section{Admissible Rules and the Disjunction Property}\label{sec:plus}
+\input{sections/sec06.tex}
+
+\section{Passing from \texorpdfstring{$K^+$ to $K$}{K+ to K}}\label{sec:reflection}
+\input{sections/sec07.tex}
+
+\section{The Description of a Formula}\label{sec:describe}
+\input{sections/sec08.tex}
+
+\section{Two Evaluations on One Frame}\label{sec:checks}
+\input{sections/sec09.tex}
+
+\section{The Separating Formula}\label{sec:diagonal}
+\input{sections/sec10.tex}
+
+\section{Consequences}\label{sec:consequences}
+\input{sections/sec11.tex}
+
+\Needspace{24\baselineskip}
+\section*{Statement of AI Use}\label{sec:ai}
+\begingroup\small
+From 23~November to 28~December 2026 we worked on Friedman's Problem~41 with several generations of OpenAI's GPT models.
+On 12~December, GPT-6.3~Astra found the construction that settled the original problem \parencite{FengZhang}.
+The case of intermediate logics remained open.
+
+We first sought a proof of uniqueness.
+We proposed changes to Medvedev frames and asked why local witnesses might disagree.
+When we turned to nonuniqueness, GPT-6.3~Astra developed the diagonal construction of a single omitted formula.
+We also used it to draft and revise this paper.
+
+Our account of these attempts, \textit{Human Guidance and the Development of the Proof}, appears in the research archive for our \href{https://github.com/Jiaxi-Feng/MedUniq}{MedUniq project} as \mbox{\nolinkurl{02_Review/Research-History.md}}.
+
+\endgroup
+\renewcommand*{\bibfont}{\small}
+\printbibliography
+\end{document}

@@ -1,0 +1,336 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\KP}{\mathsf{KP}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\RO}{\operatorname{RO}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Fin}{\operatorname{Fin}}
+\title{Descending supports and finite omissions\\in Medvedev semantics}
+\author{Research note}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On a Kripke frame validating a structurally complete intermediate
+logic with the disjunction property, the regularizations of the
+principal upsets stabilize along each ascending sequence of points.
+We deduce a characterization for frames consisting of all finite
+teams and an arbitrary family of cofinite teams containing the root.
+They validate Medvedev logic exactly when the permitted finite
+omissions are closed under subsets and admit no infinite strictly
+increasing chain.
+The sufficiency proof uses a finite selection of witnesses and a
+filtration indexed by subsets of this selection.
+\end{abstract}
+
+\section{Stabilization on arbitrary frames}
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. We use $\KP\subseteq H\subseteq\ML$
+\cite{woj}, where $\ML$ denotes validity on the nonempty subsets
+of each finite nonempty set under reverse inclusion. These frames
+are called simplices. A frame for $H$ validates $H$ under all
+valuations by upsets. Every cone is again a frame for $H$.
+In a cone $Y$ write $\RO(Y)$ for its complete Boolean algebra of
+regular upsets, those fixed by double negation. Put
+$b_y=\neg\neg_Y(\up y)$.
+
+\begin{theorem}\label{stabilize}
+In any cone $Y$ of a frame for $H$, if $x_0\le x_1\le\cdots$,
+then $b_{x_n}$ is eventually constant. Equivalently, the sets
+of regular atoms below these elements eventually stabilize.
+\end{theorem}
+
+The equivalence uses atomicity of $\RO(Y)$ from \cite{cycle}.
+We give a proof of stabilization itself independent of atomicity.
+In a frame with maximal extensions this says that along any one
+ascending sequence one can lose maximal extensions only finitely
+many times. No uniform bound on the number of losses is asserted.
+
+For a partition of the Boolean unit into nonzero regular upsets
+$(g_d)_{d\in D}$, define
+\[
+            \supp(y)=\{d\in D:\up y\cap g_d\ne\varnothing\}.
+\]
+This is the set of pieces meeting $b_y$ in the regular algebra.
+It is nonempty, since the Boolean join of the pieces is the unit.
+It decreases on extension. The Boolean join of any subfamily is
+the test for containment of support in its index set. These facts
+follow from regularity and the identity
+$\neg\neg(g\cap\up y)=g\cap b_y$ for regular $g$.
+
+\begin{lemma}\label{union}
+For $u,v\ge w$ there is $h$ with $w\le h\le u,v$ satisfying
+$\supp(h)=\supp(u)\cup\supp(v)$. Every nonempty finite subset of
+$\supp(w)$ occurs as an exact support above $w$.
+\end{lemma}
+\begin{proof}
+Use the strong union schema from \cite{review},
+\[
+ (((\neg A\to B)\land(\neg B\to A))\to(R\lor L))
+                  \to ((A\to R)\lor(B\to L)).
+\]
+Set $A=\up u$, $B=\up v$, $R=Y\setminus\dn u$ and
+$L=Y\setminus\dn v$. Both disjuncts on the right fail at $w$.
+A witness to failure of the outer antecedent gives $h$ below
+$u,v$ with $\neg A\to B$ and $\neg B\to A$. If some extension
+of $h$ were in a piece missing from both supports, it would
+force $\neg A$ and $\neg B$, a contradiction. The reverse
+inclusion is monotonicity. For the last assertion choose a point
+in each desired piece above $w$ and combine finitely often.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{stabilize}]
+Suppose after passing to a subsequence that the decrease is
+strict at every step. Work in the cone of $x_0$. Restriction
+preserves strictness because the differences are nonzero regular
+upsets below $b_{x_0}$ and therefore meet $\up x_0$.
+For $m\ge1$ use the names $a_m,b_m^*$ for the respective
+Boolean differences
+\[
+ b_{x_{2m-2}}\setminus b_{x_{2m-1}},\qquad
+ b_{x_{2m-1}}\setminus b_{x_{2m}}.
+\]
+These pieces are disjoint. Include their Boolean remainder as
+another piece if it is nonzero. We call $a_m,b_m^*$ the named
+pieces, ignoring the remainder when recording named support.
+Write $w_n=x_{2n}$ for $n\ge0$. Its named support is exactly
+$\{a_m,b_m^*:m>n\}$.
+
+We refute the formula $\delta$ of the five-colour test
+\cite{five}, which belongs to every $H$ under consideration.
+We recall and check all its requirements. Use five colours
+indexed by $i\in\mathbb Z/5\mathbb Z$ and an auxiliary colour.
+Give $a_m$ colour $m-1$ modulo five, and give all other pieces
+the auxiliary colour. Interpret each colour letter by the
+Boolean join of its pieces. The colour letters are pairwise
+disjoint with dense union, as required. The marker $N_i$
+is present exactly when a piece of colour $i$ occurs in the
+support. As in the test, every other marker $M$ is represented
+by a letter $p_M$ whose \emph{failure} means that $M$ is present.
+All presence conditions below are downward closed.
+
+For $n\ge1$ define the set of names $Y_n$ by
+\[
+          \{a_m:m>n\}\ \cup\ \{b_k^*:k\ge1,\ k\ne n\}.
+\]
+At a point $u$ use the following markers.
+\begin{itemize}
+\item $t$ is present if $u\le w_k$ for some $k$ and
+every $b_m^*$ occurs at $u$.
+\item $S_i$ is present if some $v\ge u$ has named support
+exactly $Y_n$ for an $n\equiv i$ and $v\le w_n$.
+\end{itemize}
+Two distinct $S_i,S_j$ imply $t$ since the union of their two
+sets of names includes all the $b_m^*$. Conversely if $t$ is present, fix $k$ as in its definition. For each $i$ choose
+$n>k$ of residue $i$. Combine $w_n$ with points in the pieces
+$b_1^*,\ldots,b_{n-1}^*$ above $u$ by Lemma~\ref{union}. The
+result is a $v\ge u$ below $w_n$ with named support $Y_n$.
+This proves the first requirement and explains why the
+definition remembers access to an actual tail point.
+
+Let $H_i$ be present if at least two distinct $a_m$ of colour $i$
+occur. It can be witnessed on the corresponding two-piece support
+by Lemma~\ref{union}, and every point extends to a single piece,
+where $H_i$ is absent. This gives both the pure witness and
+$\neg\neg p_{H_i}$. Let $E_{ij}$ be present if some $a_l$
+of colour $i$ and $a_m$ of colour $j$ occur with $l<m$.
+Two different colours give an orientation. Without repeated
+pieces of any of three colours a directed triangle among them
+is impossible.
+
+Use $T_i,Z_i$ for containment in the named support of some
+$A_i(m),B_i(m)$ respectively, where
+\begin{align*}
+ A_i(m)&=\{a_m\}\cup\{b_k^*:1\le k<m,\ k\equiv i\},\\
+ B_i(m)&=\{a_m\}\cup\{b_k^*:1\le k<m-1,\ k\equiv i\}
+                    &&(m-1\equiv i).
+\end{align*}
+At the witness $v$ for $S_i$ above, $S_i$ is still present
+and $T_i$ absent. Indeed every available $a_m$ has $m>n$ and
+$b_n^*$ is missing. The finite support $B_i(n+1)$ is available
+above $v$ by Lemma~\ref{union}, giving $Z_i,N_i$ without $H_i$
+or any other natural colour. This is precisely the two-stage
+witness requirement. Finally if $Z_i,E_{ji}$ occur without
+$H_i$, the unique $a_m$ of colour $i$ in the support belongs
+to a witnessing $B_i(m)$ and there is an $a_l$ of colour $j$
+with $l<m$. Consequently $A_i(l)$ is contained in the support,
+giving $T_i$. All requirements of the test hold and $t$ is
+present at $w_0$. This contradicts $\delta\in H$.
+\end{proof}
+
+\section{An exact classification for finite and cofinite teams}
+
+Let $I$ be infinite, let $\mathcal A\subseteq\Fin(I)$ contain
+$\varnothing$, and use reverse inclusion on the family
+\[
+    X_{\mathcal A}=
+    \{U\subset I:0<|U|<\infty\}\ \cup\
+    \{I\setminus D:D\in\mathcal A\}.
+\]
+Here $\Fin(I)$ includes the empty set. Call $D\in\mathcal A$
+a permitted omission.
+
+\begin{theorem}\label{classification}
+For each $H$ as above the following are equivalent.
+\begin{enumerate}
+\item $X_{\mathcal A}$ validates $H$.
+\item $\mathcal A$ is closed under subsets and has no infinite
+strictly increasing chain.
+\item The logic of $X_{\mathcal A}$ is exactly $\ML$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The singleton teams are the maximal points. In their partition of
+the regular algebra into atoms, the support of any team is the
+team itself. Indeed the principal upset of each singleton is
+regular here, and their union is dense. Lemma~\ref{union} applied
+at the root shows that a frame for $H$ is closed under binary
+unions. Taking unions with singletons proves closure of
+$\mathcal A$ under subsets. Theorem~\ref{stabilize} excludes
+an infinite strictly increasing chain of omissions. This gives
+$1\Rightarrow2$. The implication $3\Rightarrow1$ uses
+$H\subseteq\ML$.
+
+Suppose 2 holds. Every simplex occurs as a cone, so it remains to
+transfer any refutation to a finite simplex. A formula failing
+anywhere also fails at the root by persistence. Fix the valuation
+and a finite subformula-closed set $\Sigma$ containing the formula.
+For each implication $B\to C$ in $\Sigma$, let $\mathcal W_{B,C}$
+consist of all nonempty finite teams forcing $B$ and omitting $C$.
+We first find a finite $F\subset I$ such that for every family
+$\mathcal W$ on this finite list and every $D\in\mathcal A$,
+\begin{equation}\label{selection}
+ \exists W\in\mathcal W\ (W\cap D=\varnothing)
+ \quad\Longrightarrow\quad
+ \exists W\in\mathcal W\ (W\subseteq F\setminus D).
+\end{equation}
+
+For one family start a tree at $\varnothing$. At a node $D$
+choose $W_D\in\mathcal W$ disjoint from $D$ if possible.
+If no such team exists, stop this branch. Otherwise form a
+child $D\cup\{v\}$ for each $v\in W_D$ for which the result
+is permitted. The tree is finitely branching and has no infinite
+branch, so it is finite by K\"onig's lemma. For a prescribed
+$D_*\in\mathcal A$ admitting a disjoint witness, follow nodes
+$D\subseteq D_*$. As long as $W_D$ meets $D_*$, choose a point
+of the intersection and move to the corresponding child, which
+exists by closure under subsets. A witness remains possible
+throughout. Thus one selected team misses $D_*$. Take $F$ to be
+the union of all the selected teams for all the families.
+
+We now keep track of omissions outside $F$. For every permitted
+$D\subseteq I\setminus F$ form a vector $q(D)$ with one entry
+for each $J\subseteq F$. Its entry is
+\[
+ q(D)_J=
+ \begin{cases}
+ \{B\in\Sigma:I\setminus(D\cup J)\Vdash B\},
+                          &D\cup J\in\mathcal A,\\
+ *,&D\cup J\notin\mathcal A .
+ \end{cases}
+\]
+Order entries by inclusion with $*$ a new strictly greatest
+element. The finitely many realized vectors, ordered pointwise,
+form a poset $Q$ with least element $o=q(\varnothing)$.
+Enlarging either $D$ or $J$ can only increase an entry.
+For each $q$ choose a representative $D_q$ with $D_o=\varnothing$
+and choose
+\[
+             d\in I\setminus\left(F\cup\bigcup_{q\in Q}D_q\right).
+\]
+This is possible since all the omitted sets are finite.
+
+Take a simplex with vertices $F$, two spare vertices and a vertex
+for each $q\in Q\setminus\{o\}$. All the added vertices are
+distinct and project to $d$, while each vertex in $F$ projects
+to itself. At a team $U$ write $J=F\setminus U$ and let $L$
+be the set of omitted vector vertices. Call $U$ active if it
+retains both spares, $L$ is a chain, and $q_J\ne *$, where
+$q=\max L$ for $L\ne\varnothing$ and $q=o$ otherwise. Its
+representative is
+\[
+                         R(U)=I\setminus(D_q\cup J).
+\]
+For an inactive team take $R(U)$ to be its nonempty finite
+projection. Give each letter in $\Sigma$ its value at $R(U)$
+and assign the other letters false.
+
+Inactivity persists under taking nonempty subteams. In particular,
+if a chain of omitted vertices is extended to a chain, its last
+element can only increase, and an entry $*$ remains $*$ under
+additional deletions from $F$. For two nested active teams,
+recorded truths persist by the pointwise order and the monotonicity
+in $J$. This does not require their representatives to be nested.
+A subteam of an active team, if inactive, projects into the active
+representative because $d$ lies in every representative. For
+inactive teams the projection is monotone. These facts prove
+persistence of the valuation and of all the recorded truths.
+
+We verify by induction that $U$ and $R(U)$ agree on $\Sigma$.
+The only issue is the back direction for failed implications,
+since a recorded true implication persists to every subteam,
+where it holds in the representative. At an inactive team any
+nonempty subset of its projection lifts by taking a subteam.
+At an active team an available finite witness can be taken inside
+$F\setminus J$ by \eqref{selection} applied to $D_q\cup J$.
+That witness itself is an inactive subteam, since it omits
+both spares. An infinite witness has the form
+$I\setminus(D'\cup J')$ with $D'\supseteq D_q$ outside $F$
+and $J'\supseteq J$ inside $F$. Then $q'=q(D')\ge q$.
+Omit the additional vertices of $J'$ and, if $q'>q$, the
+vertex for $q'$. The omissions still form a chain on the vector
+vertices. The new team is active and its record at entry $J'$
+is exactly the witness record. In all cases the induction
+hypothesis transfers truth of $B$ and failure of $C$ to the
+selected subteam. The whole simplex represents $I$, completing
+the proof of $2\Rightarrow3$.
+\end{proof}
+
+\section{Examples and scope}
+
+The classification includes every fixed bound on the number of
+omissions. It also includes examples with no such bound. For
+$I=\{1,2,\ldots\}$ take
+\[
+ \mathcal A=\{\varnothing\}\cup
+      \{D\subseteq I:0<|D|<\infty,\ |D|\le\min D\}.
+\]
+This family is closed under subsets, has arbitrarily large
+members, and any increasing chain starting at a nonempty $D$
+has sizes bounded by $\min D$. Allowing all finite omissions,
+on the other hand, violates stabilization. The two frames with
+the same finite teams and these different families of infinite
+teams therefore have different logics. Both have all their
+infinite supports equal modulo finite sets, so the four-cycle
+condition alone does not distinguish them.
+
+For arbitrary frames Theorem~\ref{stabilize} concerns the Boolean
+supports, not the points in an individual fibre of the support
+map. Such a fibre may be infinite. In particular, on the free
+prime-filter frame the proof cannot assume that its marker
+valuations are definable. The classification gives no general
+conclusion that $H=\ML$.
+
+\begin{thebibliography}{9}
+\bibitem{cycle}\emph{A four-cycle obstruction for structurally
+complete intermediate logics with the disjunction property},
+companion note, \texttt{ml-four-cycle.tex}.
+\bibitem{five}\emph{A five-colour obstruction on finite and
+cofinite teams}, companion note, \texttt{ml-cofinite.tex}.
+\bibitem{review}\emph{Finite frames and free algebras in Friedman's
+Problem 41}, companion review, section on pasting,
+\texttt{friedman41-followup-review.tex}.
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman and
+its solution by T.~Prucnal}, Reports on Mathematical Logic 38
+(2004), 69--86.
+\end{thebibliography}
+\end{document}

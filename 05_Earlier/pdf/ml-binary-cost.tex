@@ -1,0 +1,638 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hmargin=1.02in,vmargin=.94in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\KP}{\mathsf{KP}}
+\newcommand{\SU}{\mathsf{SU}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\capx}{\mathop{\rm cap}}
+\newcommand{\cp}{c_H}
+\newcommand{\nat}{\mathbb N}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\ttt}{\mathbf t}
+\newcommand{\RR}{\mathbf R}
+\newcommand{\zy}{Z_*}
+\title{A rule between two binary Medvedev theorems\\and the cost of a counterexample by substitution}
+\author{Research note}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Suppose $H$ is a structurally complete intermediate logic with
+disjunction strictly below Medvedev logic. We count the maximum
+number of disjoint sets of terminal assignments on which a prime
+theory can separately refute Medvedev theorems. Write $c_H(A)$ for
+the least such number at a failure of $A$. We construct a fixed
+binary Medvedev theorem $Z_*$ and a binary Medvedev theorem $Q_A$
+for every formula $A$. The least count at an omission of $\sigma Z_*$
+subject to $\sigma Q_A\in H$ is exactly $c_H(A)+1$. If $A\notin H$,
+the implication $Q_A\to Z_*$ itself already fails with count one.
+This gives exact admissibility thresholds for two decreasing
+sequences of intermediate logics. In each sequence all the proper
+finite stages after Medvedev logic are structurally incomplete.
+\end{abstract}
+
+\section{The invariant}
+
+Write $\ML$ for the logic of finite simplices, the orders of
+nonempty subsets of a nonempty finite set towards smaller subsets.
+Fix a structurally complete intermediate logic $H$ with disjunction
+and \emph{assume throughout} that $H\subsetneq\ML$. We use
+$\KP$ and strong union in $H$ as in \cite[Section 2]{binary}.
+The assumed strictness provides a formula \cite[Theorem 1]{side}
+\[
+ L(u,w)=(\neg\neg u\land(\neg\neg w\to u))\to B(u,\neg\neg w)
+                                   \in\ML\setminus H .           \tag{1}
+\]
+It has a refutation with $u$ dense and $w$ regular below $u$.
+Here dense means true at every terminal, and regular means equal
+to its double negation.
+
+On a finite alphabet $P$ write $X_H(P)$ for the free prime-filter
+model of $H$. A Boolean region is a set of assignments to $P$,
+with guard $g$ the double negation of a Boolean description.
+Use $[g]F=g\to F$. When the region occurs among the terminals
+above $x$, there is a least successor $x[g]$ forcing $g$, by
+$\KP$. A bracket reads the value at this successor and gives
+truth on absence. Repeated restrictions intersect the regions.
+
+Call $x$ bad if some Medvedev theorem on $P$ fails there.
+Its capacity $\capx(x)$ is the maximum number of disjoint
+Boolean regions with present bad restrictions. Define
+\[
+ \cp(A)=\min\{\capx(x): x\in X_H(P),\ x\nf A\},
+\]
+using the alphabet of $A$, with minimum of the empty set
+infinite. We use $+\infty+1=+\infty$.
+Let $M_t$, $t\ge1$, be generated over $H$ by
+\[
+                \bigvee_{j=1}^t [g_j]B_j,\qquad
+          B_j\in\ML,\quad g_j\text{ pairwise disjoint guards}.
+                                                               \tag{2}
+\]
+The free $M_t$-model on $P$ is precisely the upset of
+points of capacity less than $t$. Indeed a violation of
+(2) is exactly a list of $t$ such restrictions. The
+generators are substitution closed up to equivalence, and
+extra letters in a derivation can be specialized to constants.
+It follows that
+\[
+                    A\in M_t\quad\Longleftrightarrow\quad
+                                    t\le\cp(A).                 \tag{3}
+\]
+In particular $M_1=\ML$. A failure of any instance of $A$
+at a point of capacity $k$ implies $\cp(A)\le k$ by (3).
+
+\begin{theorem}\label{cost}
+There is a fixed $Z_*(p,q)\in\ML$ and an effective assignment
+$A\mapsto Q_A(p,q)\in\ML$, once (1) is chosen, such that
+\[
+ \min_{\sigma Q_A\in H,\ x\nf\sigma Z_*}\capx(x)=\cp(A)+1 .      \tag{4}
+\]
+The minimum ranges over all substitutions with finite input
+alphabet and points on that alphabet. More generally,
+\[
+      Q_A/Z_*\ \text{is admissible in }M_t
+                  \quad\Longleftrightarrow\quad t\le\cp(A)+1 .
+                                                               \tag{5}
+\]
+If $A\notin H$, then $\cp(Q_A\to Z_*)=1$.
+For $A\in\ML\setminus H$ an implication failure can use
+exactly the three terminal assignments $10,01,11$ in $p,q$.
+\end{theorem}
+
+In particular every proper intermediate extension of $H$
+agreeing on binary formulas is structurally incomplete,
+even when one tests just rules between binary Medvedev theorems
+with this one conclusion. In fact $A\in J$ for \emph{any}
+extension $J$ of $H$ makes $Q_A/Z_*$ admissible there, by
+the argument in Section 3. The implication fails in $H$ for
+$A\notin H$.
+
+\section{Two uses of the same auxiliary frame}
+
+For a bottom parameter $E$ the notation $A_E(\RR)$ means that
+$\bot$ is replaced by $E$ and each letter $r_i$ by $E\lor R_i$,
+preserving the binary connectives. This evaluates $A$ on the
+induced order omitting $E$, with truth elsewhere.
+
+Here are the formulas and the precise inputs from
+\cite[Sections 3--4]{binary}. For ordered arguments $a,b$ set
+\[
+ \begin{aligned}
+ I_b&=\neg b,\quad C_b=\neg\neg b,\quad f=a\land b,\\
+ d(a,b)&=(a\to f)\lor\big(((a\lor b)\to f)\to f\big),\\
+ E_0(a,b)&=I_b\lor C_b\lor[C_b]d(a,b),\\
+ Z_0(a,b)&=E_0(a,b)\lor[I_b]a .
+ \end{aligned}
+\]
+Use the tests $U_i(a,b),V_i(a,b)$ of Lemma 4 of that note and
+write
+\[
+ \begin{aligned}
+ T_i(a,b)&=[C_b]U_i(a,b)\to
+                  \big([C_b]V_i(a,b)\lor([C_b]a\to a)\big),\\
+ R_i(a,b)&=[I_b]a\to T_i(a,b).
+ \end{aligned}                                                   \tag{6}
+\]
+Brackets apply just to the formula immediately following them.
+For any $N\ge 2$ the finite frame $Y=Y_N$ of that lemma has
+a least point $b_0$, a greatest point forcing $a,b$, and $d$
+fails precisely at $b_0$. The $i$th test, truth of $U_i$ and
+failure of $V_i$, selects $m_i$ alone, for $i\le N$.
+We use two private terminal branches at each $m_i$, ending
+immediately below the greatest point. One, $s_i$, forces
+only $a$ and the other, $t_i$, only $b$ before that greatest
+point. Neither is accessible from a different $m_j$. The
+second can be added in the construction by copying the
+already accessible terminal of the second kind before adding
+the greatest point. It has the same relative theory as that
+terminal, so all tests and the omissions of $d$ are unchanged.
+The enlarged frame is still covered by a finite simplex,
+as is every finite rooted frame with a greatest point.
+
+The elementary calculation behind (6) is useful in two
+orientations. Use a first factor $X$ and the second factor
+$Y$, in a product with deletion. At pure $x$ put $a=h(x)$,
+$b=0$. At pure $y$ use the given values $a_Y,b_Y$. At a pair put
+\[
+             a=h(x)\land a_Y(y)
+                       \land\bigwedge_{i:\ y\le s_i} v_i(x),
+                  \qquad b=0 .                                 \tag{7}
+\]
+All the inputs are persistent. The order omitting $E_0$
+is the copy $(x,b_0)$ of $X$. There $T_i$ reads $h\land v_i$.
+Indeed at $(x,m_i)$ the implication $[C_b]a\to a$
+tests $h(x)\land v_i(x)$, using the successor $(x,s_i)$
+for failure. No other private successor interferes.
+Pure points impose no further requirement. Thus $R_i$
+reads $h\to v_i$ on the copy of $X$, by advancing $x$
+with $b_0$ fixed. If a formula $s$ on $X$ is used and
+\[
+              v_i=s\to r_i,\qquad h=s\lor A(\mathbf v),
+\]
+then $h\to v_i=v_i$, since $s\le h$. This observation will
+give a uniform substitution.
+
+We now fix a single Medvedev theorem on the second factor,
+using the arguments in the order $q,p$:
+\[
+ D(q,p)=
+ \big(L_{E_0(q,p)}(R_1(q,p),R_2(q,p))\to Z_0(q,p)\big)
+                                                   \to Z_0(q,p).
+                                                               \tag{8}
+\]
+It belongs to $\ML$ by \cite[Theorem 1]{binary} applied to
+$\ML$ and $L$. Directly, in a simplex minimize the $C_p$-part
+still omitting $d(q,p)$ while the $I_p$-part is unchanged.
+The order still omitting $E_0$ is now a simplex on the
+$I_p$-part, where $L$ holds in any readings.
+
+For the outer use put
+\[
+ \begin{aligned}
+ I&=\neg q,\qquad C=\neg\neg q,\qquad
+ G=\neg\neg(\neg q\lor p),\\
+ E&=I\lor C\lor[C]D(q,p),\qquad Z_*=E\lor[I]p .
+ \end{aligned}                                                   \tag{9}
+\]
+Let $R_i'(p,q)$ be (6) for $a=p,b=q$ with just the two
+test formulas changed to $U_i(q,p),V_i(q,p)$.
+The outer readings and premise are
+\[
+          W_i=[G]R_i'(p,q),\qquad
+                  Q_A=A_E(\mathbf W)\to Z_* .                  \tag{10}
+\]
+Both $Z_*$ and $Q_A$ belong to $\ML$ by (8). The test $G$
+keeps the outer first factor and the marker frame, discarding
+the factor used to refute $L$. The branch $t_i$ in place of
+$s_i$ supplies the private $p$-truth for this second reading.
+
+\section{Lower bound and admissibility}
+
+Suppose $\sigma Q_A\in M_t$ and $x$ of capacity less than $t$
+omits $\sigma Z_*$. Write $x_I,x_C$ for its restrictions by
+$\sigma I,\sigma C$. Both exist, $x_I\nf\sigma p$ and
+$x_C\nf\sigma D$. In particular $\capx(x_C)\ge1$.
+
+In $\up x_C$ take a maximal $v$ still omitting $\sigma D$.
+Use the product with deletion of $\up x_I$ and $\up v$ with
+original raw valuations on the pure sides and all raw letters
+false on mixed pairs. It satisfies $\sigma Q_A$ by the
+restriction map of \cite[Lemma 3]{binary}. Explicitly, on
+$\up x$ replace each raw letter $r$ by
+$(\sigma I\land r)\lor(\sigma C\land r)$ using the original
+guards. The map to the two available least restrictions
+is bounded onto the product of the two restriction cones by
+strong union. This substitution pulls the stated valuation
+back, and we then pass to the cone with second entry $v$.
+No disjunction property for $M_t$ is used.
+
+The product root omits $\sigma Z_*$. The order omitting
+$\sigma E$ consists of $(u,v)$, $u\ge x_I$, by maximality.
+Each $\sigma W_i$ on this copy is a formula value on $\up x_I$.
+Indeed formula values on pairs are finite unions of clopen
+rectangles, by taking downward closures of violations at
+implication and including pure violations. Slicing gives a
+relatively clopen upset, which extends to a formula upset of
+the free space. Hence $x_I$ omits an instance of $A$.
+The two disjoint regions give
+\[
+              \capx(x)\ge\capx(x_I)+\capx(x_C)
+                                \ge\cp(A)+1 .                   \tag{11}
+\]
+This proves admissibility for $t\le\cp(A)+1$.
+For any substitution with $\sigma Q_A\in H$ the argument
+works without a capacity bound, using the free $H$-space,
+so it also gives the lower bound in (4). More generally,
+if $\sigma Q_A\in J$ and a prime $J$-theory omits
+$\sigma Z_*$, the same argument in the free $J$-space
+refutes an instance of $A$ in $J$. This proves the assertion
+following Theorem~\ref{cost}.
+
+\section{A uniform counterexample by substitution}
+
+We first describe a substitution without choosing any particular
+countermodel for $A$. Fix $N$ large enough for the indices in
+$A$ and for (8). Use two groups of raw letters and put
+\[
+ \begin{array}{c|ccc}
+  &\text{letters}&\text{values}&\text{additional formula}\\ \hline
+ X&r_i,s& v_i=s\to r_i &h=s\lor A(\mathbf v)\\
+ U&z_1,z_2,l& w_i=l\to z_i &k=l\lor L(w_1,w_2).
+ \end{array}                                                     \tag{12}
+\]
+There are only two $w_i$ in use. In a meet indexed through $N$
+put $w_i=\top$ for $i>2$. In particular $k$ is dense by
+classical validity of $L$.
+
+Use fresh Boolean bits to partition terminal assignments into
+the classes $X,U$ and one class per vertex of a simplex covering
+$Y_N$. For any valued cone in the free $H$-space take the
+following projection. The first two entries are the least
+restrictions to the respective classes when present.
+The last entry is the image in $Y=Y_N$ of the set of vertex
+classes present, omitted when this set is empty. At a point
+with all classes present, the upper cone maps boundedly onto
+the product with deletion of the two restriction cones and $Y$.
+At any other point use the available cones and the upper cone
+of the available label in $Y$. To see boundedness, first
+separate the three groups by complementary pasting. In the
+vertex group every nonempty subset of the available labels
+is obtained by restriction, and the simplex cover lifts every
+advance of its image.
+
+On the product use the following table. On $Y$ use the order
+of arguments $(a,b)=(q,p)$, so its values are $a_Y,b_Y$.
+An entry specifies exactly the factors retained.
+\[
+\begin{array}{c|cc}
+ &p&q\\ \hline
+ X &h&0\\
+ U &0&k\\
+ Y & b_Y&a_Y\\
+ U,Y &0& k\land a_Y(y)\land
+                      \displaystyle\bigwedge_{i:\,y\le s_i}w_i\\
+ X,Y &h\land b_Y(y)\land
+                      \displaystyle\bigwedge_{i:\,y\le t_i}v_i&0\\
+ X,U\ \text{or}\ X,U,Y &0&0
+\end{array}                                                       \tag{13}
+\]
+The table is persistent since advancing $y$ only drops
+conjuncts, and both pure values needed after a deletion
+are respected.
+
+For precision, (13) gives \emph{one substitution} $\sigma$.
+For each retained set of factors $R$ take the guard for having
+no other factors. Conjoin the brackets from the respective
+pure guards to all requirements on $X,U$, as applicable.
+An upward test on $Y$ is given by the disjunction of guards
+for containment of the vertex set in a team mapping into that
+upset, allowing the other groups in each guard. This reads
+the test on a present vertex part and is true on absence for
+a nonempty test. For the mixed entries take one such term
+for each allowed $y$, testing $\up y$ and requiring all the
+conjuncts listed at $y$. Omit false entries and take the join
+of the resulting terms for each letter. These formulas give
+the displayed values on exact retained sets. A term from a
+larger retained set cannot add an unintended truth on a smaller
+one, by persistence of (13). We may replace an empty upward
+test by the guard for absence of its factor.
+This construction works with any Boolean partition on the raw
+alphabet, even when the bits occur in the raw inputs.
+
+\begin{lemma}\label{uniform}
+The substitution given by (12)--(13) satisfies $\sigma Q_A\in H$.
+At any root projecting to $(x,u,b_0)$ with $h(x)$ and $k(u)$
+both false, it omits $\sigma Z_*$.
+\end{lemma}
+\begin{proof}
+The terminal test $I$ retains precisely $X$ alone, and $C$
+allows just $U,Y$, since $k$ is dense and both letters
+are true at the top of $Y$. In the $U,Y$ product, $I_p$
+and $C_p$ distinguish $U$ and $Y$. The calculation in (7)
+reads $w_i$ at $(u,b_0)$ for the inner formulas $R_i(q,p)$,
+because $k\to w_i=w_i$. Consequently the relative reading
+of $L$ implies $Z_0$ everywhere on this product. On the order
+omitting $E_0$ this follows from $L(w_1,w_2)\le k$ and off
+that order $Z_0$ holds. Therefore $D$ has precisely the value
+of $Z_0$ on $U,Y$. It fails exactly at
+\[
+                    (u,b_0)\quad\text{with } k(u)\text{ false}.
+                                                               \tag{14}
+\]
+
+Hence the points omitting $E$ are exactly the triples
+$(x,u,b_0)$ described by (14), with $x$ unrestricted.
+At each such point $[G]$ removes $U$ and keeps $X,Y$.
+The second application of (7), now with the private points
+$t_i$ and swapped test arguments, reads $h\to v_i=v_i$.
+The projection of the order omitting $E$ onto the $X$-cone
+is bounded since $x$ may advance with $u,b_0$ unchanged.
+Thus $A_E(\mathbf W)$ on this order reads $A(\mathbf v)$,
+which implies $h$ and hence $Z_*$. Off that order $Z_*$
+already holds. This proves the theoremhood assertion, including
+at points with some groups absent. By (9) and (14) failure of
+$h$ gives the stated omission.
+\end{proof}
+
+\section{The cost of the input model}
+
+We recall two elementary preservation facts used to bound
+capacity. A point that is not bad can be matched on any finite
+list of formula observations by a valued finite simplex root.
+Otherwise the implication from the conjunction of listed truths
+to the disjunction of listed omissions is a Medvedev theorem
+failing there.
+
+\begin{lemma}\label{preserve}
+The following operations on the raw model have the stated effects.
+\begin{enumerate}
+\item Prefix the cone of a point by one new least point,
+using compatible atomic values there. One may introduce an
+extra letter true exactly on the old cone, and extra constants.
+The capacity of the new root is at most the original capacity.
+\item Take the product with deletion of finitely many pointed
+cones, with all raw letters false on tuples retaining two or
+more entries. The root capacity is at most the sum of the
+individual capacities.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the first assertion identify terminal assignments by their
+old bits, since all added bits are constant at terminals.
+A restriction losing some terminals is an old restriction
+because the new point cannot satisfy its guard. For the
+whole terminal set it is enough to show that a good point
+stays good. To match a finite list at the new root, match all
+subformulas at the old root by a simplex. Add the new point
+below the simplex. Induction on the list gives the required
+agreement at that point, since an implication tests its local
+condition and the implication at the old root. A simplex
+covers this prefixed simplex. Duplicate one vertex, sending
+the whole enlarged team to the new point and using projection
+on all proper teams. In particular the old whole team still
+has a proper preimage.
+
+For the second assertion each restriction is the product
+of the available restrictions. A product of good points
+is good. Any finite list on the product uses only finitely
+many formula observations in each factor by the rectangle
+calculation in Section 3. Equivalently, match the full types
+through the given implication depth and use independent
+lifting of types one depth lower. Products of simplices
+are simplices on disjoint unions. Assign each disjoint bad
+restriction to a retained bad factor, giving the sum bound
+\cite[Lemma 3]{packing}.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{cost}]
+Take $x\nf A$ with capacity $\cp(A)<\infty$. Prefix its
+cone by one new point, with $s$ true exactly on the old cone
+and all $r_i$ false at the new point. There $h$ in (12)
+fails. Indeed $s\to r_i$ reads the old value on the cone
+and the old root value at the new point. Collapsing the new
+point onto the old root is bounded for these readings.
+Thus $A(\mathbf v)$ still fails.
+
+Use the same construction for the witness of (1), with
+$l$ as the new letter. It has capacity at most one before
+prefixing. Its terminal assignments are $10,11$, and a
+single terminal assignment cannot support a bad restriction
+by the disjoint assignment lemma \cite[Lemma 2]{assign}.
+One may take its theory in the two letters before prefixing.
+Thus $k$ fails at the new root at a cost of at most one.
+
+Take the product of the two prefixed cones with the entire
+covering simplex of $Y_N$. Give pure parts the corresponding
+raw valuations, using constants for the other inputs.
+Set the tag bits constantly on each of the first two parts
+and label vertices by their own classes on the third. Give all
+raw letters value false on mixed tuples.
+The prefix and product lemmas recalled in \cite[Section 4]{binary}
+give a valued $H$-model with a root theory on the finite raw
+alphabet. Its capacity is at most $\cp(A)+1$ by
+Lemma~\ref{preserve}. By Lemma~\ref{uniform} it witnesses
+$\sigma Q_A\in H$ and $\sigma Z_*\notin M_t$ for every
+$t>\cp(A)+1$. The projection in that lemma can equally be
+used directly on this product, since each bracket has the
+indicated least restriction. This proves (4) and (5), including
+the infinite case by (11).
+
+Now retain just the theory of the product root under the
+two \emph{output} letters as valued by (13). Its capacity
+is at most one. Indeed on two letters a bad restriction
+requires a pair of assignments sharing a true letter
+\cite[Lemma 2]{assign}, and no two disjoint such pairs exist.
+The implication fails there and belongs to $\ML$, so its
+minimum is exactly one. When $A\in\ML$, $h$ is dense, and
+the three pure parts of (13) give exactly $10,01,11$.
+\end{proof}
+
+\section{The same thresholds in two sequences of logics}
+
+Let $J_1=\ML$ and let $J_{t+1}$ be generated over $H$
+by Medvedev theorems with ordinary inputs taken from $J_t$
+and arbitrary regular parameters \cite{descent}. Both $J_t$
+and $M_t$ decrease to $H$. We give a comparison needed for
+the second sequence.
+
+\begin{lemma}\label{incl}
+For all $t\ge1$ one has $M_t\subseteq J_t$.
+\end{lemma}
+\begin{proof}
+Use induction from equality at $t=1$. For a generator of
+$M_t$ with $t\ge2$ we may enlarge its regions to a partition,
+since larger regions strengthen the brackets. Write $c$ for
+the last colour and $W$ for the other $t-1$ colours. Use
+$g_D$ for containment in a set of colours, and abbreviate
+its bracket by $[D]$. The target is $T=\bigvee_j[j]B_j$.
+By induction the following inputs belong to $J_{t-1}$:
+\[
+ r=\bigvee_{j\ne c}[j]B_j,\qquad
+ b_i=\bigvee_{j\ne i}[j]B_j\quad(i\in W),\qquad
+ z_k=[W]r\lor[c]u_k ,
+\]
+where $\mathbf u$ lists the letters of $B_c$.
+
+Use the following formula with $r,b_i,z_k$ first regarded
+as placeholders. Fix $i_0\in W$ and put
+\[
+ \begin{aligned}
+ e&=g_W\lor g_{\{c\}}\lor[W]r,&
+ d_i&=[(W\setminus\{i\})\cup\{c\}]b_i,\\
+ F&=e\lor d_{i_0},&
+ \Lambda&=\bigwedge_{i\in W}(F\leftrightarrow(e\lor d_i)).
+ \end{aligned}
+\]
+Then
+\[
+       \big(\Lambda\land((B_c)_e(\mathbf z)\to F)\big)\to F
+                                                           \in\ML .
+                                                               \tag{15}
+\]
+Indeed, at a putative failure minimize the $W$-part still
+omitting $r$, keeping the $c$-part fixed. Shrink to this
+minimum one colour $i$ at a time. At each step $e$ stays
+false and $d_i$ is unchanged. Thus $\Lambda$ keeps $F$
+false throughout. At the end the order omitting $e$ is a
+simplex on the $c$-part, where $B_c$ holds. This proves
+(15), as in \cite[Lemma 2]{graph}.
+
+With the displayed inputs the instance belongs to $J_t$.
+In $H$, distribution by $\KP$ and intersection of successive
+restrictions give $[W]r=r$ and $d_i=b_i$. Hence
+$e\lor d_i=T$ for each $i$, since absence of $c$ or of $W$
+already forces $T$. Where $e$ fails, the $z_k$ read the
+$u_k$ on the $c$-restriction. Projection of this induced order
+onto the $c$-cone is bounded. Any advance of that restriction
+can be pasted with the unchanged $W$-part by strong union.
+Thus $(B_c)_e(\mathbf z)$ implies $T$ there, and $T$ holds
+elsewhere. The antecedent of (15) holds in $H$, giving $T$
+in $J_t$.
+\end{proof}
+
+Use nested partitions into $m$ colours, starting with a single
+colour and splitting the last colour into two by a fresh bit
+at each step. Use the same two additional letters $u,w$
+throughout and let
+\[
+          A_m=\bigvee_{j=1}^m[j]L(u,w),\qquad Q_m=Q_{A_m}.
+                                                               \tag{16}
+\]
+The sequence of input letters $r_i$ is fixed once and for all.
+Refinement gives $A_m\to A_{m+1}$ intuitionistically, hence
+$Q_{m+1}\to Q_m$ intuitionistically by relative translation.
+
+\begin{theorem}\label{threshold}
+For $m,t\ge1$ the same binary rule $Q_m/Z_*$ is admissible
+in $M_t$ and in $J_t$ exactly when $t\le m+1$. Its implication
+is derivable in each sequence at $t=1$ only.
+\end{theorem}
+\begin{proof}
+By (2), $\cp(A_m)\ge m$. For either sequence a witness to
+inadmissibility with $t\le m+1$ would have a prime theory of
+capacity less than $t$, by Lemma~\ref{incl}. The argument
+of (11) in the corresponding free model excludes this.
+The implication is a Medvedev theorem. It fails in $H$ by
+Theorem~\ref{cost}, since $A_m\notin H$ by disjunction and
+specialization of markers. Both sequences agree with $H$
+on two letters for $t\ge2$ \cite{packing,graph}.
+
+For the converse we give the support of one raw example.
+On a finite alphabet identify each assignment with its set
+of true letters. Join distinct assignments if their sets
+intersect. Recall the upper bound of \cite[Theorem 1]{graph}.
+If a set of assignments has a vertex cover of size $k$ in
+this graph, every free $H$-point with those assignments forces
+$J_{k+1}$ on the alphabet.
+
+For $m\ge2$ the first row of (12) can be modified by taking
+$h=A_m(\mathbf r)$ and $v_i=r_i$. The actual readings
+$R'_i$ after restriction now give $h\to r_i$. We have
+\[
+               A_m(h\to\mathbf r)\ \longleftrightarrow\ h
+                                                               \tag{17}
+\]
+in $H$. The guards do not change, since $h$ is classically
+valid. At any point forcing a single colour guard another
+colour is absent, so $h$ holds and the inputs agree with
+their original values. This proves (17) by the brackets
+and proves Lemma~\ref{uniform} with this modification.
+
+Use $m$ pairwise disjoint pairs of assignments for the $X$-part.
+In each pair take one fresh common positive letter and another
+fresh distinguishing letter. No letter occurs in two different
+pairs. Interpret the partition bits of (16) by Boolean tests
+assigning the $j$th pair its $j$th colour. Interpret $u,w$
+by the common and distinguishing letters on that pair, using
+the join of the values guarded by the respective pure pair
+tests. This further substitution preserves the proof of
+Lemma~\ref{uniform} and (17). On the least restriction to
+each pair, $L$ fails. Indeed the witness of (1) can be labelled
+by exactly those two masks, so the least theory under the
+pair guard also omits $L$ on the two readings.
+Consequently $h$ fails on the least restriction to the
+whole $X$-part. For $m=1$ keep (12) and the prefix construction
+of Section 5 on one pair, adding the private common bit $s$
+on that pair only.
+
+For $U$ use a further pair of fresh masks as in the prefixed
+witness of (1), with $l$ a private common bit. Use disjoint
+singleton masks for the vertices covering $Y$, again on fresh
+letters. The partition in (13) can be given by Boolean tests
+of these masks, with arbitrary classification outside them.
+No tag letters joining two of the chosen groups are needed.
+At the least point under the guard for all chosen masks, both
+$h$ and $k$ fail on their respective restrictions, all vertex
+classes are present and the $Y$-entry is $b_0$. Thus
+$\sigma Z_*$ fails there while $\sigma Q_m\in H$.
+The graph is exactly $m+1$ disjoint edges and isolated vertices.
+It has a vertex cover of size $m+1$, so the point forces
+$J_{m+2}$, hence also $M_{m+2}$ by Lemma~\ref{incl}.
+This one substitution works at all later stages.
+\end{proof}
+
+\paragraph{The intersection.}
+Each finite part of $\{Q_m:m\ge1\}/Z_*$ is inadmissible in
+$H$. The entire countable rule is admissible there, since
+the two images of one substitution use a finite alphabet
+of bounded capacity, contradicting (11) for large $m$.
+There is nevertheless a prime theory on $p,q$ containing
+every $Q_m$ and omitting $Z_*$, by compactness and the
+decreasing premises. It may be chosen with terminal assignments
+exactly $10,01,11$ by Theorem~\ref{cost}.
+Structural completeness in the hypothesis concerns finite
+rules. Thus no contradiction at the intersection follows
+from these thresholds.
+
+\begin{thebibliography}{9}
+\raggedright\small
+\setlength{\itemsep}{1pt}
+\bibitem{binary}\emph{Detecting proper extensions by admissible
+rules with a fixed two-letter conclusion},
+\texttt{ml-binary-extension.tex}.
+\bibitem{side}\emph{One constant pure side and the four conditions
+in the Medvedev uniqueness problem}, \texttt{ml-one-side.tex}.
+\bibitem{assign}\emph{Two edges and two disjoint edges in the
+Medvedev uniqueness problem}, \texttt{ml-assignment.tex}.
+\bibitem{packing}\emph{Structural incompleteness at every finite
+stage of a descending sequence of logics},
+\texttt{ml-packing-stages.tex}.
+\bibitem{descent}\emph{Decreasing intermediate logics with the
+same extensions having the disjunction property},
+\texttt{ml-descent.tex}.
+\bibitem{graph}\emph{Terminal assignments and vertex covers
+in the Medvedev uniqueness problem}, \texttt{ml-graph-rank.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,934 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\eps}{\varnothing}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\C}{\mathcal C}
+\newcommand{\card}{\mu}
+\title{A regular middle section and the cost of retaining both colours}
+\author{Research note on Medvedev uniqueness}
+\date{20 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study a two-letter translation whose mixed part reads an
+arbitrary formula on a single pure cone. Requiring a cofinal
+truth on the mixed part raises the exact cost of the translation
+from two extra vertices to three. Both translations preserve
+and reflect theoremhood in each structurally complete intermediate
+logic with disjunction. For the stronger test, any separation
+from Medvedev logic admits a product presentation in which
+the second factor is a three-element chain. The three sections
+on the first factor are the empty set, a regular upset and the
+complement of the root. This last description is conditional
+on separation. We also give an exact test for adding a disjunct
+to the first letter. With one auxiliary letter a related
+test covers arbitrary binary replacements, using two fixed
+orders and a unary intuitionistic formula. The exact finite cost
+uses a maximum because the two tests share vertices.
+\end{abstract}
+
+\section{A two-letter translation}
+
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. Write $\ML$ for validity on the simplices
+$M_S$ of nonempty subsets of a finite nonempty set $S$, ordered
+by reverse inclusion. We use $\mathsf{KP}\subseteq H\subseteq\ML$
+\cite{woj}. Put $\card(D)=\infty$ if $D\in\ML$, and otherwise
+let $\card(D)$ be the least number of vertices in a simplex
+refuting $D$. We allow $\infty+n=\infty$.
+
+For a binary formula $L$ use the following source:
+\[
+ C=\neg\neg v,\qquad
+ A(u,v)=(\neg\neg u\land(C\to u))\to L(u,C).
+\tag{1}
+\]
+We assume that the three specializations
+\[
+ L(\top,\neg\neg v),\qquad
+                 \neg\neg u\to L(u,\bot),\qquad L(\top,\top)
+\tag{2}
+\]
+belong to $\ML$. The last is redundant and is listed to display
+the positive constant case. These assumptions are automatic if
+$A\in\ML$. They exclude no possible separation in (1). By the
+one-sided reduction \cite[Theorem 1]{side}, agreement on all
+sources (1) in $\ML$ is equivalent to $H=\ML$.
+
+In a new alphabet $b,q$ write
+\[
+ \begin{gathered}
+ I=\neg q,\quad J=\neg\neg q,\quad e=I\lor J,\qquad h=I\to b,\\
+ E= I\lor h,\qquad F=h\lor(J\to b),\\
+ D_2=\neg\neg b\land(q\to b),\qquad
+ D_3=D_2\land((b\to e)\to e).
+ \end{gathered}
+\]
+A point omitting $e$ is mixed. At a mixed point the last
+conjunct of $D_3$ requires access to a mixed truth of $b$,
+and it imposes this on all mixed successors as well.
+For $A_E(S,T)$ replace $\bot,u,v$ by
+$E,E\lor S,E\lor T$ respectively, preserving the binary
+connectives. This is true where $E$ holds and otherwise
+evaluates the source on the induced order omitting $E$.
+Consider the variant of \cite[Section 3]{two}
+\[
+        B_j(b,q)=
+        \big(D_j\land(A_E(J\to q,h\to b)\to F)\big)\to F,
+                     \qquad j=2,3 .
+\tag{3}
+\]
+
+\begin{theorem}\label{main}
+For $j=2,3$ one has
+\[
+ \card(B_j)=\card(A)+j,\qquad
+ B_j\in H\quad\Longleftrightarrow\quad A\in H .
+\]
+If $A\in\ML\setminus H$, the failure of $B_3$ in $H$
+can be realized with the first argument $b$ interpreted
+by a formula of $\ML$. Only three sections of its mixed
+truth set are needed, as specified in Theorem~\ref{middle}.
+\end{theorem}
+
+\paragraph{A preliminary observation.}
+Each formula in (2) holds in $H$. The first uses one regular
+parameter. At any point of the prime-filter model its value
+is determined on the simplex of the terminal signs present,
+since restriction to the signs is bounded. For the second,
+on a cone forcing $\neg\neg u$ the letter $u$ is dense.
+Every point with $u$ true has constant values in this
+alphabet, and every point omitting $u$ sees both values.
+These two states are realized by a pair of vertices with
+$u$ true just on singletons, and a singleton suffices for
+the true state alone. This proves the observation. In
+particular, at any point forcing the antecedent of (1)
+and omitting its consequent, $u$ fails and both signs of
+$v$ occur. If $u$ held there it would hold throughout
+the cone. If $C$ held it would give $u$, and if $\neg v$
+held, $C$ would be constantly false.
+
+\section{The two finite costs}
+
+\begin{proof}[Lower bounds]
+Pass to a team forcing the premise of (3) and omitting $F$.
+Separate the vertices by the terminal values of $q$ into
+the positive part $X$ and the negative part $Y$. The two
+pure parts both omit $b$ since $F$ fails. Both are nonempty.
+Shrink $Y$ to an inclusion-minimal omission of $b$, leaving
+$X$ unchanged. The result still omits $F$, and its successors
+omitting $E$ are precisely
+\[
+                      (S,Y),\qquad \eps\ne S\subseteq X.
+\]
+Here a pair denotes the union of its entries. This order
+is $M_X$. At the root of this order the translated source
+must fail by the premise. Thus $|X|\ge\card(A)$.
+Density of $b$ implies $|Y|\ge2$.
+
+Suppose $j=3$ and $|Y|=2$. For each $y\in Y$ put
+\[
+              P_y=\{S\in M_X:(S,\{y\})\Vdash b\}.
+\]
+This upset is cofinal in $M_X$. Indeed, every mixed pair
+of vertices forces $b$ by $D_3$, since it has no smaller
+mixed team. On the order omitting $E$ the second input
+$h\to b$ is exactly $\bigcap_{y\in Y}P_y$. To check this,
+the pure positive successors impose $b$ on $S$, already
+implied by either displayed truth. On pure negative points
+$h$ implies $b$, and on mixed successors $h$ holds exactly
+when just one negative vertex remains. The intersection
+is cofinal. Its double negation is therefore true throughout
+$M_X$. The source cannot fail there, since any witness to
+failure would force its first input by $C\to u$ and would
+then satisfy $L(\top,\top)$. Thus $|Y|\ge3$.
+\end{proof}
+
+\begin{proof}[Upper bounds]
+Take a least simplex refuting $A$. We can assume that its
+root forces the antecedent and omits $L$. Otherwise pass
+to a witnessing subteam. Let $Z$ be this simplex, $z$ its
+root and $T=Z\setminus\{z\}$. The preliminary observation
+gives $u\le T$ and $C\le u$. We regard letters and formulas
+as their upsets when writing these inequalities.
+
+Adjoin $j$ negative vertices. This gives the product with
+deletion $Z\star M_Y$. A point of this product may retain
+one or both factors. A successor independently advances the
+retained coordinates or drops any of them, keeping at least
+one. Use the following table. Each column gives the pure
+negative value of $b$ and the corresponding mixed section
+on $Z$.
+\[
+\begin{array}{c|ccc}
+ \text{negative state}&0&1&2\\ \midrule
+ b\text{ on the negative side}&0&1&1\\
+ b\text{ on mixed points}&\eps&C&T
+\end{array}
+\tag{4}
+\]
+The whole negative team has state $0$. For $j=2$ give the
+two singletons states $1,2$ respectively. For $j=3$ give
+pairs state $1$ and singletons state $2$. On pure $Z$ put
+$b=T$ and $q=u$. Put $q$ false everywhere else. These
+values persist, since $C\le u\le T$. Density of $u$ gives
+exactly the designated terminal signs. The table satisfies
+$D_j$. For $j=3$ every mixed point can reach a pair of
+vertices where $b$ holds.
+
+Only the whole team omits $F$. The order omitting $E$
+retains the full negative team and a nonempty positive
+part, and hence is $Z$. There $J\to q$ reads $u$ and
+$h\to b$ reads $C$ by (4), including the pure checks in the
+lower bound. The relative double negation of the latter is
+$C$ itself. Thus the translated source fails at the whole
+team. This proves the premise of (3) everywhere, establishing
+both upper bounds.
+\end{proof}
+
+For example $L(u,C)=u\lor\neg C$ meets (2) and has
+$\card(A)=2$, as seen on a mixed pair with $u$ just at
+the vertices and $C$ true at one vertex. The costs of (3)
+are four and five. At $j=3$ a two-vertex negative part
+would make the induced regular parameter constant even
+though the whole model could have both signs of $q$.
+
+\section{The canonical products}
+
+We recall the product facts used below from
+\cite[Section 3]{labels}. In the canonical prime-filter model
+of the countably generated free $H$-algebra, a consistent
+regular guard has a least restriction above a given point.
+Indeed adjoining it yields a prime filter by
+$\mathsf{KP}$. The restriction has precisely the terminal
+assignments in the specified region. A formula $g\to D$
+therefore reads $D$ at the restriction, with truth in case
+of absence. In particular the least restrictions of the free
+root to opposite guards exist if both signs occur there.
+For complementary regular guards any two advances of the
+two restrictions lift independently, by strong union.
+This includes deleting a coordinate. Applied to a fresh
+tag and forgetting it on both sides, this gives a bounded
+surjection of a free model onto the product with deletion
+of two free models.
+
+The same argument on cones allows products with deletion
+of prescribed principal cones, including singletons.
+Formula valuations on the pure factors and false values on
+the mixed part are available by the tag guards. We can use
+the tags themselves, and implications from them to read each
+coordinate. All these valuations pull back to formulas on a
+canonical cone, so they validate $H$. For a formula on a
+two-factor product, the section at any fixed point of the
+second factor is definable on the first. Indeed the mixed
+truth set is a finite union of rectangles with clopen sides.
+For implication use the downward closure of the violating
+rectangles, treating witnesses on either pure part separately.
+The downward closure of a clopen set is clopen by the
+implication test on a canonical cone. A clopen upset on
+a principal cone is the restriction of a formula value,
+by compactness and order separation.
+
+\begin{proof}[Reflection from a failure of $B_j$]
+Assume $B_j\notin H$. By structural completeness there are
+substitution images of $b,q$ making its premise an $H$-theorem
+and leaving $F$ unproved. Use these images throughout.
+At the free root both disjuncts of $F$ fail. Take the cone
+$X$ of the least $J$-restriction there. Its root omits $b$.
+Choose a maximal omission of $b$ in the $I$-region and
+let $Y$ be its cone with root $y$. Such a maximal omission
+exists by compactness or unions of chains of prime filters.
+
+On $X\star Y$ use the canonical valuation of the raw letters
+on the pure parts, and false on pairs. The substituted
+premise still holds. The terminal signs are as specified.
+The root omits $F$, and the order omitting $E$ is precisely
+the mixed copy $X\times\{y\}$. The translated source fails
+there. Both input values are definable on $X$ by the section
+property above. This proves $A\notin H$.
+\end{proof}
+
+\begin{theorem}\label{middle}
+If $A\notin H$, there is a countervaluation to both tests
+in (3) with $D_3$ true. For all observations of $b,q$ it
+has a presentation on
+\[
+               Z\star\{0<1<2\}
+\]
+with (4), $b=T$ and $q=u$ on pure $Z$, and $q$ false off
+pure $Z$. Here $Z$ is a canonical cone with root $z$,
+$T=Z\setminus\{z\}$, and $C$ is nonempty, regular and
+not cofinal on $Z$. Moreover $C\le u\le T$ and $u$ is dense
+on $Z$. When $A\in\ML$, the value of $b$ is obtained from
+one formula in $\ML$ by interpreting its letters in an
+$H$-model.
+\end{theorem}
+\begin{proof}
+Set $T=A\lor u$ as a formula. Start at a witness to failure
+of (1) in the free model. It omits $T$ by (2). Maximize
+the omission of $T$ above it and call the result $z$.
+Since $A$ fails at $z$, there is a witness above $z$
+omitting $L$ under the premise. It also omits $T$, so must
+be $z$. On $Z=\up z$ the formula $T$ thus holds exactly
+off the root. Both signs for $C$ occur by the preliminary
+observation, and $u$ is dense.
+
+Take two copies of $Z$ tagged $P,N$ and a singleton $k$.
+Group $N,k$ as the negative factor. Use the old letters on
+the copies and the conditional tests $[P],[N]$ for the
+respective pure restrictions, true when absent. Use $m_k$
+for absence of the singleton and $g_P$ for the guard for
+the pure first copy alone. Interpret the two letters by
+\[
+\begin{split}
+ b^{\flat}&=[P]T\land([N]T\lor m_k)
+                      \land([N]T\lor[P]C),\\
+ q^{\flat}&=g_P\land[P]u .
+\end{split}
+\tag{5}
+\]
+These are formulas with regular tags. In particular
+$b^{\flat}\in\ML$ if $A\in\ML$, since $T$ then belongs to
+$\ML$ before adding the tags.
+
+The negative factor maps onto the three-element chain.
+Assign state $2$ if $[N]T$ holds, and otherwise state $1$
+if $k$ is absent, $0$ if present. This is bounded. At $0$
+one may drop $k$ to reach $1$, and at either lower state
+one may advance the $N$ coordinate strictly to reach $2$,
+since $u$ is dense and false at $z$. With the first
+coordinate unchanged this is still bounded on products
+with deletion. The values in (5) are the pullbacks of
+exactly (4) and the pure values specified in the statement.
+Consequently the verification of the finite upper bound
+applies verbatim with these three states. In particular the
+only failure of $F$ is the product root, at which the
+relative copy of $A$ fails. This proves both failures in
+$H$ and completes the proof of Theorem~\ref{main}.
+\end{proof}
+
+The chain describes the two observed values. No assertion
+about lifting arbitrary valuations to (5) is needed.
+
+\section{A general transfer test for the exceptional section}
+
+Here is a consequence for the situation of
+\cite[Corollary 6]{patterns}. We first work on one canonical
+cone with a finite list $d_1,\ldots,d_k$ of Medvedev
+theorems and a formula value $q$ satisfying $q\le d_i$
+there for every $i$. All are read as letters. Write
+$J=\neg\neg q$, $I=\neg q$ and use the two terminal signs
+as colours. Call the corresponding pure parts positive and
+negative. A finite realization means agreement at the root
+on any prescribed finite list of formulas, with arbitrary
+persistent letters on the simplex.
+
+\begin{proposition}\label{pure}
+There is a finite realization in any of the following cases.
+\begin{enumerate}
+\item $q$ is cofinal or empty.
+\item $q$ is regular on the cone.
+\item All $d_i$ hold everywhere on the negative part.
+\end{enumerate}
+One may include the guards and all the comparisons
+$q\to d_i$ among the observations.
+\end{proposition}
+\begin{proof}
+In the first case discard an identically false input.
+The remaining letters are simultaneously true cofinally.
+Filter by the subformulas and the letters. The records
+ordered by inclusion have a least point and a greatest
+point, that of an all-true extension. A true implication
+persists in all larger records and a missing implication
+has a recorded witness. A finite order with both endpoints
+is a bounded image of a simplex \cite[Corollary 3]{bands}.
+This gives the result.
+
+Assume both signs occur. At every mixed point we can reach
+a mixed point with all $d_i$ true. In fact for
+$d=\bigwedge_i d_i$ the formula
+$(d\to(I\lor J))\to(I\lor J)$ is right and belongs to
+$\ML$, so belongs to $H$ \cite[Lemma 6]{bands}.
+On the mixed order record the readings of each letter on
+the whole point, the positive restriction and the negative
+restriction. There are finitely many input bits. They have
+a simultaneous cofinal value. The mixed $q$ and the negative
+$q$ are always false. Once all $d_i$ are true, they also
+hold on both restrictions. We may then advance just the
+positive restriction to make $q$ true there, using its
+density on the positive cone and independent lifting.
+
+Translate a formula on each support to one on the mixed
+order with these bits, as in \cite[Theorem 1]{common}.
+An implication at support $S$ uses the conjunction of its
+translated implications over all nonempty subsets of $S$.
+Every witness is captured since one can lift an advance
+of a pure restriction to a mixed point. Filtering on the
+mixed order now gives a finite rooted order with greatest
+record, and hence a simplex cover as before.
+
+If $q$ is regular, the positive values are constant, all
+true. Use one positive vertex and give all vertices of the
+cover the negative colour. If all $d_i$ hold on the negative
+part, the negative values are constant instead. Use one
+negative vertex and give all vertices of the cover the
+positive colour. In either case, read the mixed bits on the
+teams retaining both colours and the appropriate pure bits
+on the other teams. This is persistent since the retained
+pure reading is at least the mixed one. On the single fixed
+vertex the values are the constants just identified. The
+translation proves agreement. In particular the terminal
+signs of $q$ are correct, since the positive bit for $q$
+has an all-true extension above every mixed record.
+\end{proof}
+
+\begin{proposition}\label{rect}
+Suppose the colour restrictions give a product with deletion
+$X\star Y$ as above, where both factors are rooted and $X$
+is the positive factor. Assume that on each pure part all the
+$d_i$ are true cofinally and $q$ is dense on $X$ and false
+off $X$. Suppose each $d_i$ has finitely many distinct mixed
+sections in either direction and all nonempty sections are
+cofinal in their respective factors. Then finite realization
+holds. In particular this applies if each mixed truth set
+is a cofinal rectangle.
+\end{proposition}
+\begin{proof}
+For each factor name the pure values, dropping constant false
+values, and all nonempty sections of all the $d_i$. They
+are simultaneously true cofinally, so each factor permits
+filtration with a greatest record. Translate observations to
+the mixed product by the three support readings as above.
+Every input on that product is determined by the two lists
+of factor values. For each subformula implication its
+possible witnesses depend only on which records of the
+previous lists are accessible in each factor independently.
+For a factor list $\Lambda$, accessibility of a record
+$S\subseteq\Lambda$ is the failure of
+\[
+          \left(\bigwedge_{D\in S}D\right)\to
+                           \bigvee_{D\in\Lambda\setminus S}D .
+\]
+Thus recursively adding these tests gives finite lists of
+factor formulas sufficient for the computation, as in
+\cite[Proposition 5]{patterns}. Filter the two lists, closed
+under subformulas, and cover the two resulting finite orders
+by simplices.
+
+Use the union of the two vertex sets. On each mixed team read
+the old value at representatives of its two factor records.
+The sections make this well defined and persistent. Increasing
+the first record preserves each true section against the old
+second representative, and increasing the second then preserves
+it against the new first representative. The pure comparisons
+hold by the old values, and the computation of the witness
+tests is preserved at each step. This gives finite realization.
+\end{proof}
+
+\begin{corollary}\label{comparison}
+For the binary test with $d_1=b$ and each pure part admitting
+a failure of $b$, at most two distinct mixed sections in one
+direction suffice for finite realization under the cofinality
+requirements of $D_3$ on a product with deletion. Allowing
+three in both directions already retains the whole uniqueness
+question, even if the only noncofinal nonempty section is
+regular and $b$ interprets a Medvedev theorem.
+\end{corollary}
+\begin{proof}
+In either direction one section is empty, by the failure
+on the opposite pure part. With at most two sections in one
+direction the truth set is a rectangle. The last clause
+of $D_3$ makes it cofinal in the mixed product. The other
+hypotheses of Proposition~\ref{rect} follow from the terminal
+signs and density. Conversely under $H\ne\ML$ choose (1)
+in $\ML\setminus H$. Theorem~\ref{middle} gives the three
+sections $\eps,C,T$ in (4) and in the other direction
+$\eps,\{2\},\{1,2\}$. They all occur. Indeed $C$ is
+nonempty, $z$ lies outside $T$, and $T\setminus C$ contains
+a negative terminal for $v$. Among the nonempty sections
+only $C$ fails cofinality. Formula (3) for $j=3$ is a
+Medvedev theorem false at the resulting root.
+\end{proof}
+
+To apply Proposition~\ref{pure} to a fixed chain as in
+\cite[Corollary 6]{patterns}, use the first factor with
+$d_1=U,d_2=R_1,q=Q_1$. Its values are formula readings on
+a product of canonical cones, hence transfer to the theory of
+its root by the tagged product construction. In that example
+$U,R_1$ are Medvedev theorems and $Q_1\le R_1\le U$.
+Every formula on the ordinary product with the chain
+$0<1<2$ is evaluated by a triple of formulas on the first
+factor. For implication use at level $i$ the meet of the
+corresponding implications over $j\ge i$. Thus finite
+realization on the first factor suffices. The chain itself
+is covered by a three-vertex simplex by counting retained
+vertices, and the guard readings are restored as in
+\cite[Section 2]{patterns}. Proposition~\ref{pure} therefore
+requires a counterexample of that form to have a nonregular
+$Q_1$ and a negative point omitting at least one of $U,R_1$.
+
+
+\section{Adding a disjunct to the first letter}
+
+We continue to assume (2). Write $B_j^A$ to indicate the
+source in (3). The extra disjunct below can depend on $q$.
+It need not be a Medvedev theorem.
+
+\begin{theorem}\label{disj}
+For any $R(q,\mathbf x)$ not containing $b$ and $j=2,3$,
+\[
+ \begin{split}
+ B_j^A(b\lor R,q)\in H
+ \quad\Longleftrightarrow\quad&
+ A\in H\ \text{ or }\ (\neg q\to R)\in H\\
+ &\hspace{25mm}\text{or }\ (\neg\neg q\to R)\in H .
+ \end{split}
+\tag{6}
+\]
+In particular if $q$ is absent from $R$, the two alternatives
+involving $R$ reduce to $R\in H$.
+\end{theorem}
+
+\begin{proof}
+The first alternative suffices by Theorem~\ref{main}.
+Either of the others proves a disjunct of the new $F$.
+Suppose all three fail. Use a fresh $w$ and put
+$d=\neg\neg w\to w$. This is dense and agrees with $w$
+under $\neg\neg w$. In the free model consider
+\[
+ S=A(d,v)\lor d\lor R(d,\mathbf x)\lor R(\bot,\mathbf x)
+\]
+where $v$ too is fresh for $R$. Each disjunct is unproved.
+For the first, under the premise of (1) with $u=w$
+we have $d=w$. Thus a proof of $A(d,v)$ would give
+$A(w,v)$. For the last two use the same replacement under
+$\neg\neg w$ and replacement by $\bot$ under $\neg w$,
+respectively. The letter $w$ can be dense and false at
+the root of a two-vertex simplex, so $d$ is unproved as
+well. By disjunction choose a maximal omission $z$ of $S$.
+
+Use $Z=\up z$, $T=Z\setminus\{z\}$ and $C=\neg\neg v$.
+We have $d\le T$ and $C\le T$. Indeed if $C$ held at $z$,
+at any witness to failure of $A(d,v)$ we would have
+$d=C=\top$ throughout its cone, contrary to (2).
+Here we need no comparison between $C$ and $d$.
+Use two copies of $Z$ and the singleton $k$ exactly as in
+Theorem~\ref{middle}, with $S$ in place of its coatom
+formula and $d$ in place of $u$. The table is persistent
+because $C\le T$. The three negative states are available
+since $d$ is dense and false at $z$. The two readings
+on the order omitting $E$ are $d,C$. This suffices since
+$A(d,C)$ fails at $z$, even if the witness to this
+failure is strictly above $z$.
+
+Give the raw letters $\mathbf x$ their old values on the
+two pure copies of $Z$, and false elsewhere. On the first
+pure root $R$ fails by the third disjunct of $S$ and on
+the second pure root by the fourth. Every omission of
+$b$ has one of these roots as a successor. Indeed negative
+states $0,1$ retain the second root, while in state $2$
+a mixed omission requires the first root. The same assertion
+on pure points is immediate. Persistence gives $R\le b$
+throughout. Thus $b\lor R$ has exactly the original truth
+set, proving both failures.
+\end{proof}
+
+The theorem gives a conditional reduction using an idempotent
+substitution. If $A\in\ML\setminus H$ is fixed, $B_3^A$ is
+a fixed Medvedev theorem. Keeping $q$ fixed and adding an
+arbitrary independent $R$ to $b$ unifies it in $H$ exactly
+when $R\in H$. Two substitutions of this form commute when
+their extra letters are left unchanged.
+
+\section{A test for an arbitrary binary replacement}
+
+For a replacement which can also depend on $b$, we give
+a variant with one auxiliary letter $r$. We retain $D_3$
+for the original pair as well as for the new pair.
+The variant separates three tests on $P(b,q)$ from the
+membership question for $A$. Two of the tests have fixed
+size. The third allows branching.
+
+For three arguments $u,v,r$ put
+\[
+ a=(\neg r\to v),\qquad
+ \Theta(u,v,r)=(\neg\neg r\to A(r,v))\lor a\lor(a\to u).
+\]
+Define $B_3^\Theta(b,q,r)$ by (3), using in place of its
+translated source
+\[
+                \Theta_E(J\to q,h\to b,J\to r).
+\]
+The third input reads $r$ on the pure positive projection.
+As before the translation joins all three inputs with $E$
+and uses $E$ as bottom. For any binary formula $P$ set
+\[
+        G_{A,P}=D_3(b,q)\to B_3^\Theta(P(b,q),q,r).
+\tag{7}
+\]
+In particular in the inner test $h,E,F$ all use the new
+first input. In the following finite models the two bits in
+a label are $b,q$, in that order.
+\begin{enumerate}
+\item[(N)] On the chain $00<10$ the truth set of $P$ is
+that of $b$.
+\item[(M)] On the order with covers
+\[
+          s_0<s_1,\qquad s_1<t_+,\quad s_1<t_-,
+\]
+with labels $00,10,11,10$ at $s_0,s_1,t_+,t_-$ respectively,
+the truth set of $P$ is that of $b$.
+\item[(Q)] There is a finite order $R$ with a least element
+$o$ and at least two points, carrying an upset $b$. Put $q$
+false throughout $R$. Adjoin a new greatest point $*$ of
+label $11$. On $R\cup\{*\}$ the formula $P$ is true
+everywhere except at $o$.
+\end{enumerate}
+Membership in these three classes is decidable. The letter $r$
+does not enter their definitions.
+
+\begin{theorem}\label{binary}
+Assume (2). For every binary formula $P$,
+\[
+ G_{A,P}\notin H
+ \quad\Longleftrightarrow\quad
+ A\notin H\quad\text{and (N), (M), (Q) hold}.
+\tag{8}
+\]
+If $A\in\ML$ then $G_{A,P}\in\ML$ for every $P$. In (Q)
+one can use $|R|+1\le 2^{m+2}$, where $m$ is the number of
+distinct subformulas of $P$.
+\end{theorem}
+
+\begin{proof}[Necessity]
+Write $U=P(b,q)$ and use subscripts $U$ for the corresponding
+$h,E,F$. By currying (7) and using structural completeness,
+obtain a substitution proving both density and comparison
+premises $D_3(b,q),D_3(U,q)$ and
+\[
+     \Theta_{E_U}(J\to q,h_U\to U,J\to r)\to F_U
+\]
+while leaving $F_U$ unproved. As in the reflection proof of
+Section~3 take the product $X\star Y$ of the positive
+restriction and the cone of a maximal negative omission $y$
+of $U$. Give raw inputs their original readings on pure
+points and false on pairs, then evaluate the substitution.
+The premises remain true. On $X$ the value of $q$ is dense
+and on $Y$ it is identically false. Both pure roots omit $U$.
+The order omitting $E_U$ is $X\times\{y\}$, with inputs
+\[
+            u=q|_X,\quad v=(h_U\to U)|_{X\times\{y\}},
+               \quad r'=r|_X .
+\]
+Here and below letters denote substituted values. At every
+$x\in X$ omitting $U$, the pair $(x,y)$ omits $F_U$,
+so $\Theta(u,v,r')$ fails at $x$. The first disjunct gives
+a failure of $A$ on $X$ under definable inputs. Hence
+$A\notin H$. By (2), at a witness to failure of $A(r',v)$
+both terminal signs of $v$ occur. In particular there is a
+terminal $x_-$ of $X$ with $v$ false.
+
+On $Y$ the value $b$ is dense. When $b$ is true the two
+letters are constantly $10$ and $U$ is true by density.
+Since $U$ fails at $y$, so does $b$. The map reading
+$b$ sends this cone boundedly onto (N), proving (N).
+In particular $U=b$ on $Y$.
+
+On pure positive points above $x_-$ both $q$ and $b$ hold,
+as does $U$. Failure of $v$ supplies a successor of
+$(x_-,y)$ forcing $h_U$ but omitting $U$. It must be mixed,
+say $(x_-,y')$, with $U$ and therefore $b$ true at $y'$.
+All pure successors now have the two constant labels
+$11,10$. The mixed ones have $q$ false. Each can reach
+a mixed successor forcing $b$, by $D_3(b,q)$. On such a
+mixed truth of $b$, the labels give exactly the upper cone
+of $s_1$ in (M), by a bounded map sending mixed points to
+$s_1$. Here $U$ must hold by the mixed cofinality clause of
+$D_3(U,q)$, since all further mixed points have the same
+theory. Consequently $b$ is false at $(x_-,y')$.
+Sending mixed omissions to $s_0$ gives a bounded map to
+all of (M) and proves the test.
+
+Finally maximize an omission of $U$ on $X$ and call it $x$.
+Here $q$ is false. Since $a\lor(a\to u)$ fails at $x$, a
+strict successor still omits $q$, and now forces $U$.
+Filter $\up x$ by the subformulas of $P$ together with
+$b,q$, taking inclusion of truth records. The usual
+implication witness argument preserves all these formulas.
+The unique record omitting $P$ is the least one. Every
+record reaches the same greatest record $11$, by density of
+$q$ and the comparison $q\to b$. Every point with $q$ true
+already has this record. There is a second record omitting
+$q$ because of the strict successor just found. This proves
+(Q) and the stated bound.
+\end{proof}
+
+For the Medvedev assertion, a simplex countermodel to (7)
+would give a team satisfying the combined premise and
+omitting $F_U$. Minimize the negative side retaining both
+pure omissions as in Section~2. On the remaining positive
+simplex the first disjunct of $\Theta$ would fail, refuting
+$A$. This argument does not require structural completeness
+of the simplex semantics.
+
+\begin{proof}[Sufficiency]
+Take $Z,z,C$ as in Theorem~\ref{middle} with old first
+letter $u_0$. Thus $u_0$ is dense, $z$ is isolated, and
+$A(u_0,C)$ fails at $z$. Let $f:M_S\to R\cup\{*\}$ be
+a bounded surjection from a simplex, as in
+\cite[Corollary 3]{bands}. The positive factor will be
+\[
+                             X=Z\star M_S .
+\]
+Give $(z,m)$ the label of $f(m)$. Give every other point
+of $X$ the label $11$. This is a persistent valuation of
+$b,q$ because $z$ is least. It is clopen on each part since
+$z$ is isolated. The map just described, using $*$ for
+all the other points, is bounded by boundedness of $f$.
+It follows that $q$ is dense on $X$, $q\le b,U$ there,
+and the omissions of $U$ there are exactly
+\[
+                         (z,m),\qquad f(m)=o .
+\tag{9}
+\]
+Put $r=u_0$ on pure $Z$ and false elsewhere. The positive
+cone thus has $\neg\neg r$ just on $Z$ and $\neg r$ just
+on $M_S$.
+
+Use a three-vertex negative simplex $Y$ with the earlier
+states $0,1,2$ for its whole team, pairs and singletons.
+On $Y$ set $q=0$ and $b=1$ just at states $1,2$.
+Write $B$ for the pure truth set of $b$ on $X$. Define
+an upset $V\subseteq B$ on $X$ by
+\[
+ V|_Z=C,\qquad
+ V|_{M_S}=\{m:f(m)\ne o\},\qquad V=0
+                                     \text{ on the pairs of }X .
+\]
+Use the following table on $X\star Y$, making $q,r$ false
+off $X$.
+\[
+\begin{array}{c|ccc}
+ \text{negative state}&0&1&2\\ \midrule
+ b\text{ on }Y&0&1&1\\
+ b\text{ on mixed points}&\eps&V&B
+\end{array}
+\]
+All entries are persistent and clopen on their parts.
+By (N), $U=b$ on $Y$. At any mixed point whose positive
+projection forces $q$, the two pure sides have constant
+labels $11,10$ whenever the negative state is $1$ or $2$.
+A mixed omission of $b$ there reaches a mixed truth of $b$
+by advancing to state $2$. The same bounded maps to the
+cones in (M) give $U=b$ on these mixed points. In state
+$0$ both are false by the pure negative omission.
+Both instances of $D_3$ hold throughout. In particular,
+from any mixed point advance the positive projection to
+a truth of $q$ and the negative one to state $2$.
+
+The order omitting $E_U$ is a copy of $X$ with the whole
+negative simplex retained. On this copy $J\to q$ and $J\to r$
+read the pure positive $q$ and $r$, respectively.
+The reading $v$ of $h_U\to U$ agrees with $V$ on pure $Z$
+and pure $M_S$, by the mixed computation just made and the
+pure checks. No assertion about its value on pairs of $X$
+is needed. The points omitting $F_U$ in this copy are
+exactly (9). At each of them $\neg\neg r\to A(r,v)$
+fails by passing to $z$ on pure $Z$. Also $a$ is false,
+since it reads $V$ on the pure marker team $m$. By (Q)
+and boundedness there is a subteam $m'$ with
+$f(m')\in R\setminus\{o\}$. At $(z,m')$, $a$ is true
+but $q$ still fails. Thus all three disjuncts of $\Theta$
+fail at every point (9). The premise of the curried
+test holds and its conclusion fails at the root.
+The product construction of Section~3 now gives
+$G_{A,P}\notin H$.
+\end{proof}
+
+\begin{lemma}\label{unary}
+For $P(1,1)=1$ in the classical sense, (Q) reduces to a
+unary intuitionistic test. Form $P^-$ recursively. Replace
+each subformula with classical value zero at $11$ by
+$\bot$. In the remaining parts use $b$ for $b$, $\bot$
+for $q$, and preserve the binary connectives.
+Then (Q) is equivalent to either of the following two cases.
+\begin{enumerate}
+\item $P^-$ is classically true at both values of $b$ and
+is not intuitionistically valid.
+\item $P^-$ is classically true only at $b=1$ and fails at
+the root of the two-point chain on which $b$ holds just at
+the top.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+On the order in (Q) every subformula false at $*$ is false
+everywhere. For an implication true at $*$ that point creates
+no violation, so induction gives exactly $P^-$ on $R$.
+When $P^-$ is classically valid, any intuitionistic
+counterexample can be filtered to a finite one. Above a
+maximal omission we obtain the required $R$ with a strict
+successor, since no terminal omits $P^-$. Conversely (Q)
+gives an intuitionistic failure. If a classical value is
+forbidden, all maximal points in $R$ must take an allowed
+value. If only $0$ is allowed then $b$ is constantly false,
+which cannot give a failure. If only $1$ is allowed then
+$b$ is dense. Its two possible states are exactly the
+two-point chain in the statement when it fails at the
+root, and a constant truth cannot give a failure. If no
+value is allowed, (Q) is impossible.
+\end{proof}
+
+For example take
+\[
+ P=b\lor\left(J\land\big((b\to q)\lor((b\to q)\to q)\big)\right).
+\]
+Tests (N) and (M) hold. On the positive part the unary
+calculation gives $\neg b\lor\neg\neg b$ up to intuitionistic
+equivalence. A fork with $b$ true at just one of its two
+maximal points supplies $R$ in (Q). No chain works, since
+on any finite chain either $b$ is empty or $b$ is dense.
+Thus a check on chains alone would miss this replacement.
+
+\section{Sharing the positive vertices}
+
+Define $\nu(P)$ to be the smallest size of a simplex with
+$q$ dense, $q\le b$, $P$ true just off the root, and a
+proper nonempty subteam omitting $q$. Set $\nu(P)=\infty$
+if no such simplex exists. This number depends only on
+the replacement. Its finiteness is exactly (Q). Indeed,
+given such a simplex, keep the points omitting $q$ and
+collapse the remainder to one greatest point. This is a
+bounded map by density. In the other direction, a finite
+$R$ as in (Q) gives a simplex on $|R|+1$ vertices. Use
+one vertex for each nonroot of $R$ and two further vertices.
+Map a team to $*$ if it loses either further vertex or if
+the omitted nonroots contain an incomparable pair. Otherwise
+take the greatest omitted nonroot, using $o$ for an empty
+list. From below $*$ any strict increase within $R$ is
+obtained by removing the vertex for the desired point.
+Removing a further vertex gives $*$. Only the full team maps
+to $o$. This proves
+\[
+                      3\le\nu(P)\le 2^{m+2}
+\]
+when (Q) holds, by the filtration of Theorem~\ref{binary}
+applied to a witness to (Q).
+
+\begin{theorem}\label{sharing}
+If (N) and (M) hold, the exact size for (7) is
+\[
+         \card(G_{A,P})=3+\max\{\card(A)+1,\nu(P)\}.
+\tag{10}
+\]
+If either (N) or (M) fails, $G_{A,P}\in\ML$.
+\end{theorem}
+
+\begin{proof}
+In a simplex refutation pass to a witness to failure of
+the curried implication. Shrink both pure teams independently
+to minimal omissions of $U=P(b,q)$. Write $X,Y$ for the
+positive and negative vertex sets. Both pure parts still omit $U$, so $F_U$ fails
+at the resulting team. All the premises are inherited. On the copy
+of $M_X$ omitting $E_U$ the formula $\Theta$ fails at
+the root. As in the proof of Theorem~\ref{binary}, this
+gives (N) and (M). In the argument for (M), the mixed
+omission of $b$ above the positive singleton $x_-$ has
+a proper negative subteam of $Y$, since its negative
+part forces $U$. That subteam cannot be a singleton by
+the mixed clause of $D_3(b,q)$. Thus $|Y|\ge3$.
+
+On $M_X$ the first disjunct of $\Theta$ gives a refutation
+of $A$ on a team of vertices satisfying $r'$ at the
+singletons. Omission of $a$ requires at least one other
+vertex, where $r'$ is false. Thus $|X|\ge\card(A)+1$.
+The other two disjuncts give a proper positive subteam
+omitting $q$. By minimality of the pure omission of $U$
+this proves $|X|\ge\nu(P)$.
+
+Conversely assume both quantities inside the maximum are
+finite, and let $n$ be their maximum. A simplex for $\nu(P)$
+can be enlarged to $n$ vertices. On a team retaining all
+the added vertices and at least one old vertex, read the
+old team. Use label $11$ elsewhere. This preserves the
+desired properties. Indeed after collapsing the old
+$q$-truths to a greatest point, the map using that point
+for the extra cases is bounded. Only the new full team
+maps to the old root.
+
+Fix this positive simplex $M_X$. Choose a proper subteam
+$D$ omitting $q$, choose $k\in X\setminus D$ and put
+$Z=X\setminus\{k\}$. Use on $M_Z$ a refutation of $A$
+with dense first letter, duplicating a vertex and pulling
+back by projection as often as necessary. It exists by
+the upper bound argument in Section~2. Put $r$ equal to
+that first letter on $M_Z$ and false elsewhere. Write $C$
+for the regular second parameter of the refutation.
+
+Use three negative vertices exactly as in the sufficiency
+proof of Theorem~\ref{binary}. For the middle section $V$
+use only the singleton teams in $Z$ satisfying $C$. In
+particular $\{k\}$ is excluded. This is a subset of the
+positive $b$-truths since $q$ holds at every vertex. As
+before $D_3$ holds for both pairs, and the only omission
+of $F_U$ is the full team. On the copy of $M_X$ omitting
+$E_U$, the second input $v$ agrees with $V$ on singletons
+by (M). Consequently $\neg\neg v$ agrees with $C$ throughout
+$M_Z$. This is enough to refute $A(r,v)$ there, since
+the second argument of (1) is used only under double
+negation. The first disjunct of $\Theta$ therefore fails.
+The vertex $k$ makes $a$ false at the root. The team $D$
+lies in $Z$, so $a$ holds there while $q$ fails. This
+refutes the remaining disjunct and proves (10).
+\end{proof}
+
+For the fork example after Lemma~\ref{unary}, $\nu(P)=3$.
+Use a triangle with the vertices labelled $11$, two edges
+labelled $10,00$ respectively, the remaining edge $11$,
+and the full team $00$. The same number holds for $P=b$,
+using one edge $10$ and two edges $11$ instead. For the
+two-vertex source of Section~2, both replacements therefore
+give size six. The two replacements differ on the three-point
+chain $00<10<11$.
+
+\paragraph{Scope.}
+The regular middle section $C$ of (4) is distinct from the
+letter $q$ used to define the two factors. On the positive
+factor $q$ reads the arbitrary dense letter $u$.
+Proposition~\ref{pure} does not make that letter regular.
+Theorem~\ref{binary} classifies replacements for (7) under
+both instances of $D_3$. It keeps the source membership
+$A\in H$ as an independent condition. The unrestricted
+problem remains open.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{side} \emph{One constant pure side and the four conditions
+in the Medvedev uniqueness problem}, \texttt{ml-one-side.tex}.
+\bibitem{two} \emph{A single Medvedev theorem and two terminal colours},
+\texttt{ml-two-colour.tex}.
+\bibitem{common} \emph{A common terminal colour and finite simplex
+realization}, \texttt{ml-common-colour.tex}.
+\bibitem{labels} \emph{Restoring omitted labels on a finite simplex
+in the Medvedev uniqueness problem}, \texttt{ml-restoring-labels.tex}.
+\bibitem{bands} \emph{Size bounds for simultaneous lifts on finite
+simplices}, \texttt{ml-size-bands.tex}.
+\bibitem{patterns} \emph{Four and five truth patterns on three
+colours in the Medvedev uniqueness problem},
+\texttt{ml-four-patterns.tex}.
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman and
+its solution by T.~Prucnal}, Reports on Mathematical Logic 38
+(2004), 69--86.
+\end{thebibliography}
+\end{document}
+

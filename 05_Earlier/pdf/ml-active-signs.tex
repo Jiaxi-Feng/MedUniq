@@ -1,0 +1,273 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\sig}{\sigma}
+\newcommand{\nr}{\neg_R}
+\title{Four active states and a sharp five-vertex bound\\in the three-type test for Medvedev logic}
+\author{Research note}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the test allowing upper types 1, 2 and 4, require both
+edge signs at every active point. We prove agreement between
+Medvedev logic and every structurally complete intermediate logic
+with the disjunction property on this family. Five vertices are
+sufficient and necessary. The central fact is a law for the
+relative unary predicate expressing absence of upper type 4.
+If the predicate is false but can become true, it is already
+false at a successor where its relative double negation holds.
+The proof converts an omission with no upper type 4 into an
+ordinary edge on the pure side and uses triples to propagate
+its restrictions to every input assignment.
+\end{abstract}
+
+\section{The statement}
+
+Let $H$ be a structurally complete intermediate logic with
+the disjunction property. We use $\mathsf{KP}\subseteq H
+\subseteq\ML$ with $\ML$ the logic of the simplices $M_T$
+of nonempty subsets of finite nonempty $T$ under reverse
+inclusion. Keep the notation of \cite{types}:
+\[
+\begin{gathered}
+ C=\neg\neg q,\quad I=\neg q,\quad e=C\lor I,\quad
+ d=I\to p,\quad R=e\lor d,\quad \nr A=A\to R,\\
+ n=p\to e,\qquad l=n\to e,\qquad j=l\to(e\lor p),\\
+ W=(d\land j)\to(e\lor p\lor n),\quad
+ N=n\to R,\qquad G=l\to R,\\
+ D=\neg\neg p\land(C\to p)\land((d\land l)\to(e\lor p)),
+ \qquad P=D\land N\land G .
+\end{gathered}
+\]
+Mixed points omit $e$. Among these, upper points force $d$
+and active points omit $d$. A mixed edge has one vertex of
+each colour $C,I$ and its sign is given by $p$. With $D$ in
+force, an upper point has type 1, 2 or 4 according as it sees
+only positive edges, only negative edges or both signs. Indeed
+$j$ holds on all upper cones, and $p$ is equivalent to $l$ at
+upper points. The formula $W$ says that type 4 is inaccessible.
+On the active order $\nr$ is ordinary intuitionistic negation.
+The conditions $N,G$ say that every active point sees both signs.
+
+\begin{theorem}\label{main}
+For every formula $L$ one has $P\to L(p,C)\in H$ if and only
+if $P\to L(p,C)\in\ML$. These conditions are equivalent to
+validity on the simplices with at most five vertices.
+Five cannot be replaced by four.
+\end{theorem}
+
+The requirement of both signs here concerns the active points.
+Both signs are still permitted at upper points. Dropping both
+$N,G$ gives a family whose agreement question is equivalent to
+unrestricted equality by \cite[Theorem 1]{types}.
+
+\section{A relative unary law}
+
+\begin{lemma}\label{law}
+The following formula belongs to $H$:
+\[
+ \big(P\land(\nr\nr W\to(R\lor W))\big)
+                         \to (R\lor W\lor\nr W).
+\]
+\end{lemma}
+\begin{proof}
+If it fails, take by structural completeness a substitution making
+the antecedent a theorem and the consequent false at the least
+point of the free prime-filter model $X$. Suppress the substitution.
+The antecedent holds on every finite simplex with arbitrary values
+of the raw inputs. The root is active, sees an active point
+forcing $W$, and also sees an upper point of type 4.
+
+We use the model facts of \cite[Section 2]{types}. There are
+least restrictions to regular guards and arbitrary advances in
+two complementary restrictions lift independently. Every mixed
+point extends to a maximal mixed point, whose only strict
+successors are its two pure terminals. Thus it gives a valued
+edge under the raw inputs and $n,l$ read the two uniform signs.
+A compatible raw edge mask is any subset of the intersection
+of its endpoint assignments. All assignments here are taken
+in the finite alphabet used by the substitution.
+
+\subsection*{A pure edge omitting the proposition}
+
+Choose an active point forcing $W$. Extend its pure $I$-restriction
+to an $I$-point $x$ maximal omitting $p$. Keep any $C$-terminal
+$c$ of the active point. Lift $x,c$ as the least restrictions
+of a successor $w$. It remains active and forces $W$.
+
+For this particular $c$ there is a terminal assignment above
+$x$ whose edge to $c$ is forced positive under every compatible
+mask. There is another forced negative. Indeed otherwise one
+could choose the same sign at every assignment above $x$ and
+realize it on $(\up x)\star\{c\}$, with independent advance
+and deletion. Use the chosen mask when all remaining internal
+terminals agree on the assignment, intersected with the true
+internal inputs, and the empty mask otherwise. This gives a
+persistent clopen valuation, hence the substituted antecedent
+holds by the product lemma of \cite{types}. The root would be
+active with just one sign, contrary to $N,G$.
+
+Call the forced assignments $a,b$, respectively. No strict
+successor $x'$ of $x$ can see both assignments: it would force
+$p$, and lifting $x',c$ above $w$ gives an upper point seeing
+both signs. To see the signs, lift the two indicated terminals
+separately with $c$, and maximize the mixed extensions.
+This contradicts $W$ at $w$. Now restriction at $x$ to
+$\{a,b\}$ cannot be strict, so these are the only assignments
+above $x$. Each of their least restrictions must be maximal,
+since any strict advance can be combined with the other
+restriction to produce a strict successor still seeing both.
+It follows that $x$ has exactly two strict successors, both
+terminal. In particular a raw edge with two $I$-endpoints
+$a,b$ omitting $p$ is available on an ordinary simplex.
+
+\subsection*{Propagation from a single edge}
+
+Fix this raw $I$-edge. For every choice of a $C$-assignment
+and of the two raw masks against it, the resulting signs must
+be opposite. Indeed the triple is active and $N,G$ hold.
+No one endpoint can change sign as the $C$-assignment changes.
+Otherwise adjoin two such $C$-vertices to the fixed pair, keeping
+the indicated edge masks and all other new nonsingleton masks
+empty. The only active teams are the full team and its two
+restrictions to one $C$-vertex, since retaining both $I$-vertices
+is necessary. Each restriction forces $W$, whereas the full team
+sees an upper type 4 by keeping an endpoint with changing sign.
+Thus $\nr\nr W$ holds at the full team and $W$ fails, contrary
+to the antecedent. This reasoning applies to \emph{every} raw
+$I$-edge omitting $p$, with two distinct copies of a vertex
+allowed.
+
+Next choose any $I$-assignment $t$ and one compatible edge to
+$c$. If its sign is positive, every raw edge between $t$ and
+$b$ must omit $p$. Otherwise use three $I$-vertices $a,b,t$
+and the single $C$-vertex $c$ with the indicated masks, the
+fixed omission on $a,b$ and the proposed truth on $t,b$.
+All unspecified nonsingleton masks are empty. The $I$-pair
+$a,t$ must force $p$ as well, since its two positive signs
+preclude an active triple by $G$. Thus the only active teams
+are the full team and the one on $a,b,c$. The latter forces
+$W$, while the former sees an upper type 4. This again violates
+the antecedent. The argument for a negative sign at $t$ uses
+$a$ in place of $b$ and $N$ in place of $G$.
+
+Each assignment $t$ is therefore an endpoint of an omitted
+$I$-edge. The preceding argument gives it a uniform sign over
+all partners of colour $C$ and all masks. Moreover every raw
+$I$-edge between opposite signs must omit $p$. Indeed, in
+the argument with three $I$-vertices one may use any negative
+assignment in place of $b$, because its edge to $a$ has
+already been shown to omit $p$.
+
+\subsection*{Excluding the upper witness}
+
+The upper point of type 4 in $X$ now has a pure $I$-restriction
+forcing $p$ and seeing assignments of both signs. Let $g_+,g_-$
+be regular guards for the two sign classes of $I$-assignments.
+Then $(I\land p)\to(g_+\lor g_-)$ fails in $H$ with substitutions
+understood. A further substitution makes $I\land p$ a theorem
+with both regular guards unproved. Each unproved regular guard
+has a Boolean refutation. These two assignments feed the further
+substitution on an ordinary edge, giving a raw $I$-edge forcing
+$p$ between opposite signs. This contradicts the last paragraph.
+\end{proof}
+
+\section{The four states}
+
+At an active point classify its state by the first true entry in
+\[
+                        W,\quad\nr W,\quad\nr\nr W,\quad\top.
+\]
+The sets of accessible active states, including the current
+state, are respectively
+\[
+                    \{1\},\quad\{2\},\quad\{1,3\},\quad
+                    \{1,2,3,4\}.
+\]
+Here these numbers index active states only. For the last
+case the definitions give access to states 1 and 2, and
+Lemma~\ref{law} gives state 3 by failure of the implication
+in its antecedent. The law holds on each cone satisfying $P$.
+
+The remaining states are the pure $C$ truth, the two pure $I$
+states distinguished by $p$, and upper types 1, 2 and 4.
+Their successor lists are fixed: pure $I$ omissions reach a
+pure $I$ truth, each upper state reaches the two pure truths,
+and among upper states only type 4 has access to the other
+two types. An active point sees all three pure states by its
+omission of $d$ and density. It sees upper types 1 and 2 by
+$N,G$ and sees upper type 4 exactly when $W$ fails.
+These lists determine all formula truths in $p,C$ by induction.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For a failure in $H$ unify $P$ with $L$ false at the root of
+$X$. Each possible state there has a finite simplex realization.
+For pure $C$ and pure $I$ truths use one vertex, and for a pure
+$I$ omission use two $I$-vertices. For either uniform upper
+state use one mixed edge of the corresponding sign. For upper
+type 4 take one $C$-vertex, two $I$-vertices of opposite signs
+and no pure omissions.
+
+For the four active states use one $C$-vertex and the following
+$I$-vertices. Superscripts specify signs. On the pure $I$-side
+omit $p$ exactly at the indicated minimal teams and all their
+superteams.
+\[
+\begin{array}{c|l|l}
+ \text{state}&I\text{-vertices}&\text{minimal omissions}\\
+ \midrule
+ 1&a^+,b^- & ab\\
+ 2&a^+,b^-,c^+ & abc\\
+ 3&a^+,b^-,c^+ & ab\\
+ 4&a^+,b^-,c^+,d^- & ab,\ bcd
+\end{array}
+\]
+In all mixed constructions set $p$ true at the $C$-vertex and
+on mixed teams exactly when the pure $I$-part forces $p$
+and all signs are positive. Interpret $q$ at the $C$-vertex
+alone. Every minimal pure omission has both signs, so $P$
+holds in the mixed constructions with active points.
+In row 1 no upper point has both signs. In row 2 the full
+team is the sole active one and sees an upper point of both
+signs. In row 3 all active teams reach row 1, and the full
+team also sees an upper point of both signs. Row 4 reaches
+both states 1 and 2. This proves realization and the
+equivalence since $H\subseteq\ML$.
+
+To force state 4 require failure of
+\[
+                          R\lor\nr W\lor\nr\nr W .
+\]
+In a finite simplex a witness to state 1 contains a pure
+$I$-omission of size two. Indeed keep one $C$-vertex and a
+minimal pure omission. It must have both signs against this
+vertex. If its size exceeded two, an opposite pair would be
+a pure truth and yield an upper point of type 4. On the other
+hand a witness to state 2 contains no pure $I$-omission of
+size two: keeping such a pair and any one of its $C$-vertices
+would give state 1. Hence it needs a minimal omission of size
+at least three excluding at least one vertex of the first pair.
+This requires four $I$-vertices and at least one $C$-vertex.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{types} \emph{Which upper types suffice for the uniqueness
+problem for Medvedev logic?}, \texttt{ml-upper-types.tex}.
+\end{thebibliography}
+\end{document}

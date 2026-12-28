@@ -1,0 +1,500 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={Minimal supports and simultaneous witnesses},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}Minimal supports}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 27 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Req}{\mathcal J}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\Ter}{\operatorname{Ter}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\nil}{\mathord{\partial}}
+\newcommand{\rr}{\mathbin{\upharpoonright}}
+\newcommand{\st}{\mathbin{\ast}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\rightI}{\mathcal R_I}
+\newcommand{\finit}{\mathcal W}
+\newcommand{\extcl}{\mathcal E_I}
+\newcommand{\univI}{T_I}
+\newcommand{\fml}{\mathcal L}
+\newcommand{\al}{\Sigma}
+\newcommand{\mo}{m_i}
+\newcommand{\kw}{k}
+\newcommand{\oi}{\overline i}
+\newcommand{\RI}{\mathcal R_i}
+\newcommand{\vis}{\mathcal V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cw}{\operatorname{cw}}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\RG}{\mathcal R_G}
+\newcommand{\EG}{\mathcal E_G}
+\newcommand{\TG}{T_G}
+\newcommand{\mg}{m_G}
+\newcommand{\cls}{\mathcal C}
+\newcommand{\fs}{\mathcal S}
+\newcommand{\paral}{\mathrel{\Vert}}
+\newcommand{\ade}{\mathord{+}}
+\newcommand{\terset}{D}
+\newcommand{\full}{K}
+\newcommand{\tc}{\mu}
+\newcommand{\ineq}{\mathrel{\not\le}}
+\newcommand{\ep}{\mathcal E}
+\newcommand{\proj}{\rho}
+\newcommand{\rk}{\lambda}
+\newcommand{\rrf}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\amin}{a_*}
+\newcommand{\bmin}{b_*}
+\newcommand{\ma}{\mathcal M}
+\newcommand{\ca}{\mathcal A}
+\newcommand{\cb}{\mathcal B}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\Min}{\operatorname{Min}}
+\newcommand{\bx}{\mathsf X}
+\newcommand{\by}{\mathsf Y}
+\newcommand{\bp}{\mathsf P}
+\newcommand{\bq}{\mathsf Q}
+\newcommand{\bn}{\mathsf N}
+\newcommand{\bb}{\mathsf B}
+\newcommand{\nr}[1]{\neg_{#1}}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 27 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries Minimal supports and simultaneous witnesses\par}
+\vspace{5pt}
+{\large\color{slate}An overlap criterion for finite simplex realization\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+To transfer a finite family of implication witnesses, it suffices
+to move a single full point so as to meet tests on the minimal
+supports of omissions. Two vertices per colour then suffice.
+We give a sufficient condition for combining the individual
+tests. They may overlap in arbitrary finite sets of Boolean
+assignments, provided the valuations on each overlap can be
+made to agree as functions of support. No private assignment
+is required. A five-vertex example explains why even overlaps
+of size one require attention. The general uniqueness question
+remains open in this draft.
+
+\section{A finite family of tests}
+
+Let $H$ be an intermediate logic with disjunction and structural
+completeness for finite single-conclusion rules. We use the
+equivalent substitution property
+\[
+ A\to B\notin H\quad\Longrightarrow\quad
+ \sigma A\in H,\quad \sigma B\notin H
+ \quad\text{for some substitution }\sigma .
+\]
+Write $\ML$ for validity on all finite simplices $M_V$, the
+nonempty subsets of a finite nonempty set $V$, ordered towards
+smaller subsets. We use $H\subseteq\ML$.
+
+Take the prime theory space $X$ of the free $H$-algebra on a
+finite alphabet $P$. Its least point $o$ is the theory of $H$.
+Colour the maximal points, called terminals, by a finite set $D$,
+using all colours. Write $S(y)$ for the set of colours above
+$y$ and $y[U]$ for its least extension supported in $U$.
+It exists when $U\cap S(y)\ne\emp$, has support $U\cap S(y)$
+and successive restrictions intersect. Write $\nil$ otherwise.
+A full point has support $D$. The guard $g_U$ is the double
+negation of a Boolean description of $U$. At $y$ it tests
+$S(y)\subseteq U$.
+
+Use pairs of formulas $(P_i,Q_i)$, $1\le i\le k$, such that
+\begin{equation}\label{w}
+                 (P_i\to Q_i)\to Q_i\in H .
+\end{equation}
+Thus every omission of $Q_i$ has an extension forcing $P_i$
+and still omitting $Q_i$. Examples are $(B,B\to C)$ for
+arbitrary $B,C$. Define
+\[
+ \ma_i=\Min_{\subseteq}\{U\subseteq D:
+          U\ne\emp,\quad o[U]\not\holds Q_i\}.
+\]
+The tasks are the pairs $(i,U)$ with $U\in\ma_i$.
+A task always has a local witness of support exactly $U$.
+Apply \eqref{w} at $o[U]$. A smaller support would give
+a smaller omission by leastness of the restriction.
+
+\begin{theorem}\label{sync}
+Suppose there is a full $w\in X$ with
+\begin{equation}\label{one}
+          w[U]\holds P_i,\qquad w[U]\not\holds Q_i
+                         \quad ((i,U)\text{ a task}).
+\end{equation}
+There is a coloured simplex with two vertices per colour and
+an increasing map $h$ to $X$ with full label $o$, correct
+supports and
+\[
+              h(A\rr U)=h(A)[U]
+\]
+for every team $A$ and colour set $U$, using absence for the empty
+team. Whenever $h(A)$ omits $Q_i$, some nonempty subteam has
+label forcing $P_i$ and omitting $Q_i$. One can take a subteam
+using at most one vertex of each colour.
+\end{theorem}
+
+\begin{proof}
+We recall the standard product facts, with proofs below.
+There is an increasing commutative associative operation
+$\st$ on $X\cup\{\nil\}$ with identity $\nil$, below both
+entries in the extended order. Supports unite and restriction
+acts componentwise. In particular $o\st o=o$ and each $o[U]$
+is idempotent. Any idempotent absorbs its extensions.
+
+For $A$ let $L$ be the colours present and $R$ those with
+both copies present. Use
+\[
+                    h(A)=w[L]\st o[R].
+\]
+Both entries increase on passing to subteams. The claimed
+restriction equations and the root value follow immediately.
+If $h(A)$ omits $Q_i$, so does $o[L]$. Choose $U\in\ma_i$
+inside $L$. Keep one vertex per colour of $U$ and nothing
+else. The result reads $w[U]$, as required.
+\end{proof}
+
+In particular, suppose $F\in\ML\setminus H$. Use as pairs
+$(\sigma B,\sigma(B\to C))$ for all implication subformulas
+of $F$, with any substitution $\sigma$ such that $\sigma F$
+is still missing from $H$. There is no $w$ as in
+Theorem~\ref{sync}. Otherwise assign each original letter
+$p$ according to membership of $\sigma p$ in $h(A)$.
+Induction evaluates all subformulas by membership of their
+images. A present implication persists and obeys modus
+ponens, and each missing one has the indicated witness.
+This contradicts the validity of $F$ at the full team.
+
+\section{Amalgamating witnesses on overlapping supports}
+
+For the next result use the complete palette $D=2^P$ of
+Boolean assignments. For $E\subseteq D$ a support table on
+$E$ assigns a mask $m(V)\subseteq P$ to each nonempty
+$V\subseteq E$, increasing when $V$ shrinks, with
+$m(\{v\})=v$. The assertion that all extensions supported in
+$E$ have those atomic values is expressed by
+\[
+ \beta(E,m)=g_E\to
+     \bigwedge_{p\in P}
+       \left(p\leftrightarrow
+          \bigvee_{\substack{\emp\ne V\subseteq E\\p\in m(V)}}g_V\right).
+\]
+Here $\leftrightarrow$ denotes the two implications.
+Empty joins are false. Support tests are evaluated in
+the alphabet $P$.
+
+\begin{theorem}\label{glue}
+Take nonempty sets $U_a\subseteq D$ and finite local
+specifications, each consisting of formulas to be true and
+formulas to be false at a point of support $U_a$.
+For each nonempty overlap $E=U_a\cap U_b$ of distinct indices,
+choose a common support table for this pair.
+Suppose the specification at each $a$ has a witness $y_a$
+in $X$ which also satisfies the formulas $\beta(E,m)$ on all
+its overlaps. Then a full point $w$ exists with each
+$w[U_a]$ meeting its specification.
+
+The same conclusion holds with $w[U_a]=y_a$ for all $a$.
+The witnesses may have arbitrary behaviour outside the
+overlaps. The sets $U_a$ need not have private elements.
+\end{theorem}
+
+\begin{proof}
+Prove the first assertion. Include at each witness the
+required overlap formulas, the truth $g_{U_a}$, and the
+omissions of $g_{D\setminus\{v\}}$ for all $v\in U_a$.
+Combine all required truths by conjunction and all omissions
+by disjunction. The implication from the first to the
+second fails at $y_a$. By structural completeness there
+is a substitution on a fresh finite alphabet whose inverse
+image map
+\[
+                  f_a:X_a\longrightarrow X
+\]
+takes the least point $o_a$ of a whole free space to a point
+satisfying these finite conditions. The map is continuous
+and bounded, meaning that it maps each cone onto the cone of
+its image. Colour each terminal of $X_a$ by its image.
+Its palette is exactly $U_a$.
+
+Take the product with deletion $Y$ of the $X_a$, adding
+one singleton factor for every missing colour of $D$.
+A point has a nonempty list of present coordinates, which
+can advance independently or disappear. Use the resulting
+colouring of terminals. For each $a$, on the subspace
+supported in $U_a$ construct a bounded map $b_a$ to $X_a$
+as follows.
+
+Keep the $a$-coordinate if present. For each $v\in U_a$
+choose a terminal $t_{a,v}$ of $X_a$ of that colour.
+Replace each other present coordinate $z$ by
+\[
+                      \mathop{\st}_{v\in S(z)} t_{a,v}
+\]
+and multiply all the contributions in $X_a$. This preserves
+support. The replacement of a foreign coordinate is bounded:
+its support can shrink to any nonempty subset by restriction,
+and the displayed product of terminals has exactly the
+subproducts as extensions. The retained coordinate acts by
+identity. Boundedness of multiplication with deletion now
+gives boundedness of $b_a$, including passage to pure
+coordinates. The map is continuous. At the least position
+supported in $U_a$, the retained $a$-coordinate is $o_a$
+and absorbs all other factors. Thus the composition
+$f_a b_a$ there reads $f_a(o_a)$.
+
+Give $P$ on this subspace the valuation from $f_a b_a$.
+On an overlap the valuation is exactly the prescribed
+table on the actual support. Indeed the map is bounded,
+preserves support, and its range lies above $f_a(o_a)$.
+The two valuations therefore agree throughout the overlap.
+Take their union over the guarded subspaces, assigning the
+Boolean masks on the additional singleton factors and using
+empty masks elsewhere. These are clopen upsets since the
+guarded subspaces and the pure singletons are clopen upsets.
+All formula values on each subspace are unchanged.
+The terminal colours are precisely the resulting Boolean
+assignments.
+
+Let $w$ be the theory of the root under this valuation.
+The theory map is bounded and carries the least restriction
+to the least restriction. Consequently
+$w[U_a]=f_a(o_a)$, proving the first assertion.
+Apply that assertion to arbitrary finite sets of truths and
+omissions at the $y_a$. Fullness is clopen, as is every
+formula test at a restriction on the full part. Compactness
+gives the exact assertion.
+\end{proof}
+
+The use of the free least points before applying the
+substitutions matters. An arbitrary local witness need not
+absorb a terminal of its own support under multiplication.
+The argument differs from the overlapping-face construction
+in \cite{overlap}, which adds private labels and allows
+prescribed finite faces above local points.
+
+\begin{corollary}\label{apply}
+Group the tasks of Theorem~\ref{sync} into finitely many
+classes. For each class choose a region $U_a$ containing
+its task supports, and a point of that support meeting the
+tasks on the corresponding restrictions. If the overlap
+condition of Theorem~\ref{glue} holds, Theorem~\ref{sync}
+applies. In particular this works for pairwise disjoint
+task supports. It also works for pairwise intersections of
+size at most one when each local witness has a terminal as
+its restriction to each shared singleton.
+\end{corollary}
+
+\begin{proof}
+Require $g_U\to P_i$ true and $g_U\to Q_i$ false at the
+region point for a task $(i,U)$. Least restrictions give
+exactly these tests. Now use Theorem~\ref{glue} and compose
+restrictions. In the singleton case the only possible
+table is the terminal assignment itself.
+\end{proof}
+
+\section{A version using polarities}
+
+In a local specification count an occurrence as positive
+in a required truth and negative in a required omission,
+reversing signs upon entry into each implication antecedent.
+Ignore occurrences inside designated regular guards since
+their values are fixed by terminal assignments.
+An atom can occur with both signs. For a point $y_a$, a
+nonempty $V\subseteq U_a$ and $p\in P$ put
+\[
+ \begin{split}
+ L_{a,p}(V)&=1\quad\Longleftrightarrow\quad y_a[V]\holds p,\\
+ M_{a,p}(V)&=1\quad\Longleftrightarrow\quad
+     \text{some }z\ge y_a\text{ has }S(z)=V\text{ and }z\holds p .
+ \end{split}
+\]
+Otherwise the values are zero. These are the least and
+greatest possible values of $p$ at support $V$ in the cone.
+
+\begin{theorem}\label{polar}
+The finite-specification conclusion of Theorem~\ref{glue}
+holds under the following alternative assumption. For distinct
+$a,b$, whenever $p$ occurs positively at $a$ and negatively
+at $b$, require
+\begin{equation}\label{ineq}
+                 M_{a,p}(V)\le L_{b,p}(V)
+           \qquad(\emp\ne V\subseteq U_a\cap U_b).
+\end{equation}
+For a task $(B,B\to C)$ one may take the local specification
+to be truth of $B$ and omission of $C$.
+\end{theorem}
+
+\begin{proof}
+In the construction of Theorem~\ref{glue}, keep at each
+local free root the finite tests for the two values above.
+For $L$ use $g_V\to p$. For $M$ record omission or truth of
+\[
+       (g_V\land p)\to\bigvee_{v\in V} g_{D\setminus\{v\}} .
+\]
+The supports and original specification are kept as before.
+At a position common to regions $a,b$ each local value lies
+in its own interval $[L_{a,p}(V),M_{a,p}(V)]$ or
+$[L_{b,p}(V),M_{b,p}(V)]$. Thus a local positive use can
+never require a $1$ where a local negative use requires a $0$.
+
+For each atom take the union of its local truth sets in
+regions using that atom positively. Include also the terminals
+where its Boolean value is $1$. These sets are clopen upsets:
+the finitely many terminals of a finite-alphabet free space are
+isolated by their complete conjunctions of literals. The
+additional singleton factors cause no difficulty. At each
+region the new truth set contains the old one for every
+positive use and is contained in the old one for every
+negative use. When both signs occur in the same region
+its value there is unchanged. Guards keep their original
+values throughout each region. Induction on formulas preserves
+the required truths and omissions, giving the result.
+The alternative for an implication works because $B$
+together with failure of $C$ witnesses failure of $B\to C$
+at the very same point.
+\end{proof}
+
+In particular a failure of the transfer for a formula gives
+the following necessary condition after \emph{every}
+substitution still omitting that formula. Take the tasks
+for its substituted arrows, retaining whole substitution
+images when computing polarities. For every independent
+choice of local witnesses, two distinct tasks share a
+nonempty support $V$ and an atom used positively in the
+first and negatively in the second. On support $V$ the first
+has an extension forcing the atom while the second has
+an extension omitting it. This applies separately to
+groupings as in Corollary~\ref{apply}, provided each group
+admits its own local witness.
+
+\section{Why a common point can fail}
+
+Here is an example even for $H=\ML$. Use two letters $p,d$
+and three of the four Boolean assignments
+\[
+              r=\{p,d\},\qquad a=\{p\},\qquad b=\{d\}.
+\]
+Set $L=g_{\{r\}}\to p$ and $N=g_{\{r\}}\to d$. With
+$\bar a=D\setminus\{a\}$ and similarly for $b$, use
+\[
+ (L,\,L\to(N\lor g_{\bar a})),\qquad
+ (N,\,N\to(L\lor g_{\bar b})).
+\]
+The only minimal supports are respectively $\{r,a\}$ and
+$\{r,b\}$. Indeed the first failure needs both $r$ and $a$
+and occurs with two $r$-vertices and one $a$-vertex, forcing
+$p$ but omitting $d$ on the pure $r$-pair. Use the reversed
+construction for the second. No common $w$ as in
+\eqref{one} exists. At $w[\{r\}]$ the first task requires
+$p$ true and $d$ false, the second requires the reverse.
+
+Both arrows can nevertheless fail together on a simplex
+with five vertices. Use three $r$-vertices numbered $1,2,3$
+and one each of $a,b$. On the $r$-part let $p$ fail exactly
+on teams containing $\{2,3\}$ and $d$ fail exactly on teams
+containing $\{1,2\}$. Keep the prescribed singleton values
+and set both letters false on all other teams. The teams
+$\{1,2,a\}$ and $\{2,3,b\}$ give the two failures.
+Conversely, each witness needs a pure $r$-part containing
+at least two vertices. The two pure parts are incomparable
+because their atomic requirements are opposite. Hence at
+least three $r$-vertices are needed, along with $a,b$.
+This example concerns joint failure of the two arrows,
+without requiring the fourth assignment to occur.
+
+\section{Product facts used above}
+
+We recall why the constructions take place inside the
+semantics of $H$. The regular restriction and product
+lemmas are detailed in \cite[Sections 2--3]{cover}.
+Regular restrictions are least extensions because the
+filter generated by adjoining a consistent regular guard
+is prime by the Kreisel--Putnam principle. The strong
+union formula
+\[
+ (((\neg A\to B)\land(\neg B\to A))\to(R\lor S))
+                     \to((A\to R)\lor(B\to S))
+\]
+gives simultaneous independent advancement of the two
+restrictions to complementary colours. Both principles
+follow by structural completeness and disjunction, pasting
+substitutions under the guards $\neg t,\neg\neg t$ for
+a fresh $t$.
+
+Using these guards and separate alphabets for the factors,
+taking the two least restrictions and forgetting extra
+letters gives a continuous bounded surjection from a free
+space to the product with deletion of two whole free spaces.
+Restricting to a cone above a preimage of a specified pair
+gives the corresponding assertion for cones. This suffices
+by iteration for the products used here. Bounded pullback
+therefore validates $H$ for clopen upset valuations.
+Formula values are clopen by the Esakia property, using
+finite clopen rectangle decompositions in each product
+piece to compute downclosures.
+
+The theory map of a clopen valuation is continuous and
+bounded. A missing extension would be separated from the
+compact image of an upper cone by a finite pattern of truths
+and omissions. The implication excluding this pattern
+would hold at the image of the starting point, a contradiction.
+This also proves boundedness for inverse substitution maps.
+Such maps preserve least restrictions for the induced
+colourings by lifting the least restricted target.
+
+On two copies of a free space read each atom conjunctively
+across the retained coordinates. The theory map gives
+$\st$ with absence as identity. It lies below both entries
+and is continuous and bounded. Grouping three coordinates
+preserves the valuation by bounded pullback, giving
+associativity. Supports unite, and restriction acts
+componentwise since the least restriction on the product
+does so. This proves the stated properties.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{cover}\emph{Successor requests at the root and its covers},
+companion draft, \texttt{cover-transfer.pdf}.
+\bibitem{overlap}\emph{Prescribing overlapping faces in the free
+model of an intermediate logic}, supplied research note,
+\texttt{ml-overlap-lemma.tex}, December 2026.
+\end{thebibliography}
+\end{document}

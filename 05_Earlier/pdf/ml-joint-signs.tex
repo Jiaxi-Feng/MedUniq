@@ -1,0 +1,585 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hmargin=1.04in,vmargin=.915in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\sig}{\sigma}
+\newcommand{\nr}{\neg_R}
+\newcommand{\ns}{\neg_{R'}}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ca}{C_\alpha}
+\newcommand{\OO}{\mathcal O}
+\title{A five-vertex test with arbitrary premises\\and the strict spectra of a minimal obstruction}
+\author{Research note}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In a two-sign reduction of the Medvedev uniqueness question
+we show that two prescribed observations, each possible on
+four vertices, can always be made together on five vertices
+under arbitrary further hypotheses. The proof uses two forms
+of a four-vertex configuration. Failure to extend either form
+forces a partition of all rows that precludes the second
+observation. We apply the test to two fragments, one with
+a sharp six-vertex bound. In a minimal obstruction to equality
+at least three distinct records must occur strictly, and two
+strict points of the highest record must have different theories.
+\end{abstract}
+
+\section{Records}
+
+Fix a structurally complete intermediate logic $H$ with the
+disjunction property. We use $H\subseteq\ML$, validity on
+all finite simplices $M_V$ of nonempty subsets of $V$ in
+reverse inclusion order. A point is a team. Keep the
+notation of \cite{alignment}:
+\[
+\begin{gathered}
+ C=\neg\neg q,\quad I=\neg q,\quad e=C\lor I,\quad
+ d=I\to p,\quad R=e\lor d,\\
+ n=p\to e,\quad l=n\to e,\quad j=l\to(e\lor p),\\
+ W=(d\land j)\to(e\lor p\lor n),\quad
+ N=n\to R,\quad G=l\to R,\\
+ D=\neg\neg p\land(C\to p)\land((d\land l)\to(e\lor p)),\\
+ T=n\lor l,\quad n'=T\lor W,\quad l'=n'\to T,
+ \quad Q=(N\land l')\to R,\\
+ R'=T\lor N,\quad \ns A=A\to R',\quad
+ W'=N\to(T\lor W\lor l'),\\
+ A'_1=\ns n'\land W',\quad A'_2=\ns n'\land\ns W',\\
+ \Phi'=\big((A'_1\to R')\lor(A'_2\to R')\big)
+                 \to(R'\lor n'\lor\ns n'),\\
+ \HH=D\land G\land Q\land\Phi',\quad
+ N'=n'\to R',\quad G'=l'\to R',\quad
+ \ca=W'\to(R'\lor W\lor l').
+\end{gathered}
+\]
+We work on cones satisfying $\HH$. Vertices of colours $I,C$
+are rows and columns respectively. Each row-column edge
+has sign given by $p$. On mixed teams $n,l$ express only
+negative, only positive signs respectively. A mixed team is
+upper when $d$ holds, active otherwise. On upper teams $p$
+means that all signs are positive. An active team cannot
+have all signs positive by $G$. The formula $W$ excludes
+access to an upper team of both signs, called type 4.
+The formula $N$ excludes an all-negative active successor.
+Among active points forcing $N$ there are two labels
+$b_1,b_3$ according as $W$ holds or fails. Each $b_3$ sees
+a $b_1$ by $Q$.
+
+Write $\ZZ$ for the region omitting $R'$. A point of $\ZZ$
+sees both signs and an all-negative active successor.
+Write $L,P,\alpha,\beta$ for the following records in $\ZZ$.
+A minus in the middle column denotes failure at the point.
+\[
+\begin{array}{c|c|c}
+ &\text{tests}&\text{access to type 4, }b_1,b_3\\ \midrule
+ L&W&010\\
+ P&l'&100\\
+ \alpha&-W,\ -l',\ W'&110\\
+ \beta&-W'&111
+\end{array}
+\]
+Indeed, at a two-sign point $l'$ excludes every two-sign
+successor forcing $W$, and $W'$ excludes $b_3$. A two-sign
+point forcing $W$ always sees a $b_1$. On a simplex, no
+retained row can change sign, since a single row with the
+two columns would give type 4. Opposite rows with one column
+must have a pure pair omitting $p$, again to avoid type 4.
+This triple gives $b_1$. For the free model, if this assertion
+failed, structural completeness would make $D,G,Q,W$ and the
+exclusion of $b_1$ theorems, leaving $T$ unproved. Every raw
+row then has a fixed sign by the single-row argument with
+arbitrary masks. Both signs occur by maximal mixed extension.
+Their triple gives the same contradiction. These arguments
+also justify the access bits when $L$ is present.
+
+On $\ZZ$ the tests $N',G',\ca$ exclude access to $L,P,\alpha$
+respectively. Outside $\ZZ$ there are nine fixed labels by
+\cite[Section 6]{boundary}. They consist of the three pure
+labels, three upper labels, the all-negative active label and
+$b_1,b_3$. Each has a fixed list of accessible labels.
+Each point of $\ZZ$ sees the first seven except possibly
+upper type 4, and the table specifies all remaining access.
+Its letters $p,C$ are both false. Consequently agreement on
+all $p,C$ formulas follows from matching the record and all
+successor labels, recursively on the order in $\ZZ$.
+Throughout, successor lists include the point itself.
+
+\section{A joint test}
+
+\begin{theorem}\label{joint}
+For every formula $A$, with arbitrary other letters allowed,
+membership of
+\[
+                 (\HH\land A)\to(\ca\lor W')
+\tag{1}
+\]
+in $H$, membership in $\ML$, and validity on simplices
+of at most five vertices are equivalent. The bound is sharp.
+\end{theorem}
+
+Failure of the conclusion requires access to an $\alpha$ and
+a $b_3$. Their common predecessor is itself a $\beta$. We
+first work on a finite simplex with $\HH$. A point $b_3$
+needs at least four vertices, since a proper successor must
+be $b_1$ and an active point needs two rows and one column.
+Thus a $\beta$ needs at least five. A team seeing $L$ but
+failing $W$ needs at least six, since $\Phi'$ requires a
+strict point of $\ZZ$ with $A'_2$, necessarily a $\beta$.
+
+\begin{lemma}\label{cert}
+An $\alpha$ on a simplex has an $\alpha$ subteam of one of
+the following two forms. In the descriptions $a,b,g$ are
+rows and $c,d_0$ columns.
+\begin{enumerate}
+\item[(i)] At $c$ the rows $a,g$ are negative and $b$
+positive. The pure pairs $ab,ag$ omit $p$ and $bg$ forces it.
+\item[(ii)] The pair $ab$ omits $p$. At $c$ its signs are
+$-,+$ and at $d_0$ they are $-,-$.
+\end{enumerate}
+Suppose a substitution proves $\HH$ in $H$ and an $\alpha$
+occurs in the free model for this substitution. Then such a
+four-vertex configuration exists on a simplex of raw inputs
+for the same substitution.
+\end{lemma}
+\begin{proof}
+Pass to the cone of $\alpha$, where $W'$ holds. In the free
+case apply structural completeness to unify $\HH,W'$ while
+retaining failure of $R'\lor W\lor l'$ for the substituted
+formulas. We use the component lemma of \cite[Lemma 2]{components}.
+For a simplex its graph joins rows on which the actual pure
+pair forces $p$. In the free case join distinct raw assignments
+if some mask on the pair gives that truth. All rows with
+a positive sign lie in one component $J$. A row in $J$ negative
+against a column makes a pure truth with each row positive
+against that column. A row outside $J$ has no positive sign
+and makes a pure omission with every row in $J$.
+
+The complement of $J$ is nonempty, since a $b_1$ occurs.
+On a simplex its opposite pair gives this fact directly.
+In the free case use the raw triple for $b_1$ from
+\cite[Lemma 2]{four}, applying a further substitution if
+necessary to impose $N,W$. Reading the inputs back gives
+an omitted pair with opposite signs in the original graph.
+Coinciding assignments of the two rows would be impossible
+by $G$, using two copies of the positive mask.
+
+An upper point of both signs gives a negative edge with row
+in $J$ as well as a positive edge. On a simplex a row outside
+$J$ cannot contribute since its pair with the positive row
+omits $p$. In the free case the same exclusion follows from
+\cite[Lemma 3]{components} on the pure restriction forcing $p$.
+Take any $a$ outside $J$. If one row in $J$ has both signs
+across columns or masks, we obtain (ii), allowing two copies
+of a column. Otherwise take rows in $J$ with opposite fixed
+signs to get (i). In the free case read the further substitution
+on the constructed simplex as a valuation of the original raw
+inputs. Direct inspection gives $\alpha$ in both forms.
+\end{proof}
+
+\begin{lemma}\label{add}
+If a simplex satisfying $\HH$ contains both an $\alpha$
+and a $b_3$, it has a five-vertex subteam seeing both.
+\end{lemma}
+\begin{proof}
+Assume the contrary. Take a configuration from Lemma~\ref{cert},
+preferring (i) if one exists anywhere. No extension of either
+configuration by one vertex can see $b_3$. Such an extension
+cannot see $L$ either, since it already omits $W$.
+
+Fix the column $c$ and positive row $b$ of the configuration.
+Let $A_0$ consist of the rows negative at $c$ making a pure
+omission with $b$, and let $B_0$ be all other rows. We show
+\[
+\begin{array}{ll}
+\text{(a)}&\text{every member of }A_0
+              \text{ is negative at every column},\\
+\text{(b)}&\text{every pair across }A_0,B_0\text{ omits }p.
+\end{array}
+\tag{2}
+\]
+
+Suppose first we have (i). The row $a$ cannot be positive
+at a second column. Then $b$ would be negative there by $G$
+and the pair $ab$ with the two columns would have $N$, see
+$b_1$ and see type 4 by the change. This gives a $b_3$ in
+a one-vertex extension.
+
+If $t\in A_0$ and $tg$ forces $p$, then $tgbc$ gives $b_3$.
+Indeed $tb$ makes it active, $tg$ gives $N$ on accounting
+for the negative rows, and $gbc$ has type 4. Thus $tg$ omits
+$p$ and $t,g,b,c$ is again (i). The preceding argument proves
+(a) for every $t\in A_0$. If $s\in B_0$ and $as$ forces $p$,
+then $absc$ gives $b_3$. For a positive $s$, the only negative
+row is $a$, and $asc$ has type 4. For a negative $s$,
+the pair $as$ gives $N$, and $sbc$ has type 4 by the definition
+of $B_0$. In either case $ab$ makes the team active.
+Applying this argument with each $t$ in place of $a$ gives
+(b). When a proposed extra row is already present, the asserted
+pair value is part of (i).
+
+Now suppose only (ii) is available. Again $a$ is always
+negative, since a positive value would give the same $b_3$
+on the swapping columns together with $ab$. If $s\in B_0$
+is negative at $c$, then $bs$ forces $p$. A pure truth on
+$as$ would make $absc$ a $b_3$ as before, while an omission
+would give (i). Thus $B_0$ consists of the positive rows at
+$c$. For any of them other than $b$, truth on $as$ again
+gives $b_3$ on $absc$. For $t\in A_0$, a positive value at
+$d_0$ produces the swapping configuration on $tbcd_0$, a
+$b_3$ in a one-vertex extension. Thus $t,b,c,d_0$ is again
+(ii). Repeating the arguments for $t$ proves (2).
+
+Two rows of $B_0$ opposite at any column must make a pure
+truth. Otherwise these rows and $a$ at that column give
+$L$ by (2). If either sign differs at $c$, adding $c$ gives
+type 4 in a five-vertex team seeing $L$, impossible.
+If both signs persist at $c$, use the three rows at $c$
+instead. The negative row belongs to $B_0$ and makes a pure
+truth with $b$. Adding $b$ gives type 4, again impossible.
+Here $b$ cannot be the positive row of the omitted pair.
+
+Finally a $b_3$ must see $b_1$, so it contains an opposite
+omitted pair at a column. Hence it contains a row of $A_0$.
+Its $N$ requires every retained row of $B_0$ to be positive
+at all retained columns by (2). But then there is no upper
+two-sign successor, by (2) once more. This contradicts
+the occurrence of $b_3$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{joint}]
+If (1) fails in $H$, unify its premise by structural
+completeness with the conclusion unproved. In the free model
+we have $\alpha$ and $b_3$ above the root. Lemma~\ref{cert}
+provides the first on a raw simplex on four vertices.
+For the second impose the additional conditions of a selected
+point with $N$ by a further substitution retaining $b_3$.
+Use \cite[Lemma 2]{four} and read the substitution back.
+This gives $b_3$ on a raw simplex on four vertices as well.
+In both applications we retain the same initial substitution.
+
+Put the two raw simplices on disjoint faces of their union,
+with all raw inputs false across the faces. The entire premise
+still holds because its initial substituted instance belongs
+to $H\subseteq\ML$. Lemma~\ref{add} gives a five-vertex face
+refuting (1) on reading the substitution. The remaining
+implications follow from $H\subseteq\ML$.
+For sharpness use negative rows $a,g,h$, a positive row $b$
+and a column $c$. Make $ab,ag$ the minimal pure omissions of
+$p$ and give it on mixed teams just at $bc$. Give it at $c$
+as well. We have (i) at $agbc$ and $b_3$ at $ahbc$, and
+$\HH$ follows directly. A smaller team cannot be a $\beta$.
+\end{proof}
+
+A useful consequence on any cone of the free model is the
+following. Every $\beta$ seeing $\alpha$ sees a $\beta$
+seeing $\alpha$ with no access to a $\beta$ lacking $\alpha$.
+Indeed a violation would provide the extra premise in (1)
+excluding the latter kind of witness everywhere. These tests
+are formulas, since absence of any finite pattern of truths
+$U_i$ and omissions $V_j$ is expressed by
+$(\bigwedge_i U_i)\to(\bigvee_j V_j)$. The five-vertex
+witness from Theorem~\ref{joint} has no proper $\beta$
+at all. The same argument gives a $\beta$ seeing $\alpha$
+but no $\alpha$ seeing $P$, as a proper $\alpha$ there
+has just four vertices and $P$ also requires at least four.
+
+\section{Excluding the record \texorpdfstring{$\alpha$}{alpha}}
+
+\begin{lemma}\label{obtain}
+On a cone satisfying $\HH$, if the root sees $L$ and fails
+$W$, it sees $\alpha$. This holds in the free model and on
+simplices.
+\end{lemma}
+\begin{proof}
+Otherwise use structural completeness on
+$(\HH\land\ca)\to(N'\lor W)$, which would fail in $H$
+even in the simplex case. Unify its premise and keep both
+disjuncts unproved. Apply \cite[Lemma 2]{alignment} to the
+occurrence of $L$. We have a cone $Y=\up x$ on which $p$
+fails just at $x$, and all its terminal rows are negative
+against every column. Each makes a pure omission of $p$
+with every positive row. All raw signs are fixed.
+
+Failure of $W$ gives an upper point of both signs. Its pure
+row restriction forces $p$. Take one positive row $b$ and
+one negative row $g$ there. There exists a compatible mask
+giving a pure truth on $bg$. Indeed apply structural
+completeness to the pure truth with both assignments present,
+using the guard for their union after first taking the least
+restriction to the union, as in \cite[Lemma 3]{alignment}.
+Take any column $c$. On
+\[
+                 Y\star M_{\{g,b,c\}}
+\]
+keep these inputs, making $bg$ true for the substituted $p$
+with that mask, and use no raw truths on mixed combinations
+of the two factors. At $(x,b,c)$ we have $L$, while $gbc$
+is upper of both signs. Thus the full root must see $A'_1$
+in $\ZZ$. Every point of $\ZZ$ on this product must retain
+$b,c$ and an internal part of $Y$, since $g$ alone cannot
+make a negative omission. Hence it sees $b_1$ by keeping
+one internal terminal with $b,c$. At the $A'_1$ point,
+$W'$ holds and $W$ fails, and the $b_1$ excludes $l'$.
+This is $\alpha$, contradicting the substituted $\ca$.
+\end{proof}
+
+\paragraph{A family of simplices.}
+The following convention will be used several times. Take a
+single column $c$, a positive row $b$, a negative row $a$
+and a nonempty set of other negative rows, called good rows.
+Give $p$ at $c$ and at the mixed edge $bc$, and on no other
+mixed teams. On pure rows take as minimal omissions $ab$
+and an arbitrary antichain of sets of at least two negative
+rows, each containing a good row. Write $f(S)=0$ if the
+negative set $S$ contains one of these latter omissions and
+$f(S)=1$ otherwise. This gives $\HH$. In fact $D,G$ are
+immediate. An active team with $N$ contains $abc$, giving
+$Q$, and $L$ is impossible, so $\Phi'$ is automatic.
+Here the points in $\ZZ$ consist of $bc$ with a negative
+set $S$ satisfying $f(S)=0$. If $a$ is absent we have $P$.
+If $a$ is present, then $abc$ gives $b_1$, and we have
+$\beta$ precisely when some retained good row $g$ has
+$f(ag)=1$. Indeed $agbc$ then gives $b_3$. Conversely a
+$b_3$ must keep $a$ and some good row and have $N$.
+Otherwise the record with $a$ is $\alpha$.
+
+\begin{theorem}\label{noalpha}
+For every $B(p,C)$ the implication
+\[
+                      (\HH\land\ca)\to B(p,C)
+\]
+belongs to $H$ if and only if it belongs to $\ML$.
+\end{theorem}
+\begin{proof}
+Take a witnessing free cone for a failure. When the root
+forces $N$ or $W'$, use the agreement results of
+\cite[Theorem 1]{active} or \cite[Theorem 1]{components},
+respectively, with all additional conditions included.
+Otherwise the root has record $\beta$. By Lemma~\ref{obtain}
+there is no $L$. The only records are $P,\beta$. Every $P$
+has the same theory, since in $\ZZ$ it sees only $P$.
+On the $\beta$ order use a single persistent predicate $t$
+meaning no access to $P$, that is, $G'$. It determines each
+$p,C$ formula there by a unary intuitionistic formula.
+The letters read as false. For implication take the implication
+between the translations and impose the conditions at all
+accessible outside labels. All nine labels outside $\ZZ$
+are always present. A violation at one of them gives constant
+false, and a violation at $P$ requires $t$. This proves the
+claim by induction.
+
+Filter the $\beta$ order by the translation of $B$ and its
+subformulas including $t$, ordering realized lists by inclusion.
+The implication case uses actual successors for false arrows
+and persistence with modus ponens for true arrows. Let $U$
+be the resulting finite rooted order, with root $r$.
+Use as good rows the nonroot elements of $U$ and two extra
+vertices. Denote this set by $V$. For each chain $J$ in
+$U\setminus\{r\}$, including the empty chain, put
+$S_J=V\setminus J$. Let $w_J$ be its largest omitted
+element in the order $U$, using $r$ for the empty chain.
+In the preceding convention prescribe
+\[
+         f(aS_J)=0,\qquad
+         f(S_J)=0\ \Longleftrightarrow\ w_J\nf t .
+\]
+Give every other negative set value one. This is consistent
+with persistence, since passing to a larger chain can only
+increase $w_J$, and subsets of a chain are chains.
+All sets $S_J$ contain the two extra vertices. Thus $f(ag)=1$
+for each good $g$. The $\beta$ positions are exactly
+$aS_Jbc$. They see $P$ precisely when $w_J\nf t$. Their
+map to $w_J$ is bounded, since any strictly larger element
+can be added to the omitted chain. Hence the translation is
+preserved. This gives the required simplex failure.
+\end{proof}
+
+\section{When both extreme records are absent}
+
+\begin{theorem}\label{six}
+For every $B(p,C)$ membership of
+\[
+                (\HH\land N'\land G')\to B(p,C)
+\]
+in $H$, membership in $\ML$, and validity on simplices with
+at most six vertices are equivalent. Six vertices are needed
+in general.
+\end{theorem}
+\begin{proof}
+Again use the cited agreement results with their bounds of
+five and six when $N$ or $W'$ holds. Otherwise start at a
+$\beta$ in the free model. The only records are $\alpha,\beta$.
+The first sees only itself within $\ZZ$ in the sense of records.
+Divide the second into
+\[
+\begin{array}{c|l}
+ \beta_0&\text{no access to }\alpha\\
+ \beta_1&\text{access to }\alpha\text{ but none to }\beta_0\\
+ \beta_2&\text{access to both}.
+\end{array}
+\]
+Within $\ZZ$ a $\beta_0$ sees precisely its own kind, and
+a $\beta_1$ sees its own kind and $\alpha$. A $\beta_2$
+must see a $\beta_1$ by the consequence of Theorem~\ref{joint},
+so sees all four kinds. This gives fixed successor lists
+and determines all formulas by induction.
+
+Use the preceding convention, listing only negative minimal
+omissions in addition to $ab$:
+\[
+\begin{array}{c|c|c}
+ \text{root}&\text{good rows}&\text{negative omissions}\\ \midrule
+ \alpha&g&ag\\
+ \beta_0&g,h&agh\\
+ \beta_1&g,h&ag\\
+ \beta_2&g,h,k&ag,\ ahk
+\end{array}
+\]
+The last team sees $\beta_0$ at $ahkbc$ and $\beta_1$
+at $aghbc$. The other entries are immediate from $f$.
+Every record and its successor list are reproduced.
+To require $\beta_2$ at a witness, exclude in the conclusion
+the joint presence of $\alpha$ and $\beta_0$ by taking
+\[
+                 B=\ca\ \lor\
+                       (\ca\to(R'\lor W')) .
+\]
+Both disjuncts fail at the last team. A $\beta_0$ seeing no
+$\alpha$ is then required strictly, and it needs at least
+five vertices. This proves sharpness.
+\end{proof}
+
+\section{A restriction on the remaining obstruction}
+
+We use the finite list criterion of \cite[Theorem 1 and
+Proposition 7]{boundary}. A spectrum is the set of truth
+patterns of a fixed finite subformula-closed list in $p,C$
+on a cone. We count distinct patterns, without multiplicity.
+A strict point here means one strictly above the root.
+
+\begin{proposition}\label{min}
+If $H\ne\ML$, one can choose a cone and a finite list as in
+that criterion, with full spectrum unrealizable, every strict
+cone spectrum individually realizable in its entirety, and the
+following additional properties:
+\begin{enumerate}
+\item The root has record $\beta$. There is a strict $\alpha$
+and there is at least one of $L,P$. At least three different
+records occur strictly in $\ZZ$.
+\item There are two strict $\beta$ points with different
+$p,C$ theories. One may take them to have different patterns
+on the list.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Use the minimization of \cite[Proposition 7]{boundary}
+with $\HH$ everywhere. Include all record tests, $N',G',\ca$,
+and the test for excluding access to an $\alpha$ seeing $P$.
+Enlarge the list before minimization, closing under subformulas.
+Choose a maximal point $x$ still seeing the full minimum
+spectrum. The root has record $\beta$ as in that proposition.
+It must see $\alpha$ by Theorem~\ref{noalpha} and at least one
+of $L,P$ by Theorem~\ref{six}. Indeed each agreement result
+realizes the whole finite spectrum, by prohibiting unlisted
+patterns in the premise and refuting the disjunction of the
+absences of all required patterns.
+
+There is a strict $\beta$ seeing $\alpha$. Otherwise use as
+the extra premise $A$ of (1) the prohibition of unlisted
+patterns together with
+\[
+           \bigwedge_{s\text{ in the spectrum}}
+               (\text{absence of }s\ \to\ (\ca\lor W')) .
+\]
+This is true at $x$ since only $x$ omits the consequent.
+Theorem~\ref{joint} realizes the full spectrum on a simplex,
+a contradiction. This proves the first assertion.
+
+Assume now all strict $\beta$ points have one list pattern.
+They all see $\alpha$. None can be a $\beta_0$ in the sense
+of having no access to $\alpha$. Therefore $L$ cannot occur,
+since $\Phi'$ at $x$ would require a strict point with $A'_2$,
+a $\beta$ with no access to $\alpha$. Hence $P$ occurs.
+
+There are at most two kinds of $\alpha$, denoted
+$\alpha_0,\alpha_P$ according as $P$ is inaccessible or
+accessible. Every $\alpha$ sees $\alpha_0$. Indeed, if some
+cone with $\alpha$ excluded $\alpha_0$, apply the raw part
+of Lemma~\ref{cert} under the extra premise excluding
+$\alpha_0$, as in Theorem~\ref{joint}. Its four-vertex
+$\alpha$ cannot see $P$, giving a contradiction. Thus the
+lists within $\ZZ$ at $\alpha_0,\alpha_P,P$ are respectively
+$\{\alpha_0\}$, $\{\alpha_0,\alpha_P,P\}$ and $\{P\}$.
+
+No strict $\beta$ sees $\alpha_P$. If $x$ sees $\alpha_P$,
+the consequence of Theorem~\ref{joint} gives a strict $\beta$
+seeing $\alpha$ but no $\alpha_P$. The common pattern then
+gives the claim. If $x$ does not see $\alpha_P$ it is
+automatic. All strict $\beta$ points thus have the same
+successor kinds, with only access to $P$ optional and common
+to them all. If none of the $\alpha$ points sees $P$ but
+the strict $\beta$ points do, $x$ and every strict $\beta$
+have the same theory and accessible theories by induction.
+This contradicts the choice of $x$.
+
+The remaining possibilities have the following realizations
+using the same convention:
+\[
+\begin{array}{cc|c|c}
+ x\text{ sees }\alpha_P&
+ \text{strict }\beta\text{ sees }P&
+     \text{good rows}&\text{negative omissions}\\ \midrule
+ \text{no}&\text{no}&g,h,k&ag,\ ghk\\
+ \text{yes}&\text{no}&g,h,k&ag,\ ah,\ gh\\
+ \text{yes}&\text{yes}&g,h,k&ag,\ ah,\ gh,\ gk,\ hk
+\end{array}
+\]
+For the first row a strict $\beta$ retains $g$ and just one
+of $h,k$ along with $a,b,c$. For both other rows it retains
+$k$ and just one of $g,h$, and $aghbc$ has record $\alpha_P$.
+In each row all the listed kinds and their successor lists
+are exactly as required, including those at the root.
+The nine labels outside $\ZZ$ are present as well. Induction
+on formulas realizes the full spectrum, again a contradiction.
+\end{proof}
+
+The proposition leaves the case of at least two distinct
+strict $\beta$ patterns. The five-vertex theorem realizes
+two particular observations together. It does not prescribe
+all the other observations on their common predecessor.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{alignment} \emph{Alignment in the free model and an
+exact five-vertex increase for a Medvedev translation},
+\texttt{ml-free-alignment.tex}.
+\bibitem{boundary} \emph{A boundary criterion for Medvedev
+uniqueness and the role of three witnesses},
+\texttt{ml-boundary.tex}.
+\bibitem{components} \emph{A component decomposition and a sharp
+six-vertex test at the second level of signs},
+\texttt{ml-sign-components.tex}.
+\bibitem{four} \emph{Four fixed conclusions for Medvedev
+uniqueness and the cones of their maximal failures},
+\texttt{ml-four-conclusions.tex}.
+\bibitem{active} \emph{Four active states and a sharp five-vertex
+bound in the three-type test for Medvedev logic},
+\texttt{ml-active-signs.tex}.
+\end{thebibliography}
+\end{document}

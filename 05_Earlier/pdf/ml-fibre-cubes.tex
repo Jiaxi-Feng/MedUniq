@@ -1,0 +1,717 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\title{Boolean cubes over a fixed set of maximal filters\\
+in the Medvedev uniqueness problem}
+\author{Research note}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose a structurally complete intermediate logic with the
+disjunction property is strictly weaker than Medvedev logic.
+In every class of Heyting algebras determining the logic there are
+prime-filter orders in which, even after fixing the set of maximal
+extensions, one obtains bounded surjections onto Boolean cubes of
+arbitrarily high dimension. This strengthens the conclusion for
+ordinary Kripke frames in the companion note. Neither Kripke
+completeness nor finiteness of the regular algebra is assumed.
+The cube maps persist on a closed interval where the entire
+right fragment is fixed. For the countably generated free algebra,
+one such interval maps continuously and boundedly onto the
+countable Boolean cube. It also maps continuously and monotonically
+onto its own countable power by restriction to disjoint guards.
+\end{abstract}
+
+\section{Statement}
+Write $\ML$ for validity on all simplices $M_V$ of nonempty
+subsets of finite nonempty sets $V$ ordered by reverse inclusion.
+Fix a structurally complete intermediate logic $H$ with the
+disjunction property. In particular $H\subseteq\ML$ \cite{woj}.
+A class $\mathcal K$ of Heyting algebras determines $H$ if $H$
+consists exactly of the formulas evaluating to $1$ under every
+valuation in every member of $\mathcal K$. Such a class always
+exists, for example the singleton consisting of the countably
+generated free algebra.
+
+For a Heyting algebra $A$ write $X=\Spec A$ for its proper prime
+filters ordered by inclusion. Write $M(x)$ for the set of maximal
+filters extending $x$. Consider the order $F_x$ with least element $x$ given by
+\[
+                   F_x=\{y\ge x:M(y)=M(x)\}.
+\]
+A bounded surjection is an increasing surjection $f$ such that
+for $q\ge f(y)$ there exists $z\ge y$ with $f(z)=q$.
+We use the membership topology on prime filters when specifying continuity.
+
+\begin{theorem}\label{main}
+If $H\subsetneq\ML$, then for every class $\mathcal K$
+determining $H$ and every $n\ge1$, some $A\in\mathcal K$
+has a point $x\in\Spec A$ for which $F_x$ admits a continuous bounded
+surjection onto $(\mathcal P(\{1,\ldots,n\}),\subseteq)$.
+More precisely, $F_x$ has a continuous bounded surjection onto
+a product of $n$ nontrivial orders $F_{u_i}$ in the same spectrum.
+Given any $L\in\ML\setminus H$, the factors can be chosen so
+that one value of $L$ distinguishes their least points from
+a cofinal set in each factor. Every finite poset with a least
+and a greatest element is a continuous bounded image of one of the orders
+$F_x$.
+\end{theorem}
+
+\begin{corollary}\label{criterion}
+The following are equivalent.
+\begin{enumerate}
+\item $H=\ML$.
+\item Some class determining $H$ has a uniform finite bound on
+the heights of all its $F_x$.
+\item Some class determining $H$ has a uniform finite bound on
+the widths of all its $F_x$.
+\item There is a class determining $H$ and a finite order with
+a least and a greatest element which is never a continuous bounded image
+of any of its $F_x$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+For $\ML$ choose the upset algebras of the finite simplices.
+Their prime-filter orders are those simplices, and each $F_x$
+is a singleton. Under strict inclusion Theorem~\ref{main} rules
+out 4 and gives unbounded height and width. Indeed lift an
+increasing chain from the cube one element at a time, or take
+one preimage of each member of an antichain.
+\end{proof}
+
+\section{Combining points}
+
+Give $X$ the topology of membership and nonmembership in individual
+elements of $A$. This is compact, being a closed subspace of
+$\{0,1\}^A$ by the finite conditions defining a prime filter.
+Write $[a]=\{x:a\in x\}$. Each cone is closed. The set $\Max X$
+is closed as well, being the intersection of
+$[a]\cup[\neg a]$ over $a\in A$. Indeed any maximal filter
+decides every element, and every filter with this property is
+maximal. In particular $M(x)$ is compact. On the maximal points
+the sets $[a]$ form a clopen base closed under finite Boolean
+operations by restriction. Every clopen there is therefore
+represented by a single element. The same holds on $M(x)$.
+
+The prime-filter truth lemma interprets algebraic implication as
+Kripke implication on the sets $[a]$. To see the nontrivial
+direction, if $a\to b\notin x$, the filter generated by $x$ and
+$a$ avoids the principal ideal of $b$. A separating prime filter
+witnesses the failure. Thus formulas with algebraic assignments
+are represented by clopen upsets. In particular, if $A$
+validates $H$, we can use its strong union schema \cite{review}
+for these assignments,
+\[
+ (((\neg a\to b)\land(\neg b\to a))\to(r\lor s))
+                         \to ((a\to r)\lor(b\to s)).
+\]
+For clarity, the derivation of this schema uses structural
+completeness twice. If it failed, a substitution would make
+its outer antecedent a theorem while the two conclusion
+disjuncts remained unproved. On these substituted formulas
+take two further substitutions making $a$ and $b$ respectively
+theorems with $r$ and $s$ respectively unproved. Combine the
+last two substitutions on each letter $p$ by
+\[
+          (\neg t\land\sigma_0 p)\lor
+          (\neg\neg t\land\sigma_1 p)
+\]
+for fresh $t$. The first substitution is recovered on the
+$\neg t$ region and the second on the $\neg\neg t$ region.
+Thus $\neg a$ entails $\neg\neg t$ and hence $b$ under the
+combined substitution, and $\neg b$ entails $\neg t$ and hence
+$a$. The outer antecedent gives a theorem $r\lor s$ after
+combination. By the disjunction property either $r$ or $s$
+is a theorem, contradicting the corresponding specialization
+$t=\bot$ or $t=\top$.
+
+\begin{lemma}\label{paste}
+If $u,v\ge w$ in $\Spec A$ and $A$ validates $H$, then some
+$h$ satisfies $w\le h\le u,v$ and
+\[
+                    M(h)=M(u)\cup M(v).
+\]
+Every successor of $h$ incompatible with $u$ extends $v$,
+and conversely. In particular if $M(u)$ and $M(v)$ are
+disjoint, the points above $h$ whose maximal extensions all
+belong to $M(u)$ form exactly $\up u$, and likewise for $v$.
+\end{lemma}
+\begin{proof}
+Require $h\ge w$, omission of every element missing from $u$
+or missing from $v$, and
+$\neg a\to b,\neg b\to a\in h$ for every $a\in u,b\in v$.
+To satisfy finitely many requirements, conjoin the required
+$a$'s and $b$'s separately, and take for $r,s$ the joins
+of the finitely many elements missing from $u,v$ respectively.
+Apply the schema at $w$. Its two conclusion disjuncts fail,
+hence the truth lemma supplies a simultaneous witness to the
+finite conditions. Compactness gives $h$. If $z\ge h$ has no
+common extension with $u$, the filter generated by $z\cup u$
+is improper, so $\neg a\in z$ for some $a\in u$. The implications
+in $h$ yield $v\subseteq z$. Apply this to maximal extensions
+to obtain the equality. For disjoint maximal extension sets,
+a point with all maximal extensions in $M(u)$ is incompatible
+with $v$, which proves the last assertion.
+\end{proof}
+
+\begin{lemma}\label{all}
+For every nonempty closed $K\subseteq M(x)$ there is $z\ge x$
+with $M(z)=K$.
+\end{lemma}
+\begin{proof}
+Each nonempty finite subset is realized by combining its maximal
+points above $x$ by Lemma~\ref{paste}. For a clopen subset
+$U=[a]\cap M(x)$, the condition on $y\ge x$ that
+$M(y)$ meet $U$ is clopen, namely $\neg a\notin y$.
+Impose the positive or negative version of every such condition
+according as $K$ meets $U$ or misses it. A nonempty finite subset
+of $K$ realizes any finite list, by selecting a point in each
+required intersection and adding an arbitrary point of $K$ if
+necessary. Compactness supplies $z$. Closed subsets with identical
+answers to all clopen tests coincide.
+\end{proof}
+
+\section{When terminal information suffices}
+
+\begin{lemma}\label{valuation}
+Let $A$ validate $H$. Fix a point $x$, a finite list of letters
+and an algebraic valuation. Suppose no letter on the list changes
+truth between comparable points $u\le v$ above $x$ having
+$M(u)=M(v)$. Then the entire theory at $x$ on the list is the
+theory at the root of a finite simplex with a suitable valuation.
+\end{lemma}
+\begin{proof}
+If $M(u)=M(v)$ but the points are incomparable, apply
+Lemma~\ref{paste} above $x$ to obtain a common predecessor with
+the same maximal extensions. Thus each letter is constant on
+each set of points with prescribed maximal extensions.
+
+For a letter, consider pairs of points above $x$ disagreeing on it.
+They form a compact set since membership is clopen. For each such
+pair a clopen subset of $M(x)$ meets exactly one of their maximal
+extension sets. The same distinction holds in an open neighbourhood
+of the pair by the clopen test in Lemma~\ref{all}. Take a finite
+subcover for each letter. The joint finite Boolean partition
+$\mathcal P$ of $M(x)$ induced by these finitely many clopens
+therefore determines the truth of every letter from
+\[
+           \pi(y)=\{U\in\mathcal P:M(y)\cap U\ne\varnothing\}.
+\]
+Use only nonempty cells, including the single cell $M(x)$ if
+there were no distinguishing tests.
+
+The map $\pi$ from the cone of $x$ to the simplex on $\mathcal P$
+is a bounded surjection. It is increasing for the reverse
+inclusion order and sends $x$ to the root. To realize a nonempty
+subset of $\pi(y)$ above $y$, select a maximal extension in
+each of its cells and use Lemma~\ref{all} above $y$.
+The induced values of the letters on the simplex are persistent,
+by this lifting property. The same property gives equivalence
+of every formula by induction on implications.
+\end{proof}
+
+In particular, failure at $x$ of any $L\in\ML$ requires a
+change of some letter of $L$ along an interval with the same
+maximal extensions. The proof used compactness to find a single
+partition for all formulas in the given letters.
+
+\section{Cofinality within each fibre}
+
+For an algebra $A$ validating $H$, let $Y\subseteq\Spec A$ consist
+of the prime filters containing every value in $A$ of every
+Medvedev theorem, with all algebraic assignments allowed. This
+closed upset is the dual of the quotient by the filter generated
+by these values. The quotient validates $\ML$, since assignments
+to its finitely many letters lift through the quotient map.
+
+\begin{lemma}\label{cofinal}
+For every $s\in\Spec A$ some $z\in F_s$ belongs to $Y$.
+In particular $F_x\cap Y$ is cofinal in $F_x$ for every $x$.
+\end{lemma}
+\begin{proof}
+For a finite clopen partition of $M(s)$ choose elements $a_j$
+representing its nonempty cells there. Let $e=\bigvee_j\neg a_j$.
+This element is absent from $s$. A successor omits $e$ precisely
+when it still sees each cell. If $u$ is a finite meet of values
+of Medvedev theorems, we have
+\[
+                            ((u\to e)\to e)=1
+\]
+in $A$, with the outer implication evaluated before the equality.
+Indeed rename letters to represent the meet by a single Medvedev
+theorem $U$ and use fresh letters $q_j$ for the $a_j$. The formula
+$(U\to E)\to E$, where $E=\bigvee_j\neg q_j$, belongs to $H$.
+Otherwise structural completeness would give a substitution making
+$U\to E$ a theorem of $H$ and leaving $E$ unproved. Each substituted
+$q_j$ would be classically satisfiable, since a classically
+inconsistent formula is intuitionistically refutable. On a
+simplex with one satisfying assignment per vertex for these
+respective formulas and arbitrary persistent inputs extending
+the vertex values, the substituted $E$ fails at the root.
+The substituted $U$ holds there, contradicting $H\subseteq\ML$.
+
+Thus some extension of $s$ contains $u$ and omits $e$.
+In the compact cone of $s$ impose membership of all the stated
+Medvedev values and the requirement of still seeing every
+nonempty clopen subset of $M(s)$. All conditions are clopen.
+The preceding argument for a common refinement of the finitely
+many clopen tests gives finite satisfiability. A simultaneous
+solution lies in $Y$ and has exactly the maximal extensions
+of $s$, proving the lemma.
+\end{proof}
+
+\section{Independent changes of a single theorem value}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Choose $L\in\ML\setminus H$. For a fresh letter $r$ let
+\[
+                  D_r(B)=(r\to B)\lor(\neg r\to B).
+\]
+The disjunction property and specialization of $r$ to the
+appropriate constant give $D_r(B)\in H$ only if $B\in H$.
+Thus the $m$-fold iterate with fresh letters is outside $H$
+for every $m$. Take $2^m\ge n$ and use the determining class
+to find an algebra $A$ and a valuation giving the iterate a
+value below $1$. Choose a prime filter omitting that value.
+By the truth lemma a failure of $D_r(B)$ has two incompatible
+successors refuting $B$. Repeating this argument gives at
+least $n$ pairwise incompatible failures $u_i$ of $L$ in one
+cone under a single valuation. Denote its value by $a\in A$
+and put $K_i=M(u_i)$. By Lemma~\ref{cofinal}, the upset
+$[a]\cap F_{u_i}$ is cofinal there and omits $u_i$.
+
+The $K_i$ are pairwise disjoint. For any such disjoint family,
+points $z_i$ with $M(z_i)=K_i$ above a common $y$ can be
+combined into $z$ above $y$ with
+\[
+ z\le z_i,\quad M(z)=\bigcup_i K_i,\qquad
+ \{s\ge z:M(s)\subseteq K_i\}=\up z_i .
+\]
+Indeed combine two at a time by Lemma~\ref{paste}. A restriction
+to one earlier set first restricts to the earlier union, so
+the previous equalities persist.
+
+Apply this construction to the $u_i$ to get $x$. In the compact
+space $M(x)$ the disjoint sets $K_i$ are clopen since they are
+closed and form a finite partition. Represent them by regular
+elements $g_i$ of $A$, taking double negations of representatives
+if necessary. Above $x$ membership of $g_i$ means all maximal
+extensions lie in $K_i$.
+
+For each $s\in F_x$ there is a least extension $\pi_i(s)$
+containing $g_i$. The filter generated by $s$ and $g_i$ is proper
+since some maximal extension belongs to $K_i$. It is prime by
+the Kreisel--Putnam axiom in $H$ \cite{woj}. Indeed $g_i$ is
+a negation and $g_i\to(a\lor b)\in s$ thus implies
+$g_i\to a\in s$ or $g_i\to b\in s$. We have
+\[
+       M(\pi_i(s))=K_i,\qquad
+       a\in\pi_i(s)\quad\Longleftrightarrow\quad g_i\to a\in s .
+\]
+In particular $\pi_i$ is increasing and continuous in the
+membership topology, and $\pi_i(x)=u_i$ by the restriction
+equality in the preceding construction.
+
+The map
+\[
+                     \pi:F_x\longrightarrow\prod_{i=1}^n F_{u_i}
+\]
+is a continuous bounded surjection. Given $z_i\in F_{u_i}$
+with $z_i\ge\pi_i(s)$, combine the $z_i$ above $s$. The resulting
+point has the same maximal extensions as $s$ and the restriction
+equality gives precisely $\pi_i(z)=z_i$. This proves the back
+condition and surjectivity. 
+On each $F_{u_i}$ the indicator of $[a]$ gives a continuous
+bounded surjection onto the two-element chain. It sends $u_i$ to zero and has the back condition by cofinality.
+The product of these maps is bounded since lifts can be chosen
+independently. Composing with $\pi$ gives the continuous bounded
+surjection
+\[
+                    s\longmapsto\{i:g_i\to a\in s\}.
+\]
+Thus the same value $a$ of the prescribed theorem $L$ works
+in all coordinates.
+
+For a finite order with least and greatest element use a cube
+with coordinates consisting of its nonextremal elements and one
+extra symbol. Send the empty subset to the least element,
+a nonempty chain of nonextremal elements to its largest member
+and all other subsets to the greatest element. This map is
+increasing. To reach a larger nonextremal element append it to
+the chain, and to reach the greatest element add the extra
+symbol. The one-point case is immediate. Compose with the
+bounded surjection already obtained.
+\end{proof}
+
+
+\section{Keeping the entire right fragment fixed}
+
+Let $R(A)$ be the values in $A$ of formulas generated by the
+constants under conjunction, disjunction and implication with
+arbitrary antecedent and previously generated consequent. All
+assignments of parameters are allowed. This set contains every
+negation. For $x\in X$ put
+\[
+ c(x)=\{a\in A:\text{for every }b\in R(A),\
+                         a\le b\ \Longrightarrow\ b\in x\}.
+\]
+We recall the argument for this operation from \cite{review}.
+
+\begin{lemma}\label{retract}
+The interval $[x,c(x)]$ is precisely the set of points above
+$x$ agreeing with $x$ on $R(A)$. Its greatest point $c(x)$
+contains every value of every Medvedev theorem.
+\end{lemma}
+\begin{proof}
+The displayed set is upward closed, contains $x$, omits $0$
+and agrees with $x$ on $R(A)$. If $a,d\in c(x)$ and
+$a\land d\le b\in R(A)$, then $d\to b\in x$ by the condition
+on $a$, and $(d\to b)\to b\in x$ by the condition on $d$.
+Thus $b\in x$. For primality use the join of two right upper
+bounds missing from $x$ to exclude the join of any two elements
+outside $c(x)$. Every extension with the same right part lies
+in $c(x)$, proving the interval description.
+
+Every Medvedev theorem of the right fragment belongs to $H$.
+Indeed induct on the right construction, uniformly under
+substitution. For disjunction use the disjunction property
+of $\ML$, obtained by placing two refutations on disjoint
+faces of a simplex. For an implication outside $H$, structural
+completeness makes its antecedent a theorem of $H$ by substitution
+and leaves its consequent outside $H$. By induction the
+substituted consequent is outside $\ML$, excluding the original
+implication from $\ML$. The other clauses are immediate.
+Thus for every Medvedev value $a$ and $b\in R(A)$ we have
+$((a\to b)\to b)=1$ by applying agreement to the corresponding
+formula on disjoint alphabets. In particular $a\le b$ implies
+$b=1$, so $a\in c(x)$.
+\end{proof}
+
+The interval is contained in $F_x$, since the tests for meeting
+clopens of $M(x)$ use only negations. The next observation
+does not require the upper endpoint to be $c(x)$.
+
+\begin{theorem}\label{switch}
+Let $x\le y$ in $\Spec A$ where $A$ validates $H$, and let
+$a\in y$. Suppose $(g_i)_{i\in I}$ are pairwise disjoint regular
+elements of $A$ satisfying $g_i\to a\notin x$ for all $i$.
+Then
+\[
+             f:[x,y]\longrightarrow\mathcal P(I),\qquad
+                 f(s)=\{i:g_i\to a\in s\}
+\]
+is a continuous bounded surjection for the product topology
+and inclusion order on $\mathcal P(I)$. The index set may be
+infinite.
+\end{theorem}
+\begin{proof}
+Continuity and monotonicity follow from the coordinates and
+$f(x)=\varnothing$. Fix $s\in[x,y]$ and $J\supseteq f(s)$.
+First require only finitely many coordinates to be in $J$
+and finitely many to be outside. More precisely let
+$P\subseteq J$, $Q\subseteq I\setminus J$ be finite. For
+each $i\in Q$ choose $u_i\ge s$ containing $g_i$ and omitting
+$a$. If $Q$ is empty, take $z=y$. Otherwise combine these
+finitely many $u_i$ above $s$ as in Lemma~\ref{paste}, obtaining
+$u$ below them with $M(u)=\bigcup_{i\in Q}M(u_i)$.
+Now combine $u$ and $y$ above $s$ to get $z$. Thus $s\le z\le y$,
+and $z\le u_i$ preserves the required failures for $i\in Q$.
+For $i\in P$, any successor of $z$ containing $g_i$ is
+incompatible with $u$, since every maximal extension of $u$
+contains one of the disjoint guards indexed by $Q$.
+Lemma~\ref{paste} puts that successor above $y$, so it
+contains $a$. Thus $g_i\to a\in z$ for $i\in P$.
+
+The interval $[s,y]$ is compact, being specified by closed
+membership and nonmembership requirements. Each individual
+coordinate condition is clopen. The finite argument therefore
+gives $z\in[s,y]$ with $f(z)=J$, proving the back condition
+and surjectivity.
+\end{proof}
+
+\begin{corollary}\label{rightcube}
+In Theorem~\ref{main} the continuous cube map can be required
+on $[x,c(x)]$. Equivalently, in Corollary~\ref{criterion} one
+may replace every $F_x$ by $[x,c(x)]$.
+\end{corollary}
+\begin{proof}
+For $L\in\ML\setminus H$ take fresh letters $q_1,\ldots,q_n$
+and let $g_i$ be double negations of mutually exclusive Boolean
+descriptions, for example of the assignments with just $q_i$
+true. Each $g_i\to L$ is outside $H$ by specializing to that
+assignment. The disjunction of all these implications is outside
+$H$ by the disjunction property. Take a valuation in a determining
+algebra and a prime filter $x$ omitting the disjunction. If
+$a$ is the value of $L$, Lemma~\ref{retract} gives $a\in c(x)$.
+Apply Theorem~\ref{switch} with $y=c(x)$. Conversely the
+simplex algebras still have singleton intervals.
+\end{proof}
+
+In fact the same argument works with any prescribed finite list
+$L_i\in\ML\setminus H$ using distinct letters if desired.
+Use $g_i\to L_i$ and take $a$ to be the meet of their values.
+Then $g_i\to a$ is still absent at the chosen point.
+
+
+\begin{lemma}\label{root}
+In the countably generated free algebra, with theorem filter
+$o$, one has
+\[
+             c(o)=T=\{[B]_H:B\in\ML\}.
+\]
+\end{lemma}
+\begin{proof}
+Lemma~\ref{retract} gives $T\subseteq c(o)$. Suppose $B\notin\ML$.
+Fix a refuting valuation at the whole team of a finite simplex
+on $V$. Choose fresh marker letters and a surjective labelling
+of their Boolean assignments by $V$. Write $g_U$ for the double
+negation of the description of labels in $U\subseteq V$.
+For each letter $p$ of $B$ use the equation
+\[
+         p\ \leftrightarrow\ \bigvee_{U\Vdash p}g_U ,
+\]
+the union ranging over nonempty teams of the refuting simplex.
+Let $\Gamma$ be the conjunction of these equations and put
+$e=\bigvee_{v\in V}g_{V\setminus\{v\}}$.
+
+In every simplex a team satisfying $\Gamma$ and omitting $e$
+has all labels. Projection of its subteams onto their label
+sets is bounded onto the original simplex, and the equations
+give precisely the pulled-back atomic values. Hence it refutes
+$B$. Thus $(B\land\Gamma)\to e$ belongs to $\ML$ and by
+right-fragment agreement belongs to $H$. Therefore
+$\Gamma\to e$ is a right upper bound of $[B]_H$. This bound
+is outside $o$ since assigning one corresponding marker
+assignment to each vertex of the original countermodel refutes
+it. By definition $[B]_H\notin c(o)$.
+\end{proof}
+
+\begin{corollary}\label{infinite}
+If $H\subsetneq\ML$, then in the countably generated free
+algebra the single interval $[o,T]$ above the theorem filter
+$o$ admits a continuous bounded surjection onto
+$(\mathcal P(\mathbb N),\subseteq)$. One fixed $L\in\ML\setminus H$
+suffices for all coordinates.
+\end{corollary}
+\begin{proof}
+For fresh $q_0,q_1,\ldots$ use the guards
+$g_i=\neg\neg(q_i\land\bigwedge_{j<i}\neg q_j)$.
+Each $g_i\to L$ is outside $H$ by specialization. Theorem~\ref{switch}
+applies directly with $a$ the value of $L$ at the generators.
+\end{proof}
+
+
+\section{Prescribing entire theories inside the interval}
+
+For a countably infinite alphabet $P$ write $J(P)=[o,T]$ in the
+prime-filter spectrum of the free $H$-algebra on $P$. Its members
+are viewed as prime theories of formulas, ordered by inclusion.
+Let $Q$ be another countably infinite alphabet disjoint from $P$.
+Choose nonzero pairwise disjoint regular guards $g_i$, $i\in I$,
+on $Q$, each the double negation of a Boolean description, where
+$I$ is finite or countably infinite. For $x\in J(P\cup Q)$ set
+\[
+  \rho_i(x)=\{B\text{ on }P:g_i\to B\in x\}.
+\]
+This is a prime theory by $\mathsf{KP}$, since the consistent
+guard is a negation. In detail $\neg g_i\notin x$ since
+$\neg g_i\notin\ML$. Every $H$-theorem belongs to $\rho_i(x)$,
+and if $B\notin\ML$ then $g_i\to B\notin\ML$ by specializing
+the letters in $Q$. Thus $\rho_i(x)\in J(P)$.
+
+\begin{theorem}\label{self}
+The map
+\[
+       \rho:J(P\cup Q)\longrightarrow J(P)^I,\qquad
+                        x\longmapsto(\rho_i(x))_{i\in I}
+\]
+is a continuous order-preserving surjection. In particular, up
+to renaming letters the interval maps onto its own countable
+power. This assertion does not include the back condition for
+the whole product of theories.
+\end{theorem}
+
+\begin{proof}
+Continuity and monotonicity are immediate. Fix the desired
+theories $x_i$. By compactness it suffices to impose finitely
+many conditions of the following form in a prime theory $x$
+on $P\cup Q$. For finitely many indices require
+$g_i\to A_i\in x$ and $g_i\to B_i\notin x$, with
+$A_i\in x_i$, $B_i\notin x_i$. Also require $R\notin x$
+for a formula $R\notin\ML$. Here finite positive conditions
+at each index are combined by conjunction and negative ones
+by disjunction, using primality of $x_i$ and $\mathsf{KP}$.
+Likewise finitely many required omissions outside $T$ are
+combined by disjunction using the disjunction property of $\ML$.
+An empty positive or negative list can use top or bottom,
+respectively. Let $I_0$ be the finite set of indices being
+tested.
+
+Fix a finite simplex refutation of $R$ at the whole team $V$.
+Let $V_i$ be the vertices whose assignment satisfies the Boolean
+description for $g_i$. These subsets are disjoint, and some
+may be empty. Keep the values of the finitely many letters of
+$P$ in use on all faces. We first prepare, for each $i\in I_0$,
+a substitution $\sigma_i$ satisfying
+\[
+          \sigma_i A_i\in H,\qquad \sigma_i B_i\notin H
+\]
+which also produces the prescribed $P$-valuation on the simplex
+on $V_i$ under some valuation of its inputs, when $V_i$ is
+nonempty.
+
+To obtain it, in the nonempty case use fresh letters of $P$
+as vertex markers for $V_i$, avoiding the letters already in
+use. Take the equation list $\Gamma_i$ and missing-label test
+$e_i$ of Lemma~\ref{root} for the prescribed face valuation,
+including every $P$-letter in use in the equations. The right
+formula $\Gamma_i\to e_i$ is outside $\ML$, so is absent
+from $x_i$. Structural completeness applied to premise $A_i$
+and conclusion $B_i\lor(\Gamma_i\to e_i)$ gives the two
+displayed properties and $\sigma_i(\Gamma_i\to e_i)\notin H$.
+This last formula is still right. A finite simplex refutation
+therefore gives a team satisfying the substituted equations
+with each vertex label present. Retain one vertex of each label.
+On this face the equations give exactly the prescribed outputs
+on every subteam. Denote the input valuation there by $a_i$.
+In the empty case use structural completeness with conclusion
+$B_i$ alone. Rename input alphabets to keep them disjoint.
+
+Use new auxiliary letters to partition Boolean assignments into
+labels consisting of all the vertices of $V$ and an additional
+private label $d_i$ for each $i\in I_0$. Write $k_D$ for the
+regular test of a set of these labels. In the free model on the
+new inputs this tests inclusion of the occurring labels in $D$.
+Every nonempty subsupport can be selected by passing to a
+successor, by Lemma~\ref{all} or by adjoining the corresponding
+guard. Put $h_i=k_{V_i\cup\{d_i\}}$. For an input $q$ of
+$\sigma_i$ set
+\[
+   \tau_i q=(k_{\{d_i\}}\land q)\lor
+                  \bigvee_{U\in a_i(q)} k_U ,
+\]
+where the disjunction is empty if $V_i$ is empty. On the
+$k_{V_i}$ region when nonempty this pulls back $a_i$ by the
+bounded label map. On the $k_{\{d_i\}}$ region it leaves the
+input unchanged. Put $t_{i,p}=\tau_i\sigma_i p$.
+
+Use the following substitution $\theta$ on each $p\in P$ in
+use, writing $V(p)$ for its prescribed truth set on the
+simplex on $V$.
+\[
+        \theta p=
+        \bigvee_{i\in I_0}(h_i\land t_{i,p})
+                           \ \lor\ \bigvee_{U\in V(p)} k_U .
+\]
+On $k_V$ it agrees with the original valuation by the bounded
+label map. Indeed the second disjunction supplies that valuation
+and on the overlap $k_{V_i}$ the first one agrees with it.
+On the entire $h_i$ region the value agrees with $t_{i,p}$,
+since another $h_j$ cannot occur there and the second disjunction
+can contribute only on the stated overlap.
+
+For each $d_i$ fix a Boolean assignment on $Q$ satisfying the
+description of $g_i$. On each $q\in Q$ in use put
+\[
+     \theta q=\bigvee_{U\in V(q)} k_U\ \lor\
+             \bigvee_{\substack{i\in I_0\\q\text{ true at }d_i}}
+                                  k_{\{d_i\}} .
+\]
+This preserves the entire $Q$-valuation on $k_V$ and gives
+$\theta g_i=h_i$ in the free algebra by the terminal values.
+Extend the substitution arbitrarily on unused letters.
+
+The prime inverse image of the theorem filter under $\theta$
+is the required finite approximation. It omits $R$ because
+the $k_V$ region gives the chosen countervaluation at any point
+with support exactly $V$. It contains $g_i\to A_i$ by the
+agreement on $h_i$ and $\sigma_i A_i\in H$. It omits
+$g_i\to B_i$, since specialization of the auxiliary labels
+to $d_i$ would otherwise give $\sigma_i B_i\in H$. Compactness
+in the whole prime-filter spectrum, imposing all omissions
+outside $T$ along with the coordinate conditions, produces
+$x\in J(P\cup Q)$ with $\rho_i(x)=x_i$ for every $i$.
+\end{proof}
+
+
+\begin{corollary}
+For countably many pairwise disjoint countably infinite alphabets
+$P_i$ the ordinary restriction map
+\[
+          J\left(\bigcup_iP_i\right)\longrightarrow\prod_i J(P_i)
+\]
+is surjective. If $H\ne\ML$, $J(P)$ has no isolated point.
+\end{corollary}
+\begin{proof}
+The same finite approximation works without guards. For each
+of the finitely many alphabets under test, prescribe its positive
+and negative requirements $A_i,B_i$ together with its projection
+of the \emph{whole} countervaluation on $V$. Obtain $\sigma_i$
+and $a_i$ exactly as above, now with $V_i=V$ for every $i$.
+Use a single extra label $d$ in place of the distinct $d_i$.
+On the letters of $P_i$ use $\tau_i\sigma_i$ directly, with this
+same $d$ and $a_i$ on $V$. No letter receives two definitions.
+Every $A_i$ becomes a theorem, every $B_i$ remains unproved by
+specializing to $d$, and $R$ fails on the reserved $V$ region.
+Compactness gives the asserted joint extension.
+
+Any nonempty basic neighbourhood in $J(P)$ specifies conditions
+on finitely many letters. Partition $P$ into two infinite parts
+with those letters in the first. Fix the restriction to the first
+part of a point in the neighbourhood. On the second take either
+the theorem filter or the Medvedev filter. Under strict inclusion
+these two choices are distinct, and the joint extensions lie
+in the given neighbourhood.
+\end{proof}
+
+\section{Scope of the criterion}
+
+The quantifier over determining classes in Theorem~\ref{main}
+is essential. A large fibre in one convenient representation
+cannot establish strict inclusion. Even for $\ML$ the spectrum of
+its countably generated free algebra has such large fibres.
+For example the theory of the root of a two-vertex simplex
+with $p$ true at both vertices and false at the root, all other
+letters assigned false, has the same maximal extensions as the
+theory of either vertex. Indeed its maximal extensions must
+contain $p$ by double negation and omit all the other letters
+by their negations. Using distinct fresh tags to separate
+$n$ copies of these assignments gives disjoint pairs as in
+the proof of Theorem~\ref{main}, with the theorem filter as
+a common predecessor. On each factor the clopen test for $p$ gives a continuous
+bounded map onto the two-element chain, since $p$ is dense
+and there is just one maximal extension. These cubes coexist
+with the determining class of finite simplex algebras, whose
+fibres are all singletons. In the free algebra of $\ML$ the
+smaller interval $[o,c(o)]$ is a singleton by Lemma~\ref{root}.
+
+For comparison, the result on ordinary frames in \cite{frames}
+refers to the actual points of those frames. The spectrum of
+the full upset algebra of an infinite frame can have extra
+points. The present argument works directly with the spectra
+and requires only algebraic valuations. To conclude uniqueness
+from Corollary~\ref{criterion} one still needs a suitable
+determining class for each candidate.
+
+\begin{thebibliography}{9}
+\bibitem{frames}\emph{Kripke completeness and cones with finitely
+many regular atoms}, companion note, \texttt{ml-frame-transfer.tex}.
+\bibitem{review}\emph{Finite frames and free algebras in Friedman's
+Problem 41}, companion review, section on pasting,
+\texttt{friedman41-followup-review.tex}.
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman and
+its solution by T.~Prucnal}, Reports on Mathematical Logic 38
+(2004), 69--86.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,638 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.0in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\bad}{\mathrel{\not\Vdash}}
+\title{An independent regular parameter and a binary input\\
+in the Medvedev uniqueness problem}
+\author{Research note}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a structurally complete intermediate logic with the disjunction
+property we reduce equality with Medvedev logic to composition of
+a binary Medvedev theorem with a Medvedev theorem in one variable
+and one independent regular parameter. We use three cones on overlapping
+sets of terminal assignments. Two of the cones use the same two
+terminal assignments. A mixed valuation and two directed implications
+separate the roles of the three cones.
+\end{abstract}
+
+\section{The assertion}
+Let $\ML$ be validity on the frames $M_S$ of nonempty subsets of
+finite nonempty sets, ordered by reverse inclusion. Let $H$ be
+a structurally complete intermediate logic with the disjunction
+property. Write $X$ for the canonical prime-filter model of the
+free $H$-algebra on countably many letters. We use
+$\mathsf{KP}\subseteq H\subseteq\ML$ \cite{woj}.
+
+\begin{theorem}\label{main}
+Suppose there exists a formula
+\[
+                 \neg\neg y\to L(y,\neg\neg z)
+                       \quad\text{in }\ML\setminus H.
+\]
+Then there are formulas $s(y,z)$ and $O(p,\neg\neg r)$ in $\ML$
+for which $O(s(y,z),\neg\neg r)\notin H$. The input $s$ uses
+only $y,z$, and the outer formula uses only $p,\neg\neg r$.
+\end{theorem}
+By the dense and regular reduction of \cite{review}, the hypothesis
+is equivalent to $H\ne\ML$. In particular the hypothesis of the
+theorem can be kept explicit independently of that reduction.
+
+All product models below use the operation $\star$ with deletion.
+A tuple retains a nonempty set of coordinates. A successor can
+advance any retained coordinates and delete any coordinates, subject
+to retaining at least one. A colour designates a factor or group of
+factors. We use the product lemma of \cite[Section 5]{it}. On
+finite products of canonical cones, singletons and finite simplices,
+formula valuations built from pure tests and conditional coordinate
+truths validate $H$. Indeed the free model with fresh tags maps
+boundedly onto the product of free models by taking least
+complementary restrictions and forgetting the tags. Iterate,
+restrict to cones and use terminal cones for singleton factors.
+A guard is given by double negation of a Boolean test on terminal
+assignments. The conditional truth of $R$ on a coordinate (true if
+absent) pulls back to the implication from the corresponding guard
+to $R$. All tables below use these operations, including a restriction
+to a pure factor by conjunction with the appropriate guard. The tags
+for defining valuations in the proof do not occur in $s$ or $O$.
+
+For a formula $A$, let $A_D(P,Q)$ denote evaluation with bottom
+$D$ and the two letters replaced by $D\lor P,D\lor Q$. This formula
+is true where $D$ holds. On the induced order omitting $D$ it gives
+precisely the ordinary interpretation with letters $P,Q$, by
+implication induction.
+
+\section{Two auxiliary operations}
+The first operation is the three-vertex test of \cite[section on
+two input variables with a fixed marker]{review}. We give its
+details for subsequent use. For letters $p,q$, put
+\begin{align*}
+ I&=\neg q,& J&=\neg\neg q,& e&=I\lor J,& h&=I\to p,\\
+ E&=I\lor h,& F&=E\lor(J\to p),&
+ w&=e\lor p,& n&=w\to e,\\
+ j&=(n\to e)\to w,& [D]&=E\lor(h\to(e\lor D)).
+\end{align*}
+Use the tests
+\[
+ P=[j],\qquad S=[j\lor(n\to e)],\qquad
+ T=[j\to(w\lor n)],\qquad \Lambda=T\to E .
+\]
+Define
+\[
+ \Xi_A(p,q)=
+ \bigl(\neg\neg p\land\Lambda\land(S\to F)
+                             \land(A_E(S,P)\to F)\bigr)\to F.
+\]
+If $A\in\ML$, then $\Xi_A\in\ML$. At a failure of $F$ in a
+simplex, minimize the negative part still omitting $p$, keeping
+the positive part. The points omitting $E$ above the result
+form exactly the simplex on the positive part. Hence $A_E(S,P)$
+holds at a point still omitting $F$.
+
+For the table let $D$ be a rooted core with persistent inputs
+$u,v,r_0$, where $v\le u\le r_0$ and $u$ is dense. Use the model
+$D\star M_{\{1,2,3\}}$. The core is positive for $q$, and the
+three exterior vertices are negative. Take $p=r_0$ in the core
+and $p$ true at exactly the proper exterior teams on the negative
+side. At mixed points with core coordinate $x$ take
+\[
+\begin{array}{c|ccc}
+ \text{exterior part}&\{1\},\{2\}&\{1,2\}&
+                     \text{any part containing }3\\ \hline
+ p&u(x)&v(x)&0 .
+\end{array}                                                     \tag{1}
+\]
+Only the terminal values of $q$ matter. The order omitting $E$
+retains the whole exterior and a nonempty core. On it
+\[
+                       S=u,\qquad P=v,\qquad F=r_0 .
+\]
+Indeed the two positive singleton slices and their pair have
+$p$ relatively dense in the mixed order. Thus there $j$ reads
+$u$ or $v$, while $j\lor(n\to e)$ is true. On either remaining
+proper pair $j$ reads $u$ and $n\to e$ fails. On $\{3\}$ both
+tests hold by $n$. Pure points impose no further conditions.
+Also $\Lambda$ holds, since above every point omitting $E$ one
+can take a terminal core extension and exterior $\{1,3\}$, where
+$j$ holds without $w\lor n$. In particular, if
+$A(u,v)$ fails wherever $r_0$ fails, the premise of $\Xi_A$
+holds everywhere and $\Xi_A$ agrees with $F$.
+
+We record an exclusion used repeatedly. In a model with positive
+and negative parts, if a team omitting $E$ has an available
+positive terminal coordinate $c$ which can be kept alone with the
+entire negative part still omitting $p$, and if every terminal
+mixed pair of $c$ with that negative part forces $p$, then
+$\Lambda$ fails. Indeed at that smaller active point in the product,
+$p$ is dense on its mixed order. Thus $n\to e$ holds on all
+its mixed successors, whence $j\to(w\lor n)$ holds there and
+$T$ holds at the active point. In applications below the smaller
+model is a product of $c$ and the retained negative part.
+Every point of that negative part has a terminal extension.
+
+The second operation is the outer observation in
+\cite[Sections 2--4]{two}. We recall its precise sufficient
+conditions here. For $A\in\ML$ write
+\begin{gather*}
+ I'=\neg q,\quad J'=\neg\neg q,\quad h'=I'\to b,\quad
+ E'=I'\lor h',\quad F'=E'\lor(J'\to b),\\
+ B(b,q)=(A_{E'}(J'\to q,h'\to b)\to F')\to F'.
+\end{gather*}
+Then $B\in\ML$ by the same one-sided minimization. For the outer
+letter $p$ and colours $C=\neg\neg r$, $W=\neg r$ put
+\begin{align*}
+ a&=C\to p,& d&=W\to p,& e&=C\lor W,\\
+ E&=W\lor d,& F&=E\lor a,& R&=e\lor a,\\
+ D_*&=(a\land d)\to(e\lor p),&
+ Q&=d\to p,& j&=\neg_R\neg_R D_*\to(R\lor D_*),\\
+ L_*&=d\to\neg_R\neg_R D_*,& M_*&=d\to\neg_R D_*,&
+ G&=(L_*\to F)\lor(\neg_E Q\to F),
+\end{align*}
+where $\neg_J U=U\to J$. Put
+\begin{align*}
+ \Phi&=\neg\neg p\land
+       \bigl(d\to(j\to(D_*\lor\neg_R D_*))\bigr)\land
+       \neg_F\neg_F(L_*\lor M_*),\\
+ O_B&=\bigl(\Phi\land(B_E(a,Q)\to G)\bigr)\to G .
+\end{align*}
+Then $O_B\in\ML$ by the sign lemma in \cite[Section 2]{two}.
+In brief, for a minimal pure $C$-failure of $p$, the values of
+$D_*$ paired with single vertices of $W$ must all agree.
+Otherwise the pair of disagreeing vertices contradicts the
+second conjunct of $\Phi$ if it forces $p$, and the third if
+it omits $p$. Thus the first witness to a failure of $G$ can
+be retained after minimizing the $W$-part of the second witness.
+On the remaining active copy of the $C$-simplex, $B$ holds.
+
+\section{The positive core and a depth bound}
+For a fixed depth $m$, let $D_m(y,z)$ be a conjunction representing
+all Medvedev theorems in the two letters of implication depth at
+most $m$. Depth counts all implications including those in negations.
+There are finitely many formula classes, by recording first the
+atomic bits and then repeatedly the accessible sets of preceding
+types. The following two facts also follow from the depth calculation
+in \cite[section on maximal failures under products]{review}.
+\begin{enumerate}
+\item If $D_m$ holds at a point, its depth-$m$ truths include
+the depth-$m$ truths of a simplex root. Otherwise the disjunction
+of representatives of all depth-$m$ formulas false at the point
+would be a Medvedev theorem false there. If $D_{m+1}$ holds,
+there is even an exact simplex match at depth $m$, by testing the
+implication from the conjunction of recorded truths to the
+disjunction of recorded failures.
+\item The conjunction valuation on a product preserves $D_m$
+when both factors force $D_m$. Indeed inclusion of depth-$m$
+truth sets is respected by products. At positive depth the
+accessible preceding types of the larger theory are a subset
+of those of the smaller one, by the implications testing
+absence of each type. Hence the product assertion follows by
+induction using independent advances and deletions. Products of
+simplex matches are simplices. This also works with the second
+atom regularized, since double negation of the conjunction valuation
+has the conjunctive terminal test.
+\end{enumerate}
+
+Choose $m$ large enough to include the separator in
+Theorem~\ref{main}. Set
+\[
+                A(y,z)=D_m(y,\neg\neg z).
+\]
+Choose a maximal failure $t$ of $A$ above a failure of the given
+separator's consequent with $y$ dense. Such a point exists by
+unions of chains and every failure of that consequent under the
+premise omits $A$. On $P_0=\up t$ use raw
+$y$ equal to the first letter and $z$ equal to the double negation
+of the second. Thus $y$ is dense, $z$ regular, and $A$ is
+true exactly off $t$. At $t$ both terminal values of $z$ occur
+and $y$ is false. Otherwise the valuation has at most unary
+complexity and every Medvedev theorem holds by unary agreement
+\cite{review}. We can also use the pair $u=y,v=y\land z$ as
+inputs of $A$ on this cone without changing $A$.
+
+For a second core use $A_H(u,v)=D_{m+3}(u,v)$.
+There is a failure with $u$ dense and $v\le u$, since the
+preceding pair refutes $D_{m+3}$ using the original separator
+of depth at most $m$. Maximize this failure above the given
+point and denote its cone by $H_+$. There $u,v$ are false
+at the root, $u$ is dense, and every strict point has an exact
+simplex match in $u,v$ through depth $m+2$.
+
+\section{The three levels on the negative core}
+We require a cone with two input valuations $u,v$ satisfying
+$v\le u$, $u$ dense, and a theorem $A_N(u,v)$ of $\ML$.
+There will be two additional formulas $K_0,B_0$ with
+\[
+                    A_N\le K_0\le B_0
+\]
+on the cone. Its root will be the unique failure of $B_0$.
+A strict point will omit $K_0$, and every failure of $K_0$
+will see a truth of $K_0$ still omitting $A_N$.
+
+Here is an explicit construction. For each of three indices take
+$P_0\star M_1$, using the pair $y,y\land z$ on the old cone and
+both true on the new singleton, with conjunction on pairs.
+Use the threefold product of these enlarged cones, still by
+conjunction. Call the resulting inputs $u',v'$. Let $r'$ say
+that none of the three enlarged roots is retained. This is a
+formula test since a retained root is recognized by retaining
+both of its subcoordinates with $A$ false on the old one.
+We have $u'\le r'$ and $A(u',v')$ fails whenever $r'$ fails,
+by projection to the corresponding old root.
+
+Apply (1) to this product with $u',v',r'$. Write $u$ for its
+table value and $J_0$ for the regular test of the positive
+core. On that core let $\xi$ require that only one enlarged
+coordinate is present, and, if it is the third, that the third
+old root is absent or has advanced. Extend $\xi$ by false off
+the core. Put $v=u\land J_0\land\xi$. Thus $\neg\neg v=J_0$,
+as $\xi$ holds at every positive terminal point. Set
+\begin{gather*}
+ A_N(u,v)=\Xi_A(u,v),\qquad
+ \delta=(u\land\neg\neg v)\to v,\qquad
+ K_0=A_N\lor\delta\lor(\delta\to A_N),\\
+ B_0=\rho_{A_N}(\delta),\quad
+ \rho(x)=(\neg\neg x\to x)\lor\neg\neg x .
+\end{gather*}
+By (1), $A_N$ fails precisely when the exterior triple and some
+enlarged root are retained. In particular $u\le A_N$.
+
+On the order omitting $A_N$, the point with just the third
+enlarged root and the exterior triple is maximal and omits
+$\delta$. Drop the exterior and the third singleton, leaving
+the third old root, to see $u,\neg\neg v$ without $v$.
+At the point with the first two enlarged roots and the exterior
+triple, $\delta$ is false, since both singletons can be retained
+alone together, forcing $u$ on the core but omitting $\xi$.
+Every successor still omitting $A_N$ there can reach $\delta$
+by retaining a single enlarged root. Thus the first two roots
+give relative double negation of $\delta$ without $\delta$.
+Together these facts give failure of $B_0$ at the whole tuple.
+
+Take the canonical theory in $u,v$ of that valuation and maximize
+failure of $B_0$ above it. Denote the resulting cone by $N_+$.
+The conditions $v\le u$, $\neg\neg u$, $u\le A_N$ persist.
+Also $A_N\le K_0\le B_0$ by the relative unary definitions.
+Failure of $B_0$ gives a strict successor forcing relative double
+negation without $\delta$, so omitting $K_0$. Failure of $K_0$
+always gives a successor forcing $\delta$ without $A_N$.
+Finally, a failure of $A_N$ can be advanced to one forcing
+$B_0$ while still omitting $A_N$, using the strict successor
+just found when necessary.
+
+\section{The two sides and the formula on two letters}
+The two sides in the model for $O_B$ are
+\[
+ X_c=P_0\star N,\qquad Y_w=H'\star b\star l .
+\]
+The visible marker $r$ holds exactly on the pure $X_c$-side.
+All other formulas below are in $y,z$ alone. We describe the
+two-letter valuation using the tags which define its coordinates.
+\begin{enumerate}
+\item The raw valuation on $P_0$ is as in Section 3.
+On $N=N_+\star M_3$ use (1) with $u,v$ from $N_+$,
+$r_0=A_N(u,v)$, table letter $z$ and regular marker $y$.
+\item On $H'=H_+\star M_3$ use (1) with $u,v$ from $H_+$,
+$r_0=A_H(u,v)$, table letter $y$. Set $z$ to be $y$
+on the positive part and false elsewhere. Its terminal values
+therefore give exactly the required marker of (1).
+\item The factor $b$ is a two-vertex simplex with $y$ true
+and $z$ true just at singletons. Its full team is called lower.
+The factor $l$ is a singleton with both letters false.
+\end{enumerate}
+Use conjunction of retained values of $z$ throughout. For $y$
+use conjunction of retained values with the following additional requirements.
+\begin{enumerate}
+\item $b$ and the positive part of $H'$ may not both be retained.
+\item If $N$ and the second side are both retained, then $z$
+holds on the $N$-coordinate and $b$ is absent or not lower.
+\end{enumerate}
+Each requirement is a disjunction of absence tests and conditional
+coordinate truths. Thus these are among the allowed valuations.
+
+For a set $S$ of terminal bits in order $y,z$, write $g_S$ for
+its regular guard and $[S]R=g_S\to R$. We use $[y+]$ for the
+guard of bit $y=1$, and similarly for $[z+]$. On the model these
+operators retain all coordinates of the indicated bits and restrict
+the other coordinates to their available parts of those bits.
+For example $[y+]$ retains all of $P_0,H',b$, drops $l$ and
+keeps only the positive part of $N$. This follows from the product
+order, where the corresponding tuple is the least point with the
+required guard. The empty restriction gives truth.
+The terminal assignments are
+\[
+\begin{array}{c|ccccc}
+ &P_0&N&H'&b&l\\ \hline
+ yz &10,11&01,11&10,11&11&00 .
+\end{array}
+\]
+
+Use the following formulas, with the tests on the right in
+the first five lines taken from Section 2 with the displayed
+argument order.
+\begin{align*}
+ T_P&=[y+]\bigl((\neg\neg z\to z)\to A(y,z)\bigr),\\
+ T_H&=[y+]\bigl([11](z\to y)\to \Xi_{A_H}(y,z)\bigr),\\
+ T_N&=[z+]\Xi_{A_N}(z,y),\\
+ K_N&=T_N\lor[z+]\bigl(\Lambda\to (K_0)_E(S,P)\bigr)
+                                         &&\text{using }(z,y),\\
+ B_N&=T_N\lor[z+]\bigl(\Lambda\to (B_0)_E(S,P)\bigr)
+                                         &&\text{using }(z,y),\\
+ \pi&=[y+]\neg\neg z,\qquad
+ U=T_P\land B_N\land(K_N\lor\pi),\\
+ V&=T_H\lor g_{\overline{00}}\lor[11](y\to z).
+\end{align*}
+Here $K_0,B_0$ denote the binary formulas of Section 4.
+The remaining two clauses detect interaction between the sides.
+Put
+\begin{align*}
+ a_1&=[11]y,\qquad d_1=[10]y,\qquad j_1=[11]z,\\
+ e_1&=\neg\neg z\lor\neg z,\qquad
+ k_1=(y\to e_1)\to e_1,\\
+ \Psi&=g_{\overline{01}}\land
+       [y+]\bigl(((a_1\land d_1)\to(j_1\lor y))
+                       \land(k_1\to(a_1\lor d_1))\bigr),\\
+ \Pi&=[y+]\bigl((j_1\to y)\to y\bigr),\\
+ s&=U\land V\land\bigl(T_N\lor(g_{\overline{00}}\land\Pi)\bigr)\land(T_H\lor\Psi).
+\end{align*}
+Bars designate complements in the four assignments.
+We have $s\in\ML$ because $T_P,T_H,T_N$ are in $\ML$ and
+every conjunct is implied by their conjunction.
+
+\section{Checks of the tests}
+We first establish the following evaluations.
+\begin{enumerate}
+\item $T_N,K_N,B_N$ ignore every coordinate outside $N$.
+On $N$ their failures require the whole negative triple and
+a nonempty $N_+$-part. There the values are respectively
+$A_N,K_0,B_0$ at that part.
+\item On $X_c$ alone $T_P$ is the conditional $A$-test on $P_0$.
+On $Y_w$ alone it is true. It is also true on every mixed tuple
+with no $N$ and a $P_0$-coordinate forcing $y$.
+\item On $X_c$ alone $T_H$ is true. It is also true on every
+mixed tuple with a terminal $Y_w$-coordinate. On $Y_w$ alone
+it fails precisely when the whole root of $H'$ is retained.
+On mixed tuples with no $N$ and a $P_0$-coordinate forcing
+$y$, a failure requires that same root of $H'$.
+\end{enumerate}
+
+For 1 restrict to $[z+]$. Every retained coordinate outside
+$N$ is then positive for $y$. At an exterior $01$-vertex of
+$N$ combined with any such extra terminal vertex, $z$ holds
+by conjunction. If a point omits the $E$ of (1) with an extra
+part present, keep an extra terminal vertex alone with the
+negative part. The exclusion in Section 2 applies.
+Thus any failure of $\Xi_{A_N}$ is witnessed on $N$ itself,
+as is a failure of either implication with antecedent $\Lambda$.
+On $N$ the values follow from (1) since $F$ has the same value
+as $A_N$ on the active copy. If the coordinate is absent all
+three formulas hold.
+
+For 2, on $X_c$ the $[y+]$ test retains only the positive
+part of $N$ in addition to $P_0$. At an extension forcing
+$\neg\neg z\to z$, that extra part has $z$ true and $y$
+true, and therefore preserves $D_m$ by Section 3. Failure
+of $A$ on $P_0$ is detected by dropping the entire $N$-part,
+since $z$ is regular on $P_0$.
+
+On $Y_w$ the test drops $l$. At an extension forcing
+$\neg\neg z\to z$, the positive part of $H'$ is absent or
+strictly above its root, since $z$ there is the pure coatom.
+The marker $b$ is absent or a singleton. If the positive part
+is retained, replace it by an exact simplex match in $u,v$
+through depth $m+2$. This reproduces the two raw letters through
+that depth at the entire tuple. Indeed the positive pure value
+of each raw letter is then true, and the table (1) uses just
+$u,v$ and constants. The remaining operations are conjunction
+and the presence condition for $b$. Thus the depth induction
+of Section 3 applies by matching the retained core type and
+keeping the same finite coordinates. The required persistence
+of the matched table follows since $v\to u$ is among the
+matched truths, and its positive pure value is constant true.
+If the positive part is
+absent the tuple already lies on a finite simplex. In either
+case $A(y,z)$ holds, as its depth is at most $m+2$.
+Adding a $P_0$-coordinate with $y$ true preserves this assertion
+at each test point by the product property for $D_m$, applied
+to $y,\neg\neg z$. In fact on such a $P_0$-cone only a regular
+marker varies, so it is already the pullback of a
+valuation on the simplex of terminal colours by the support map.
+
+The same reasoning gives an additional observation.
+If $T_P$ holds on a pure $X_c$-tuple, it still holds on adjoining
+one terminal $Y_w$-coordinate. The $[y+]$ test drops a $00$
+vertex. At a test point forcing $\neg\neg z\to z$ the retained
+$N$-part has $z$ true and $b$ cannot be lower, so the extra
+conditions on $y$ impose no change. The added vertex preserves
+$D_m$.
+
+For 3, work in $[y+]$ and seek a witness to failure of
+$\Xi_{A_H}$ satisfying $[11](z\to y)$. The witness must have
+$a_1,d_1$ both false and must force $\Lambda$.
+On $X_c$ the condition $[11](z\to y)$ makes $y$ true on
+the positive part of $P_0$, since $z$ is regular there, and
+the positive part of $N$ already has $y$ true. Thus $a_1$
+holds, a contradiction.
+
+On adding a terminal $Y_w$-coordinate to $X_c$, a $00$ vertex
+is again dropped. A $10$ vertex does not affect the
+$11$-restriction, so the preceding proof applies. A retained
+$11$ vertex may be kept alone with the negative part, which
+now comes only from $P_0$. All its mixed terminal edges with
+that part force $y$, so the exclusion by $\Lambda$ applies.
+If the vertex has been dropped we revert to the pure case.
+
+On $Y_w$ with an optional $P_0$-coordinate forcing $y$ and no
+$N$, failure of $d_1$ requires the whole negative triple of
+$H'$. Retaining both $b$ and the positive part of $H'$ violates
+$[11](z\to y)$, as one may keep just a terminal vertex of each,
+obtaining $z$ true and $y$ false. In the remaining cases a
+failure of $a_1$ requires the root of $H_+$. This proves the
+necessity. Conversely retaining the whole root of $H'$ permits
+passing to it alone. There $[11](z\to y)$ holds by definition
+and $\Xi_{A_H}$ fails by (1). This proves 3.
+
+\section{The mixed readings}
+On $X_c$ the formula $\Pi$ always holds, and $00$ is absent. Indeed after restriction
+to $[y+]$ the $N$-part has $y$ true. If $j_1\to y$ holds
+at a successor, drop $N$. The remaining $P_0$-part, if any,
+forces $j_1$ by regularity, hence forces $y$. Thus the whole
+successor forces $y$. On $Y_w$ the formula $T_N$ holds by
+check 1. The formula $\Psi$ holds on $Y_w$, and also after
+adjoining a $P_0$-coordinate forcing $y$ with no $N$.
+To see this, $01$ is absent. In $[y+]$ we have dropped $l$.
+Suppose $a_1,d_1$ hold but $j_1$ fails. The positive part of
+$H'$ cannot coexist with $b$, and if present has $y$ and $z$
+true. Thus $b$ is lower, the positive part of $H'$ is absent,
+and $d_1$ makes the negative part true for $y$. Consequently
+the whole tuple forces $y$. If $a_1,d_1$ both fail, then the
+whole negative triple and a nonempty positive part of $H'$
+are present. Keep just a terminal from the positive part and
+the third negative vertex. This mixed edge refutes $y$ and
+has no strict mixed successors. It disproves $k_1$, as needed.
+
+Consequently $s=U$ on $X_c$, while $s=V$ on $Y_w$. The
+latter fails only at the full root $w_0$ of $Y_w$, since
+$[11](y\to z)$ fails there exactly when $b$ is lower
+and $T_H$ requires the whole $H'$-root for failure.
+In the terminology of the outer observation with $p=s$,
+the order omitting $E$ is therefore precisely $(x,w_0)$ for
+$x\in X_c$. There $a$ reads $U$. We claim that $Q$ reads
+\[
+   Q_0(x)=\text{no }N\text{ retained, and }P_0
+                                  \text{ forces }y .
+\]
+When this condition holds it persists under advances retaining
+the first side. Check 2 gives $T_P$, check 1 gives $T_N$,
+and $\Psi$ holds as just shown. On any mixed successor forcing
+$d$, $V$ holds also in the mixed tuple. Indeed, if $T_H$ fails
+there, the $H'$-root is present by check 3. Thus $l$ is absent
+or $b$ is not lower, since the second side is strictly advanced.
+In the latter case $[11](y\to z)$ still holds, since this is
+true on the second side and the positive part of $P_0$ has
+$z$ true. The extra prohibition on $y$ cannot destroy that
+implication. Pure successors satisfy $d\to p$ by the pure
+values. This proves sufficiency.
+
+For necessity it suffices to find a mixed successor with its
+second coordinate strictly above $w_0$ and with $T_H,\Psi$
+both false. We always retain the $H'$-root and drop $l$,
+so $T_H$ fails. The following witnesses to failure of $\Psi$
+may advance further, since we use persistence of failure
+toward the initial tuple.
+\begin{enumerate}
+\item If $N$ is present with a terminal of bit $01$, the first
+conjunct of $\Psi$ already fails. Otherwise, if $N$ is present,
+keep one of its $11$ terminals, the lower $b$, and the whole
+negative triple of $H'$, dropping everything else.
+Here $d_1$ fails on the negative triple. The test $a_1$ fails
+because $N$ and lower $b$ prevent $y$. Yet $k_1$ holds. Every
+mixed point can reach a mixed terminal pair, and all such pairs
+force $y$, since $b$ cannot remain lower on such a pair.
+\item Suppose only $P_0$ is present on the first side and
+$y$ fails. If $a_1$ fails there, keep the positive restriction
+of this coordinate with the entire negative triple of $H'$.
+Then $a_1,d_1$ fail while $k_1$ holds, by the conjunction
+valuation at every mixed terminal pair. If $d_1$ fails instead,
+use the negative restriction with the positive root of $H'$,
+with the same effect.
+\item If both tests hold on $P_0$ but $y$ fails there, keep
+that coordinate with lower $b$ only. Now $a_1,d_1$ hold while
+$j_1,y$ fail.
+\end{enumerate}
+All the indicated secondary witnesses lie in $[y+]$ and
+therefore refute the appropriate guarded implication.
+This proves the claim about $Q$.
+
+We also need the following two facts for $D_*$.
+Let $X_0$ consist of the points of $X_c$ omitting $U$.
+We use them for $x\in X_0$ and $w>w_0$.
+\begin{enumerate}
+\item If $T_N$ fails at $x$, then $D_*$ fails at $(x,w)$.
+Indeed advance the $N$-part to a failure of $T_N$ forcing
+$B_N$, by check 1 of Section 6 and the last assertion of
+Section 4. Retain only that part on the first side, and advance
+the second side to a terminal vertex. This first part forces
+$U$ since $\pi$ holds without $P_0$. If the terminal vertex
+is $00$, its presence makes $g_{\overline{00}}$ false and hence
+$s$ false, giving the required failure of $D_*$. If the vertex has first bit
+$1$, keep it together with the $11$-restriction of $N$.
+On this last restriction $z$ fails at the root by the positive
+coatom condition of (1), since $A_N$ fails. The extra
+condition on $y$ makes $y$ fail at the pair, while
+$j_1\to y$ holds there. Indeed $j_1$ forces $z$ on the
+remaining $N$-part, which suffices for $y$ since the second
+coordinate is terminal. Thus $\Pi$ fails at the tuple with
+the full $N$-part. This gives a mixed failure of $s$ while both pure restrictions
+force $s$, as required.
+\item If $T_N$ holds at $x$ and $w$ is terminal, $D_*$ holds
+at $(x,w)$. On mixed successors $T_N$ persists and $T_H$
+holds by check 3. When $a$ holds, $T_P$ holds on the pure
+first side and therefore at the pair by the observation
+after check 2. This gives $s$ at every required successor.
+\end{enumerate}
+
+\section{Conclusion of the reduction}
+First inspect $B(U,Q_0)$ on $X_c$. The terminal partition of
+$Q_0$ is into $P_0$ and $N$, respectively, by density of $y$
+on $P_0$. On the pure $N$-side the value of $U$ is $B_N$ and
+fails just at its root $n_0$, by check 1. The order omitting
+$E'$ in the binary test therefore consists of the copy of
+$P_0$ with $n_0$ fixed. On this copy $J'\to q$ reads the
+original $y$, and $h'\to b$ reads
+\[
+                            T_P\land\pi .
+\]
+Indeed a successor forcing $h'$ has $B_N$ true or has dropped
+$N$. The two displayed tests then suffice for $U$. Failure
+of $T_P$ is seen on dropping $N$, and failure of $\pi$
+is seen by advancing $N$ to a strict point omitting $K_N$
+while forcing $B_N$. On the copy, $\pi$ is exactly the
+original regular $z$ of $P_0$. The test $T_P$ is dense there.
+Hence the relative double negation of $T_P\land\pi$ is $z$.
+Since $A$ uses its second argument only under double negation,
+the translation of $A$ fails at the copy root. This is the
+unique failure of $F'$, as $U=T_P$ on the pure $P_0$-side.
+We obtain failure of $B(U,Q_0)$, and thus failure of $B_E(a,Q)$
+at the whole product root.
+
+For completeness we verify the remaining outer conditions.
+All terminal points force $s$, giving $\neg\neg p$.
+On a mixed tuple omitting $R$ and forcing $d$, suppose both
+$D_*$ and $\neg_R D_*$ fail. If relative double negation
+of $D_*$ holds, $j$ fails as desired. Otherwise the tuple sees
+successors omitting $R$ with $D_*$ and with $\neg_R D_*$,
+respectively. By the first fact about $D_*$ the former has
+$T_N$ true. Since $U$ fails there, the $P_0$-root is retained.
+The latter must have $K_N$ false. Indeed truth of $K_N$ would
+force $B_N$ and thus require the $P_0$-root. Keeping just
+this root and advancing the second side to a terminal point
+would give $D_*$ by the second fact, still omitting $R$.
+Therefore the original tuple retains the $P_0$-root and has
+$K_N$ false. Advance just $N$ to force $K_N$ while still
+omitting $T_N$, by Sections 4 and 6. This tuple still omits
+$U$ and fails $D_*$. Every successor omitting $R$ must now
+retain the $P_0$-root and so can reach $D_*$ as before.
+This disproves $j$ at the original tuple.
+
+At a failure of $F$ retaining the $P_0$-root, keep only this
+first-side coordinate. This gives $L_*$ by the second fact.
+If that root is not retained, every successor still omitting
+$R$ must keep $T_N$ false, since $U$ fails. Thus $M_*$ holds
+by the first fact. This gives $\neg_F\neg_F(L_*\lor M_*)$.
+Also $L_*,M_*$ cannot both hold at a failure of $F$, by
+advancing only the second side to a terminal vertex. Consequently
+a failure of $F$ with $L_*$ requires the $P_0$-root.
+A failure of $F$ with $\neg_E Q$ has no $P_0$-part by density
+of $y$ there and the calculation of $Q$. It therefore keeps
+the $N$-root. The two witnesses for failure of $G$ together
+require both first-side roots and the whole second side.
+Conversely the whole root sees both witnesses, by keeping
+only $P_0$ or only $N$ on the first side. It is the unique
+failure of $G$. This proves $\Phi$ and $B_E(a,Q)\to G$
+throughout and refutes $O_B(s,\neg\neg r)$, as required.
+
+This is a conditional construction from an assumed separator.
+It leaves open whether every such binary substitution with a
+fresh regular marker belongs to $H$.
+
+\begin{thebibliography}{9}
+\bibitem{two}\emph{A single Medvedev theorem and two terminal
+colours}, companion note, \texttt{ml-two-colour.tex}.
+\bibitem{review}\emph{Finite frames and free algebras in Friedman's
+Problem 41}, companion review, \texttt{friedman41-followup-review.tex}.
+\bibitem{it}\emph{Iterating a single substitution with regular
+parameters in the Medvedev uniqueness problem}, companion note,
+\texttt{ml-iteration.tex}.
+\bibitem{woj} P. Wojtylak, \emph{On a problem of H. Friedman and its
+solution by T. Prucnal}, Reports on Mathematical Logic 38 (2004), 69--86.
+\end{thebibliography}
+\end{document}
+

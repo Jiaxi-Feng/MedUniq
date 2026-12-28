@@ -1,0 +1,488 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\up}{\mathord{\uparrow}}
+\title{Three colours and the uniqueness of Medvedev logic}
+\author{Research note}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose $H$ is a structurally complete intermediate logic with
+the disjunction property. We reduce $H=\ML$ to the case of one
+Medvedev theorem observed with three terminal colours, where every
+failure sees at least two colours. The key step is an ordered
+minimization of two parts of a finite team. A formula on one face
+preserves the failure during the first minimization. An equation
+with a unary formula on a second face preserves it during the
+second. We also give a two-variable bound for
+parallel substitutions and an exact threshold for the number of
+fixed parameters in the scalar second-iterate problem.
+\end{abstract}
+
+\section{Setting and inputs}
+A simplex $M_V$ consists of all nonempty subsets of a finite
+nonempty set $V$, in reverse inclusion order. Its points are
+called teams. Medvedev logic $\ML$ is validity on the simplices
+under all persistent valuations. Throughout, $H$ is as in the
+abstract and $X$ is the prime-filter model of the countably
+generated free $H$-algebra. Its root exists by the disjunction
+property. We use $\mathsf{KP}\subseteq H\subseteq\ML$
+\cite{woj}. The uniqueness question asks whether the last
+inclusion must be equality.
+
+For a finite colouring of terminal assignments by Boolean tests
+let $g_D$ be the double negation of the test for membership in $D$.
+It holds just when all terminal extensions have colours in $D$.
+Write $[D]T=g_D\to T$. Colour sets in subscripts may be written
+as lists, so $[ab]$ uses the two-element set $\{a,b\}$. On a
+simplex this operator tests $T$ on the whole $D$-part of the team,
+returning true when that part is empty. A bar denotes complement
+in the palette under consideration.
+
+For a formula $L$ let $L_E(P_1,\ldots,P_k)$
+replace bottom by $E$ and each letter $x_i$ by $E\lor P_i$,
+preserving the three binary connectives. The result holds wherever
+$E$ holds. On the order of points omitting $E$ it evaluates $L$
+with the restricted inputs, by induction on implications.
+Write
+\[
+             \rho(v)=(\neg\neg v\to v)\lor\neg\neg v .
+\]
+
+We identify explicitly two inputs from the companion arguments.
+\begin{enumerate}
+\item If $H\ne\ML$, there is a formula
+$\theta(v,y)=P(v,y)\to\rho(v)$ in $\ML\setminus H$.
+There is also a separator
+$A(u,v)=(\neg\neg u\land(v\to u))\to L(u,v)$.
+These are the two-variable reductions in the section on
+a single unary conclusion in \cite{review}.
+For the four-colour variant only, we use the reduction
+to a dense letter and a regular letter in the same review.
+\item We use finite products of canonical cones with deletion of
+coordinates. A point of such a product retains a nonempty set
+of factors and a point in each. A successor can advance each
+retained point and delete any coordinates, leaving at least one.
+Factors may also be singletons. Formula evaluations specified
+by the pure-side tests and conditional coordinate truths below
+validate $H$ \cite[Section 5]{it}.
+\end{enumerate}
+For the second input, the free frame on a larger alphabet maps
+boundedly onto the product of two free frames by taking the
+least restrictions to opposite fresh tag guards and forgetting
+the tag. This uses complementary-guard amalgamation. Iterate the
+map and pass to the cone of the prescribed tuple. A singleton
+factor may be obtained by taking a terminal cone. A conditional
+test of $T$ in one coordinate pulls back to the implication from
+its tag guard to $T$, and absence of a coordinate is a guard.
+Hence all valuations used below pull back to formula valuations.
+We can evaluate them at a preimage of the product root.
+No validity for arbitrary valuations on infinite products is used.
+
+\section{One input and three colours}
+Use exactly three visible colours $a,b,c$, given by a surjection
+from the assignments to two marker letters. Call a formula
+$u\in\ML$ eligible if
+\[
+                  H\vdash g_i\to u\qquad(i=a,b,c).
+\]
+Other letters may occur in $u$. An observation $B(p,g)$
+uses only $p$ and the visible guards. Validity of this formula
+uses the indicated interpretations of the guards.
+
+\begin{theorem}\label{three}
+The following conditions are equivalent.
+\begin{enumerate}
+\item $H=\ML$.
+\item For every eligible $u$ and every observation $B(p,g)\in\ML$,
+we have $B(u,g)\in H$.
+\item For every eligible $u$ and every canonical point of full
+support, each finite list of observations in $u$ and the guards
+can be reproduced at the root of a finite coloured simplex, with
+$u$ interpreted by a single persistent letter.
+\end{enumerate}
+For a counterexample to 2 under $H\ne\ML$, the eligibility
+implications may even be required to hold in $\IPC$.
+\end{theorem}
+
+Use the following expressions in $p$ and the visible guards.
+\begin{align*}
+ d&=[ab]p,& U&=[ac]p,& V&=[bc]p,\\
+ m&=g_{ab}\lor g_{ac}\lor g_{bc},&
+ E&=g_{ab}\lor d,& F&=E\lor U,\\
+ D&=(d\land U\land V)\to(m\lor p),&
+ \Delta&=(E\lor U)\leftrightarrow\rho_E(V).
+\end{align*}
+A point omitting $E$ is called active. If the single-colour
+conditions hold, an active point sees all three colours.
+For a binary formula $\theta$ put
+\[
+ \mathcal O_\theta(p)=
+   \bigl(\Delta\land(\theta_E(V,D)\to F)\bigr)\to F .
+\]
+The formula $D$ rules out an extension of full support
+where all three two-colour restrictions force $p$, yet the whole
+team omits $p$.
+
+\begin{lemma}\label{minimize}
+If $\theta\in\ML$, then $\mathcal O_\theta(p)\in\ML$.
+This holds for arbitrary valuations of $p$ on a simplex.
+\end{lemma}
+\begin{proof}
+Suppose a team forces the premise and omits $F$. Write its
+three parts as $A,B,C$. Thus $C$ is nonempty, $A\cup B$
+is nonempty and omits $p$, and $A\cup C$ omits $p$.
+We allow an individual part $A$ or $B$ to be empty.
+
+First shrink $B$ to an inclusion-minimal $B_0\subseteq B$
+such that $A\cup B_0$ is nonempty and omits $p$. The resulting
+team still omits $F$ because $U$ is independent of $B$.
+Every active subteam now has exactly $B_0$ as its $b$-part.
+Indeed a smaller $b$-part witnessing activity would still do so
+on restoring all of $A$, by persistence of failure under enlargement.
+
+Next shrink $A$ to an inclusion-minimal $A_0\subseteq A$
+such that $A_0\cup B_0$ is nonempty and omits $p$.
+To see why $F$ still fails, consider the active subteams
+\emph{before} this second shrinking. Their $b$-part is fixed.
+Their $a$-parts range over $A'\subseteq A$ for which
+$A'\cup B_0$ is nonempty and omits $p$, and their $c$-parts
+range independently over the nonempty subsets of $C$.
+Projection to the $c$-part is bounded, since one can retain the
+current $a$-part while shrinking $C$. On this order $V$ tests
+$p$ at $B_0\cup C'$ and so depends only on $C'$.
+Therefore $\rho_E(V)$ has the same value at $A,B_0,C$ and
+$A_0,B_0,C$. The equation $\Delta$ transfers the failure of
+$U$ to the latter team. This proves the asserted preservation
+of the failure of $F$.
+
+Above $A_0,B_0,C$, activity fixes both of the first two parts.
+The active order is precisely $M_C$. Thus $\theta_E(V,D)$
+holds there by $\theta\in\ML$. This contradicts the second
+conjunct of the premise at a team still omitting $F$.
+\end{proof}
+
+\section{Realizing the three faces}
+Assume $\theta=P(v,y)\to\rho(v)\in\ML\setminus H$.
+Take a maximal failure $x$ of $\theta$ in $X$ by the chain
+union argument. At $x$ the premise $P$ holds, since a witness
+to the failed implication is itself a failure. Consequently on
+$Y=\up x$ both $\theta$ and $\rho(v)$ hold exactly off $x$.
+
+Refine $a$ into two hidden colours $h$ and $k$ by a fresh marker.
+Use the product of copies of $Y$ in colours $h,b,c$ and a
+singleton of colour $k$. On the three copies use the original
+values of $v,y$, with conjunction across retained copies, and
+give the singleton both letters true. The visible marker values
+are given by one representative assignment for each visible
+colour, with conjunction on tuples. The hidden bit distinguishes
+$h$ from $k$. Define
+\begin{align*}
+ K&=[h]\theta,& L&=[b]\theta,& Z&=g_{\bar k},& N&=g_{\bar b},\\
+ R&=[c]\rho(v),& T&=[c]v,& Q&=[c]y .
+\end{align*}
+Here a bar denotes the absence of the indicated colour.
+Set
+\[
+ u=(K\lor Z\lor L)\land(K\lor Z\lor R)
+       \land(L\lor T)\land(K\lor N\lor Q).
+\]
+Every conjunct contains $K$ or $L$, so $u\in\ML$.
+On a single visible colour each conjunct has a vacuous guard
+or an absence test giving truth, provably in $\IPC$.
+
+On the product $K$ fails exactly when the $h$-coordinate is
+present at $x$, and the analogous statement holds for $L$ and
+$b$. On the $ab$-restriction of a tuple the last three
+conjuncts of $u$ are true, leaving just $K\lor Z\lor L$. Thus after
+substituting $u$ for $p$ the active points are precisely
+\[
+                  (x_h,*_k,x_b,z_c),\qquad z\in Y .
+\]
+This order is a copy of $Y$. The $ac$-restriction at such a
+point reads $\rho(v)$ at $z$, since $L,N$ become true.
+The $bc$-restriction reads $v$ at $z$, since $K$ becomes true.
+Consequently $U=\rho(v)$ and $V=v$ on the copy, $\Delta$
+holds everywhere, and $F$ fails exactly at its root.
+
+We claim that $D$ on this copy reads $y$ at $z$.
+At a full successor on which $d,U,V$ hold, the first three
+conjuncts of $u$ hold by the respective two-colour tests.
+If $y$ holds at $z$, the fourth holds by persistence.
+If $y$ fails, drop $k$, keep $h$ at $x$, and advance $b$
+to any strict successor of $x$ while keeping $c$ at $z$.
+Such an advance exists since $\theta$ is classically valid.
+The resulting tuple has full visible support, $Z,L$ true,
+and $K,N,Q$ false. It forces $d,U,V$ but omits $u$.
+This proves the claim.
+
+It follows that $\theta_E(V,D)$ fails at the only failure
+of $F$. Hence $\mathcal O_\theta(u)$ fails at the product
+root, and by the product argument is outside $H$.
+
+\begin{proof}[Proof of Theorem~\ref{three}]
+The construction and Lemma~\ref{minimize} show that either
+2 or 3 implies 1. Condition 1 gives 2 by substitution. For 3,
+conjoin the observations true at the given point and take the
+disjunction of those false there. Include the absence tests
+$g_{\bar i}$ among the false observations to preserve full
+support. The implication from the conjunction to the disjunction
+fails in $H=\ML$ and therefore on a finite simplex. Restrict
+to a witnessing team and interpret the new letter by the value
+of $u$ there and on its subteams.
+\end{proof}
+
+With two visible colours instead of three, the corresponding
+single-colour condition forces every failure to have full support.
+The common-colour realization theorem of \cite{common} then gives
+the finite observation property for every candidate $H$.
+Thus three is the first palette size for which this version of
+the observation property can distinguish a proper candidate.
+This settles the reduction question about one missing colour
+in \cite{common}. It leaves the unrestricted realization claim
+in Theorem~\ref{three} to be proved or refuted.
+
+\section{One ordinary fixed parameter}
+For this section the fixed parameter $q$ is an arbitrary letter.
+It may occur without double negation.
+\begin{theorem}\label{ordinary}
+Suppose $t_1(p,q),\ldots,t_l(p,q)\in\ML$, and
+$B(x_1,\ldots,x_l,q)\in\ML$. Then
+\[
+                  B(t_1,\ldots,t_l,q)\in H.
+\]
+In particular $t(t(p,q),q)\in H$ for every binary $t\in\ML$.
+\end{theorem}
+\begin{proof}
+Write $C=\neg\neg q$, $W=\neg q$ and $a=C\to q$.
+We have $q\leftrightarrow C\land a$ in $\IPC$.
+On $W$, all $t_i$ are true. Indeed $q$ is then constantly
+false, and every unary theorem of $\ML$ holds in $H$ by
+the five unary types in \cite{review}. Also $a$ holds there.
+
+For clarity, the common-colour proof in \cite{common} needs just
+the following two facts about the input list at a root of
+two-colour support. The inputs hold throughout the $W$-side.
+Every point of full support has a full successor where all
+the inputs hold. For our list $t_1,\ldots,t_l,a$, to see the
+second fact first advance the least $C$-restriction to a point
+forcing $q$. Retain the $W$-restriction by complementary-guard
+amalgamation. The resulting full point forces $a$. Next put
+$e=C\lor W$ and $t=\bigwedge_i t_i$. The formula $(t\to e)\to e$
+belongs to $\ML$ and to the right fragment, hence to $H$
+by right-fragment agreement \cite[Section 1]{it}. We can thus
+advance once more to a full point forcing $t$.
+
+Here is the finite realization argument. On full points record each
+input at the point and at its least $C$-restriction. Its $W$-value
+is always true. Translate an implication at each support by
+conjoining the implications of the translated arguments at every
+nonempty subsupport, evaluated on the full order. This is correct
+because any pure successor can be lifted to the restriction of a
+full successor by amalgamation with the opposite side. Filter
+the full order by all subformulas of the finitely many translations,
+including the recorded inputs, ordering truth sets by inclusion.
+A true implication is respected at every larger record and a false
+one retains an actual witness. The finite order has a greatest
+record by joint cofinality, since points with all inputs true
+agree thereafter on every translation.
+
+A finite rooted order with greatest point is a bounded image
+of a simplex. Use one vertex for each nonextremal point and two
+spares. Send the whole team to the root, a team omitting a
+nonempty chain of nonextremal vertices and nothing else to the
+greatest member of that chain, and all remaining teams to the
+greatest point. Appending a greater point to a chain or dropping
+a spare gives the back condition. Use the singleton simplex
+for a one-point order.
+
+Give these vertices colour $C$ and add one $W$-vertex.
+On a mixed team and on its $C$-part use respectively the two
+records at the image of that $C$-part. On the $W$-vertex put all
+inputs true. This is persistent because each full record implies
+the corresponding restricted record. The same translation now
+recovers the chosen observations on the simplex. In particular
+we can interpret $q$ by $C\land a$ there. Failure of the displayed
+formula at the free root would contradict $B\in\ML$.
+\end{proof}
+
+\section{Two simultaneous substitutions}
+We give explicit substitutions. For complementary guards
+$C=\neg\neg q$, $W=\neg q$, write $[C]T=C\to T$ and similarly
+for $W$. For a variable $s$ put
+\[
+ e=C\lor W,\qquad d=[W]s,\qquad E=W\lor d,\qquad F=E\lor[C]s .
+\]
+For a binary formula $A$ and arbitrary expressions $P,Q$ write
+\[
+             \Omega_A(P,Q)=(A_E(P,Q)\to F)\to F .
+\]
+If $A\in\ML$, this belongs to $\ML$. Indeed at a team omitting
+$F$, keep the $C$-part and minimize the $W$-part still omitting
+$s$. The team still omits $F$ and its active subteams, those
+omitting $E$, form precisely the simplex on its $C$-part.
+There $A_E(P,Q)$ holds. This gives a witness to failure of
+$A_E(P,Q)\to F$ above every failure of $F$.
+
+\begin{theorem}\label{two}
+If $H\ne\ML$ there is a simultaneous substitution $\sigma$
+in $s,v$ with just the fixed regular parameter $C$ such that
+\[
+ s\to\sigma s,\quad v\to\sigma v,\quad
+ \sigma s\to\sigma v,\quad e\to\sigma v
+                      \quad\text{belong to }\IPC,
+\]
+both components belong to $\ML$, and
+$\sigma^2s\notin H$, $\sigma^2v\in H$.
+\end{theorem}
+\begin{proof}
+Take $A(u,v)=(\neg\neg u\land(v\to u))\to L(u,v)$
+in $\ML\setminus H$ and put $B=A\lor u$. Take a witness to the failed implication $A$ satisfying
+its premise and omitting $L$. It omits $u$, since otherwise
+$L$ would agree on the cone with the unary Medvedev theorem
+$L(\top,v)$, which belongs to $H$. Thus $B$ fails there.
+Choose a maximal failure $x$ of $B$ above this witness and put
+$Y=\up x$. Throughout $Y$ the letter $u$ is dense and $v\le u$.
+Both letters are false at $x$, and $B$ holds exactly off $x$.
+
+Use the further guards $H_1=W\land\neg\neg s$,
+$H_2=W\land\neg s$ and put
+\[
+ J=[H_1]B(s,v),\qquad K=J\lor\neg H_2,\qquad R=[C]B(s,v).
+\]
+Here brackets with a formula mean implication from it. Put
+\begin{align*}
+ \sigma s&=s\lor\bigl(K\land R\land(J\lor[C]s)\land
+                 \Omega_A(d\to(e\lor v),v)\bigr),\\
+ \sigma v&=s\lor v\lor
+            \bigl((J\lor[C]s)\land(K\lor[C]v)\bigr).
+\end{align*}
+The membership claims for $\ML$ follow from $J,R,\Omega_A\in\ML$.
+Inflationarity and $\sigma s\to\sigma v$ follow directly,
+since $K\land(J\lor[C]s)$ implies the last disjunct of
+$\sigma v$. On $C$ we have $J$, and on $W$ both conditional
+$C$-tests hold. Thus $e\to\sigma v$ is intuitionistically valid.
+
+Use a product of two copies of $Y$, of colours $C$ and $W$,
+and a singleton also of colour $W$. Give $s,v$ the values $u,v$
+on each copy, both false at the singleton, and both false on
+tuples with at least two coordinates. These are admissible pure-side
+valuations. The guards $H_1,H_2$ select the $W$-copy and the
+singleton respectively by density of $u$.
+On pure $C$, $\sigma s=B$ since $F$ holds there. On pure $W$,
+$\sigma s$ fails exactly at the tuple retaining both the
+$W$-root and the singleton, since $K$ fails just there on that
+side. Consequently after substitution the active points are
+precisely the tuples with these two coordinates fixed and an
+arbitrary $C$-coordinate $z$. The new $F$ fails only at the
+whole root.
+
+On the active copy $\sigma v=v(z)$ by $v\le u$. The reading
+$\sigma(d\to(e\lor v))$ equals $u(z)$. Indeed on a mixed
+successor forcing $\sigma d$ we have $K$ true, so $u(z)$
+suffices for $\sigma v$. If $u(z)$ is false, drop only the
+singleton. Then $K$ holds but $J$ and $[C]s$ fail, so
+$\sigma v$ fails. The translated $A$ therefore fails at the
+unique failure of $\sigma F$. This gives failure of
+$\sigma\Omega_A$ and hence of $\sigma^2s$ at the root.
+Finally $H\vdash\neg\neg\sigma s$ by classical validity.
+Thus $\sigma H_1$ is equivalent to $W$ in $H$, and
+$W\to\sigma v$ holds. On $W$ the formula $B(\sigma s,\sigma v)$
+reduces to the unary Medvedev theorem $B(s,\top)$ evaluated at
+$\sigma s$. Hence $\sigma J$ and $\sigma^2v$ belong to $H$.
+\end{proof}
+
+\section{One varying letter and two regular parameters}
+
+\begin{theorem}\label{scalar}
+If $H\ne\ML$, there exists $t(s,\neg\neg q,\neg\neg r)\in\ML$
+with $\IPC\vdash s\to t$ and $t[s:=t]\notin H$.
+Thus allowing two fixed regular parameters suffices for the
+second-iterate test to characterize equality with $\ML$.
+\end{theorem}
+\begin{proof}
+By the dense and regular reduction in \cite{review}, take a
+binary formula
+\[
+ A(s,r)=\neg\neg s\to L(s,\neg\neg r)
+                    \quad\text{in }\ML\setminus H .
+\]
+The form with a density premise is equivalent for this purpose
+to replacing the first argument by $\neg\neg s\to s$, since
+this expression is dense and agrees with $s$ under the premise.
+Put $B=A\lor s$. As in the preceding theorem, choose a maximal
+failure $x$ of $B$ above a failure of $L(s,\neg\neg r)$
+satisfying the density premise. Such a failure also omits $s$,
+since $L(\top,\neg\neg r)$ is a unary Medvedev theorem.
+On $Y=\up x$, the first letter is dense and $B$ is true exactly
+off $x$.
+
+Keep $C,W,e,d,E,F,H_1,H_2$ as above. Put $b=\neg\neg r$ and
+\[
+ J=[H_1]B(s,b),\qquad K=J\lor\neg H_2,\qquad R=[C]B(s,b).
+\]
+Use the single term
+\[
+ t=s\lor\bigl(K\land R\land(J\lor[C]s)
+                \land\Omega_A(d\to(e\lor s),[C]b)\bigr).
+\]
+It belongs to $\ML$ and is inflationary. Use the preceding
+three factors. Give $s$ its original value on each copy of $Y$
+and false elsewhere. Give $r$ its original value on the copies
+and false elsewhere. The calculation of the pure values of $t$
+is identical to that of $\sigma s$. In particular after the
+substitution $s:=t$ the active order is the copy of $Y$
+with the two external coordinates fixed, and $F[s:=t]$ fails
+only at the whole root.
+
+On this copy $[C]b$ reads the original regular marker of the
+$C$-coordinate. In particular it is regular on the active order.
+The substituted first reading
+$(d\to(e\lor s))[s:=t]$ gives precisely the original $s$ at
+the $C$-coordinate $z$. Indeed when $s$ holds at $z$,
+every mixed successor forcing $[W]t$ has $K$ true, $R$ true
+and $[C]s$ true. In particular $F$ and the original $\Omega_A$
+are true there, whence $t$ holds. If $s$ fails at $z$, dropping
+just the singleton makes $[W]t$ true but leaves $J,[C]s$ and
+the raw mixed $s$ false, so $t$ fails. The translated $A$ now
+fails at the unique failure of $F[s:=t]$. This refutes the
+second occurrence of $\Omega_A$, and therefore $t[s:=t]$.
+\end{proof}
+
+Theorems~\ref{ordinary}--\ref{scalar} locate a threshold in the
+total number of letters. On two letters a single varying
+component always succeeds by the second step. If both letters vary
+and both components belong to $\ML$, their joint truth is cofinal
+by classical validity. Filtering the observations gives a finite
+rooted order with greatest point as in Theorem~\ref{ordinary},
+now without colours. Thus both second components hold in $H$.
+On three letters, either of the two allocations in
+Theorems~\ref{two} and~\ref{scalar} detects any strict inclusion.
+
+These results are reductions. In particular the assumption of a
+separating formula is used to construct the examples of failed
+second iterates. Neither the existence of such a formula nor its
+impossibility follows from the examples.
+
+\begin{thebibliography}{9}
+\bibitem{common} \emph{A common terminal colour and finite simplex
+realization}, companion note, \texttt{ml-common-colour.tex}.
+\bibitem{it} \emph{Iterating a single substitution with regular
+parameters in the Medvedev uniqueness problem}, companion note,
+\texttt{ml-iteration.tex}.
+\bibitem{review} \emph{Finite frames and free algebras in Friedman's
+Problem 41}, companion note, \texttt{friedman41-followup-review.tex}.
+\bibitem{woj} P. Wojtylak, \emph{On a problem of H. Friedman and its
+solution by T. Prucnal}, Reports on Mathematical Logic 38 (2004),
+69--86.
+\end{thebibliography}
+\end{document}
+

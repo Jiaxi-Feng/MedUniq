@@ -1,0 +1,554 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\KP}{\mathsf{KP}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\pos}{\mathord{+}}
+\title{Eight vertices for a two-colour fragment\\
+of the Medvedev uniqueness problem}
+\author{Research note}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a structurally complete intermediate logic $H$ with the
+disjunction property, we consider the fixed conclusion that one
+of two pure colour classes forces a given letter. For arbitrary
+hypotheses in that letter and the regular colour test, agreement
+with Medvedev logic follows if the letter is true on all
+cross-colour edges. Eight vertices suffice to refute every
+unprovable implication of this form, and the bound is sharp.
+With the opposite uniform edge condition four vertices suffice
+under density. We derive a restriction on arbitrary substitution
+witnesses for a separating formula. Every pair of suitable pure
+countermodels must exhibit both a forced positive edge and a
+forced negative edge, even when the common input bits on each
+edge may be chosen separately.
+\end{abstract}
+
+\section{The fragment}
+Write $\ML$ for validity on all finite simplices, the frames of
+nonempty subsets of finite nonempty sets ordered by reverse
+inclusion. A world is called a team. A valuation is persistent
+under taking nonempty subteams. Fix a structurally complete
+intermediate logic $H$ with the disjunction property. We use
+the bounds $\KP\subseteq H\subseteq\ML$ of Wojtylak \cite{woj}.
+
+Use one ordinary letter $p$ and one regular parameter $C=\neg\neg q$.
+Write
+\[
+ \begin{gathered}
+ I=\neg q,\quad e=C\lor I,\quad a=C\to p,\quad d=I\to p,\\
+ F=a\lor d,\qquad R^+=(p\to e)\to e,\qquad R^-=p\to e .
+\end{gathered}
+\]
+In a simplex, $C$ and $I$ test whether the team is contained
+in the corresponding colour class, given by $q$ and its complement
+on the vertices. A team is mixed if it has both colours. A
+cross-colour edge is a team of two vertices of opposite colours.
+At a mixed team $a,d$ read $p$ on the two pure parts. The test
+$R^+$ holds precisely when $p$ holds on every cross-colour edge
+inside the team, and $R^-$ precisely when $p$ holds on none.
+Indeed each mixed team contains such an edge, and these are the
+maximal mixed worlds. In particular $R^+$ at a mixed team
+implies that all its vertices force $p$.
+
+The following statements allow unbounded implication depth
+in $A$. There are no other letters in $A(p,C)$, and $q$ there
+appears only via $C$ or expressions definable from $C$.
+
+\begin{theorem}\label{main}
+For every $A(p,C)$ the following conditions are equivalent.
+\begin{enumerate}
+\item $(R^+\land A)\to F$ belongs to $H$.
+\item $(R^+\land A)\to F$ belongs to $\ML$.
+\item $(R^+\land A)\to F$ holds on all simplices of at most
+eight vertices.
+\end{enumerate}
+The bound eight cannot be decreased. For
+$(\neg\neg p\land R^-\land A)\to F$ the corresponding sharp
+bound is four.
+\end{theorem}
+
+The positive eight-vertex bound and its sharpness already appear
+in the companion review \cite[section on terminal matrices,
+lemma on the all-positive matrix and the discussion following it]{review}.
+Here we give the argument separately, count the compatible ordered
+profiles, and allow the common input bits on distinct edges to be
+chosen independently in Section~6.
+
+The version without either edge condition,
+$(\neg\neg p\land A)\to F$, is a test for the unrestricted
+uniqueness question by the two-colour reduction in
+\cite[Section on one dense proposition and one regular
+proposition]{review}. Theorem~\ref{main} only covers the
+two uniform cases. A colouring of the edges by two values
+need not be constant.
+
+\section{Two independent pure failures}
+
+Let $X$ denote the canonical prime-filter frame of the countable
+free $H$-algebra. Its least point is the theorem filter, its
+maximal points are Boolean assignments, and it has the canonical
+truth lemma. Every point has a maximal extension. Any omitted
+formula can also be kept false at a maximal failure above the
+point, by unions of chains.
+
+We use the product of two canonical cones with deletion. In
+addition to the two pure cones, the points are pairs, ordered by
+independent advances and the option of dropping either coordinate.
+Keep canonical values of all input letters on the two pure cones,
+and use false on mixed pairs for now. Every theorem of $H$
+holds in this valuation. We recall the justification, including
+the version needed in the final section.
+
+\begin{lemma}\label{product}
+For complementary regular guards in $X$, each available guard
+has a least restriction above a given point. Any two prescribed
+advances of the respective restrictions can be realized
+simultaneously as the restrictions of a successor. The product
+with deletion of two copies of $X$ is a bounded image of a
+free frame with a fresh marker, using the two least restrictions
+and then forgetting the marker. This applies also to cones by
+restriction to a preimage of their pair of roots.
+\end{lemma}
+\begin{proof}
+The filter generated by a point and a consistent regular
+guard is prime by $\KP$, giving the least restriction.
+For the other assertion use the schema
+\[
+ (((\neg b\to c)\land(\neg c\to b))\to(U\lor V))
+                 \to ((b\to U)\lor(c\to V)).
+\]
+Here is a derivation of its membership in $H$.
+If it were missing, structural completeness would give a
+substitution proving the premise and leaving both indicated
+disjuncts unproved. After that substitution take two further
+substitutions making $b,c$ respectively theorems and keeping
+$U,V$ respectively unproved. Combine their values on each
+input letter by disjoining the first value conjoined with
+$\neg t$ and the second conjoined with $\neg\neg t$ for fresh $t$.
+Then $\neg t$ implies the new $b$, and $\neg\neg t$ implies
+the new $c$. Both $\neg b\to c$ and $\neg c\to b$ follow.
+Disjunction at the free root gives one of the new $U,V$,
+contradicting specialization of $t$ to the appropriate constant.
+
+For two prescribed points $u,v$ above the restrictions of $x$,
+require $x\subseteq h\subseteq u,v$ and put
+$\neg b\to c,\neg c\to b$ in $h$ for all $b\in u,c\in v$.
+Each finite part is possible by the schema at $x$ using
+conjunctions for $b,c$ and disjunctions of the required
+omissions for $U,V$. Compactness of the prime-filter space
+gives $h$. Using one guard as $b$ or $c$ shows that the
+two restrictions of $h$ are exactly $u,v$.
+
+For the bounded map use the guards $\neg t,\neg\neg t$.
+Forgetting $t$ lifts advances by prime-filter separation. Indeed
+adjoining the desired larger theory in the smaller alphabet
+cannot entail a disjunction of its omissions, since the
+corresponding implication in the smaller alphabet would
+already belong to the old theory. The two least restrictions
+of the free root project to the free root by specialization.
+Independent lifts followed by the preceding construction give
+back for pairs. For a pure successor use just the requested
+lift in the corresponding pure cone.
+\end{proof}
+
+The mixed-false input valuation pulls back along the map by
+$(\neg t\land b)\lor(\neg\neg t\land b)$ for each input $b$.
+Consequently it validates all $H$-theorems on these inputs,
+including all their substitutions.
+
+Suppose one of the implications of Theorem~\ref{main} is missing
+from $H$. Structural completeness gives a substitution $\sigma$
+making the whole premise a theorem while leaving $\sigma F$
+unproved. In $X$ choose
+\[
+ x\Vdash\sigma C,\quad x\nf\sigma p,\qquad
+ y\Vdash\sigma I,\quad y\nf\sigma p,
+\]
+each maximal subject to its two requirements. Write $X_0=\up x$,
+$Y_0=\up y$, $X^+=X_0\setminus\{x\}$ and
+$Y^+=Y_0\setminus\{y\}$. In their product use $p,C,I$ to
+denote the substituted outputs. Its root omits $F$ and the
+premise holds everywhere. The output $p$ on each pure cone
+is false just at its root. Neither $x$ nor $y$ is terminal.
+In the negative case this follows from $\neg\neg p$. In the
+positive case every pair of terminal points forces $p$, since
+it is maximal mixed and $R^+$ holds. Projecting to the pure
+coordinates gives the assertion.
+
+Besides the root, where both $a,d$ fail, the mixed points
+have the following three forms:
+\[
+  X^+\times\{y\},\qquad \{x\}\times Y^+,\qquad
+                         X^+\times Y^+ .
+\]
+Call the first two the lateral regions and the last the upper
+region. At the first $a$ alone holds, at the second $d$ alone
+holds, and at the last both hold. In particular $p$ can only
+hold at mixed points in the upper region. In the negative case
+it never holds there. The two pure cones then have two possible
+statuses each, root or strict successor. The root and the three
+mixed regions together with those pure statuses determine all
+values of $p,C$ and the exact lists of accessible statuses.
+Taking two vertices of each colour and making $p$ true only on
+singletons realizes the same lists. Induction on formulas gives
+the negative assertion. Two vertices per colour are necessary
+to omit $F$ under density, even for $A=\top$.
+
+\section{The two lateral regions}
+
+We now treat the positive case. Set
+\[
+                     D=(a\land d)\to(e\lor p).
+\]
+In the upper region $D$ agrees with $p$. The upper points
+forcing $p$ see only upper mixed points forcing it and pure
+successes of both colours. An upper point omitting $p$ also
+sees an upper success, by $R^+$. Thus there are just two upper
+statuses. At $(u,y)$ with $u\in X^+$ the test $D$ says
+that every $(u,v)$ with $v\in Y^+$ forces $p$. This uses
+persistence on increasing $u$. Similarly for the other region.
+Thus the two sets where $D$ fails are precisely the projections
+of the set of upper failures.
+
+The unary predicate $D$ on each lateral order satisfies
+Scott's law with negations taken within that order.
+We give the details because the removed endpoint of a cone
+need not be an isolated point.
+For any raw formula $B$, truth at a pair in the product above
+is a finite union of rectangles of definable upsets in its
+two coordinates. To verify this, use a fixed finite alphabet
+and the implication depth of $B$. There are finitely many
+types at each such depth, computed from atoms and the set
+of preceding-depth types of successors. Absence of a specified
+preceding type is tested by the implication from its true
+representatives to the disjunction of its false representatives.
+Consequently inclusion of types allows matching successors
+in the reverse direction with identical preceding types.
+The mixed-false rule on letters and independent moves in the
+coordinates show by induction that inclusion of types is
+preserved in the product. The finite union of the principal
+type conditions giving truth describes the claimed rectangles.
+At a fixed $y$ the result is therefore a formula of the first
+coordinate, and likewise with $x$ fixed.
+
+Scott's law for a letter $B$ is
+\[
+ ((\neg\neg B\to B)\to (B\lor\neg B))\to
+                                    (\neg B\lor\neg\neg B).
+\]
+It holds on simplices. If two vertices disagree on $B$, their
+pair forces $\neg\neg B\to B$ but omits $B\lor\neg B$.
+If there is no such pair, one disjunct of the conclusion holds.
+The law belongs to $H$ by agreement on the right fragment.
+For reference this fragment is generated from constants by
+meets, joins and arrows with arbitrary antecedent and right
+consequent. Agreement follows by induction uniformly under
+substitution, using disjunction in $\ML$ for joins and
+structural completeness in $H$ for a failed implication.
+In the latter step its substituted premise is in $H$ and
+its substituted consequent stays right and outside $\ML$
+by induction. Disjunction for $\ML$ follows by placing two
+refutations on disjoint faces of a larger simplex.
+The calculation for $D$ therefore permits Scott's law at each
+$u>x$ in the first coordinate. These points form an upset, so
+the calculation also holds internally on $X^+$. The same
+argument applies to $Y^+$.
+
+For completeness, use $j=\neg\neg D\to D$ in each lateral
+order. Classify a point by the first applicable entry
+\[
+                D,\quad\neg D,\quad\neg\neg D,\quad j,\quad\top .
+\]
+The accessible unary types are respectively
+\[
+\begin{array}{c|l}
+ 1&1\\
+ 2&2\\
+ 3&1,3\\
+ 4&1,2,4\\
+ 5&1,2,3,4,5 .
+\end{array}
+\]
+Indeed a point of type 3 sees a success and cannot see a
+negative point. A point of type 4 sees both signs but no
+type 3. A point of type 5 sees a type 3 by failure of $j$,
+both signs by failure of the two negations, and a type 4
+by Scott's law. This is the usual unary calculation
+\cite{woj,review}.
+
+\begin{lemma}\label{profiles}
+The set of types occurring on either lateral region is one
+of the seven rows below. Each row is realized on the strict
+part of a simplex, that is, the nonempty proper subsets of
+its vertex set.
+\[
+\begin{array}{c|c|l}
+\text{types}&\text{vertices}&\text{teams forcing the unary predicate}\\ \hline
+ 1&2&\text{all}\\
+ 2&3&\text{none}\\
+ 1,2&2&\text{one designated singleton}\\
+ 1,3&3&\text{all singletons only}\\
+ 1,2,4&3&\text{one designated singleton only}\\
+ 1,2,3,4&3&\text{two designated singletons only}\\
+ 1,2,3,4,5&4&\text{two designated singletons only}
+\end{array}
+\]
+In the row $1,2$ the original strict cone itself consists of
+exactly two terminal points.
+\end{lemma}
+\begin{proof}
+Closure under the accessible types leaves just one further
+possibility, namely $\{1,2,3\}$. Whenever 1 and 2 occur but
+4 does not, take terminal extensions of opposite signs, using
+the defining slice formula for $D$ on the first coordinate.
+Use its double negation and its negation as complementary
+guards. Lemma~\ref{product} pastes the two terminal points
+above $x$ as the least restrictions of a point $h$. If $h>x$,
+it sees both signs and hence a type 4 by the displayed list.
+Thus $h=x$. Each sign now has just one terminal extension
+since its least restriction is already terminal. A strict
+successor seeing both would again see type 4. One seeing only
+one sign lies above the corresponding least restriction, so
+is that terminal point itself. This proves the claim for the
+first coordinate and the second is identical.
+
+The table follows by inspecting singletons, pairs and triples.
+Two positive vertices form a pair of type 3 when the predicate
+is false there. A pair of opposite signs has type 4. With
+four vertices a proper triple with two positive vertices and
+one negative vertex has type 5.
+\end{proof}
+\section{Putting the two boundary models together}
+
+Write $V,W$ for the two sets chosen from Lemma~\ref{profiles},
+and $B_V,B_W$ for their nonempty proper teams where the
+respective unary predicates fail. Both sets are empty together
+or nonempty together. Indeed the original failure sets were
+the two projections of the same relation. There is a further compatibility condition.
+
+\begin{lemma}\label{paircompat}
+If one lateral profile is $\{1,2\}$, every terminal point
+of the other strict cone satisfies its unary predicate.
+In particular the other profile must be $\{1,3\}$.
+\end{lemma}
+\begin{proof}
+All points on the first strict cone are terminal by
+Lemma~\ref{profiles}. A terminal point on the other side
+can therefore have only successful upper partners, by $R^+$.
+Its unary predicate holds. Thus only types 1 and 3 can occur
+on that side, since type 2 would persist to a terminal
+extension. The failures on the first side imply an upper
+failure, so a type 3 occurs on the other.
+\end{proof}
+
+On the simplex on $V\sqcup W$, use the indicated colours
+and let $p$ hold on every nonempty proper team of either
+pure part. Make it false at each whole pure part and on
+every team containing one. On the upper mixed teams
+$U\cup Z$, where both parts are nonempty and proper, set
+\[
+                 U\cup Z\nf p\quad\Longleftrightarrow\quad
+            U\in B_V,\quad Z\in B_W,\quad |U|+|Z|>2 .
+\]
+This is persistent as a prescription of truth, and all
+cross-colour edges force $p$.
+Using Lemma~\ref{paircompat}, the displayed prescription has
+both required projections in every case. In the exceptional
+pair of rows $\{1,2\}$ and $\{1,3\}$ all failures on the
+second side are nonsingletons. Otherwise when there are
+failures, both sides have a nonsingleton failure.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+We compare the product root with the whole team. The pure
+statuses on each side are failure at the pure root and
+success above it. Each pure failure sees both statuses of
+its own side. Each pure success sees just that status.
+The upper region has the two statuses described earlier,
+with a failure present exactly when the projections are
+nonempty. Each lateral point reaches a pure failure and a
+pure success on its fixed side, and only pure successes on
+its varying side. It sees an upper success, and sees an
+upper failure precisely when $D$ fails at the lateral point.
+Its successors in its own lateral region are just the types
+listed in Section 3. There are no transitions to the opposite
+lateral region. At the root all occurring statuses are accessible,
+including the root itself. The two models thus agree both on
+$p,C$ for each status and on the exact sets of accessible
+statuses. Induction gives agreement on every formula of
+the indicated language. In particular the new model forces
+$A$ and $R^+$ at its root and omits $F$. Each part has at
+most four vertices. This proves the nontrivial implication
+from condition 3 to condition 1. The others follow from
+$H\subseteq\ML$ and the definition of $\ML$.
+\end{proof}
+
+\section{Sharpness and the number of tests}
+
+The calculation gives a fixed finite list of models independent
+of $A$. The two profiles are either both $\{1\}$, or both
+chosen from the five rows other than $\{1\},\{1,2\}$, or they
+are $\{1,2\}$ and $\{1,3\}$ in either order. This gives
+$1+25+2=28$ ordered pairs. Each is realized by the construction.
+It suffices to test $A$ at these 28 roots to decide whether
+the positive implication fails. The same description applies
+at any inclusion-minimal team omitting $F$ above a finite
+simplex root satisfying $R^+$. Indeed the pure parts are then
+minimal failures of $p$, so their strict cones are precisely
+the boundaries of the two parts. Scott's law holds at every
+point of these boundaries, as each point generates a simplex.
+The proof of the restriction on the row $\{1,2\}$ applies
+directly, or one may note that opposite vertex values on a
+part of size at least three give a proper pair of type 4.
+
+Here is a formula requiring eight vertices. For the lateral
+region on which $a$ holds and $d$ fails put
+\[
+ B_X=e\lor d,\qquad D_X=B_X\lor D,\qquad
+ N_X=D_X\to B_X,\qquad J_X=(N_X\to B_X)\to D_X .
+\]
+On that region the $B_X$-omitting successors are precisely
+its own lateral successors. Consequently $N_X$ and $J_X$
+are the local tests $\neg D$ and $\neg\neg D\to D$. Let
+\[
+ Z_X=a\to\bigl(B_X\lor (N_X\to B_X)\lor J_X\bigr),\qquad
+ A_*=(Z_X\to F)\land(Z_Y\to F),
+\]
+where $Z_Y$ exchanges $a,d$. The failure of $Z_X$ at a
+minimal simultaneous failure of the pure tests requires a
+lateral point of type 5. Indeed omitting $N_X\to B_X$ excludes types 1 and 3, while
+omitting $J_X$ excludes types 2 and 4. Conversely type 5
+omits both tests.
+
+In a refutation of $(R^+\land A_*)\to F$, move first to a
+witness and then to an inclusion-minimal subteam omitting
+$F$. At it $A_*$ persists, so both $Z_X,Z_Y$ fail. A lateral
+type 5 requires a proper team of at least three vertices on
+the varying side. A singleton admits only types 1 and 2, and
+a pair cannot have both a type 3 and a type 2 successor.
+Thus each whole part has at least four vertices. Conversely
+use the two five-type rows in the construction. Both $Z_X,Z_Y$
+fail at the whole team, and every proper subteam satisfies $F$.
+This root witnesses the refutation on eight vertices.
+
+\section{What a remaining separation would require}
+
+We give an obstruction stated directly for substitutions
+witnessing structural completeness. It also explains the role
+of the uniform edge hypothesis. Suppose
+\[
+             (\neg\neg p\land A(p,C))\to F\in\ML\setminus H .
+\]
+Choose any $\sigma$ making the premise a theorem of $H$
+and leaving $\sigma F$ unproved. Choose any two pure maximal
+failures $x,y$ as in Section 2. Restrict terminal assignments
+above them to the finite alphabet of the substitution outputs
+$\sigma p,\sigma q$, obtaining sets $U,V$ respectively.
+They are disjoint, since the terminal values of $\sigma q$
+distinguish the sides.
+
+For $u\in U,v\in V$, consider the two-vertex simplex with
+these values on the singletons. At the pair each input letter
+can be chosen freely from false and true if both bits are
+one, and must be false otherwise. Call the edge forced
+positive if $\sigma p$ holds at the pair for all these
+choices, and forced negative if it fails for all choices.
+
+\begin{corollary}\label{rigid}
+For every $\sigma,x,y$ as above the finite rectangle
+$U\times V$ contains a forced positive edge and a forced
+negative edge.
+\end{corollary}
+\begin{proof}
+If there is no forced negative edge, choose for each pair
+of assignments a compatible valuation making the edge
+positive. Use the canonical pure cones as in Section 2.
+Give the mixed input letters the chosen values at a pair
+whose first and second coordinates have respectively a
+single terminal assignment on the finite alphabet, and
+false otherwise. For each true mixed letter require also
+its truth at both pure coordinates. This convention is
+persistent and realizes exactly the choices at pairs of
+terminal points.
+
+The valuation is definable in the product pullback of
+Lemma~\ref{product}. The singleton-assignment conditions
+are double negations of Boolean descriptions tested on
+the respective pure restrictions, and pure truth is
+tested by implication from the corresponding tag. For
+clarity, for a raw letter $b$ let $L_b$ be the disjunction
+over the chosen positive values of that \emph{letter} of
+\[
+       (\neg t\to g_u)\land(\neg\neg t\to g_v),
+\]
+where $g_u,g_v$ are the regular assignment tests.
+Use the pullback
+\[
+ (\neg t\to b)\land(\neg\neg t\to b)\land
+                     (\neg t\lor\neg\neg t\lor L_b).
+\]
+At pure points it reads $b$ and at mixed points it reads
+the stated rule. All $H$-theorems therefore still hold.
+The rectangle calculation of Section 3 still applies
+because each mixed atomic condition is itself a finite
+union of positive rectangles. In detail, take coordinate
+types large enough to read the tests in the mixed
+conditions and then increase depth by the depth of the
+desired formula. Matching successor types gives the same
+induction as before.
+
+Now every terminal pair forces $\sigma p$, so $R^+$ holds
+in the product. The construction of Theorem~\ref{main}
+gives a simplex refutation of the assumed Medvedev theorem.
+If there is no forced positive edge, choose instead all
+edges negative. Every mixed point has a terminal pair
+above it, so no mixed point can force $\sigma p$. The
+four-vertex argument applies. Both alternatives are
+impossible.
+\end{proof}
+
+\begin{corollary}\label{second}
+Let $s\in\ML$ and let $A$ be arbitrary in the two indicated
+inputs. If $(A(p,C)\to F)\in\ML$, then
+\[
+         A(s,C)\to\bigl((C\to s)\lor(I\to s)\bigr)\in H.
+\]
+The letters of $s$ need not be disjoint from the marker.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{main} puts $(R^+\land A)\to F$ in $H$.
+The instance of $R^+$ with $s$ for $p$ is a right Medvedev
+theorem, hence in $H$. Substitute and use modus ponens.
+\end{proof}
+
+Corollary~\ref{second} requires the validity of the indicated
+outer implication with $p$ free. It cannot be read as
+agreement on arbitrary observations of $s,C$. In particular
+the conclusion in \cite[Section 2]{colour} requires two
+possibly different mixed witnesses with further conditions.
+Minimizing the two pure failures need not retain those
+witnesses. Cases with both signs on the cross-colour edges
+remain open in this argument.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman
+and its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{review}\emph{Finite frames and free algebras in
+Friedman's Problem 41}, companion review,
+\texttt{friedman41-followup-review.tex}.
+\bibitem{colour}\emph{A single Medvedev theorem and two terminal
+colours}, companion note, \texttt{ml-two-colour.tex}.
+\end{thebibliography}
+\end{document}

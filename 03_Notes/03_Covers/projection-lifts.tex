@@ -1,0 +1,402 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={Extending a simplex cover along a finite projection},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}Lifting through fibres}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 27 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Req}{\mathcal J}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\Ter}{\operatorname{Ter}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\nil}{\mathord{\partial}}
+\newcommand{\rr}{\mathbin{\upharpoonright}}
+\newcommand{\st}{\mathbin{\ast}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\rightI}{\mathcal R_I}
+\newcommand{\finit}{\mathcal W}
+\newcommand{\extcl}{\mathcal E_I}
+\newcommand{\univI}{T_I}
+\newcommand{\fml}{\mathcal L}
+\newcommand{\al}{\Sigma}
+\newcommand{\mo}{m_i}
+\newcommand{\kw}{k}
+\newcommand{\oi}{\overline i}
+\newcommand{\RI}{\mathcal R_i}
+\newcommand{\vis}{\mathcal V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cw}{\operatorname{cw}}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\RG}{\mathcal R_G}
+\newcommand{\EG}{\mathcal E_G}
+\newcommand{\TG}{T_G}
+\newcommand{\mg}{m_G}
+\newcommand{\cls}{\mathcal C}
+\newcommand{\fs}{\mathcal S}
+\newcommand{\paral}{\mathrel{\Vert}}
+\newcommand{\ade}{\mathord{+}}
+\newcommand{\terset}{D}
+\newcommand{\full}{K}
+\newcommand{\tc}{\mu}
+\newcommand{\ineq}{\mathrel{\not\le}}
+\newcommand{\ep}{\mathcal E}
+\newcommand{\proj}{\rho}
+\newcommand{\rk}{\lambda}
+\newcommand{\rrf}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\amin}{a_*}
+\newcommand{\bmin}{b_*}
+\newcommand{\ma}{\mathcal M}
+\newcommand{\ca}{\mathcal A}
+\newcommand{\cb}{\mathcal B}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\Min}{\operatorname{Min}}
+\newcommand{\bx}{\mathsf X}
+\newcommand{\by}{\mathsf Y}
+\newcommand{\bp}{\mathsf P}
+\newcommand{\bq}{\mathsf Q}
+\newcommand{\bn}{\mathsf N}
+\newcommand{\bb}{\mathsf B}
+\newcommand{\nr}[1]{\neg_{#1}}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 27 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries Extending a simplex cover along a finite projection\par}
+\vspace{5pt}
+{\large\color{slate}A construction allowing incomparable minimal upper bounds\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+Consider finite rooted Kripke frames validating a structurally
+complete intermediate logic with disjunction. A previous sufficient
+condition for a simplex cover required ambient joins of all pairs
+of full points. We now work over a projection of those points.
+Each fibre may be an arbitrary finite order with least and greatest
+members, subject to a least-lift condition between fibres.
+In the two-terminal case there is no join assumption at all.
+The proof uses independent choices of subsets on the two or more
+coordinates and a single finite recursion on their intersection.
+We also give a criterion for finite observations in compact spaces.
+
+\section{Projections and least lifts}
+
+All orders increase towards more information. A bounded map
+is an increasing map taking each principal upset onto the
+principal upset of its value. A cover is a bounded surjection.
+For nonempty finite $V$, let $M_V$ be the simplex of nonempty
+subsets of $V$, ordered by reverse inclusion. A frame covered by a
+simplex validates Medvedev logic $\ML$, by bounded pullback.
+
+Let $D$ be a nonempty finite index set. Let $K$ be a finite
+order with least point $r$, with increasing observations
+$\pi_i:K\to P_i$ for $i\in D$. Call a cover
+\[
+                         f:\prod_{i\in D} X_i\longrightarrow K
+\]
+\emph{compatible} if changing only coordinate $i$ leaves
+$\pi_i f$ unchanged. The product here is Cartesian. We seek
+finite factors with least and greatest elements.
+
+Suppose $\lambda:K\to P$ is an increasing surjection onto a
+finite order through which every $\pi_i$ factors. Write
+$K_p=\lambda^{-1}(p)$. Consider the following conditions.
+\begin{enumerate}[label=\textnormal{(\alph*)}]
+\item Each $K_p$ has a greatest element $z_p$.
+\item Whenever $p=\lambda(a)\le q$, the set
+$K_q\cap\up a$ has a least element $L(a,q)$.
+\item If $a\le b$ and $\lambda(a)\le q\le\lambda(b)$,
+some $d\in[a,b]$ satisfies $\lambda(d)=q$.
+\end{enumerate}
+The second condition gives boundedness of $\lambda$ and
+$z_p\le z_q$ whenever $p\le q$. It gives the least element
+$L(r,p)$ in each fibre. By the third condition,
+\[
+             a\le b,\quad \lambda(a)\le q\le\lambda(b)
+                    \quad\Longrightarrow\quad L(a,q)\le b .
+\]
+In particular $L$ is increasing in both arguments on its
+domain. Condition (c) asks for intermediate values within
+each prescribed interval. Boundedness by itself only gives
+an extension with the indicated value.
+
+\newpage
+\section{The construction}
+
+\begin{theorem}\label{lift}
+Assume (a)--(c). Suppose $P$ has a compatible cover
+$b:\prod_i B_i\to P$ by finite lattices, using the factored
+observations. Then $K$ has a compatible cover by finite lattices.
+\end{theorem}
+\begin{proof}
+Put $B=\prod_i B_i$. Use a separate index for each pair
+\[
+          j=(y,t),\quad y\in B,\quad b(y)=\lambda(t),\quad
+          t\ne L(r,\lambda(t)).
+\]
+Write $y_j,t_j$ for the entries and $J$ for the set of indices.
+In coordinate $i$ use the order
+\[
+       X_i=\{(x_i,S_i): x_i\in B_i,\ S_i\subseteq J,\
+                   j\in S_i\Rightarrow (y_j)_i\le x_i\},
+\]
+ordered by the two entries, using inclusion on sets. This is a
+finite lattice under coordinatewise meets and joins, using
+intersection and union on sets.
+
+Given $S\subseteq J$ put $b_S=b(\bigvee_{j\in S}y_j)$,
+taking the bottom of $B$ for the empty join. We define
+$u(S)\in K_{b_S}$ by recursion. Take $u(\emp)=r$.
+For nonempty $S$ let
+\[
+       E(S)=\{t_j:j\in S\}\cup\{u(T):T\subsetneq S\}.
+\]
+If some $t_j$ with $j\in S$ is in $K_{b_S}$ and dominates
+$E(S)$, use that $t_j$. Otherwise use $z_{b_S}$.
+The first rule is unambiguous by antisymmetry. The second
+value dominates the entire set, by (a) and (b). Thus $u$
+is increasing and dominates the specified entries of $S$.
+
+At a tuple let $x=(x_i)_i$ and $S=\bigcap_i S_i$. Output
+\[
+                           f=L(u(S), b(x)).
+\]
+Indeed $\bigvee_{j\in S}y_j\le x$, so this is defined.
+It is increasing, starts at $r$ and has $\lambda f=b(x)$.
+Thus it is compatible.
+
+Take $t>f$. Lift $\lambda(t)$ by $b$ to some $y\ge x$.
+If $t$ is least in its fibre, use $(y_i,S_i)$.
+The new output $L(u(S),\lambda(t))$ is $t$, since $u(S)\le t$.
+Otherwise with $j=(y,t)$ move each coordinate to $(y_i,S_i\cup\{j\})$.
+The common set becomes exactly $S\cup\{j\}$.
+We had $j\notin S$ since $u(S)\le f<t$.
+For each $T\subseteq S$,
+\[
+                   b_{T\cup\{j\}}=b(y),\qquad
+                   u(T\cup\{j\})=t .
+\]
+The first identity uses $y_k\le x\le y$ for every $k\in S$.
+For the second induct on $|T|$. All terms formed before adding
+$j$ are at most $u(S)\le t$. Proper subsets containing $j$
+already give $t$ by induction. Thus the first recursion rule
+applies. The new output is $L(t,\lambda(t))=t$, as required.
+\end{proof}
+
+\newpage
+\section{Application to frames}
+
+Let $H$ be a substitution-closed intermediate logic with
+disjunction and finitary single-conclusion structural
+completeness. For a finite rooted frame $F$ validating $H$,
+write $D$ for its terminals and $K$ for its full points,
+those seeing all of $D$. Let $a\rr U$ be the least extension
+of $a$ seeing only terminals in $U$, or a formal greatest
+element when no such terminal occurs above $a$. Use
+$\pi_i(a)=a\rr(D\setminus\{i\})$ and
+$\lambda(a)=(\pi_i(a))_{i\in D}$ on $K$, with image
+$P$ ordered componentwise. We recall the consequences of
+the two logical properties from \cite[Lemma 3]{join}.
+\begin{enumerate}
+\item The restrictions exist, preserve order and compose by
+intersection. On a partition of $D$ the restrictions can be
+advanced independently. In particular one can prescribe any
+tuple of pure points over the singleton parts.
+\item For $a\le t$ full, there is an increasing family
+$c(A)$ of full points for $A\subseteq D$, with endpoints
+$a,t$, in which $\pi_i(c(A))=\pi_i(c(A\cup\{i\}))$.
+For endpoints other than the root, apply the root assertion
+to the cone of $a$, which still validates $H$.
+\end{enumerate}
+
+Any compatible cover of $K$ by finite orders with least and
+greatest elements gives a simplex cover of $F$. Indeed each
+factor is an image of a simplex. Use a vertex for each interior
+point and two markers. Output the greatest point when a marker
+is missing or two incomparable interior vertices are missing.
+Otherwise take the largest missing interior point, or the least
+point for no omissions. This is increasing, and deleting the
+vertex of a higher value or deleting a marker lifts any increase.
+For a singleton take one vertex.
+
+Use the disjoint union of these simplices, one per terminal.
+On a full team apply the product cover $f$. On a team of
+support $U$ complete all missing colours and restrict the
+result to $U$. This is independent of the completion by
+compatibility, and increasing by taking nested completions.
+For an extension $d$ of the resulting value, use independence
+of restriction to the support of $d$ and its complement
+to lift $d$ to a full extension of the completed label.
+Lift the latter in the product, then keep just the support of $d$.
+This proves boundedness.
+
+\begin{corollary}\label{two}
+Suppose $|D|=2$. If $\lambda$ satisfies \textnormal{(a)--(c)}
+then $F$ has a simplex cover. If each pure part has at most
+two points, \textnormal{(c)} may be omitted.
+\end{corollary}
+\begin{proof}
+Here $P$ is the product of the two pure orders by independence.
+Each has a least and a greatest point. It is a bounded image of
+a finite Boolean lattice by the same omission construction
+allowing also the empty team. Thus $P$ has a compatible
+cover by two lattices and Theorem~\ref{lift} applies.
+For pure parts of at most two points, any intermediate
+projection between comparable endpoints is a corner of the
+rectangle determined by those endpoints. The interpolation
+family supplies each corner in the interval.
+\end{proof}
+
+\newpage
+\section{More than two terminals}
+
+\begin{corollary}\label{proj}
+For arbitrary $D$ suppose $\lambda$ satisfies
+\textnormal{(a)--(c)}, $P$ has binary joins and the projections
+$P\to P_i$ respect joins. For the last requirement it suffices
+that the $i$-th component of the join of a finite list be determined
+by its list of $i$-th components. Then $F$ is covered by a simplex.
+\end{corollary}
+\begin{proof}
+For each $p\in P$ choose a full point above the root projecting
+to $p$. Project its interpolation family from the root to obtain
+$c_p(A)\in P$, $A\subseteq D$. Use as $B_i$ the subsets of $P$
+ordered by inclusion and put
+\[
+         b((U_i)_i)=\bigvee_{p\in P} c_p(\{i:p\in U_i\}).
+\]
+This starts at the least value and is increasing.
+The $i$-th component is unchanged when $U_i$ varies by the
+component assumption. To reach any $q$ above the current value,
+insert $q$ into all the $U_i$. Only its own term can change
+and that term now gives $q$. This is the compatible cover
+needed by Theorem~\ref{lift}.
+\end{proof}
+
+\paragraph{A family beyond ambient joins.}
+Take two pure chains of length two. At each corner
+$p\in\{0,1\}^2$ put any nonempty finite order with least and
+greatest points. Points in distinct fibres are ordered exactly
+as their corners. Above each mixed point put the two pure
+cones starting at the two indicated values. Conditions (a)--(c)
+hold directly, with a strict rise of corner having least lift
+the bottom of the new fibre. The product cover and the passage
+to the simplex work directly, since independence of the pure
+parts is immediate. There is no need to assume validity of $H$
+in this example. In particular any fibre can contain two
+incomparable points with two incomparable minimal common upper
+bounds. A six-point example has a bottom, two incomparable
+points, two incomparable points above both, and a top.
+
+\paragraph{A more flexible sufficient test.}
+Let $B=\prod B_i$ be a product of finite lattices.
+One can also use an order $E\subseteq B\times K$
+of allowed pairs with a least element. Require the map
+$E\to B$ to be onto and to satisfy (a)--(c), the map
+$E\to K$ to be a cover and the $i$-th observation of the
+latter to depend only on the $B$ coordinates other than $i$.
+Apply Theorem~\ref{lift} with the identity of $B$ as the
+starting cover and compose with $E\to K$. This permits
+more than one base position for the same full label with
+different available choices.
+
+\newpage
+\section{Finite observations on a compact model}
+
+Let $Y$ be a rooted Esakia space validating $H$ for clopen
+upsets, with a finite clopen terminal colouring by $D$.
+Use the restriction and independent-advance properties of
+\cite[Section 1]{obs}. In particular at a full point one
+can prescribe an extension of its restriction to $U$
+with the same support $U$ and keep the complementary
+restriction unchanged. Let $g$ be a finite clopen increasing
+record on $Y$. At a full point $y$ take the profile
+\[
+                 k(y)=(g(y\rr U))_{\emp\ne U\subseteq D}.
+\]
+Use its actual finite range for $K$ ordered pointwise.
+The $i$-th observation consists of the entries with $i\notin U$.
+There is no requirement that $k$ be bounded.
+
+\begin{proposition}\label{observations}
+If $K$ has a compatible cover by finite orders with least
+and greatest points, every finite collection of successor
+requirements on $g$ holding on $Y$ can be realized with the
+same root value on a simplex. A requirement at a record
+asks to see one of a prescribed set of records.
+In particular Theorem~\ref{lift} supplies a sufficient condition.
+\end{proposition}
+\begin{proof}
+Construct the full-team profile map as before. At support $U$
+choose a full completion and use entry $U$ of the resulting
+profile. Other choices of completion give the same entry by
+compatibility. On shrinking a team, use nested completions.
+Monotonicity follows from the pointwise order and from
+$g(y\rr U)\le g(y\rr W)$ for $W\subseteq U$ nonempty.
+
+Choose an actual representative $y$ for the profile at that
+completion. A prescribed answer above $y\rr U$ occurs at
+some $d$ of support $W\subseteq U$. Since $d\ge y\rr W$,
+take a full extension $y'$ of $y$ with $y'\rr W=d$.
+Its profile dominates the initial profile. Thus the compatible
+cover lifts it, and the subteam on $W$ has the desired entry.
+This is inside the original team.
+\end{proof}
+
+For a list of formulas use subformula truths as the record
+and for every missing implication ask to see its antecedent
+true and its consequent false. Induction gives the same
+truth values at the two roots. The conditions on the
+projection are additional hypotheses. In particular the
+argument leaves open the unrestricted uniqueness question.
+
+\paragraph{Checks.}
+The script \texttt{check\_projection.py} tested 350 finite models,
+including noninjective base covers and fibres with distinct minimal
+upper bounds. It checked the exact images of the cones of 19,474
+positions indexed by the base tuple and common set. These determine
+all possible transitions. In fact any increase of the tuple and
+enlargement of the common set allowed there is attained by inserting
+the enlarged set in every coordinate.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{join}\emph{Joins on the full part of a finite frame},
+companion draft, \texttt{full-joins.pdf}.
+\bibitem{obs}\emph{Finite observations on possibly infinite cones}, companion draft,
+\texttt{finite-observations.pdf}.
+\end{thebibliography}
+\end{document}

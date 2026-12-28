@@ -1,0 +1,834 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\sgncell}{\chi}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\topv}{\mathbf 1}
+\newcommand{\botv}{\mathbf 0}
+\title{Extending a simplex cover across two pure orders\\
+in the Medvedev uniqueness problem}
+\author{Research note}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study finite frames formed by replacing the greatest pair
+of a product by a poset with two maximal points. We give a
+simplex cover whenever the inserted order is a bounded image
+of a product with deletion of two finite rooted orders with
+greatest elements. The input orders can branch arbitrarily.
+The proof uses a binary matrix on two copies of seven types
+per side. A row, a column or a rectangle of constant symbol
+can determine the value on a pure part. Omitted indices let
+one such value increase while the other is held fixed.
+For a nonchain pure part, assigning the symbols by parity of
+row and column bits cannot work. A separate diagonal construction
+allows the inserted order to have a mixed region with no
+greatest element. We characterize
+extendibility by a condition on ordinary direct products.
+For arbitrary formulas on the last region a single implication
+encodes theoremhood, with exact simplex cost $k(n+1)$ for
+$k$ colours and original cost $n$. Unrestricted uniqueness
+remains open in this note.
+\end{abstract}
+
+\section{The extension problem}
+
+All orders in Sections 1--6 are finite and nonempty. Write
+$M_V$ for the simplex of nonempty subsets of a finite vertex
+set $V$, ordered by reverse inclusion. A map is bounded if
+it takes each upper cone onto the cone of its image.
+A cover is a bounded surjection from a simplex. A covered frame
+validates Medvedev logic $\ML$ by pullback. For rooted frames
+$P_0,P_1$ let $P_0\star P_1$ be their product with deletion.
+A point retains one or both entries. Moving upwards may advance
+and delete entries, retaining at least one. We write
+$\operatorname{supp}(p)$ for the retained indices of a point
+of this product.
+
+Let $A,B$ be rooted orders with greatest elements $c,d$.
+In $F(A,B;Q)$ the pure parts are disjoint copies of $A,B$.
+The mixed part is $A\times B$ with $(c,d)$ replaced by $Q$.
+Every other pair lies below every member of $Q$. The
+projections of a member of $Q$ are $c,d$. A mixed point sees
+on each pure side exactly the cone of its projection. We shall
+call $Q$ the last fibre. The two meanings of pure and mixed
+will always be relative to the specified order. In particular
+every point in the last fibre is mixed in the outer order.
+
+Let $H$ be a structurally complete intermediate logic with
+the disjunction property. Structural completeness is for
+ordinary single-conclusion rules. We use $H\subseteq\ML$
+and $\mathsf{KP}\subseteq H$ from \cite{woj}. Write $H$-frame for validity of $H$ under all upset
+valuations. By the results of \cite[Theorems 8 and 11]{cube},
+if both pure sides have at least two elements and $F(A,B;Q)$
+is an $H$-frame with $Q$ rooted, then $Q$ is an $H$-frame
+and has at most two maximal points. The case of one maximal
+point has a cover. Thus a smallest finite $H$-frame without
+a cover, if it has this form with $Q$ rooted, requires extending
+a cover of a smaller $Q$ having two maximal points.
+The constructions below do not assume $H$ or its finite model
+property.
+
+\begin{theorem}\label{main}
+Let $P_0,P_1$ be rooted orders with greatest elements.
+There is a cover of $F(A,B;P_0\star P_1)$ on at most
+\[
+                  |A|+|B|+4+840(|P_0|+|P_1|)
+\]
+vertices. The same bound works for $F(A,B;Q)$ whenever there
+is a bounded surjection $P_0\star P_1\to Q$.
+\end{theorem}
+
+The last assertion follows immediately from the first.
+Use the surjection on the last fibre and the identity elsewhere.
+All earlier pairs see the whole fibre and its members have
+identical outer pure successors.
+
+\begin{theorem}\label{diag}
+Let $D(K)$ be a rooted order $K$ with two new incomparable
+maximal points, both above all of $K$. If $K$ has a cover on
+$n$ vertices, $F(A,B;D(K))$ has a cover on at most
+$|A|+|B|+4+4n$ vertices.
+\end{theorem}
+
+If $K$ has two or more maximal points, $D(K)$ cannot be a
+bounded image as in Theorem~\ref{main}. Indeed a surjection
+would have to take the two distinct terminal points to different
+maxima. By back, the image of the mixed region would then be
+exactly $K$. That region has a greatest element, whose image
+would be greatest in $K$.
+
+\section{The rectangle to be filled}
+
+A team in the desired simplex consists of a set of rows and a
+set of columns, at least one nonempty. When both are present
+write $(R,C)$ for their rectangle. A subrectangle keeps
+nonempty subsets of both sides.
+
+On the row side put a vertex for every interior element of $A$
+and two spares. The interior elements exclude the least and
+greatest elements. Other vertices, called indexed vertices,
+will be specified separately. Read a nonempty row team by its
+omissions from the entire row side. If a spare or an indexed
+vertex is omitted, or the omitted interior elements are not
+a chain, use $c$. Otherwise use the greatest omission or the
+least element for no omissions. This map is increasing and
+lifts any advance. One can append a higher interior element to
+a chain or omit a spare to reach $c$. In particular advances
+can be made without new indexed omissions. The same definition
+applies to $B$ on columns. This also works for a singleton
+order, where the map is constant.
+
+Use these maps on the pure sides. On a rectangle use their
+pair until both readings are greatest. The following criterion
+will be useful.
+
+\begin{lemma}\label{rect}
+Suppose an increasing map $f$ on all nonempty rectangles
+takes values in a rooted $Q$ and lifts every advance by
+passing to a subrectangle. Suppose it takes the least value
+of $Q$ whenever either side contains all its indexed vertices.
+Then using $f$ once both pure readings are greatest gives a
+cover of $F(A,B;Q)$.
+\end{lemma}
+\begin{proof}
+From an earlier pair one can lift changes of projection by
+the two pure maps. In moving to the greatest projections by
+omitting spares, at least one side keeps all its indexed vertices,
+because it previously had a nongreatest reading. This lifts
+to the least point of $Q$. From there the assumed lifts supply
+all of $Q$. All pure advances are available by dropping one
+side. Monotonicity follows within each region by construction,
+and across the boundary because the whole of $Q$ lies above
+every earlier mixed pair. The full team has the least value,
+including when both pure orders are singletons.
+\end{proof}
+
+\subsection*{Why a parity assignment is insufficient}
+
+In Theorem~\ref{main} each edge consisting of one row and one
+column maps into the last fibre, to one of its two maximal
+points. An economical idea is to give the edge the sum modulo
+two of a bit on the row and a bit on the column.
+
+\begin{proposition}\label{parity}
+Suppose $|A|,|B|\ge2$. If one of $P_0,P_1$ is not a chain,
+no cover of $F(A,B;P_0\star P_1)$ admits this parity assignment
+on its edges, even allowing an exchange of the two symbols.
+\end{proposition}
+\begin{proof}
+In any cover classify vertices by their terminal images $c,d$.
+A team sees precisely the terminal images of its vertices.
+On a mixed team its pure projections are the images of the
+two full pure parts. Indeed every pure successor in the target
+lifts to a subteam of the corresponding pure part, proving
+leastness of its image.
+
+Choose $a\prec c$ and $b\prec d$ in the pure orders, where
+$\prec$ denotes a cover relation. Take inclusion-minimal
+pure teams $R,C$ over $a,b$. Every nonempty proper subteam
+maps to $c,d$ respectively. Suppose $p,q$ are incomparable
+in $P_0$ and use parity zero for that factor. Every single
+row of $R$ with $C$ has image $(c,b)$ and can lift all points
+of the last fibre, and likewise every single column with $R$.
+Thus both bits occur on each side. Moreover $|R|\ge3$.
+With a fixed column the pure point $p$ of the inner product
+needs at least two rows of its bit, since one edge can give
+only a maximal point. Another row is needed for the opposite bit.
+
+Choose opposite rows $i,j$. With row $i$ fixed, lift the
+least point of the inner pure side $P_0$ and then $p$.
+The resulting column set $S$ is a proper subset of the columns
+of $i$'s bit in $C$. Indeed the first lift uses only those
+columns and the second is strict. Likewise obtain $q$ at
+row $j$ with $T$ properly inside the other bit class.
+Thus $(\{i,j\},S\cup T)$ has both outer projections greatest.
+Its last-fibre label sees both $p$ and $q$, so its projection
+to $P_0$ is a common lower bound of them and must itself lift.
+But every nonempty rectangle of zeros inside it lies inside
+$(\{i\},S)$ or $(\{j\},T)$. Its image is therefore above $p$
+or above $q$. Neither can be a common lower bound.
+\end{proof}
+
+\section{Labels and the array of types}
+
+We prove Theorem~\ref{main}. For a bit $b$ let $\botv_b,\topv_b$
+denote the least and greatest elements of $P_b$. Give this bit
+the set of indices
+\[
+ E_b=\big((P_b\setminus\{\botv_b,\topv_b\})\cup\{*\}\big)
+                      \times\{1,2,3,4,5\}.
+\]
+Use disjoint copies for the two bits. For $L\subseteq E_b$
+define $v_b(L)$ by the following rules.
+\begin{itemize}
+\item The empty set gives $\botv_b$.
+\item If the first components form a nonempty chain in $P_b$,
+use its greatest member.
+\item In every other case, including the occurrence of $*$,
+use $\topv_b$.
+\end{itemize}
+This reading increases with $L$. For any $z>v_b(L)$ there
+are five indices $e$ with the prescribed first component $z$
+for an interior value, or $*$ for the greatest value. All five
+are outside $L$, and for each of them
+\begin{equation}\label{advance}
+                            v_b(L\cup\{e\})=z.
+\end{equation}
+
+Give every vertex on each side a type from
+$\TT=\{0,1\}\times\mathbb Z/7\mathbb Z$. Its first coordinate
+is its base bit. For a row of type $t=(a,i)$ and a column
+of type $s=(b,j)$ assign their edge the symbol
+\[
+   \sgncell(t,s)=
+   \begin{cases}
+      a & j-i\in\{0,1,3\},\\
+      b & \text{otherwise}.
+   \end{cases}
+\]
+In particular a pair of vertices of base bit $b$ gives symbol $b$.
+The following property is the reason for the choice of types.
+
+\begin{lemma}\label{intersection}
+For either bit $b$, any two row types have a common column
+type of base bit $b$ giving symbol $b$ with both. Any two
+column types likewise have a common row type of base bit $b$.
+The types in each pair may coincide.
+\end{lemma}
+\begin{proof}
+For a row of base bit $b$ all seven such column types work.
+For a row of the other base bit four work, and any two
+four-element sets in seven elements meet. For a column of
+base bit $b$ all seven such row types work. For any other
+column the allowable residues are a translate of $-\{0,1,3\}$.
+Any two translates intersect because the differences of
+$\{0,1,3\}$ exhaust the residues modulo seven.
+\end{proof}
+
+For each $e\in E_b$ and each column type $s$ of base bit $b$
+put on the column side one \emph{common} vertex $(s,e,\circ)$.
+Also put one \emph{private} vertex $(s,e,t)$ for each row
+type $t$ giving $\sgncell(t,s)=b$. All these vertices have type
+$s$. Interchange rows and columns for the other side, so its
+private vertices $(t,e,s)$ require $\sgncell(t,s)=b$ and
+$t$ of base bit $b$. These are exactly the indexed vertices.
+The unindexed vertices of Section 2 receive arbitrary types.
+They participate in edges just as the indexed ones do.
+
+For each index we use at most $7(1+7+4)=84$ vertices per
+side. Since $|E_b|\le5|P_b|$, the bound in Theorem~\ref{main}
+follows once we construct the map.
+
+\section{Reading a rectangle}
+
+The support at $(R,C)$ is the set of symbols of its edges.
+For each bit $b$ present we specify a value in $P_b$. All
+conditions on vertices below refer to retained vertices.
+Say a column is visible from a row type $t$ for $b$ if its
+base bit is $b$ and its type $s$ satisfies $\sgncell(t,s)=b$.
+Define visibility of rows from column types symmetrically.
+
+A row type $t$ is active for $b$ when there is a row of type
+$t$, and for \emph{every} $e\in E_b$ the visible columns include
+\begin{enumerate}
+\item a common column of index $e$, and
+\item for each row type $u\ne t$, a private column of index
+$e$ for $u$.
+\end{enumerate}
+There is no requirement on private columns for $t$ itself.
+Let $L_t$ consist of the indices for which no private column
+for $t$ remains. Every such private column is visible from
+$t$ by construction. Define active column types and their
+sets of indices by the transposed conditions.
+
+We use the first applicable case below, separately for each
+present symbol $b$.
+\begin{enumerate}
+\item[(i)] If there is a common vertex of bit $b$ on each
+side, put
+\[
+ L=\{e\in E_b:\text{no common vertex of index }e
+                         \text{ remains on either side}\}
+\]
+and use $v_b(L)$.
+\item[(ii)] Otherwise, if a type on either side is active
+for $b$, use $v_b(L_t)$ for any such type $t$.
+\item[(iii)] Otherwise use $\topv_b$.
+\end{enumerate}
+Call the resulting point of $P_0\star P_1$ the value $f(R,C)$.
+
+\begin{lemma}\label{read}
+The map $f$ is well defined and increasing. It takes the
+least value whenever one side retains all indexed vertices.
+\end{lemma}
+\begin{proof}
+Simultaneous activity on opposite sides requires a common
+vertex of bit $b$ on each side, so cannot occur in (ii).
+If two distinct row types are active then each requires
+every private index for the other. Both missing sets are
+empty. The same holds for columns.
+
+Support can only decrease. For a retained bit, case (i) with
+nonempty $L$ precludes activity in either direction, by the
+missing common index. Thus its value can only rise, even if
+the common vertices disappear on one side. With empty $L$
+the value is already least. Once (i) fails it stays false.
+Activity can only be lost. In (ii) a nonempty missing set
+leaves a unique active type and its missing set can only grow.
+If its activity is lost the value becomes greatest. This also
+proves persistence of (iii).
+
+Suppose all indexed columns are present. For either bit $b$
+take any retained row type $t$. It sees a common column for
+every index, and a private one for every index and every
+row type $u$, by Lemma~\ref{intersection} applied to $t,u$.
+In particular $b$ is present. In (i) the set $L$ is empty.
+Otherwise $t$ is active with $L_t$ empty. Thus both bits have
+least value. The proof for a full set of indexed rows is
+symmetric.
+\end{proof}
+
+\section{Lifting without changing the other coordinate}
+
+\begin{lemma}\label{back}
+Every advance of $f(R,C)$ in $P_0\star P_1$ is realized on
+a subrectangle.
+\end{lemma}
+\begin{proof}
+First consider retaining just one present bit $b$ with its
+value unchanged. In (i) keep only the common vertices of
+bit $b$ on both sides. They give the same $L$ and all edges
+have symbol $b$. In (ii), for an active row type $t$, keep
+one row of that type and all the columns visible from it for
+$b$. All its requirements remain true and its missing set
+is unchanged. The transposed choice works for a column.
+In (iii) keep any edge of symbol $b$ and use monotonicity.
+This proves the required deletion step.
+
+It remains to lift one strict change to $z$ in a retained
+coordinate $b$ with support unchanged. For \emph{each}
+present bit protect the two ends of one edge chosen as follows.
+In (i) take one common vertex of the bit on each side.
+In (ii) choose an active type, a vertex of that type and
+one common vertex visible from it on the opposite side.
+In (iii) choose any edge of the bit. These choices protect
+at most four vertices, each carrying at most one index.
+
+For the changing bit we are in (i) or (ii), since the change
+is strict. Choose from the five indices of \eqref{advance}
+one index $e$ that none of the protected vertices carries.
+In (i) delete every common vertex of index $e$ on the two
+sides. The protected common vertices keep case (i) in force,
+and the set of missing indices gains exactly $e$.
+
+In (ii), if we chose an active row type $t$, delete every
+private column of index $e$ for $t$. Its activity is preserved
+because none of these columns is required for $t$ to be active.
+Its missing set gains exactly $e$. In particular if there
+were several active types, the others lose activity, as they
+require a private column of that index for $t$. The argument
+for an active column type interchanges the sides. In both
+cases \eqref{advance} gives precisely $z$.
+
+Both ends of each protected edge remain, so all required
+symbols persist. For the other bit no common or private vertex
+indexed by that bit has been deleted. A vertex carrying the
+chosen active type, if needed, is protected. Hence in (i)
+or (ii) its previous reading still applies, and in (iii)
+it stays greatest. This proves the independent change.
+Composing deletion and the individual changes proves back.
+\end{proof}
+
+Lemmas~\ref{rect}, \ref{read} and \ref{back} prove
+Theorem~\ref{main}.
+
+\section{A diagonal construction}
+
+We prove Theorem~\ref{diag}. Fix a cover $g:M_V\to K$ with
+$|V|=n$. Use the index set $I=V\times\{1,2\}$ with projection
+$\lambda:I\to V$. On each side use one indexed vertex for each
+$i\in I$. Give the other vertices any label in $I$ as well.
+For the rectangle map we may use just the nonempty sets $R,C$
+of labels present, since any smaller nonempty sets can be
+obtained by deletion.
+
+Write $S=R\cup C$ and $D=R\cap C$. Equal labels give symbol
+one on an edge, unequal labels give zero. If $|S|=1$ use the
+new maximum one. If $D=\eps$ use the new maximum zero.
+In the remaining case both symbols occur and we put
+\[
+    J=
+    \begin{cases}
+        S & |D|\ge2,\\
+        S\setminus\{i\} & D=\{i\},
+    \end{cases}
+    \qquad
+    f(R,C)=g(\lambda[J]).
+\]
+Here $J$ is nonempty. While both symbols persist, $J$ can
+only shrink. Indeed once the intersection is a singleton it
+must stay that same singleton. This proves monotonicity.
+Both new maxima can be reached by keeping a single edge of
+the desired symbol.
+
+To reach $k\in K$ above the current reading in $K$, choose
+a nonempty $T\subseteq J$ with $g(\lambda[T])=k$ by back for $g$.
+If $D\subseteq T$ then $|D|\ge2$, and intersecting both sides
+with $T$ gives $J'=T$. Otherwise choose $i\in D\setminus T$,
+retain $i$ on both sides and, for each $t\in T$, keep $t$ on
+just one side where it occurs. This time $D'=\{i\}$ and again
+$J'=T$. These choices prove back.
+
+If one side carries every index, then $S=I$, $D\ne\eps$,
+and $|S|\ge2$. At most one index is removed in forming $J$,
+so $\lambda[J]=V$ by duplication. The root condition in
+Lemma~\ref{rect} follows. Counting the two copies of each
+label on each side gives the stated bound.
+
+\section{An exact criterion independent of the outer orders}
+
+We now assume $|A|,|B|\ge2$ and $Q$ finite and rooted, with
+root $q$. For two rooted posets $X,Y$ call a bounded map
+$f:X\times Y\to Q$ \emph{uniform at the roots} if
+\begin{equation}\label{uniform}
+                  f(o_X,y)=f(x,o_Y)=q \qquad(x\in X,\ y\in Y).
+\end{equation}
+Here $X\times Y$ is the ordinary direct product. Write $X_H(U)$
+for the space of prime theories of $H$ on a finite alphabet $U$,
+ordered by inclusion and topologized by formula truth and failure.
+Take $Q$ discrete.
+
+\begin{theorem}\label{criterion}
+Let $H$ be an intermediate logic with the disjunction property
+and structural completeness for single-conclusion rules.
+\begin{enumerate}
+\item $F(A,B;Q)$ has a simplex cover if and only if there
+are finite nonempty $U,V$ and a bounded map
+$M_U\times M_V\to Q$ uniform at the roots.
+\item $F(A,B;Q)$ validates $H$ if and only if there
+are finite alphabets $U,V$ and a continuous bounded map
+$X_H(U)\times X_H(V)\to Q$ uniform at the roots.
+\end{enumerate}
+In particular either question has the same answer for all
+choices of the two nontrivial outer orders.
+\end{theorem}
+
+\begin{proof}[Proof of part 1]
+From a cover take $U,V$ to be the vertices mapping to $c,d$.
+As in Proposition~\ref{parity}, mixed teams have mixed images,
+and every mixed successor lifts to a mixed subteam. Collapse
+all mixed points outside $Q$ to $q$, fixing $Q$. This map on
+the mixed order is bounded, since every earlier pair sees
+every point of $Q$. The full pure team $U$ maps to the least
+point of $A$ by surjectivity and monotonicity, and similarly
+for $V$. Thus the composite is uniform at the roots.
+
+Conversely, use $U,V$ as the indexed vertices in
+Lemma~\ref{rect}. Give all other vertices any label in $U,V$
+on their respective sides. The sets of labels present give
+a bounded map on rectangles to $M_U\times M_V$, since any
+nonempty subsets of labels can be retained. Compose with the
+given map and apply Lemma~\ref{rect}.
+\end{proof}
+
+For part 2 we recall the product argument and the topological
+facts used in passing between valuations and maps. On a finite
+alphabet the free space is compact, has closed order, and has
+least point $H$ restricted to that alphabet. Clopen upsets are
+formula values, by separation and compactness. Products with
+deletion of finitely many such spaces and finite simplices
+validate $H$ for persistent valuations clopen on each part
+of fixed support, by \cite[Section 2]{cube}. The topology
+is the finite disjoint union of the product topologies on
+these parts. Such products can be regrouped associatively.
+
+\begin{lemma}\label{evaluation}
+In any such product a clopen persistent valuation on a finite
+alphabet $W$ gives a continuous bounded map into $X_H(W)$
+by reading the theory of each point.
+\end{lemma}
+\begin{proof}
+All formula values are clopen. For implication, the failure
+set is the downward closure of a clopen set. Each clopen set
+on a part is a finite union of clopen rectangles by compactness.
+Taking predecessors of one rectangle amounts to taking
+coordinatewise downward closures, allowing arbitrary entries
+on additional coordinates. In a free factor the downward
+closure of a clopen set is clopen, since for a basic set
+forcing $C$ and missing $D$ it is the failure set of $C\to D$.
+The assertion on finite factors is immediate.
+
+Every resulting theory is a prime $H$-theory by validity of
+$H$ for the given valuations. The map is continuous by the
+first paragraph. The image of a cone is compact, hence closed.
+If a prime extension of the image of its least point were
+missing, a basic neighbourhood forcing $C$ and missing $D$
+would separate that extension from the whole image of the
+cone. This would put $C\to D$ in the initial theory, a
+contradiction. Thus the map is bounded.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{criterion}, part 2]
+Suppose first that $F=F(A,B;Q)$ validates $H$. Name all its
+upsets and impose their Heyting tables by a finite conjunction
+of equivalences $\Delta$. Write $p_D$ for the name of the upset $D$. A point satisfying
+the diagram throughout its cone defines a prime filter of
+the finite upset algebra, hence evaluation at a unique point
+of $F$. The resulting map on that cone is bounded. For a
+successor $p$ of the evaluation point the implication from
+the name of $\up p$ to the name of $\up p\setminus\{p\}$
+fails, giving a lift.
+
+Let $r$ be the root of $F$. The implication
+$\Delta\to p_{F\setminus\{r\}}$ fails under the identity
+valuation. Apply structural completeness to obtain a
+substitution proving the diagram and failing to prove the
+conclusion. This gives a continuous bounded surjection
+$h:X_H(W)\to F$ for a finite alphabet $W$. For each choice
+$(E,e)=(A,c),(B,d)$ apply structural completeness to the
+implication between the $h$-readings of $p_E$ and $p_{\{e\}}$,
+which fails by surjectivity. The two resulting substitutions
+make the corresponding antecedent a theorem and leave the
+consequent unproved. Use their values on $W$ as pure
+valuations on $X=X_H(U),Y=X_H(V)$ respectively, where $U,V$
+are their finite input alphabets. On
+$X\star Y$ give every letter of $W$ the value false at
+mixed pairs. The map of Lemma~\ref{evaluation} followed by
+$h$ gives a bounded map into $F$, whose pure images lie on
+their prescribed sides with nongreatest values at the roots.
+At a pair its image is mixed and the pure projections are
+the two pure images, by back and leastness. On $X\times Y$
+collapse earlier mixed values to $q$ as in part 1. This yields
+the required continuous bounded map uniform at the roots.
+
+For the converse suppose $f:X\times Y\to Q$ is given, where
+$X=X_H(U)$ and $Y=X_H(V)$. The sets
+\[
+ D_X=\{x:\text{for all }y,\ f(x,y)=q\},\qquad
+ D_Y=\{y:\text{for all }x,\ f(x,y)=q\}
+\]
+are clopen downsets containing the roots. For instance the
+complement of $D_X$ is the projection of a clopen subset
+of the compact product, hence both open and closed.
+
+Put $X'=X\star M_S$ and $Y'=Y\star M_T$, where $S,T$ are
+the interior and spare vertices of Section 2 with no indexed
+vertices. On $X'$ obtain $l:X'\to X$ by the original valuation
+on $X$ and false letters elsewhere, using
+Lemma~\ref{evaluation}. It is the identity on the pure $X$
+part. In particular $l(x,s)\le x$. Similarly obtain $m:Y'\to Y$.
+Define $a:X'\to A$ by the omission reading on $s$ at a pair
+$(x,s)$ with $x\in D_X$, and by $c$ elsewhere. This is
+increasing because $D_X$ is a downset. It is bounded, since
+from a nongreatest reading we can hold $x$ fixed and lift
+using only $s$. In particular we may reach $c$ by a spare
+omission retaining $x$. Define $b:Y'\to B$ likewise.
+All these finite readings are continuous.
+
+On $X'\star Y'$ use $a,b$ on the pure sides. At a mixed pair
+$(u,v)$ use $(a(u),b(v))$ until both coordinates are greatest,
+and then use $f(l(u),m(v))$. From every earlier pair advance
+to greatest readings by the spare omissions just described.
+On at least one side, say the first, we retain an $x\in D_X$
+and $l(x,s')\le x$, so the resulting value is $q$.
+All further advances inside $Q$ lift by boundedness of $l,m$
+and $f$, since greatest readings persist. Earlier pairs and
+pure advances lift by $a,b$ and deletion. This proves back,
+and the root goes to the root. The map has clopen fibres, so
+all upset valuations pull back to clopen valuations on a
+product validating $H$. This gives the required validity.
+\end{proof}
+
+\section{Uniform failure of an arbitrary formula}
+
+The last fibre in Theorem~\ref{criterion} is a finite frame
+with all its upward moves prescribed. We next allow formula
+values on the last region, so that a failure of implication
+requires a witness but does not prescribe the whole successor
+order. The distinction matters for unrestricted uniqueness.
+
+Let $k\ge2$ and let $Z_1,\ldots,Z_k$ be rooted spaces, either
+finite simplices or free spaces $X_H(U_i)$. Use their
+\emph{ordinary} product. Call a persistent clopen valuation
+a uniform refutation of $L$ if
+\begin{equation}\label{ur}
+ (z_1,\ldots,z_k)\not\Vdash L
+       \qquad\text{whenever some }z_i=o_{Z_i}.
+\end{equation}
+Write $\mu(L)$ for the least number of vertices in a simplex
+refuting $L$, with value $\infty$ if none exists. There is
+no bound on $k$ in the next statement.
+
+\begin{theorem}\label{uniformformula}
+For any formula $L$ the following hold.
+\begin{enumerate}
+\item A uniform refutation on a product of finite simplices
+of respective sizes $n_1,\ldots,n_k$ exists exactly when
+$\min_i n_i\ge\mu(L)$.
+\item A uniform refutation on some product of $k$ free spaces
+exists exactly when $L\notin H$. For a formula on $m$ letters,
+$m+\lceil\log_2 k\rceil$ input letters on each factor suffice.
+In the two-factor case the upper bound $m+1$ is best possible
+for every $m\ge1$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Hold every coordinate except one at a maximal point. The
+resulting slice is a cone isomorphic to the remaining factor.
+It refutes $L$ at its root. For a free space the restricted
+valuation consists of clopen upsets, hence formula values,
+so that $L\notin H$. For a simplex the slice gives the asserted
+lower bound on each size.
+
+Conversely, take a smallest refuting simplex on $n$ vertices,
+identified with the cyclic group $\mathbb Z/n\mathbb Z$.
+Label the vertices of each factor surjectively by this group.
+At a tuple with all but one team singletons use the original
+valuation on the set of sums of the vertex labels, taking
+one vertex from each team. At all other tuples set the letters
+false. The readings agree where all teams are singletons
+and are persistent. On every slice with the other teams
+fixed singletons, the set of sums is a bounded map onto the
+original simplex. Its value at the full team is the entire
+group. This gives failure there. With one team full and the
+others arbitrary, advance the others to singletons and use
+persistence to get failure at the earlier tuple. This proves
+part 1.
+
+For part 2 use $m$ data letters and $\lceil\log_2 k\rceil$
+selector letters in each factor. Partition the Boolean
+assignments to the selector letters surjectively into
+$\mathbb Z/k\mathbb Z$. A point selects $i$ if it forces
+the double negation of a Boolean description of that class.
+Number the factors by this group. When all factors have
+made a selection, use the data letters on the factor indexed
+by the sum of their selections. Else set all letters false.
+The valuation is persistent and clopen.
+
+Suppose factor $i$ is at its root. Advance all other factors
+to terminals and choose the selection on $i$ so that the
+sum is $i$. There is a point in that class whose projection
+to the data letters is the free root. Indeed specialize the
+selector letters to Boolean constants of the desired class,
+and take the inverse image of the prime theory of theorems.
+The data letters at that point refute $L$. On the product
+cone above the chosen tuple all selections are fixed and
+only coordinate $i$ can move, so the same refutation holds
+there. This proves \eqref{ur}.
+
+To see sharpness for two factors let $I=\{1,\ldots,m\}$.
+For $D\subseteq I$ write $g_D$ for the double negation of
+the complete Boolean description of the assignment with
+true letters exactly $D$. For nonempty $D$ choose $j_D\in D$.
+Use
+\[
+ L_m=\neg g_\eps\ \lor\
+       \bigvee_{\eps\ne D\subseteq I}(g_D\to p_{j_D}).
+\]
+It fails on a simplex with one vertex of assignment $\eps$
+and two of every other assignment, all letters false at
+nonsingletons. Hence $L_m\notin H$, since $H\subseteq\ML$.
+A refuting slice needs every output assignment at its terminals.
+With $m$ raw letters it therefore induces a bijection on
+terminal assignments. For each nonempty $D$ some point
+forcing $g_D$ must omit $p_{j_D}$. Its only terminal extension
+is the unique input terminal mapping to $D$. That input cannot
+be the all-false assignment. A point with just this terminal
+would force all raw negations, deciding every formula, and
+would itself be the terminal. Thus on every such slice the
+all-false input must give the all-false output. If both factors
+use $m$ letters, fixing the all-false terminal of the first
+makes the output constant on terminals of the second, contrary
+to bijectivity there. Fewer than $m$ letters on either factor
+are impossible by the count. This proves the sharp bound on
+the maximum of the two input sizes.
+\end{proof}
+
+\section{One implication for the last region}
+
+Choose finitely many fresh marker letters whose Boolean
+assignments are partitioned into $k$ nonempty colours.
+Write $g_S$ for the double negation of a Boolean description
+of membership in a set $S$ of colours. Put $I=\{1,\ldots,k\}$,
+and, with a fresh letter $p$, put
+\[
+ e=\bigvee_{i\in I}g_{I\setminus\{i\}},\qquad
+ P_i=g_{\{i\}}\to p,\qquad
+ N=\bigwedge_{i\in I}P_i,\qquad Z=\bigvee_{i\in I}P_i .
+\]
+Thus $e$ holds where some colour is absent. Let $L^e$ replace
+each atom $a$ of $L$ by $e\lor a$ and $\bot$ by $e$, preserving
+the binary connectives. It holds off the full-colour region
+and evaluates $L$ in the induced order of full-colour points,
+by induction on formulas. Define
+\begin{equation}\label{phi}
+       C_L=(N\to L^e)\to(e\lor N),\qquad
+       \Phi_k(L)=C_L\to Z .
+\end{equation}
+At a full-colour point missing some $P_i$, the premise
+requires a full-colour successor with all $P_i$ true and
+$L^e$ false. In the two-colour case the pure readings have
+two levels on each side, and $N$ designates the last region.
+
+\begin{theorem}\label{translation}
+For every formula $L$ and every $k\ge2$,
+\[
+ \Phi_k(L)\in H\quad\Longleftrightarrow\quad L\in H,
+ \qquad
+ \mu(\Phi_k(L))=k\big(\mu(L)+1\big).
+\]
+In particular the same membership equivalence holds for $\ML$.
+\end{theorem}
+\begin{proof}
+First suppose a simplex refutes $\Phi_k(L)$. Pass to a team
+forcing $C_L$ and missing all $P_i$. All colours are present,
+and the full pure team of each colour omits $p$. Keep all
+vertices of colour $i$ and a single vertex of each other
+colour. This still omits $P_i$, so there is a full-colour
+subteam satisfying $N$ and missing $L^e$. It discards at
+least one vertex of colour $i$. On its full-colour successors
+the other colours are fixed, leaving exactly a simplex on the
+remaining vertices of colour $i$. Thus at least $\mu(L)+1$
+vertices of colour $i$ were needed. Sum over $i$.
+
+For the upper bound take the uniform refutation on $k$
+simplices of size $n=\mu(L)<\infty$ from
+Theorem~\ref{uniformformula}. On each side add one spare
+vertex with the same index as a fixed vertex of that side.
+Use the simplex on the disjoint union of the enlarged sides,
+giving their vertices the indicated marker colours. Make $p$
+true just at nonempty pure teams properly contained in their
+own side. On full-colour teams read the uniform valuation
+on the sets of indices present. These sets give a bounded
+map of the full-colour region to the ordinary product.
+Make the letters of $L$ true on all other teams. At a
+full-colour team missing $N$, at least one side is intact.
+Omit the spare on each intact side. This makes $N$ true
+while retaining all indices of at least one side. Thus $L^e$
+fails by uniformity. This proves $C_L$ throughout and $Z$
+fails at the root.
+
+Now suppose $\Phi_k(L)\notin H$. By structural completeness
+substitute to make $C_L$ a theorem with every $P_i$ still
+unproved. In the free space on the input letters choose a
+point $x$ forcing the substituted guard for colour $1$ and
+omitting the substituted $p$. For every other colour choose
+a terminal $t_i$ of that colour, available by failure of its
+$P_i$. Use the product with deletion of $\up x$ and the
+$k-1$ singletons $\{t_i\}$, with the original input valuations
+on pure parts and false input letters elsewhere.
+This product validates $H$ for these valuations by
+\cite[Section 2]{cube}. In particular the substituted $C_L$
+holds everywhere. Its guards read the retained colours because
+the terminal evaluations are unchanged. At the full root
+$P_1$ fails, so a full successor omits $L^e$ and forces $N$.
+Its full successors form a cone of the first free space.
+The readings of the substituted letters of $L$ there are
+relatively clopen by the clopen calculation in
+Lemma~\ref{evaluation}. They extend to formula upsets on
+the free space by order separation and compactness. Hence
+$L\notin H$.
+
+Finally let $L\notin H$ and use a uniform refutation on
+$X_1\times\cdots\times X_k$ from Theorem~\ref{uniformformula}.
+For each $i$ the set
+\[
+ D_i=\{x_i:\text{$L$ fails for all choices of the other
+ coordinates}\}
+\]
+is a clopen downset containing the root. Indeed formula
+values on the direct product are clopen by the same
+rectangle calculation as in Lemma~\ref{evaluation}, and the
+projection of a clopen set is clopen here. For each $i$ put
+$Y_i=X_i\star\{s_i\}$ with one extra point in a separate
+factor. Let $l_i:Y_i\to X_i$ be the bounded map obtained
+by keeping the old data and selector valuations on $X_i$
+and using false letters elsewhere. It is the identity on
+$X_i$ and $l_i(x_i,s_i)\le x_i$.
+
+Use the product with deletion of the $Y_i$, with one marker
+colour per factor. On a pure $Y_i$ let $p$ fail exactly at
+pairs $(x_i,s_i)$ with $x_i\in D_i$, and let it fail on
+all nonpure parts. On the full region pull back the given
+valuation along $\prod_i l_i$ and make the letters of $L$
+true elsewhere. These are clopen persistent valuations.
+At a full point missing $N$ some coordinates are pairs of
+the indicated sort. Drop $s_i$ at each such coordinate,
+keeping $x_i$. This forces $N$ and retains a reading in
+$D_i$ on at least one side, so $L^e$ fails. Thus $C_L$
+holds at the root while $Z$ fails there. Validity of $H$
+on the product with deletion proves $\Phi_k(L)\notin H$.
+\end{proof}
+
+Already for $k=2$, agreement of $H$ with $\ML$ on all
+instances of \eqref{phi} is equivalent to unrestricted
+equality. Thus an argument using just the two levels of the
+pure readings must still account for arbitrary formula
+values on the last region. Theorems~\ref{main} and~\ref{diag}
+treat particular finite orders there. They do not establish
+that every such valuation transfers to a simplex.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{cube} \emph{Simultaneous witnesses in Medvedev logic
+and orientations of the Boolean cube}, companion note,
+\texttt{ml-witness-cube.tex}, 17 December 2026.
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman
+and its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\end{thebibliography}
+\end{document}

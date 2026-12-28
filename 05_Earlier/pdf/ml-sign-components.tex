@@ -1,0 +1,472 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\sig}{\sigma}
+\newcommand{\nr}{\neg_R}
+\title{A component decomposition and a sharp six-vertex test\\at the second level of signs}
+\author{Research note}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the one-sign reduction for the uniqueness of Medvedev logic,
+one further condition gives a sharp six-vertex bound. We join
+two terminal assignments when an edge between them can force
+the substituted proposition. A condition on mixed successors
+implies that all assignments admitting a positive edge to the
+opposite colour lie in one component. The complementary group
+then contributes at most two states. The component with the
+opposite colour has a fixed list of states, realizable on at most
+four vertices. The unrestricted uniqueness question is equivalent
+to removing the further condition. We also classify all sixteen
+sets of forbidden states on the active cones with both signs
+required. In some agreement cases there is no uniform vertex bound.
+\end{abstract}
+
+\section{The condition}
+
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. Let $\ML$ be the logic of the simplices
+of nonempty subsets of finite nonempty vertex sets under reverse
+inclusion. We use the notation of \cite{one}:
+\[
+\begin{gathered}
+ C=\neg\neg q,\quad I=\neg q,\quad e=C\lor I,\quad
+ d=I\to p,\quad R=e\lor d,\\
+ n=p\to e,\qquad l=n\to e,\qquad j=l\to(e\lor p),\\
+ W=(d\land j)\to(e\lor p\lor n),\qquad
+ N=n\to R,\qquad G=l\to R,\\
+ D=\neg\neg p\land(C\to p)\land((d\land l)\to(e\lor p)),\\
+ T=n\lor l,\quad n'=T\lor W,\quad l'=n'\to T,\qquad
+ Q=(N\land l')\to R,\quad
+ W'=N\to(T\lor W\lor l').
+\end{gathered}
+\]
+A mixed team sees vertices of both colours $I,C$. It is active
+if its pure $I$-part omits $p$, and upper otherwise. A mixed
+edge has one endpoint of each colour and sign given by $p$.
+Under $D$ the upper points have types 1, 2 and 4, seeing only
+positive edges, only negative edges or both signs respectively.
+The formula $W$ excludes access to type 4. A point omits $T$
+exactly when both signs occur, and there $l'$ means that no
+successor seeing both signs forces $W$.
+
+On an active cone where $N,G$ hold, all active points have
+both signs. There $W'$ excludes the possibility that $W$ is
+false but holds at an active successor. Indeed an upper point
+with both signs has no successor with both signs forcing $W$.
+The condition $Q$ requires that a point with $N$ true and
+both signs present but no such $W$-successor be upper.
+
+\begin{theorem}\label{main}
+Put $P=D\land G\land Q\land W'$. For every formula $L$,
+membership of $P\to L(p,C)$ in $H$, membership in $\ML$,
+and validity on simplices of at most six vertices are equivalent.
+Six vertices are necessary in general.
+\end{theorem}
+
+By \cite[Theorem 1]{one}, agreement with $W'$ removed from
+this particular list is equivalent to $H=\ML$.
+
+\section{A graph on raw assignments}
+
+Assume the implication fails in $H$. Use structural completeness
+to make $P$ a theorem under a substitution with $L$ false at
+the root of the free prime-filter model $X$. Suppress this
+substitution. A raw assignment is a Boolean assignment to
+the finitely many input letters used in the substitution.
+A raw edge between two assignments has an arbitrary mask of
+true inputs contained in their intersection. We can choose
+masks independently on the edges of a simplex and put no raw
+truths on larger teams. Since $H\subseteq\ML$, the substituted
+premise holds on every such model.
+
+On the raw assignments of colour $I$ form the undirected graph
+in which distinct vertices are adjacent if \emph{some} raw
+edge between them forces $p$. This is an edge within $I$,
+distinct from the edges used to define signs. A column consists
+of one raw $C$-assignment with a choice of sign for every
+$I$-assignment, each witnessed by a compatible mask to that
+$C$-assignment. For a given column denote its set of positive
+assignments by $B$.
+
+\begin{lemma}\label{component}
+If $B\ne\eps$, there is a component $J$ containing $B$.
+Every assignment in $J\setminus B$ makes a pure pair forcing
+$p$ with every member of $B$ under every compatible mask.
+Every assignment outside $J$ makes a pure omission with
+every member of $J$. The same $J$ works for all columns
+having a positive entry.
+\end{lemma}
+\begin{proof}
+First all edges between members of $B$, including two copies
+of the same assignment, force $p$ by $G$: an omission would
+give an all-positive active triple with the column.
+
+Suppose $a$ is a negative row. If an edge to one positive row
+omits $p$ and an edge to another positive row forces $p$,
+use these three rows and the column. The positive rows may be
+separate copies of one assignment. The full team forces $N$
+since the only negative row alone forces $p$. It sees both
+signs and fails $W$ via the pure pair forcing $p$ with
+opposite signs. But the pair omitting $p$ with the column gives
+both signs and $W$, contradicting $W'$. Thus each negative
+row has all its pure pairs to $B$ true or all false, even
+as the masks vary.
+
+Let $J$ consist of $B$ and the former rows. All members belong
+to one component. If a negative row outside $J$ could make a
+pure truth with one of the negative rows inside, use these two
+rows with any positive row and the column. The negative pair
+forces $p$, giving $N$ again, while the opposite pairs have
+the two different outcomes just used to contradict $W'$.
+This proves that $J$ is an entire component.
+
+If two columns select different components, retain one positive
+row from each and both columns, allowing repeated column
+assignments. Each row has opposite signs in the two columns.
+The pure $I$-pair omits $p$, but no column is negative on
+both rows. Hence $N$ holds. There is an upper point with both
+signs at a single row with both columns. Each column alone
+with both rows gives both signs and $W$. This contradicts
+$W'$ and proves the last assertion.
+\end{proof}
+
+We use the following canonical facts recalled in
+\cite[Section 2]{types}. Maximal points are Boolean assignments,
+and a regular guard for a set of assignments holds exactly when
+all maximal extensions have assignments in that set. If a
+guard meets the support of a point there is a least restriction
+to the guard. For two complementary groups, projection to
+these restrictions is bounded onto the product with independent
+advances and deletion of one coordinate. In particular every
+prescribed pair of pure terminal extensions can be lifted.
+A maximal mixed successor has only its two terminal pure
+restrictions as strict successors, so it gives a raw edge.
+Every mixed point has such a successor by compactness.
+
+If there is no column with a positive entry, all mixed points
+have only negative edges. The same argument about finite
+states given below applies with the whole frame in place of
+the cone $Y$ and with the other factor omitted. A frame with
+only one colour requires just the two pure states of a dense
+proposition or the one pure $C$ state. Otherwise put
+\[
+       A=\{\text{raw }I\text{-assignments outside }J\},\qquad
+       K=J\cup\{\text{raw }C\text{-assignments}\}.
+\]
+Write $Y$ for the least $K$-cone and, if $A\ne\eps$, $Z$
+for the least $A$-cone. We identify these cones with the
+regions forcing the respective regular guards.
+
+\begin{lemma}\label{sep}
+No point seeing both $A$ and $K$ forces $p$ or $C$.
+\end{lemma}
+\begin{proof}
+An $A$-assignment is always negative, so if a $C$-terminal
+is present, lift the two terminals and take a maximal mixed
+successor. Its negative sign excludes $p$. Otherwise the
+point is pure $I$ and sees both $A,J$. If it forces $p$, the
+formula
+\[
+                   (I\land p)\to(g_A\lor g_J)
+\]
+fails in $H$, with raw meanings and regular guards $g_A,g_J$.
+Structural completeness supplies a further substitution
+proving the antecedent and leaving the two guards unproved.
+Each unproved regular guard has a Boolean refutation.
+On the edge with these two assignments, use the values of the
+further substitution as raw inputs. It gives a pure $I$-edge
+forcing $p$ between $A$ and $J$, impossible. The presence of
+$A$ already excludes $C$.
+\end{proof}
+
+\section{Why the remaining component has few states}
+
+\begin{lemma}\label{now}
+No point of $Y$ sees both signs and forces $W$.
+\end{lemma}
+\begin{proof}
+Suppose otherwise. Then
+\[
+                      (g_K\land W)\to T
+\]
+fails under the original raw interpretation. Unify the antecedent
+by a further substitution, leaving $T$ false at the new free
+root. Under this further substitution no upper point has both
+signs. The original condition $D$ still holds. As in
+\cite[Lemma 2]{types}, each new $I$-assignment has a single
+sign on all edges to $C$ under all masks. Indeed two disagreeing
+edges at that assignment would give an upper triple of type 4.
+Both signs occur at the new root, hence appear on actual raw
+edges of this new alphabet by the maximal mixed successors.
+Use two such $I$-assignments against one common $C$-assignment
+and any compatible raw masks. Their pure pair must omit $p$,
+since otherwise the triple would have type 4.
+
+Apply the further substitution to this valued triple, thus
+regarding it in the original input letters. All assignments
+are in $K$ by $g_K$, and the two $I$-assignments lie in $J$.
+If they are distinct, use the column of this triple, extending
+its masks arbitrarily to all other rows. Their opposite signs
+and the pure omission contradict Lemma~\ref{component}.
+If the two assignments coincide, use a column choosing the
+positive sign for that assignment. The same pure omission
+between two copies is impossible by $G$ as in the first
+paragraph of that lemma.
+\end{proof}
+
+On $Y$ a point seeing both signs now forces $l'$, by
+Lemma~\ref{now}. If it is active then $N$ must fail by $Q$.
+Consequently the following is the complete list of states
+with their possible successors on this cone. Denote the pure
+truth of $C$ by $c$, and the two pure $I$ states by $i_0,i_1$
+according to the value of $p$. For the active states write
+$a_-$ for all negative and $a_*$ for both signs. An all-positive
+active state is excluded by $G$.
+\[
+\begin{array}{c|l}
+ \text{state}&\text{accessible states, including itself}\\ \midrule
+ c & c\\
+ i_1 & i_1\\
+ i_0 & i_0,i_1\\
+ 1 & 1,c,i_1\\
+ 2 & 2,c,i_1\\
+ 4 & 4,1,2,c,i_1\\
+ a_- & a_-,2,c,i_0,i_1\\
+ a_* & a_*,a_-,4,1,2,c,i_0,i_1
+\end{array}
+\]
+For the last row the all-negative active point follows from
+failure of $N$, type 4 from failure of $W$, and types 1 and 2
+from the signs. The other rows follow from the definitions,
+density and the maximal mixed successors. All displayed
+successors are required whenever the row occurs. Thus the
+map to the states seen from the root is bounded, preserving
+both letters.
+
+Each row is realized with its listed successors on a simplex
+of at most four vertices. Pure omissions use two pure vertices.
+For types 1 and 2 use a single mixed edge, and for type 4
+use two opposite edges sharing a $C$-vertex, with $p$ true on
+the $I$-pair. For $a_-$ use two negative $I$-vertices, omitting
+$p$ on the pair, and a $C$-vertex. For $a_*$ add one positive
+$I$-vertex, keeping just the negative pair as a minimal pure
+omission. In each mixed model give $p$ to the $C$-vertex and
+to a mixed team exactly when its pure $I$-part forces $p$ and
+its signs are all positive. These rules give the same bounded
+state maps.
+
+\begin{proof}[Proof of the upper bound]
+When both factors occur the canonical bounded projection to
+$Y\star Z$ preserves $p,C$ by Lemma~\ref{sep} if both letters
+are set false at pairs. On $Z$ the value $C$ is false and $p$
+is dense, so only $i_0,i_1$ are needed. Use the simplex on
+one or two vertices with the same root state. The two factor
+maps to their state orders give bounded maps on products by
+independent lifting. Thus the product of the two realizing
+simplices, with both letters false at pairs, agrees with the
+canonical root on every formula of $p,C$. It is a simplex on
+at most six vertices and $C$ is the regular guard given by
+the $C$-vertices. This reproduces the failure. If only one
+factor occurs use its realization directly. The implications
+in the other direction use $H\subseteq\ML$.
+\end{proof}
+
+\section{Sharpness}
+
+Use the second-level tests
+\[
+        R'=T\lor N,\qquad N'=n'\to R',\qquad G'=l'\to R'.
+\]
+Require failure of $N'\lor G'$. Take one $C$-vertex,
+a positive $I$-vertex $b$, and four negative $I$-vertices
+$a_1,a_2,t_1,t_2$. Among pure $I$-teams let $p$ hold
+on the singletons and the two pairs $bt_1,bt_2$, and nowhere
+else. On mixed teams use the rule of the preceding section.
+This satisfies $D,G$. At a team with both signs and $N$ true
+there is just one negative vertex, since every pair of
+negatives omits $p$. For an $a_i$ the team forces $W$.
+For a $t_i$ it is upper and forces $l'$. Hence $Q,W'$ hold.
+The teams with $b$, the $C$-vertex, and either both $a_i$
+or both $t_i$ witness failure of $N'$ or $G'$, respectively.
+
+Conversely on any simplex satisfying $P$ and omitting both
+tests, take the graph on its actual $I$-vertices, using the
+truth of $p$ at their pairs. Lemma~\ref{component} holds
+directly, with the given columns: its proof uses just subteams
+on the specified rows and columns. In particular a row with
+a positive entry lies in the same component $J$ as every
+other such row. Write $A$ for the complement.
+
+A witness to failure of $N'$ sees both signs, forces $W$ and
+has an all-negative active successor. No row there can change
+sign between retained columns, since that would give type 4.
+All its negative rows must lie in $A$: a negative row in $J$
+would make a pure truth with any positive row there by the
+component lemma, giving type 4. The all-negative active
+successor therefore needs at least two vertices of $A$ by
+density.
+
+A witness to failure of $G'$ sees both signs, forces $l'$ and
+has an all-negative active successor. It uses no vertex of
+$A$, since such a vertex with a positive row and a column
+making it positive would give both signs and $W$ on a triple.
+Its all-negative active successor needs two $I$-vertices and
+one $C$-vertex. The witness itself needs at least one further
+vertex to see a positive edge. These four vertices are disjoint
+from the two required in $A$. This proves sharpness.
+
+
+\section{Classifying the four active states}
+
+Call a point \emph{selected} in this section if it is active
+and forces $N$. Assume $D\land G$ throughout. Every active
+successor of a selected point is selected and sees both signs.
+Writing $\neg_R B=B\to R$, classify a selected point by the
+first true entry in
+\[
+                 W,\quad\neg_R W,\quad\neg_R\neg_R W,\quad\top.
+\]
+These numbers refer to the four active states of \cite{active},
+separately from the numbering of upper types. Forbidding such
+a state throughout a cone is a formula condition. The four
+respective tests are
+\[
+\begin{array}{ll}
+ (N\land W)\to R, & (N\land\neg_R W)\to R,\\
+ (N\land\neg_R\neg_R W)\to(R\lor W), &
+ N\to(R\lor\neg_R W\lor\neg_R\neg_R W).
+\end{array}
+\]
+For $S\subseteq\{1,2,3,4\}$ write $P_S$ for $D\land G$
+together with the prohibitions in $S$.
+
+\begin{theorem}\label{class}
+If $S$ contains 1 or 3, then $H$ and $\ML$ agree on
+$P_S\to L(p,C)$ for every $L$. In these cases a uniform
+vertex bound exists exactly when $2\in S$. The least
+uniform bound is four if 1 is forbidden and six if 1 is allowed.
+For each $S\subseteq\{2,4\}$ agreement on this family is
+equivalent to $H=\ML$.
+\end{theorem}
+\begin{proof}
+On selected points $l'$ agrees with $\neg_R W$. Indeed every
+active successor sees both signs and no upper point with both
+signs can force $W$. Also at upper points $Q,W'$ hold, and
+at active points failing $N$ the local implications defining
+them impose no requirements. Thus $Q$ excludes states 2 and
+4, while $W'$ excludes states 3 and 4. The successor lists
+of \cite[Section 3]{active} apply in each selected cone, so
+state 4 always sees state 3 and state 3 always sees state 1.
+The proofs there are formula laws on such cones, hence hold
+both on $X$ and on simplices. Therefore excluding either 1 or 3
+implies $W'$. For $S\subseteq\{2,4\}$ the family includes
+by currying all tests with $D,G,Q$ as premises, which proves
+the last assertion by \cite[Theorem 1]{one}.
+
+If 2 is also forbidden, Theorem~\ref{main} applies, using
+the construction with the extra tests included in the observation.
+If 1 is forbidden, the complementary group $A$ is empty when
+a positive column exists. Otherwise take one row of $A$ with
+a positive row and its column. The pure pair omits $p$ and
+the triple is active with $N,W$ true. This contradicts the
+substituted prohibition of state 1. Thus four vertices suffice.
+They are necessary by failure of $T\lor N$: both signs and
+an all-negative active successor require at least four vertices,
+and the model for $a_*$ above supplies them without any selected
+point. If 1 is allowed, the six-vertex example uses only
+state 1 among the selected states.
+
+It remains to allow state 2, with $W'$ still imposed.
+The proofs of Lemmas~\ref{component}--\ref{now} do not use $Q$.
+Use the same decomposition. In $Y$ there is one additional
+state $s$: an active point with both signs and $N$ true.
+Its active successors all have this same description. It sees
+all three pure and all three upper states since it omits $W$.
+It has state 2 in the selected classification. The only
+further change is to the points $a_*$, now defined to have
+both signs and to fail $N$. Their required outside successors
+are the pure and upper states and $a_-$, exactly as before.
+The state $s$ is optional. No other state reaches $a_*$.
+For a root of state $s$ use three $I$-vertices with signs
+$-,-,+$ and one $C$-vertex, with just the whole $I$-triple
+as a minimal pure omission. Apply the same mixed rule as before.
+
+On the order of $a_*$ points, formulas are consequently
+determined by one persistent letter $g$ meaning absence of $s$,
+read as $N\to R$. The atomic readings are false. At an
+implication take the implication on this order conjoined with
+the test on outside states: false for failure on a required
+state, $g$ for failure only on $s$ among outside states, and
+true otherwise. Filter this unary order by the subformulas of
+the required readings including $g$, ordered by inclusion of
+truths. This gives a finite rooted order $M$ with unary valuation
+preserving the observations at its root. Successor witnesses
+survive taking classes and a true implication persists to
+larger classes. With the factor $Z$ present first replace it
+by its fixed state order. The finite list of required observations
+on $Y$ then includes the slice formulas at each state of $Z$
+for each subformula. For a pair implication require its pure
+truths and all slice implications at higher second states
+including the current one, just as in \cite[Section 3]{types}.
+
+Here is a realization for arbitrary $M,g$. Take a single
+$C$-vertex, one positive $I$-vertex $b$, and negative
+$I$-vertices $V$ comprising the nonroot indices of $M$, two
+spares and one extra vertex $z$. For each chain $L$ of
+nonroot indices write $x_L$ for its greatest element or
+the root for the empty chain. The complete list of pure
+$I$-omissions is
+\[
+  V\setminus L,\qquad (V\setminus L)\cup\{b\},\qquad
+  (V\setminus(L\cup\{z\}))\cup\{b\}\quad\text{if }x_L\nf g,
+\]
+where the condition concerns the last team only. This list
+is closed under enlargement by persistence of $g$.
+Use the same mixed rule. Every mixed team with both signs sees
+an upper point with both signs, since all pure pairs force $p$.
+Consequently $W'$ holds and only state 2 occurs among selected
+points. The $a_*$ points have $I$-parts in the second list.
+The map to $x_L$ is bounded by appending any greater index.
+The $s$ points have $I$-parts in the last list and are
+accessible from $L$ exactly when $g$ fails at $x_L$.
+This realizes the filtration. Use the product with the
+realization of $Z$ if present. This proves agreement.
+
+Finally $T\lor N$ is precisely the complement of the $a_*$
+order in this construction. Interpreting bottom as $T\lor N$
+and the letter as $(T\lor N)\lor(N\to R)$ therefore realizes
+every finite rooted unary model on that order. Infinitely many
+unary formulas are inequivalent on finite rooted models, as
+shown explicitly in \cite[Section 3]{types}. A uniform finite
+vertex bound applied to their translated bi-implications
+would distinguish all these classes using finitely many truth
+tables. This is impossible.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{types} \emph{Which upper types suffice for the uniqueness
+problem for Medvedev logic?}, \texttt{ml-upper-types.tex}.
+\bibitem{active} \emph{Four active states and a sharp five-vertex
+bound in the three-type test for Medvedev logic},
+\texttt{ml-active-signs.tex}.
+\bibitem{one} \emph{One required sign still suffices for the full
+Medvedev uniqueness problem}, \texttt{ml-one-active-sign.tex}.
+\end{thebibliography}
+\end{document}

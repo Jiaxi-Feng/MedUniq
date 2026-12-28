@@ -1,0 +1,1119 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\steps}{\mathcal J}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\Rows}{\mathcal R}
+\newcommand{\pos}{\preccurlyeq}
+\title{Restoring omitted labels on a finite simplex\\in the Medvedev uniqueness problem}
+\author{Research note}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $H$ be a structurally complete intermediate logic with
+the disjunction property. We examine the gap between a finite list
+of observations in its free model and the same observations on
+finite simplices. We give a finite test for completing one partially
+specified labelling. The construction uses copies of one vertex.
+An obstruction requires two incomparable labels with a common
+upper bound, one obtained by preserving every right formula.
+The other label can be required to lie outside a specified downset
+of labels. A second argument finds a point above which
+every remaining omission of a designated conclusion preserves
+all right formulas. For the deletion requirement this forces
+one terminal restriction and one maximal pure omission.
+These tests apply without finite model completeness.
+For bounded maps we obtain a
+criterion allowing chains of arbitrary length between a new
+branch and its first marked successor. We do not exclude all
+the necessary configurations.
+\end{abstract}
+
+\section{Strict increases within downsets}
+
+Write $M_V$ for the nonempty subsets of a nonempty finite set $V$,
+ordered by reverse inclusion. Its points are called teams. As usual
+$\ML$ is validity on all $M_V$. We use $\mathsf{KP}\subseteq H
+\subseteq\ML$ \cite{woj}. Write $X$ for the space of prime filters
+of the free $H$-algebra on a countably infinite alphabet, ordered
+by inclusion, with least point $o=H$. The space is compact, the
+order is closed and formula upsets are clopen. Every clopen upset
+is a formula value, by order separation and compactness.
+
+Let $P$ be a finite order with least point $r$. At each $p$ prescribe
+a family $\steps(p)$ of downsets of $P$ containing $p$. We ask for
+an increasing map $h$ to $P$ satisfying
+\begin{equation}\label{step}
+ h(w)=p,\quad J\in\steps(p)
+ \quad\Longrightarrow\quad
+ \exists v\ge w\quad p<h(v),\quad h(v)\in J .
+\end{equation}
+Call such a labelling rooted if the least point has label $r$.
+On $X$ require clopen fibres. We take $P=h[X]$ when starting
+with a labelling of $X$. An obstruction has a rooted labelling
+of $X$ and none of a finite simplex.
+
+\begin{lemma}\label{any}
+There is an obstruction if and only if $H\ne\ML$.
+In particular the labelling on $X$ need not lift all comparisons
+in $P$.
+\end{lemma}
+\begin{proof}
+For $F\in\ML\setminus H$ record the true subformulas of $F$,
+ordered by inclusion. If $B\to C$ and $B$ are both absent,
+require a strict increase within the downset omitting $B\to C$.
+The truth lemma supplies it. In any simplex solution, iterate
+this step while $B$ is absent. Finiteness gives a label containing
+$B$ but still omitting $B\to C$, hence omitting $C$. If $B$
+was present at the start the same conclusion holds there.
+Modus ponens holds at every label. Reading the letters by
+membership therefore gives, by induction, failure of $F$.
+
+Conversely use names $l_a$ for the upsets $\up a$ and write
+$B_p=\bigvee_{b>p}l_b$. Exclude each nonprincipal truth pattern
+$I\subseteq P$ by the clause
+$\bigwedge_{a\in I}l_a\to\bigvee_{a\notin I}l_a$, allowing
+only principal downsets. For each $J\in\steps(p)$ use the clause
+\[
+ \left(l_p\land\left(B_p\to\bigvee_{a\notin J}l_a\right)\right)
+       \to B_p .
+\]
+At a point of label $p$ the inner arrow has to fail. This is
+exactly \eqref{step}. Conjoin all clauses to form $\Delta$.
+The formula $\Delta\to B_r$ belongs to $\ML$ if there is no rooted
+simplex labelling, by taking the cone of any alleged witness.
+The given clopen labelling on $X$ supplies a substitution refuting
+it in $H$.
+\end{proof}
+
+For bounded maps, use all $J=\dn t$ with $t>p$ at $p$.
+Repeated strict increases bounded by $t$ must reach $t$. Thus
+these requests say exactly that every cone maps onto the cone
+of its label.
+
+\section{A finite test for inserting rows}
+
+Let $V,W$ be disjoint nonempty finite vertex sets. Fix a labelling
+$g$ of $M_{V\cup W}$. Write $S\pos T$ for $T\subseteq S$
+on the positions $S\subseteq W$, including the empty set.
+Write
+\[
+ q_S=g(V\cup S),\qquad
+ O_S=\{g(U):\eps\ne U\subseteq V\cup S\}.
+\]
+A row $f$ is an increasing assignment of labels to the positions,
+with $f_S\le q_S$. Rows are ordered pointwise. Given a starting
+row $d$, keep only rows $d\le f\le q$. Delete a row $f$ if for
+some $S$ and $J\in\steps(f_S)$ neither of the following holds:
+\begin{enumerate}
+\item some $t\in O_S\cap J$ strictly exceeds $f_S$,
+\item some remaining $f'\ge f$ and $S\pos T$ have
+      $f_S<f'_T\in J$.
+\end{enumerate}
+Repeat to stability. The top row $q$ always survives, by the
+requests on $g$. The result is the greatest family satisfying
+the two alternatives at every request. Indeed no family satisfying
+them internally can lose a first member.
+
+\begin{theorem}\label{row}
+If $d$ survives, one can label a finite simplex with full label
+$d_W$, satisfying all the requests. The only additional vertices
+are copies of one vertex in $V$.
+\end{theorem}
+\begin{proof}
+Let $\Rows$ be the surviving rows, with bottom $d$ and top $q$.
+Take a finite nonempty set $C$ of copies of a fixed $v\in V$,
+including the original copy. The nonempty subsets of $C$ admit
+a bounded map $\lambda$ onto $\Rows$. Here is the construction
+for any such finite order. For a singleton order use a constant
+map. Otherwise take one vertex for each point other than bottom
+and top, and two markers. Read the omitted vertices. An omitted
+marker or incomparable omitted points give the top. An empty list
+gives the bottom, and a nonempty chain gives its largest element.
+To lift a strict increase from below the top omit the corresponding
+vertex or one marker for the top.
+
+Project onto $V\cup W$ by identifying the copies. At each team
+whose projection contains $V$, use $(\lambda(C'))_S$, where $C'$
+is the nonempty set of copies present and $S$ is the part in $W$.
+Use $g$ of the projection everywhere else. This is increasing by
+the row order, the bound by $q$ and persistence of $g$.
+At a team still projecting onto $V$ one can pass to a subteam
+of row $q$ without changing the projection. From there the old
+labelling is available on the entire cone, including by lifting
+subteams through the projection. Thus all of $O_S$ is available.
+A higher row at any later position can also be reached by the
+lifting property of $\lambda$ and by shrinking the external part.
+The two alternatives prove \eqref{step}. Elsewhere the original
+labelling and its witnesses pull back directly.
+\end{proof}
+
+\section{Choosing the rows from the free model}
+
+We give the background for the application, following
+\cite{blocks,products}. A right formula is built from the
+constants by conjunction, disjunction and implication with
+arbitrary antecedent and right consequent. $H$ and $\ML$ agree
+on these formulas. For the nontrivial inclusion induct on formation
+uniformly in substitutions. At a disjunction use disjunction
+in $\ML$, obtained by putting two simplex countermodels on
+disjoint faces. At an implication missing from $H$, structural
+completeness supplies a substitution proving the antecedent in
+$H$ and leaving the consequent outside $H$. Use the induction
+hypothesis and $H\subseteq\ML$.
+
+For $x\in X$ put
+\[
+ k(x)=\{B:\text{every right }R\text{ with } B\to R\in H
+                                      \text{ lies in }x\}.
+\]
+This is the greatest extension agreeing with $x$ on right formulas.
+Indeed it contains $x$ and is closed upwards in the algebra.
+For meet closure, if $B,D\in k(x)$ and $B\land D$ entails a
+right $R$, then $D\to R\in x$, and $(D\to R)\to R\in x$
+by the condition on $D$. Primality follows by joining two missed
+right upper bounds. The map $k$ is increasing and
+$\ML\subseteq k(x)$ by right agreement.
+
+Call a point ordinary if it is the theory of a point of a
+valued finite simplex. Such points belong to $X$. The theory
+map from a simplex lifts every extension of its values. Indeed
+a missing extension could be separated from the finite list
+of available theories by a set $[A]\setminus[B]$, where brackets
+denote truth sets. This contradicts the truth clause for $A\to B$.
+Consequently the labelling $h$ pulls back to every valued simplex.
+Each point containing $\ML$ agrees with an ordinary point on
+any prescribed finite list of formulas. Otherwise the implication
+from its listed truths to the disjunction of the listed omissions
+would belong to $\ML$.
+
+We use the continuous product $x*y$ on $X$. It reads the
+two canonical cones with independent advances and deletions,
+retaining at least one entry. Letters hold on a pair when they
+hold on both entries. The root theory satisfies
+\begin{equation}\label{prod}
+ x*y\le x,y,\qquad
+ \up(x*y)=\up x\cup\up y\cup\{z*w:z\ge x,\ w\ge y\}.
+\end{equation}
+We recall the justification in order to specify the uses of
+structural completeness. The strong union law
+\[
+ \big(((\neg a\to b)\land(\neg b\to a))\to(U\lor V)\big)
+       \to ((a\to U)\lor(b\to V))
+\]
+belongs to $H$. A failure gives a substitution proving the
+antecedent and omitting both disjuncts. Use structural completeness
+again on each disjunct. Paste the resulting two substitutions
+letter by letter with guards $\neg t,\neg\neg t$ for fresh $t$.
+The new $a,b$ hold on their respective guards, so each negation
+implies the other formula. Disjunction in $H$ and specialization
+of $t$ to the appropriate constant contradict the two omissions.
+
+In the free model with a fresh tag, restriction to either available
+guard is the least extension forcing it. Adjoin the guard to the
+filter and use $\mathsf{KP}$ for primality. Prescribed advances
+$u,v$ of both restrictions lift simultaneously. Seek a successor
+below $u,v$ forcing $\neg a\to b,\neg b\to a$ for all $a\in u$,
+$b\in v$. For finite requirements conjoin the positives in
+each filter, including the corresponding guard, and disjoin
+its required omissions. Strong union applied at the original
+point gives the finite requirements, since $u,v$ witness the
+failures on its right side. Compactness gives the successor.
+Under either guard the other guard is excluded, so the two
+least restrictions there are precisely $u,v$. A single retained
+entry can be taken directly. Forgetting the tag lifts advances
+by prime-filter separation along the free inclusion. The two
+restrictions of the free root project to the free root by
+specialization. This gives a bounded surjection onto the product
+with deletion of the two free models. Each product letter pulls
+back to the conjunction of the two implications from the guards
+to that letter, so all product theories belong to $X$.
+Formula truth on pairs is clopen by induction: to test failure
+of an arrow take the downward closure of its witness set,
+using finite unions of clopen rectangles for pairs and the two
+pure cases separately. In $X$ the downward closure of
+$[A]\setminus[B]$ is the complement of $[A\to B]$.
+Compactness of each product cone and the same separation
+argument as for simplices give \eqref{prod}.
+For two ordinary inputs the product is ordinary, by using
+the disjoint union of the two vertex sets and reading the
+nonempty intersections. The same argument applies with one
+ordinary input represented by a specified simplex.
+
+\medskip
+Fix now a rooted $h:X\to P$. The ordinary labels have a least
+member $u$: take the product of ordinary representatives of
+all of them. Fix a valued simplex $W$ with full label $u$.
+In an obstruction $u>r$. Set
+\begin{equation}\label{partition}
+ D=\{p:\dn p\cap\dn u=\{r\}\},\qquad A=P\setminus D .
+\end{equation}
+Thus $D$ is a downset, $A$ is an upset and all ordinary labels
+belong to $A$. If $u$ covers $r$, then $A=\up u$.
+
+Write $h(y,S)$ for $h(y*w_S)$ at nonempty $S\subseteq W$,
+where $w_S$ is the theory on $S$, and set $h(y,\eps)=h(y)$.
+Choose $x$ maximal with $h(x,W)=r$. The free root qualifies,
+and the fibre is compact in the closed order. Put
+\[
+ b_S=h(x,S),\qquad q_S=h(k(x),S).
+\]
+Denote by $E_S$ the set of labels on the entire cone of $(x,S)$,
+including the pure external teams. Likewise let $O_S$ be the
+labels on the cone of $(k(x),S)$. Both cones use deletion.
+
+\begin{lemma}\label{facts}
+For each $S$ the following hold.
+\begin{enumerate}
+\item $b_S\le q_S$, $u\le q_S$, and every $t\in E_S$ has a
+      common upper bound with $q_S$ in $E_S$.
+\item Every $t\in D\cap E_S$ has the form $b_T$ for $S\pos T$.
+\item A single finite simplex on $V\cup W$, with $V$ nonempty
+      and disjoint from $W$, realizes all the values $q_S$
+      and sets $O_S$ in the setting of Section 2.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The order bound on $b_S$ is immediate. Move any witness for $t$
+by applying $k$ to the internal coordinate if present, fixing
+pure external points. This is an increasing inflationary map
+and gives the common upper bound. If the internal point is
+$z>x$, then $r<h(z,W)\le u$ and this is below $h(z,T)$
+for every $T$. The latter labels all belong to $A$. Pure
+external labels are ordinary. This proves the second assertion.
+
+For the third, each slice value is determined by finitely many
+formulas at the internal point by clopenness. Occurrence of
+a specified label on its cone is also a clopen test: use
+\eqref{prod}, the finitely many positions and downward closures
+of clopens. Record all these tests at $k(x)$, which contains
+$\ML$. A single ordinary input matches them, and its simplex
+on $V$ combined with $W$ realizes the stated data. In particular
+$q_S$ is ordinary, giving the remaining bound.
+\end{proof}
+
+\section{The remaining incompatibility}
+
+In the notation of Lemma~\ref{facts} use the starting row
+\[
+ d_S=\begin{cases} b_S& b_S\in D,\\q_S&b_S\in A.\end{cases}
+\]
+This is increasing since $D$ is a downset and $b\le q$.
+Also $d_W=r$. Define
+\[
+ \Rows_A=\{ f:d\le f\le q,\ f\text{ a row},
+                            \ f_S\in A\cap E_S\text{ for every }S\}.
+\]
+It contains $q$. Notice that $S\pos T$ implies $E_T\subseteq E_S$.
+
+\begin{theorem}\label{conflict}
+In any obstruction, for every choice of $h,W,x$ as above,
+there are a position $R$ and a label $t$ such that
+\begin{equation}\label{diamond}
+ b_R\in D,\qquad t\in A\cap E_R,\qquad
+ t\parallel q_R,\qquad
+ (\exists m\in O_R)\quad t,q_R\le m .
+\end{equation}
+Here $\parallel$ means incomparable. In fact there is a row
+$f\in\{d\}\cup\Rows_A$, a position $S$ with $b_S\in D$ and
+a request $J\in\steps(p)$ at $p=f_S<q_S$ with $q_S\notin J$,
+for which $p<t$, $t\in J\cap A\cap E_S$ and one of the following holds.
+\begin{enumerate}
+\item $R=S$ and $t\parallel q_S$.
+\item $R\pos S$, $R\ne S$, $t<q_S$ and $t\parallel q_R$.
+There is no row in $\Rows_A$ above $f$ with value $t$ at $S$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{row}, the family $\{d\}\cup\Rows_A$ must fail
+both alternatives of the row test at some request. Choose such a
+failure $f,S,J$. At $p=q_S$ the
+original simplex gives all the witnesses. Thus $p<q_S$,
+$b_S\in D$ and $q_S\notin J$. The label $p$ occurs on the
+original cone at $(x,S)$. Any such occurrence sees a strict
+increase $p<t$ with $t\in J$ in $E_S$. If $t\in D$, then $p\in D$
+and $f=d$. Lemma~\ref{facts} gives $b_T=t$ at a later
+position, so $d_T=t$, a contradiction. Hence $t\in A$.
+Since $J$ is a downset, $t\not\ge q_S$.
+
+If $t\parallel q_S$ use $R=S$. Otherwise $t<q_S$, and no
+row in $\Rows_A$ above $f$ can take value $t$ there. If
+every $q_U$ with $U\pos S$ were comparable with $t$, put
+\[
+ f'_U=\begin{cases}
+      \min(q_U,t)& U\pos S,\\
+      q_U&\text{otherwise}.
+      \end{cases}
+\]
+This is increasing. On the predecessors it dominates $f_U$
+because $f_U\le f_S<t$ and $f_U\le q_U$. At those positions
+$t\in E_U$, and every entry of $f'$ is in $A$. This gives
+the forbidden row. Thus $t\parallel q_R$ at some strict
+predecessor $R$. Then $b_R\le b_S$ and $t\in E_R$. In both
+cases the inflationary map in Lemma~\ref{facts} sends a witness
+of $t$ to one of a common upper bound in $O_R$.
+\end{proof}
+
+One consequence uses only a finite order and its least ordinary
+label. If $u$ covers $r$, all of $t,q_R,m$ in \eqref{diamond}
+lie in $\up u$, and both incomparable labels are strictly above
+$u$. Thus a cone $\up u$ in which each principal downset is a
+chain suffices for realization. The theorem also specifies where
+to test incomparability when this simple order condition fails.
+
+\begin{proposition}\label{local}
+The second case of Theorem~\ref{conflict} requires $f=d$.
+If $A\cap E_U$ has a least member for every $U$ with $b_U\in D$,
+the failing request can only have $f\in\Rows_A$. In this case
+there are labels
+\[
+ b_S\in D,\qquad p,t,q_S\in A,\qquad
+ b_S<p<t,\qquad p<q_S,\qquad t\parallel q_S
+\]
+and a downset $J\in\steps(p)$ with $t\in J$ such that
+\begin{equation}\label{missing}
+           E_S\cap J\cap\{v:p<v\le q_S\}=\eps .
+\end{equation}
+\end{proposition}
+\begin{proof}
+If $f\in\Rows_A$, any $v$ in the intersection in
+\eqref{missing} gives a response. Keep $f$ at all strict
+predecessors of $S$, take $v$ at $S$, and use $q$ elsewhere.
+This is an increasing row in $\Rows_A$ above $f$. Hence
+\eqref{missing} holds and the second case is impossible.
+
+Suppose the least members $e_U$ exist. For a failed request
+with $f=d$ use the actual response $t\in A\cap E_S\cap J$
+from Theorem~\ref{conflict}. Use $e_U$ at every $U\pos S$
+and $q_U$ elsewhere. These choices increase since the sets
+$A\cap E_U$ decrease. They dominate $d$ since each label
+in $E_U$ is above $b_U$, and $b_U\in D$ on the indicated
+predecessors. They are below $q$ since $q_U\in A\cap E_U$.
+Now $b_S<e_S\le t$, so $e_S\in J$. This contradicts failure.
+\end{proof}
+
+\subsection*{Why different positions matter}
+
+Here is a finite example for the row test. It separates the two
+mechanisms in Theorem~\ref{conflict} at the level of a fixed
+ordinary simplex. It makes no assertion that an obstruction
+exists for a logic $H$.
+
+Use seven labels with the order generated by
+\[
+ r<b<e<t<c,\qquad r<u<t,\qquad b<j<c,\qquad u<j.
+\]
+At $r,b,e$ require respectively $\dn b,\dn e,\dn t$,
+with no further requests. Thus, for instance, a $b$ must
+see an $e$. Let $W$ have two vertices. Both pure external
+singletons have label $c$ and their pair has label $u$.
+The middle column below applies to either singleton.
+\[
+\begin{array}{c|ccc}
+ & W & \text{singleton} & \eps\\\hline
+ d &r&b&e\\
+ a &u&t&t\\
+ q &u&j&c\\
+ v &u&c&c
+\end{array}
+\]
+All four rows together give a labelling on the product with
+deletion of $W$'s simplex and the order $d<a,q<v$ with
+$a\parallel q$. Indeed $r$ sees $b$ by shrinking the external
+part, $b$ sees $e$ by dropping it, and $e$ sees $t$ by advancing
+to $a$. The internal map $d\mapsto q$, $a\mapsto v$ fixing
+$q,v$ is increasing and inflationary.
+
+Take just row $q$ for the old simplex, with one internal
+vertex. At $d$ both the $r$ and $b$ requests are witnessed
+within that row $d$ itself. At the empty position one can
+increase $e$ to $t<c$ locally. Yet every proposed row
+between $d$ and $q$ taking value $t$ at the empty position
+must take value $b$ on both singletons. This is the only
+label above or equal to $b$ below both $j$ and $t$.
+Its required increase to $e$ is now impossible, even at
+a higher row. Thus the test deletes $d$. There is no local
+incomparability of the first kind at a failed request
+of the family $\{d\}\cup\Rows_A$ here, with $A=\up u$.
+In contrast, using row $a$ as the old simplex, $d$ survives
+and Theorem~\ref{row} gives a labelling on four vertices.
+In fact even row $v$ works as the top, by keeping $a$ as an
+intermediate row.
+
+\section{Changing the top row}
+
+The example suggests changing the top row before applying
+the finite test. In fact one can describe exactly the freedom
+left by the teams whose projections miss an internal vertex.
+Use the simplex $g$ on $V\cup W$ of Section 2 and put
+\[
+ C_S=\{g(U\cup T): U\subsetneq V,\ T\subseteq S,\
+                                      U\cup T\ne\eps\}.
+\]
+Call $f$ allowable if it increases on the positions and
+$f_S\le v$ for every $v\in C_S$. Here we impose no upper
+bound by $q$.
+
+\begin{proposition}\label{productresidual}
+Replace each $i\in V$ by a nonempty finite set $K_i$ of
+copies. On every team whose projection misses an element
+of $V$ keep $g$ of its projection. A completion with full
+label $r$ exists exactly when the ordinary product
+\[
+                       \prod_{i\in V} M_{K_i}
+\]
+has an increasing assignment $a\mapsto f(a)$ of allowable
+rows with $f((K_i)_{i\in V})_W=r$ and the following property.
+If $p=f(a)_S$ and $J\in\steps(p)$, then either some member
+of $C_S\cap J$ strictly exceeds $p$ or there exist
+$a'\ge a$ and $S\pos T$ with $p<f(a')_T\in J$.
+\end{proposition}
+\begin{proof}
+The teams still projecting onto $V$ are uniquely the tuples
+of nonempty sets of copies, together with a position $S$.
+Their successors of that form are exactly the increases in
+the product and in position. All other successor labels
+are exactly $C_S$: for each prescribed proper projection retain
+a representative of every internal vertex it uses and the
+specified external part. These are all available from every
+tuple at $S$. This proves the order condition and both witness
+alternatives. At a team already missing an internal vertex
+the whole old cone still lifts by projection.
+\end{proof}
+
+Call an allowable row $z$ a possible top if $z\ge q$ and
+every request at $z_S$ is met by a strict increase in $C_S$
+or at $z_T$ for $S\pos T$. In particular $q$ itself qualifies.
+There are only finitely many possible tops for fixed $g$.
+
+\begin{theorem}\label{raise}
+For an obstruction, \emph{every} possible top $z$ has a position
+$R$ and a label $t$ with
+\[
+ b_R\in D,\qquad t\in A\cap E_R,\qquad
+ t\parallel z_R,\qquad t,z_R\le m
+ \quad\text{for some }m\in C_R\cup\{z_T:R\pos T\}.
+\]
+If the least members of Proposition~\ref{local} exist, one can
+take $R$ at the failed request and obtain \eqref{missing}
+with $q_S$ replaced by $z_S$.
+\end{theorem}
+\begin{proof}
+Use the bottom row $d^z$ equal to $b_S$ where $b_S\in D$
+and $z_S$ elsewhere. Include also all increasing rows between
+$d^z$ and $z$ whose entries at $S$ are either $z_S$ or members
+of $A\cap E_S$. If this family supplies all the responses in
+Proposition~\ref{productresidual} in its own order, cover the
+family by a simplex on the copies of a single vertex as in
+Theorem~\ref{row}. Use one copy at every other vertex.
+Boundedness gives all the required row increases, a contradiction.
+
+At a failed request the entry $p$ is strictly below $z_S$,
+since the top can always be reached. Hence $b_S\in D$ and
+$p\in E_S$. Take an actual increase to $t$ in the requested
+downset. As before $t\in D$ would already be served in $d^z$.
+Also $z_S$ cannot be in the downset. If $t<z_S$, the row of
+minima in Theorem~\ref{conflict}, now using $z$, gives a
+response unless $t\parallel z_R$ at some predecessor $R$.
+Otherwise take $R=S$. In either case $t\in A\cap E_R$.
+Lemma~\ref{facts} supplies an upper bound of $t,q_R$ in
+$O_R$. If this bound is in $C_R$, it is above $z_R$ by
+allowability. Otherwise it equals $q_T$ at a later position
+and $z_T$ works. Finally the two row changes in the proof of
+Proposition~\ref{local} work verbatim with $z$, since
+$e_U\le q_U\le z_U$.
+\end{proof}
+
+In the seven-label example $v$ is a possible top. At either
+singleton its value $c$ is above $t$, removing the conflict
+with $j$. For a singleton internal vertex the boundary at the
+empty position imposes no condition, which explains the freedom
+there. The product characterization fixes the labelling off
+the teams projecting onto $V$. It does not assume that a
+successful completion must have a greatest row.
+
+\section{A single position in the free model}
+
+There is also a way to locate a failure without comparing
+different external positions. The resulting incompatibility
+concerns prime theories. It can disappear after passing to
+the finite set $P$. This distinction matters in the example
+of Section 4.
+
+\begin{theorem}\label{interval}
+In any obstruction, choose $W,x$ as in Lemma~\ref{facts}.
+There are $x\le z<k(z)=k(x)$, a position $S$, a label
+$p=h(z,S)$ and $J\in\steps(p)$ with the following properties.
+\begin{enumerate}
+\item At every $w\ge z$ with $h(w,S)=p$, the required increase
+within $J$ can only be witnessed with the external position
+unchanged and the internal point retained.
+\item Every $y\ge z$ with $p<h(y,S)\in J$ satisfies
+\[
+ y\parallel k(z),\qquad
+              [z,y]\cap[z,k(z)]=\{z\},\qquad
+                     k(y)\ge y,k(z).
+\]
+There is at least one such $y$.
+\item A single right formula $L$ is false at $k(z)$ and true
+at every such $y$. On the cone of $z$ let $C$ express
+$h(-,S)>p$ and $B$ express $h(-,S)\notin J$. Then
+\[
+ \begin{gathered}
+ z\nVdash B\lor L,\qquad k(z)\Vdash B,\qquad
+ z\Vdash C\to(B\lor L),\\
+ z\Vdash ((C\to B)\leftrightarrow B)\land
+                  ((L\to B)\leftrightarrow B).
+ \end{gathered}
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Use as rows just $(h(w,T))_{T\subseteq W}$ for
+$x\le w\le k(x)$. This finite family has bottom $b$ and top
+$q$. If it provided both the order and witness conditions in
+the row test with starting row $b$, Theorem~\ref{row} would
+give a simplex with full label $r$. Thus some row at $w$
+fails a request $J$ at a position $S_0$ with $p=h(w,S_0)$.
+In particular no label strictly above $p$ within $J$ is
+available on a pure external subteam or at $(v,T)$ with
+$w\le v\le k(x)$ and $T\subseteq S_0$. The latter row is
+always above that of $w$.
+
+First take a maximal $z$ in $[w,k(x)]$ with $h(z,S_0)=p$,
+using compactness. The actual increase at $(z,S_0)$ must
+retain the internal point. Choose $S\subseteq S_0$ minimal
+such that some $y\ge z$ has $p<h(y,S)\in J$. Persistence and
+downward closure give $p\le h(z,S)\in J$, so $h(z,S)=p$
+by failure of the row test. For any $v\in[z,k(x)]$ with
+$h(v,S)=p$, we have $h(v,S_0)=p$, hence $v=z$.
+Minimality of $S$ rules out all smaller external positions
+even after any internal advance. This proves the first assertion.
+
+Since $h(k(x),S)\ne p$ unless $k(x)=z$, and the top row
+has all its witnesses in the old simplex, $z<k(x)$ and
+$h(k(x),S)\notin J$. More explicitly, if $k(x)=z$ then
+$h(k(x),S_0)=p$ and the old simplex supplies the forbidden
+response to the original request. Monotonicity and idempotence
+give $k(z)=k(x)$. For a witness $y$ as above, any $v$ in the
+intersection of the two intervals has $h(v,S)\in J$ and
+therefore has label $p$ at $S$. This forces $v=z$. Also
+$k(z)\not\le y$ since its label at $S$ is outside $J$.
+Monotonicity of $k$ gives the common upper bound.
+
+For each such $y$ choose a formula in $y$ absent at $k(z)$.
+By the definition of $k$ it has a right upper bound absent
+at $z$, hence absent at $k(z)$ as well. The witnesses form
+a compact set, being a clopen condition on a closed cone.
+A finite disjunction of these right upper bounds gives $L$.
+Both $B$ and $C$ are clopen upset tests. On the cone of $z$,
+an omission of $B$ either already has $C$, or has label $p$
+and hence can reach $C$ still omitting $B$ by the first
+assertion. At that witness $L$ holds as well. These observations
+give all the displayed formulas.
+\end{proof}
+
+The inclusion given here is $C\to(B\lor L)$. To replace
+$C$ by $L$ as a sufficient witness for a strict increase one
+would need the other inclusion $L\to(B\lor C)$ on the cone.
+The separating construction does not give it. In particular,
+a point strictly above $z$ with the same label $p$ at $S$
+may already satisfy $L$.
+
+\begin{proposition}\label{exactright}
+In Theorem~\ref{interval} let
+\[
+ M=\operatorname{Max}\{v\ge z:v\nVdash B\},\qquad
+ N=\{w\ge z:h(w,S)=p\}.
+\]
+There is a right formula $R$ with
+\begin{equation}\label{exactlift}
+ z\Vdash ((R\to B)\leftrightarrow B)
+                      \land (R\to(B\lor C))
+\end{equation}
+if and only if there are no $v\in M$ and $w\in N$ with
+$v\le k(w)$. If such a pair exists, it satisfies
+\[
+ z<w,\qquad k(z)<k(w),\qquad v\parallel k(z),\qquad
+                        [z,v]\cap[z,k(z)]=\{z\}.
+\]
+\end{proposition}
+\begin{proof}
+Every omission of $B$ above $z$ extends to a maximal one
+by compactness. The set $M$ is compact too. If $v$ is a
+nonmaximal omission, some strict successor still omitting
+$B$ forces a formula $D_0$ missing at $v$. The clopen
+condition of omitting both $D_0$ and $D_0\to B$ is a
+neighbourhood of $v$ consisting of nonmaximal omissions,
+relative to the cone. Also $N$ is compact by clopenness.
+
+The first conjunct of \eqref{exactlift} says precisely that
+$R$ holds on $M$, and the second that $R$ fails on $N$.
+If $v\le k(w)$, truth of $R$ at $v$ gives truth at $k(w)$
+and hence at $w$. Conversely if no such pair exists, for
+each $v,w$ there is a right formula true at $v$ and false
+at $w$, as in the preceding proof. At fixed $v$ take a
+finite conjunction using compactness of $N$, then take a
+finite disjunction using compactness of $M$.
+
+Finally every maximal omission has a strict increase of
+the label from $p$, by the first part of Theorem~\ref{interval}.
+Thus $v\not\le k(z)$, and $v\le k(w)$ implies $k(z)<k(w)$.
+The other assertions follow from the same theorem.
+\end{proof}
+
+If one requires in addition $C\to(B\lor R)$ at $z$, the
+same criterion works with $M$ replaced by all points above
+$z$ forcing $C$ and omitting $B$. For the strict increase
+test only \eqref{exactlift} is needed. The criterion addresses
+one request on one cone. It does not provide simultaneous
+right formulas for all requests.
+
+\section{Several right formulas and a necessary rise inside an interval}
+
+The comparison $v\le k(w)$ in Proposition~\ref{exactright}
+does not imply $w\le v$. We can force this additional comparison
+by allowing several right formulas and auxiliary upset names.
+Unlike Theorem~\ref{interval}, the next argument only needs the
+original cone. It uses the simultaneous transfer theorem
+of \cite[Theorem 1]{right}.
+
+Let $Y$ be a closed increasing subspace of $X$, and let $B,C$
+be clopen upsets relative to $Y$. Write a letter also for the
+upset it names. We study the requirement that every point
+outside $B$ see a point in $C$ still outside $B$. Assume this
+holds on $Y$. Put $M=\operatorname{Max}(Y\setminus B)$.
+
+\begin{theorem}\label{many}
+The following conditions are equivalent.
+\begin{enumerate}
+\item There are finitely many right formulas $L_i$ and relative
+clopen upsets $F_i$ such that throughout $Y$
+\begin{equation}\label{patch}
+ \bigwedge_i F_i\to B,\qquad
+ (L_i\to B)\to F_i,\qquad
+ L_i\to(B\lor C\lor F_i)\quad\text{for every }i.
+\end{equation}
+The first clause is used only once.
+\item There are no $w\in Y\setminus C$ and $v\in M$ with
+\[
+                       w\le v\le k(w).
+\]
+\end{enumerate}
+On any finite frame the clauses in \eqref{patch} imply the
+original requirement.
+\end{theorem}
+\begin{proof}
+At a maximal omission $v$ of $B$, choose $i$ with $F_i$ false.
+The second clause gives an extension satisfying $L_i$ and
+omitting $B$, necessarily $v$ itself. Thus $C$ holds there.
+This proves the last assertion in the finite case. If
+$w\le v\le k(w)$, then $B,F_i$ are both false at $w$, while
+$L_i$ holds at $w$ since it holds at $k(w)$. Hence $C$ holds at
+$w$ too.
+
+For the converse fix $v\in M$. For every $w\le v$ in
+$Y\setminus C$ we have $v\not\le k(w)$. A right formula true
+at $v$ and false at $w$ therefore exists. By compactness of
+this set of $w$ take a finite conjunction $L_v$ true at $v$
+and false on the entire set. Let
+\[
+ K_v=Y\cap[L_v]\setminus(B\cup C).
+\]
+This compact set is disjoint from $\dn v$. There is a relative
+clopen upset $F_v$ containing $K_v$ and omitting $v$, by order
+separation and compactness. Enlarge $F_v$ by the truth set of
+$L_v\to B$ on $Y$. This is still a relative clopen upset
+omitting $v$. Indeed the implication can be computed in $X$
+using a clopen upset extending $B$, since $Y$ is increasing.
+Such an extension exists by separating the two compact parts
+of $Y$. The second and third clauses now hold.
+
+The complements of the $F_v$ cover $M$, compact by the
+argument of Proposition~\ref{exactright}. Choose a finite
+subcover. Every omission of $B$ lies below a maximal omission.
+Since the complements are downsets in $Y$, the first clause
+follows. The empty family works for $Y\subseteq B$.
+\end{proof}
+
+\begin{corollary}\label{hidden}
+Let $h:X\to P$ be any rooted labelling of an obstruction.
+For \emph{each} $x$ with $h(x)=r$ there are $p$, $J\in\steps(p)$
+and points $w,v$ such that
+\[
+ x\le w<v\le k(w),\qquad h(w)=p,\qquad
+ v\in\operatorname{Max}\{y:h(y)\in J\},\qquad
+ p<h(v).
+\]
+In particular the strict increase from $w$ to $v$ changes
+no right truth.
+\end{corollary}
+\begin{proof}
+For each $p,J$ work on $Y=\up x\cap h^{-1}(\up p)$, with
+$B$ denoting labels outside $J$ and $C$ labels strictly above
+$p$. The required witnesses exist by \eqref{step}, using the
+point itself when $C$ already holds. If the conclusion fails,
+apply Theorem~\ref{many} for all these pairs. Maximality in
+$Y\setminus B$ is also maximality in the displayed set since
+$Y$ is upward closed.
+
+Use the lower letters $l_a$ of Lemma~\ref{any}. Express $B$
+by $\bigvee_{a\notin J}l_a$ and $C$ by $B_p$ of that lemma.
+Give each $F_i$ a fresh lower letter with the indicated value
+on $Y$, extending it to a clopen upset of $X$. Add $l_p$
+as a conjunct to the outer antecedent of each clause in
+\eqref{patch}. The clauses then hold on $\up x$. Also impose
+the clauses for the allowed label patterns, and omit $B_r$
+at $x$.
+
+For clarity, the part of \cite[Theorem 1]{right} used here
+allows lower terms formed from lower letters and right formulas
+by meets, joins and $L\to D$ with $L$ right and $D$ lower.
+Implications between such terms can be retained as truths
+along with a lattice omission at a point. In particular
+$L_i\to B$ is a lower term. Use disjoint alphabets for
+the raw formulas and the names. The indicated evaluation at
+$x$ is a prime theory on the enlarged alphabet, by inverse
+image under the substitution interpreting the names. Thus
+all the clauses and the omission hold at the root of a
+finite simplex under one valuation. The last assertion of
+Theorem~\ref{many}, applied on each region $l_p$, supplies
+\eqref{step}. This contradicts the obstruction.
+\end{proof}
+
+\begin{corollary}\label{single}
+Let $\Sigma$ be a conjunction of implications between the
+lower terms just described, $C,B$ lower terms and $W_0$ a
+lattice expression in the lower letters and right formulas.
+Suppose
+\[
+        \big(\Sigma\land((C\to B)\to B)\big)\to W_0
+                       \in\ML .
+\]
+At any point $x$ of the free model under a substitution
+where the premise holds and $W_0$ fails, there are
+\[
+ x\le w<v\le k(w),\qquad
+ w\nVdash C,\quad v\Vdash C,\quad
+ v\in\operatorname{Max}\{y:y\nVdash B\}.
+\]
+All formulas here are read under the given substitution.
+\end{corollary}
+\begin{proof}
+Otherwise use \eqref{patch} on $\up x$ for this single
+condition. Keep $\Sigma$ and the omission of $W_0$.
+The same transfer gives a simplex counterexample.
+\end{proof}
+
+A witness increase to a right test, for instance a disjunction
+of regular guards, could never give such a pair. The single
+exceptional premise reduction of \cite[Section 1]{history}
+puts the other requirements in $\Sigma$ because for a right
+$L$ and a lower $D$ the expression $L\to D$ is lower.
+The pair in Corollary~\ref{single} must therefore concern
+the exceptional condition itself.
+
+There is no contradiction with Theorem~\ref{interval}.
+That theorem forces a witness to leave one specified interval,
+whereas Corollary~\ref{hidden} requires a rise inside an interval
+which can start at a different point and serve a different
+request.
+
+\section{All remaining omissions in a single interval}
+
+We can strengthen Corollaries~\ref{hidden} and \ref{single}.
+The clauses in \eqref{patch} treat every maximal omission
+separately. A different test looks for \emph{one} move that
+changes a right truth before the conclusion becomes true. It
+does not have to be a move to a maximal omission.
+
+Let $Y$ again be a closed upset in $X$ and $B$ a relative
+clopen upset. In a formula we use a lower name for $B$.
+For any finite list $\Lambda$ of right formulas put
+\[
+ E_\Lambda(B)=\bigwedge_{L\in\Lambda}
+                       \big(L\lor(L\to B)\big),\qquad
+ I_Y(B)=\{w\in Y\setminus B:\up w\setminus B\subseteq\dn k(w)\}.
+\]
+These are relative to $Y$ throughout. A conjunct of $E_\Lambda$
+is true at $w$ if $L$ holds there or if it cannot be made true
+at any successor still omitting $B$. All conjuncts are lower
+terms in the sense used in Section 7.
+
+\begin{lemma}\label{decide}
+$I_Y(B)$ is compact and contains every maximal omission of
+$B$ in $Y$. For a relative clopen upset $C$, the following
+are equivalent.
+\begin{enumerate}
+\item $I_Y(B)\subseteq C$.
+\item Some finite $\Lambda$ satisfies
+\begin{equation}\label{decideclause}
+              Y\Vdash E_\Lambda(B)\to(B\lor C).
+\end{equation}
+\end{enumerate}
+On a finite frame \eqref{decideclause} implies
+$(C\to B)\to B$, with no conditions on the interpretations
+of the letters occurring in the right tests.
+\end{lemma}
+\begin{proof}
+For $v\ge w$, the relation $v\le k(w)$ is equivalent to
+agreement on every right formula. Hence $I_Y(B)$ is the
+intersection of $Y\setminus B$ with the truth sets of all
+the conjuncts above. These sets are relatively clopen, by
+extending $B$ to a clopen upset in $X$. This proves compactness
+and the implication from the second condition to the first.
+For the converse apply compactness to $Y\setminus(B\cup C)$.
+The failure sets of the individual conjuncts cover this set.
+At a maximal omission every conjunct is true. On a finite
+frame every omission extends to a maximal one, giving the last
+claim.
+\end{proof}
+
+\begin{theorem}\label{allmoves}
+In Corollary~\ref{single}, one can choose $w\ge x$ so that
+\begin{align}
+ &w\nVdash B\lor C, \label{badstart}\\
+ &v\ge w,\quad v\nVdash B
+       \quad\Longrightarrow\quad v\le k(w), \label{inside}\\
+ &v>w,\quad v\nVdash B
+       \quad\Longrightarrow\quad v\Vdash C .\label{strict}
+\end{align}
+There is at least one strict successor omitting $B$.
+Thus the entire set $\up w\setminus B$ lies in one interval
+$[w,k(w)]$. Its points have precisely the same terminal
+extensions.
+
+In Corollary~\ref{hidden}, one can require, in addition,
+that every $v'>w$ with $h(v')\in J$ satisfy
+\[
+                   v'\le k(w),\qquad h(v')>p .
+\]
+\end{theorem}
+\begin{proof}
+If no start satisfies \eqref{badstart} and \eqref{inside},
+apply Lemma~\ref{decide} on $\up x$ to obtain
+\eqref{decideclause}. Transfer this one lower comparison
+together with $\Sigma$ and the omission of $W_0$, exactly
+as in Corollary~\ref{single}. The resulting finite simplex
+satisfies the original premise and refutes $W_0$.
+
+Take a maximal element of $I_{\up x}(B)\setminus C$.
+This is possible by compactness and closedness of the order.
+All successors still omitting $B$ also belong to $I_{\up x}(B)$,
+since $k$ increases. Hence \eqref{strict} follows. The original
+premise gives the strict successor. Equality of terminal sets
+follows from agreement on right tests: a Boolean assignment
+absent from one of the two compact terminal sets is separated
+from it by a finite Boolean description, whose negation is
+right. The argument works on an infinite alphabet as well.
+
+For the labelling version use $Y=\up x\cap h^{-1}(\up p)$
+for each $p,J$, with $B$ the complement of $J$ and $C$
+the labels strictly above $p$ as before. If the test were
+available for every pair, add $l_p$ to the antecedent of each
+\eqref{decideclause} and transfer all the resulting lower
+comparisons at once. On the finite simplex each request follows
+by the last assertion of Lemma~\ref{decide}. Thus one pair
+fails the test and the same maximal choice works.
+\end{proof}
+
+Here is a strict distinction between the two finite tests,
+viewed on orders with names for all upsets. Consider the
+five-point order generated by
+\[
+                       w<v<a,b,\qquad w<y<a.
+\]
+Let $B=\{a,b\}$ and $C$ consist of all points other than $w$.
+The map sending $w$ to $v$, $y$ to $a$ and fixing the other
+points is increasing and inflationary. It preserves every right
+formula, by moving a witness for a failed implication.
+Consequently \eqref{patch} is impossible: at $v$ some $F_i$
+fails and $L_i$ holds, forcing $C$ at $w$. But the right test
+$L=\neg l_b$ holds at $y$ and fails at $w$, so the singleton
+list $\{L\}$ gives \eqref{decideclause}. This example compares
+the tests only. It is not an obstruction.
+
+\subsection*{The deletion requirement}
+
+For a regular guard $g$ and a lower letter $p$, take
+\[
+                  C=g\to p,\qquad B=p\lor g .
+\]
+This is the deletion requirement of \cite[Section 8]{joint}.
+Write $w[g]$ for the least extension satisfying $g$, when
+there is one. The same notation applies to substituted tests.
+
+\begin{corollary}\label{puremax}
+Under the hypotheses of Theorem~\ref{allmoves} for this
+requirement, both restrictions at $w$ exist. The point
+$w[\neg g]$ is terminal and $w[g]$ is maximal among
+omissions of $p$ on the $g$-region. Every $v>w$ still omitting
+$B$ satisfies
+\[
+ v[\neg g]=w[\neg g],\qquad
+ w[g]<v[g]\le k(w[g]),\qquad v[g]\Vdash p .
+\]
+\end{corollary}
+\begin{proof}
+Failure of $C$ gives the first region, and failure of the
+regular $g$ gives a terminal point in the second. At any
+mixed extension $v$ with $v[g]\nVdash p$, both $B$ and
+$C$ fail. By \eqref{strict} this can only be $w$.
+Any strict advance of the second restriction, keeping the
+first fixed, would give just such a strict mixed extension
+by independent lifting of complementary guards. The same
+argument applies to a strict advance of the first restriction
+still omitting $p$. This proves the two maximality assertions.
+
+A strict omission of $B$ above $w$ has the same terminal set
+and hence is mixed. It forces $C$ by \eqref{strict}. The
+restrictions to $g$ agree on all right tests since $g\to L$
+is right whenever $L$ is right. This proves the displayed
+comparisons.
+\end{proof}
+
+The $g$-side can have only one terminal theory even though
+its two restrictions disagree on $p$. For example take two vertices in $g$ with identical
+assignments and one outside it. Let $p$ hold just on the
+singletons and make $g$ regular. The full team omits $B,C$
+and its two mixed pairs omit $B$ while satisfying $C$.
+They have the same theory. To see agreement on right formulas
+between the full team and a mixed pair, identify the two
+inside singleton theories and the two mixed pair theories.
+The resulting order has the full theory below the mixed
+pair and the inside pair, each below its own terminal
+theories. Sending the full point to the mixed pair and the
+inside pair to the inside terminal is increasing and
+inflationary. The quotient lifts extensions, so the right
+agreement pulls back. The inside pair and an inside singleton
+disagree on $p$.
+
+\section{Bounded maps and marked points}
+
+For a finite rooted order $P$, proceed downwards. Mark $p$
+if no $v>p$ is below all the marked strict successors of $p$.
+This marks every maximal point. Every point has a least marked
+successor $c(p)$, allowing equality. At an unmarked point use
+a $v$ as in the definition. By induction $c(v)$ is a marked
+strict successor of $p$ below every such successor.
+
+\begin{lemma}\label{marks}
+Suppose the requests are for a bounded map onto $P$. Then
+$q_S\le c(b_S)$ at every position, and $u\le c(r)$.
+\end{lemma}
+\begin{proof}
+For marked $a$, let $l_a$ name $\up a$ and define recursively
+\[
+ R_a=l_a\to\bigvee_{v>a\text{ marked}}R_v.
+\]
+With the empty join interpreted as bottom, the failure set is
+$\dn a$. Indeed a witness must be above $a$ and below every
+marked strict successor of $a$, hence equal to $a$. Pull
+these formulas back by the bounded labelling on the product.
+On any ordered set, an increasing inflationary self-map preserves
+both truth and failure of right formulas at corresponding points.
+For a failed implication move its witness by that map, retaining
+the antecedent by persistence and the failure of the consequent
+by induction. Apply this observation to the map using $k$ in
+Lemma~\ref{facts}, on the full product with both pure sides.
+The failure for $c(b_S)$ persists at the moved point, so
+$q_S\le c(b_S)$. Take $S=W$ for the last assertion.
+\end{proof}
+
+A finite rooted frame validating $H$ has a clopen bounded
+surjection from $X$. Indeed the diagram in Lemma~\ref{any} for
+the bounded requests refutes $\Delta\to B_r$ on the frame
+by naming its principal upsets. Structural completeness gives a
+substitution proving $\Delta$ in $H$ while omitting $B_r$ at $o$.
+
+\begin{corollary}\label{finite}
+If a finite rooted frame validates $H$ and has no simplex cover,
+there is a $u$ with $r<u\le c(r)$ such that, with $D,A$ from
+\eqref{partition}, there are $b\in D$ and $t,q\in A$ with
+\[
+ b<t,\qquad b<q\le c(b),\qquad
+ u\le q,\qquad t\parallel q,\qquad c(b)\le c(t).
+\]
+The point $t$ is unmarked. In particular, when $s$ is a marked
+immediate successor of $r$, take $u=s$, $A=\up s$. In this
+case $b\ne r$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{conflict} and Lemma~\ref{marks}. A marked
+$t$ would be above $c(b)$, contrary to incomparability.
+The inequality between the marked successors follows from
+$b<t$. If $s$ is marked and covers $r$, then $c(r)\le s$
+and $r<u\le c(r)$ gives $u=s$. At $b=r$ we would have
+$q=s\le t$.
+\end{proof}
+
+\begin{corollary}\label{chains}
+Let $P$ have a marked immediate successor $s$ of the root.
+For each $b\notin\up s$, $b\ne r$, suppose every element of
+$\up b\cap\up s$ below or equal to $c(b)$ is comparable with
+every element of $\up b\cap\up s$. Then $P$ validates $H$
+if and only if a finite simplex covers $P$.
+\end{corollary}
+\begin{proof}
+The hypothesis precludes the pair $t,q$ in
+Corollary~\ref{finite}. For the converse use $H\subseteq\ML$
+and boundedness.
+\end{proof}
+
+For example, start with a rooted order $Y$ with marked root $s$.
+Adjoin a new least point $r$ and a point $b$ incomparable with
+$s$. Let the strict successors of $b$ be
+\[
+                a_1<\cdots<a_n<m,\qquad\text{and all of }\up m,
+\]
+where $m$ is marked in $Y$, the displayed $a_i$ lie in $Y$
+and their only strict successors are the later points of this
+list and $\up m$. In particular the $a_i$ are unmarked.
+Then $c(b)=m$ and Corollary~\ref{chains} applies for every
+$n\ge1$. The test in \cite[Section 3]{products}
+requires the minimal point of this intersection to be marked.
+Here it is $a_1$, and the inserted rows supply the omitted
+intermediate points.
+
+\paragraph{Scope.}
+Corollary~\ref{chains} concerns finite frames. Theorem~\ref{conflict}
+applies also to the subformula labelling for an arbitrary
+$F\in\ML\setminus H$. It does not rule out incomparable
+labels in \eqref{diamond}. Failure of the deletion test in
+Section 2 only rules out completion by the specified rows
+and the given ordinary simplex. It does not establish
+nonexistence of a simplex labelling.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{blocks} \emph{Finite simplices for nested substitution
+witnesses in the Medvedev uniqueness problem}, companion note, \texttt{ml-nested-blocks.tex}.
+\bibitem{products} \emph{A construction of candidate logics by products
+and a finite obstruction to structural completeness}, companion note, \texttt{ml-product-candidates.tex}.
+\bibitem{right} \emph{Lifting right antecedents on finite
+simplices and a limit on existential definitions}, companion note,
+\texttt{ml-right-antecedents.tex}.
+\bibitem{history} \emph{Nested products and a necessary condition
+for nonuniqueness of Medvedev logic}, companion note,
+\texttt{ml-nested-contexts.tex}.
+\bibitem{joint} \emph{Two valuations on one simplex and a dependency
+test for the Medvedev uniqueness problem}, companion note,
+\texttt{ml-joint-transfer.tex}.
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman
+and its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\end{thebibliography}
+\end{document}

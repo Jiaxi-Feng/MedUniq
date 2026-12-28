@@ -1,0 +1,506 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={A necessary chain in each remaining factor},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}Fixed columns}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 26 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Req}{\mathcal J}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\Ter}{\operatorname{Ter}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\nil}{\mathord{\partial}}
+\newcommand{\rr}{\mathbin{\upharpoonright}}
+\newcommand{\st}{\mathbin{\ast}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\rightI}{\mathcal R_I}
+\newcommand{\finit}{\mathcal W}
+\newcommand{\extcl}{\mathcal E_I}
+\newcommand{\univI}{T_I}
+\newcommand{\fml}{\mathcal L}
+\newcommand{\al}{\Sigma}
+\newcommand{\mo}{m_i}
+\newcommand{\kw}{k}
+\newcommand{\oi}{\overline i}
+\newcommand{\RI}{\mathcal R_i}
+\newcommand{\vis}{\mathcal V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cw}{\operatorname{cw}}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\RG}{\mathcal R_G}
+\newcommand{\EG}{\mathcal E_G}
+\newcommand{\TG}{T_G}
+\newcommand{\mg}{m_G}
+\newcommand{\cls}{\mathcal C}
+\newcommand{\fs}{\mathcal S}
+\newcommand{\paral}{\mathrel{\Vert}}
+\newcommand{\ade}{\mathord{+}}
+\newcommand{\terset}{D}
+\newcommand{\full}{K}
+\newcommand{\tc}{\mu}
+\newcommand{\ineq}{\mathrel{\not\le}}
+\newcommand{\ep}{\mathcal E}
+\newcommand{\proj}{\rho}
+\newcommand{\rk}{\lambda}
+\newcommand{\rrf}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Max}{\operatorname{Max}}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 26 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries A necessary chain in each remaining factor\par}
+\vspace{5pt}
+{\large\color{slate}An obstruction to replacing one factor by a simplex\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+Suppose one factor of a labelled product cannot be replaced
+by a simplex, even though its labels can be chosen anew from
+the old rows. We find a chain of actual points of that factor
+and a single position of the complementary product. At a
+specified request every answer keeps that complementary position
+exactly fixed. All moves still within the requested downset
+preserve every finite-width test in the factor, including tests
+with arbitrary clopen parameters. An earlier move in the same
+factor already changes the joint root label. We prove a version
+allowing new nontrivial factors subject to an arbitrary guard.
+These results impose necessary conditions for a separation from
+Medvedev logic without assuming the finite model property.
+
+\section{The assertion}
+
+Let $H$ be a substitution-closed intermediate logic with the
+disjunction property and structural completeness for finite
+single-conclusion rules. Use rooted Esakia spaces validating $H$
+under clopen upset valuations. These are called $H$-spaces.
+Products $Y\odot C$ have independent advances and deletions,
+with at least one coordinate remaining. Write $C^+=C\cup\{\nil\}$
+where absence $\nil$ is isolated and greater than the actual points.
+Allow $C$ to be empty. A vertex is a one-point space and products
+of vertices are finite simplices.
+
+A system consists of a finite poset $P$ with least label $r$,
+and for each $a\in P$ a finite family $\Req(a)$ of downsets
+containing $a$. A model is an increasing clopen labelling
+starting at $r$, where at every point of label $a$ each
+$J\in\Req(a)$ requires an accessible label strictly above $a$
+and in $J$. These systems include the subformula tests of
+\cite{cover}. A separation $H\ne\ML$ would give one with
+an $H$-space model and no simplex model.
+
+Consider a model $h$ on $Y\odot C$. Use $o$ for the root of $Y$
+and $c_0$ for the root of $C$, with $c_0=\nil$ if $C$ is empty.
+Put
+\[
+                     H_y=(h(y,v))_{v\in C^+}.
+\]
+The rows have finite range and clopen fibres, by a finite
+clopen rectangular refinement on the compact product.
+Order them pointwise and choose an upset of rows, with preimage
+$G$ on $Y$. A replacement uses a nonempty finite product of
+$H$-spaces in place of $Y$ and keeps $C$ and its pure labels.
+It assigns old rows to positions of the new product,
+yielding a model of the same system. At the pure root of each
+new non-vertex factor the assigned row must belong to the
+chosen upset. With $G=\emp$ this asks for a simplex.
+There is no requirement that the least original row recur,
+only that the joint root still read $r$.
+
+For a formula $R$ its width is the supremum of the numbers
+of factors on which it can fail at the joint root and become
+true upon deletion of any one factor. Use arbitrary clopen
+valuations on products of principal free cones, counting a
+single factor for any failure there. We use the finite-width
+calculus of \cite{width}. On $Y$ let $\finit$ be the tests
+defined by formulas of finite width with arbitrary clopen
+upset parameters. Close these tests, and the starting cases
+$G\to A$ for arbitrary clopen upsets $A$, under lattice operations
+and implications into the class, with arbitrary clopen upset
+antecedents. Write $\RG$ for this class. Let $k(y),m_G(y)$
+be the greatest extensions agreeing at $y$ on $\finit,\RG$,
+respectively.
+
+\begin{theorem}\label{lock}
+If no replacement is possible, there are points in $Y$
+and a column $v\in C^+$ with
+\begin{equation}\label{order}
+        o<b\le a\prec t<m_G(t)\le k(a),\qquad b\le m_G(o).
+\end{equation}
+Here $\prec$ denotes an order cover. We have
+\[
+     h(b,c_0)>r,\qquad
+     r<h(a,v)=d<h(t,v)\in J \qquad \text{for some }J\in\Req(d).
+\]
+The following hold:
+\begin{align}
+ h(a,w)&\notin J &&(w>v), \label{column}\\
+ h(\nil,v)&\notin J &&(v\ne\nil),\label{delete}\\
+ h(m_G(a),v)&\notin J, \label{jump}\\
+ \{u\ge a:h(u,v)\in J\}&\subseteq [a,k(a)]\setminus G.
+                                                       \label{fibre}
+\end{align}
+Consequently every answer at $(a,v)$ retains the row and keeps
+the column exactly $v$. The inclusions concern actual points
+and all finite-width tests of $Y$, independently of the finite
+labelling.
+\end{theorem}
+
+The entire interval $[a,k(a)]$ has constant finite-width theory,
+hence constant terminal set, by the negations distinguishing
+terminal clopen sets. Likewise $o,b$ have the same terminal
+set. No such equality between $b$ and $a$ is asserted.
+
+\subsection*{The greatest extensions}
+
+We recall the argument to include arbitrary parameters on
+the original factor. Each of the two classes is closed under
+meets, joins and implication into the class. For $\finit$
+this follows from the maximum, sum and consequent bounds
+of \cite[Section 3]{width}. Given such a class $\mathcal B$,
+take all clopen upsets $A$ such that every upper bound of $A$
+in $\mathcal B$ holds at $y$. This gives a prime filter.
+Indeed if $A\land B$ implies $R\in\mathcal B$ use $B\to R$
+and $(B\to R)\to R$ for meet closure. For primeness join
+two upper bounds missing at $y$. The filter is the greatest
+extension in question by Esakia duality. The maps are increasing,
+extensive and idempotent, with $m_G\le k$.
+On $G$ all $G\to A$ read $A$, so $m_G$ fixes that region.
+
+\section{A finite list argument}
+
+We use the paired transfer for arbitrary guards
+\cite[Theorem 1 and Lemmas 2--3]{guard}. We spell out the
+roles of the two column spaces, since keeping the original
+column fixed is needed in \eqref{column}.
+
+\subsection*{Recording the old factor}
+
+Take an arbitrary finite list $\mathcal A$ of clopen upsets of
+$Y$, finite lists $\mathcal D\subseteq\finit$ and
+$\mathcal L\subseteq\RG$ with $\mathcal D\subseteq\mathcal L$.
+Use defining formulas with their parameters for the tests.
+Among the clopen upsets on $Y$ include
+\[
+    D_{J,v}=\{y:h(y,v)\notin J\},\qquad
+                   R\to D_{J,v}\quad(R\in\mathcal D).
+\]
+Use all the original downsets and columns, removing repeated
+tests. Finiteness follows from the finite row range.
+Use $G$ itself and include all required parameter and subformula
+truth bits. Record these data and the original row,
+with pointwise order and inclusion of truths. The records are
+actual finite records of $Y$.
+
+Transfer these records to a whole finite-alphabet free space
+$X$, with the least record unchanged. To do this, attach to each
+record the set of unaugmented records reachable in its cone,
+ordered by reverse inclusion. Require visibility of every
+attached record. These are clopen data by the Esakia property.
+A finite diagram transfers by structural completeness, as in
+\cite[Section 2]{cover}: name the principal upsets, exclude
+nonprincipal patterns, and at each label impose accessibility
+of the required sets of labels. The implication from this diagram
+to exclusion of the least record fails on $Y$. A substitution
+proving the diagram and still missing that exclusion gives
+the claimed labelling on $X$. In particular the formula tables
+hold there, since every omitted implication retains a witness
+and all pointwise conditions are recorded.
+
+Write $\phi$ for the labelling on $X$ forgetting the attachments.
+Read its original rows over the fixed $C$. This gives a model
+by the same witness argument, moving a column independently.
+Write $G'$ for the guard read by $\phi$. Let $T$ be the least
+root theory of products in which non-vertex factors satisfy
+$G'$ at their pure roots. This theory is approximable on finite
+lists by those products and agrees with the free root $o_X$ on
+relative tests for $G'$ \cite[Lemma 2]{guard}. Thus
+\[
+   \phi(T)\text{ agrees with the old root on }\mathcal L.
+\]
+The original row of $\phi(T)$ reads a value strictly above
+$r$ at $c_0$. Otherwise a product approximating $T$ on this
+record already gives a replacement. Its continuous theory map
+is bounded onto the cone of its image, by compactness and
+the implication excluding a missing finite pattern.
+
+Choose such an approximating product $V$ with root $v_0$,
+and write $w_\nu$ for its theory at $\nu\in V$, with
+$w_{\nil}=\nil$. In particular $\phi(w_{v_0})=\phi(T)$.
+Use the product $\st$ of theories reading letters conjunctively
+on independent factors with deletion. This is continuous,
+bounded on products, below each argument and has identity
+$\nil$ \cite[Section 3]{cover}. Use the reading
+\[
+                    \psi(x,\nu)=\phi(x\st w_\nu)
+                      \qquad\text{on }X\odot V .
+\]
+It still has its genuine formula readings. In particular
+the guard at a mixed pair implies the guard $G'$ at its
+pure $X$ point. Reading the resulting rows over $C$ gives
+another model, with the pure $C$ side unchanged.
+
+Choose $x_0$ maximal in $X$ with the row of $\psi(x_0,v_0)$
+reading $r$ at $c_0$. This uses compactness and
+$o_X\st w_{v_0}=o_X$. For every $x>x_0$,
+\begin{equation}\label{middle}
+ \psi(x,v_0)\le\phi(w_{v_0})=\phi(T),\qquad
+ \text{the row of }\psi(x,v_0)\text{ reads more than }r
+                                      \text{ at }c_0 .
+\end{equation}
+
+\subsection*{Replacing the remaining free coordinate}
+
+On $\up x_0$ now use rows
+\[
+                   S_x=(\psi(x,\nu))_{\nu\in V^+}
+\]
+with the set of accessible original $S$-rows attached as before.
+Only $x_0$ gives the least $S$-row by \eqref{middle}.
+Let $f(x,\nu,v)$ denote the original $P$-entry at column $v$
+of $\psi(x,\nu)$, with pure cases interpreted by deletion.
+Impose upper visibility of each attached $S$-row. Protect
+the $\mathcal L$ readings at every $\nu$. They are relative
+tests on $\up x_0$ for the pure guard $G'$, by the slice
+lemma \cite[Lemma 3]{guard}. Indeed an implication is tested
+at all later columns, including deletion, and on the pure
+column side. For a guarded starting case its mixed antecedent
+implies the pure guard, so one may put that guard outside
+as an extra implication. Slices of finite-width tests have
+finite width by the row calculation of \cite{width}.
+Only finitely many different slices occur by clopen rectangles.
+
+Use the following lower requests in the paired transfer.
+\begin{enumerate}
+\item At each augmented record, for every attached $S$-row
+ask for an $S$-row at most that row, keeping all true
+$\mathcal D$ tests of the target at each $\nu$.
+These are downsets with finite-width lists.
+\item At the least $S$-row consider \emph{every} entry
+$(\nu,v)$ and every request $J$ there. If it can be
+answered with the same $x_0$ or by deleting $x_0$, no
+test is needed. Otherwise some strict actual $x>x_0$
+answers at later columns. Returning both columns to their
+starting positions keeps the entry in $J$. Ask at the least
+record for a strict row increase within the downset testing
+membership in $J$ at these starting columns.
+\end{enumerate}
+The second request asks only for movement of the row. It
+need not change the original $P$-entry. This distinction
+will be used when maximizing a failed request.
+
+Apply the paired transfer to obtain a product $N$ with lower
+and upper rows. The lower starts at the least record and has
+the prescribed pure guard on every non-vertex factor of $N$.
+Both maps are increasing, the lower is at most the upper,
+and they agree on the protected tests. Every position has
+an extension where both equal its present upper record.
+Recombine each with $V$ and then $C$, leaving the pure positions
+on deletion of $N$ unchanged. Denote the resulting original
+$P$-readings by $l,u$ on $N\odot V\odot C$.
+
+Under the upper map the $\psi$-records on $N\odot V$ still
+evaluate all recorded formulas on the old factor. This follows
+by reproducing a witness at a representative through the
+attached row and independent $\nu$ move. In particular $u$
+is a model on adjoining $C$. The lower assignment on
+$N\odot V$ uses only old $H$-rows. It has the required pure
+guard on $N$ and on $V$, and $l$ starts at $r$.
+Thus $l$ must miss a request.
+
+\section{A failure with its column fixed}
+
+Choose a lower failure of a request $J$ at label $d$, and
+maximize the position retaining a lower value in $J$.
+Its label is still $d$, since no strictly higher answer in
+$J$ was available. Write the position as $(n,\nu,v)$.
+It retains $N$, since the pure complementary part already
+works. Its lower $S$-row has a representative $x>x_0$.
+Indeed if the least row occurred here then the answers
+using that row or its deletion would remain, or the second
+lower request would give a strict move still in $J$.
+Either alternative contradicts maximality or failure.
+Furthermore
+\begin{equation}\label{outside}
+                         u(n,\nu,v)\notin J .
+\end{equation}
+An upper entry strictly above $d$ in $J$ gives an answer by
+equalization. An upper entry equal to $d$ has an answer under
+$u$, which can again be equalized, keeping the new columns.
+
+Use actual representatives in $Y$ of the four old records
+in the following table:
+\[
+\begin{array}{c|l}
+ b & \psi(x,v_0)\\
+ s & \phi(T)\\
+ a & \psi(x,\nu)\\
+ q & \text{the upper record at }(n,\nu).
+\end{array}
+\]
+At this finite stage comparisons refer to the recorded bits,
+not necessarily to the underlying points. We have
+\[
+ b\le s,\quad b\le a\le q,\qquad
+ s\text{ agrees with }o,\quad q\text{ agrees with }a
+                      \quad\text{on }\mathcal L .
+\]
+The comparisons follow from \eqref{middle}, monotonicity
+and the paired inequalities. In the actual rows
+\[
+                h(b,c_0)>r,\qquad h(a,v)=d,\qquad h(q,v)\notin J.
+\]
+Also $h(a,w)\notin J$ for $w>v$ by maximality.
+If $v$ is actual, dropping all of $N\odot V$ gives
+$h(\nil,v)\notin J$.
+
+For $R\in\mathcal D$ we have the following implication
+in the original space:
+\begin{equation}\label{test}
+           a\not\holds R\quad\Longrightarrow\quad
+                                  a\holds R\to D_{J,v}.
+\end{equation}
+Otherwise use the recorded omission of $R\to D_{J,v}$
+at $(x,\nu)$ in $\up x_0\odot V$. There is an advance
+giving $R$ true and the entry at $v$ in $J$. If the
+advance deletes the first coordinate, the pure $V$ witness
+is unchanged in the lower map. Otherwise use the first lower
+request to obtain a row no greater than the answering row,
+with $R$ still true at the answering $V$-column.
+Keep $v$ fixed. In both cases there is a lower extension still
+in $J$ with the $R$ bit changed. This contradicts maximality,
+proving \eqref{test}.
+
+\subsection*{Passing to all tests}
+
+There are only finitely many old rows, and finitely many
+column types when columns are compared by all those rows
+and the pure column entry, with absence distinguished.
+For each row, column type and $J$ occurring with the
+strict-column exclusion \eqref{column}, fix one representative
+$v$ having this exclusion for that row. We can use it in
+all the finite-stage conclusions: comparisons of entries
+and the upset $D_{J,v}$ depend only on the type.
+This avoids any assertion that limits of maximal points
+must themselves be maximal in a varying family.
+
+Now take the finite intersection argument in $Y^4$ with
+the finite discrete choices of rows, columns, $d$ and $J$.
+All the indicated conditions are clopen for fixed lists.
+Unions of finite lists permit joint tests. Allow every
+clopen upset in $\mathcal A$, every finite-width test in
+$\mathcal D$ and every relative test in $\mathcal L$.
+Compactness gives simultaneous representatives. By order
+separation the comparisons now hold in $Y$ itself. In particular
+\[
+          o<b\le a\le q,\qquad b\le s\le m_G(o),
+                    \qquad q\le m_G(a).
+\]
+The entry at $q$ gives \eqref{jump} by persistence of
+$D_{J,v}$. By \eqref{test} all extensions of $a$ still in
+$J$ at $v$ agree on every finite-width test, so lie in
+$[a,k(a)]$. None can lie in $G$, since $m_G$ is increasing
+and fixes $G$, which would contradict \eqref{jump}.
+This proves \eqref{fibre}.
+
+\subsection*{Obtaining an actual cover}
+
+The model $h$ has an answer to $J$ at $(a,v)$.
+By \eqref{column} and \eqref{delete} each answer uses
+only an advance in $Y$. Fix one such answering point
+$t_1>a$. Inside $[a,t_1]$ maximize $a$ subject to
+$h(a,v)=d$. This is possible by compactness and preserves
+all four exclusions and bounds, since $k$ is constant
+on the interval. Now minimize a point $t$ above this
+new $a$ and at most $t_1$ with $h(t,v)>d$. The relevant
+set is compact, and any intermediate point would violate
+one of the two choices. Thus $a\prec t$. We have
+$h(t,v)\in J$, while $m_G(t)\ge m_G(a)$ gives an entry outside
+$J$. Therefore $t<m_G(t)\le k(t)=k(a)$. Finally
+$h(a,v)\ge h(b,c_0)>r$. This proves Theorem~\ref{lock}.
+\hfill$\square$
+
+\section{A consequence for all nontrivial factors}
+
+Among product models for a system order the labels by a linear
+extension, smaller ones first. Minimize lexicographically the
+counts of non-vertex factors by their pure root labels.
+Pass to a maximal occurrence of $r$ and restrict to its cone.
+The vector can only improve, so remains minimal. The joint
+root is now the only position labelled $r$.
+
+\begin{corollary}\label{every}
+In such a product each non-vertex factor $Y$ of pure root
+value $c$ has the chain of Theorem~\ref{lock} for
+$G=\{y:h(y,\nil)>c\}$. Its column is actual and
+\[
+ \begin{gathered}
+            h(o,\nil)=h(b,\nil)=h(a,\nil)=h(t,\nil)=c,\\
+           r<h(b,c_0)\le h(a,v)<h(t,v)<c,\qquad c\notin J .
+ \end{gathered}
+\]
+One may choose $b$ to cover $o$. In particular every such
+factor has three strictly ordered points in one fibre of
+$k$, and an order cover within the pure label $c$ in that
+fibre.
+\end{corollary}
+\begin{proof}
+A replacement for this guard would improve the vector.
+The points up to $t$ lie outside $G$ by \eqref{fibre}
+and monotonicity. So the strict change cannot occur at
+absence, and the pure entry is outside $J$ by
+\eqref{column}. This also gives $h(t,v)<c$.
+For the last choice minimize $b$ in the interval from
+$o$ to the indicated $b$ on the clopen condition
+$h(b,c_0)>r$. Only $o$ fails that condition, so the
+new $b$ covers $o$. Use $a<t<m_G(t)$ for the three points.
+\end{proof}
+
+This gives an obstruction on the original factor even if
+its order is infinite. It does not show that these chains
+cannot occur. In particular a finite poset can have several
+points with identical right tests. The full uniqueness
+question remains open in this argument.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{cover}\emph{Successor requests at the root and its covers},
+companion draft.
+\bibitem{width}\emph{Essential factors and finite simplex bounds},
+companion draft.
+\bibitem{guard}\emph{A transfer theorem for arbitrary guards},
+companion draft.
+\end{thebibliography}
+\end{document}

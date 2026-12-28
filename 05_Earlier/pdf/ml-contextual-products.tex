@@ -1,0 +1,458 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\sig}{\sigma}
+\newcommand{\V}{\mathcal V}
+\newcommand{\G}{\mathcal G}
+\newcommand{\E}{\mathcal E}
+\title{Finite products and simultaneous witnesses\\in the Medvedev uniqueness problem}
+\author{Research note}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A finite table records how a point affects a list of formula values
+when combined with any other point of a free prime-filter model.
+We give two rules for building simplices from such tables. At a
+minimal failure on a product, independent choices of representatives
+of the factors suffice to certify a witness. Failure of the construction
+requires two or more separately possible extensions which cannot
+be combined. Their product must lose an earlier truth. A further
+test shows that a single exceptional level never suffices.
+We give versions for an arbitrary formula and a family of relative
+double negations. The general obstruction has not been excluded.
+\end{abstract}
+
+\section{Witnesses}
+
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. We use $\mathsf{KP}\subseteq H\subseteq\ML$
+\cite{woj}. A simplex $M_V$ is the order of nonempty subsets
+of a nonempty finite set $V$ under reverse inclusion. Its points
+are teams. Medvedev logic $\ML$ is validity on all such orders.
+
+Let $X$ be the prime-filter model of the free $H$-algebra on
+countably many letters, with least point $o$. Fix a finite list
+$\V$ of formulas. Record also $\bot$. On some ordered pairs
+$(P_i,Q_i)$ from the list assume
+\begin{equation}\label{U}
+                     (P_i\to Q_i)\to Q_i\in H .
+\end{equation}
+Thus at any point omitting $Q_i$ there is an extension forcing
+$P_i$ and still omitting $Q_i$. We require a finite simplex
+with records from $X$, persistent on passing to subteams,
+in which
+\begin{equation}\label{request}
+ Q_i\text{ absent at }Y
+ \quad\Longrightarrow\quad
+ \exists\,\eps\ne Z\subseteq Y:
+     P_i\text{ present and }Q_i\text{ absent at }Z .
+\end{equation}
+Records need only have the listed values. At this stage the
+formulas on the list are treated as names.
+
+For example, to refute $A$ when $\sigma A\notin H$, use the
+list of $\sigma B$ for subformulas $B$ of $A$, with
+\[
+                   P_i=\sigma B,\qquad Q_i=\sigma(B\to D)
+\]
+for each implication. Then \eqref{U} holds intuitionistically
+by contraction. A realization with $\sigma A$ absent at the
+whole team refutes $A$ on the simplex. Read an original atom
+$a$ by the recorded $\sigma a$. A present implication respects
+modus ponens throughout its cone. An absent one has a witness
+by \eqref{request}, where $\sigma D$ must be absent. Thus
+induction gives the assertion. In fact one may keep just the
+positive implication occurrences, starting positively at the
+root and reversing signs in antecedents. By the same induction
+an absent positive occurrence is false and a present negative
+occurrence is true. This is the polarity argument of \cite{cones}.
+
+\section{Tables for arbitrary second factors}
+
+For $x,y\in X$ write $x*y$ for the theory of the pair in the
+product with deletion of their cones. A successor advances or
+deletes coordinates independently, keeping at least one.
+Pure inputs are unchanged, and a letter is true on a pair if
+true in both coordinates. We use the product lemma of
+\cite[equation (43)]{review} and \cite{idem}. It gives a
+continuous commutative associative operation, increasing in
+each coordinate, with
+\begin{equation}\label{back}
+ x*y\le x,y,\qquad
+ \up(x*y)=\up x\cup\up y\cup
+             \{x'*y':x'\ge x,\ y'\ge y\}.
+\end{equation}
+In brief, complementary regular guards on a fresh letter
+give a bounded map onto the product by taking the least
+restrictions to the available guards. Independent advances
+lift by the two-colour pasting lemma. A conjunction of the
+two implications from the guards defines each product letter.
+These theories are therefore points of $X$. The image of
+a cone under its theory map is compact. A missing extension
+could be separated by a clopen of the form $[A]\setminus[B]$,
+contradicting the truth clause for $A\to B$. This gives
+\eqref{back}, and grouping any finite list computes the same
+conjunctive valuation. Continuity follows by matching the
+finitely many types through a fixed implication depth.
+
+Adjoin an isolated identity $1$, above every point, with all
+listed values true. It represents an absent coordinate.
+Write $[x]$ for the table of the tests
+\begin{equation}\label{table}
+              B\in x*z\qquad(B\in\V,\ z\in X\cup\{1\})
+\end{equation}
+with this convention at $1$. Denote the set of tables by $S$,
+ordered by inclusion of truths. Write $s\models B$ for the
+entry at the identity, $s\nf B$ for its absence. We suppress
+the brackets on the identity.
+
+\begin{lemma}\label{finite}
+The set $S$ is finite. The fibres are clopen. Multiplication
+of tables is well defined, increasing, and $st\le s,t$.
+The tests in \eqref{table} use just one column per $c\in S$.
+Each such test on $X$ is the truth set of a formula $\psi_{B,c}$.
+\end{lemma}
+\begin{proof}
+Restrict attention to the finite alphabet of $\V$ up to
+the largest implication depth there. At depth zero record
+atom values, and at the next depth also the set of accessible
+preceding types. There are finitely many types at each step,
+described by clopens. Indeed absence of a pattern of preceding
+truths and omissions is an implication from their positive
+conjunction to their negative list joined together.
+Two products of matching types match to the same depth by
+\eqref{back} and induction. This proves finiteness and
+clopenness. Associativity shows that the order is preserved
+under right multiplication, and commutativity does the same
+on the left. Thus equality is a congruence, and only the
+table of the second input matters. The order bound follows
+from \eqref{back}. A clopen upset of $X$ is a formula upset
+by order separation and compactness. Equivalently for a
+fixed column one can compute a slice formula by induction
+on the tested formula. The test of $\bot$ separates $1$ from
+every actual point.
+\end{proof}
+
+Call a table ordinary if it is represented by the theory
+of a point of a finite valued simplex. These theories lie in
+$X$ by $H\subseteq\ML$. A model whose full theory contains
+$\ML$ also has an ordinary table. Indeed its finite list of
+table truths and omissions is realized by a simplex, since the
+implication excluding this pattern fails at that theory.
+Here and below this assertion is used for a point of $X$
+containing $\ML$.
+
+\section{Two rules}
+
+For $s\ne1$ consider an index $i$ and column $c\in S$ satisfying
+\begin{equation}\label{need}
+ sc\nf Q_i,\quad sc\nf P_i,\quad c\models Q_i,\quad
+                    c=1\ \text{or}\ s\models Q_i .
+\end{equation}
+We call $(i,c)$ a requirement at $s$ if also
+\begin{equation}\label{mobile}
+ \text{for every }x\text{ with }[x]=s\text{ there is a }
+              y>x\text{ with }[y]c\nf Q_i .
+\end{equation}
+Write $\E_s$ for these requirements. Only the entries $Q_i$
+are tested at extensions in \eqref{mobile}. The last two
+conditions of \eqref{need} discard failures already witnessed
+by deleting a factor or all the other factors.
+
+Here is a finite test for \eqref{mobile} relative to $H$.
+Write the fibre of $s$ on $X$ as $[A_s]\setminus[B_s]$,
+using square brackets on formulas for truth sets. Take $A_s$
+to be the conjunction of its true table tests and $B_s$ the
+disjunction of its false tests. For $\psi=\psi_{Q_i,c}$,
+condition \eqref{mobile} is equivalent to
+\begin{equation}\label{oracle}
+               \big(A_s\land(B_s\to\psi)\big)\to\psi\in H .
+\end{equation}
+Indeed a maximal omission of $\psi$ in the fibre which is
+also maximal in $X$ forces $B_s\to\psi$. Conversely a
+counterexample to \eqref{oracle} extends to a maximal omission
+of $\psi$ by compactness or unions of chains. That point
+still has $A_s,B_s\to\psi$ and hence omits $B_s$. No
+decidability of $H$ is presupposed.
+
+Let $\G$ be the least set containing the ordinary tables and
+$1$ and closed under the following two rules.
+\begin{enumerate}
+\item Include $st$ whenever $s,t$ are included.
+\item Include $s\ne1$ if some included $u>s$ satisfies
+\begin{equation}\label{rule}
+                    uc\nf Q_i\qquad((i,c)\in\E_s).
+\end{equation}
+\end{enumerate}
+An ordinary table may equivalently be introduced by its
+particular witnessing simplex. If $u=1$, \eqref{rule} means
+$\E_s=\eps$, since $c\models Q_i$ in \eqref{need}.
+
+\begin{theorem}\label{build}
+For every $s\in\G\setminus\{1\}$ there is a finite simplex
+with a table on each team, increasing under passage to
+subteams, with full table $s$, satisfying \eqref{request}
+for the records at the identity column. In particular if
+the table of $o$ is included, every listed value at the
+free root can be retained simultaneously.
+\end{theorem}
+
+\begin{proof}
+We keep the following stronger condition. Each team is a
+disjoint union of one or more nonempty parts, called factors
+in this proof. Its table is the product of their tables.
+For a factor of table $a$ and a pair $(i,c)$ satisfying
+\eqref{need} at $a$, at least one of the following holds.
+\begin{enumerate}
+\item[(a)] The factor has a nonempty proper subteam of table
+$b$ with $bc\nf Q_i$.
+\item[(b)] Some representative $x$ of $a$ has $[y]c\models Q_i$
+at every $y>x$.
+\end{enumerate}
+We use the table of a subteam in the original construction.
+In particular the product formula continues to apply when
+one part is shrunk and the other parts are left alone, or
+when parts are deleted. More precisely, every nonempty
+subteam has table equal to the product of the tables of its
+nonempty intersections with these factors.
+
+For an ordinary block take each team's actual theory and use
+that team as a single factor. Every strict extension of this
+theory is realized on a proper subteam. This follows by the
+same boundedness argument as for \eqref{back}, here with
+finite image. Thus failure of (b) gives (a). For a product
+use disjoint blocks, multiply the tables of the nonempty
+parts, and concatenate their factor lists. This preserves
+the subteam property and monotonicity, since deleting a
+coordinate replaces it by $1$.
+
+For the second rule with $u\ne1$ duplicate a vertex in the
+block for $u$. On every proper team pull the old table back
+by projection onto the old vertices. Give the whole enlarged
+block table $s$. The order condition holds by $s<u$. For
+a proper team pull its factor partition back along the same
+projection, taking the inverse images within that team.
+Any witnessing proper subteam of an old part lifts to a
+proper subteam of the new part. The product formula on all
+subteams is preserved. For the whole block use one factor.
+If (b) fails, \eqref{mobile} holds, and a proper subteam
+projecting onto the whole old block supplies (a) by
+\eqref{rule}. When $u=1$ take just a singleton of table $s$.
+There are no requirements so (b) holds whenever needed.
+
+It remains to prove \eqref{request}. Inside any team omitting
+$Q_i$ take an inclusion-minimal subteam still omitting it.
+Write $a_1,\ldots,a_m$ for the tables of its factors and
+$c_j=\prod_{\ell\ne j} a_\ell$ with empty product $1$.
+Suppose $P_i$ is absent too. Then \eqref{need} holds at every
+$a_j$ with column $c_j$, by minimality. The same minimality
+excludes (a). Choose representatives $x_j$ as in (b).
+These choices are independent, since all the other factors
+enter the condition only through their tables.
+
+The product of the $x_j$ omits $Q_i$. By \eqref{U} and
+\eqref{back} a product of a nonempty sublist of advances
+forces $P_i$ and omits $Q_i$. No factor can have been dropped,
+since the product after deletion alone would still omit
+$Q_i$. If some $x_j$ has advanced strictly, making just that
+advance with no others would still omit $Q_i$, contrary to
+(b). Hence the original product already forces $P_i$,
+a contradiction. This proves \eqref{request}.
+\end{proof}
+
+\begin{corollary}\label{threshold}
+If $A\in\ML\setminus H$, use the positive implication
+construction for any $\sigma$ with $\sigma A\notin H$. The
+table of $o$ does not belong to $\G$. For every table in
+$\G$ its identity column contains $\sigma A$.
+\end{corollary}
+\begin{proof}
+Otherwise Theorem~\ref{build} and the signed induction in
+Section 1 refute $A$ on a finite simplex.
+\end{proof}
+
+\section{An obstruction with incompatible extensions}
+
+For a table $s$, regard a requirement $(i,c)$ as retained by
+$t$ when $tc\nf Q_i$. We give a necessary condition for the
+construction to stop short of all tables.
+
+\begin{theorem}\label{conflict}
+Suppose $s$ is maximal outside $\G$. Then there is an
+inclusion-minimal list of requirements $d_1,\dots,d_m$ at
+$s$ with no common retaining table $t>s$. We have $m\ge2$.
+For each $j$ there is a table $t_j>s$ retaining all the
+listed requirements except $d_j$. In particular the $t_j$
+are pairwise incomparable. Moreover
+\begin{equation}\label{surplus}
+                 s\nleq t_1\cdots t_m .
+\end{equation}
+Thus some test true at $s$ and at every $t_j$ is false at
+their product.
+
+There is also a version in a single cone. Fix $x$ maximal
+among points of table $s$. At least two strict successors of
+$x$ are needed to retain all of $\E_s$ between them. In any
+inclusion-minimal finite family of such successors their
+tables are pairwise incomparable and their product again
+fails to lie above $s$.
+\end{theorem}
+\begin{proof}
+Every $t>s$ is included. Thus \eqref{rule} excludes a common
+retaining table. For each requirement choose a maximal $x$ of
+table $s$, using compactness of its clopen fibre. By
+\eqref{mobile} a strict successor retains the requirement,
+and its table strictly exceeds $s$. This proves the lower
+bound on the list size, and minimality gives the $t_j$.
+Incomparability follows because retention persists downwards
+in table order. Their product belongs to $\G$ and retains
+each listed requirement, since each is retained by at least
+one factor. It cannot equal $s$ and cannot exceed $s$.
+This proves \eqref{surplus}. The individual $t_j$ need not
+come from a specified cone.
+
+For the last assertion use the same $x$ for all the requirements
+and minimize the covering family of strict successors. No
+one successor suffices. Comparable tables would permit deleting
+the larger, and the product argument now uses all of $\E_s$.
+\end{proof}
+
+In particular in the single-cone version the lost test
+$\psi_{B,c}$ cannot be equivalent in $H$ to a finite
+disjunction of multiplicative formulas. A formula is
+multiplicative when it holds at a product if it holds at
+both factors. If such a disjunct held at $x$ it would hold
+at all the chosen successors and hence at their product.
+This identifies a loss of truth required in addition to the
+competing omissions. The theorem gives a necessary condition,
+not a construction of a separating logic.
+
+\section{Points with no further change above them}
+
+For $x\in X$ let $k(x)$ be its greatest extension with the
+same right formulas, as in \cite{blocks}. Right formulas are
+generated from the constants by joins, meets and implications
+with arbitrary antecedent and right consequent. We recall the
+facts used here. The logics agree on these formulas, by
+induction using disjunction for $\ML$ and structural
+completeness at implications. The map $k$ is increasing and
+inflationary, and $k(x)$ contains $\ML$. Indeed
+\[
+ k(x)=\{B:\text{all right upper bounds of }B\text{ belong to }x\}.
+\]
+For closure under meets, if $B,D$ belong to this set and
+$B\land D$ entails a right $R$, then $D\to R$ belongs to
+$x$. Also $(D\to R)\to R$ is a right upper bound of $D$
+and so belongs to $x$. Primality follows by joining two
+omitted right upper bounds. Each right upper bound of a
+Medvedev theorem belongs to $\ML$ and hence to $H$.
+Consequently $[k(x)]$ is ordinary.
+
+\begin{proposition}\label{first}
+If $[y]=[k(y)]$ at every $y>x$, then $[x]\in\G$.
+More generally if $s=[x]\notin\G$ and $[k(x)]>s$, there
+exist a requirement $(i,c)$ at $s$ and a $y>x$ with
+\[
+ [y]c\nf Q_i,\qquad [k(x)]c\models Q_i,\qquad
+                           [k(y)]c\models Q_i .
+\]
+For $s$ maximal outside $\G$ such a $y$ can be taken with
+$[y]>s$ in every cone based at a maximal representative.
+\end{proposition}
+\begin{proof}
+If $[x]=[k(x)]$ there is nothing to show. Otherwise the
+ordinary table $[k(x)]$ would permit the second rule unless
+it lost some requirement. Condition \eqref{mobile} supplies
+$y$ and $k(x)\le k(y)$ gives the last truth. This also
+proves the first assertion by contradiction.
+\end{proof}
+
+\section{A bound for one consequent}
+
+For each $(i,c)\in\E_s$ the extension test is the formula
+$\psi_{Q_i,c}$, required to be absent. If these tests are
+linearly ordered by entailment on the cone of each maximal
+representative of $s$, one strict successor there suffices.
+Indeed choose a weakest test, so that all others imply it.
+By \eqref{mobile} a strict successor omits it, hence omits
+all the tests. For the empty family use $1$. In particular,
+if this holds for every $s$, Theorem~\ref{conflict} gives
+$\G=S$.
+
+\begin{corollary}\label{two}
+Suppose all the $Q_i$ are the same $Q$ and
+$Q=U\lor V$ modulo $H$ with $U,V$ multiplicative. Then
+$\G=S$. More generally suppose the $Q_i$ are linearly
+ordered by entailment and each is the join of two
+multiplicative formulas. If the active tests for different
+$i$ at a given $s$ are comparable there, the same conclusion
+holds. The latter comparison is necessary only for $s$
+forcing at least one $Q_i$.
+\end{corollary}
+\begin{proof}
+Fix one $Q_i=U\lor V$. If it fails at $s$, the only
+possible column of \eqref{need} is $1$. If it holds at $s$,
+a requirement needs a nonidentity column $c$ forcing $Q_i$
+while $sc$ omits it. By multiplicativity, $s$ and $c$
+must force opposite single disjuncts. If $s$ forces only
+$U$, every such test at an extension of $s$ is simply $V$,
+since $c$ forces only $V$. This assertion can be read on
+representatives even if the disjuncts are not on the list.
+For a fixed representative all the columns must have the
+opposite sign. The other case is symmetric. This proves
+the first assertion. For the second use the stated comparison
+and the linear order on the pure tests.
+\end{proof}
+
+This corollary concerns exactly the listed witness requirements.
+It does not silently include further requirements to lift
+arbitrary restrictions. For one consequent, even with no
+assumption on its form, the root alone can be treated more
+directly. If $Q$ is absent at $o$, choose a maximal omission
+$x$ of $Q$. The table $[x]$ has no requirements, since the
+only possible column is $1$, and the representative $x$
+rules out \eqref{mobile}. It is therefore included and retains
+the only possible test at $[o]$. This puts $[o]$ in $\G$.
+If $Q$ is a theorem, all requirements are empty.
+Corollary~\ref{two} ensures realization at \emph{every}
+table, with compatibility under taking products.
+
+For a family of relative double negations one can still
+apply Theorem~\ref{conflict} without the two-disjunct bound.
+In particular use the actual pairs $(\sigma B,\sigma(B\to D))$
+for positive implications. The obstruction then applies to
+every substitution leaving a putative separator unproved,
+including the identity. No example meeting these necessary
+conditions and separating the logics has been obtained here.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{woj} P. Wojtylak, \emph{On a problem of H. Friedman
+and its solution by T. Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{review} \emph{Finite frames and free algebras in
+Friedman's Problem 41}, \texttt{friedman41-followup-review.tex}.
+\bibitem{blocks} \emph{Finite simplices for nested substitution
+witnesses in the Medvedev uniqueness problem},
+\texttt{ml-nested-blocks.tex}.
+\bibitem{idem} \emph{Idempotent prime theories and a single
+witness condition for Medvedev logic}, \texttt{ml-idempotent-logic.tex}.
+\bibitem{cones} \emph{Local witnesses on idempotent cones
+and the exact cost of terminal labels}, \texttt{ml-idempotent-cones.tex}.
+\end{thebibliography}
+\end{document}

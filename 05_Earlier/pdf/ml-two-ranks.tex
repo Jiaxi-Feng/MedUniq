@@ -1,0 +1,659 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hmargin=1.02in,vmargin=.94in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\KP}{\mathsf{KP}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\bad}{\mathcal B}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\HH}{\mathcal D}
+\newcommand{\ee}{\varnothing}
+\newcommand{\zz}{\mathbf z}
+\title{Two ranks for the same binary rule\\in the Medvedev uniqueness problem}
+\author{Research note}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Suppose a structurally complete intermediate logic with
+disjunction $H$ is strictly weaker than Medvedev logic.
+Consider two decreasing sequences $M_t,J_t$ from Medvedev
+logic to $H$. For each $1\le m\le n$ there is one binary rule
+between Medvedev theorems admissible in $M_t$ exactly up to
+$t=m+1$, and in $J_t$ exactly up to $t=n+1$. The conclusion
+is fixed. The two numbers arise as the maximum size of a
+disjoint family and the minimum size of a transversal for the
+same finite hypergraph. We prove an exact increase by one
+for each rank under one explicit substitution. The proof
+for the second rank uses a disjunction on complementary
+regions and preservation under products with a good point.
+\end{abstract}
+
+\section{Definitions and result}
+
+Let $\ML$ be the logic of the finite simplices, the nonempty
+subsets of a nonempty finite set ordered towards smaller
+subsets. Assume throughout that $H$ is a structurally complete
+intermediate logic with disjunction and that $H\subsetneq\ML$.
+All results about a strict inclusion are conditional.
+We work on the prime-filter spaces of the finitely generated
+free $H$-algebras. We identify a point with its prime theory.
+On a finite alphabet a region $D$ is a set of terminal
+assignments, with guard $g_D$ the double negation of its
+Boolean description. Write $[D]F=g_D\to F$. If $D$ meets
+the set of terminal assignments of $x$ there is a least
+extension $x[D]$ forcing the guard. A bracket reads the
+formula at this restriction, with truth on absence. We use
+$\KP$ for existence, and strong union for pasting independent
+advances on complementary regions \cite[Section 2]{binary}.
+
+Start both sequences at $M_1=J_1=\ML$.
+\begin{itemize}
+\item $M_t$ is generated over $H$ by $\bigvee_{i=1}^t[D_i]B_i$
+for pairwise disjoint $D_i$ and $B_i\in\ML$.
+\item $J_{t+1}$ is generated over $H$ by Medvedev theorems
+in ordinary letters and regular parameters, with ordinary
+inputs in $J_t$ and regular parameters arbitrary double
+negations. More explicitly, an expression
+$B(\mathbf p,\neg\neg\mathbf q)\in\ML$ on disjoint lists
+gives $B(\mathbf A,\neg\neg\mathbf R)$ for $A_i\in J_t$
+and arbitrary $R_i$.
+\end{itemize}
+Write $J_0=M_0$ for the set of all formulas. Both sequences
+decrease to $H$ \cite{descent,packing}. On a fixed finite
+alphabet a point contains a stage if it contains its theorems
+on that alphabet. It suffices to check the generators there,
+since they are closed under substitution up to equivalence
+and extraneous letters in a deduction can be sent to constants.
+
+Use the ranks
+\[
+ \begin{aligned}
+ c(x)&=\max\{t:x\not\supseteq M_t\},&
+ j(x)&=\max\{t:x\not\supseteq J_t\},\\
+ c(A)&=\min_{x\nf A} c(x),&
+ j(A)&=\min_{x\nf A} j(x).
+ \end{aligned}                                                    \tag{1}
+\]
+For the minima use the alphabet of $A$, with minimum
+$\infty$ for an empty set. The free model of a stage is
+the upset of points containing that stage. Consequently
+\[
+            A\in M_t\iff t\le c(A),\qquad
+            A\in J_t\iff t\le j(A).                             \tag{2}
+\]
+It follows that a failure of a substitution instance gives
+an upper bound on the corresponding rank of the original
+formula.
+
+A point is bad if it omits a Medvedev theorem on its alphabet.
+Write $\bad(x)$ for the upward closed family of regions with
+present bad restriction. We may work just within its terminal
+set. For a family $\HH$ let $\nu(\HH)$ be the greatest number
+of disjoint members and $\tau(\HH)$ the smallest number of
+vertices meeting all members. Both numbers are zero for the
+empty family. Directly from the generators,
+\[
+                         c(x)=\nu(\bad(x)).                      \tag{3}
+\]
+
+\begin{theorem}\label{main}
+The finite rank pairs $(c(A),j(A))$ for $A\in\ML\setminus H$
+are exactly the pairs $(m,n)$ with $1\le m\le n$. Moreover,
+\[
+ \begin{array}{ll}
+  M_t\subseteq J_s &\Longleftrightarrow\ t\ge s,\\
+  J_s\subseteq M_t &\Longleftrightarrow\ t=1
+ \end{array}
+ \qquad(s,t\ge1).                                               \tag{4}
+\]
+For the fixed binary conclusion $Z_*$ and binary premises
+$Q_A$ of \cite[Theorem 1]{cost}, all in $\ML$, one has
+\[
+ \begin{aligned}
+ Q_A/Z_*\text{ admissible in } M_t
+             &\iff t\le c(A)+1,\\
+ Q_A/Z_*\text{ admissible in } J_t
+             &\iff t\le j(A)+1.
+ \end{aligned}                                                   \tag{5}
+\]
+The implications for $A\notin H$ fail in both sequences at
+all $t\ge2$. In fact the substitution $\sigma_A$ of
+\cite[Section 4]{cost} satisfies
+\[
+ \sigma_A Q_A\in H,\qquad
+ \big(c(\sigma_A Z_*),j(\sigma_A Z_*)\big)
+                         =\big(c(A)+1,j(A)+1\big).              \tag{6}
+\]
+\end{theorem}
+
+Here and below this substitution uses fresh independent tag
+bits and the two unmodified rows of (12) in \cite{cost}.
+Thus it is the same substitution for both minima, although
+the two points giving the minima may differ.
+
+\section{Omitting a colour}
+
+We use the common colour theorem \cite[Theorem 1]{common}.
+For finitely many Medvedev theorems viewed as input letters,
+if all their failures in a cone retain one specified terminal
+colour, then every finite list of observations on these inputs
+and regular colour tests at the root is realized on a finite
+simplex. In particular every Medvedev theorem in those inputs
+and regular parameters holds there. Take the individual raw
+assignments as colours.
+
+\begin{lemma}\label{drop}
+If $x\not\supseteq J_n$ for $n\ge1$, then for every terminal
+assignment $i$ of $x$ the restriction away from $i$ is
+present and fails to contain $J_{n-1}$. In particular
+\[
+                              j(x)\le \tau(\bad(x)).             \tag{7}
+\]
+\end{lemma}
+\begin{proof}
+For $n=1$ a bad point requires at least two distinct terminal
+assignments by \cite[Lemma 2]{assign}. For $n\ge2$ take a
+failed generator. Its ordinary inputs are Medvedev theorems
+in $J_{n-1}$. The common colour theorem gives an extension
+losing $i$ and omitting one input, so the least restriction
+away from $i$ omits it as well.
+If a transversal has size less than $n$, delete its members
+one at a time, skipping those absent. A bad restriction
+remains after all deletions, contrary to the transversal
+property. This proves the bound and finiteness of the
+point ranks.
+\end{proof}
+
+\begin{lemma}\label{witness}
+Let $A\in J_n$, $n\ge1$. Fix a finite alphabet including
+that of $A$ and a region $a$. For each assignment $i\in a$
+there is $A_i\in J_{n-1}$ on that alphabet with
+\[
+                        [a\setminus\{i\}]A_i\ \to\ [a]A\in H .
+                                                               \tag{8}
+\]
+\end{lemma}
+\begin{proof}
+At a failure of $[a]A$, pass to $y=x[a]$. If $i$ occurs
+there, use Lemma~\ref{drop}. Otherwise $y$ itself omits
+$A\in J_{n-1}$. Thus some member of $J_{n-1}$ fails on
+the required restriction. The set of failures of $[a]A$
+is compact. The clopen omissions of bracketed members give
+a finite subcover. Take their conjunction inside the bracket,
+using $\top$ for an empty cover. This gives (8).
+\end{proof}
+
+\section{Adding one disjoint failure}
+
+\begin{proposition}\label{add}
+For disjoint regions $a,b$, if $A\in J_n$ and $B\in\ML$,
+then
+\[
+                    [a]A\lor[b]B\ \in J_{n+1}\qquad(n\ge0).
+                                                               \tag{9}
+\]
+Consequently $M_t\subseteq J_t$ for every $t$.
+\end{proposition}
+\begin{proof}
+At $n=0$ use $B\in\ML$. Enlarge one region so that $a,b$
+are complementary, which strengthens the target. We may
+assume both are nonempty. In the step at $n\ge1$ take the
+$A_i$ of (8) for $i\in a$. Induction gives inputs
+\[
+  t_i=[a\setminus\{i\}]A_i\lor[b]B\in J_n .
+\]
+Set $r=A$ and $z_k=[a]A\lor[b]u_k$ for the letters of $B$.
+These too belong to $J_n$.
+
+We recall the freezing formula \cite[Lemma 2]{graph}.
+Use the individual assignments of $a$ and one colour $b$,
+and initially view $r,t_i,z_k$ as placeholders. Set
+\[
+ \begin{aligned}
+ E&=g_a\lor g_b\lor[a]r,&
+ H_i&=[(a\setminus\{i\})\cup b]t_i,\\
+ Z&=E\lor H_{i_0},&
+ \Lambda&=\bigwedge_{i\in a}(Z\leftrightarrow(E\lor H_i))
+ \end{aligned}
+\]
+for $i_0\in a$. Then
+\[
+                  (\Lambda\land(B_E(\zz)\to Z))\to Z\in\ML ,
+                                                               \tag{10}
+\]
+where the subscript translates bottom to $E$ and ordinary
+inputs to $E\lor z_k$. On a simplex, at a purported failure
+minimize the $a$-part still omitting $r$, leaving the $b$-part
+fixed. Shrink to this minimum one colour $i$ at a time.
+The test $H_i$ is unchanged in its step and $E$ stays false,
+so $\Lambda$ keeps $Z$ false. At the end the order omitting
+$E$ is a simplex on the $b$-part. There $B_E$ holds, giving
+the contradiction.
+
+With the specified inputs (10) belongs to $J_{n+1}$. In
+$H$, distribution by $\KP$ and intersection of restrictions
+give $H_i=t_i$. By (8), at every omission of $E$ this has
+exactly the value of $[b]B$. Hence $\Lambda$ holds and
+$Z$ is equivalent to the target. At an omission of $E$,
+projection to the $b$-part on the induced order omitting $E$
+is bounded, by pasting each advance with the unchanged
+$a$-restriction. The $z_k$ read the $u_k$ there, so
+$B_E(\zz)\to Z$ holds as well. This proves (9).
+For the last assertion apply (9) successively to the
+disjuncts in a generator (2) of \cite{cost}, taking $a$
+to be the union of the preceding regions. Its bracket
+leaves the preceding disjunction unchanged by $\KP$ and
+intersection of restrictions.
+\end{proof}
+
+\section{Prescribing both ranks on all faces}
+
+\begin{proposition}\label{hyper}
+Let $S$ be a nonempty finite set and let $\HH$ be an upward
+closed family of subsets of $S$, each member of size at least
+two. On a suitable finite alphabet one can realize $S$ as the
+terminal assignments of a point $x$ with $\bad(x)=\HH$ and
+\[
+           c(x[T])=\nu(\HH|_T),\qquad
+           j(x[T])=\tau(\HH|_T)\qquad(\ee\ne T\subseteq S),
+                                                               \tag{11}
+\]
+where $\HH|_T=\{U\in\HH:U\subseteq T\}$.
+\end{proposition}
+\begin{proof}
+As in \cite[Section 3]{graph}, use an $H$-cone with least
+point $o$, carrying $u,w$ and a coatom $h$ true just off $o$
+such that
+\[
+      o\nf L(u,w),\qquad w\le u,\quad w\le h,\quad
+                       \neg\neg u=1 .
+\]
+Here $L$ is the binary theorem (1) of \cite{cost}. Prefixing
+its witnessing cone by a duplicate least point gives the
+coatom without disturbing the failure. Take a deletion product
+of copies indexed by $S$. These models validate $H$ for
+persistent valuations clopen on each retained piece, as
+recalled in \cite[Section 4]{binary}. All the following
+valuations have this property.
+
+Each $i\in S$ has private letters $d_i,e_i$, respectively
+$h,u$ on the pure $i$-part and false elsewhere. For each
+minimal member $U$ of $\HH$ choose a centre $a(U)\in U$
+and introduce one more letter $p_U$. On pure coordinates
+of $U$ give it value one except at the centre, where its
+value is $u$. On coordinates outside $U$ give it value zero.
+On mixed tuples use the conjunction of retained pure values
+with one exception. At retained set \emph{exactly} $U$, put
+\[
+                          p_U=w(x_{a(U)}) .                    \tag{12}
+\]
+This is persistent, since $w\le u$ and tuples retaining a
+coordinate outside $U$ have $p_U$ false. The private letters
+distinguish the terminal assignments, one per coordinate.
+
+The face $T$ is the product on coordinates in $T$, with
+root $o_T$ the tuple of their roots. Brackets simply restrict
+to the specified coordinates. If $T$ contains no minimal
+member, every mixed valuation on this face is the conjunction
+of the pure ones. Each pure factor has just one terminal
+assignment in the raw alphabet and is good. The finite
+observations proof of \cite[Lemma 3]{packing} works for the
+conjunction valuation as well, so the face is good.
+
+Write $k(T)=\tau(\HH|_T)$. We construct, for $0\le r\le k(T)$,
+a formula of $J_r$ missing just at $o_T$ on this face.
+At $r=0$ use $\bigvee_{i\in T}[i]d_i$. For $r>0$ select a
+minimal $U\subseteq T$ in the family, let $b=\{a(U)\}$
+and $a=T\setminus b$. For every $i\in T$,
+$k(T\setminus\{i\})\ge r-1$ by adding $i$ to any transversal.
+Use (10) with $B=L$. For its placeholder $r$ use the
+formula at level $r-1$ of the face $a$, denoted here by
+$R$. For $t_i$ take the formula at this level of the face
+$T\setminus\{i\}$ for $i\in a$. Extend the colour notation
+arbitrarily outside $T$. Use as ordinary readings
+\[
+                  [a]R\lor[b]e_{a(U)},\qquad
+                  [a]R\lor[U]p_U .
+\]
+All ordinary inputs belong to $J_{r-1}$, so the instance is in
+$J_r$. The points omitting $E$ retain $o_a$ and an arbitrary
+point of the centre. On this order all $H_i$ fail precisely
+when the centre is at its root. Thus $\Lambda$ holds and $Z$
+fails just at $o_T$. By (12) the two readings are exactly
+$u,w$ on the copy of the centre. Hence $L_E$ fails at $o_T$
+and (10) fails precisely there. This proves the induction.
+
+The level-one assertion and the good faces give
+$\bad(x)=\HH$ for the theory $x$ of $o_S$. Apply (3) and
+(7) on every restriction to obtain both equalities in (11).
+\end{proof}
+
+\begin{proof}[Rank pairs and (4)]
+The inequality $c\le j$ follows from Proposition~\ref{add}.
+For $1\le m\le n$ put $k=n-m+1$. Use the family generated
+by all $(k+1)$-subsets of a $2k$-element set and $m-1$
+additional two-element sets on pairwise disjoint new vertices.
+The first part is intersecting, and exactly $k$ vertices
+are needed to meet all its members. Thus $\nu=m$ and
+$\tau=n$. Take $x$ as in Proposition~\ref{hyper}. It omits
+some $B\in M_m$ and some $C\in J_n$. The formula $A=B\lor C$
+belongs to both stages and fails at $x$. This proves
+$c(A)=m$, $j(A)=n$. For a formula outside $\ML$ both
+numbers are zero by (2).
+
+If $t\ge s$, Proposition~\ref{add} gives $M_t\subseteq J_s$.
+If $t<s$ use the pair $(t,t)$. For $t\ge2$ use $(1,s)$
+to see that $J_s$ is not contained in $M_t$.
+This proves (4).
+\end{proof}
+
+For instance all the hyperedges of size $k+1$ on $2k$
+vertices already give capacity one at a point missing $J_k$.
+Thus no stage of the second sequence, however late, is
+contained in $M_2$.
+
+\section{The ranks of products}
+
+We use conjunctions of clopen observations and their omissions
+as finite lists. A good point admits a matching pointed
+simplex for every list, since otherwise the implication from
+the conjunction of its listed truths to the disjunction of
+its listed omissions would be a missing Medvedev theorem.
+
+\begin{lemma}\label{preserve}
+If a point contains $J_t$, $t\ge1$, the following operations
+still give points containing $J_t$.
+\begin{enumerate}
+\item Prefix its cone by a new least point with compatible
+atomic values. One may add atomic constants on the old cone,
+in particular a letter false precisely at the new point.
+\item Form its deletion product with a good point, using the
+pure raw valuations on the two parts and making every raw
+letter false at mixed pairs.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+At $t=1$ use finite simplex matching. For the prefix, match
+all the designated subformulas at the old root and use the
+same local atomic values at its predecessor. A simplex covers
+a prefixed simplex by duplicating a vertex and sending only
+the whole enlarged team to the new least point.
+For products only finitely many observations on each factor
+are needed. In fact at fixed finite implication depth, the
+types on a product are determined by the types of its factors.
+Matching each retained successor type one depth lower gives
+the implication step. These types are finite in number, as
+each depth uses lattice combinations of finitely many
+previous representatives and their implications.
+Products of simplices are simplices on disjoint unions.
+
+For $t>1$, a point containing $J_t$ has the following property.
+For any finite list of values of $J_{t-1}$-formulas and
+regular parameters, its theory regarding these values as
+new letters is good. To see this, substitute these values
+into an arbitrary Medvedev theorem on the new letters.
+Double negating the parameter places first is allowed by
+substitution in $\ML$, so the result belongs to $J_t$.
+Conversely the property suffices to test $J_t$ by using the
+regular values as letters in a matching simplex. For this
+converse, include each regularity equation in the matched
+observations, so that each parameter there agrees with its
+double negation.
+
+For a prefix, the values of the ordinary inputs restricted
+to the old cone are still given by $J_{t-1}$-formulas,
+replacing any new constant letters accordingly. The same
+holds for regularity of the parameters. Match the resulting
+valued old root in the new letters by a simplex and prefix it
+as for $t=1$. Match also the regularity equations after
+prefixing by including their subformulas. This transfers
+each generator at the new root.
+
+For a product, suppose the claim holds at $t-1$. It suffices
+to take the good second factor to be a fixed valued finite
+simplex $V$. Indeed a finite test on the raw product can
+first be matched by replacing just the good factor by
+a simplex, by the finite-depth argument at $t=1$.
+
+Let $F\in J_{t-1}$ be any ordinary input and $v$ any point
+of $V$. Its value on pairs $(u,v)$ is uniformly given by a
+formula $F_v$ at $u$ on the first factor. This follows by
+induction on formulas. For an implication, check the pure
+first implication at $u$ and the pure second one at $v$.
+For each $v'\ge v$ conjoin the implication between the
+two previously computed sections at $v'$. Atomic sections
+are zero. This works for every first factor. In particular,
+on taking any first point containing $J_{t-1}$, induction
+on $t$ gives truth of $F$ at the product root with the
+second factor restricted to $\up v$. Therefore $F_v$ itself
+belongs to $J_{t-1}$ by the free-model criterion. For
+a regular parameter its section is either false or a
+regular parameter on the first factor, by the union of
+terminal sets.
+
+For a proposed failure of a generator at level $t$, collect
+on the first factor the pure values of its inputs and all
+their sections, including parameters. The property above
+gives finite simplex matches on this expanded list, to
+any needed finite depth. Include the implications recording
+the inequalities for persistence between sections and to
+the pure first values. A section requiring a false pure
+second value is itself false, and this too can be recorded.
+Consequently the matched values give a persistent valuation
+of the input letters on the product of the new simplex with
+$V$, using the appropriate section at each second entry.
+For every subformula its values on the pure first part and
+on all pairs are computed by the same finite section
+calculation just given, now starting with the recorded
+atomic sections. Include these computed formulas in the
+finite match, also for the regularity equations. The
+generator would thus fail with regular parameters on a
+simplex, an impossibility. This proves the induction.
+\end{proof}
+
+\begin{proposition}\label{subadd}
+Let $z$ be the root theory of the product of the cones of $x,y$
+with the same raw alphabet, pure valuations unchanged and all
+mixed raw letters false. Then
+\[
+                 j(z)\le j(x)+j(y),\qquad
+                 c(z)\le c(x)+c(y).
+\]
+If the two terminal sets are disjoint, $c$ is additive and
+\[
+          j(z)\ \ge\
+          \max\{j(x)+c(y),\ c(x)+j(y)\}.                        \tag{13}
+\]
+In particular $j$ is additive on such a product if $j=c$
+on at least one factor.
+\end{proposition}
+\begin{proof}
+For $c$, assign each disjoint bad restriction to a factor
+bad there, using the good product assertion. For disjoint
+terminal sets restrictions on the separate supports recover
+the factors. Thus the two packings combine, giving equality.
+For (13) take a missed formula in $J_{j(x)}$ at $x$, and one
+missing Medvedev theorem on each of $c(y)$ disjoint regions
+of $y$. Restrict these regions to the respective terminal
+sets. Bracket the first formula on the entire first support
+and add the remaining bracketed disjuncts one at a time
+by (9). Rebracketing the preceding disjunction on the union
+of its regions does not change it. The resulting formula
+fails at $z$. Interchange the factors for the other bound.
+
+For the upper bound for $j$, argue by induction on $r+s$ for
+all points with $j(x)\le r$, $j(y)\le s$. A zero index is
+Lemma~\ref{preserve}, so suppose $r,s\ge1$. Consider a
+generator of $J_{r+s+1}$. An ordinary input $F\in J_{r+s}$
+has on mixed pairs a finite union of clopen rectangles on
+the two full free spaces. Its sections with one entry fixed
+are formula upsets, by the clopen argument in
+\cite[Section 2]{binary}. For $v\ge y$ each section $F(-,v)$
+is given by a member of $J_r$. Indeed the induction hypothesis
+with $(r-1,s)$ makes it true at every point containing $J_r$.
+Likewise for $u\ge x$ the section $F(u,-)$ belongs to $J_s$.
+
+Here one must use both conclusions in the same rectangles.
+For each true pair $(u,v)$ in the product of the two cones
+form
+\[
+ \begin{aligned}
+   P_{u}&=\bigcap\{F(-,v'): v'\ge y,\ (u,v')\Vdash F\},\\
+   Q_{u}&=F(u,-).
+ \end{aligned}
+\]
+There are only finitely many distinct sections in each direction
+by the rectangle calculation. The intersection is a finite
+meet up to repetition, hence in $J_r$, while $Q_u\in J_s$.
+The rectangle $P_u\times Q_u$ contains $(u,v)$ and implies
+$F$ on the two cones. These rectangles give the desired
+finite union. For a regular parameter use the single rectangle
+of its two pure regular tests.
+
+Record all these sides together with the pure inputs and
+parameters in the respective factors. By the property in
+Lemma~\ref{preserve} both enlarged valuations are good.
+The ordinary input $F$ holds on each entire pure part,
+since $r+s\ge r+1,s+1$. Thus its rectangle prescription
+remains persistent on replacing the two enlarged factors by
+simplex matches taking the pure inputs true. For regular
+parameters retain their regularity equations and use the
+conjunction of the pure values on mixed pairs. The truth
+of the proposed generator on this product is determined by
+finite-depth observations in the two enlarged valuations.
+Indeed the atomic values are given by positive lattice
+expressions in the two records, and each implication step
+matches accessible types one depth lower in each retained
+factor. A failure therefore transfers to a product of
+simplices with regular parameters, contradicting the outer
+Medvedev theorem. This proves $j(z)\le r+s$.
+\end{proof}
+
+\section{Transferring both bounds to rules}
+
+We recall the parts of the construction in \cite{cost} needed
+here. The displayed formulas in that note define $D\in\ML$,
+$Z_*$ and $Q_A$. Put $I=\neg q$ and $C=\neg\neg q$.
+The following two facts use the same rule throughout.
+
+\begin{enumerate}
+\item If $\rho Q_A$ is a theorem of an extension $K$ of $H$
+and a prime $K$-theory $x$ omits $\rho Z_*$, then both
+restrictions to $\rho I,\rho C$ are present. The first omits
+an instance $\delta A$ and the second omits $\rho D$.
+Indeed Section 3 of \cite{cost} takes a maximal omission
+of $\rho D$ in the second cone and reads $A$ on the slice
+with this entry fixed. The finite-rank free space can be
+taken on the alphabet of the images of $\rho$, since the
+slice values extend to formulas on it.
+\item The substitution $\sigma_A$ given by (12)--(13) in
+\cite{cost} proves the premise in $H$. Starting with
+\emph{any} $x\nf A$, it omits $\sigma_A Z_*$ on a product
+of three raw models. The first is the cone of $x$ with a
+new least point and one extra letter for the old cone.
+The second is a similarly prefixed witness to (1) of
+\cite{cost} with two terminal assignments. The third
+is a finite valued simplex. Tag bits distinguish the groups
+and are constant on each of the first two. All mixed raw
+letters are false. Unused pure inputs are constants.
+\end{enumerate}
+
+\begin{proof}[Proof of (5) and (6)]
+For the first rank, disjointness in item 1 gives
+$c(x)\ge c(A)+1$. For item 2, the prefix does not
+increase capacity. On a proper subset of the terminal set
+the restriction is unchanged and on the entire set
+goodness is preserved by Lemma~\ref{preserve}. A product
+has capacity at most the sum of the capacities, since a bad
+restriction must have a bad factor on that region by
+the same lemma. This gives a witness of capacity at most
+$c(A)+1$ by starting with a minimizing $x$. These are the
+two estimates from \cite[Theorem 1]{cost}.
+
+For the second rank, let $A\in J_n$. Item 1 and (9)
+imply that a prime theory witnessing failure for the
+conclusion cannot contain $J_{n+1}$, since it omits
+\[
+                    [\rho I]\delta A\lor[\rho C]\rho D .
+\]
+Here the brackets use the regions defined by the indicated
+guards. This proves admissibility in $J_t$ for $t\le n+1$,
+and gives $j(\sigma_A Z_*)\ge j(A)+1$.
+If $A\in H$ this works for every $n$ and the conclusion
+belongs to $H$.
+
+Suppose now $j(A)=n<\infty$ and choose $x$ with $j(x)=n$
+omitting $A$. Form the product in item 2, and let $i$ be
+one of the two terminal assignments of its second group.
+Restrict away from $i$. The entire first and third groups
+remain by the choice of the tags. The remaining part of
+the second group is good since it has one terminal assignment.
+The restriction is the product of those three available
+parts, with the same mixed zero valuation. The first part
+contains $J_{n+1}$ by Lemma~\ref{preserve} for the prefix.
+Apply the product assertion of that lemma twice, grouping
+the factors in sequence. Thus the restriction away from
+$i$ contains $J_{n+1}$. By Lemma~\ref{drop} the entire
+product contains $J_{n+2}$. It still omits $\sigma_A Z_*$,
+so $j(\sigma_A Z_*)\le n+1$ as required.
+
+The two upper bounds use the same substitution, and it
+proves the premise already in $H$. This gives the reverse
+implications in (5). Finally $Q_A\to Z_*$ for $A\notin H$
+is a binary Medvedev theorem missing from $H$ by (6).
+Both sequences agree with $H$ on two letters for all
+$t\ge2$ \cite{packing,graph}. This proves the remaining
+claim of Theorem~\ref{main}.
+\end{proof}
+
+\paragraph{An example.}
+Take as $\HH$ all subsets of size at least three on four
+vertices. Any two members intersect, and two vertices are
+necessary and sufficient to meet them all. The construction
+gives a binary rule admissible at $M_2$ and inadmissible at
+$M_3$, yet admissible at $J_3$ and inadmissible at $J_4$.
+Replacing four by $2k$ vertices and three by $k+1$ gives
+a last admissible index of $2$ in the first sequence and
+$k+1$ in the second.
+
+\paragraph{Scope.}
+The two ranks of a missing formula can be arbitrarily far
+apart, even when the first is one. For a fixed missing
+formula both are finite. The counterexample by substitution
+in (6) therefore works in $H$ for each such finite rule.
+The argument presupposes a proper candidate and does not
+settle its existence.
+
+\begin{thebibliography}{9}
+\raggedright\small
+\setlength{\itemsep}{1pt}
+\bibitem{binary}\emph{Detecting proper extensions by admissible
+rules with a fixed two-letter conclusion},
+\texttt{ml-binary-extension.tex}.
+\bibitem{cost}\emph{A rule between two binary Medvedev theorems
+and the cost of a counterexample by substitution},
+\texttt{ml-binary-cost.tex}.
+\bibitem{descent}\emph{Decreasing intermediate logics with the
+same extensions having the disjunction property},
+\texttt{ml-descent.tex}.
+\bibitem{packing}\emph{Structural incompleteness at every finite
+stage of a descending sequence of logics},
+\texttt{ml-packing-stages.tex}.
+\bibitem{common}\emph{A common terminal colour and finite simplex
+realization}, \texttt{ml-common-colour.tex}.
+\bibitem{assign}\emph{Two edges and two disjoint edges in the
+Medvedev uniqueness problem}, \texttt{ml-assignment.tex}.
+\bibitem{graph}\emph{Terminal assignments and vertex covers
+in the Medvedev uniqueness problem}, \texttt{ml-graph-rank.tex}.
+\end{thebibliography}
+\end{document}

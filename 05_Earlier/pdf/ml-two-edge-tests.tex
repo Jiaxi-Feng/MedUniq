@@ -1,0 +1,408 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\sig}{\sigma}
+\newcommand{\nr}{\neg_R}
+\newcommand{\Forb}{\mathcal D}
+\newcommand{\Gd}{g}
+\title{Two successive edge tests and a sharp assignment bound\\for the three upper types}
+\author{Research note}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Assume that a structurally complete intermediate logic with the
+disjunction property is strictly contained in Medvedev logic.
+For the reduction allowing only upper types 1, 2 and 4 we characterize
+the finite sets of terminal input assignments supporting a substitution
+that proves the premise and does not prove the conclusion. Exactly
+the sets of size at least six containing a pair with a common true
+input work. The first edge test separates two pure omissions. The
+second tests the edges between their terminals. A whole row is forced
+positive, a row is forced to have both signs, and each column has a
+forced negative entry. These restrictions concern arbitrary choices
+of compatible inputs at the edges. They do not establish that a
+strictly weaker logic exists.
+\end{abstract}
+
+\section{The rule}
+
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. Write $\ML$ for validity on all finite
+simplices $M_T$, the orders of nonempty subsets of $T$ under
+reverse inclusion. Suppose
+\begin{equation}\label{sep}
+ B=(\neg\neg u\land(v\to u)\land(\neg\neg v\to v))
+                       \to L(u,v)\quad\in\ML\setminus H .
+\end{equation}
+By \cite[Theorem 1]{side} and regularization, such a $B$ exists
+if $H\ne\ML$. We fix $B$ throughout. Use the test of
+\cite[Theorem 4]{types}:
+\[
+\begin{gathered}
+ C=\neg\neg q,\quad I=\neg q,\quad e=C\lor I,\quad
+ d=I\to p,\quad R=e\lor d,\quad \nr A=A\to R,\\
+ n=p\to e,\quad l=n\to e,\quad j=l\to(e\lor p),\quad
+ W=(d\land j)\to(e\lor p\lor n),\\
+ A_1=\nr n\land W,\quad A_2=\nr n\land\nr W,\qquad
+ \Phi=((A_1\to R)\lor(A_2\to R))\to(R\lor n\lor\nr n),\\
+ N=n\to R,\quad G=l\to R,\quad F=N\lor G,\quad E=G\lor l,\\
+ U=(G\land\nr W)\to R,\qquad V=G\to R,\\
+ D=\neg\neg p\land(C\to p)\land((d\land l)\to(e\lor p)),\qquad
+ A=D\land\Phi\land(B^*\to F).
+\end{gathered}
+\]
+Here $B^*$ replaces $\bot,u,v$ by $E,E\lor U,E\lor V$ and
+retains the binary connectives. This evaluates $B$ on the
+order omitting $E$, and holds elsewhere. The formula $D$
+already excludes upper type 5. Thus $A\to F\in\ML\setminus H$.
+
+Take a finite alphabet of raw letters. An assignment is the
+set of true raw letters at a terminal. For a nonempty set $S$
+of assignments let $g_S$ be the double negation of its Boolean
+description. We take $g_\eps=\bot$. Call two distinct assignments
+adjacent if they share a true raw letter.
+
+\begin{theorem}\label{main}
+There exists a substitution $\sigma$ of $p,q$ in the raw
+letters with
+\begin{equation}\label{test}
+             g_S\to\sigma A\in H,\qquad
+             g_S\to\sigma F\notin H
+\end{equation}
+if and only if $|S|\ge6$ and $S$ contains an adjacent pair.
+In particular three raw letters are necessary and sufficient
+when the guard is omitted.
+\end{theorem}
+
+A six-assignment result for a different rule is proved in
+\cite{six}. The present rule has one constant pure side and
+no upper omission with all edges positive. The two matrices
+in its proof are on different sets of pairs.
+
+\section{The first edge test}
+
+Use the free prime-filter model $X$ of $H$ with its canonical
+valuation. We recall the facts of \cite[Section 2]{types}.
+The least point $x_S$ forcing $g_S$ has precisely $S$ as its
+set of terminal assignments on the raw alphabet. Least
+restriction to Boolean colours gives a bounded map to the
+product, with independent advances and deletion, of the
+pure cones. This holds for finite partitions by iteration.
+We write $\star$ for this product, always retaining at least
+one factor. Products of principal cones with clopen valuations
+on the separate parts validate $H$, and formulas have clopen
+slices. One may adjoin a finite simplex factor as well.
+All the products below have terminal assignments in $S$.
+At any point of colour $I$ the proposition $p$ means the
+value of $\sigma p$ and similarly for the other displayed
+formulas. The guards $C,I$ partition the terminals.
+
+Consider a witness to \eqref{test}. Its root $x_S$ fails both
+$N,G$. Call a mixed point active if it omits $R$.
+Choose an active point forcing $n$, and above it an $I$-point
+$x$ maximal omitting $p$. Likewise choose an active point
+forcing $l$ and above it an $I$-point $z$ maximal omitting $p$.
+Use
+\[
+      Y=\up x,\qquad Z=\up z,\qquad
+      D_Y=\text{terminal assignments of }Y,\qquad
+      D_Z=\text{terminal assignments of }Z.
+\]
+Both roots are nonterminal by density. At a two-vertex edge
+the compatible raw masks are all subsets of the intersection
+of the endpoint assignments. An edge has sign $+$ when
+$\sigma p$ is true on it and $-$ otherwise.
+
+\begin{lemma}\label{first}
+Every edge from $D_Y$ to any $C$-assignment of $S$ has sign $-$
+for all compatible masks. There is a $C$-assignment $c\in S$
+to which each member of $D_Z$ admits a positive edge. In
+particular $D_Y,D_Z,\{c\}$ are pairwise disjoint. Moreover
+\[
+                       g_{D_Y}\to\sigma p\in\ML\setminus H .
+\]
+\end{lemma}
+\begin{proof}
+Above the chosen active point forcing $n$, keep a $C$-terminal.
+Each terminal of $Y$ can be combined with this terminal as the
+two least restrictions of a successor. Maximizing the mixed
+extension supplies one negative mask. The same argument at
+the point forcing $l$ gives the assertion about $c$.
+
+For universality take $Y$ with two external $C$-singletons, one
+giving the original negative masks and the other arbitrary.
+On each mixed slice involving just one singleton a mask chosen
+per terminal assignment extends to a clopen valuation: use the
+mask where all available internal terminals have that assignment,
+intersected with the raw truths of the internal coordinate,
+and the empty mask elsewhere. Use empty new masks retaining
+both singletons. In this product only three active positions
+are possible above the full root, since one must retain $x$.
+If the two singletons disagree on $n$ with $x$, then the root
+omits $R,n,\nr n$. It needs two incompatible active witnesses
+to $A_1,A_2$ by $\Phi$. Only the singleton position omitting
+$n$ could supply either, a contradiction. This proves universality.
+
+On $Y\star Z\star\{c\}$ choose the indicated positive masks
+from $Z$ to $c$ and use the negative edges from $Y$. For
+the moment set all other new masks empty. Every mixed point
+retaining $Y$ sees a negative edge. Without $Y$, every mixed
+point has only positive edges and is active precisely when $z$
+is retained. Thus $G$ fails exactly where $z,c$ are retained and
+$E$ fails exactly where also a coordinate of $Y$ is retained.
+At the full root $N$ fails by $(x,c)$, so $B^*$ fails there.
+Consequently $B$ fails on $Y$ with the two slice valuations.
+
+The same argument works if $Y$ is replaced by a finite raw
+simplex with all assignments in $D_Y$ and $p$ false at its root.
+It uses only the negative edges and that pure omission. It
+would refute $B$ on the simplex, contrary to \eqref{sep}.
+Thus the guarded formula belongs to $\ML$, whereas $x$ refutes
+it in $H$.
+\end{proof}
+
+It follows that $D_Y$ has an adjacent pair. Indeed otherwise
+all raw letters are false across distinct assignments. The
+projection to the product of the pure assignment cones preserves
+raw valuations with false mixed letters. Each pure cone realizes
+any finite list of observations on a finite simplex by filtration
+with a greatest class, since all its terminals agree. This
+suffices on the product by the finite implication-depth argument
+of \cite[Lemma 1]{assignment}. Applying it to the guarded
+formula of Lemma~\ref{first} gives a contradiction.
+
+\section{The second edge test}
+
+Retain the product $Y\star Z\star\{c\}$, now making arbitrary
+independent choices of raw masks on the pairs of terminal
+assignments in $D_Y\times D_Z$. These are edges within colour
+$I$. Let $M$ be their matrix of signs for $\sigma p$. Extend
+the masks on the two-factor slice by the same uniformity test
+as above in both coordinates. On the three-factor slice use
+empty raw values. This gives a persistent clopen valuation.
+The copy of $Y$ omitting $E$ and the failure of $B$ there
+are unchanged as conclusions of Lemma~\ref{first}, though its
+two readings may change.
+
+\begin{theorem}\label{matrix}
+For every such choice the matrix $M$ has an all-positive row,
+a row containing both signs, and a negative entry in each column.
+There is a row forced to be all positive, a row with a forced
+positive and a forced negative entry, and in each column a
+forced negative entry.
+\end{theorem}
+\begin{proof}
+For $y\in Y,\ w\in Z$, consider $(y,w,c)$. Here both first
+edge signs occur. The point is upper precisely when $p$ holds
+at the pure pair $(y,w)$. This follows by the pure restriction
+to $I$. On this product $D$ excludes upper type 3, so every
+upper mixed point with both signs has type 4. Thus $W$ at
+$(y,w,c)$ means that \emph{all} entries of $M$ between the
+two sets of terminals above $y,w$ are negative. Indeed a true
+pure pair persists to terminal pairs, and any positive terminal
+pair gives an upper successor of type 4.
+
+Fix a terminal $w$ of $Z$. At $(x,w,c)$ the formula $\Phi$
+requires an active witness to $A_1$: the point is active,
+$n$ fails and $(x,c)$ witnesses failure of $\nr n$.
+The witness must retain $w$, since $\nr n$ holds there.
+It also retains $c$ and some $Y$-coordinate, since $w$ alone
+with $c$ is upper. Its truth of $W$ gives a negative entry in
+the column of $w$.
+
+By the failure of $B$ there exists $y_0\in Y$ on whose cone
+$U$ is dense, $V$ is regular, $V\le U$, and $L(U,V)$ fails
+at $y_0$, reading both letters at $(y,z,c)$. Some terminal
+above $y_0$ forces $V$. Otherwise $V$ is constantly false
+there, and the dense letter $U$ has just its two possible
+states, giving a simplex failure of $B$. For such a terminal
+$i$, the truth of $G\to R$ implies that all $(i,w,c)$ with
+$w$ terminal are upper, giving an all-positive row.
+
+There also exists $y\ge y_0$ forcing $\neg V$ and omitting $U$
+with negation evaluated on $Y$. Otherwise $U$ holds on both
+pure sides of the regular guard $V$. The two-constant-sides
+calculation \cite[final section]{side} would realize the
+failure of $B$ on a simplex. It applies on this principal
+cone with its clopen slices, since its algebra validates $H$.
+At $(y,z,c)$ take an active witness to failure of $U$.
+It forces $G,\nr W$ and has form $(y',w,c)$ with $w>z$.
+Indeed retaining just $Y$ and $c$ makes every active successor
+force $W$, and a proper $Z$-coordinate alone with $c$ is upper.
+Keeping $z,c$ would contradict $G$.
+All entries between the two terminal sets above $y',w$ are
+positive. A negative pair of terminals would give an active
+successor forcing $W$, contrary to $\nr W$.
+
+Choose a terminal $i\ge y'$ in $Y$. Then $V$ fails at $i$,
+whereas $U$ holds by density. Failure of $V$ supplies an active
+successor with $G$ at $(i,z,c)$. Such a successor must retain
+$i$ and a proper $Z$-coordinate, by density of $p$ at $i$
+and maximality of the omission at $z$. Since $U$ holds, this
+successor cannot force $\nr W$. Take an active extension
+forcing $W$. It must still retain both internal coordinates.
+Hence the row of $i$ has a negative entry and, by the preceding
+paragraph, a positive one.
+
+Finally, if every row could avoid being all positive, choose
+such masks independently, contradicting the first conclusion.
+If every row could be made constant, do the same. A row which
+cannot be made constant must have a forced sign of each kind.
+Avoiding negative entries in any given column gives the last
+claim in the same way.
+\end{proof}
+
+In particular $|D_Z|\ge2$. In a column positive on the mixed
+row a negative entry requires a third row distinct from that
+row and the all-positive one. Thus $|D_Y|\ge3$. Including $c$
+proves the counting necessity of Theorem~\ref{main}.
+
+\section{Realizing six assignments}
+
+Suppose $S$ contains an adjacent pair $\alpha,\beta$ with
+common true letter $r$. Use these two singleton classes and
+partition the remainder into four nonempty classes
+$\delta,1,2,c$. We work on the cone of $x_S$. Write $g_T$
+for the regular guard for a union of the named classes. Use
+the product projection with the first factor the cone of
+$g_{\alpha\beta\delta}$ and the remaining three factors
+collapsed individually to singletons $1,2,c$. Denote the
+first factor by $Y$. It is important that its three classes
+are kept together. A point on the product has an optional
+$y\in Y$, an optional nonempty set of indices from $\{1,2\}$
+and an optional $c$.
+
+On $Y$ put
+\[
+ \begin{aligned}
+ t_1&=g_{\alpha\beta}\land(g_\alpha\lor r),&
+ t_2&=g_\alpha\land r,&
+ K&=g_{\alpha\beta}\land(g_\alpha\to r),\\
+ P&=g_{\alpha\beta}\lor(g_\alpha\to r)\lor(g_\beta\to r)
+                  \lor\big(K\to B(t_1,t_2)\big).
+ \end{aligned}
+\]
+Both $t_i$ imply $P$ and $t_2\le t_1$. The least point of $Y$
+omits $P$. The first disjunct fails by $\delta$. For each of
+the next two use a raw edge with identical indicated assignment
+at both endpoints and $r$ false on the edge. Its theory extends
+the corresponding least restriction and witnesses failure.
+For the last disjunct take a formula valuation on the free model
+with $u$ dense and $v$ regular, $v\le u$, refuting $L$ at the root.
+This exists by \eqref{sep} and structural completeness. Interpret
+the raw letter $r$ by $u$. Give the other raw letters Boolean
+patterns $\alpha$ on $v$-terminals and $\beta$ on the rest,
+using $v,\neg v$ or constants. Since the patterns are distinct
+and $v$ is regular, $g_\alpha$ now reads $v$. Hence $K$ holds
+and $t_1,t_2$ read $u,v$. This refutes
+$g_{\alpha\beta\delta}\to(K\to B(t_1,t_2))$ in $H$, as needed.
+
+Set $q$ true just at $c$. Set $p$ true at $c$ and, on mixed
+points, precisely on the two edges from $1,2$ to $c$.
+On the pure $I$-part use the table
+\[
+\begin{array}{c|ccc}
+  &\text{no index}&\text{one index }i&\text{both indices}\\
+ \midrule
+  y\text{ present}&P(y)&t_i(y)&0\\
+  y\text{ absent}&\text{--}&1&0 .
+\end{array}
+\]
+These are formula values in the raw letters. Explicitly, take
+$\sigma q=g_c$. With $b=g_{\alpha\beta\delta}$ take
+\[
+ \sigma p= g_{1c}\lor g_{2c}\lor (b\land P)
+     \lor\bigvee_{i=1,2}\big(g_{\alpha\beta\delta i}
+                                    \land(b\to t_i)\big).
+\]
+At points retaining $Y$, $b\to t_i$ tests its least restriction.
+The formulas therefore pull back the table. Persistence uses
+$t_i\le P$, and the displayed mixed truth gives $D$.
+
+A mixed point forces $n$ exactly when no index is retained,
+and $l$ exactly when $Y$ is absent. Thus $G$ fails exactly
+where $1,2,c$ are all retained. Failure of $N$ requires and
+suffices for the presence of $c$ and a $y$ omitting $P$.
+In particular $F$ fails at the root.
+
+For $\Phi$ consider a point omitting $R,n,\nr n$. It retains
+a $y$ omitting $P$, an index $i$, and $c$. Keep index $i$
+and $c$ only among the three external vertices. For $A_1$
+restrict $y$ to $\delta$, possible since $g_{\alpha\beta}$
+fails there. The resulting point is active by $t_i=0$, and
+$\nr n$ holds since $P$ holds on this restriction. Here $P$
+holds because there is no $\alpha$-successor. No upper point
+with both signs is accessible, so $W$ holds.
+
+For $A_2$, if $i=1$ take an extension of $y$ forcing $g_\beta$
+and omitting $r$. If $i=2$ take one forcing $g_\alpha$ and
+omitting $r$. Such extensions exist by failure of $P$. In
+each case $P$ now holds but $t_i$ fails, so the point is
+active and forces $\nr n$. Every active successor retains
+both the indicated class and the index. Advancing internally
+to a terminal forces $r$ and $t_i$, producing an upper point
+with both signs. It is of type 4 by $D$. Thus $\nr W$ holds,
+as required.
+
+The points omitting $E$ are the copy of $Y$ retaining $1,2,c$.
+At any omission of $F$, failure of $P$ gives a successor
+in $Y$ forcing $K$ and refuting $B(t_1,t_2)$. On this successor
+cone $P$ holds and $t_2=g_\alpha$. We verify
+\[
+                        U=t_1,\qquad V=t_2
+\]
+on the corresponding part of the copy. Indeed $V$ tests both
+single-index slices, since dropping both indices leaves no
+active point. Thus it reads $t_1\land t_2=t_2$. On the first
+slice every active successor can be advanced to an upper one
+with both signs, by choosing any internal terminal. Hence
+$\nr W$ holds at every active point there. On the second
+slice an active point must see a $\beta$-terminal since
+$g_\alpha$ fails. At that terminal with $2,c$ retained the
+point is active with $W$ true: no extension retaining both
+signs can force $d$. Thus $\nr W$ fails at every such active
+point. This proves the assertion for $U$.
+
+It follows that $B^*$ fails above every omission of $F$ and
+therefore at every such omission. This proves $B^*\to F$ on
+the entire cone, completing \eqref{test} and the proof of
+Theorem~\ref{main}.
+
+\section{What the bound says}
+
+The counting argument concerns the displayed premise and conclusion
+under a common substitution. In particular the witness just
+constructed uses the failure of $B$ in $H$ in the definition
+and verification of $P$. It does not produce a missing theorem
+without the assumption \eqref{sep}. The test at $D_Y$ is a
+necessary failure on a regular restriction, even though this
+same restriction forces the substituted proposition on every
+finite simplex.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{side} \emph{One constant pure side and the four conditions
+in the Medvedev uniqueness problem}, \texttt{ml-one-side.tex}.
+\bibitem{types} \emph{Which upper types suffice for the uniqueness
+problem for Medvedev logic?}, \texttt{ml-upper-types.tex}.
+\bibitem{assignment} \emph{Two edges and two disjoint edges in
+the Medvedev uniqueness problem}, \texttt{ml-assignment.tex}.
+\bibitem{six} \emph{Six assignments and three forced rows for a
+two-colour implication}, \texttt{ml-six-assignments.tex}.
+\end{thebibliography}
+\end{document}

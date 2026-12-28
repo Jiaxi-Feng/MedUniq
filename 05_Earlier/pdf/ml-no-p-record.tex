@@ -1,0 +1,372 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\sig}{\sigma}
+\newcommand{\nr}{\neg_R}
+\newcommand{\ns}{\neg_{R'}}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ca}{C_\alpha}
+\newcommand{\GA}{\mathcal D}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\VV}{\mathcal V}
+\title{One excluded record and unbounded witnesses\\in the Medvedev uniqueness problem}
+\author{Research note}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove agreement for the two-sign test when record 100
+alone is excluded. In particular record 010 is allowed.
+Every remaining point of record 111 seeing 010 has a fixed
+list of outside successor kinds with one possible exception.
+Two nested families of subsets realize arbitrary finite unary
+models on this region. It follows that the size of simplex
+refutations is unbounded even under the additional exclusion.
+The argument uses the five-vertex test but does not use
+the enumeration for the exchange theorem.
+\end{abstract}
+
+\section{The fragment}
+
+Let $H$ be a structurally complete intermediate logic with
+the disjunction property. We use $H\subseteq\ML$, where
+$\ML$ denotes validity on all $M_V$ of nonempty subsets
+of finite nonempty vertex sets $V$, ordered by reverse
+inclusion. Define
+\[
+\begin{gathered}
+ C=\neg\neg q,\quad I=\neg q,\quad e=C\lor I,\quad
+ d=I\to p,\quad R=e\lor d,\quad n=p\to e,\quad l=n\to e,\\
+ j=l\to(e\lor p),\quad W=(d\land j)\to(e\lor p\lor n),
+ \quad N=n\to R,\quad G=l\to R,\\
+ D=\neg\neg p\land(C\to p)\land((d\land l)\to(e\lor p)),\\
+ T=n\lor l,\quad n'=T\lor W,\quad l'=n'\to T,
+ \quad Q=(N\land l')\to R,\\
+ R'=T\lor N,\quad \ns A=A\to R',\quad
+ W'=N\to(T\lor W\lor l'),\\
+ A'_1=\ns n'\land W',\qquad A'_2=\ns n'\land\ns W',\\
+ \Phi'=\big((A'_1\to R')\lor(A'_2\to R')\big)
+                 \to(R'\lor n'\lor\ns n'),\\
+ \HH=D\land G\land Q\land\Phi',\qquad
+ N'=n'\to R',\quad G'=l'\to R'.
+\end{gathered}
+\]
+We treat formulas $B(p,C)$ with no additional occurrence of
+the raw letter $q$. Negations are implications into bottom.
+The earlier tests under $\HH$ gave agreement assuming both
+$N'$ and $G'$ \cite[Theorem 6]{joint}. Dropping both conditions
+gives a question equivalent to full equality by
+\cite[Theorem 1]{align} and the one-sided reduction in \cite{side}.
+
+\begin{theorem}\label{main}
+For every $B(p,C)$,
+\[
+       (\HH\land G')\to B(p,C)\in H
+       \quad\Longleftrightarrow\quad
+       (\HH\land G')\to B(p,C)\in\ML .
+\]
+There is no uniform finite bound on the number of vertices
+needed to refute the implications in this theorem.
+\end{theorem}
+
+\section{One optional successor kind}
+
+We work on simplices and principal cones in the free
+prime-filter model of $H$ satisfying $\HH\land G'$.
+The free model is that of the countably generated free
+$H$-algebra with formula valuations. The record computations
+and the five-vertex result used below are from \cite{joint}.
+Recall the following terminology. A mixed point sees both
+terminal colours $I,C$. On a simplex an $I$-vertex is a row
+and a $C$-vertex is a column. The signs on the edges between
+the two are given by $p$. The expressions $n,l$ on mixed
+points mean all negative and all positive, respectively.
+An upper mixed point forces $d$ and an active point omits it.
+Then $W$ excludes access to an upper point of both signs,
+and $N$ excludes an all-negative active successor.
+The points in $\ZZ$, the region omitting $R'$, see both
+signs and an all-negative active successor.
+
+The four records within $\ZZ$ are
+\[
+\begin{array}{c|cccc}
+ \text{record}&L&P&\alpha&\beta\\ \midrule
+ \text{bits}&010&100&110&111\\
+ \text{test}&W&l'&W'\text{ with }W,l'\text{ absent}&
+                 W'\text{ absent}
+\end{array}
+\]
+The bits record access to an upper point of both signs, an
+active point with $N,W$, and an active point with $N$ but
+without $W$. Each of the nine labels off $\ZZ$ has fixed
+letter values and a fixed list of accessible labels, as in
+\cite[Section 6]{bd}. The bits determine which of them are
+accessible in addition to the six common labels. Both
+letters $p,C$ are false in $\ZZ$. The assumption $G'$ excludes
+$P$. The formula $N'$ excludes access to $L$.
+
+Set
+\[
+ z=R'\lor W',\qquad
+ \ca=W'\to(R'\lor W\lor l'),\qquad q_0=\ca\to z .
+\]
+Thus $z$ excludes $\beta$ and $\ca$ excludes access to
+$\alpha$. Write $\GA$ for the order of $\beta$ points seeing
+$L$. Its complement has formula $E=z\lor N'$. Divide the
+other $\beta$ points according to the table below.
+The middle column refers to access and the last one lists
+all successor kinds within $\ZZ$, including the current kind.
+\[
+\begin{array}{c|l|l}
+ L&&L\\
+ \alpha&&\alpha\\
+ \beta_0&\text{no }\alpha&\beta_0\\
+ \beta_1&\alpha,\ \text{no }\beta_0&\beta_1,\alpha\\
+ \beta_2&\alpha,\ \beta_0&\beta_2,\beta_1,\beta_0,\alpha
+\end{array}
+\tag{1}
+\]
+Indeed $L$ persists within $\ZZ$ and $\alpha$ cannot see $L$.
+Otherwise $\Phi'$ would force a successor with $A'_2$, hence
+a $\beta$, contrary to $W'$. The last three rows follow as
+in the proof of \cite[Theorem 6]{joint} on the $N'$ part.
+The step for $\beta_2$ uses the five-vertex test, which
+ensures access to $\beta_1$.
+
+\begin{lemma}\label{one}
+Every point of $\GA$ sees $L,\alpha,\beta_0,\beta_1$, all
+nine labels outside $\ZZ$, and at least itself in $\GA$.
+The remaining outside kind $\beta_2$ is accessible precisely
+when the following formula fails:
+\[
+                          t=N'\to(\ca\lor q_0).
+\tag{2}
+\]
+\end{lemma}
+\begin{proof}
+At a point of $\GA$, $\Phi'$ requires an $A'_1$ and an
+$A'_2$ inside $\ZZ$. The former is an $\alpha$ since $P$
+is absent and $N'$ excludes $L$. The latter is a $\beta_0$
+since it sees no $W'$ inside $\ZZ$.
+
+By the consequence of \cite[Theorem 1]{joint}, every $\beta$
+seeing $\alpha$ sees a $\beta$ seeing $\alpha$ with no
+access to any $\beta$ lacking $\alpha$. Such a point cannot
+see $L$, by the preceding paragraph. It is therefore
+$\beta_1$. The bit list of $\beta$ gives all nine labels.
+Finally $q_0$ excludes $\beta_0$ since no point of $\GA$
+lacks access to $\alpha$. Thus a point with $N'$ and with
+both $\ca,q_0$ absent is exactly $\beta_2$ by (1).
+\end{proof}
+
+It follows that every $B(p,C)$ has a unary translation on
+$\GA$ in the letter $t$. For a precise induction compute the
+truth of $B$ at each outside label by its fixed successor
+list. At a point of $\GA$ read the two original letters
+and bottom as false and keep conjunction and disjunction.
+At an implication first take the implication of the two
+translations on $\GA$. If any mandatory outside label
+violates the implication, use constant false instead.
+If only $\beta_2$ among the outside labels violates it,
+conjoin $t$. This computes the original truth by the
+implication clause and Lemma~\ref{one}.
+
+\section{Realizing an arbitrary unary model}
+
+\begin{lemma}\label{realize}
+Let $U$ be a finite poset with root $r$ and let $s$ be any
+upset of $U$. There is a simplex on $|U|+6$ vertices forcing
+$\HH\land G'$ at its root. Its root lies in $\GA$ and
+there is a bounded surjection $\GA\to U$ taking the truth
+of (2) to the inverse image of $s$.
+\end{lemma}
+\begin{proof}
+Take a set $V$ consisting of the elements of $U$ other than
+$r$ and three new elements $i,j_0,k$. Use the families
+\[
+\begin{split}
+ \UU&=\{V\setminus J:J\text{ a chain in } U\setminus\{r\}\},\\
+ M&=\{i,j_0\}\cup(s\setminus\{r\}),\\
+ \VV&=\UU\cup\{S\subseteq V:M\subseteq S\}.
+\end{split}
+\tag{3}
+\]
+The empty chain is allowed. Both families are increasing
+under inclusion. Each member of $\UU$ contains the three
+new elements and each member of $\VV$ has size at least
+two. Also $M\notin\UU$ since $k$ is absent. For $S\in\UU$
+let $w(S)$ be the greatest point of the omitted chain,
+using $r$ for the empty chain. Then
+\[
+ \text{some subset of } S\text{ belongs to }\VV\setminus\UU
+             \quad\Longleftrightarrow\quad
+              M\subseteq S
+             \quad\Longleftrightarrow\quad
+              w(S)\notin s
+\tag{4}
+\]
+provided $r\notin s$. Indeed the omitted chain avoids $s$
+exactly when its last point does. For $r\in s$ use
+$\VV=\UU$ instead, so the first and last statements in
+(4) are both always false.
+
+Use the elements of $V$ as negative rows and add two more
+negative rows $a,g$, one positive row $b$ and one column $c$.
+Make $q$ true at $c$ alone. Give $p$ at $c$ and, on mixed
+teams, only at $bc$. On pure rows define the omissions
+of $p$ to be the supersets of the following teams:
+\[
+ ab,\quad bv\ (v\in V),\quad ag,\quad
+          aS\ (S\in\UU),\quad gS\ (S\in\VV).
+\tag{5}
+\]
+Here juxtaposition denotes union. In particular $gv$ is a
+pure truth for every $v\in V$, whereas $ag$ is an omission.
+The valuation is persistent, and $p$ holds at all vertices.
+
+We verify the records. The conditions $D,G$ are immediate.
+Any active point with $N$ must have $b,c$ and either $a$
+or a member of $V$, since otherwise its pure row part would
+force $p$. Keeping just this latter row with $b,c$ yields
+a two-sign point with $W$, proving $Q$.
+A point of $\ZZ$ must retain $b,c$ and a negative set
+omitting $p$. Without $g$ this is precisely $abcS$ with
+$S\in\UU$. Each such team has $W$ by the omitted pairs
+with $b$ and is therefore $L$. When $g$ is present its
+pair with $b$ gives type 4. Any negative omission still
+requires $a$ or a member of $V$, so the team also sees
+$b_1$ and cannot be $P$. This proves $G'$.
+
+With $g$ but without $a$, membership in $\ZZ$ requires
+$gbcS$ with $S\in\VV$. Each such team sees a $b_3$ at
+$gbcv$ for $v\in S$, since $gv$ forces $p$. There is no
+$\alpha$ in this part. The record is $\beta_0$.
+With both $a,g$ the team $agbc$ has record $\alpha$:
+it contains the negative omission $ag$, sees upper type 4,
+and has no $b_3$. Adding a nonempty $S\subseteq V$ gives
+$b_3$ again. Thus the complete table inside $\ZZ$ is
+\[
+\begin{array}{c|l|c}
+ \text{team}&\text{condition}&\text{kind}\\ \midrule
+ abcS&S\in\UU&L\\
+ gbcS&S\in\VV&\beta_0\\
+ agbc&&\alpha\\
+ agbcS&S\ne\eps,\ S\notin\VV&\beta_1\\
+ agbcS&S\in\VV\setminus\UU&\beta_2\\
+ agbcS&S\in\UU&\GA
+\end{array}
+\]
+The demands of $\Phi'$ arise only on the last line. The
+team $agbc$ supplies $A'_1$, and $gbcS$ supplies $A'_2$
+since $\UU\subseteq\VV$. Thus $\HH$ holds everywhere.
+
+On the last line (4) now identifies $t$ with $w(S)\in s$.
+The map $agbcS\mapsto w(S)$ is bounded onto $U$. Passing
+to a subteam on that line extends the omitted chain, and
+any strictly larger value can be attained by adjoining
+that value to the chain. The full team maps to $r$,
+completing the proof.
+\end{proof}
+
+\begin{proof}[Proof of agreement in Theorem~\ref{main}]
+Take a witnessing free cone for failure in $H$. If its root
+forces $N'$, apply \cite[Theorem 6]{joint}. If it forces
+$W'$, apply \cite[Theorem 1]{comp}, retaining the additional
+hypotheses in both cases. Otherwise the root sees $L$ and
+omits $W'$, hence lies in $\GA$.
+Filter $\GA$ by the unary translation of $B$ and all its
+subformulas including the letter. Order the realized sets of
+true formulas by inclusion. This gives a finite rooted poset
+with an upset $s$ for the letter. For a true implication use
+persistence in this order and modus ponens. A false one has
+a witness from the original order. Thus the translation fails
+at the filtered root. Lemma~\ref{realize} and boundedness
+preserve this failure on the $\GA$ part of a simplex.
+The translation gives failure of $B$ at its full team.
+The converse follows from $H\subseteq\ML$.
+\end{proof}
+
+\section{Why the bound cannot be uniform}
+
+In the other direction a unary formula can be evaluated on
+$\GA$ by replacing its letter by $E\lor t$ and its bottom by
+$E$, keeping the binary connectives. Write $F^\dagger$ for
+this translation. It holds outside $\GA$ and reads $F$
+inside, by induction since $E$ defines the complement.
+
+For clarity we construct formulas requiring long chains.
+In one letter $s$ put
+\[
+ U_1=s,\quad V_1=\bot,\qquad
+ U_{j+1}=U_j\to V_j,\qquad V_{j+1}=V_j\lor U_j .
+\]
+Say a point has index $j$ if $U_j$ holds and $V_j$ fails.
+These tests are pairwise disjoint on all models. On the
+positive integers let the successors of $i$ be $i$ and all
+positive integers at most $i-2$. Make $s$ true just at 1.
+The point $i$ has index $i$. Indeed if index $j$ occurs
+exactly at $j$, then $U_{j+1}$ holds exactly below $j$
+in the numerical order and at $j+1$, while $V_{j+1}$
+holds exactly at the integers at most $j$. This proves the
+assertion by induction starting at 1. Each principal cone
+in this example is finite.
+
+For odd $j$ let
+\[
+          F_1=U_1\to V_1,\qquad
+          F_j=U_j\to(V_j\lor F_{j-2})\quad(j\ge3).
+\]
+At point $j$ the formula $F_j$ fails. On any model its
+failure forces a chain with successive indices
+$j,j-2,\ldots,1$, with all steps strict by disjointness.
+Apply Lemma~\ref{realize} to the cone of $j$. It follows
+that $(\HH\land G')\to F_j^\dagger$ fails on a finite
+simplex. Conversely any simplex refutation must contain
+at least $(j+1)/2$ distinct nested teams of $\GA$.
+Their sizes strictly decrease, proving unboundedness and
+finishing Theorem~\ref{main}.
+
+\paragraph{Consequence for uniqueness.}
+In the minimal obstruction of \cite[Proposition 7]{joint}
+one may require a strict $P$ in addition to $\alpha$ and
+two distinct strict $\beta$ patterns. Indeed if $G'$ held
+at its root, the whole finite spectrum could be imposed
+by excluding unlisted patterns and refuting the disjunction
+of the absences of required patterns. Theorem~\ref{main}
+would then realize the spectrum. The case where $P$ is
+available remains essential to the problem. No assumption
+on the size of the free model is made.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{joint} \emph{A five-vertex test with arbitrary premises
+and the strict spectra of a minimal obstruction},
+\texttt{ml-joint-signs.tex}.
+\bibitem{align} \emph{Alignment in the free model and an exact
+five-vertex increase for a Medvedev translation},
+\texttt{ml-free-alignment.tex}.
+\bibitem{side} \emph{One constant pure side and the four
+conditions in the Medvedev uniqueness problem},
+\texttt{ml-one-side.tex}.
+\bibitem{bd} \emph{A boundary criterion for Medvedev uniqueness
+and the role of three witnesses}, \texttt{ml-boundary.tex}.
+\bibitem{comp} \emph{A component decomposition and a sharp
+six-vertex test at the second level of signs},
+\texttt{ml-sign-components.tex}.
+\end{thebibliography}
+\end{document}

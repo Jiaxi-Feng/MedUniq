@@ -1,0 +1,628 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={Finite observations on possibly infinite cones},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}Restriction records}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 26 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Req}{\mathcal J}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\Ter}{\operatorname{Ter}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\nil}{\mathord{\partial}}
+\newcommand{\rr}{\mathbin{\upharpoonright}}
+\newcommand{\st}{\mathbin{\ast}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\rightI}{\mathcal R_I}
+\newcommand{\finit}{\mathcal W}
+\newcommand{\extcl}{\mathcal E_I}
+\newcommand{\univI}{T_I}
+\newcommand{\fml}{\mathcal L}
+\newcommand{\al}{\Sigma}
+\newcommand{\mo}{m_i}
+\newcommand{\kw}{k}
+\newcommand{\oi}{\overline i}
+\newcommand{\RI}{\mathcal R_i}
+\newcommand{\vis}{\mathcal V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cw}{\operatorname{cw}}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\RG}{\mathcal R_G}
+\newcommand{\EG}{\mathcal E_G}
+\newcommand{\TG}{T_G}
+\newcommand{\mg}{m_G}
+\newcommand{\cls}{\mathcal C}
+\newcommand{\fs}{\mathcal S}
+\newcommand{\paral}{\mathrel{\Vert}}
+\newcommand{\ade}{\mathord{+}}
+\newcommand{\terset}{D}
+\newcommand{\full}{K}
+\newcommand{\tc}{\mu}
+\newcommand{\ineq}{\mathrel{\not\le}}
+\newcommand{\ep}{\mathcal E}
+\newcommand{\proj}{\rho}
+\newcommand{\rk}{\lambda}
+\newcommand{\rrf}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Max}{\operatorname{Max}}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 26 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries Finite observations on possibly infinite cones\par}
+\vspace{5pt}
+{\large\color{slate}A necessary chain for a separation from Medvedev logic\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+Consider a finite subformula list and a finite colouring of the
+terminals in a model of a structurally complete intermediate logic
+with disjunction. At points seeing every colour we record truth on
+each colour restriction and the possible records at maximal points
+still seeing all colours. If the ordered set of these records has
+height at most four, all the initial observations can be realized
+together on a finite simplex. This holds even when the original
+model is infinite and the records do not form a bounded image of it.
+A failure requires two consecutive changes in the arguments of an
+implication, both invisible after deleting the same colour. The
+unrestricted height case is not settled.
+
+\section{The statement}
+
+Write $H$ for a substitution-closed intermediate logic with the
+disjunction property and structural completeness for finite rules
+with one conclusion. Thus $A\to B\notin H$ gives a substitution
+$\sigma$ with $\sigma A\in H$ and $\sigma B\notin H$.
+Medvedev logic $\ML$ is validity on the orders $M_V$ of nonempty
+subsets of finite nonempty $V$, towards smaller subsets. We have
+$H\subseteq\ML$ \cite{woj}.
+
+An $H$-space is a rooted Esakia space validating $H$ under clopen
+upset valuations. One may take any principal cone in a finite-alphabet
+free space of $H$. Colour its maximal points, called terminals, by
+a finite nonempty set $D$, using a clopen partition on the terminals.
+The support of a point is the set of its terminal colours. Assume
+all colours occur. A point with support $D$ is \emph{full}.
+For $A$ meeting the support, $x\rr A$ is the least extension
+of $x$ supported in $A$. We recall the restriction facts below.
+
+Fix a finite subformula-closed list $\Lambda$ with a clopen upset
+valuation in an $H$-space $U$. For full $x$ put
+\[
+    v(x)=(v_A(x))_{\emp\ne A\subseteq D},\qquad
+    v_A(x)=\{F\in\Lambda:x\rr A\holds F\}.
+\]
+For a vector $v$ write $v|_S$ for the subvector on nonempty
+subsets of $S$. At full $x$ record also
+\[
+     W(x)=\{v(y):y\ge x\text{ is maximal among full points}\},
+     \qquad k(x)=(v(x),W(x)).
+\]
+Order $v$ by componentwise inclusion and $W$ by reverse inclusion.
+Let $K$ be the range of $k$ at full points, with least record $r$.
+For $a\in K$ use $a_A$ and $W(a)$ for the indicated entries.
+Put $\proj_S a=(v|_S,\{w|_S:w\in W(a)\})$ for $a=(v,W(a))$,
+and take $\proj_\emp$ constant. Write $\oi=D\setminus\{i\}$.
+Height counts points in a chain.
+
+\begin{theorem}\label{obs}
+If $K$ has height at most four, a finite coloured simplex realizes
+the same root record $r$ on $\Lambda$, using only full records
+from $K$. More generally, if no such simplex exists there are
+records and a nonempty set of colours $L$ such that
+\begin{equation}\label{chain}
+ r<b\le d<t<z,\qquad
+ W(r)=W(b),\qquad W(d)=W(t)=W(z).
+\end{equation}
+There are a nonempty $A\subseteq D$, an $i\in L\subseteq A$ and
+an implication $B\to C$ of $\Lambda$ with
+\[
+\begin{array}{c|ccc}
+ &B&C&B\to C\\ \hline
+ d_A&0&0&0\\
+ t_A&1&0&0\\
+ z_A&1&1&1
+\end{array}
+\qquad
+\begin{aligned}
+ \proj_{\oi}d&=\proj_{\oi}t=\proj_{\oi}z,\\
+ \proj_{\overline j}r&=\proj_{\overline j}b&& (j\in L),\\
+ \proj_{\overline j}t&=\proj_{\overline j}z&& (j\in L).
+\end{aligned}
+\]
+In addition, $b$ lies below every maximal record of $K$.
+\end{theorem}
+
+The inequalities refer to the order of finite observations.
+They do not assert that one chain of points of $U$ realizes
+all the records. In particular this is a different bound
+from the one for finite bounded images in \cite{full}.
+
+\subsection*{Restrictions and endpoints}
+
+We use the elementary facts on $H$-spaces proved or recalled in
+\cite[Section 2]{cover} and \cite[Section 1]{pure}. In brief,
+regular guards for subsets of $D$ test containment of the support.
+The Kreisel--Putnam principle gives the least restriction by
+primality after adjoining a consistent guard. Restrictions
+compose by intersection. For a clopen upset $P$ a test of $P$
+at the restriction is an implication from its guard. The strong
+union principle gives independent advances of restrictions to
+disjoint sets of colours. In particular, if $x$ is full and
+$u\ge x\rr A$ has support $A$, some full $x'\ge x$ has
+$x'\rr A=u$. Every point of support $A$ is likewise a restriction
+of a full point, by filling the missing colours at the root.
+These assertions apply with the sole part $A=D$ as well.
+In products with deletion restrictions act coordinatewise.
+Continuous bounded maps preserve restrictions for the induced
+colourings, since they map each principal cone onto the cone
+of its image.
+
+Maximal full extensions exist by compactness and closedness of
+the order, since fullness is clopen. The fibres of $k$ are clopen
+in the full part. Indeed the vector test is clopen by the guard
+calculation. A vector $w$ occurs at a maximal full extension
+exactly when one can reach a full point with vector $w$ at which
+no further full extension changes that vector. These are clopen
+conditions by the Esakia property. An endpoint $w$ gives a
+record $w^*=(w,\{w\})$. For every $a\in K$,
+\[
+               w\in W(a)\quad\Longrightarrow\quad a\le w^* .
+\]
+The $w^*$ are precisely the maximal elements of $K$.
+Indeed a larger full record would still have to admit $w$,
+and hence be at most $w^*$. Each $W(a)$ is nonempty, and
+$W(r)$ consists of all endpoints.
+
+For a point of support $S$ the analogous record on $S$ is
+$\proj_S k(x)$ whenever the point is $x\rr S$ for full $x$.
+For the endpoint part, a maximal full point restricts to
+a maximal point of support $S$ by independent lifting.
+Conversely each maximal extension of $x\rr S$ of support $S$
+lifts above $x$, and maximizing this lift among full points
+leaves that restriction unchanged. This proves the assertion.
+
+\section{An exact finite system of requests}
+
+Take labels $(S,\proj_S a)$ for $a\in K$ and nonempty $S\subseteq D$.
+A label can increase by reducing $S$ and increasing the projected
+record there. We suppress $D$ for full labels. A model starts at
+$r$ and has an increasing clopen labelling. Require the following.
+
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+\item From a label of support $S$ each projection onto a nonempty
+subset $A$ of $S$ must be accessible, with support $A$.
+\item From a full $a$ every full $w^*$ with $w\in W(a)$
+must be accessible.
+\item At full $a$, for each nonempty $A\subseteq D$ and each
+$B\to C\in\Lambda$ such that
+\[
+ B,\ B\to C\notin a_A,\qquad
+ B\to C\in a_{A'}\quad(\emp\ne A'\subsetneq A),
+\]
+require an accessible full record strictly above $a$ in the downset
+\[
+                   J=\{q\in K:B\to C\notin q_A\}.
+\]
+\end{enumerate}
+
+These are finite visibility conditions. The original labelling
+is a model. In (iii) an implication witness above $x\rr A$
+must retain all colours of $A$ by the proper-subset tests.
+Lift it independently above $x$. The entry for $B$ increases.
+
+\begin{lemma}\label{exact}
+On any $H$-space these conditions recover exactly the recorded
+truth values and endpoint sets. For (i) it suffices to reach a
+label of the prescribed support at most the requested projection.
+\end{lemma}
+\begin{proof}
+Monotonicity supplies the reverse inequality. Terminals have
+singleton support by (i), so the support labels are the actual
+supports in the induced colouring. The value at the least
+restriction lies between the projected record and any attained
+copy of it. This gives exact projection. At a point of support
+$S$ use the $S$-entry for the atomic valuation, which is increasing
+by the order and persistence within the old vectors.
+
+Induct on $\Lambda$. The lattice and local modus ponens conditions
+hold in the records. For a missing implication at support $A$,
+choose a full completion. If the antecedent is present the
+consequent is absent and we are done. If a smaller nonempty
+restriction still omits the implication, pass there.
+Otherwise apply (iii) and restrict the new full position to $A$.
+This keeps the omission. This process terminates, since the support
+can shrink only finitely often and between shrinkages the full
+record increases strictly. After a shrinkage the existing full
+position may still be used as completion. This proves the
+implication case. Finally (ii) gives all designated endpoints
+by maximizing at $w^*$. Every maximal full point has such a
+label by (ii), and no other endpoint can appear by monotonicity.
+\end{proof}
+
+\section{Finding a change with the same projection}
+
+\subsection*{Transfer facts used in the proof}
+
+Write $Y\odot C$ for a product with deletion. A coordinate can
+advance or become absent, denoted by $\nil$, provided at least
+one remains. A vertex is a one-point factor. Finite products of
+$H$-spaces are $H$-spaces. We recall precisely the additional
+inputs from the preceding drafts.
+
+\begin{enumerate}
+\item A finite clopen labelling with a least label on a rooted
+$H$-space can be transferred to a whole finite-alphabet free
+space $X$, keeping the least label and any finite list of
+visibility requirements. Name the principal upsets, rule out
+other truth patterns and impose visibility by the implications
+in \cite[Section 2]{cover}. Apply structural completeness to the
+implication from this diagram to exclusion of the least label.
+The free space has least point $o$ by disjunction.
+
+\item A right formula is built from constants by lattice operations
+and implications with arbitrary antecedent and right consequent.
+For an upset guard $G'$ on $X$ allow also $G'\to U$ for arbitrary
+clopen upset $U$ as starting cases, giving relative right tests.
+The least theory $T_{G'}$ of valued products in which each
+non-vertex factor satisfies $G'$ at its pure root is approximable
+by such products on every finite list. It agrees with $o$
+on the relative right tests \cite[Lemma 2]{guard}.
+Every clopen upset on $X$ is a formula value.
+
+\item On a principal cone of $X$ with a finite clopen labelling
+and a guard given by the labels, the paired transfer of
+\cite[Theorem 1]{guard} gives a product in which non-vertex
+pure roots satisfy the guard under the lower labelling.
+The lower labelling starts at the given record. It can be
+required to make strict increases within specified downsets
+at its least record. At arbitrary records it can be required
+to see a label in a downset retaining a list of true right
+tests. The upper labelling satisfies specified visibility
+requirements. All requirements must hold originally.
+The lower value is at most the upper one, they agree on
+specified relative right tests, and each position has an
+extension where both equal its present upper value.
+Right tests are allowed since they have finite width
+\cite[Section 3]{width}.
+
+\item Multiplication $x\st y$ of free theories reads letters
+conjunctively on independent factors with deletion. It is
+continuous and bounded on products, below each input, with
+absence acting as identity. In particular $o\st y=o$.
+The theory map of a clopen valuation into $X$ is bounded
+onto the cone of its root theory. Compactness and exclusion
+of a missing finite pattern by an implication give the latter
+assertion. We also use interpolation on a free cone
+\cite[Lemma 7]{cover}. Any advance retaining its raw terminal
+set can be made in finitely many steps, each step preserving
+restriction away from a single raw terminal.
+\end{enumerate}
+
+For slices at a fixed column of a product, an implication is
+the conjunction of its corresponding implications at later
+columns, including absence, and the pure column checks.
+Finitely many distinct checks suffice by compactness and clopen
+rectangles. Thus right tests have right slices. For a guard $G$
+on product labels, use the pure row guard as $G'$ on rows.
+The mixed guard implies the pure row guard. A slice of a
+guarded starting implication can therefore be written with
+the extra outer antecedent $G'$. This proves the relative
+slice assertion as well. In particular the slice calculations
+use clopen parameters on the row space.
+
+\subsection*{Choosing one factor}
+
+Assume no simplex model exists. Among product models of
+(i)--(iii) minimize the vector counting non-vertex factors by
+the sizes of their pure root supports, starting with the largest.
+We may use $U$ as a single factor, so a minimum exists.
+There is a non-vertex factor $Y$ left. Write $L$ for its
+pure root support and $C_0$ for the product of the remaining
+factors, which may be absent. The goal in making a replacement
+would be to use only vertices and non-vertex factors with pure
+supports properly contained in $L$, keeping pure $C_0$ unchanged.
+
+Transfer the rows over $C_0$ to a whole free space $X$.
+An original row gives its entries at every column, including
+absence. The rows have finite range with clopen fibres since
+a finite clopen partition of a compact product is refined by
+a finite clopen rectangular grid. To each row attach the set
+of original rows accessible in its own cone, with reverse
+inclusion on the attachment and pointwise order on the row.
+The new records are clopen by the Esakia property. Require
+visibility of every attached original row. The first transfer
+fact gives a model
+\[
+                     h:X\odot C_0\longrightarrow\text{labels}
+\]
+after reading the indicated entries and leaving the pure
+columns unchanged. Indeed an original witness can be reproduced
+by the attached row and its independent column advance.
+Deletions and pure witnesses are included.
+
+Write $I_j$ for missing colour $j$ and let $E$ mean missing
+at least one colour. These are right tests, since missing a
+specified colour is a negation. Put
+\[
+           G=\bigvee_{j\in L}I_j,\qquad
+           G'(x)=G(h(x,\nil)).
+\]
+Let $c_0$ be the initial column, possibly absent. Put
+$s=h(T_{G'},c_0)$. The support tests show that $s$ is full.
+The following right and relative right tests give more:
+\[
+ \begin{split}
+ R_w&=p_{w^*}\to E\qquad(w\in W(r)),\\
+ H_{j,q}&=I_j\to p_q\qquad(j\in L).
+ \end{split}
+\]
+Here $p_q$ means the principal upset of any label $q$.
+At full positions $R_w$ says $w\notin W$ by (ii).
+For $D\setminus\{j\}\ne\emp$ the tests $H_{j,q}$ read the
+whole projection deleting $j$ by (i). They are relative since
+$I_j\to p_q$ equals $G\to(I_j\to p_q)$. The slice assertion
+and agreement at $o,T_{G'}$ give
+\begin{equation}\label{s}
+      r\le s,\qquad W(s)=W(r),\qquad
+         \proj_{\overline j}s=\proj_{\overline j}r\quad(j\in L).
+\end{equation}
+
+Choose a product $V$ approximating $T_{G'}$ on this entry,
+and denote its theory map by $v\mapsto w_v$, extended by
+$w_{\nil}=\nil$. If $s=r$, the map $(v,c)\mapsto h(w_v,c)$
+would make the desired replacement. Here and below, a pullback
+to an upper cone preserves the visibility requirements by
+boundedness. Thus $s>r$.
+
+Set $Z=V\odot C_0$ with root $z_0$, and over $Z$ take
+\[
+                f(y,(v,c))=h(y\st w_v,c).
+\]
+Use the same conventions at pure positions. Choose $x$
+maximal with $f(x,z_0)=r$, using compactness and $o\st w=o$.
+On $\up x\odot Z$ only the first row can take a full value
+outside
+\[
+         A_s=\{a\in K:\text{some }r<b\le s
+                                       \text{ satisfies }b\le a\}.
+\]
+Indeed for $y>x$, the value $f(y,z_0)$ is strictly above $r$
+and at most $s$ whenever the considered later entry is full.
+Pure columns start at $s$.
+
+\subsection*{Two labellings over the same columns}
+
+On $\up x$ take the augmented rows of $f$ over $Z$ as before.
+Use the pure guard $G'$ there. Impose upper visibility of all
+attached original rows. Protect the slices of the support tests,
+$R_w$, and the following relative right tests, one for each
+$t\in K$:
+\begin{equation}\label{follow}
+ P_t=p_t\to\left(
+ E\ \lor\bigvee_{w\in W(t)} R_w\
+   \lor\bigvee_{\substack{j\in L,\ \overline j\ne\emp\\
+                  q\text{ on }\overline j,\ q\nleq\proj_{\overline j}t}}
+                       H_{j,q}\right).
+\end{equation}
+In the displayed comparison $q$ ranges over records at the
+indicated support, identified with their labels there.
+Failure of $P_t$ at a position in the original model means that
+there is a full accessible value $z\ge t$ with
+\[
+        W(z)=W(t),\qquad
+        \proj_{\overline j}z=\proj_{\overline j}t\quad(j\in L).
+\]
+Indeed monotonicity gives one inclusion or inequality, and the
+failed disjuncts give its reverse. In particular reaching $t$
+is sufficient for failure.
+
+Use two kinds of lower requests.
+\begin{enumerate}
+\item For each attached original row ask to see a row at most
+that target, keeping its true support and $R_w$ tests at every
+entry. Here support tests use all the missing-colour bits.
+The bounds are downsets and the protected truths are right
+slices. The lists are finite after removal of identical slices.
+\item At an entry $a\notin A_s$ of the least row with a request
+(iii), an answer using that row or a pure column needs no
+extra test. Otherwise use an answering strict row. On moving
+the answering column back to the starting column the value
+is still full and in $J$. It is strictly above $a$ since
+it lies in $A_s$. Ask for a strict row increase in the downset
+testing that the entry here remains full and in $J$.
+Only $x$ gives the least original row, by the column $z_0$.
+Hence these are valid least-record tests.
+\end{enumerate}
+
+Apply the paired transfer and recombine with $Z$. Call the two
+maps $l,u$, retaining the pure $Z$ part. The upper one is a
+model by the attached row requirements. The support bits agree,
+so the lower one uses the same actual supports. The first lower
+request recovers (i) by Lemma~\ref{exact}. Indeed from any
+representative of the starting row use the original target row
+and column, or delete the row in the pure-column case.
+For any full target it likewise gives a lower lift at most that
+target with the same $W$, using $R_w$ for the reverse inclusion.
+Condition (ii) holds for $l$ because $u$ agrees on $W$, lifts
+the endpoint, and has an equalizing successor there.
+The second lower requests ensure (iii) outside $A_s$.
+
+All protected comparisons refer to the original readings on
+the selected rows. If needed one includes their truth bits in
+the augmented records as in the paired transfer. In particular
+no implication truth lemma for $l$ is assumed here. The new
+non-vertex pure supports replacing $Y$ are proper subsets of
+$L$ under $l$. This follows from $G'$ on the pure factors
+and the same support bound on $V$. If $l$ satisfied all of
+(iii), it would contradict minimality.
+
+\section{Extracting the chain}
+
+Take a lower position $p$ missing (iii), with label $a\in A_s$,
+set $A$, implication $B\to C$ and downset $J$.
+Choose $r<b\le a,s$. Equation~\eqref{s} gives $W(b)=W(r)$
+and the required projections of $b$. Every maximal full
+record dominates $s$, by the endpoint description.
+
+The position has an actual row since the pure columns already
+satisfy all requirements. Let $y$ be an original representative
+of the lower row and $v$ the column. In the original model
+$f$ every recorded formula has its stated meaning by
+Lemma~\ref{exact}. Above the restriction to $A$ find a witness
+forcing $B$ and omitting $C$. It retains all of $A$ since
+proper restrictions force the implication. Lift independently
+to a full point with row $y'\ge y$ and column $v'\ge v$,
+allowing absence. Thus
+\[
+           f(y,v')=a,\qquad
+           B\in f(y',v')_A,\qquad C\notin f(y',v')_A .
+\]
+For the first equality the intermediate value lies in $J$,
+and any strict increase there would already be available to
+$l$ by the column move alone.
+
+At column $v'$ connect $y$ to $y'$ by steps preserving
+restriction away from a single raw terminal. First delete
+any lost raw terminals by least restrictions, allowing final
+absence, and then use interpolation on the retained set.
+Every encountered value is full, at least $a$ and in $J$.
+At the first step gaining $B$ in the $A$-entry call the
+two values $d<t$. Let $i$ be the colour of its raw terminal.
+It belongs to $L$. Composing restrictions shows that deleting
+the whole colour $i$ gives the same projection at $d,t$.
+This uses the coordinatewise restriction on the product
+and exactness in $f$.
+
+The weak lower lift of $t$ must have value $a$, since any
+strict increase would pay the missed request. It follows that
+$W(a)=W(d)=W(t)$. Also the representative of $p$ omits $P_t$
+of \eqref{follow}. Its upper row has the same omission.
+In that original upper representative find a witness $z$
+to this omission. By the attached upper rows this very value
+is attainable above $p$ under $u$, and then under $l$ by
+equalization. Hence $z\notin J$ since $z\ge t>a$.
+In particular $t<z$, and
+\[
+ \begin{split}
+       B\to C,\ B,\ C&\in z_A,\\
+       W(z)&=W(t),\\
+       \proj_{\overline j}z&=\proj_{\overline j}t\qquad(j\in L).
+ \end{split}
+\]
+If some $j\in L$ were outside $A$, the projection equality
+would preserve the $A$-entry, which has just changed. Thus
+$L\subseteq A$. This proves all the assertions about the chain.
+
+\subsection*{Why four full records in a chain suffice}
+
+If the height of $K$ is at most four then $b=d$ and $z$ is
+maximal. It follows that $W(r)=W(z)$ is a singleton. Thus
+$z$ is the greatest full record, and
+\[
+                           \proj_{\oi} r=\proj_{\oi}z .
+\]
+We give the construction under just these two conditions.
+
+Use a finite simplex mapping boundedly onto $K$ with all its
+vertices of colour $i$. Such a map exists since $K$ has a least
+and a greatest member. Use two extra markers and one vertex
+per interior element. If a marker is absent or the missing
+interior elements contain an incomparable pair, output $z$.
+Otherwise output the largest missing interior element, or $r$
+if none is missing. This is increasing and lifts each greater
+interior element by deleting its vertex, and $z$ by deleting
+a marker. The case $r=z$ is constant.
+
+Add one vertex per remaining colour. A full team uses the map
+just constructed on its $i$-part. For a partial team containing
+$i$ use the same rule followed by projection to its support.
+For a team without $i$ use the projection of $r$, independently
+of the $i$-part in any completion. This is well defined by
+the displayed equality, monotonicity and composition of
+projections. The labelling is increasing and satisfies (i).
+On full teams the map onto $K$ is bounded. Thus it gives (ii)
+and (iii), since each full record occurred in the original
+model and has the required answers above it in $K$.
+Lemma~\ref{exact} finishes the proof of
+Theorem~\ref{obs}.\hfill$\square$
+
+\section{Consequences and limits}
+
+\begin{corollary}
+Suppose $F\in\ML\setminus H$. In every refuting free cone on
+a finite alphabet containing its letters, for every finite
+colouring of the terminals, the full records for the subformulas
+of $F$ have height at least five. Even if one drops $W$ from
+the records, the remaining vectors have height at least four.
+\end{corollary}
+\begin{proof}
+An exact simplex model would refute $F$. In \eqref{chain},
+$r<b$ is a vector change since their endpoint sets agree.
+The two last steps change truth entries by the theorem.
+\end{proof}
+
+For example, take all terminals to have a single colour.
+Then every point is full and $W$ records the set of reachable
+classical patterns. A separation requires a change strictly
+above the initial pattern with every classical pattern still
+available, and two further truth changes with no loss of
+classical patterns between them. With more colours the same
+two changes must be invisible on one common deletion.
+
+The bound can be used on a finite observation table without
+constructing a bounded quotient of the underlying space.
+The table still depends on the chosen list and model.
+No argument here bounds its height uniformly, or shows that
+every taller table has a simplex realization. In particular
+the bound does not decide uniqueness.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman and
+its solution by T.~Prucnal}, Reports on Mathematical Logic 38
+(2004), 69--86.
+\bibitem{cover}\emph{Successor requests at the root and its covers},
+companion draft.
+\bibitem{pure}\emph{Products with prescribed pure parts},
+companion draft.
+\bibitem{guard}\emph{A transfer theorem for arbitrary guards},
+companion draft.
+\bibitem{width}\emph{Essential factors and finite simplex bounds},
+companion draft.
+\bibitem{full}\emph{Lifting at points seeing every terminal},
+companion draft.
+\end{thebibliography}
+\end{document}

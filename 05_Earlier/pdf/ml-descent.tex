@@ -1,0 +1,470 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hmargin=1.04in,vmargin=.97in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\DP}{\mathrm{DP}}
+\newcommand{\op}{\mathcal S}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\eps}{\varnothing}
+\title{Decreasing intermediate logics with the same\\ extensions having the disjunction property}
+\author{Research note}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $H$ be a structurally complete intermediate logic with
+disjunction. For any intermediate logic $J$ strictly between
+$H$ and Medvedev logic, allowing the upper endpoint, we
+give a strictly decreasing sequence starting at $J$ and
+converging to $H$. Every term has exactly the same extensions
+with the disjunction property as $J$. The sequence stabilizes
+on every fixed finite alphabet. The two ingredients are
+a three-colour disjunction and the finite realization of
+observations with a common terminal colour. For $J=\ML$ the
+least number of distinct terminal assignments detecting the
+$n$-th strict step is $n+1$, using the separate scalar
+iteration construction.
+\end{abstract}
+
+\section{An operation on logics}
+
+We regard intermediate logics as sets of theorems closed
+under substitution and modus ponens. A logic has the
+disjunction property if membership of a disjunction implies
+membership of a disjunct. Write $\ML$ for validity on all
+simplices $M_U$, the orders of nonempty subsets of a finite
+nonempty set $U$ under reverse inclusion. The points are
+called teams. Suppose $H$ has the disjunction property and
+every admissible single-conclusion rule of $H$ is derivable
+in $H$. We use $\mathsf{KP}\subseteq H\subseteq\ML$
+\cite{woj}.
+
+For $H\subseteq J\subseteq\ML$, let $\op(J)$ be the intermediate
+logic generated over $H$ by the formulas
+\begin{equation}\label{gen}
+       B(A_1,\ldots,A_l,\neg\neg Q_1,\ldots,\neg\neg Q_s).
+\end{equation}
+Here $A_i\in J$, the $Q_i$ are arbitrary formulas, and the
+condition on the outer expression is
+\[
+       B(p_1,\ldots,p_l,\neg\neg q_1,\ldots,\neg\neg q_s)
+                                                             \in\ML
+\]
+with the two lists of distinct letters disjoint.
+There is no independence condition on the substituted formulas.
+We can use any finite number of places. For $n\ge1$ put
+\[
+                J_1=J,\qquad J_{n+1}=\op(J_n).
+\]
+For any logic $K$ write $K|_k$ for the formulas in $K$
+using a specified alphabet of $k$ letters.
+
+\begin{theorem}\label{main}
+Suppose $H\subsetneq J\subseteq\ML$. Then
+\begin{enumerate}
+\item $H\subsetneq J_{n+1}\subsetneq J_n$ for all $n\ge1$.
+\item For every intermediate logic $D$ with the disjunction
+property and every $n\ge1$,
+\[
+                   J_n\subseteq D\quad\Longleftrightarrow\quad
+                   J\subseteq D .
+\]
+In particular no $J_n$ with $n\ge2$ has the disjunction property.
+\item $J_n|_k=H|_k$ whenever $k\ge1$ and $n\ge 2^k-k$.
+Consequently $\bigcap_{n\ge1}J_n=H$.
+\end{enumerate}
+\end{theorem}
+
+The proof of Theorem~\ref{main} does not use the lower bound
+for scalar iteration. The last section gives a quantitative
+addition using that bound. We first recall the frame facts
+needed for the proof.
+
+\section{Restrictions in the free model}
+
+Let $X$ be the prime-filter space of the countably generated
+free $H$-algebra, ordered by inclusion and carrying the
+canonical valuation. Truth at every point is equivalent to
+membership in $H$. Its terminals are Boolean assignments.
+An assignment to a fixed finite alphabet will be called a
+terminal assignment on that alphabet, ignoring all other
+letters. A finite Boolean partition defines colours of
+terminals. For a set of colours $T$ denote by $g_T$ the
+double negation of its Boolean description and put
+\[
+                    [T]F=g_T\to F .
+\]
+The guard $g_T$ says that all terminals above the current
+point have their colours in $T$. We write $[a]$ and $[ac]$
+for singleton and two-element sets.
+
+We recall two facts used in \cite[Section 1]{common}.
+If $T$ meets the support of $x$, the colours above $x$,
+then there is a least extension $x[T]$ satisfying $g_T$.
+This follows from Kreisel--Putnam by adjoining the guard to
+the prime theory. Its support is the intersection with $T$,
+and $[T]F$ reads $F$ at $x[T]$. For empty intersection the
+bracket is true. Successive nonempty restrictions intersect.
+For complementary groups of colours, one can lift independent
+advances of the two restrictions to a single extension of $x$.
+This is the complementary-guard pasting lemma of
+\cite[Section 5]{iter}, using the strong union schema.
+In particular one can advance the $c$-restriction alone and
+keep the other restrictions unchanged. A bounded projection
+here means an order map taking every upper cone onto the
+upper cone of its image.
+
+\begin{lemma}\label{reg}
+The operation $\op$ is monotone and satisfies
+$H\subseteq\op(J)\subseteq J$.
+\end{lemma}
+\begin{proof}
+Only the last inclusion needs proof. In $J$ replace all $A_i$
+of \eqref{gen} by $\top$. What remains is an instance of a
+Medvedev theorem in regular parameters alone. Such a theorem
+holds in $H$. Indeed projection of a free cone onto its nonempty
+subsupports is bounded by least restriction. The parameters
+are read by these supports, with colours given by the Boolean
+assignments of the parameters. A failure would therefore give
+a failure on a finite simplex. This proves the inclusion by
+replacement of equivalents. Monotonicity is immediate from
+the definition.
+\end{proof}
+
+\section{A three-colour disjunction}
+
+\begin{lemma}\label{lift}
+For every $A\in J$, using three nonempty colours on fresh
+marker bits,
+\begin{equation}\label{three}
+                 [a]A\ \lor\ [b]A\ \lor\ [c]A\ \in\op(J).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We give a slightly more general construction with an arbitrary
+$L(z_1,\ldots,z_m)\in\ML$. Take distinct placeholders
+$r,t,u_i,v_i$ as ordinary letters. Only the guards use the
+markers. Put
+\[
+ E=g_{\{a,b\}}\lor[a]r\lor[b]t,\qquad
+        U_i=[ac]u_i,\qquad V_i=[bc]v_i .
+\]
+Write $L_E(\mathbf U)$ for the translation using bottom $E$
+and inputs $E\lor U_i$, preserving the three binary
+connectives. This reads $L$ on the order omitting $E$ and
+holds off that order, by induction. We claim
+\begin{equation}\label{outer}
+  \left(\bigwedge_{i=1}^m
+          ((E\lor U_i)\leftrightarrow(E\lor V_i))\right)
+                     \ \to\ L_E(\mathbf U)\ \in\ML .
+\end{equation}
+On a simplex suppose the premise holds at a team omitting $E$.
+A subteam still omitting $E$ retains nonempty $a,b,c$ parts.
+The $a$-part can be any subteam on which $r$ fails, the
+$b$-part any subteam on which $t$ fails, and the $c$-part
+any nonempty subteam. These three choices are independent.
+At fixed $c$-part, $U_i$ is independent of $b$ and $V_i$
+of $a$. Their equality throughout this product makes both
+independent of the first two parts. Projection onto nonempty
+$c$-teams is bounded, proving the claim by validity of $L$.
+
+Now substitute
+\[
+        r=t=A,\qquad u_i=[a]A\lor[c]z_i,\qquad
+                         v_i=[b]A\lor[c]z_i .
+\]
+All these images belong to $J$, since $A\in J$. Thus the
+instance of \eqref{outer} belongs to $\op(J)$.
+Kreisel--Putnam distributes the brackets over the displayed
+disjunctions, and successive restrictions intersect. Hence in
+$H$ we have
+\[
+           U_i\equiv [a]A\lor[c]z_i,\qquad
+           V_i\equiv [b]A\lor[c]z_i .
+\]
+The premise is now an $H$-theorem. At an $x$ omitting the
+new $E$, project the order of extensions omitting $E$ onto
+the cone of $x[c]$. The projection is bounded by independent
+advance of $c$ with the complementary restriction fixed.
+There $U_i$ reads $z_i$ at the projection. Consequently the
+conclusion is equivalent in $H$ to
+\[
+                 [a]A\lor[b]A\lor[c]L(\mathbf z).
+\]
+When $c$ is absent the last bracket already holds.
+Taking $L=A$ in its own letter list proves \eqref{three}.
+\end{proof}
+
+\begin{corollary}\label{DP}
+For every intermediate logic $D$ with disjunction,
+$\op(J)\subseteq D$ if and only if $J\subseteq D$.
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{reg} one direction is immediate. In the
+other direction apply disjunction to \eqref{three}. Choose
+constant values of the fresh marker bits giving the colour of
+the selected disjunct. This specialization gives $A\in D$.
+\end{proof}
+
+\subsection*{Overlapping groups of colours}
+
+The disjointness of $a$ and $b$ has a useful generalization.
+Let $W$ be a nonempty finite palette, $c$ one further colour,
+and $\mathcal U$ a nonempty family of nonempty subsets of
+$W$ with empty total intersection. Use a partition into the
+colours in $W\cup\{c\}$. Then for any $A_U\in J$ and $L\in\ML$,
+\begin{equation}\label{overlap}
+          \bigvee_{U\in\mathcal U}[U]A_U\ \lor\ [c]L
+                                                 \in\op(J).
+\end{equation}
+For example, one may take all the sets obtained from $W$
+by deleting one colour. With $|W|\ge3$ any two of those sets
+intersect.
+
+To prove this, in \eqref{outer} use
+\[
+ E=g_W\lor\bigvee_{U\in\mathcal U}[U]r_U,\qquad
+           V_{U,i}=[U\cup\{c\}]v_{U,i} .
+\]
+Require all $E\lor V_{U,i}$ for each fixed $i$ to be equivalent
+and use any one of the resulting lists for the translated
+conclusion. On a simplex fix a team forcing these equivalences
+and omitting $E$. At a subteam still omitting $E$, restore each
+$W$-colour in turn to its original part. All intermediate teams
+still omit $E$ by persistence of truth towards smaller teams.
+For each restoration there is a $U$ missing that colour, so
+the common value cannot change. It therefore depends only on
+the $c$-part, which is free to vary over nonempty subteams.
+This proves the required Medvedev validity. Now substitute
+$r_U=A_U$ and $v_{U,i}=[U]A_U\lor[c]z_i$. As in
+Lemma~\ref{lift} these belong to $J$ and the premise becomes
+an $H$-theorem. Projection onto the $c$-cone gives
+\eqref{overlap}, since independent advance of $c$ keeps all
+the $W$-restrictions fixed. Instances on arbitrary Boolean
+partitions follow by substituting Boolean tests for marker
+bits, even if the formulas also use those bits.
+
+In particular take a point $x$ of the free $H$-model forcing
+all of $\op(J)$ and suppose $x[c]$ exists and omits a Medvedev
+theorem. Consider the extensions of $x$ without colour $c$
+that omit some member of $J$. If there are any, they all share
+a colour. Indeed, if they had no common colour, use their finitely many distinct
+supports for $\mathcal U$, taking a failed member $A_U$ at
+one extension of each support. Its failure persists down to
+the least restriction $x[U]$, contradicting \eqref{overlap}.
+This local conclusion needs no disjunction assumption on
+$\op(J)$.
+
+\section{Finite alphabets and strictness}
+
+Fix an input alphabet of $k$ letters. For a point $x\in X$
+let $S(x)$ be the set of assignments on these letters occurring
+above $x$. Identify each assignment with its set of true letters.
+For $S$ a nonempty set of assignments put
+\[
+  \alpha(S)=\max\{|I|:I\subseteq S,\ \beta\cap\gamma=\eps
+                       \text{ for distinct }\beta,\gamma\in I\},
+       \qquad \tau(S)=|S|-\alpha(S).
+\]
+Thus $\tau$ is the minimum number of assignments whose deletion
+leaves pairwise disjoint sets of true letters.
+
+\begin{lemma}\label{local}
+If $\tau(S(x))<n$, every formula of $J_n$ on the input alphabet
+holds at $x$.
+\end{lemma}
+\begin{proof}
+For $n=1$ this is the independent-set lemma of
+\cite[Section 3]{step}. To recall why it applies, the projection
+onto the deletion product of the cones of individual assignments
+is bounded by pasting. With distinct sets of true letters
+disjoint, all raw letters are false at any point retaining two
+or more assignments. Hence the valuation factors through that
+projection. On a single assignment cone the terminal values
+of every formula agree. Filtration through any fixed implication
+depth gives a finite rooted order with a greatest point, the
+common terminal type. Such an order has a simplex cover.
+For instance use a vertex for each nonextremal point and two
+spares, sending a team to the greatest omitted point if the
+omissions form a nonempty chain of named points. Send the whole
+team to the root and all other cases to the greatest point.
+A greater named point can be omitted next and a spare gives
+access to the greatest point. The filtered factors preserve
+the required depth in their product by matching advances and
+deletions coordinatewise. Taking disjoint unions of the vertex
+sets gives a simplex covering the product. This proves the
+claim for all formulas of $\ML$ on that alphabet.
+
+For the induction step it suffices to check \eqref{gen} with
+$A_i\in J_n$ on the input alphabet. Indeed the generator set
+is substitution closed. In a proof of a formula on this
+alphabet one may specialize all other letters to $\bot$
+throughout, and then use modus ponens. The base axioms of $H$
+hold everywhere in $X$.
+
+Suppose a generator fails at $x$ with $\tau(S(x))\le n$.
+If $\tau=0$ the first case applies since the generator is in
+$\ML$. Otherwise choose an assignment $\beta$ outside a
+fixed maximum disjoint family $I\subset S(x)$.
+By the common colour theorem \cite[Section 2]{common} some
+extension $y$ omits one of the $A_i$ and has
+$\beta\notin S(y)$. Indeed if every failure of each input
+retained $\beta$, the theorem would realize the observed
+formula on a simplex with the $A_i$ treated as letters. Each
+$A_i$ belongs to $\ML$, and the regular parameters are Boolean
+guards on the input assignments. The resulting failure of
+the outer theorem on that simplex is impossible.
+But
+\[
+         \tau(S(y))\le |S(y)\setminus I|
+                    \le \tau(S(x))-1<n,
+\]
+contradicting the induction hypothesis. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+There are $2^k-k-1$ assignments with two or more true letters.
+Deleting these always suffices, so Lemma~\ref{local} proves
+part 3 by the truth lemma. Part 2 follows by iteration of
+Corollary~\ref{DP}. Since $H$ itself has disjunction, no
+$J_n$ can equal $H$ when $J\ne H$. Equality between successive
+terms would be permanent, since the same operation is used at
+each step. Part 3 would then identify that term with $H$.
+This proves strict decrease by Lemma~\ref{reg}. Finally
+$J_n$ for $n\ge2$ cannot have disjunction, since by part 2
+it would then contain $J$.
+\end{proof}
+
+\section{The least number of terminal assignments}
+
+For this section set $J=\ML$ and suppose $H\ne\ML$. The next
+result uses the lower bound proved separately in
+\cite[Theorem 1 and equation (11)]{exact}. Everything before
+this section is independent of that bound.
+
+\begin{theorem}\label{minimal}
+For $n\ge1$ every failure of an $n$-th stage formula, meaning
+a member of $J_n$, in the free $H$-model requires at least
+$n+1$ terminal assignments on its alphabet. There is a
+formula of $J_n\setminus J_{n+1}$ with a failure on exactly
+$n+1$ assignments. It uses one unrestricted letter and
+$\lceil\log_2(n+1)\rceil$ regular parameters.
+\end{theorem}
+\begin{proof}
+The lower bound follows from $\tau(S)\le |S|-1$. For the
+upper bound use $N=n+1$ colours in the scalar construction of
+\cite{exact}, taking one Boolean assignment per colour in
+the countervaluation. With $p_0=p$ and $p_{i+1}=t(p_i)$,
+the term $t$ is a Medvedev theorem with the guards fixed.
+Consequently $p_i\in J_i$ for $i\ge1$ by induction from
+\eqref{gen}. In the refutation of $p_n$ the original letter
+$p$ is true at all terminals. Hence exactly $n+1$ assignments
+occur, all sharing that bit. This yields a point of the free
+model with the same set of assignments. Indeed take the theory
+of the root under that valuation, specializing unused letters
+to constants. For each assignment $\beta$, the formula
+$\neg\chi_\beta$, with $\chi_\beta$ its conjunction of literals,
+records its absence both in the countermodel and in the free
+model. Lemma~\ref{local} gives truth of $J_{n+1}$ on this
+alphabet at that point. Hence $p_n\notin J_{n+1}$.
+\end{proof}
+
+\begin{corollary}
+For $k\ge1$ and $2^k-k\le n\le 2^k-1$, the least number
+of letters distinguishing $J_n$ from $J_{n+1}$ is $k+1$.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{main} gives agreement on $k$ letters. Theorem
+\ref{minimal} gives a distinction using at most $k+1$.
+\end{proof}
+
+\section{The remaining implication}
+
+Theorem~\ref{main} gives the following equivalent version of
+uniqueness. For $J=\ML$ consider the condition that every
+intermediate logic with disjunction containing $\bigcap_n J_n$
+also contains some $J_n$. Equality $H=\ML$ implies this
+immediately. Conversely take $H$ as the extension of the
+intersection. Corollary~\ref{DP} then gives $\ML\subseteq H$.
+The condition is a statement about a decreasing sequence of
+logics. Ordinary compactness for derivations from an increasing
+union of premises does not give it.
+
+\begin{proposition}\label{warning}
+There is a decreasing sequence of logics stabilizing on every
+finite alphabet whose intersection is structurally complete
+with disjunction but contains no term of the sequence.
+\end{proposition}
+\begin{proof}
+Consider the following example above $\ML$. Partition Boolean
+assignments on $j$ fresh marker bits into their $2^j$ individual
+colours, for $j\ge1$. Put
+\[
+             D_j=\ML+\bigvee_{i=1}^{2^j}[i](p\lor\neg p),
+\]
+where $p$ is fresh. Each colour splits in two at the next stage,
+and forcing excluded middle under a guard implies it under both
+refinements. Thus $D_{j+1}\subseteq D_j$. The added axiom fails
+on a simplex with two vertices per colour, one positive and one
+negative for $p$. Hence $D_j\ne\ML$ for every $j$. Any extension
+with disjunction entails excluded middle by specializing the
+markers in a chosen disjunct. Since a consistent intermediate logic
+with disjunction cannot contain excluded middle, no $D_j$ has
+such an extension.
+
+For $k<j$ every instance of the displayed axiom in $k$ letters
+has an empty colour, so it holds intuitionistically. Indeed
+at most $2^k$ terminal patterns of the marker images can occur.
+Thus $D_j|_k=\ML|_k$ and $\bigcap_j D_j=\ML$, which is
+structurally complete with disjunction by Prucnal's theorem
+\cite{woj}.
+\end{proof}
+
+There is a related example within $[\IPC,\ML]$ with nonempty
+sets of extensions having disjunction. For $j\ge1$ take
+\[
+        E_j=\IPC+\left\{\,\bigvee_{i=1}^{2^j}[i]A:
+                                 A\in\ML\,\right\},
+\]
+using markers fresh for each $A$. Again these logics decrease
+and stabilize on $k$ letters for $j>k$, this time at $\IPC$.
+Each is contained in $\ML$. By disjunction and specialization
+their extensions with disjunction are exactly those of $\ML$.
+Yet $\IPC$ itself has disjunction and does not contain $\ML$.
+For example, Kreisel--Putnam fails on a root with three terminal
+successors forcing respectively only $p$, only $q$, and only
+$r$, with all three letters false at the root. The intersection
+here lacks structural completeness, as is also seen from the
+Kreisel--Putnam lower bound in \cite{woj}.
+
+The first example has no consistent extensions with disjunction
+at the finite stages. The second lacks structural completeness
+at the intersection. Neither decides the implication for the
+specific sequence in Theorem~\ref{main}, where both requirements
+hold. We have not settled the uniqueness problem.
+
+\begin{thebibliography}{9}
+\raggedright\small\setlength{\itemsep}{1pt}
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman
+and its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{common} \emph{A common terminal colour and finite simplex
+realization}, \texttt{ml-common-colour.tex}.
+\bibitem{iter} \emph{Iterating a single substitution with regular
+parameters in the Medvedev uniqueness problem},
+\texttt{ml-iteration.tex}.
+\bibitem{step} \emph{One additional assignment at a time in the
+Medvedev uniqueness problem}, \texttt{ml-one-step.tex}.
+\bibitem{exact} \emph{The exact iteration bound for one letter
+with regular parameters}, \texttt{ml-scalar-exact.tex}.
+\end{thebibliography}
+\end{document}

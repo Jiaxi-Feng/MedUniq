@@ -1,0 +1,573 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={Lifting at points seeing every terminal},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}Full terminal sets}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 26 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Req}{\mathcal J}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\Ter}{\operatorname{Ter}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\nil}{\mathord{\partial}}
+\newcommand{\rr}{\mathbin{\upharpoonright}}
+\newcommand{\st}{\mathbin{\ast}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\rightI}{\mathcal R_I}
+\newcommand{\finit}{\mathcal W}
+\newcommand{\extcl}{\mathcal E_I}
+\newcommand{\univI}{T_I}
+\newcommand{\fml}{\mathcal L}
+\newcommand{\al}{\Sigma}
+\newcommand{\mo}{m_i}
+\newcommand{\kw}{k}
+\newcommand{\oi}{\overline i}
+\newcommand{\RI}{\mathcal R_i}
+\newcommand{\vis}{\mathcal V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cw}{\operatorname{cw}}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\RG}{\mathcal R_G}
+\newcommand{\EG}{\mathcal E_G}
+\newcommand{\TG}{T_G}
+\newcommand{\mg}{m_G}
+\newcommand{\cls}{\mathcal C}
+\newcommand{\fs}{\mathcal S}
+\newcommand{\paral}{\mathrel{\Vert}}
+\newcommand{\ade}{\mathord{+}}
+\newcommand{\terset}{D}
+\newcommand{\full}{K}
+\newcommand{\tc}{\mu}
+\newcommand{\ineq}{\mathrel{\not\le}}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 26 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries Lifting at points seeing every terminal\par}
+\vspace{5pt}
+{\large\color{slate}A partial result on the uniqueness of Medvedev logic\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. In a finite rooted frame validating $H$,
+consider the points which still see all the terminals of the
+frame. If no chain of these points has more than four elements,
+a finite simplex covers the frame. In particular a finite frame
+separating $H$ from Medvedev logic needs height at least $k+4$
+for $k$ terminals. The proof moves a missed lift to the region
+seeing every terminal and identifies one terminal whose deletion
+makes three consecutive points agree.
+
+\section{The result}
+
+Structural completeness here means the usual finitary
+single-conclusion property. For an implication $A\to B$ outside
+$H$ there is a substitution $\sigma$ with $\sigma A\in H$ and
+$\sigma B\notin H$. The logic is closed under substitutions.
+Write $\ML$ for validity on the finite simplices
+\[
+       M_V=(2^V\setminus\{\emp\},\supseteq),\qquad 0<|V|<\infty .
+\]
+An increasing map is bounded if it takes every principal
+upset onto the principal upset of the image. A cover of a frame
+means a bounded surjection onto it. An order cover is written
+$a\prec t$ and means that $a<t$ with no intervening point.
+Height counts points of a longest chain.
+
+Let $F$ be a finite rooted frame with root $r$, terminal
+set $D$ and support $S(a)=D\cap\up a$. Put
+\[
+                    K=\{a\in F:S(a)=D\}.
+\]
+We call members of $K$ full points. For $U\subseteq D$ write
+$a\rr U$ for the least successor with support contained in $U$,
+using a formal greatest element $\nil$ if $S(a)\cap U=\emp$.
+Write $\oi=D\setminus\{i\}$.
+
+\begin{theorem}\label{main}
+Suppose $F$ validates $H$. If $K$ has height at most four,
+there is a finite simplex covering $F$. In particular this
+holds whenever $F$ has height at most $|D|+3$.
+\end{theorem}
+
+For example, this proves the implication from validity of $H$
+to validity of $\ML$ on all finite rooted frames of height at
+most five. The single-terminal case works at arbitrary height.
+There is no bound on the number of full points of a given rank
+in Theorem~\ref{main}.
+
+\subsection*{Restrictions and independent advances}
+
+We use the consequences of disjunction and structural
+completeness proved in \cite[Sections 2--4]{cover}.
+Each restriction exists, is increasing, has support
+$S(a)\cap U$, and the restrictions compose by intersection.
+For a partition of $D$, the projections of $a$ to the parts
+can be advanced independently, including deletion of any parts,
+provided at least one remains. That is, some point above $a$
+has exactly the prescribed restrictions. For two parts this
+follows from the regular guard lemma and strong union.
+Induction gives the general finite case.
+
+We also use these properties on principal cones of finite-alphabet
+free spaces and on products with deletion of rooted $H$-spaces.
+An $H$-space is a rooted Esakia space validating $H$ for clopen
+upset valuations. For a finite colouring of terminals the
+relevant guards for the colours must be clopen, as they are in
+all the applications below. Products with deletion are written
+$Y\odot V$. They use the coordinate order on the two factors,
+each with a greatest position $\nil$ adjoined for absence,
+excluding just $(\nil,\nil)$. The new position in each factor
+is isolated. Restrictions in a product are coordinatewise.
+A bounded map to $F$ respects restrictions for the terminal
+colours given by its own terminal values. Indeed it preserves
+the sets of colours and lifts the least restricted point.
+These facts for finite targets also follow by transferring the
+full finite diagram to a free space, as in \cite{pure}.
+
+\begin{lemma}\label{full}
+Let $U$ be such a space coloured by $D$, with all colours
+present at its root. Let $l:U\to F$ be increasing, preserve
+supports and respect restrictions. Then $l$ is bounded if
+it lifts every order cover in $K$ at every full point of $U$.
+\end{lemma}
+
+\begin{proof}
+Take $x\in U$, $S=S(x)$ and $a\ge l(x)$ with support $T$.
+Choose a full point $b$ in $U$ with $b\rr S=x$ by combining
+$x$ with the initial projection on the remaining colours.
+When $S=D$ use $x$ itself. We have $l(b)\rr T\le a$.
+In $F$ advance this last restriction to $a$, retaining the
+complementary projection of $l(b)$. This gives a full
+$d\ge l(b)$ with $d\rr T=a$. A saturated chain from $l(b)$
+to $d$ stays in $K$, so lift it to $b'\ge b$ with $l(b')=d$.
+Now $b'\rr T\ge b\rr S=x$ and $l(b'\rr T)=a$.
+\end{proof}
+
+Here is a way to obtain the hypotheses on $l$. Suppose $l$
+preserves supports and for every $d\ge l(x)$ there exists
+$y\ge x$ with $l(y)\le d$ and $S(l(y))=S(d)$. For
+$d=l(x)\rr T$ this implies $x\rr T\le y$, whence
+\[
+                 d\le l(x\rr T)\le l(y)\le d .
+\]
+This also covers restrictions to unions of several colours.
+
+\begin{proposition}\label{one}
+Suppose $K$ has a greatest point $z$ and, for some $i\in D$,
+\[
+                         r\rr\oi=z\rr\oi .
+\]
+Then a simplex covers $F$.
+\end{proposition}
+
+\begin{proof}
+Any finite order with least and greatest elements is covered
+by a finite simplex. Use one vertex per interior point and
+two more markers. If a marker is absent or two missing interior
+vertices are incomparable, take the greatest point. Otherwise
+take the largest missing interior point or the least point
+if none is missing. Deleting vertices gives the required lifts.
+For a one-point order use a single vertex.
+
+Use this construction for $K$, colouring its entire simplex
+by $i$. Adjoin one vertex for each member of $\oi$. At a team
+meeting the first simplex with label $a\in K$ and using the
+additional vertices $T\subseteq\oi$, give the label
+$a\rr(\{i\}\cup T)$. On a nonempty set $T$ of additional
+vertices alone use $r\rr T$. The latter is also $a\rr T$ for
+every $a\in K$ by the hypothesis. Hence the map is increasing,
+respects restrictions and preserves supports. On full teams it
+lifts all covers in $K$ and takes the root to $r$. Apply
+Lemma~\ref{full}.
+\end{proof}
+
+\section{A terminal for the missed lift}
+
+On $F$ take as parameters all upsets. Let $\mathcal R$ consist
+of the constants closed under meets, joins and implications
+with arbitrary antecedent into the class. For an upset $G$
+write $\mathcal R(G)$ for the same class with the additional
+starting cases $G\to A$ for all upsets $A$. For $a\in F$
+let $c(a)$ and $m_G(a)$ denote the greatest extensions of $a$
+agreeing on these two classes respectively.
+
+For clarity, if $\mathcal B$ is either class, its greatest
+extension is given by the prime filter
+\[
+   \{A:\text{every }R\in\mathcal B\text{ with }A\subseteq R
+                                               \text{ contains }a\}.
+\]
+For meet closure, if $A\land B$ entails $R$, use $B\to R$
+and $(B\to R)\to R$ in the class. For primality join two
+missed upper bounds. In the finite upset algebra this filter
+is evaluation at a point. Thus the maps are increasing,
+extensive and idempotent, with
+\[
+                  a\le m_G(a)\le c(a).
+\]
+All support tests belong to $\mathcal R$ since each test for
+support contained in a given set is a negation. In particular
+both maps preserve supports. Every maximal point $w$ of $K$
+satisfies $c(w)=w$. If $G$ contains every point missing $i$,
+then $m_G$ preserves the restriction to $\oi$. Indeed, for
+the guard $I_i$ of missing $i$, a test $I_i\to A$ is equivalent
+to $G\to(I_i\to A)$, and these tests read the restriction.
+
+\begin{theorem}\label{chain}
+If $F$ validates $H$ and has no simplex cover, there are
+$i\in D$, an upset $G$ containing all points missing $i$,
+and full points $b,a,t$ such that
+\begin{align}
+ & r\prec b\le a\prec t<m_G(t)\le c(t)=c(a),
+                      \qquad b\le m_G(r),\label{points}\\
+ & r\rr\oi=b\rr\oi,\qquad
+              a\rr\oi=t\rr\oi=m_G(t)\rr\oi .\label{same}
+\end{align}
+In particular the terminal in the first equality can be
+chosen to work for the entire second set of equalities.
+\end{theorem}
+
+We give the transfer details. We use the arbitrary guard
+theorem \cite[Theorem 1]{guard}, in just the following form.
+A finite clopen diagram over a rooted $H$-space may ask that
+a label see any specified set of labels. A designated upset
+of labels $G'$ is used as a guard. An upper labelling must
+satisfy the diagram. A lower labelling may be required
+to make strict increases inside downsets at its least
+record, and, at arbitrary records, to see a record in a
+downset with a prescribed list of true right formulas.
+One can protect any finite list of $\mathcal R(G')$ tests
+on the original labelling. If the original labelling satisfies
+all requirements, one obtains increasing clopen labellings
+$l,u$ on a product with deletion of rooted $H$-spaces, with
+the properties listed below.
+\begin{enumerate}[label=(\roman*)]
+\item $l$ starts at the original least record and satisfies the
+lower requirements. At the pure root of each non-vertex
+constituent its record belongs to $G'$.
+\item $u$ satisfies the upper diagram. At every position $l\le u$
+and they agree on all protected tests.
+\item Every position has a successor where both records equal
+its current upper record.
+\end{enumerate}
+The use of right formulas here is permitted because they
+have finite width, as proved in \cite{width}. A slice of a
+right formula at a fixed column is right on the row space.
+For a relative test the slice uses the guard on the pure
+row. In fact the guard at a mixed entry implies the guard at
+its pure row, so every guarded starting implication on a
+slice is equivalent to one with the pure guard added outside.
+The slice expansion of an implication uses all later columns,
+including absence, and the pure column checks. There are
+only finitely many distinct slices by clopen rectangles.
+
+\begin{proof}[Proof of Theorem~\ref{chain}]
+Begin with a bounded surjection to $F$ on a finite product of
+rooted $H$-spaces with deletion. It exists by using $F$ itself.
+Count the non-vertex constituents by the size of the support
+of their pure roots. Minimize the vector lexicographically,
+starting with the largest sizes. Some non-vertex factor $Y$
+remains. Let $L$ be its nonempty set of terminal colours, and
+write $C$ for the remaining product, allowing it to be absent.
+Use the guard
+\[
+                       G=\bigcup_{i\in L}I_i .
+\]
+Replacing $Y$ by any product whose non-vertex factors have
+proper subsets of $L$ as supports, leaving the pure $C$
+labelling unchanged, cannot give a bounded surjection to $F$.
+
+\subsection*{A free row and an upper row}
+Transfer the rows over $C$ to a whole free space $X$ on
+finitely many letters. More explicitly, a row includes its
+values at all positions of $C$ and at absence. There are
+finitely many possible rows. Attach to each the set of
+original rows reachable from it, ordered by reverse inclusion,
+and require visibility of each attached row. The attachments
+are clopen by the Esakia property. The finite diagram lemma
+\cite[Section 2]{cover}, applied to this augmented order, retains
+the least row. Recombining it with $C$ gives a bounded map
+$h:X\odot C\to F$ taking the root to $r$. An extension in
+$F$ lifts first at an original representative and then by
+the attached row requirement and the independent column move.
+All pure rows still have support contained in $L$.
+
+Let $G'$ be the guard $G$ on the pure rows, and write $T_{G'}$
+for the least theory in $X$ of valued products with every
+non-vertex pure factor satisfying $G'$. By
+\cite[Section 1]{guard} this theory is approximable by such
+products and agrees with the free root $o$ on $\mathcal R(G')$.
+For the root $c_0$ of $C$, or absence if appropriate, put
+\[
+                         s=h(T_{G'},c_0).
+\]
+We have $r<s\le m_G(r)$. The upper bound uses the slice
+property and boundedness of $h$. For strictness, approximate
+$T_{G'}$ on this row by an allowed product $V$, writing
+$w_v$ for the theory of a position $v$ of $V$ and
+$w_{\nil}=\nil$. This theory map is bounded onto the cone of
+its initial value by compactness and clopen separation.
+The map $(v,c')\mapsto h(w_v,c')$ on $V\odot C$ is bounded,
+and each non-vertex factor of $V$ has pure support properly
+contained in $L$. Hence $s=r$ would contradict minimality.
+
+Let $Z=V\odot C$ with root $z_0$, and use the bounded map
+\[
+                f(y,(v,c'))=h(y\st w_v,c')
+                      \qquad\text{on }X\odot Z .
+\]
+Here $\st$ is multiplication of theories by conjunction on
+independent factors with deletion, and $\nil$ is its identity
+\cite[Section 3]{cover}. Choose $x$ maximal with $f(x,z_0)=r$.
+Such points exist since $o\st w=o$ and the fibre is compact.
+For $y>x$ we have $r<f(y,z_0)\le s$. Define
+\[
+            A_s=\{d\in F:\exists b>r\quad b\le d,s\}.
+\]
+All entries of a strictly later row and all pure $Z$ labels
+belong to $A_s$.
+
+\subsection*{Recombining the two labellings}
+On $\up x$ take augmented rows of $f$ over $Z$, with the
+pure row guard just used. Require upper visibility of every
+attached original row, and protect all $\mathcal R(G)$
+tests on every entry. It suffices to use one formula for
+each of the finitely many upsets so defined on $F$ and
+one copy per distinct slice. The following are lower
+requirements.
+\begin{enumerate}
+\item For each attached row require a row at most this
+target on its original component, keeping every true
+$\mathcal R$ bit on the target at every entry. These are
+right lists by the slice property.
+\item For an entry $d\notin A_s$ in the least row at column
+$v$, consider each cover $d\prec t$. If that row or a pure
+column can supply it, no test is needed. Otherwise an
+actual strict row supplies $t$ at a later or equal column.
+Returning to $v$ keeps its entry above $d$ strictly, by
+membership in $A_s$, so gives $t$ itself. Require a strict
+increase of the least record within the downset testing
+that the entry at $v$ is at most $t$.
+\end{enumerate}
+Only $x$ has the least record, and there are only finitely
+many different requirements.
+
+Use the quoted transfer and recombine with $Z$, keeping the
+pure columns, to give maps $l,u$ to $F$. The upper one is
+bounded. The two maps agree on $\mathcal R(G)$ and at each
+position the upper value is attained by both on a successor.
+The lower is rooted and lifts all covers at points outside
+$A_s$. Moreover it satisfies
+\begin{equation}\label{weak}
+ d\ge l(p)\ \Longrightarrow\
+       \exists p'\ge p\quad l(p')\le d,\quad c(l(p'))=c(d).
+\end{equation}
+Indeed use a representative of the lower row for an old
+lift, then the first lower requirement at its target column.
+Pure column lifts use the original labels. The new labellings
+are increasing on the product by the pointwise row order and
+the original bounds at pure columns.
+
+The map $l$ cannot be bounded. Otherwise each non-vertex
+constituent replacing $\up x$ has pure support properly
+contained in $L$ by the lower guard. Those from $V$ already
+have that property, and pure $C$ labels are unchanged.
+This improves the original vector, a contradiction.
+
+\subsection*{The location of the change}
+The maps agree on supports, so $l$ has the actual supports
+for the colouring by the terminal values of $u$. In particular
+all colours occur since $l$ is rooted. By \eqref{weak} and
+the observation following Lemma~\ref{full}, $l$ respects
+restrictions. The lemma gives a missed order cover $a\prec t$
+with both points full, at some position $p$ with $l(p)=a$.
+This is an order cover in $F$ as well, since all points in
+the interval are full.
+
+We have $a\in A_s$, so choose $r\prec b\le a,s$.
+By \eqref{weak} we have $c(a)=c(t)$ since $t$ is missed.
+The value $u(p)$ cannot be at most $t$, since boundedness
+and the equalizing successor would give a lower lift of $t$.
+Consequently
+\[
+           u(p)\le m_G(a)\le m_G(t),\qquad t<m_G(t).
+\]
+The points in \eqref{points} are full by support preservation.
+
+The position $p$ has an actual row, since the pure columns
+are already bounded. Choose its lower representative $y\ge x$
+and let $v$ be its column. Lift $t$ in the original map $f$
+to a row $y'\ge y$ and column $v'\ge v$, allowing deletions.
+Then
+\[
+                   f(y,v')=a,\qquad f(y',v')=t .
+\]
+Indeed $a\le f(y,v')\le t$ and equality to $t$ would already
+give a lift by moving only the column in the new model.
+
+Connect $y$ to $y'$ by finitely many steps, each preserving
+the restriction away from a single terminal of the raw
+free cone. First remove raw terminals outside the terminal
+set of $y'$ by restrictions, one at a time. This stays
+below $y'$ and includes the case of deletion of the row.
+For the remaining same-support part use the interpolation
+lemma \cite[Lemma 7]{cover}. At the fixed column $v'$
+the values must make the change from $a$ to $t$ in one step.
+Let $i$ be the colour of the raw terminal for this step, so
+$i\in L$. A step preserving the restriction away from that
+terminal also preserves the restriction away from \emph{all}
+terminals of colour $i$, by composition. Colour restriction
+is coordinatewise and the original map $f$ is bounded. Hence
+\[
+                             a\rr\oi=t\rr\oi .
+\]
+Finally $G$ contains $I_i$, so $m_G$ preserves this restriction.
+Use $r\le b\le m_G(r)$ to obtain the first equality of
+\eqref{same} and apply preservation to $t$ for the last.
+\end{proof}
+
+\section{The height bound}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Suppose there is no cover by a simplex. Apply
+Theorem~\ref{chain}. If the height of $K$ is at most four,
+\eqref{points} forces
+\[
+                b=a,\qquad m_G(t)=c(t)=c(a)=:z .
+\]
+Since $r\le a\le m_G(r)\le c(r)$, we have $z=c(r)$.
+The chain $r<a<t<z$ shows that $z$ is maximal in $K$.
+Each maximal $w\in K$ has $w=c(w)\ge c(r)=z$.
+Thus $z$ is the greatest full point.
+Equation~\eqref{same} now gives $r\rr\oi=z\rr\oi$.
+Proposition~\ref{one} supplies the required simplex cover,
+a contradiction.
+
+Starting at the largest member of any full chain, delete
+one colour at a time by restriction down to a singleton
+support. This appends $|D|-1$ strict steps. Thus a frame
+of height at most $|D|+3$ has full height at most four.
+\end{proof}
+
+\begin{corollary}
+In the free space of $H$ on a finite alphabet, let $x$ omit
+a theorem of $\ML$. There is a chain of at least five points
+in $\up x$ with exactly the same terminal set as $x$.
+\end{corollary}
+
+\begin{proof}
+Suppose the full height of the cone were at most four.
+Its terminal set $D$ is finite. Each chain $x=x_0<\cdots<x_n$
+lifts to a weakly increasing chain of full points $y_j$ with
+$y_j\rr S(x_j)=x_j$. Start at $y_0=x$. At each step advance
+the projection on the new support to $x_{j+1}$, retaining the
+complement. Each step that keeps support unchanged is strict
+in the lifted chain. At most $|D|-1$ steps lose support, so
+$\up x$ has finite height.
+
+A finite-height cone in a finite-alphabet prime theory space
+is finite. Induct on height above a point, since the terminal
+theories are finite in number and a theory is determined by
+its atomic values and the set of its strict successor theories.
+For this last assertion use induction on formulas, testing
+an implication at the current point and its strict successors.
+Thus the cone is a finite $H$-frame. Theorem~\ref{main}
+gives a simplex cover, contradicting the omission.
+\end{proof}
+
+The proof requires no finite model property. The chain
+condition gives no upper bound on the full height of a
+general cone. Even in a finite frame of larger full height
+the intervals from $b$ to $a$ and from $m_G(t)$ to $c(t)$
+can be nontrivial, and the two equalities in
+\eqref{same} then need not connect the root to a greatest
+full point.
+
+\section{An equivalent problem with just full points}
+
+For $i\in D$ let $\sim_i$ on $K$ mean equality of restrictions
+to $\oi$. The following version keeps all the compatibility
+conditions but uses only one order of labels.
+
+\begin{proposition}
+A simplex covers $F$ if and only if for some nonempty finite
+sets $V_i$ there is a bounded surjection
+\[
+                      h:\prod_{i\in D}M_{V_i}\longrightarrow K
+\]
+such that varying only coordinate $i$ keeps the value in
+one $\sim_i$ class. This is the ordinary Cartesian product,
+so every coordinate is present.
+\end{proposition}
+
+\begin{proof}
+Given a simplex cover, partition its vertices by their
+terminal values. The restriction of the map to teams meeting
+all parts is bounded onto $K$, since a lift of a full point
+must be full. The required equalities follow by restriction.
+
+Conversely, take the disjoint union of the $V_i$. Complete
+any team of support $S$ by filling each missing part with
+the entire corresponding $V_i$. Take $h$ on this completion
+and restrict its value to $S$. This is independent of all
+the filling choices, by changing one at a time and composing
+restrictions. For nested teams choose nested completions,
+using the same parts at coordinates missing from the smaller
+team as in the completion of the larger one. This gives
+monotonicity. The same argument gives exact restrictions.
+Apply Lemma~\ref{full} and note that the full vertex set
+has label $r$.
+\end{proof}
+
+The equivalences in the proposition cannot simply be discarded.
+For instance, with one common greatest point for $K$, that
+order alone always has a simplex cover. Proposition~\ref{one}
+works because a single coordinate can carry all the changes
+on that cover.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{cover}\emph{Successor requests at the root and its covers},
+companion draft, 26 December 2026.
+\bibitem{pure}\emph{Products with prescribed pure parts},
+companion draft.
+\bibitem{guard}\emph{A transfer theorem for arbitrary guards},
+companion draft.
+\bibitem{width}\emph{Essential factors and finite simplex bounds},
+companion draft.
+\end{thebibliography}
+\end{document}

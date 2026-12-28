@@ -1,0 +1,675 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=25mm,top=25mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={Changing a single input on large products},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}One-letter changes}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 27 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.13em plus .04em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Req}{\mathcal J}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\Ter}{\operatorname{Ter}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\nil}{\mathord{\partial}}
+\newcommand{\rr}{\mathbin{\upharpoonright}}
+\newcommand{\st}{\mathbin{\ast}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\rightI}{\mathcal R_I}
+\newcommand{\finit}{\mathcal W}
+\newcommand{\extcl}{\mathcal E_I}
+\newcommand{\univI}{T_I}
+\newcommand{\fml}{\mathcal L}
+\newcommand{\al}{\Sigma}
+\newcommand{\mo}{m_i}
+\newcommand{\kw}{k}
+\newcommand{\oi}{\overline i}
+\newcommand{\RI}{\mathcal R_i}
+\newcommand{\vis}{\mathcal V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cw}{\operatorname{cw}}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\RG}{\mathcal R_G}
+\newcommand{\EG}{\mathcal E_G}
+\newcommand{\TG}{T_G}
+\newcommand{\mg}{m_G}
+\newcommand{\cls}{\mathcal C}
+\newcommand{\fs}{\mathcal S}
+\newcommand{\paral}{\mathrel{\Vert}}
+\newcommand{\ade}{\mathord{+}}
+\newcommand{\terset}{D}
+\newcommand{\full}{K}
+\newcommand{\tc}{\mu}
+\newcommand{\ineq}{\mathrel{\not\le}}
+\newcommand{\ep}{\mathcal E}
+\newcommand{\proj}{\rho}
+\newcommand{\rk}{\lambda}
+\newcommand{\rrf}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\amin}{a_*}
+\newcommand{\bmin}{b_*}
+\newcommand{\ma}{\mathcal M}
+\newcommand{\ca}{\mathcal A}
+\newcommand{\cb}{\mathcal B}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\Min}{\operatorname{Min}}
+\newcommand{\bx}{\mathsf X}
+\newcommand{\by}{\mathsf Y}
+\newcommand{\bp}{\mathsf P}
+\newcommand{\bq}{\mathsf Q}
+\newcommand{\bn}{\mathsf N}
+\newcommand{\bb}{\mathsf B}
+\newcommand{\nr}[1]{\neg_{#1}}
+\newcommand{\HG}{H_0}
+\newcommand{\pro}{\mathbin{\odot}}
+\newcommand{\ii}{\mathsf I}
+\newcommand{\jj}{\mathsf J}
+\newcommand{\mone}{m}
+\newcommand{\fail}{\not\Vdash}
+\newcommand{\fla}{\mathsf T}
+\newcommand{\Sb}{\mathcal S}
+\newcommand{\pen}{\mathcal P}
+\newcommand{\htest}{\mathsf H}
+\newcommand{\br}[1]{[#1]}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ax}{\mathsf A}
+\newcommand{\tp}{\mathrm{tp}}
+\newcommand{\NW}{\mathsf W}
+\newcommand{\halt}{\mathbf 0'}
+\newcommand{\data}{\mathsf D}
+\newcommand{\slot}{\mathsf S}
+\newcommand{\aux}{\mathsf L}
+\newcommand{\HH}{\mathsf{H}}
+\newcommand{\VV}{\mathsf{V}}
+\newcommand{\TT}{\mathsf{T}}
+\newcommand{\FR}{\mathsf{F}}
+\newcommand{\CPC}{\mathsf{CPC}}
+\newcommand{\FP}{\mathsf{A}^{\flat}}
+\newcommand{\leg}{\mathsf{Leg}}
+\newcommand{\gen}{\mathcal{W}}
+\newcommand{\dd}{\delta}
+\newcommand{\cst}{\operatorname{cost}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\KP}{\mathsf{KP}}
+\newcommand{\om}{\mathrel{\not\Vdash}}
+\newcommand{\ham}{\mathbin{\#}}
+\newcommand{\gd}{G}
+\newcommand{\sens}{\lambda}
+\newcommand{\Ft}{F_H}
+\newcommand{\out}{\mathcal O}
+\newcommand{\inds}{\mathcal I}
+\newcommand{\amb}{\mathcal U}
+\newcommand{\LB}{\mathsf{L}}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 27 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries Changing a single input on large products\par}
+\vspace{5pt}
+{\large\color{slate}Sharp bounds, finite Boolean tables and the Medvedev uniqueness question\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+For a structurally complete intermediate logic $H$ with the
+disjunction property we compare two ways of measuring a
+formula. One counts how many factors of a product can be
+essential to a failure. The other asks how many factors can
+be required for a change of a \emph{single letter} to change
+the answer. The bounds between the two are sharp. If $H$ is
+strictly below Medvedev logic, a fixed binary test with a
+regular second input realizes every finite Boolean table by
+varying just its first input. The choices of that input form a
+Boolean sublattice of an interval in the free algebra, with
+all entries dense and above the same regular element.
+The conclusions are conditional. They neither give a strict
+logic nor prove that one is impossible.
+
+\section{Counting factors and changes}
+
+Fix $H$ as above. By \cite{woj}, $H\subseteq\ML$, where
+$\ML$ is validity on all finite simplices $M_V$. These have
+nonempty subsets of a nonempty finite set $V$ as their points,
+ordered towards smaller subsets. A space will mean a nonempty
+rooted second-countable Esakia space validating $H$ under
+clopen upset valuations. We use the following two results from
+the companion notes.
+\begin{enumerate}[label=(\roman*)]
+\item A finite product with deletion of spaces is a space
+\cite[Section 5]{root}. A point has a nonempty set $S$ of retained
+coordinates and a point in each retained factor. It can advance
+in those factors independently and drop any coordinates while
+retaining at least one. Each piece with fixed $S$ is clopen
+with its product topology. The root retains all roots.
+\item If $A\in\ML\setminus H$, then $A$ has infinite cost
+in the sense below \cite{essential,cost}. The underlying
+splitting argument repeatedly replaces a nonordinary factor
+of an isolated failure by two essential factors.
+\end{enumerate}
+We need (ii) only for the applications to $\ML$ and the
+internal tests. All valuations on products may be arbitrary
+clopen upsets. The face on a nonempty set $J$ of indices
+consists of the points with $S\subseteq J$. This is a whole
+subproduct and an upper cone. Restricting to it leaves all
+formulas unchanged there.
+
+\begin{definition}
+The \emph{cost} $c(A)$ is the supremum of the positive integers
+$n$ such that in some product of $n$ spaces $A$ fails at the
+root and holds on all proper nonempty faces. For a letter $p$,
+let $\sens_p(A)$ be the supremum of the $n$ admitting two
+valuations on such a product with the following properties.
+\begin{enumerate}[label=(\alph*)]
+\item Only $p$ changes, and its value increases by exactly
+one nonempty clopen rectangle in the piece retaining all $n$
+factors. In symbols, $P^-\subset P^+$ and
+$P^+\setminus P^-=\prod_{i=1}^n B_i$ there.
+\item $A$ has different truth values at the root.
+\end{enumerate}
+The $B_i$ are clopen sets, with no separate order condition.
+Both $P^-$ and $P^+$ must be upsets. Empty suprema are zero.
+\end{definition}
+
+In this definition of change, the two readings of $A$ agree
+on all proper faces. There one reading is true by persistence.
+Consequently $\sens_p(A)\le c(A)$. We shall prove a converse
+bound that accounts for the positions of the letters.
+
+Assign numbers $k_p\in\mathbb N\cup\{\infty\}$ to the letters.
+Use the following weight, with the usual extended arithmetic,
+\[
+ \begin{aligned}
+ b_k(p)&=\max(1,k_p),& b_k(\bot)&=b_k(\top)=1,\\
+ b_k(E\land F)&=\max(b_k(E),b_k(F)),&
+ b_k(E\lor F)&=b_k(E)+b_k(F),\\
+ b_k(E\to F)&=b_k(F).
+ \end{aligned}
+\]
+Write $b$ if all letters have weight one.
+
+\begin{theorem}\label{bounds}
+With $k_p=\sens_p(A)$ and $k_*=\max_p k_p$ (zero if there
+are no letters),
+\[
+             k_*\ \le\ c(A)\ \le\ b_k(A)\
+                     \le\ b(A)\max(1,k_*).
+\]
+In particular, infinite cost requires infinite sensitivity
+in a letter occurring on a path from the root of the syntax
+tree that never enters the antecedent of an implication.
+\end{theorem}
+
+\begin{proof}
+On each piece with retained set $S$, an upset of the product
+restricts to a clopen upset in the ordinary Cartesian product
+of the corresponding spaces. Such an upset is a finite union
+of rectangles of clopen upsets. Indeed, separate each member
+from each nonmember by a clopen upset in a coordinate and
+use compactness twice. For two nested such upsets use all
+the resulting coordinate tests together. Their finite tuples
+of bits partition the piece into clopen rectangles, ordered by
+inclusion of the bits. Both upsets are unions of cells forming
+upsets in this finite order. The smaller can be increased to
+the larger one rectangle at a time by adding a maximal missing
+cell of the difference.
+
+Start with any valuation on an $n$-fold product. Process one
+letter $p$ at a time. Leave all pieces of size at most $k_p$
+as they are. In increasing order of size, for each larger $S$
+enlarge the value of $p$ to the set of points where \emph{every}
+nonempty proper projection already forces $p$. With no such
+projections this means the whole piece. This is a clopen upset
+within the piece, containing the old value. The rectangle
+procedure just given preserves persistence throughout. Moves
+to smaller pieces are allowed by the projection condition,
+and enlarging cannot break persistence from any larger piece.
+
+No single rectangle step changes the reading of $A$ at the
+root of any face $J$. If it did, $J$ would have to contain
+$S$. Group all factors of $J\setminus S$ with one factor
+of $S$, using the product with deletion as a new factor.
+The change is still a single clopen rectangle in the piece
+retaining all $|S|$ groups. In the group containing the extra
+indices it requires their absence, a clopen condition.
+This contradicts $|S|>\sens_p(A)$. The same argument works
+at any point by passing to cones of retained factors.
+
+After these operations, an omission of $p$ has a nonempty
+projection of size at most $\max(1,k_p)$ still omitting it,
+by successive projection. Induction gives the bound $b_k(E)$
+for an omission of any $E$. For disjunction take the union
+of two witnessing sets and use persistence. For implication
+advance to a witness, project it to a witness for omission
+of the consequent, and use those indices at the original point.
+The antecedent still holds at the projected witness. A constant
+failure needs just one index. Thus any original critical
+product for $A$ has size at most $b_k(A)$, since all face-root
+answers for $A$ are unchanged. This proves the theorem.
+\end{proof}
+
+\paragraph{Sharpness.}
+For $m,k\ge1$ use disjoint alphabets for $m$ formulas
+\[
+ D_j=\bigvee_{i=1}^{k}\neg q_{ji},\qquad
+ E_j=((p_j\leftrightarrow D_j)\to p_j),\qquad
+ A=\bigvee_{j=1}^m E_j .
+\]
+An omission of $E_j$ has a witness forcing the equivalence
+and omitting $D_j$. For each $q_{ji}$ choose a retained
+coordinate on which a further extension can force that
+letter. These at most $k$ coordinates together still omit
+$D_j$ at the projected witness and retain the equivalence.
+Thus $c(E_j)\le k$ and $c(A)\le mk$. A change of one letter
+affects only its own block, so $\sens_p(A)\le k$ for each $p$.
+
+Use a simplex with $mk$ vertices labelled $(j,i)$, each
+$q_{ji}$ true at its own vertex only. Put $p_j=D_j$.
+Each $E_j$ reads $D_j$, and only the whole team omits $A$.
+For sensitivity use just the $k$ vertices of block one and
+put $p_1=D_1$. In the other blocks set all $q_{ji}$ true and $p_j$
+false everywhere, so those disjuncts are false everywhere.
+Increasing $p_1$ just at the whole team makes $A$ true.
+These are products of one-point factors, including for $k=1$.
+Hence $c(A)=mk$, $k_*=k$ and $b(A)=m$.
+
+\paragraph{Reading arity by formulas.}
+Take a partition of the Boolean assignments of fresh bits into
+$n$ nonempty colours. Let $I_i$ negate the description of
+colour $i$. It says there is no terminal of that colour in
+the cone. Put
+\[
+ L_{p,n}(A)=
+ \left(\bigwedge_{i=1}^n\bigl(I_i\to(p\leftrightarrow p')\bigr)\right)
+       \to\bigl(A\leftrightarrow A[p'/p]\bigr)
+\]
+with $p'$ fresh, and let $l_p$ be the supremum of the $n$
+for which this test is outside $H$.
+\begin{proposition}\label{internal}
+For every $p$ one has $\sens_p(A)\le l_p\le c(A)$.
+In particular $c(A)$ is finite exactly when all these
+sequences of tests eventually hold.
+\end{proposition}
+\begin{proof}
+A witnessing product for sensitivity refutes the test by
+giving the factors distinct colours. Assign the bits constantly
+on pure factors and by conjunction elsewhere. Terminal colours
+then record exactly the retained factors. Conversely if
+$c(A)<n$, the result of \cite[Section 6]{cost} gives
+$(\bigwedge_i(I_i\to A))\to A$ in $H$, also with $p'$
+in place of $p$. Under the premise of $L_{p,n}(A)$ either
+reading of $A$ implies all the guarded tests for the other.
+For $n=1$ the converse simply uses that cost zero means an
+$H$-theorem.
+\end{proof}
+
+\section{Arbitrary tables with one variable input}
+
+\begin{lemma}\label{isolate}
+In any witness to $\sens_p(A)$ we can arrange that $A$
+fails only at the root in one valuation and holds everywhere
+in the other. Each factor then has an isolated root.
+If the supremum is infinite, one can fix which of the two
+valuations fails and obtain this conclusion for every positive
+arity.
+\end{lemma}
+\begin{proof}
+Move to a maximal failure for the failing reading. Such a
+point exists by compactness and closed order. It retains all
+factors since both readings agree and hold on proper faces.
+Restrict to the cones of its coordinates. The rectangle
+intersects this product in a rectangle, necessarily nonempty
+since the answers still differ. The singleton consisting of
+the full root is clopen by the omission test, so each of its
+coordinates is isolated in its own cone. If arities are
+unbounded, select one direction occurring unboundedly.
+Group into any smaller positive number of factors, requiring
+all the old components in each new rectangle.
+\end{proof}
+
+For a positive integer $n$ let $I_1,\ldots,I_n$ be finite
+nonempty sets. Denote by
+\[
+   \amb=\{(i,a): 1\le i\le n,\ a\in I_i\},\qquad
+   \inds=I_1\times\cdots\times I_n,\qquad
+   J_{\alpha}=\{(i,\alpha_i):1\le i\le n\}
+\]
+the copy indices, the table positions and the associated
+transversals. For $S\subseteq\amb$ use auxiliary letters $t_u$
+and write
+\[
+              g_S=\neg\neg\bigvee_{u\in S} t_u,\qquad
+              [S]F=(g_S\to F).
+\]
+The intended terminal valuations assign exactly one tag $t_u$
+per terminal. For table notation identify zero and one with
+the two choices of the changing letter, zero for its smaller
+value. A table is a subset $E\subseteq\inds$, with ones on $E$.
+
+\begin{theorem}\label{tables}
+Suppose $\sens_p(A)=\infty$. There is a bit
+$\varepsilon\in\{0,1\}$ such that for all the finite sets above
+the following are realized on one product.
+\begin{enumerate}[label=(\roman*)]
+\item There is one factor for every $u\in\amb$, and a fixed
+valuation of the tags and all letters of $A$ except $p$. There
+are clopen upsets $P_E$ for $p$ preserving intersections and
+unions of tables. In passing from $P_\emp$ to $P_E$ one adds
+exactly one disjoint clopen rectangle for each $\alpha\in E$,
+on the piece retaining precisely $J_\alpha$.
+\item On the face $J_\alpha$, $A(P_E)$ holds throughout
+unless $\mathbf 1_E(\alpha)=\varepsilon$. In this exceptional
+case it fails just at the root of that face. All readings
+agree and hold on every proper nonempty subface.
+\item At the full root, $[J_\alpha]A(P_E)$ fails precisely for
+$\mathbf 1_E(\alpha)=\varepsilon$. More generally, at a point
+$x$ the test fails precisely when the bit has this value and
+$x$ retains all the coordinates of $J_\alpha$ at their roots.
+\end{enumerate}
+Here $A(P_E)$ abbreviates evaluation with $p=P_E$ and the
+fixed other inputs. For $n\ge2$ all $P_E$ agree at terminals.
+\end{theorem}
+
+\begin{proof}
+Choose $n$ factors and two readings as in Lemma~\ref{isolate},
+taking $\varepsilon$ to be the failing bit. Make a copy of
+factor $i$ for each member of $I_i$. At points retaining at
+most one copy of each factor use the corresponding old values,
+forgetting the copy names. For a complete transversal use
+the reading specified by its bit. On incomplete transversals
+the two valuations agree, which proves consistency under deletion.
+If a point retains two copies of any one factor, assign all
+letters of $A$ false there. This is persistent, since such a
+point cannot extend a point with no repetitions. The assignments
+are clopen by finiteness of the pieces.
+
+Assign tag $t_u$ exactly on the pure face for $u$. Thus
+$g_S$ says that only copies in $S$ are retained. The faces
+$J_\alpha$ are the original valued products with the chosen
+readings. The differences of the input upsets are the stated
+disjoint rectangles. Any witness against the guarded test
+must be the root of the corresponding face, and it is accessible
+exactly in the circumstances in (iii).
+\end{proof}
+
+\paragraph{What a table does not prescribe.}
+The truth of $A(P_E)$ itself on a piece with repeated indices
+is not specified. Part (iii) determines the \emph{guarded}
+formulas everywhere, including on these pieces.
+
+\paragraph{A sharp rectangle count.}
+For $I_i$ all equal to the residues modulo $d$ choose the
+failing positions to be exactly those with
+$\sum_i\alpha_i=0\bmod d$. There are $d^{n-1}$ such positions.
+Any Cartesian rectangle contained in this set has at most one
+position, since changing just one coordinate would change the sum.
+Thus covering the set of failed positions by rectangles requires
+$d^{n-1}$ of them. This is the largest possible number for any
+Boolean table of this shape, by fixing all but the last coordinate
+and using one rectangle for each such choice. It is a bound on
+sets of \emph{positions}, independent of the sizes of the spaces.
+
+\section{Simultaneous realization by terms}
+
+Let $\Ft$ be the countably generated free Heyting algebra
+of $H$. It is the algebra of formulas up to $H$-equivalence.
+We use a basic consequence of structural completeness and
+disjunction. Any finite list of formulas true at a space root
+and any finite nonempty list omitted there can be simultaneously
+realized as ones and non-ones in $\Ft$. Indeed the implication
+from the conjunction of the first list to the disjunction of
+the second fails at the root. Structural completeness gives
+a single substitution making the conjunction a theorem and
+the disjunction a non-theorem. For this particular direction
+even the disjunction property is unnecessary. Keeping equations
+only requires their biconditionals.
+
+\begin{theorem}\label{free}
+Under the hypotheses of Theorem~\ref{tables} there are fixed
+term values for the other letters and the tags, and a lattice
+embedding $E\mapsto P_E$ of the Boolean lattice $2^{\inds}$
+in $\Ft$, with the following properties.
+\begin{enumerate}[label=(\roman*)]
+\item If $n\ge2$ all $\neg\neg P_E$ are equal. On every
+proper subface $S$ of any $J_\alpha$,
+$[S](P_E\leftrightarrow P_F)=1$ for all $E,F$.
+\item There are elements $d_\alpha<1$ such that
+\[
+ [J_\alpha]A(P_E)=
+ \begin{cases}
+ d_\alpha,&\mathbf 1_E(\alpha)=\varepsilon,\\
+ 1,&\mathbf 1_E(\alpha)\ne\varepsilon.
+ \end{cases}
+\]
+\item In the interval with bottom $a=\bigwedge_\alpha d_\alpha$
+and top $1$, the $d_\alpha$ generate a Heyting subalgebra
+isomorphic to the algebra of upsets of
+\[
+                  K=M_{I_1}\times\cdots\times M_{I_n}
+\]
+with its ordinary product order. Under the isomorphism
+$d_\alpha$ is the complement of the predecessors of the
+maximal point $(\{\alpha_1\},\ldots,\{\alpha_n\})$, including
+that point among its predecessors.
+\end{enumerate}
+In (i) and (ii) the brackets are evaluated with the same fixed
+tag values throughout. The embedding preserves binary meets
+and joins. Its bounds are $P_\emp,P_\inds$, not prescribed to
+be the bounds of $\Ft$.
+\end{theorem}
+
+\begin{proof}
+Begin on the product of Theorem~\ref{tables}. Treat each
+$P_E$ as the value of a distinct letter. Take the failed
+reading in (ii) for $d_\alpha$, for instance using the constant
+table with bit $\varepsilon$. On a given face $J_\alpha$ all
+tables with the same bit there give identical inputs. Thus
+(ii) holds as an identity of upsets and each $d_\alpha$ is
+proper. The lattice equations for $P_E$ follow from the
+disjoint increments. The nonempty increments separate distinct
+tables. The first assertion follows from terminal agreement
+and from agreement on incomplete transversals.
+
+It remains to check the implication operation in (iii).
+For each point $x$ put
+\[
+ R_i(x)=\{u\in I_i:\text{the coordinate }(i,u)
+                  \text{ is retained at its root in }x\}.
+\]
+By Theorem~\ref{tables}(iii), the order $W$ of omissions of
+$a$ consists precisely of points where all $R_i(x)$ are
+nonempty. The map $x\mapsto (R_i(x))_i$ on $W$ is continuous,
+increasing and bounded onto $K$. Roots of factors are clopen.
+A requested nonempty subset in each coordinate is achieved
+by deleting all other copies, keeping the indicated roots.
+In particular every point of $K$ is attained from the root.
+
+Intersecting with $W$ identifies the ambient interval
+$[a,1]$ of clopen upsets with the clopen upsets of $W$.
+The inverse adjoins the complement of $W$, so the induced
+implication checks exactly the successors in $W$. Pullback
+along the bounded surjection preserves implication by
+lifting witnesses and is injective by surjectivity. In this
+copy of the algebra, $d_\alpha$ has the stated description.
+These upsets generate all upsets of $K$. In fact the
+principal upset of $(S_1,\ldots,S_n)$ is
+\[
+              \bigwedge_{\alpha\notin\prod_i S_i}d_\alpha .
+\]
+A tuple of nonempty sets has every transversal inside
+$\prod_i S_i$ precisely when each component is contained
+in its corresponding $S_i$. Take joins for arbitrary upsets,
+using $a$ for the empty one.
+
+Now include the finitely many operation tables, expressed
+as equations in the terms just given, and the inequations
+between distinct elements. Include also (i), (ii), the input
+lattice table, all required distinctions and the terminal tag
+partition. The simultaneous realization observation puts all
+of them in $\Ft$ with one substitution. The implication in
+an upper interval is the ambient implication, since $x\to y$
+is above $y$. This proves (iii) in the free algebra.
+\end{proof}
+
+There is a single term operation extracting the meet of the
+failed positions of each table. With $G=\bigvee_\alpha g_{J_\alpha}$
+we have
+\[
+       G\to A(P_E)=
+             \bigwedge_{\mathbf 1_E(\alpha)=\varepsilon} d_\alpha .
+\]
+Distinct sets on the right give distinct elements by (iii),
+as can be checked at the maximal points. If $A\in\ML$ all
+the $d_\alpha$ are represented by Medvedev theorems, since
+they are guarded substitution instances. The same holds for
+every element of the displayed finite subalgebra.
+
+\section{Keeping a premise and using a regular parameter}
+
+\begin{corollary}\label{prem}
+Suppose $\Gamma$ is a finite list and
+$(\bigwedge\Gamma)\to B\in\ML\setminus H$.
+There is a fixed substitution $\sigma$ and one letter of
+$\sigma B$ to which Theorems~\ref{tables} and \ref{free}
+apply with $A=\sigma B$. Every member of $\sigma\Gamma$
+holds on the whole product for every table, including all
+pieces with repetitions, and has value one after the
+simultaneous term realization.
+\end{corollary}
+\begin{proof}
+Take $\sigma$ by structural completeness, so that
+$\sigma\Gamma\subseteq H$ and $\sigma B\notin H$.
+Then $\sigma B\in\ML$ by substitution and $H\subseteq\ML$.
+It has infinite cost, so Theorem~\ref{bounds} supplies the
+letter. All valuations and subsequent substitutions preserve
+the theorems $\sigma\Gamma$.
+\end{proof}
+
+The letter in Corollary~\ref{prem} is a raw letter of a
+substitution. The following special case allows direct control
+of the original input.
+
+\begin{theorem}\label{norm}
+Suppose for $C=\neg\neg q$ and a two-input term $L$ that
+\[
+     J=(\neg\neg p\land(C\to p))\to L(p,C)
+                         \quad\text{lies in }\ML\setminus H.
+\]
+All conclusions of Theorems~\ref{tables} and \ref{free} hold
+for $L(p,C)$ with changing input $p$, for every $n\ge2$.
+They can be realized with
+\[
+           \neg\neg P_E=1,\qquad C\le P_E\quad(E\subseteq\inds)
+\]
+and the same regular $C$ for all entries. In the free
+algebra every $L(P_E,C)$ is represented by a Medvedev theorem.
+\end{theorem}
+\begin{proof}
+Use the retraction from \cite{one}
+\[
+  U(p,q)= C\lor(\neg\neg p\to p),\qquad A=L(U(p,q),C).
+\]
+In intuitionistic logic $U$ is dense and above $C$. Indeed
+$\neg(\neg\neg p\to p)$ would imply both $\neg p$ and
+$\neg\neg p$. Under the premise of $J$, $U$ is equivalent
+to $p$. Substitution in $J$ and this equivalence show
+$A\in\ML\setminus H$. Changes of $q$ on a full piece with
+at least two factors leave terminal assignments unchanged,
+so $\sens_q(A)\le1$. Infinite cost and Theorem~\ref{bounds}
+give $\sens_p(A)=\infty$.
+
+Take the two raw readings of Lemma~\ref{isolate} for $A$
+at any arity at least two. On this pair $\neg\neg p$ has
+the same value, so the retracted readings $U^-,U^+$ are
+ordered. They are both dense and above $C$, and agree on
+all proper faces. Their difference could be larger than
+the original rectangle, since the implication in $U$
+also tests strict extensions.
+
+Refine $U^-\subseteq U^+$ on the full piece by the rectangle
+procedure of Theorem~\ref{bounds}. All intermediate values
+are dense and above $C$. Some step changes the answer to
+$L$ at the root. Pass again to a maximal failure, which
+retains all coordinates. The witnesses now change the actual
+first input by one rectangle. Select the same direction at
+unboundedly many arities and group down to any $n\ge2$.
+
+Carry out the copying argument of Theorem~\ref{tables} with
+these inputs. On pieces with repetitions put $q$ false but
+give the first input the value $C$ there, computed from the
+fixed terminal colours. This is persistent into pieces without
+repetitions because $C$ implies the first input there. Density
+holds by the terminal values. Include the two normalization
+equations when applying Theorem~\ref{free}. Finally $J\in\ML$
+and the normalized premise holds in $H$, so every
+$L(P_E,C)$ in the term realization is represented by a
+Medvedev theorem.
+\end{proof}
+
+By the one-sided reduction \cite[Theorem 1]{one}, a strict
+$H$ supplies some $J$ in Theorem~\ref{norm}. This is the only
+place where we use the reduction. In particular the same
+binary term and the same failing bit then work at \emph{every}
+arity $n\ge2$. Within each realization the second input is
+fixed even as the whole first-input lattice varies. The
+substitutions defining the realization may depend on the
+finite sets.
+
+\paragraph{A limitation of the conclusion.}
+The large lattices alone do not distinguish the logics.
+For example $L(p,C)=p$ exhibits the same table phenomenon
+on simplices, with $p$ dense for arities at least two.
+Take $C=\bot$ and, on a single transversal, let the smaller
+input hold exactly on the proper teams. The extra condition
+in Theorem~\ref{norm} is validity of the \emph{normalized}
+implication on every finite simplex. To settle uniqueness
+by these results one would have to rule out this additional
+condition together with the constructions above, or realize
+them in a strict logic. Neither implication follows from
+the size of a table.
+
+\begin{thebibliography}{9}
+\small\raggedright\setlength{\itemsep}{3pt}
+\bibitem{woj}P.~Wojtylak, \emph{On a problem of H.~Friedman
+and its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{root}\emph{Replacing an isolated root by a simplex},
+companion draft \texttt{root-replacement.pdf}.
+\bibitem{essential}\emph{Essential factors and finite simplex bounds},
+companion draft \texttt{essential-factors.pdf}.
+\bibitem{cost}\emph{How many factors are needed to refute a formula?},
+companion draft \texttt{factor-cost.pdf}.
+\bibitem{one}\emph{One constant pure side and the four conditions
+in the Medvedev uniqueness problem}, supplied research note
+\texttt{ml-one-side.tex}, 14 December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1101 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\KP}{\mathsf{KP}}
+\newcommand{\SU}{\mathsf{SU}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\kk}{[k]}
+\newcommand{\Max}{\operatorname{Max}}
+\title{Simultaneous witnesses in Medvedev logic\\
+and orientations of the Boolean cube}
+\author{Research note}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. We study $k$ requirements on witnesses in
+separate parts of a model, with a prescribed family of allowed
+simultaneous failures. A finite orientation test gives three cases.
+In the first the implication belongs to $H$ for every additional
+premise. In the second every failure in $H$ has a simplex
+refutation on exactly two vertices per part, and this bound is
+sharp. In the third an additional premise can express membership
+of an arbitrary formula in $H$, with the same translation working
+for Medvedev logic. The proof uses the intersection of terminal
+sets of strict successors of a maximal omission. For two terminal
+points it yields a compatibility condition on opposite lifts, and
+a characterization of simplex covers when the last mixed fibre
+has a greatest element. Without this last assumption a matrix
+argument bounds its number of maximal elements by two for the
+same family of frames. The unrestricted
+uniqueness problem remains open in this note.
+\end{abstract}
+
+\section{The test}
+
+Write $M_V$ for the order of nonempty subsets of a nonempty finite
+set $V$, ordered by reverse inclusion. Its elements are teams.
+Medvedev logic $\ML$ is validity on these simplices. Throughout,
+$H$ is an intermediate logic with the disjunction property which
+is structurally complete for ordinary single-conclusion rules.
+In particular, if $C\to D\notin H$, a substitution $\sigma$ makes
+$\sigma C\in H$ and $\sigma D\notin H$. We use
+$\KP\subseteq H\subseteq\ML$ and structural completeness of $\ML$
+\cite{woj}. No finite model property for $H$ is assumed.
+
+Fix $k\ge2$ and write $\kk=\{1,\ldots,k\}$. Colour Boolean
+assignments of some marker letters surjectively by $\kk$.
+For $S\subseteq\kk$ let $g_S$ be the double negation of a Boolean
+description of membership in $S$. It says that all terminal
+extensions have colours in $S$. Write $g_i=g_{\{i\}}$. Put
+\[
+ e=\bigvee_{i\in\kk}g_{\kk\setminus\{i\}},\qquad
+ P_i=g_i\to p_i,\qquad U_i=e\lor u_i,\qquad Z=\bigvee_i P_i ,
+\]
+with distinct fresh letters $p_i,u_i$. Call a point full if
+it omits $e$. At a full team $P_i$ reads $p_i$ on the entire
+part of colour $i$. Thus $Z$ fails only at full points.
+
+Let $\DD\subseteq 2^{\kk}$ be closed under taking subsets.
+Allow the empty family. Define
+\begin{align}
+ M&=\bigwedge_i\big((P_i\to U_i)\to(e\lor P_i)\big),\notag\\
+ N_\DD&=\bigwedge_{S\notin\DD}
+      \left(\bigwedge_{i\in\kk}P_i\ \to\ \bigvee_{i\in S}U_i\right),
+       \qquad
+ F_\DD(\Gamma)=(\Gamma\land M\land N_\DD)\to Z .             \label{test}
+\end{align}
+An empty disjunction is false. The extra premise $\Gamma$ may use
+any letters, including those just introduced. At a full point
+missing $P_i$, the condition $M$ requires a full successor forcing
+$P_i$ and missing $U_i$. At a point forcing every $P_i$, the
+condition $N_\DD$ requires $\{i: U_i\text{ fails}\}\in\DD$.
+This last equivalence uses downward closure.
+
+An orientation of the graph on $\{0,1\}^k$ with edges between
+strings differing in one bit gives each vertex a set of incoming
+directions. Call it allowed if each such set belongs to $\DD$.
+Equivalently label the vertices $v$ by sets $D_v\in\DD$ so that
+\begin{equation}\label{line}
+        i\in D_v\cup D_{v^{(i)}} \qquad(v\in\{0,1\}^k,\ i\in\kk),
+\end{equation}
+where $v^{(i)}$ flips bit $i$. Direct each edge towards an endpoint
+carrying its direction. Downward closure permits discarding any
+unused memberships. In a second test for a set
+$I\subseteq\kk$, use the cube on $\kk\setminus I$, requiring
+at each vertex that adjoining all of $I$ to its incoming
+directions gives a member of $\DD$. Equivalently use
+\eqref{line} on the remaining directions with $I$ included in
+every label. A zero-dimensional cube has one vertex. Write
+$\mathcal I$ for the family of sets passing this test. It is
+downward closed, since a labelling extends by ignoring the
+new bits. The first test is $\eps\in\mathcal I$. The second
+test for a direction $i$ means $\{i\}\in\mathcal I$.
+
+\begin{theorem}\label{main}
+Exactly one of the following cases applies.
+\begin{enumerate}
+\item If no orientation is allowed, $F_\DD(\Gamma)\in H$ for
+every $\Gamma$.
+\item If an orientation is allowed but the second test fails for
+each $i$, then, for every $\Gamma$,
+\[
+ F_\DD(\Gamma)\in H \quad\Longleftrightarrow\quad
+ F_\DD(\Gamma)\in\ML \quad\Longleftrightarrow\quad
+ M_{2k}\models F_\DD(\Gamma).
+\]
+Here $M_n$ denotes a simplex on $n$ vertices. Each failure in
+$H$ can be realized with exactly two vertices of each colour.
+Already for $\Gamma=\top$ the minimum is $2k$.
+\item If the second test succeeds for some $i$, there is an
+effective premise $\Gamma_B$ for every formula $B$ such that
+\[
+             F_\DD(\Gamma_B)\in J
+                  \quad\Longleftrightarrow\quad B\in J
+                    \qquad(J=H,\ \ML).
+\]
+Writing $\mu$ for the least number of vertices in a simplex
+refutation, with value $\infty$ in the absence of a refutation,
+one has $\mu(F_\DD(\Gamma_B))=\mu(B)+2k-1$.
+\end{enumerate}
+\end{theorem}
+
+In the last case agreement for all additional premises is
+equivalent to $H=\ML$. In the second case the same finite test
+works regardless of the implication depth or number of letters
+in the additional premise.
+
+\section{Two facts about the free model}
+
+Use the prime-filter space $X$ of the free $H$-algebra on a
+finite alphabet large enough for the formulas under consideration.
+The points are prime theories, the order is inclusion and the
+least point is the theory of $H$. The maximal points are the
+Boolean assignments. Write $T(x)=\Max(\up x)$. The space is
+compact with closed order. Formula upsets are clopen, and every
+clopen upset is a formula value by order separation and compactness.
+These statements apply to relative clopen upsets of a closed
+cone as well, since its two compact parts can be separated in $X$.
+A nonempty clopen set admits a maximal point, by taking an upper
+bound of a chain in its closure.
+
+Here are the product facts needed below, with the relevant
+arguments included. For a finite partition of the terminal
+assignments the regular guard of a part $S$ is defined as above.
+If the part occurs at $x$, there is a least successor $x[S]$
+with terminals in that part. Adjoin the guard to the prime
+filter. The generated filter is proper by presence, and prime
+by Kreisel--Putnam. Its terminal set is the intersection with
+that part, and $g_S\to A$ reads $A$ at $x[S]$, with truth
+on absence.
+
+For two complementary guards $D,D'$ the restrictions can be
+advanced independently. We recall the argument of
+\cite[Section 2]{binary}. The strong union law is
+\[
+ \big(((\neg a\to b)\land(\neg b\to a))\to(u\lor v)\big)
+                  \ \to\ ((a\to u)\lor(b\to v)).
+\]
+Indeed if both concluding implications are unproved, use
+structural completeness to make $a$ a theorem while leaving
+$u$ unproved, and separately $b$ a theorem leaving $v$ unproved.
+Paste the two substitutions by taking for each letter the
+disjunction of its images guarded by $\neg t,\neg\neg t$
+respectively, for fresh $t$. On the first region the new $a$
+holds and on the second the new $b$ holds. Hence both negated
+antecedent implications hold everywhere. A theorem premise of
+the rule would yield a theorem disjunction of the two pasted
+consequents, impossible by disjunction and specialization of $t$
+to constants. Structural completeness proves the law.
+
+For prescribed $y\ge x[D]$, $z\ge x[D']$, add to $x$ every
+$D\to a$ for $a\in y$ and every $D'\to b$ for $b\in z$,
+excluding the ideal generated by the two filter complements.
+A conflict would give
+\[
+ ((D\to a)\land(D'\to b))\to(u\lor v)\in x,\quad
+             a\in y,\ b\in z,\ u\notin y,\ v\notin z .
+\]
+Strong union with $D\land a,D'\land b$ in the two antecedent
+positions gives a contradiction at $y$ or $z$. Indeed the
+inner conjunction with those positions entails
+$(D\to a)\land(D'\to b)$, since $D$ rules out $D'$ and conversely. Prime-filter separation thus gives
+an extension contained in both filters with the prescribed
+restrictions. Either region may also be discarded by passing
+to a pure point.
+
+A product with deletion retains any nonempty set of coordinates,
+and successors may advance or delete coordinates independently,
+keeping at least one. A map is bounded if it takes every upper
+cone onto the cone of its image. By the preceding argument and
+iteration, the available restrictions give a bounded surjection
+from a cone onto the product with deletion of its pure cones.
+The inverse image of a formula upset on one coordinate, tested
+when present, is read by a bracket. Testing the retained set
+uses guards and their Boolean complements as clopen sets.
+
+We also use products of arbitrary free cones and finite simplices
+with valuations clopen on each retained set. Such valuations
+validate $H$ if persistent. To see this, introduce fresh bits
+for a partition into as many tags as there are factors. On a
+pure tag forget the tag bits to map onto the original free
+space. This is bounded by prime-filter separation along the
+inclusion of the original algebra, and is onto by specialization
+of the tag bits. A finite simplex can be obtained instead by
+reading the terminal colours on that tag, with fresh bits for
+its vertices. The least restriction to each smaller nonempty
+set of colours proves boundedness. Combining the maps with
+the preceding restriction map gives a continuous bounded
+surjection, and one restricts to a cone over a preimage of the
+desired tuple of roots. Inverse images of the proposed upset
+valuations are relatively clopen, hence formula values. This
+proves the claim by substitution. Products of finite simplices
+are themselves simplices on disjoint unions.
+
+\section{A property of strict successors}
+
+\begin{lemma}\label{spread}
+Let $x$ be a nonmaximal point of $X$. For every $w>x$ one can
+choose $z$ with $x<z\le w$ and
+\[
+                          |T(x)\setminus T(z)|\le1.
+\]
+Unless $\up x$ is the three-point order consisting of $x$ and
+two incomparable maximal points, the choices can be made so
+that the sets $T(z)$ for \emph{all} $w>x$ intersect pairwise.
+\end{lemma}
+\begin{proof}
+If $T(w)=T(x)$ take $w$. Otherwise discard a single terminal
+of $T(x)$ absent at $w$ and take the least restriction to the
+remaining terminals. This gives the first assertion and pairwise
+intersection when $|T(x)|\ge3$. A single terminal needs no change.
+
+Suppose $T(x)=\{s,t\}$. For $w$ retaining both terminals use
+$w$ itself. For the single-terminal cases, if
+$x[\{s\}]<s$, paste $s$ and $x[\{t\}]$ above $x$. The result
+is strictly above $x$, retains both terminals and lies below
+every $w$ with sole terminal $t$. Thus all choices can be
+made to retain $s$. The same proof applies with $s,t$ exchanged
+if $x[\{t\}]<t$. In the remaining case both restrictions are
+terminal. Then any strict successor with one terminal is that
+terminal itself. If $v>x$ with both terminals exists, take
+$v$ for these two successors. Otherwise the cone has precisely
+the exceptional three points.
+\end{proof}
+
+\section{Proof of the orientation test}
+
+Suppose $F_\DD(\Gamma)\notin H$. Choose a substitution making
+the antecedent a theorem and leaving $Z$ unproved. In the
+following argument all the displayed tests are read after this
+substitution. Use the finite alphabet of its inputs. The colours
+are now a Boolean partition of the terminal assignments. All
+parts are present since each $P_i$ fails at the free root.
+In part $i$ choose a maximal point $x_i$ omitting $p_i$ within
+that pure part. Existence follows by failure of $P_i$ and
+compactness.
+
+Take the product with deletion of the $\up x_i$. Keep all raw
+inputs on the pure parts, assigning them false on tuples with
+at least two entries. This is a persistent valuation of the
+kind justified in Section 2. In particular the substituted
+$\Gamma,M,N_\DD$ hold throughout. On a full tuple $P_i$ reads
+the pure $p_i$ in coordinate $i$. At the root every $P_i$ fails.
+With all other coordinates terminal, $M$ requires a strict
+advance of $x_i$ forcing $P_i$ and keeping $U_i$ false.
+Consequently none of the $x_i$ is maximal in $X$.
+Every strict advance forces the pure $p_i$.
+
+Write $T_i=T(x_i)$. For each $i$ and each tuple $s$ of terminals
+in the other directions, select a witness $w>x_i$ just obtained.
+Replace $w$ by $z_i(s)$ from Lemma~\ref{spread}, retaining the
+other coordinates $s$. Since $x_i<z_i(s)\le w$, the new point
+still forces $P_i$ and omits $U_i$.
+
+\begin{lemma}\label{cube}
+Let $I$ consist of all $i$ for which $\up x_i$ is not the
+three-point order of Lemma~\ref{spread}. Then $I\in\mathcal I$.
+\end{lemma}
+\begin{proof}
+Write $\mathcal Z_i$ for the set of all the chosen $z_i(s)$
+in direction $i$. For $i\in I$ any two of these points have
+a common terminal. We first prove the following simultaneous
+assertion. For any $J\subseteq I$ and fixed terminals in
+all coordinates outside $J$, one can put a member of
+$\mathcal Z_j$ in each coordinate $j\in J$ so that all $U_j$
+for $j\in J$ fail at the resulting tuple.
+
+Induct on $|J|$, the empty case being immediate. Take $i\in J$
+and choose two distinct terminals $t,t'$ in $T_i$, repeating
+the sole terminal if necessary. Apply induction for
+$J\setminus\{i\}$ with $t$ and with $t'$ in place $i$.
+For each $j\in J\setminus\{i\}$ choose a common terminal of
+the two resulting entries in $\mathcal Z_j$. Together with the
+fixed terminals outside $J$ these give a tuple of partners $s$
+for $i$. Some $b\in\{t,t'\}$ belongs to $T(z_i(s))$, since
+at most one terminal is lost and the last one cannot be lost.
+In the induction tuple for $b$, replace $b$ by $z_i(s)$.
+This moves down, preserving the earlier omissions. The new
+tuple also lies below the witness with partners $s$ in direction
+$i$, so it omits $U_i$. This proves the assertion.
+
+In each coordinate outside $I$ use its two terminals as the
+two bit values. For a tuple $s$ of these bits let $v(s)$ be
+a tuple given by the assertion for $J=I$. For $j\notin I$
+put $j$ in the label at $s$ if there is some choice of
+terminals above the entries of $v(s)$ in $I$ such that, with
+these choices and the remaining bits as partners $b$ for $j$,
+\[
+                              s_j\in T(z_j(b)).
+\]
+Also put all of $I$ in the label. It belongs to $\DD$.
+Indeed for each included $j\notin I$ replace $s_j$ in $v(s)$
+by its witnessing $z_j(b)$, allowing different partner choices
+for different $j$. Every replacement moves down. The combined
+tuple lies below every one of the witnesses, since the entries
+in $I$ lie below the chosen terminals. Thus all indicated
+$U_j$ fail together and all $P_j$ hold, proving the claim
+by $N_\DD$. Failure at a witness need not persist to its
+terminals, which is why we used a common lower tuple.
+
+If $s,s'$ differ in direction $j$, choose common terminals
+for the entries of $v(s),v(s')$ in $I$. With the other fixed
+bits this gives the same partners $b$ for $j$. As $z_j(b)$
+retains at least one of the two terminals, $j$ occurs in at
+least one label. This is the required cube condition.
+\end{proof}
+
+In particular the first test always succeeds in the presence
+of a refutation. The lemma constrains all the directions in $I$
+jointly, even if their cones are infinite.
+\subsection*{The first two cases}
+
+Lemma~\ref{cube} proves case 1. In case 2 all the cones are
+three-point orders, so the product used above is $M_{2k}$.
+It realizes the entire substituted premise and omits the
+substituted conclusion. Reading the substituted letters as
+the new valuation gives the required refutation, with two
+vertices per colour. The converse follows from $H\subseteq\ML$.
+
+For sharpness take an allowed orientation with labels $D_v$.
+Use two vertices per colour and let $p_i$ hold on each singleton
+of colour $i$ but fail on their pair. Give it no other truths.
+A terminal tuple $v$ now denotes the team choosing one vertex
+per colour. Set $u_i$ false on precisely the teams containing
+some such transversal $v$ with $i\in D_v$. These are persistent
+valuations. At full teams with all $P_i$ true we have exactly
+the specified labels. If $P_i$ fails on a full team, choose one
+vertex in each other part. By \eqref{line} one of the two
+vertices in part $i$ completes a transversal witnessing $M$.
+Thus the root refutes $F_\DD(\top)$. Conversely in any simplex
+refutation pass to a team forcing the premise and missing $Z$.
+No colour can have a single vertex there, since its $P_i$
+could not be made true at a full subteam. This proves sharpness.
+
+\subsection*{An unrestricted direction}
+
+Suppose the second test succeeds for $i$. Let $D_s$ be its
+labels, indexed by the other $k-1$ bits and including $i$
+everywhere. Rename the variables of $B$ away from the displayed
+tests. With fresh $t$ put
+\[
+  R=\neg\neg t,\qquad
+  C_B=\neg t\lor R\lor(R\to B),\qquad
+  \Gamma_B=g_i\to(p_i\leftrightarrow C_B).
+\]
+If $B\in J$, then $C_B\in J$ and $\Gamma_B$ implies $P_i$
+in $J$. Conversely, a simplex failure requires in colour $i$
+both terminal values of $t$ and a nonempty team forcing $R$
+and missing $B$. All other parts need two vertices each, as
+above. This gives the stated lower bound.
+
+For $B\notin H$ take a free cone $Y$ refuting $B$ at its
+root. For a simplex failure of $B$ use a witnessing simplex
+instead. Form the product with deletion of $Y$, one extra
+vertex and $k-1$ two-vertex simplices. The first two factors
+together have colour $i$. Set $t$ true on the pure $Y$-part
+only. Assign marker bits on pure parts so that the terminal
+colours are as specified, and retain the valuation of $B$
+on $Y$, setting its letters false elsewhere. Use $C_B$ for
+$p_i$ on the pure part of colour $i$ and false elsewhere.
+This value is persistent and relatively clopen. Explicitly on
+the part retaining both $Y$ and the extra vertex, $C_B$ reads
+$B$ at the $Y$-entry, and when just one is present it is true.
+For each $j\ne i$ let $p_j$ hold just at its two pure singletons.
+Every $P_j$ fails at the product root.
+
+Take $u_i$ false everywhere. On a full tuple let $u_j$ for
+$j\ne i$ fail precisely when some choice of one vertex in each
+part other than $i$ gives $s$ with $j\in D_s$. Give $u_j$
+truth at nonfull points. When all $P_j$ hold at a full point,
+the other parts are singletons and its failure set is $D_s$.
+For $M$ in direction $i$, advance that part to a terminal.
+In any other direction choose singletons in the other two-vertex
+parts and apply \eqref{line}, retaining the part of colour $i$.
+The valuation is clopen on each retained set and persistent.
+This proves the refutation in $H$, and on a simplex gives the
+upper bound with $2k-1$ extra vertices. This completes the proof
+of Theorem~\ref{main}.
+
+\subsection*{Prescribing several directions at once}
+
+\begin{theorem}\label{joint}
+Let $\eps\ne I\subseteq\kk$. For $i\in I$ let $B_i$ be arbitrary
+formulas, renamed on disjoint fresh alphabets. There is one
+effective premise $\Gamma_{\mathbf B}$ independent of $\DD$
+such that for $J=H$ and $J=\ML$
+\[
+ F_\DD(\Gamma_{\mathbf B})\notin J
+  \quad\Longleftrightarrow\quad
+ I\in\mathcal I\ \text{ and }\ B_i\notin J\ \text{for every }i\in I .
+\]
+If $I\in\mathcal I$, the exact minimum simplex size is
+$2k+\sum_{i\in I}\mu(B_i)$. If all the $B_i$ hold on $M_2$,
+one may instead use the premise
+$\bigwedge_{i\in I}(g_i\to(p_i\leftrightarrow B_i))$
+with the same equivalence and minimum
+$2(k-|I|)+\sum_{i\in I}\mu(B_i)$.
+\end{theorem}
+\begin{proof}
+For each $i\in I$ use fresh bits giving three subcolours
+$0,1,2$ and let $r_{ih}$ be the regular guard for subcolour
+$h$. Write $d_{ih}$ for the guard for its complement. Put
+\[
+ C_i=\bigvee_{h=0}^2 d_{ih}\ \lor\ (r_{i0}\to B_i),\qquad
+ \Gamma_{\mathbf B}=\bigwedge_{i\in I}
+                         (g_i\to(p_i\leftrightarrow C_i)).
+\]
+In the free product construction of Lemma~\ref{cube}, failure
+of the pure $p_i$ at $x_i$ now entails the presence of all
+three subcolours and failure of the substituted $B_i$ at
+some extension. Thus $B_i\notin J$ and $i$ is among the
+directions of the lemma. Downward closure gives $I\in\mathcal I$.
+On a simplex the subcolour zero part requires at least
+$\mu(B_i)$ vertices and the two other subcolours need one each.
+
+Conversely choose labels on the cube outside $I$ containing
+$I$ everywhere. In each direction of $I$ use a refuting free
+cone for $B_i$ with subcolour zero and two extra vertices,
+one per remaining subcolour. Use the product with deletion,
+setting $p_i$ equal to $C_i$ on that pure colour. This value
+is clopen on each retained set, since with all three parts
+present it reads $B_i$ on the first factor. Give $u_i$ no
+truths for $i\in I$. Use exactly the two-vertex parts and
+the rule for $u_j$ in the preceding construction for $j\notin I$,
+reading the labels on the remaining cube. When all $P_j$ hold
+on a full tuple the parts outside $I$ are singletons, so its
+omissions are allowed. Every part of $I$ can advance to
+a terminal to witness its condition, and the other witnesses
+follow from the edge conditions. This proves sufficiency and
+gives equality in the simplex bound when the minima are finite.
+
+For the alternative premise the substituted $B_i$ cannot fail
+on a three-point cone, by validity on $M_2$ under all valuations.
+The necessity argument therefore still works. In the converse
+omit the two extra vertices. Every terminal forces $B_i$,
+since $M_2$ contains a singleton cone. The same proof applies.
+\end{proof}
+
+For instance, if $\DD=\{D:|D|\le l\}$ with $0\le l\le k$,
+then $I\in\mathcal I$ precisely when $k+|I|\le2l$.
+Counting the incoming edges on the remaining cube gives
+necessity. For sufficiency divide the remaining directions into
+two groups differing in size by at most one and use them on
+the two parities, adjoining $I$ throughout. Thus the largest
+possible number of directions supporting arbitrary prescribed
+failures is $2l-k$ when $2l\ge k$.
+
+\begin{corollary}\label{graph}
+Suppose $\DD$ consists of the independent sets of a graph
+on $\kk$. The first test succeeds precisely for bipartite
+graphs. In that case the second test succeeds for exactly
+the isolated vertices.
+\end{corollary}
+\begin{proof}
+A bipartition gives labels by using one side on the even
+vertices of the cube and the other on the odd vertices.
+Conversely, for each direction $i$ at least half the vertices
+carry $i$, by the edge condition. For adjacent directions
+the two sets are disjoint, hence complements. An odd cycle
+is impossible. A direction present everywhere must be isolated,
+and an isolated direction can be adjoined to every label.
+\end{proof}
+
+For example, prohibiting every pair of simultaneous omissions
+makes the implication a theorem when $k\ge3$. For two directions
+the sharp bound is four, with the two omissions alternating
+on the four transversals. More generally, if there are positive
+weights $w_i$ such that $\sum_{i\in D}w_i\le\frac12\sum_i w_i$
+for every $D\in\DD$, the second test cannot succeed. Each
+direction would be present at least half the time and one
+everywhere, contradicting the bound on the average.
+
+\section{Several requests in each direction}
+
+The preceding test also has a finite version in which the
+requests in one direction can conflict with one another.
+For each $i$ take a nonempty finite set $R_i$ of requests,
+disjoint for different $i$. Write $R=\bigcup_i R_i$. Give
+each $r\in R$ its own letter $u_r$ and let $U_r=e\lor u_r$.
+Keep $P_i,Z$ as before, take $\DD$ downward closed in $2^R$,
+and replace $M,N_\DD$ by
+\[
+ M^*=\bigwedge_i\bigwedge_{r\in R_i}
+             ((P_i\to U_r)\to(e\lor P_i)),\qquad
+ N^*_\DD=\bigwedge_{S\notin\DD}
+         \left(\bigwedge_i P_i\ \to\ \bigvee_{r\in S}U_r\right).
+\]
+Let $F^*_\DD(\Gamma)$ denote the resulting implication.
+
+For $I\subseteq\kk$ ask for labels
+$L_s\subseteq\bigcup_{j\notin I}R_j$ on the cube outside $I$
+such that
+\begin{align}
+ R_j&\subseteq L_s\cup L_{s^{(j)}} \quad(j\notin I),\notag\\
+ L_s\cup\{\rho_i:i\in I\}&\in\DD
+                 \quad\text{for every }\rho\in\prod_{i\in I}R_i .
+                                                            \label{multi}
+\end{align}
+For $I=\eps$ the product consists of the empty choice.
+Call $I$ feasible when such labels exist.
+
+\begin{theorem}\label{several}
+If no set is feasible, $F^*_\DD(\Gamma)\in H$ for all $\Gamma$.
+If only the empty set is feasible, membership in $H$ is
+equivalent to validity on $M_{2k}$, with the same sharp bound
+as in Theorem~\ref{main}. For each feasible nonempty $I$
+there is a premise $\Gamma_{\mathbf B}$ such that
+\[
+   F^*_\DD(\Gamma_{\mathbf B})\notin J
+       \quad\Longleftrightarrow\quad
+               B_i\notin J \text{ for all } i\in I
+                                  \qquad (J=H,\ \ML)
+\]
+for arbitrary $B_i$ on disjoint fresh alphabets. With
+$m_i=\max(2,|R_i|)$ the exact minimum simplex size is
+\[
+             2(k-|I|)+\sum_{i\in I}(\mu(B_i)+m_i).
+\]
+\end{theorem}
+\begin{proof}
+Repeat the construction of Section 4. For request $r\in R_i$
+and partners $b$ take the adjusted witness $z_{i,r}(b)$.
+Lemma~\ref{spread} gives the same pairwise intersection property
+across all requests and all partners on each side $i$ whose
+cone is not a three-point order. Let $I$ be exactly these
+directions.
+
+For each fixed choice $\rho$ on $I$ and tuple $s$ of the
+remaining bits, the simultaneous assertion in Lemma~\ref{cube}
+gives $v_\rho(s)$ missing every $U_{\rho_i}$. Its entries
+in $I$ are among the adjusted witnesses, and its other entries
+are $s$. For $j\notin I$ include $r\in R_j$ in $L_s$ if
+\emph{for every} $\rho$ there is a choice of terminals
+above the entries of $v_\rho(s)$ in $I$ which, together with
+the other bits, gives partners $b$ with
+$s_j\in T(z_{j,r}(b))$.
+
+If $r$ is missing at both ends of its edge, take a choice
+$\rho$ witnessing absence at the first end and a possibly
+different $\rho'$ at the second. In each direction in $I$ the
+two selected points have a common terminal. The resulting
+partners $b$ are the same at both ends, and $z_{j,r}(b)$
+retains at least one endpoint. This contradicts one of the
+two absences. For the second condition in \eqref{multi}, fix
+$\rho$. Every included $r\in R_j$ has a witness for this
+choice. Since $j\notin I$, the only strict advances in
+coordinate $j$ are its two terminals. Hence $z_{j,r}(b)$
+is $s_j$ itself. The tuple $v_\rho(s)$ lies below the witness
+for every included request at once, even when several are
+in the same direction. This proves \eqref{multi}. Thus $I$
+is feasible. If only the empty set can occur, the refuting
+product is $M_{2k}$. For sharpness use the construction for
+$\Gamma=\top$ in Section 4 with one omission set per request
+as specified by the labels for $\eps$.
+
+Now fix a feasible nonempty $I$. In part $i\in I$ use regular
+subcolour guards for slots $0,1,\ldots,m_i$. As in
+Theorem~\ref{joint} write $r_{i0}$ for the guard of slot zero
+and $d_{ih}$ for the guard excluding slot $h$. Use
+\[
+ C_i=(r_{i0}\to B_i)\lor\bigvee_{h=1}^{m_i}d_{ih},
+ \qquad \Gamma_{\mathbf B}=
+       \bigwedge_{i\in I}(g_i\to(p_i\leftrightarrow C_i)).
+\]
+The necessity and size lower bounds follow from failure in
+each pure part. For sufficiency choose a refuting factor for
+$B_i$ in slot zero and one vertex per other slot. Use the
+same product and valuations of the $p_i$ as in
+Theorem~\ref{joint}. For $j\notin I$ keep two vertices and
+read $L_s$ on choices of one vertex per such part. For
+$r\in R_j$ set $u_r$ false on a full tuple exactly when
+some choice of retained vertices gives $s$ with $r\in L_s$.
+Use truth elsewhere.
+
+In direction $i\in I$ assign a distinct nonzero slot $h(r)$
+to every $r\in R_i$. Make $u_r$ false precisely on full tuples
+where slot zero of this direction is present and omits $B_i$,
+and every nonzero slot of this direction except possibly
+$h(r)$ is present. These failure sets are clopen downsets.
+If $P_i$ fails, delete slot $h(r)$ to witness this request.
+If $P_i$ holds, at most one such request can fail its $U_r$,
+since then its own slot has to be absent. At full tuples with
+all $P_i$ true the other parts have just one vertex each.
+Consequently \eqref{multi} and downward closure imply $N^*_\DD$.
+The edge conditions supply the witnesses outside $I$ as before.
+This proves the assertion, including the exact size.
+\end{proof}
+
+For example take $k=2$, $|R_1|=3$, $|R_2|=1$ and allow every
+set meeting $R_1$ in at most one member. The empty set is
+infeasible since two endpoints cannot carry all three requests.
+The set $\{1\}$ is feasible by putting the sole request of
+direction two everywhere on its one-dimensional cube.
+Thus even the implication with no extra premise can fail
+although the full cube has no labelling. Indeed any
+refutation with an extra premise still refutes the implication
+when that premise is dropped.
+
+\section{A compatibility condition on two sides}
+
+Let $F$ be a finite rooted $H$-frame, so every valuation validates
+$H$. Suppose it has exactly two maximal elements $c,d$. Write
+$A,B$ for the points seeing just $c$ or just $d$, respectively,
+and $K$ for those seeing both. At $x\in K$ write
+$\pi x=(\alpha x,\beta x)$ for its two least pure successors.
+Set $K_{ab}=\{x\in K:\pi x=(a,b)\}$.
+Write $a\prec a'$ for a cover in $A$ and similarly in $B$.
+
+We recall two facts. First, the pure projections exist and from
+$x$ one can lift any pair $(a',b')\ge\pi x$ to some $y\ge x$ in
+$K$ of that projection. Indeed a nonempty pure part in a cone
+has a least point by $\KP$, since otherwise it is covered by
+two proper upsets. For the lift, apply strong union with the
+two principal upsets of $a',b'$ and the complements of their
+respective downsets as the consequent valuations. The conclusion
+fails at $x$. A witness to failure of the premise lies below both
+points, with all its pure successors on the respective sides
+above them. Second, for a mixed point of projection $(a,b)$,
+each pure cone is exactly the cone of the corresponding
+projection. These facts also hold on simplices for any
+partition of the vertices.
+
+We use a finite diagram. For a finite poset $G$ name each upset
+by a letter and assert the tables for both constants, meet,
+join and implication by equivalences. Where the diagram holds,
+the true names at each point form a prime filter of the finite
+upset lattice, hence specify one point of $G$. The resulting
+map is increasing and bounded. For any $v$ above a point's image,
+the implication from the name of $\up v$ to that of
+$\up v\setminus\{v\}$ fails there, supplying a lift of $v$.
+Consequently the map also preserves least pure projections
+whenever the source colours are read from the terminal images.
+Indeed a preimage of the target projection lies above the
+source projection, and the other inequality follows by leastness.
+
+\begin{theorem}\label{cross}
+Fix $x\in K$ of projection $(a,b)$, with $a\prec a'$ and
+$b\prec b'$. Suppose
+\[
+ u\in K_{a'd},\qquad v\in K_{cb'},\qquad
+ K_{ad}\cap\up x\subseteq\dn u,\qquad
+ K_{cb}\cap\up x\subseteq\dn v .
+\]
+Then either there is $w\in K_{a'b'}\cap\up x$ below both $u,v$,
+or $a'=c,\ b'=d$ and $u,v$ are distinct maximal mixed points.
+In the latter case some cone rooted at a point above $x$ with
+projection $(a,b)$ is a bounded image of $M_4$. Its four mixed
+edges are labelled alternately $u,v$.
+\end{theorem}
+\begin{proof}
+Suppose the common lower point does not exist.
+Use the two-direction test with $\DD=\{\eps,\{1\},\{2\}\}$.
+In $\Gamma$ impose the diagram of $\up x$. Identify the marker
+letter defining the second colour with the name of $\{d\}$,
+and identify $p_1,p_2$ with the names of the pure upsets
+strictly above $a,b$ on their respective sides. Identify
+$u_1,u_2$ with the names of the complements of $\dn u,\dn v$
+in the cone. All identifications are equivalences.
+
+On $\up x$ the identity valuation forces $\Gamma$ and omits
+$Z$ at $x$. At a mixed point missing $P_1$, lift its projection
+to $(a,d)$. The resulting point lies below $u$, so that $u$
+witnesses the first requirement of $M$. The other requirement
+is symmetric. At a mixed point where both $P_i$ hold, omission
+of both $U_i$ would give a common lower point of projection
+$(a',b')$ by the cover assumptions. Hence $N_\DD$ holds.
+Thus $F_\DD(\Gamma)\notin H$.
+
+By Theorem~\ref{main} and Corollary~\ref{graph}, the premise
+is realized with $Z$ false at the root on two vertices per side.
+The diagram gives a bounded map into $\up x$ whose root image
+has projection $(a,b)$. Each mixed edge maps to a maximal
+mixed point because its proper successors are pure. At each
+team with both first vertices and one second vertex, $M$
+requires an edge below $u$, since $P_1$ fails there by the
+unchanged first part. Likewise with sides exchanged for $v$.
+Thus $u,v$ are themselves maximal mixed points, with projections
+$(c,d)$ by the lifting property. They are distinct by the
+assumed absence of a common lower point. The edge requirements
+on the two rows and two columns force alternation.
+\end{proof}
+
+\section{Replacing the last mixed fibre}
+
+Here is an application where the compatibility condition is
+decisive. Take finite posets $A,B$, each having a least and a
+greatest element, each of size at least two. Denote their
+greatest elements by $c,d$. Let $Q$ be a nonempty finite poset.
+Use $A,B$ as the disjoint pure parts. In the mixed part start
+with $A\times B$ and replace $(c,d)$ by $Q$. Every other
+mixed point is below every point of $Q$. A mixed point is
+below precisely the pure points above the corresponding
+projections, with $\pi q=(c,d)$ for $q\in Q$. Call this
+frame $F(A,B;Q)$.
+
+\begin{theorem}\label{corner}
+If $Q$ has a greatest point, the following are equivalent.
+\begin{enumerate}
+\item $F(A,B;Q)$ validates $H$.
+\item $Q$ has a least point.
+\item $F(A,B;Q)$ has a simplex cover, that is, a bounded
+surjection onto it from a finite simplex.
+\end{enumerate}
+In fact, without the greatest point assumption, the first
+condition requires either a least point of $Q$ or a two-point
+antichain $Q$.
+\end{theorem}
+\begin{proof}
+Choose $a\prec c$, $b\prec d$ and $x=(a,b)$. If $Q$ has
+two distinct minimal elements $u,v$, Theorem~\ref{cross} applies
+and its first alternative is impossible. Its four-vertex
+conclusion gives a bounded surjection onto $\up x$, since
+the fibre of $(a,b)$ is a singleton. A team with both first
+vertices and just one second vertex maps to $(a,d)$, and
+hence must see every member of $Q$. Only its two mixed edges
+can supply them. Thus $Q$ consists of exactly $u,v$.
+This proves the general necessary condition and gives
+$1\Rightarrow2$ when there is a greatest point.
+
+Assume $Q$ has least point $q_0$ and greatest point $q_1$.
+We give a cover. On the first side take one vertex for each
+interior element of $A$ (neither least nor greatest), two spare
+vertices, and three vertices $(q,l)$ for each $q\in Q$,
+$1\le l\le3$. Take a disjoint copy of this construction for
+$B$. The indexed vertices on the two sides correspond by their
+indices. In a nonempty pure team consider the vertices omitted
+on its side. If a spare or indexed vertex is omitted, or the
+omitted interior elements do not form a chain, use the greatest
+value. Otherwise use the greatest omitted element, or the least
+value for no omissions. This is a bounded surjection on each
+pure side. A higher interior point can be appended to the chain,
+and the greatest value can be reached by omitting one spare.
+In particular one can advance to the greatest value without
+making any new indexed omission.
+
+On a mixed team use the pair of pure values until both are
+greatest. At that point put
+\[
+ E=\{q\in Q:\text{some index }(q,l)\text{ is omitted on both
+ sides}\}.
+\]
+Use $q_0$ for empty $E$, the greatest member for a nonempty
+chain, and $q_1$ otherwise. These assignments increase under
+deletion. Before the last fibre is reached, at least one side
+has omitted no indexed vertex. Thus by advancing to the two
+greatest values without new indexed omissions one reaches
+$q_0$. All other prescribed projection advances outside the
+last fibre follow from the pure maps.
+
+Inside the last fibre, suppose a strictly higher value $q$ is
+required. The old set $E$ is empty or a chain bounded by the
+old value. Among the three indices for $q$ at most one on each
+side is blocked by being the last vertex of its team. Choose
+an unblocked index and delete its vertices wherever still
+present. Exactly $q$ is added to $E$, giving the desired value.
+Pure advances are obtained by dropping the other side and
+using the pure maps. This proves back in all cases, hence
+$2\Rightarrow3$. Finally $3\Rightarrow1$ follows by pullback
+and $H\subseteq\ML$.
+\end{proof}
+
+For example, let both pure parts be two-point chains and
+let $Q$ have two incomparable points below a greatest point.
+The resulting ten-point frame has greatest elements in every
+projection fibre. Every increase of projections lifts, and
+every interval between mixed points contains both intermediate
+corners obtained by changing just one projection. Nevertheless
+it fails every $H$ under consideration. Thus these order
+properties alone do not imply the compatibility of
+Theorem~\ref{cross}.
+
+\subsection*{The two-point exception}
+
+For a nontrivial $A$ as above let $A^\dagger$ be formed by
+replacing its greatest point $c$ by two incomparable maximal
+points above all the others. Define $B^\dagger$ likewise.
+
+\begin{proposition}\label{two}
+For $Q$ a two-point antichain, $F(A,B;Q)$ validates $H$ if
+and only if both $A^\dagger,B^\dagger$ validate $H$. The same
+equivalence holds for the existence of simplex covers.
+\end{proposition}
+\begin{proof}
+Assume $F=F(A,B;Q)$ validates $H$. Apply structural completeness
+to the full diagram of $F$ with conclusion the name of the
+complement of its root. The identity valuation refutes the
+implication. A substitution proving the diagram while omitting
+the conclusion therefore gives a bounded surjection $h:X\to F$
+with clopen fibres. Let $s$ be the least restriction of the root
+to the first side, and $t$ a terminal on the second side.
+
+Apply the same substituted diagram on the product with deletion
+of $\up s$ and $\{t\}$, with the original raw valuations on the
+pure parts and false letters at pairs. Write $f$ for the resulting
+bounded map. Its pure restrictions are the corresponding parts
+of $h$. Thus $\pi f(z,t)=(h(z),d)$. All fibres on this slice
+are relatively clopen. Indeed for each raw formula on the slice,
+atoms are false, lattice operations are pointwise, and implication
+takes the implication between the two slice readings together
+with its two pure checks. Induction gives formula values on
+$\up s$.
+
+Keep $h(z)$ when it is strictly below $c$, and split $c$
+according to $f(z,t)\in Q$ when $h(z)=c$. This is increasing
+since $Q$ is an antichain. It lifts all advances below $c$ by
+$h$. From $h(z)<c$ the pair maps to $(h(z),d)$, which sees
+both members of $Q$. Each lift by $f$ must have the form
+$(z',t)$ with $h(z')=c$. This proves back onto $A^\dagger$,
+and the clopen fibres give validity of $H$ there by pullback.
+The other side is symmetric. Given a simplex cover of $F$,
+the same argument restricts the original map to the first full
+colour class and pairs its teams with one fixed vertex of the
+second colour. This gives a simplex cover of $A^\dagger$,
+and likewise for $B^\dagger$.
+
+Conversely, take the product with deletion of $A^\dagger$
+and $B^\dagger$. Collapse each pair of terminal copies on
+the pure sides. Use the collapsed projection pair on mixed
+points, except when both coordinates are terminal. Label the
+copies on each side by bits and use their sum modulo two
+to choose a member of $Q$ there. This map is bounded onto
+$F$. Indeed if one coordinate is still nonterminal, either bit
+can be chosen there at a terminal advance, and advances to
+other mixed or pure values use the coordinate orders. The
+product has a simplex cover if both factors have one. If
+both validate $H$, apply the same full-diagram argument to
+each, giving bounded surjections from free models with clopen
+fibres. Their product maps boundedly onto the finite product,
+since each coordinate lifts independently. Section 2 then
+gives validity of $H$ on the product by pullback.
+\end{proof}
+
+For two-element chains $A,B$ both split frames are two-vertex
+simplices. Thus the exceptional alternating pattern of
+Theorem~\ref{cross} does occur.
+
+
+\section{Why at most two maximal points remain}
+
+We keep the frame $F(A,B;Q)$ of Section 7. In this section
+$Q$ may have a least point without having a greatest point.
+The following elementary fact restricts the remaining cases.
+
+\begin{lemma}\label{matrix}
+Let a nonempty finite rectangular matrix have the same set of
+symbols in every row and every column. Suppose that in each
+two-by-two submatrix any two distinct symbols occurring there
+also occur together in some row or some column of that
+submatrix. There are at most two symbols.
+\end{lemma}
+\begin{proof}
+In particular two distinct symbols cannot be confined to
+opposite corners. The hypothesis is unchanged if several
+symbols are identified. If there are at least three, merge
+them to leave three, written $0,1,2$.
+
+Two rows displaying the columns $(0,1)$ and $(1,0)$ must
+agree wherever one of them has a $2$. Indeed a column mixing
+$2$ with $0$ or $1$ contradicts the hypothesis with one of
+the two displayed columns. The same observation holds
+for columns and for permutations of the symbols.
+
+Choose a row $x$ with as many zeros as possible. In a column
+$j$ where $x_j=1$ choose $y$ with $y_j=0$. In some column
+$l$ we have $x_l=0$ and $y_l\ne0$ by maximality of the zero
+count. Thus $y_l=1$, since $2$ would put $1,2$ in opposite
+corners with the other diagonal zero. In the same way choose
+a row $z$ exchanging $0,2$ with $x$ on two columns, one of
+which, say $m$, has $x_m=2$ and $z_m=0$.
+
+By the observation, $z_j=1$ and $y_m=2$. Applying it to the
+columns $j,l$ shows that $z_l$ cannot be $2$. Applying it to
+the rows $x,z$ shows that $z_l$ cannot be $1$. Hence $z_l=0$.
+Now $y,z$ exchange $0,1$ on $j,l$ but disagree at $m$ where
+$y_m=2$. This is impossible.
+\end{proof}
+
+\begin{theorem}\label{twoMax}
+If $F(A,B;Q)$ validates $H$, then $|\Max Q|\le2$.
+If $Q$ has a least point, it is itself an $H$-frame.
+The bound two is attained even for rooted $Q$ and arbitrary
+pure orders $A,B$ as in Section 7.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{corner} it suffices for the upper bound to
+treat rooted $Q$. Choose $a\prec c,\ b\prec d$. As in
+Proposition~\ref{two} obtain a full-diagram map
+$h:X\to F(A,B;Q)$ on a finite input alphabet. Choose $x,y$
+maximal in the fibres of $a,b$ respectively. Apply the same
+diagram substitution on $(\up x)\star(\up y)$ with raw
+letters false on mixed pairs. Write $f$ for the bounded map.
+For $z\ge x,w\ge y$,
+\[
+                        \pi f(z,w)=(h(z),h(w)).
+\]
+Indeed the pure values are those of $h$, and the two least
+pure successors of the pair are $z,w$. Every strict advance
+of $x$ maps to $c$ and every strict advance of $y$ to $d$.
+
+Fix $i\in T(x)$. The point $(i,y)$ maps to $(c,b)$ and
+sees the least point of $Q$. Its lift has form $(i,w)$
+with $w>y$. Then $w'\mapsto f(i,w')$ on $\up w$ is bounded
+onto $Q$, since a lift inside $Q$ must retain both coordinates.
+The fibres are relatively clopen by the slice argument of
+Proposition~\ref{two}. Hence $Q$ validates $H$.
+
+Form the matrix $f(i,j)$ with $i\in T(x)$ and $j\in T(y)$.
+Its entries belong to $\Max Q$ by back. Every row contains
+every member of $\Max Q$, since $(i,y)$ sees all of $Q$
+and a lift of a maximal member can advance its second
+coordinate to a terminal without changing its mixed label.
+Using $(x,j)$ gives the same assertion for columns.
+
+Suppose $|\Max Q|\ge3$. Both dimensions then have size at
+least three. Take any two rows and two columns. Restrict $x$
+and $y$ respectively to these chosen terminal pairs. Both
+restrictions are strict advances, so the resulting tuple
+maps to some $q\in Q$. The maximal points of $Q$ above $q$
+are exactly the entries in this submatrix. More generally
+the same description holds on any mixed advance, using the
+rectangle of its remaining terminals. One inclusion uses
+monotonicity and the other lifts a maximal label and then
+advances both retained coordinates to terminals.
+
+For any two distinct entries of the submatrix, restrict $q$
+within $Q$ to just those two maximal points. This least
+restriction exists by $\KP$ on the $H$-frame $Q$. Lifting
+it gives a subrectangle with precisely these two symbols.
+If the symbols do not share a row or column in the original
+two-by-two submatrix, no such rectangle is possible. Indeed
+each would be confined to one of two opposite corners, and
+their containing rectangle includes the other two corners.
+Lemma~\ref{matrix} now gives a contradiction.
+
+For sharpness let $Q=M_2$. On each pure side take the pure
+construction of Theorem~\ref{corner} with its interior vertices,
+two spares and two distinguished vertices, the latter in
+place of all the indexed vertices. Omitting either distinguished
+vertex gives the greatest projection. Give the two distinguished
+vertices opposite bits and all remaining vertices arbitrary
+bits. Until both projections are greatest, use the projection
+pair. When both are greatest, use as the member of $M_2$ the
+set of sums modulo two across all retained cross-pairs.
+This is increasing. From any earlier mixed pair, a side with
+nongreatest projection still has both distinguished vertices
+and may advance to its greatest projection by omitting a spare
+while retaining both. Thus the entire two-element set is
+reachable. Inside $M_2$ any singleton value present is
+reached by its witnessing edge. All pure and earlier projection
+lifts are as in Theorem~\ref{corner}. This supplies a simplex
+cover and proves sharpness.
+\end{proof}
+
+Consequently a minimum finite rooted $H$-frame without a
+simplex cover, if it has the form $F(A,B;Q)$, must have
+rooted $Q$ with exactly two maximal points, and $Q$ itself
+must have a simplex cover. Indeed the antichain case reduces
+to the two smaller frames of Proposition~\ref{two}. In the
+rooted case apply Theorems~\ref{corner} and~\ref{twoMax} and
+minimality. The next construction gives one extension criterion.
+The general extension problem remains open here.
+
+
+\begin{proposition}\label{extend}
+Suppose $Q$ has two incomparable maximal points, each above
+every other point, and the order $C$ after removing those two
+points has a least and a greatest element. Then $F(A,B;Q)$ has
+a simplex cover.
+\end{proposition}
+\begin{proof}
+Combine the two preceding cover constructions. Use the two
+distinguished vertices on each side with opposite bits as
+in Theorem~\ref{twoMax}, and also five indexed vertices
+$(z,l)$ for each $z\in C$ on each side. All vertices have
+bits. Omission of any distinguished or indexed vertex gives the
+greatest pure projection on that side. Use the earlier pure
+and mixed maps until both projections are greatest.
+
+At that stage, if the sums across retained pairs have just
+one value, use the corresponding maximal point of $Q$.
+If both sums occur, read a point of $C$ by the common omitted
+indices as in Theorem~\ref{corner}. Use its least element for
+no common omissions, the greatest member for a nonempty chain,
+and the greatest element of $C$ otherwise. This is increasing,
+since loss of one sum passes above every member of $C$.
+The least element of $C$ is accessible from every earlier
+mixed point by omitting spares where needed. This preserves
+both bits on at least one side and creates no common indexed
+omission. Both maximal points are available from a team
+showing both sums, by retaining one cross-pair at a time.
+
+For an advance within $C$ reserve two cross-pairs witnessing
+different sums. They use at most two vertices on either side.
+At most four of the five indices for the desired value
+meet these reserved vertices. Delete the vertices with a
+remaining index where still present. Both sums survive, and
+the argument in Theorem~\ref{corner} gives precisely the
+desired increase. The pure lifts are unchanged.
+\end{proof}
+
+\section{A formula consequence of the matrix lemma}
+
+The bound on the number of symbols also has a version requiring
+no finite diagram or frame assumption. Take two colours
+and use $e,P_1,P_2,Z$ from Section 1. Use $m\ge3$ further
+letters $q_i$ and put
+\[
+   D_i=q_i\to e,\qquad
+   L_{ij}=\bigwedge_{\ell\notin\{i,j\}}D_\ell .
+\]
+Let $\Theta$ be the conjunction of the following formulas
+for the indicated single indices and distinct pairs $i,j$.
+\begin{align*}
+ &((\bigvee_i q_i)\to e)\to e,\qquad (q_i\land q_j)\to e,\\
+ &D_i\to(e\lor(P_1\land P_2)),\\
+ &\big(P_1\land P_2\land
+       (L_{ij}\to(D_i\lor D_j))\big)\to(D_i\lor D_j).
+\end{align*}
+Among the mixed points, $D_i$ means that symbol $i$ is
+inaccessible. The last condition says that, once both
+$P_1,P_2$ hold, any two accessible symbols can be isolated
+together.
+
+\begin{theorem}\label{symbols}
+For every $m\ge3$ we have $\Theta\to Z\in H$.
+The assertion fails for $m=2$ even in $\ML$.
+\end{theorem}
+\begin{proof}
+If the assertion fails in $H$, repeat Section 4 up to the
+product of two pure cones rooted at maximal omissions $x,y$.
+This step only needs the theorem premise after substitution
+and failure of both $P_i$ at the product root. At each terminal
+pair exactly one $q_i$ holds by the first line of $\Theta$,
+since that pair has no strictly higher mixed successor.
+Record this symbol in a matrix. At any mixed tuple the
+accessible symbols are precisely the entries on its rectangle
+of terminal extensions. Indeed any mixed witness can advance
+to terminal entries by persistence.
+
+With one coordinate fixed to a terminal and the other at
+its root, one $P_i$ still fails. The second line gives all
+symbols. Hence every row and every column contains all
+$m$ symbols. Both dimensions have size at least three.
+Restrict each root to any two of its terminals as in
+Theorem~\ref{twoMax}. The resulting two-by-two rectangle
+is at a tuple forcing both $P_i$. By the last line, any
+two distinct symbols present can be isolated on a subrectangle.
+This contradicts Lemma~\ref{matrix}.
+
+For two symbols take two vertices on each side. Make the pure
+$p_i$ true just on the singletons of its own side. Label mixed
+edges by the alternating two-by-two matrix, giving $q_i$
+truth at the edges of its symbol and at every pure point,
+with no other truths. Each mixed team sees an edge and every
+mixed team larger than an edge sees both symbols. At a mixed
+team forcing both $P_i$ only one symbol occurs. These facts
+give $\Theta$ at the root while $Z$ fails there.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman
+and its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{binary} \emph{Detecting proper extensions by admissible
+rules with a fixed two-letter conclusion}, the proof of the restriction lemma in
+\texttt{ml-binary-extension.tex}, Section 2, companion note.
+\end{thebibliography}
+\end{document}

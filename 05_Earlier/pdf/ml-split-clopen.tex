@@ -1,0 +1,447 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Clop}{\operatorname{Clop}}
+\newcommand{\Th}{\operatorname{Th}}
+\newcommand{\forces}{\Vdash}
+\newcommand{\om}{\not\Vdash}
+\newcommand{\Sub}{\mathcal S}
+\title{Realizing substitution theories on the clopens of Cantor space}
+\author{Research note}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize structurally complete intermediate logics with the
+disjunction property by a single valuation on the nonempty clopens
+of Cantor space in reverse inclusion order. The theories of the
+clopens are exactly the inverse images of the root theory under a
+fixed countable monoid of substitutions. The same equality holds
+in every cone, using postcomposition with a representative of its
+root. The construction uses split substitutions and Boolean
+partitions. We also give a bijection with the monotone solutions
+of explicit Boolean equations on a binary tree.
+\end{abstract}
+
+\section{An exact representation}
+
+Work on the alphabet $p_0,p_1,\ldots$. A substitution may have
+infinite support. We write $\gamma\sigma$ for the substitution
+first applying $\sigma$ and then $\gamma$. Fix the countable monoid
+$\Sub$ of computable substitutions, meaning that $i\mapsto\sigma p_i$
+is a computable map to finite formulas. It contains all substitutions
+fixing all but finitely many letters. The enumeration of $\Sub$
+used below need not be effective. In particular no decidability
+assumption is made on the logic.
+
+Let $C=2^{\mathbb N}$, and let $K$ be the frame of its nonempty
+clopen subsets, ordered by reverse inclusion. A valuation on $K$
+is persistent under passing to nonempty clopen subsets. Write
+$\Th(U)$ for the formulas forced at $U$ under this valuation.
+For any set $H$ of formulas write
+$\sigma^{-1}H=\{F:\sigma F\in H\}$.
+
+\begin{theorem}\label{main}
+For a set $H$ of formulas the following are equivalent.
+\begin{enumerate}
+\item $H$ is a structurally complete intermediate logic with the
+disjunction property.
+\item There is a valuation on $K$ with $\Th(C)=H$ such that
+every $\Th(U)$ is $\sigma^{-1}H$ for some substitution $\sigma$,
+and every finite-support substitution gives such a theory.
+\item There is a valuation on $K$ with $\Th(C)=H$ and, for each
+$U\in K$, a substitution $\sigma_U\in\Sub$ satisfying
+\[
+ \Th(U)=\sigma_U^{-1}H,\qquad
+ \{\,\Th(V):V\in K,\ V\subseteq U\,\}
+   =\{\,(\gamma\sigma_U)^{-1}H:\gamma\in\Sub\,\}.
+ \tag{1}\label{orbit}
+\]
+One may take $\sigma_C$ to be the identity. Moreover, for any
+$V\subseteq U$ in $K$ there is $\gamma\in\Sub$ such that
+$\sigma_V p_i\leftrightarrow\gamma\sigma_U p_i$ is an
+intuitionistic theorem for every $i$.
+\end{enumerate}
+\end{theorem}
+
+The clopen representation in \cite[Corollary~3]{overlap} preserves
+all formula evaluations of the free root. Here we prescribe the
+theories of every team in the representing model. The statement is
+about one valuation, with no claim of frame validity under arbitrary
+valuations.
+
+\begin{proof}[Proof of $3\Rightarrow2\Rightarrow1$]
+The first implication follows from \eqref{orbit} at $C$.
+Assume 2. Kripke semantics gives intuitionistic validity,
+closure of $H$ under modus ponens, omission of bottom, and the
+disjunction property. If $F\in H$ and $\rho$ is any substitution,
+choose a finite-support substitution agreeing with it on the
+letters of $F$. Its inverse image of $H$ occurs as a team theory.
+Persistence from $C$ gives membership of $F$ in this theory,
+so $\rho F\in H$. A classically invalid formula cannot belong to
+$H$, since specializing its variables to truth constants according
+to a refuting assignment gives an intuitionistic equivalent of
+bottom. Hence $H$ is an intermediate logic.
+
+If $A\to B\notin H$, some team forces $A$ and omits $B$.
+Its representing substitution $\sigma$ satisfies $\sigma A\in H$
+and $\sigma B\notin H$. We may restrict the substitution to the
+letters of the two formulas. Taking a conjunction of any finite
+list of premises proves structural completeness.
+\end{proof}
+
+\section{Regular guards and split substitutions}
+
+Assume condition 1. We use two elementary facts. First, let $g$ be
+a double negation of a formula with a satisfying Boolean assignment.
+There is a finite-support substitution $\delta_g$ such that
+\[
+ \IPC\vdash\delta_g g,\qquad
+ \IPC\vdash g\to(\delta_g F\leftrightarrow F)
+       \quad\text{for every formula }F .
+ \tag{2}\label{project}
+\]
+Indeed fix a satisfying Boolean assignment, leave outside letters
+unchanged, and replace each letter $q$ occurring in $g$ by $g\to q$
+for bit one and by $g\land q$ for bit zero. At a Boolean assignment
+where $g$ is true this leaves all bits unchanged. Otherwise it
+sets them to the chosen assignment. Thus $\delta_g g$ is a
+classically valid double negation, hence intuitionistically valid
+by Glivenko's theorem. The other assertion follows on the letters
+under $g$, and then by induction. In particular, for any substitution
+$\sigma$,
+\[
+     g\to\sigma F\in H
+       \quad\Longleftrightarrow\quad
+     \delta_g\sigma F\in H .
+ \tag{3}\label{guard}
+\]
+Substitute $\delta_g$ for the forward direction. Use \eqref{project}
+for the reverse direction. We take $\delta_g$ to be the identity
+when $g$ is an intuitionistic theorem.
+
+We can compare double-negation guards by their Boolean truth tables.
+If $g$ classically implies $h$ and $h$ is a double negation, then
+$\IPC\vdash g\to h$. Indeed double negation of the implication is
+provable, and intuitionistically implies $g\to\neg\neg h$.
+
+Second, let $\gamma\in\Sub$. Write $\iota p_i=p_{2i}$, take
+$t=p_1$, and put $h_0=\neg t$, $h_1=\neg\neg t$. Define
+\[
+        \beta q=(h_0\land\iota q)\lor(h_1\land\iota\gamma q)
+                \qquad(q\text{ any letter}).
+ \tag{4}\label{split}
+\]
+The substitution $\beta$ is computable. For $b=0,1$ let $\ell_b$
+send each $p_{2i}$ to $p_i$ and all odd letters to the truth
+constant for $b$. Then
+\[
+ \ell_0\beta\equiv_{\IPC}\mathrm{id},\qquad
+ \ell_1\beta\equiv_{\IPC}\gamma,\qquad
+ \IPC\vdash h_1\to(\beta F\leftrightarrow\iota\gamma F)
+             \quad\text{for all }F.
+ \tag{5}\label{sections}
+\]
+Here equivalence of substitutions is pointwise. The last assertion
+follows under $h_1$ on each letter and then by induction.
+Specialization at $t$ and the disjoint copy of the alphabet
+in \eqref{split} ensure the assertions for all input letters at once.
+
+\section{Finite stages}
+
+At stage $n$ keep a substitution $\pi_n\in\Sub$ and a finite Boolean
+partition of the set of all Boolean input assignments. Each cell
+is nonempty and described by a Boolean formula in finitely many
+letters. Write $\mathcal B_n$ for the finite Boolean algebra of
+unions of these cells. For nonempty $U\in\mathcal B_n$ let
+$g_U^n$ be the double negation of a description of $U$. Give
+$U$ the set of formulas
+\[
+     Y_n(U)=\{F:g_U^n\to\pi_n F\in H\}
+           =(\delta_{g_U^n}\pi_n)^{-1}H.
+ \tag{6}\label{stage}
+\]
+This is a prime theory since $H$ is prime. Smaller nonempty sets
+receive larger theories by guard comparison. Initially
+$\pi_0=\mathrm{id}$ and the partition has just one cell.
+
+Given a choice of $\gamma\in\Sub$, use \eqref{split} and set
+$\pi_{n+1}=\beta\pi_n$. The new cells are the nonempty Boolean
+sets described by
+\[
+              \beta g_U^n\land h_b
+                 \quad(U\text{ an old cell},\ b=0,1).
+\]
+The new label $t$ is a variable of the new alphabet, and the old
+partition has been transformed by the very same $\beta$ as the
+input formulas. Thus these are disjoint sets covering all Boolean
+assignments. Every old cell has a nonempty part with $b=0$, by
+$\ell_0\beta\equiv_{\IPC}\mathrm{id}$. The map from old unions
+to the Boolean sets described by their transformed guards is an
+injective Boolean homomorphism. We always identify an earlier
+algebra with its image. Under this identification
+\[
+              Y_{n+1}(U)=Y_n(U)\quad(U\ne\varnothing).
+ \tag{7}\label{invariance}
+\]
+In fact $g_U^{n+1}$ is intuitionistically equivalent to
+$\beta g_U^n$ by comparison of double negations. Apply $\beta$
+to a theorem in \eqref{stage} for one inclusion and $\ell_0$
+to the resulting test for the other.
+
+Write $W$ for the entire set of assignments with $h_1$ true in
+the new partition. It is nonempty. By \eqref{sections} we have
+\[
+                     Y_{n+1}(W)=(\gamma\pi_n)^{-1}H .
+ \tag{8}\label{branch}
+\]
+Indeed the implication from $h_1$ to $\beta\pi_n F$ is a
+theorem if $\gamma\pi_n F\in H$, by applying $\iota$.
+Conversely, specialize this implication by $\ell_1$. Also,
+whenever $\gamma g_U^n\in H$, the new union $W$ is contained
+in the image of $U$, since $h_1$ then entails $\beta g_U^n$ in
+$H$, hence classically.
+
+For $a\le n$ write $\beta_{a,n}$ for the composite of the split
+substitutions between stages $a$ and $n$, taking the identity for
+$a=n$. It has a computable left inverse $\lambda_{a,n}$ modulo
+$\IPC$ by composing the left inverses in \eqref{sections}. In
+particular,
+\[
+ \pi_n=\beta_{a,n}\pi_a,\qquad
+ g_U^n\equiv_{\IPC}\beta_{a,n}g_U^a
+                    \quad(U\in\mathcal B_a,\ U\ne\varnothing).
+ \tag{9}\label{composites}
+\]
+
+\section{Meeting the requirements}
+
+For each nonempty element $U$ fix its first stage $a=a(U)$ and
+set
+\[
+                   \sigma_U=\delta_{g_U^a}\pi_a .
+\]
+This is computable, and \eqref{invariance} makes
+$\sigma_U^{-1}H$ the permanent theory of $U$. Write $Y(U)$
+for this theory. For the whole space $\sigma_U$ is the identity.
+The choices of $\gamma$ in successive splits serve three purposes.
+
+\paragraph{Witnesses for omitted implications.}
+If $A\to B\notin Y(U)$, at any stage $n\ge a(U)$ we have
+\[
+                  (g_U^n\land\pi_n A)\to\pi_n B\notin H .
+\]
+Structural completeness provides a finite-support $\gamma$ taking
+the antecedent into $H$ and the consequent outside $H$. In the next
+stage \eqref{branch} yields a nonempty $W\subseteq U$ with
+$A\in Y(W)$ and $B\notin Y(W)$.
+
+\paragraph{Prescribed postcompositions.}
+For $U$ with first stage $a$ and any $\rho\in\Sub$, at stage
+$n\ge a$ take
+\[
+                 \gamma=\rho\,\delta_{g_U^a}\lambda_{a,n}.
+\]
+Then $\gamma g_U^n$ is a theorem by \eqref{composites}
+and \eqref{project}. Also $\gamma\pi_n\equiv_{\IPC}\rho\sigma_U$.
+The branch in \eqref{branch} is therefore a nonempty
+$W\subseteq U$ with
+\[
+                         Y(W)=(\rho\sigma_U)^{-1}H .
+\]
+
+\paragraph{Proper subdivisions.}
+Taking $\gamma$ to be the identity makes both new parts of
+every old cell nonempty. Use such a step infinitely often.
+
+These countably many requirements can all be met. Fix set-theoretic
+enumerations of formulas and of $\Sub$. During round $j$, handle
+the first $j$ implications and first $j$ substitutions for all
+nonempty elements present at the start of the round, and make
+a proper subdivision. A requirement can be repeated without
+affecting any of the previous theories.
+
+\section{The limit and the reverse inclusion}
+
+Take the union $\mathcal B$ under the Boolean embeddings. It is
+countable and atomless, so it is isomorphic to $\Clop(C)$.
+For example, along the subsequence of proper subdivisions every
+cell eventually has at least two descendants. The space of nested
+cells is compact and metrizable, has a clopen basis of cylinders,
+and has no isolated points. It is homeomorphic to Cantor space,
+and by compactness each clopen is a finite union of cells at a
+common stage.
+
+On the frame of nonzero elements of $\mathcal B$ in reverse
+order set $U\forces p_i$ if and only if $p_i\in Y(U)$.
+Persistence follows from guard comparison. We claim
+\[
+                           U\forces F\iff F\in Y(U).
+\]
+Use induction on $F$. Bottom, conjunction and disjunction follow
+from the prime theories in \eqref{stage}. A present implication
+persists at every nonempty subset and is respected there by
+modus ponens. An omitted implication has the scheduled witness.
+In particular the whole team has theory $H$.
+
+It remains to check that the construction has introduced no extra
+theories in any cone. Let $\varnothing\ne V\subseteq U$ have first
+stages $b,a$ respectively and put $n=\max(a,b)$. The inclusion holds
+in $\mathcal B_n$ since the connecting homomorphisms are injective.
+Write
+\[
+      \eta=\delta_{g_V^b}\lambda_{b,n},\qquad
+      \gamma=\eta\beta_{a,n}.
+\]
+By \eqref{composites}, $\eta g_V^n$ is an intuitionistic theorem.
+Since $g_V^n$ entails $g_U^n$, so is $\eta g_U^n$, which is
+equivalent to $\gamma g_U^a$. Thus \eqref{project} gives
+\[
+             \gamma\sigma_U
+             \equiv_{\IPC}\gamma\pi_a
+             =\eta\pi_n
+             \equiv_{\IPC}\delta_{g_V^b}\pi_b=\sigma_V .
+\]
+This proves the extra assertion in 3 as well as the inclusion
+from left to right in \eqref{orbit}. The scheduled postcompositions
+give the opposite inclusion, finishing the proof of
+Theorem~\ref{main}.
+
+\section{Scope}
+
+For example, if $H$ is strictly weaker than $\ML$, then
+Theorem~\ref{main} represents a failure of a Medvedev theorem on
+clopen teams even though every team theory is a substitution
+theory. Conversely, producing such a valuation with the two
+properties in condition 2 and a failure of a Medvedev theorem
+would suffice for nonuniqueness. Nothing in the construction
+produces the initial strict logic.
+
+The choice of hidden coordinates in the Boolean partitions is
+essential. Suppose, in a model with root theory contained in
+$\ML$, that every clopen could be tested by a regular guard on
+the original letters, in the sense that the guard holds at a
+team exactly when the team is contained in that clopen.
+If some nonempty team $U$ forced $p_0$, its guard $g$ would give
+$g\to p_0$ at the root. The Boolean test defining $g$ must be
+satisfiable. Give the two vertices of a simplex the same satisfying
+assignment and make every letter false at the two-vertex team.
+Then $g$ holds there and $p_0$ fails, contradicting root containment
+in $\ML$. On the other hand $p_0$ must hold on some team since
+$\neg p_0$ is outside $\ML$. Thus the Boolean partitions of the
+construction cannot all be recovered by original-language
+regular guards.
+
+\section{A binary tree with an explicit set of equations}
+
+There is a different construction problem for nonuniqueness
+with no unknown substitutions in its statement. Its only
+unknown is a monotone function
+\[
+                 b:\{s,d\}^*\longrightarrow\{0,1\}
+\]
+for the prefix order on words. Fix once and for all a computable
+sequence $D_0,D_1,\ldots$ containing every finite block of
+expressions from the list
+\[
+ \bot,\quad p_j,\quad p_j\land p_k,\quad p_j\lor p_k,\quad
+ p_j\to p_k \qquad(j,k\ge0).
+\]
+One can concatenate an enumeration of all finite blocks.
+For every $i\ge0$ and word $w$ impose
+\[
+ b(s^idw)=
+ \begin{cases}
+ 0&D_i=\bot,\\
+ b(s^jw)&D_i=p_j,\\
+ \min(b(s^jw),b(s^kw))&D_i=p_j\land p_k,\\
+ \max(b(s^jw),b(s^kw))&D_i=p_j\lor p_k,\\
+ \displaystyle\inf_{t\in\{s,d\}^*}
+       \max(1-b(s^jwt),b(s^kwt))&D_i=p_j\to p_k .
+ \end{cases}                                                   \tag{10}
+\]
+Concatenation is meant literally. The indices precede $w$,
+and the words testing extensions follow $w$. The empty word
+is allowed in the infimum.
+
+\begin{theorem}\label{tree}
+The monotone solutions of {\rm(10)} are in bijection with the
+structurally complete intermediate logics with disjunction
+property. In particular nonuniqueness is equivalent to a second
+solution of these equations.
+\end{theorem}
+\begin{proof}
+Interpret $s,d$ also as substitutions, with $s p_i=p_{i+1}$
+and $d p_i=D_i$. For a word $w$ put $\tau_\epsilon=\mathrm{id}$
+and $\tau_{wa}=a\tau_w$ for $a=s,d$. Every substitution on a
+finite list of letters agrees there with some $\tau_w$.
+Indeed any simultaneous list of elementary expressions on a
+finite initial segment is realized by $s^h d$ for a suitable
+offset $h$. Extend a list to an initial segment by using the
+unchanged letters at positions to be preserved. To produce
+arbitrary formulas first send the desired letters to fresh
+placeholders. Expand each placeholder into one connective
+on new placeholders, an original letter, or bottom. At each
+stage fix the original letters that have already appeared.
+Repeating by depth proves the assertion.
+
+For a logic $H$ as in the theorem put
+$b_H(w)=1$ exactly when $\tau_w p_0\in H$. This is monotone by
+substitution closure. The first four cases of (10) follow by
+the connectives and disjunction property. For the last case,
+$\tau_w(p_j\to p_k)\in H$ exactly when every subsequent
+substitution taking $\tau_w p_j$ to a theorem does so for
+$\tau_w p_k$. This is structural completeness and modus
+ponens. The word representation on a finite alphabet permits
+the infimum in (10).
+
+Conversely use the word frame in prefix order with
+$w\forces p_i$ exactly when $b(s^iw)=1$. This is persistent.
+For $a=s,d$ one has
+\[
+                     aw\forces F\iff w\forces aF.
+\]
+On letters this follows by definition for $s$ and by (10)
+for $d$. Induct on formulas, noting that the successors of
+$aw$ are precisely the words $awt$. Hence
+$w\forces F$ exactly when the empty word forces $\tau_w F$.
+The root theory $H$ has the disjunction property, and is
+substitution closed since any desired finite substitution is
+realized by a word. As in Theorem~\ref{main} it is intermediate.
+A failed implication at the root has a witnessing word and
+thus a witnessing substitution. This proves structural
+completeness. Finally $b_H=b$, and a logic is recovered from
+its function because every formula is $\tau_w p_0$ for some
+word $w$.
+\end{proof}
+
+The solution for $\ML$ is the greatest one, by the bound
+$H\subseteq\ML$ of Wojtylak \cite{woj}. All solutions are zero
+on $s^i$ for every $i$, since letters are not theorems.
+If another solution exists, its set of differences from the
+greatest solution is closed under the following witness
+requirement. At a difference $s^idw$, in one of the letter,
+meet or join cases a corresponding argument at $w$ must
+again differ. In the implication case some $t$ has
+$b(s^jwt)=1$ and $b(s^kwt)=0$. At the greatest solution
+both are one, so $s^kwt$ is a further difference. This
+condition alone does not construct a solution. In particular
+the infimum ranges over all finite continuations, and finite
+levels of the tree need not decide its value.
+\begin{thebibliography}{9}
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman and
+its solution by T.~Prucnal}, Reports on Mathematical Logic 38
+(2004), 69--86.
+\bibitem{overlap}\emph{Prescribing overlapping faces in the free
+model of an intermediate logic}, companion note,
+\texttt{ml-overlap-lemma.tex}.
+\end{thebibliography}
+\end{document}
+

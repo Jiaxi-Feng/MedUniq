@@ -1,0 +1,995 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,lmodern,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\emp}{\varnothing}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\Act}{\mathcal A}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\TT}{\mathcal T}
+\title{Three Boolean assignments and one varying pair\\in a test for Medvedev uniqueness}
+\author{Research note}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a normal form for all substitutions proving the
+one-sign premise with its additional implication $Q$. The
+data are finite tables on pairs and one arbitrary dense
+formula on the rows which are negative against every column.
+The compatibility requirement on the tables is sufficient.
+The proof does not assume finite model completeness of the
+candidate logic. If such a logic differs from Medvedev logic,
+the smallest support of a separating substitution for this
+premise has three Boolean assignments. On a prescribed support
+of size at least three a single shared true bit suffices.
+For three assignments we obtain an exact criterion. Under
+strict inclusion one binary Medvedev theorem detects every
+separating solution on a support of this size.
+This yields a fixed two-variable substitution testing the
+unrestricted equality question. We do not decide that test.
+\end{abstract}
+
+\section{A fixed substitution}
+
+Let $H$ be an intermediate logic with the disjunction property,
+structurally complete for finite single-conclusion rules.
+Write $\ML$ for the logic of all simplices $M_V$, the
+nonempty subsets of a finite nonempty set $V$ ordered by
+reverse inclusion. We use $H\subseteq\ML$ \cite{woj}.
+The following is one consequence of our results. In two
+variables $x,y$ set
+\begin{align}
+ I&=\neg\neg x,\qquad C=\neg x,\qquad
+ D=I\land\neg y,\qquad B=I\land\neg\neg y,\notag\\
+ m&=\neg D\lor\neg B,\notag\\
+ P&=(\neg D\lor I)\land (D\to x)\land((x\to m)\to m).
+ \label{fixed}
+\end{align}
+
+\begin{theorem}\label{main}
+Equality $H=\ML$ is equivalent to
+\[
+       F\in\ML\quad\Longrightarrow\quad F(P,C)\in H
+             \quad\text{for every binary formula }F .
+\]
+Even the restriction to $g\to F(P,C)\in H$, with
+$g=\neg\neg(y\to x)$, is equivalent to equality. In contrast,
+on any proper subset of the three assignments allowed by $g$
+all these implications from the corresponding guard hold.
+\end{theorem}
+
+The three assignments to $(x,y)$ are $10,11,00$. On a pair
+of the first two, the only input bit that can be true at
+the lower point is $x$. This bit also determines the value
+of $P$ on the entire cone of $10$. The other two pairs
+have no common true bit.
+
+\section{The premise and the input data}
+
+In the general discussion $C$ denotes any regular formula,
+$I=\neg C$ and $P$ is a formula in the same finite alphabet of
+raw letters. Put
+\[
+\begin{gathered}
+ e=I\lor C,\qquad d=I\to P,\qquad R=e\lor d,\\
+ n=P\to e,\qquad l=n\to e,\qquad
+ \Delta=\neg\neg P\land(C\to P)\land(l\to(e\lor P)),\\
+ T=n\lor l,\qquad W=d\to(e\lor P\lor n),\\
+ N=n\to R,\qquad l'=(T\lor W)\to T,\qquad
+ Q=(N\land l')\to R .
+\end{gathered}
+\]
+Under $\Delta$ this is the $D\land G\land Q$ premise of
+\cite[Section 1]{one}. In the notation there $j$ holds
+everywhere under $\Delta$, hence may be dropped from $W$.
+Conversely $D\land G$ gives $\Delta$ by first deriving $d$
+at an all-positive mixed point and then $P$.
+
+Fix a nonempty subset $S$ of Boolean assignments on the raw
+alphabet. For $U\subseteq S$ write $g_U$ for the double
+negation of a Boolean description of $U$, with $g_\emp=\bot$.
+A subscript consisting of one assignment denotes its singleton.
+Write $\vdash_S A$ for $g_S\to A\in H$. A pair $(P,C)$
+is a solution on $S$ when $\vdash_S\Delta\land Q$, with the
+convention that the whole displayed conjunction is in the
+scope of $\vdash_S$. Call it separating if
+$\nvdash_S F(P,C)$ for some binary $F\in\ML$.
+
+Let $\CC$ be the assignments in $S$ forcing $C$ and let
+$\RR=S\setminus\CC$. Call them columns and rows, respectively.
+On the guard $g_S$ we have $C=g_{\CC}$, $I=g_{\RR}$.
+For assignments $a,t$, a mask $M$ is any subset of their
+common true letters. It specifies a valuation on a
+two-vertex simplex with those endpoint assignments, making
+exactly the letters in $M$ true on the pair. We record:
+\begin{enumerate}
+\item for each row and column and each compatible mask, the
+sign $+$ or $-$ according as $P$ holds or fails on the pair,
+\item for each two distinct rows, at least one of which has
+a possible positive sign, the truth of $P$ on their pair
+for each compatible mask.
+\end{enumerate}
+Let $\Act$ be the set of rows having a possible positive
+sign and put $\DD=\RR\setminus\Act$. In the table of row
+pairs it is immaterial how we order the two endpoints.
+We require just the following compatibility:
+\begin{quote}
+If two rows can each be positive at the same column, their
+pair must be true at every compatible mask.
+\end{quote}
+This includes the convention that a pair of two copies of
+any $a\in\Act$ is true at every mask. Necessity follows by
+placing the two chosen positive masks and the proposed row
+mask independently on a three-vertex simplex. Put no truths
+of raw letters on the whole team. By $\Delta$ the whole team
+forces $P$, hence so does its row pair.
+
+To understand $Q$, consider a simplex satisfying $\Delta$.
+A mixed team contains a row and a column. It is active if
+its row part omits $P$. On mixed teams $n,l$ mean that all
+signs are negative or all positive, respectively, and $P$
+is equivalent to $l$. The formula $W$ excludes a mixed
+successor with both signs and $d$ true. The condition $Q$
+requires the following at every active team having no
+all-negative active successor: some successor has both signs
+and forces $W$. In particular a split omitted row pair
+with a single column supplies such a successor.
+
+\section{The finite part of the normal form}
+
+For a distinct pair $a,t$ let $h_{at}=g_a\lor g_t$.
+For a compatible mask $M$ define
+\[
+ L_{atM}=
+ \left(g_{\{a,t\}}\land\bigwedge_{z\in M}z
+       \land\bigwedge_{z\notin M}(z\to h_{at})\right)\to h_{at},
+\]
+where $z$ ranges over the raw letters. On a simplex this
+excludes exactly an accessible pair with those endpoint
+assignments and that mask. A witness to failure contains both
+assignments and only those assignments. Keeping one of each
+forces precisely the same mask, by the negative tests in the
+antecedent. The converse uses the pair itself.
+
+Let $K$ be the conjunction of $L_{atM}$ for all negative
+entries of the row-column table and all false entries of
+the specified row-row table. An empty conjunction is true.
+A right formula is built from constants by meets, joins and
+implications with arbitrary antecedent and right consequent.
+Its weight is one on constants, maximum on meets, sum on
+joins and the weight of the consequent on an implication.
+Take Boolean guards in the form of negations, including double
+negations. Then $K$ is right of weight at most two. Any
+failure of a right formula on a simplex has a subteam witness
+of size at most its weight. This follows inductively, taking
+unions at joins and shrinking a witness at implications.
+
+\begin{theorem}\label{normal}
+Every solution on $S$ satisfies
+\begin{equation}\label{decomp}
+                 \vdash_S\ P\ \leftrightarrow\
+                         K\land(g_{\DD}\to P).
+\end{equation}
+Conversely take any partition into rows and columns, any
+compatible tables and any raw formula $f$ with
+$\vdash_{\DD}\neg\neg f$ when $\DD\ne\emp$. Then
+\[
+               P_f=K\land(g_{\DD}\to f),\qquad C=g_{\CC}
+\]
+is a solution with precisely those tables. On $g_{\DD}$
+its first coordinate is equivalent to $f$. For fixed tables,
+two choices give equivalent first coordinates over $g_S$
+exactly when they are equivalent over $g_{\DD}$.
+\end{theorem}
+
+\begin{proof}
+We give some details about the passage between the two
+semantics. Right formulas agree in $H$ and $\ML$, uniformly
+under substitutions. Induct on their right formation. At an
+implication missing from $H$, use structural completeness
+to prove its antecedent by substitution while leaving its
+consequent unproved. The induction hypothesis and inclusion
+in $\ML$ give a simplex witness. At a join put the two
+witnesses on disjoint faces of one simplex. This also shows
+that finite lists of right truths and omissions at one point
+in the free prime-filter model can be matched on a simplex.
+The implication excluding such a list is itself right.
+
+We use the free prime-filter model $X$ of $H$ on countably
+many letters. A regular guard means that all accessible
+terminals have the indicated assignments. A point has a
+least restriction to each available guard. Restrictions to
+complementary guards admit simultaneous independent advances
+and deletion of one part. These facts follow from
+Kreisel--Putnam and strong union \cite[Section 2]{context}.
+We also use the product lemma there: principal cones of $X$
+and singletons can be combined by a product $\star$ allowing
+independent advances and deletion, with at least one coordinate
+retained. It validates $H$ on persistent valuations clopen on
+each part with a fixed set of retained coordinates. Clopens
+are taken in the topology generated by formula values and
+their complements. The actual use below is with one new
+singleton. No finite model property of $H$ is needed.
+
+\paragraph{Recovering the first coordinate.}
+Certainly $\vdash_S P\to K$ by right agreement, since a
+simplex forcing $P$ cannot see a prohibited pair. The
+conjunct $g_{\DD}\to P$ follows by persistence. In the
+other direction suppose first that a pure row point of $X$
+forces $K,g_{\DD}\to P$ and omits $P$. Extend to a maximal
+omission $x$ of $P$. Such an extension exists by compactness
+and closedness of the order, or by taking unions of chains.
+Some terminal assignment $a$ of $x$ belongs to $\Act$, since
+otherwise $g_{\DD}$ holds at $x$. Choose a column $c$ and
+a mask giving $a$ a positive sign.
+
+On $(\up x)\star\{c\}$ keep the original inputs on $\up x$.
+Choose the indicated mask for assignment $a$ and any compatible
+mask for each other terminal row assignment. At a mixed point
+whose internal terminals have just one assignment use its mask
+intersected with the raw letters true at the internal point.
+At every other mixed point use no raw truths. These values are
+persistent and clopen on each part by the regular guards.
+The product forces $g_S$, hence the substituted premise holds.
+
+The root is active and sees a positive sign. It is the only
+active mixed point, since each strict advance within $\up x$
+forces $P$. Thus it forces $N$. It also sees a negative sign
+by $\Delta$. By $Q$ it has a successor with both signs forcing
+$W$. Such a successor cannot force $d$, by $W$ itself. It is
+therefore the root. No strict advance in $\up x$ can retain
+both signs, as that would give a two-sign point with $d$ true.
+
+The two kinds of row terminals are distinguished by a regular
+guard, since the mask was fixed for each assignment. A maximal
+point seeing both parts has precisely two strict successors,
+the two terminals. Indeed a nonterminal least restriction could
+be advanced while keeping the other, and every strict successor
+is pure. Thus $\up x$ is a two-vertex simplex, and one of its
+assignments is $a$. Separation of the signs ensures that the
+other assignment is distinct. Its row pair omits $P$ and is
+therefore prohibited by $K$, a contradiction at $x$.
+
+This proves the reverse implication on pure rows. It holds
+on pure columns by $\Delta$. On a mixed point forcing $K$,
+every maximal mixed extension has positive sign by the same
+two-terminal description. Such maximal extensions exist above
+every mixed successor by maximizing an omission of $e$. Thus
+$l$ holds and $\Delta$ gives $P$. This proves \eqref{decomp}.
+
+\paragraph{Realizing prescribed tables.}
+Set $J=g_{\DD}\to f$. On $g_{\DD}$ the formula $K$ is
+automatic and $J$ is equivalent to $f$. On a specified
+two-vertex face $K$ has exactly its intended value, and
+$J$ holds since at most one endpoint belongs to $\DD$ and
+$f$ is true on its singleton. This gives the tables.
+
+The values $P_f$ are dense by the terminal test, and
+$C\to P_f$ holds since neither a prohibited pair nor an
+assignment in $\DD$ can occur on the column part.
+On a mixed point all of whose maximal mixed extensions are
+positive, no terminal in $\DD$ occurs. Otherwise one could
+lift that terminal and a column terminal and then maximize
+while mixed. So $J$ holds. For a precise verification of $K$,
+put $l_K=(K\to e)\to e$. Since $P_f\le K$, $l$ implies $l_K$.
+The implication $l_K\to(e\lor K)$ under $g_S$ is right
+and valid on simplices. In fact on a mixed team with $l_K$
+all row-column pairs are positive. The compatibility test
+then excludes every prohibited row pair by considering one
+of its columns. Thus $K$ holds in $X$ too. This proves
+$\Delta$ for $P_f$.
+
+Finally take a mixed point of $X$ forcing $N$. There $J$
+must hold. If it failed there would be a pure $\DD$ extension
+omitting $f$ and hence $P_f$. Lift this row advance with one
+column terminal, preserving the pure row restriction.
+The result is all negative and active, contradicting $N$.
+On the entire cone of the original point we can now use $K$
+in place of $P_f$. With $K$ in that place, $Q$ under $g_S$
+is right, so it suffices to check it on simplices. In an
+active mixed team the pure row part contains a prohibited
+row pair. Keep one column. The pair cannot be positive at
+both ends by compatibility, or negative at both by $N$.
+With this column it therefore gives a split pair forcing
+$W$, exactly as required. This proves $Q$ and completes the
+proof, including the assertion about equivalence.
+\end{proof}
+
+The decomposition isolates exactly where this argument uses
+$Q$. In the product over a maximal omission, it forces the
+two-terminal description as soon as one positive sign is
+possible. The analogous decomposition in
+\cite[Theorem 1]{bip} assumes a more restrictive rule and
+obtains a specific complete bipartite graph.
+
+\section{When a fixed table cannot separate}
+
+If $f$ in Theorem~\ref{normal} agrees with a right formula
+under $g_{\DD}$, separation is impossible. Indeed the first
+coordinate is then right up to equivalence on $g_S$.
+An observation with both coordinates right is itself right
+after replacement. Its validity under the guard on simplices
+therefore implies its validity in $H$.
+
+Here is a second sufficient condition which does not restrict
+$f$. Say the rows in $\DD$ have the same fixed relation to
+$\Act$ if, for each $a\in\Act$, the row pair with $a$ has a
+constant truth value over all members of $\DD$ and all
+compatible masks.
+
+\begin{proposition}\label{uniform}
+Under this condition there is no separation. Every finite
+list of observations in $P,C$ at any point of $X$ forcing
+$g_S$ is realized together on a simplex in the output letters.
+\end{proposition}
+\begin{proof}
+Replace $P$ by its normal form. Let $Z=S\setminus\DD$.
+Project to the least restrictions to $\DD,Z$ when present.
+This is a bounded map to the product with deletion of the
+corresponding principal cones. Let $Z_0$ be the subset of
+$\Act$ whose pair with a row in $\DD$ is true. When $\DD$
+is empty the result follows directly from right agreement.
+
+On the $\DD$ coordinate the only observation needed is $f$,
+which is dense. On $Z$ record $C$, $K$ and $g_{Z_0}$.
+On the pure parts use the original readings, so $P=f$ on
+$\DD$, $P=K$ on $Z$, and $C$ is false on $\DD$. At a point
+retaining both parts the outputs are
+\[
+                      P=f\land K\land g_{Z_0},\qquad C=\bot .
+\]
+Indeed a column with a $\DD$ row is always prohibited.
+For $\DD$ and an $\Act$ row the value is prescribed by the
+fixed relation. Every pair across the two parts occurs at
+a two-terminal extension by lifting and maximizing while both
+are present. A prohibited pair contained in $Z$ occurs exactly
+when one is available above the least $Z$ restriction. These
+observations also follow from the definition of $L_{atM}$
+by maximizing the omission of $h_{at}$ in its antecedent.
+
+The dense unary coordinate has just the true state and
+possibly a lower false state. These are realized on at most
+two vertices. The other coordinate has a matching simplex
+for every finite depth by right agreement on its three
+observations. Matching depth in each factor suffices for
+the same depth of the displayed output readings, by induction
+using independent advances and deletions. The product with
+deletion of the two resulting simplices is a simplex on their
+disjoint union. If only one part is present use just its
+realization. This proves the proposition.
+\end{proof}
+
+\section{Using the same bit twice}
+
+For clarity we isolate the input from the earlier uniqueness
+reductions. The symbol $h$ here denotes a regular formula on
+an auxiliary model and is unrelated to $h_{at}$.
+
+\begin{lemma}\label{old}
+If $H\ne\ML$, there is a binary $F\in\ML$ with a failure
+in the following model. Take a rooted model $Y$ carrying
+a dense $f_0$ and a regular $h$, and form
+$Y\star\{b\}\star\{c\}$. Use $C$ true only at $c$. The
+first output $P_0$ is given by
+\[
+\begin{array}{c|ccccc}
+ \text{retained part}&y& b & c & (y,b)& (b,c)\\
+ \midrule
+ P_0&f_0(y)&1&1&f_0(y)\land h(y)&1
+\end{array}
+\]
+and is false whenever both $y$ and $c$ are present.
+The product validates $H$ on persistent valuations with
+admissible slices on $Y$. Every point of $Y$ reaches a
+terminal and the two indicated values are admissible.
+\end{lemma}
+\begin{proof}
+This is the encoding of \cite[Sections 2 and 5]{one}.
+More explicitly, take a separating theorem of the form
+$(\neg\neg u\land(v\to u)\land(\neg\neg v\to v))\to L(u,v)$
+from the one-sided reduction \cite[Theorem 1]{side}, writing
+the regular parameter as $v$. Use its translation $J_B$ in
+\cite{one} for $F$, reading the column letter through its
+double negation. The simplex extraction there proves
+$F\in\ML$. Section 5 there uses for $Y$ the internal part
+of the construction in \cite[Theorem 4]{upper}, including
+its two markers. The first reading on that internal part
+is dense and the guard for just the markers is regular.
+The final two singletons give precisely the displayed table,
+where the translated formula fails. The admissible slices
+are the ones allowed by the prefix and product lemmas in that
+construction. These are the only properties of the earlier
+translation needed below.
+\end{proof}
+
+The next criterion works even if extra assignments are present.
+A two-element chain in the statement carries the same terminal
+assignment $z$ as a singleton, with an arbitrary subset of
+the true bits of $z$ assigned to its lower point.
+
+\begin{theorem}\label{vary}
+Suppose $H\ne\ML$. A solution on $S$ separates if it has
+the following data:
+\begin{enumerate}
+\item $z\in\DD$, $a\in\Act$, $c_0\in\CC$ and a positive
+mask for $(a,c_0)$,
+\item two masks for $(z,a)$ giving different values of $P$,
+\item a valued two-element chain with terminal assignment
+$z$ at whose lower point $P$ fails.
+\end{enumerate}
+The binary theorem in Lemma~\ref{old} works for all such data.
+\end{theorem}
+\begin{proof}
+On the model of Lemma~\ref{old} assign the raw letters.
+On $Y$ use the lower assignment of the chain where $f_0$
+fails and $z$ where $f_0$ holds. This pulls back the chain
+valuation by a bounded map on each cone, since $f_0$ is
+dense. Thus $P$ reads $f_0$ on $Y$. Put assignments $a,c_0$
+at $b,c$ respectively. On $(b,c)$ use the chosen positive
+mask. Use no raw truths in combinations retaining both
+$Y$ and $c$.
+
+For the slice $(y,b)$ write $M_+,M_-$ for the masks in
+item 2 giving truth and failure. Give a raw letter $r$
+the value
+\[
+   r(y)\ \land\
+       \big((h(y)\land [r\in M_+])\lor
+             ((\neg h)(y)\land [r\in M_-])\big).
+\]
+The bracketed conditions are constants. This is persistent
+on the whole product, including advances to pure points, and
+the slices are admissible. In particular at a terminal of $Y$
+the mask against $b$ gives truth exactly when $h$ holds there.
+The guard $g_S$ holds everywhere.
+
+Apply \eqref{decomp} on this product. At $(y,b)$ the
+$\DD$ restriction reads $f_0(y)$. The only possible
+prohibited pairs there are the pairs of a terminal of $Y$
+with $b$. For precision, a failure of the corresponding
+$L_{zaM}$ can be advanced to such a pair while retaining
+its mask, by its antecedent. Absence of all prohibited pairs
+therefore means that every accessible terminal of $Y$ forces
+$h$, equivalently $h(y)$ by regularity. If $c$ and $Y$ are
+both present an accessible prohibited pair is automatic.
+The remaining parts have the stipulated values by the
+terminal and pair tables. Thus the two outputs are exactly
+$P_0,C$ of Lemma~\ref{old}. The failure of $F$ with $g_S$
+true proves separation.
+\end{proof}
+
+\begin{corollary}\label{small}
+For $|S|=3$ separation requires a single assignment in
+each of $\DD,\Act,\CC$, two different values on the
+$\DD$--$\Act$ pair as its mask varies, and
+$\nvdash_{\DD}P$. If the assignment in $\DD$ has at most
+one true input bit, these conditions together with
+$H\ne\ML$ are sufficient.
+\end{corollary}
+\begin{proof}
+If either $\DD$ or $\Act$ is empty, or the indicated pair
+cannot vary, Proposition~\ref{uniform} applies. A row in
+$\Act$ needs a column. If $\vdash_{\DD}P$, the normal form
+is right on $S$. This proves necessity and excludes every
+support of size at most two.
+
+For sufficiency only the chain condition remains. At a point
+of the free model with only assignment $z$ above it, every
+raw bit false in $z$ is everywhere false. If there is just
+one true bit, it is dense. Its truth map to the two-element
+chain, with truth at the upper point, is bounded onto the
+cone of its value. A failure of $P$ at such a point therefore
+gives a failure at the lower point of this chain, as the upper
+point forces $P$. If there are no true bits the omission is
+impossible. Theorem~\ref{vary} finishes the proof.
+\end{proof}
+
+Section~8 removes the restriction on the number of true bits
+by changing the test formula.
+
+\section{Sharp support and the fixed formula}
+
+\begin{theorem}\label{support}
+For a prescribed nonempty finite support $S$, a separating
+solution exists if and only if $H\ne\ML$, $|S|\ge3$, and
+two distinct members of $S$ share a true input bit.
+\end{theorem}
+\begin{proof}
+The size bound was just proved. When $H=\ML$, substitution
+excludes separation. When no two assignments share a true
+bit, every finite observation at a point of $X$ under $g_S$
+is realizable on a simplex \cite[Section 2]{independent}.
+Indeed all raw letters are false with more than one assignment
+present. Project to the product with deletion of the least
+single-assignment restrictions. Each pure factor, filtered
+by a finite subformula list, has a greatest class since all
+terminals agree. A finite rooted order with greatest point
+is covered by a simplex: label omitted vertices by the
+nonextremal points and two spare markers. The empty omission
+goes to the root, a nonempty chain of labels to its greatest
+member, and a marker or incomparable labels to the greatest
+point of the order. One lifts advances by omitting another
+vertex. For a singleton order use a singleton. Taking all
+truth records up to the required depth in each factor now
+preserves that depth on the product, by independent lifting.
+Consequently a failure of $F(P,C)$ would give a simplex
+failure of a substitution instance of $F\in\ML$.
+
+For the converse let $z,a$ share a true bit $x$. Make these
+the only two rows. Each other assignment is a column. Give
+$a$ positive signs at every column and $z$ only negative
+signs. On the row pair prescribe truth exactly for masks
+containing $x$. Take the residual value $f=x$ on $g_z$.
+These data are compatible and Theorem~\ref{normal} supplies
+a solution. The chain with terminal assignment $z$ and
+empty lower assignment omits $x$ below. Thus all three
+conditions of Theorem~\ref{vary} hold.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $z=10$, $a=11$, $c_0=00$. On this support $C=\neg x$
+is the column guard, and $D,B$ of \eqref{fixed} are the guards
+for $z,a$. The right part of \eqref{fixed} is
+\[
+               (\neg D\lor I)\land((x\to m)\to m).
+\]
+On a simplex the first conjunct excludes a $z$--$c_0$ pair.
+The second excludes a $z$--$a$ pair omitting $x$. Indeed
+$m$ fails precisely with both rows present. Any witness
+to failure of the second conjunct shrinks to the two rows,
+still forcing $x\to m$ and therefore omitting $x$. The
+converse uses the pair itself. Thus the right part is
+equivalent under $g$ to the $K$ of the preceding construction.
+This equivalence is right and hence holds in $H$. The remaining
+conjunct is exactly $D\to x$. Theorem~\ref{vary} supplies the
+guarded failure under strict inclusion. It implies unguarded
+failure as well. The positive results follow by substitution
+when $H=\ML$ and by Corollary~\ref{small} on smaller supports.
+\end{proof}
+
+\section{Deleting a conjunct}
+
+Write the three conjuncts of \eqref{fixed} as
+\[
+     G=\neg D\lor I,\qquad J=D\to x,\qquad
+     K_x=(x\to m)\to m.
+\]
+The following comparison concerns entire theories at points
+in the free model, allowing arbitrary substitutions on $x,y$.
+The bounds count vertices of a simplex realizing the two
+output values as a valued model, with all formulas in them
+preserved.
+
+\begin{theorem}\label{omit}
+For every proper subcollection of $\{G,J,K_x\}$, replacing
+$P$ by its conjunction gives a pair with $C$ on which every
+binary Medvedev theorem holds in $H$. The exact theory counts
+and sharp vertex bounds for the three two-conjunct choices are
+\[
+\begin{array}{c|ccc}
+ \text{first output}&G\land J&G\land K_x&J\land K_x\\ \midrule
+ \text{theories}&8&8&5\\
+ \text{vertices}&4&4&3
+\end{array}
+\]
+With all three conjuncts, for each $n\ge5$ there is a
+realization on $n$ vertices whose whole output theory
+requires at least $n$ vertices. These examples satisfy $g$.
+\end{theorem}
+\begin{proof}
+The three terminal colours $D,B,C$ form a partition.
+Whenever $J$ is absent, both outputs are right. Thus every
+finite list of output observations is realized on some simplex.
+On such a simplex $G$ excludes a $D,C$ pair, and $K_x$
+excludes a $D,B$ pair omitting $x$.
+
+Consider first $G\land K_x$ with both rows and columns present.
+The mixed teams have truth precisely when all their rows have
+colour $B$. Their pure row restrictions force the first letter
+just when all available $D,B$ pairs force $x$. By the depth
+correspondence of \cite[Section 1]{cost} it suffices to
+describe the two values on the nonempty row sets: absence
+of a bad pair and absence of $D$. A monochromatic row set has
+a fixed theory according to its colour. For two colours the
+only possibilities are all pairs good, all bad, or both kinds.
+The last case sees each of the first two, and the first two
+see only themselves and the monochromatic states. Thus three
+rows suffice, with two pairs of opposite values in the last
+case, and we add one column. The pure row order has a single
+dense value and the column order is constant. For $K_x$ alone
+or the empty meet the argument in the next paragraph applies,
+and for $G$ alone use the three colour supports. With a uniform
+finite bound, matching finite lists yields a match for the
+entire theory since there are only finitely many valued
+simplices of the indicated sizes.
+
+When $G$ is absent the remaining first coordinate $V$
+satisfies $V\leftrightarrow(I\to V)$ in $H$. For $J$
+this follows from $D\le I$. For $K_x$ use right agreement
+on the reverse implication: every failure on a simplex has
+a $D,B$ pair as witness. The empty meet is immediate.
+By independent lifting the two values therefore factor through
+the product with deletion of the pure $I$ and $C$ cones.
+Only the dense value $V$ on the first and a constant on the
+second are needed. Hence two vertices and one vertex suffice,
+respectively.
+
+For $G\land J$ or $J$ alone split into $D,B,C$. Read the
+dense $x$ on $D$ and keep just presence on the other parts.
+The projection with independent advances and deletions is
+bounded and determines the outputs. It uses at most two
+vertices for $D$ and one each for $B,C$. All these
+replacements prove the stated transfers.
+
+For sharpness with $G\land J$ use two $D$ vertices whose
+pair omits $x$, one $B$ and one $C$. With $G\land K_x$
+use two $D$ vertices giving opposite $x$ values on their
+pairs with $B$, and one $C$. In each case start with the
+whole team, drop a $D$ vertex leaving a good $D,B$ pair,
+drop $B$, then drop $C$. These are four different theories:
+$d$ changes at the first step, $n$ at the second and $e$
+at the third, using the current outputs in the definitions
+of Section 2. For $J\land K_x$ take two $D$ vertices with
+$x$ false on their pair and one $C$. Dropping one $D$ and
+then $C$ changes the first output and then $e$. In these
+examples use terminal assignments $10,11,00$ and the least
+persistent raw values realizing the requested masks.
+A strict chain of distinct theories in a finite model lifts
+to every finite realization of its initial theory by matching
+successor theories at a depth distinguishing the two finite
+lists. This proves the lower bounds.
+
+For the counts, all three cases have one pure $C$ theory and
+two pure $I$ theories, distinguished on the latter side by the
+first output. Each is realized, using a bad pair for the pure
+omission. In the first two cases the mixed theories are
+distinguished from pure theories by $e$ and from one another
+by the row readings above. For $G\land J$ they are $B$ only,
+$D$ only with either value of $J$, and both kinds of rows
+with either value of $J$. These are distinguished by the
+available signs and $d$. For $G\land K_x$ they are the two
+monochromatic possibilities and the three pair patterns already
+listed, distinguished by signs, $d$, and access to a two-sign
+point forcing $d$. Each is realized using at most three rows
+and a column. For $J\land K_x$ the two mixed theories are
+distinguished exactly by the first output. The lower
+bound examples above and their subteams give all the indicated
+choices, allowing either of the two $D$ vertices to be dropped.
+
+For the full conjunction use a simplex $Y$ carrying $f_0,h$
+satisfying $\Gamma$ of \cite{cost}, with $f_0$ dense,
+$h$ regular and $h\le f_0$. Use the product table in
+Lemma~\ref{old}. This is a simplex after adding two vertices.
+The prescription in Theorem~\ref{vary} realizes the table
+by \eqref{fixed} on the three assignments. Concretely use
+$x=f_0$ on $Y$, $x=1$ at $b$ and $x=f_0\land h$ on $(y,b)$,
+with $x$ false when $c$ is present. Give the second raw
+letter only to $b$.
+
+The points omitting $T$ of Section 2 are precisely
+$(y,b,c)$. There the tests $N,l'$ read $f_0,h$ respectively.
+Indeed an all-negative active successor is available just
+when $f_0$ fails. On this copy of $Y$ the test $W$ says
+that $f_0\land h$ is inaccessible, which is $\neg h$ by
+density. Thus $l'$ reads $h$ by regularity. Replacing
+bottom by $T$ and the letters by $T\lor N,T\lor l'$ now
+reads every formula on $Y$, by induction.
+
+Take the index $A_{2(n-5)}$ of \cite[Theorem 1]{cost}. Its
+realization on $n-2$ vertices has a chain of $n-2$ distinct
+theories ending at a terminal. The translated theories on
+the copy of $Y$ remain distinct. Drop $b$ and then $c$ at
+that terminal to obtain two more, distinguished by $T,e$.
+This proves the exact lower bound $n$.
+\end{proof}
+
+There is also a short calculation for iterates. Write
+$\theta=(P,C)$ as a substitution on $x,y$. It sends the
+pair to $(P,\bot)$ on its second application, modulo $H$.
+Indeed $\Delta$ holds for the first outputs even without $g$:
+the same table construction treats $01$ as a second column.
+For inputs $P,C$, density makes the new $I$ true and the
+new $D,B$ equal to the old $I,C$. The first output is then
+$(I\to P)\land((P\to e)\to e)$, equal to $P$ by $\Delta$.
+Further applications leave $(P,\bot)$ unchanged. Every binary
+Medvedev theorem holds at these later iterates by the dense
+unary calculation.
+
+\begin{corollary}\label{must}
+At any point of the free model omitting $F(P,C)$ for a
+binary $F\in\ML$, a column terminal is available, some
+pure $D$ point omits $x$, and maximal $D,B$ pairs of
+\emph{both} values of $x$ are accessible. The four requirements
+can hold together on a four-vertex simplex.
+\end{corollary}
+\begin{proof}
+Absence of a column, a pure $D$ omission, or a pair omitting
+$x$ makes $G,J,K_x$, respectively, true throughout the cone.
+Use Theorem~\ref{omit}. For the third assertion, maximize
+an omission of $m$ at a witness to failure of $K_x$.
+If no pair forcing $x$ is available, then $K_x=m$ on
+the cone: every point omitting $m$ extends to a maximal
+one, where the only strict successors are the two terminals.
+The outputs then depend just on presence of $D,B,C$ and
+the dense reading on $D$, as for $G\land J$. This also
+gives a finite realization. For joint occurrence use the
+example for $G\land K_x$ above and keep $x$ false on the
+pair of $D$ vertices. This example gives no separation.
+\end{proof}
+
+\section{Removing the two-element chain condition}
+
+We now prove that item 3 of Theorem~\ref{vary} can be replaced
+by a failure on the guard of the single assignment $z$.
+The distinction matters: a formula can hold on every
+two-element chain and fail on a branching order. For example,
+take $(r\to s)\lor(s\to r)$ with one branch forcing just $r$
+and another just $s$ before a common terminal forcing both.
+
+\begin{theorem}\label{branch}
+Suppose $H\ne\ML$. There is one binary $F_*\in\ML$ with
+the following property. Let a solution on $S$ have
+$z\in\DD$ and $a\in\Act$ such that the pair $(z,a)$ has
+both truth values over its masks. Then
+\[
+               \nvdash_{\{z\}}P
+                   \quad\Longrightarrow\quad
+                         \nvdash_S F_*(P,C).
+\]
+Consequently for three assignments the necessary conditions
+in Corollary~\ref{small} are sufficient without any bound
+on the number of true bits. In particular, on supports of
+size three $F_*$ detects every separating solution.
+\end{theorem}
+
+The argument uses a second interpretation of a rectangular
+model. We first force column independence of the original
+signs. We do not force independence of the signs in the
+second interpretation.
+
+\subsection*{A condition for independence of the column}
+
+For a formula $L(h,k)$ denote by $[L]$ the formula obtained
+by sending $\bot,h,k$ to $T,T\lor N,T\lor l'$ and keeping
+the binary operations. It is true off the order omitting $T$
+and reads $L$ on that order with $h=N,k=l'$. Put
+\[
+\begin{gathered}
+  R'=T\lor N,\qquad W'=N\to(T\lor W\lor l'),\\
+  \Omega=W'\to(R'\lor W\lor l'),\qquad L_0=W\to R'.
+\end{gathered}
+\]
+For use on the order omitting $T$, put
+\begin{align*}
+ e_0&=k\lor\neg k,&
+ a_0&=k\to h,&d_1&=\neg k\to h,\\
+ A_0&=e_0\lor a_0,& N_0&=d_1\to(e_0\lor h).
+\end{align*}
+
+\begin{lemma}\label{freeze}
+Suppose a simplex forces
+$\Delta,\Omega,[N_0\to A_0]$ and omits $L_0$.
+Every row has a fixed sign against all columns.
+On the order omitting $T$ the two readings $N,l'$ factor
+through an ordinary Cartesian product of two simplices.
+The first reading is an upset on the first factor. The second
+means universal truth of a binary matrix on the retained
+rows and columns of this new product.
+\end{lemma}
+
+\begin{proof}
+Call a pure row pair bad if it omits $P$. It cannot be positive
+at both ends in any column by $\Delta$. Nor can it split
+in one column and be negative at both ends in another.
+Indeed keep these two rows and two columns. It omits $T,N$,
+the latter by the negative column. It omits $W$ by the
+changing row alone with both columns, and omits $l'$ by
+the split pair with one column. But it forces $W'$. To check
+this, a proper subteam with both signs either keeps a single
+row, in which case $l'$ holds, or keeps the split column
+alone and forces $W$. This contradicts $\Omega$.
+
+A witness to failure of $L_0$ has both signs, forces $W$
+and sees an all-negative active team. Pass to an
+inclusion-minimal pure omission $S_0$ among the negative
+rows. The signs in the witness are constant along each row:
+a change would give a two-sign upper team by density,
+contradicting $W$. Keep one positive row $b$ and one column.
+Every pair from $b$ to $S_0$ is bad, again by $W$.
+All those pairs therefore split in every column. If $b$
+ever became negative, the whole of $S_0$ would be positive
+there, contrary to $\Delta$. Thus $b$ is always positive
+and $S_0$ always negative.
+
+If a row $t$ changes sign, all its pairs to $S_0$ must be
+good by the first paragraph. Take a column where $t$ is
+positive and retain just $S_0,b,t$ with this column.
+In the order omitting $T$ one must keep the column, a nonempty
+part of $S_0$ and at least one of $b,t$. The value $h=N$
+fails exactly when all of $S_0$ remains. The value $k=l'$
+holds exactly when $b$ is absent. Indeed retaining $b$
+allows a split bad pair, whereas $t$ has only good pairs
+to $S_0$. Thus $\neg k$ holds exactly when $t$ is absent.
+The full point omits $A_0$ by dropping $b$. It forces
+$N_0$, since at any point with both $b,t$ and all of $S_0$
+one can drop $t$ to refute $d_1$. This contradicts
+$[N_0\to A_0]$.
+
+Finally the points omitting $T$ keep at least one negative
+row, one positive row and one original column. Forgetting
+the original columns is a bounded projection to the product
+of the simplices on negative and positive rows. On it $N$
+means truth of $P$ on the negative part and $l'$ means
+that every opposite row pair is good. In fact a bad pair
+gives a two-sign witness to $W$, and if all pairs are good
+any two-sign successor sees an upper two-sign pair with
+a column. This proves the last assertion.
+\end{proof}
+
+
+Neither extra condition of the lemma can be deleted, even
+if $Q$ is assumed. Here are two examples. In both let the
+rows $r,s,b$ form a triangle: a row set omits $P$ exactly
+when it contains two vertices of this triangle. Use two
+columns. On mixed teams give $P$ the all-positive reading
+and on pure columns make it true. In each case $\Delta$
+holds and the face $r,s,b$ with the first column refutes
+$L_0$. To check $Q$, a team containing $r,s$ has a negative
+active successor. Any other active team contains $b$ and a
+negative vertex of the triangle, which in any retained
+column are either both negative or split.
+\begin{itemize}
+\item Use just these rows with positive sets $\{b\},\emp$.
+The first paragraph of the proof refutes $\Omega$.
+On the order omitting $T$, the presence of $r$ or $s$
+refutes $k$ by the first column with $b$. Thus $k$ implies
+$h$ and $A_0$ holds throughout.
+\item Add a fourth row $t$ and use positive sets
+$\{b\},\{b,t\}$. The third paragraph of the proof refutes
+$[N_0\to A_0]$ with $S_0=\{r,s\}$. For $\Omega$,
+omission of $R',W,l'$ requires $r,s$ for the negative
+omission, $b$ for a split bad pair and $t$ with the second
+column for an upper two-sign team. Indeed without $b$ every
+two-sign team sees two signs on at most one triangle vertex,
+and without a positive $t$ every split uses a bad pair.
+Keep $r,b,t$ and the second column. Now $N$ holds, $W$
+fails by $r,t$ and $l'$ fails by $r,b$, refuting $W'$.
+\end{itemize}
+
+\subsection*{The input about arbitrary finite orders}
+
+We specify the results used from the rectangle construction
+of \cite{matrix}. Under strict inclusion take its binary
+theorem $B_0$ of the dense and comparable form in Section 3
+there. Denote by $K_{B_0}(h,k)$ the formula of Section 2
+there, with $k$ for its regular parameter.
+\begin{enumerate}
+\item On every $M_X\times M_D$ it holds for an arbitrary
+upset $h$ on the row factor and $k$ given by universal truth
+of any binary matrix \cite[Proposition 3]{matrix}.
+\item For arbitrarily many indices $n\ge2$ there is a rooted
+model $Z$ with a dense $h$ and a regular $k$ satisfying
+$N_0\to A_0$ and refuting $K_{B_0}(h,k)$ at the root
+\cite[Lemma 8]{matrix}. Every point reaches a terminal.
+One can adjoin the two singletons of Lemma~\ref{old}, retaining
+validity of $H$ on the admissible slices. Here $h$ says that
+some index is disabled. Any subset of the enabled indices
+can be disabled in an advance leaving all others unchanged.
+The tests for individual disabled indices are admissible.
+\end{enumerate}
+We record two features of that specific model used here.
+The part of colour $\neg k$ contains a point omitting $h$:
+retain $x_0$ alone in the notation of \cite[Section 3]{matrix}.
+At any point seeing both $k$-colours one can retain a terminal
+of each colour together, still seeing both colours but forcing
+$h$. Indeed the colours come from complementary factors in
+a product with deletion. Keeping just these two terminals
+leaves none of the required pairs of markers intact.
+In particular the root of $Z$ has both colours. These
+observations use the construction of that lemma and need
+not hold in a general countermodel to the same formula.
+
+\subsection*{A single theorem for all the tables}
+
+Take the following binary formula, using $P,C$ now as
+placeholders, with the column placeholder regularized by
+double negation:
+\begin{equation}\label{full}
+ F_*=\big(\Delta\land Q\land\Omega\land[N_0\to A_0]\big)
+                  \to\big(L_0\lor[K_{B_0}]\big).
+\end{equation}
+It belongs to $\ML$. At a proposed simplex failure pass
+to the witnessing face. Lemma~\ref{freeze} gives the
+rectangle with precisely the two required readings. The
+first input above gives $[K_{B_0}]$, a contradiction.
+
+\begin{proof}[Proof of Theorem~\ref{branch}]
+Choose a point of $X$ with only terminal assignment $z$
+in the raw alphabet and omitting $P$. Advance to a maximal
+omission there. Filter its cone by the subformulas of $P$
+and all raw letters, ordering records by inclusion. For a
+true implication every larger record contains it and respects
+modus ponens. For an omitted implication an actual witness
+gives a larger or equal record. Thus the filtration preserves
+these values. The resulting finite order $V$ has least
+point $r$, the only omission of $P$, and a distinct greatest point
+with assignment $z$, since all terminals agree and every
+point sees a terminal.
+
+Use $Z$ above with one index for each member of $V$ other
+than the least and greatest points, and two spare indices.
+Map a point of $Z$ according to its disabled indices.
+With none disabled use $r$. For a nonempty chain of internal
+point indices without spares use the largest point of the
+chain. In all other cases use the greatest point of $V$.
+This is increasing and bounded: one can disable the index
+of any larger internal point, or one spare to reach the
+greatest point. Pull back the raw valuation of $V$. Its
+values are admissible since they are monotone tests on
+finitely many disabled indices, and all terminals have
+assignment $z$. The value of $P$ on $Z$ is exactly $h$.
+
+Now use $Z\star\{b\}\star\{c\}$ as in Theorem~\ref{vary}
+with assignment $a$ at $b$ and any column assignment
+admitting a positive mask with $a$ at $c$. Use $k$ in place
+of the regular test in that proof to choose the two masks
+against $b$, always intersecting with the true raw bits on
+$Z$. On the pure internal part use the pullback just made.
+The same pair calculation gives the table of
+Lemma~\ref{old} with $h,k$ in place of $f_0,h$.
+
+Only the points retaining all three parts omit $T$, and
+there
+\[
+                      N=h,\qquad W=\neg k,\qquad l'=k .
+\]
+This is the calculation in Theorem~\ref{omit}. In particular
+$[N_0\to A_0]$ holds and $[K_{B_0}]$ fails at the root.
+Also $L_0$ fails by the point of colour $\neg k$ omitting
+$h$. To check $\Omega$, a point omitting $R',W,l'$ must
+see both $k$-colours. By the two-terminal observation above it
+can advance to a point still seeing both colours with $h$
+true. This refutes $W'$. Finally $\Delta,Q$ hold because
+the given pair is a solution and the product validates $H$
+with $g_S$ true. Thus \eqref{full} fails as claimed.
+\end{proof}
+
+\paragraph{Boundary of the argument.}
+Theorem~\ref{branch} starts from strict inclusion.
+It gives no construction of such a logic $H$.
+Even for \eqref{fixed} we do not know whether all binary
+Medvedev theorems transfer to $H$.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{woj}P. Wojtylak, \emph{On a problem of H. Friedman
+and its solution by T. Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{one}\emph{One required sign still suffices for the full
+Medvedev uniqueness problem}, \texttt{ml-one-active-sign.tex}.
+\bibitem{side}\emph{One constant pure side and the four conditions
+in the Medvedev uniqueness problem}, \texttt{ml-one-side.tex}.
+\bibitem{upper}\emph{Which upper types suffice for the uniqueness
+problem for Medvedev logic?}, \texttt{ml-upper-types.tex}.
+\bibitem{context}\emph{Testing a substitution in an arbitrary
+context by two copies of each factor}, \texttt{ml-context.tex}.
+\bibitem{bip}\emph{Three witnesses force a complete bipartite
+graph in a test for Medvedev uniqueness}, \texttt{ml-bipartite.tex}.
+\bibitem{independent}\emph{Two edges and two disjoint edges in
+the Medvedev uniqueness problem}, \texttt{ml-assignment.tex}.
+\bibitem{cost}\emph{The size of a first omission and the cost of
+eliminating columns in Medvedev logic}, \texttt{ml-first-omissions.tex}.
+\bibitem{matrix}\emph{One varying edge and an entire Boolean class
+in Medvedev unification}, \texttt{ml-one-column.tex}.
+\end{thebibliography}
+\end{document}

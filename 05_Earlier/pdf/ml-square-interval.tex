@@ -1,0 +1,1568 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hmargin=1.01in,vmargin=.96in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\sig}{\sigma}
+\newcommand{\nr}{\neg_R}
+\newcommand{\one}{\boldsymbol 1}
+\newcommand{\Vd}{\operatorname{Log}}
+\newcommand{\ttt}{\mathcal T}
+\newcommand{\PT}{\mathcal S}
+\newcommand{\sr}{\mathop{\mathrm{res}}}
+\newcommand{\itop}{\mathsf t}
+\newcommand{\omi}{\mathrel{\not\models}}
+\title{Two intervals with a common upper endpoint\\in the Medvedev uniqueness problem}
+\author{Research note}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $H$ be a structurally complete intermediate logic with
+disjunction, $X$ its countably generated free prime-filter space
+and $T$ its point of Medvedev theorems. We construct $x\in X$
+independently of the choice of a separating formula. Put
+$p=x*T$ for the product with deletion. Then $H$ is Medvedev
+logic exactly when $p^2=p$. Under strict inclusion, the
+half-open intervals $[p,x)$ and $[p^2,x)$ have clopen logics
+exactly $\ML$ and $H$ respectively. A single translation reads
+both logics at the lower endpoints. In addition the interval
+$[p^2,p]$ contains a continuously order-embedded copy of the
+space of all points fixed by multiplication by $T$. A relative
+clopen part of one cone in that copy recovers the whole
+ordered space $X$. The idempotence criterion also admits
+a version with one fixed point on two letters, using
+an earlier reduction. A uniform formula separates that
+point from its square under strict inclusion. In that
+case all its positive powers are strictly decreasing.
+Every finite simplex approximation of the Medvedev
+factor gives strict decrease even for $\ML$ itself.
+The proof
+uses a formula that distinguishes $x$ from every product of
+$x$ with an actual point. The change of logic at the second
+power is conditional. We do not establish idempotence of $p$
+or construct a strict candidate.
+\end{abstract}
+
+\section{The product and the two endpoints}
+
+Write $\ML$ for validity on the finite simplices
+$M_V=(2^V\setminus\{\eps\},\supseteq)$, where $V$ is finite
+and nonempty. Assume $H$ is intermediate, structurally complete,
+and has the disjunction property. Use $H\subseteq\ML$ and
+the Kreisel--Putnam law in $H$ \cite{woj}. On a countably
+infinite alphabet let $X$ be the prime theories of the free
+$H$-algebra ordered by inclusion. Use membership as the
+canonical valuation. The least point $o$ is $H$ and $T=\ML$
+is also a point. For primeness of $T$ put two simplex
+refutations on disjoint faces of a larger simplex.
+
+For an ordered space $U$ write $\Vd(U)$ for validity under
+all clopen upset valuations, computing implication on the
+induced order. The clopens of $X$ have the membership tests
+as a subbasis together with their complements. On a closed
+subspace of $X$ every clopen upset is the restriction of one
+on $X$ by order separation and compactness. In particular
+on a closed cone clopen valuations are restrictions of
+substitutions. Thus
+\[
+             \Vd(X)=H,\qquad \Vd(\up T)=\ML .
+\]
+For the second equality, the canonical reading at $T$ gives
+one direction, and substitution in $\ML$ gives the other.
+
+We use the continuous associative commutative product $*$ on
+$X$ with independent advances, deletion and conjunction on
+letters \cite{context,local}. Adjoin an isolated greatest
+element $\one$ as identity, representing absence, and write
+$X^1=X\cup\{\one\}$. For $a,b\in X^1$,
+\begin{equation}\label{prod}
+        a*b\le a,b,\qquad
+        \up(a*b)=\{u*v:u\ge a,\ v\ge b\}
+                        \quad\text{in }X^1.
+\end{equation}
+To recall the construction, take the product of the two cones
+with at least one coordinate present. A point above a tuple
+can advance or drop each entry. Pure worlds retain their old
+valuations. At a pair a letter holds if it holds at both
+entries. The theory at the initial pair is $a*b$.
+
+The product of the cones validates $H$ for all clopen upset
+valuations \cite[Lemma 3]{context}. One obtains the product
+of two free spaces as a bounded image using two complementary
+regular guards on a fresh bit. Least restrictions to the two
+parts exist by Kreisel--Putnam. Independent advances lift by
+the strong union law. Passing to cones gives the stated
+product result. Formula values are clopen by the rectangle
+argument of \cite{context}. A theory map with compact cone
+images lifts extensions in $X$, since an omitted extension
+would be separated from the image by a basic clopen
+$[A]\setminus[B]$, contradicting the truth clause for
+$A\to B$. This proves \eqref{prod}. Grouping tuples gives
+associativity. Matching atomic values and successor types
+through each finite implication depth gives continuity.
+
+In addition
+\begin{equation}\label{temp}
+                         T*T=T .
+\end{equation}
+For every finite list there is a finite valued simplex with
+the same root pattern as $T$. Otherwise the implication
+excluding the pattern would belong to $\ML$ and fail at $T$.
+Hence $T$ is a limit of simplex theories. The product of two
+such theories is again a simplex theory, by taking the
+disjoint union of the vertices with the indicated valuation.
+Continuity gives $T\le T*T$, and deletion gives the reverse.
+
+\begin{theorem}\label{main}
+There is a point $x$, given by the fixed model in Section~\ref{construction},
+with the following properties. Put $p=x*T$. Then
+\[
+                H=\ML\quad\Longleftrightarrow\quad p^2=p.
+\]
+If $H\ne\ML$, then $p^2<p<x$, both $p^2,p$ are below $T$,
+and for every integer $k\ge1$
+\begin{equation}\label{thm}
+   \Vd([p^k,x))=
+   \begin{cases}
+           \ML& k=1,\\
+           H& k\ge2.
+   \end{cases}
+\end{equation}
+After choosing any one $L\in\ML\setminus H$, the same
+translation $\tau$ of the countably generated language
+satisfies, for every formula $A$,
+\begin{equation}\label{syntactic}
+ \begin{aligned}
+       p\models\tau(A)&\quad\Longleftrightarrow\quad A\in\ML,\\
+       p^k\models\tau(A)&\quad\Longleftrightarrow\quad A\in H
+                                                   &&(k\ge2).
+ \end{aligned}
+\end{equation}
+All $\tau(A)$ belong to $\ML$. The tests in \eqref{syntactic}
+use the canonical valuation on $X$.
+\end{theorem}
+
+In Section~\ref{embedding} we locate a copy of the space
+\[
+                 \PT_X=\{a\in X:a*T=a\}
+\]
+inside $[p^2,p]$ under the same strict inclusion hypothesis.
+The point $p$ itself is the greatest element of this copy.
+
+\section{Removing one maximal omission}
+
+Call a formula $B$ multiplicative when $a*b\models B$ if
+and only if $a,b\models B$, for actual $a,b$. Every letter
+has this property. If $D$ is multiplicative, so is $A\to D$
+for arbitrary $A$. Indeed a witness to failure above a
+product lifts by \eqref{prod}. Each retained factor forces
+$A$ by deletion and one omits $D$. Hence one original
+factor omits the implication. The converse follows by deletion.
+
+\begin{lemma}\label{powers}
+Suppose $x$ is a maximal omission of a multiplicative formula
+$B$, and $t\in X$ satisfies $t*t=t$ and $t\models B$. Suppose
+also that a formula $E$ has
+\begin{equation}\label{separation}
+                  x\models E,\qquad
+                  x*d\omi E\quad(d\in X).
+\end{equation}
+Put $a_0=t$, $a_k=x^k*t$ for $k\ge1$, and $C=B\lor E$.
+For every $k\ge1$,
+\[
+          \{z\ge a_k:z\omi C\}=[a_k,x).
+\]
+This is a compact clopen part of the cone. The map
+\begin{equation}\label{factors}
+      \up a_{k-1}\longrightarrow [a_k,x),\qquad d\longmapsto x*d
+\end{equation}
+is continuous, increasing, onto, and takes the cone of
+every point onto its cone in the target.
+\end{lemma}
+\begin{proof}
+In a lift of a point above $a_k$ omitting $B$, some original
+$x$ must be retained unchanged. Indeed all strict extensions
+of $x$ and all extensions of $t$ force $B$. Thus the point
+is $x*d$ with $d\ge a_{k-1}$, allowing $d=\one$. This shows
+it lies below $x$. Conversely all points below $x$ omit $B$.
+By \eqref{separation} the case $d=\one$ is exactly $x$.
+This proves the description and surjectivity.
+
+For the lifting assertion take $d\ge a_{k-1}$ actual and
+$w\in[a_k,x)$ above $x*d$. Write $w=u*v$ with $u\ge x$,
+$v\ge d$, allowing absence. If $u=x$, then $v$ is actual
+and is the required lift. Otherwise $v$ is actual and
+omits $B$, since $w$ omits $B$. This is impossible for
+$k=1$. For $k\ge2$ the preceding argument gives $v=x*b$
+with $b$ possibly absent. Therefore
+\[
+                 w=x*(u*b),\qquad u*b\ge x*b=v\ge d .
+\]
+The new entry $u*b$ is actual since $w\ne x$. This proves
+lifting even when the original first coordinate disappears.
+\end{proof}
+
+At $t=T$ the first interval has a useful finite realization
+property. For any clopen valuation on $[a_1,x)$ and any finite
+list of formulas, pull back by \eqref{factors} and extend
+the resulting clopen valuations from $\up T$ to $X$. The
+list at $T$ for these substitutions has a simultaneous
+simplex realization as in \eqref{temp}. It therefore realizes
+the list at $a_1$. The same argument works on the closed
+interval $[a_1,x]$ using a simplex with its empty team
+adjoined as a new greatest point. Indeed the map extends
+from $\up T$ with one new greatest point sent to $x$.
+For a finite list first record the values at that new point.
+On the old cone an implication false at the new point
+is constantly false. Every other implication is computed
+by its old-cone clause. This translates the finite list to
+ordinary formulas on $\up T$. On a realizing simplex add
+the greatest point with the recorded atomic values. A
+letter false there was false throughout the old cone, so
+choose its old valuation constantly false. This gives
+the desired finite Boolean lattice. Removing the distinguished
+greatest point will be important in \eqref{thm}.
+
+
+\section{A model with three terminal colours}\label{construction}
+
+Reserve three fresh letters $r,b,s$ and a fourth letter $q$.
+Let $Y$ be the free space for the remaining countably infinite
+alphabet, with endpoints $o_Y,T_Y$. Thus $Y$ is a renamed
+copy of $X$. Take the deletion product of $Y$ and two
+one-point frames with vertices $1,2$. The product has three
+coordinates. Adjoin one isolated predecessor below its least
+point. Give the following clopen valuation.
+\begin{itemize}
+\item $q$ is true throughout the old product and false at
+the new root.
+\item $s$ is true exactly on the three pure components. On
+the $Y$ component read the original letters by membership.
+They are all false elsewhere.
+\item $r$ holds when the $Y$ coordinate is absent in the old
+product. The letter $b$ holds just at the pure vertex $2$.
+Both are false at the new root.
+\end{itemize}
+All valuations are persistent. The product validates $H$ by
+the product lemma, and adjoining the predecessor preserves
+validity by the prefix lemma of \cite{review}.
+
+Here is a reminder of the prefix argument. For any tested
+formula reproduce the old root pattern of its subformulas
+at a free root by structural completeness, using the rule
+from the positive conjunction to the disjunction of omissions.
+The new root can use the specified compatible atomic values,
+since the implication clause there conjoins the old root
+test with the local one. To validate the prefixed free model
+it suffices to insert a new coatom above the proper elements
+of the countably generated free algebra. In an extension by
+one letter $c$, take a filter maximal subject to omitting $c$
+and containing $a\to c$ for every old proper element $a$.
+Finite consistency follows by specializing $c$ to a finite
+join of those elements, proper by disjunction. In the quotient
+all proper elements are below $c$ by maximality, and each
+old proper element remains proper. Old inequalities are
+reflected by testing implications. No old element represents
+$c$ since any old proper element can be increased strictly
+by joining a fresh letter. For old $a<1$, $c\to a$ is
+proper, hence below $c$, and therefore equals $a$. This
+realizes the required algebra as a subalgebra of an
+$H$-algebra.
+
+Let $x$ be the theory of the new root. By compactness the
+theory map lifts all its extensions. Let $\iota:Y\to X$
+be the theory map on the pure $Y$ component. It sets
+$r,b$ false and $s,q$ true throughout. It is an order
+embedding onto the cone defined by
+\begin{equation}\label{tag}
+                   \neg r\land\neg b\land s\land q .
+\end{equation}
+In fact at any point forcing \eqref{tag} and throughout
+its cone the four letters have these constant values.
+Replacing them by the corresponding constants leaves
+every formula unchanged there. This also shows
+$\iota(T_Y)\ge T$. The map preserves products by their
+letter reading and lifting. Write $\iota(\one)=\one$.
+
+The choice of $x$ is now complete. Suppose $H\ne\ML$ and
+use a separator $L\in\ML\setminus H$ on the alphabet of $Y$.
+Define
+\begin{equation}\label{formula}
+ \begin{aligned}
+      D&=\neg r\to L,             & B&=(D\to q)\to q,\\
+      J&=\neg r\lor\neg\neg r,   & E&=\neg\neg s\land(s\to J).
+ \end{aligned}
+\end{equation}
+The formula $B$ belongs to $\ML$ since $D$ does. It is
+multiplicative by the letter consequent $q$.
+
+\begin{lemma}\label{marked}
+The point $x$ is a maximal omission of $B$ and satisfies
+\eqref{separation} with the test $E$ of \eqref{formula}.
+\end{lemma}
+\begin{proof}
+The pure $Y$ root forces $\neg r$ and omits $L$, so $D$
+fails at $x$. Every strict successor of $x$ forces $q$.
+Thus $D\to q$ holds at $x$, while $q$ fails there.
+This proves the assertion about $B$. All maximal extensions
+of $x$ have $s$, and wherever $s$ holds above $x$ the
+point is pure, so $E$ holds at $x$.
+
+Given any $d\in X$, extend it to a maximal point $m$.
+If $s$ fails there, $\neg\neg s$ fails at $x*d$.
+Otherwise choose a maximal point of $x$ with the opposite
+value of $r$ to $m$. Their product forces $s$ and omits
+$J$ by deletion to its opposite terminal values. This
+product lies above $x*d$, so $s\to J$ fails at $x*d$.
+\end{proof}
+
+\section{Reading the internal alphabet}
+
+For a letter $a$ of $Y$ define a formula on $X$ by
+\begin{equation}\label{atom}
+             R_a=s\to\bigl(J\lor(\neg r\to a)\bigr).
+\end{equation}
+At every $y\in Y$ we have
+\begin{equation}\label{atomread}
+                x*\iota(y)\models R_a
+                     \quad\Longleftrightarrow\quad y\models a.
+\end{equation}
+Indeed in a lift of a failure, $s$ holds and $J$ fails.
+The $\iota(y)$ entry cannot be dropped since $x$ forces
+$s\to J$. Nor can the $x$ entry be dropped since the other
+entry forces $\neg r$. The first entry must advance to a
+pure point forcing $s$ with an $r$-terminal, hence to one
+of the two pure external vertices. The other entry is
+$\iota(y')$ with $y'\ge y$. At this pair the least
+extension satisfying $\neg r$ is precisely $\iota(y')$.
+Thus failure is equivalent to some $y'\ge y$ omitting $a$,
+which is equivalent to $y\omi a$.
+
+Put $C=B\lor E$ and translate on the internal alphabet by
+\begin{equation}\label{translate}
+        \tau(\bot)=C,\qquad \tau(a)=C\lor R_a,
+        \qquad \tau(\top)=\top,
+\end{equation}
+commuting with the three binary connectives. Every
+$\tau(A)$ is implied by $C$ and so belongs to $\ML$.
+At a point omitting $C$, the translation evaluates $A$
+on the suborder of omissions of $C$, with $a$ given by
+$R_a$. Indeed any successor with $C$ satisfies every
+translated formula, and hence witnesses no implication
+failure. This proves the assertion by induction.
+
+For $y\in Y$ the cone of $x*\iota(y)$ restricted to
+omissions of $C$ is exactly
+\begin{equation}\label{pure}
+         \{x*\iota(y'): y'\ge y\}.
+\end{equation}
+The second factor and all its extensions force $q$ and
+therefore $B$. By maximality the first must stay $x$.
+Dropping the second yields $x$, excluded by $E$. Conversely
+all the displayed points omit $C$ by Lemma~\ref{marked}.
+Together with \eqref{atomread}, the lifting in \eqref{pure}
+proves
+\begin{equation}\label{recover}
+    x*\iota(y)\models\tau(A)
+                        \quad\Longleftrightarrow\quad y\models A
+                              \qquad(A\text{ arbitrary}).
+\end{equation}
+In particular $y\mapsto x*\iota(y)$ reflects order by
+the full list of formula tests. It is a homeomorphism onto
+its image by compactness. Thus \eqref{pure} identifies a
+closed cone inside the restricted order, including the
+original topology.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+If $H=\ML$ then $T=o$ and $p=o$, so $p^2=p$. Suppose
+$H\ne\ML$. Use Lemma~\ref{powers} with $t=T$. Then
+$a_k=p^k$ for $k\ge1$, by \eqref{temp}. Pulling clopen
+upsets back along \eqref{factors} proves
+\[
+        \ML\subseteq\Vd([p,x)),\qquad
+        H\subseteq\Vd([p^k,x))\quad(k\ge2).
+\]
+The second inclusion uses validity of $H$ throughout
+each closed cone of $X$. The omitted endpoint matters
+here. The lifts in Lemma~\ref{powers} never need a
+deleted input for a point in the half-open interval.
+
+Now $x*\iota(T_Y)\ge p$ since $\iota(T_Y)\ge T$. Also
+$x*\iota(o_Y)\ge x*x\ge p^k$ for all $k\ge2$ since
+$\iota(o_Y)\ge x$. Both points omit $C$. By \eqref{recover}
+they witness every required failure of $\tau(A)$ in the
+corresponding cone. With \eqref{translate}, this proves
+the reverse inclusions and \eqref{syntactic}. In particular
+$p\models\tau(L)$ but $p^2\omi\tau(L)$, so $p^2<p$.
+Equation~\eqref{separation} gives $p<x$ and deletion gives
+$p\le T$. This proves the theorem.
+\end{proof}
+
+
+\section{Recovering the points fixed by multiplication by \texorpdfstring{$T$}{T}}
+\label{embedding}
+
+The algebraic conclusion of Theorem~\ref{main} concerns
+the two endpoints $p,p^2$. One more test describes many
+points between them. Assume strict inclusion for this
+section. Define
+\begin{equation}\label{test}
+ \begin{aligned}
+ K={}&\neg\neg s\ \land\
+             \bigl(\neg r\to(s\land q\land\neg b)\bigr)\\
+      &{}\land\bigl((s\land\neg\neg r)\to(\neg b\lor\neg\neg b)\bigr).
+ \end{aligned}
+\end{equation}
+
+\begin{lemma}\label{typed}
+For every actual $d\in X$,
+\[
+               x*d\models K
+                   \quad\Longleftrightarrow\quad
+                             d\in\iota(Y).
+\]
+\end{lemma}
+\begin{proof}
+If $x*d\models K$ then $d\models\neg\neg s$.
+Were there an $r$-terminal of $d$, take its product with
+the pure external vertex of $x$ having the opposite value
+of $b$. This pair forces $s$ and $\neg\neg r$, while
+$\neg b\lor\neg\neg b$ fails, a contradiction. Hence
+$d\models\neg r$. The middle conjunct of \eqref{test}
+at $d$ gives \eqref{tag}.
+
+Conversely take $d=\iota(y)$. All terminals have $s$.
+A successor forcing $\neg r$ retains only pure $Y$ parts,
+so has $s,q,\neg b$. A successor forcing $\neg\neg r$
+has dropped the second entry and retains just the
+external part of the first. If $s$ holds there it has
+one external vertex, so $b$ is decided. This proves $K$.
+The use of $\neg\neg s$ in the first conjunct allows the
+two external vertices taken together to omit $s$.
+\end{proof}
+
+Let $\PT_Y=\{v\in Y:v*T_Y=v\}$ and recall that
+$\PT_X=\{u:u*T=u\}$. Both spaces are closed and consist
+of points below the corresponding Medvedev point. Each is
+the image of multiplication by that point.
+
+\begin{theorem}\label{interval}
+The map
+\[
+       f:\PT_Y\longrightarrow [p^2,p]\cap\PT_X,\qquad
+                    f(v)=p*\iota(v)
+\]
+is a continuous order embedding. Its inverse on the image
+uses the following uniform formula tests.
+\begin{equation}\label{recoverall}
+          f(v)\models K\to\tau(A)
+                       \quad\Longleftrightarrow\quad A\in v .
+\end{equation}
+One has $f(T_Y)=p$, and all points in the image have the
+same greatest idempotent below them.
+\end{theorem}
+\begin{proof}
+First, $p\le x\le\iota(v)$ gives $p^2\le f(v)\le p$.
+Moreover $p*T=p$, whence $f(v)*T=f(v)$. Since
+$\iota(T_Y)\ge T$, multiplying $p$ by $\iota(T_Y)$
+leaves it fixed.
+
+We claim that the successors of $f(v)$ forcing $K$
+and omitting $C$ are exactly
+\begin{equation}\label{image}
+                         \{x*\iota(y):y\ge v\}.
+\end{equation}
+Indeed lift such a successor over $x*T*\iota(v)$.
+Only the $x$ factor can supply a failure of $B$, so it
+stays unchanged. The remaining product $d$ is actual,
+since $x\models E$. Write $d=t'*u'$ with $t'\ge T$
+and $u'\ge\iota(v)$, allowing absence. Lemma~\ref{typed}
+gives $d\in\iota(Y)$. Every retained factor of $d$
+therefore forces \eqref{tag}. If $t'$ is present it
+equals $\iota(t_0)$ with $t_0\ge T_Y$, by restriction
+of theorems to the internal alphabet. If $u'$ is present
+it equals $\iota(u_0)$ with $u_0\ge v$. Thus $d=\iota(y)$
+where
+\[
+                 y=t_0*u_0\ge T_Y*v=v
+\]
+using the absent unit where necessary. Conversely drop
+the $T$ factor and advance $\iota(v)$ to $\iota(y)$.
+The resulting point forces $K$ and omits $C$.
+
+By \eqref{recover}, the values of $\tau(A)$ on
+\eqref{image} are those of $A$ above $v$. All successors
+forcing $C$ already satisfy $\tau(A)$. This proves
+\eqref{recoverall} and order reflection. Continuity and
+monotonicity are inherited from the two factors of the
+construction. Compactness gives a homeomorphism onto
+the image.
+
+Finally powers of a point $z$ decrease to their intersection
+$\pi z$, a prime theory. By continuity and the even
+subsequence, $\pi z$ is idempotent. Every idempotent
+below $z$ is below all its powers, so $\pi z$ is greatest.
+Since $\pi(p^2)=\pi p$, monotonicity makes $\pi$ constant
+on the entire interval $[p^2,p]$.
+\end{proof}
+
+\begin{corollary}\label{chain}
+If $H\ne\ML$, there is a strictly decreasing sequence in
+$[p^2,p]$ of points fixed by multiplication by $T$,
+all with the same greatest idempotent below them.
+The interval contains a copy of the entire idempotent
+subspace of $[o,T]$ as an ordered topological space.
+\end{corollary}
+\begin{proof}
+Identify $Y$ with $X$ by renaming. The map $f$ takes
+$T$ to $p<T$. Indeed $p=T$ would give $p^2=p$.
+Iterate $f$ using strict order preservation, starting
+with the first image $p$. For the last assertion, each
+idempotent $e\le T$ satisfies $e=e*e\le e*T\le e$.
+Restrict $f$ to these points. No preservation of
+multiplication by $f$ is asserted.
+\end{proof}
+
+\section{The full order on an interval and on a relative cone}
+
+There is an exact description of the image in
+Theorem~\ref{interval}. Cones in $\PT_X$ below are taken
+with the inherited order. The map
+\[
+               \rho_X:X\longrightarrow \PT_X,\qquad
+               \rho_X(z)=z*T
+\]
+is a continuous bounded retraction. Indeed, given
+$u\in\PT_X$ above $z*T$, write $u=v*t$ with $v\ge z$,
+$t\ge T$ allowing absence. Then $u=u*T=v*T$, because
+$t*T=T$. In case $v$ is absent take a maximal extension
+of $z$ instead. Such a Boolean point contains $T$ and
+maps to $T$, which is $u$ in this case.
+
+\begin{proposition}\label{onto}
+Under strict inclusion the map of Theorem~\ref{interval}
+is an order homeomorphism onto
+\[
+       [f(o_Y),p]\cap\PT_X
+        =\{u\in\PT_X:u\ge f(o_Y),\ u\omi B\}.
+\]
+Consequently this interval is relatively clopen in its
+principal cone in $\PT_X$.
+\end{proposition}
+\begin{proof}
+Every point of the image is below $p$ and hence omits $B$.
+For the converse lift an omission over $x*T*\iota(o_Y)$
+as in \eqref{image}, now with no $K$ condition. It has
+the form $x*t'*\iota(y)$ with $t'\ge T$, $y\ge o_Y$,
+allowing either of the last two entries to be absent.
+Multiplying by $T$ leaves the point unchanged and absorbs
+$t'$. If $y$ is absent we get $p=f(T_Y)$. Otherwise
+$\iota(T_Y)\ge T$ gives
+\[
+       x*T*\iota(y)=x*T*\iota(y*T_Y)=f(y*T_Y).
+\]
+This proves the stated equality and the image claim.
+Clopenness in the cone follows from the single test $B$.
+\end{proof}
+
+We next show that the whole free space, with its order
+and topology, occurs in a single fibre of $\pi$ inside
+$\PT_X$. To preserve the interpretation of implication
+one must also specify which extensions to retain.
+
+\begin{lemma}\label{wrap}
+Let $Z$ be a free space on a countably infinite alphabet,
+$T_Z$ its Medvedev point, and $C_0\in\ML$ on this alphabet.
+Let $Z'$ be the free space after adjoining two fresh letters
+$h,l$. There is a multiplicative $R\in\ML$ in the larger
+language and a continuous increasing map $g:Z\to\PT_{Z'}$
+such that for every $z_0\omi C_0$, the restriction of $g$
+is an order homeomorphism
+\begin{equation}\label{wrapiso}
+ \{z\ge z_0:z\omi C_0\}
+   \ \longrightarrow\
+ \{u\in\PT_{Z'}:u\ge g(z_0),\ u\omi R\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take the product with deletion of $Z$ and one vertex.
+Use the old letters on the pure $Z$ component and set
+them false elsewhere. Set $h$ true at the external vertex
+only and $l$ true on the two pure parts only. Write $w(z)$
+for the theory at the mixed point with internal entry $z$.
+The map is continuous and increasing by the product facts.
+Set $g(z)=w(z)*T_{Z'}$. Put
+\[
+ \begin{aligned}
+      J'&=\neg h\lor\neg\neg h,&
+      E'&=\neg\neg l\land(l\to J'),\\
+      R_D&=E'\to\bigl(J'\lor(\neg h\to D)\bigr),&
+      R&=R_{C_0}
+ \end{aligned}
+\]
+where $D$ uses only the old letters. Since $C_0\in\ML$,
+$R\in\ML$.
+
+Each $R_D$ is multiplicative. In a product with both
+factors retained it is impossible to force $E'$ while
+omitting $J'$. Indeed both factors would have $l$ at
+all terminals. If the union of their terminal sets
+exhibits both values of $h$, choose opposite terminals
+from the two different factors. Their product forces $l$
+while omitting $J'$. This contradicts $E'$. Thus a
+witness against $R_D$ over a product must already be
+a witness in one pure factor. The converse uses deletion.
+
+On the model defining $w(z)$ all mixed points force $E'$
+and omit $J'$, and pure points force $J'$. The least
+$\neg h$-extension at a mixed point is the pure internal
+entry. Hence
+\[
+                 w(z)\models R_D\quad\Longleftrightarrow\quad
+                 z\models D.
+\]
+In particular $g(z)\models R$ exactly when $z\models C_0$.
+For arbitrary $A$ the test $R_{C_0\lor A}$ belongs to
+$\ML$, so for $z\omi C_0$ we have
+\[
+               g(z)\models R_{C_0\lor A}
+                        \quad\Longleftrightarrow\quad z\models A.
+\]
+This proves order reflection on the proposed domain.
+
+If $u$ is in the right side of \eqref{wrapiso}, by the
+retraction calculation $u=v*T_{Z'}$ with $v\ge w(z_0)$.
+It follows that $v\omi R$. Lift $v$ to the model defining
+$w(z_0)$. A pure point forces $J'$ and thus $R$, so
+$v=w(z)$ for some $z\ge z_0$. It follows that $z\omi C_0$
+and $u=g(z)$. This proves surjectivity. Both sides are
+compact and Hausdorff, giving the homeomorphism.
+\end{proof}
+
+\begin{theorem}\label{copy}
+Suppose $H\ne\ML$. In $\PT_X$ there are a point $b_0$
+with $p^2\le b_0\le p$ and a formula $V\in\ML$ such that
+\[
+        \{u\in\PT_X:u\ge b_0,\ u\omi V\}
+\]
+is order-homeomorphic to the entire free space $X$.
+This subspace lies in $[p^2,p]$ and $\pi$ is constant
+on it. Its logic under clopen upset valuations is exactly $H$.
+\end{theorem}
+\begin{proof}
+Use $Z=X$, $C_0=C$ from \eqref{translate}, and
+$z_0=x*\iota(o_Y)$. The left side of \eqref{wrapiso}
+is a copy of $Y$ by \eqref{pure} and \eqref{recover}.
+Rename the countably infinite alphabet of $Z'$ onto that
+of $Y$, including the tests and the point $g(z_0)$.
+Write $v_0,R_0$ for the renamed point and test.
+Thus $\{v\in\PT_Y:v\ge v_0,\ v\omi R_0\}$ is a copy
+of $X$. Now put
+\[
+              b_0=f(v_0),\qquad
+              V=B\lor\bigl(K\to\tau(R_0)\bigr).
+\]
+The formula $V$ belongs to $\ML$ since $B$ does.
+By Proposition~\ref{onto} each point in $\PT_X$ above
+$b_0$ omitting $B$ has the form $f(v)$ for a unique
+$v\ge v_0$ in $\PT_Y$. By \eqref{recoverall} omission
+of the other disjunct is exactly $v\omi R_0$.
+Thus every successor retained by the displayed test,
+and only such a successor, comes from the intended
+order. This proves the isomorphism and hence the logic
+assertion. Constancy of $\pi$ follows from
+Theorem~\ref{interval}.
+\end{proof}
+
+The deletion of the points satisfying $V$ is part of this
+last theorem. It does not assert that the copy is upward
+closed in $\PT_X$ or that a formula evaluated on the
+whole space agrees with its evaluation on the copy.
+
+\section{A fixed test on three letters}
+
+The idempotence criterion itself can be reduced to three
+letters. We no longer claim that the whole countably
+generated space is recovered in this version. The only
+additional input is the two-letter reduction of
+\cite[Theorem 1]{side}. It supplies, if $H\ne\ML$, a formula
+$L\in\ML\setminus H$ on $u,v$ of the form
+\begin{equation}\label{side}
+   \bigl(\neg\neg u\land(\neg\neg v\to u)\bigr)
+                          \to A(u,\neg\neg v).
+\end{equation}
+This earlier reduction is used only in this section.
+
+Use the three-letter free space $X_3$ on $u,v,r$ and its
+Medvedev point $T_3$. The product, its lifting law and the
+prefix construction apply unchanged. In the free two-letter
+space let $Y_0$ be the cone of points forcing $\neg\neg u$.
+It has a least point $m$, since adjoining this double
+negation to the theorem filter gives a prime filter by
+Kreisel--Putnam. Thus if \eqref{side} is unproved, $m$
+omits it. Indeed $\neg\neg u\to L$ is equivalent to $L$.
+
+Adjoin a predecessor $m^-$ immediately below $m$, with
+$u,v$ false there. Take the deletion product of this
+prefixed cone with one vertex $t$. Call its least point's
+theory $x_3$. On the pure prefixed cone keep the old
+$u,v$ readings and give $r$ to the old cone $Y_0$ only.
+At $t$ give just $u$. On mixed points take all three
+letters false. This specifies $x_3$ without \eqref{side}.
+Put $p_3=x_3*T_3$.
+
+\begin{theorem}\label{three}
+For this fixed three-letter construction,
+\[
+                        H=\ML \quad\Longleftrightarrow\quad
+                                      p_3^2=p_3 .
+\]
+\end{theorem}
+\begin{proof}
+The equality implication follows from $T_3$ being the least
+point when $H=\ML$. For the other direction let $L$ be as
+in \eqref{side} under strict inclusion. Write
+\[
+ \begin{aligned}
+  G&=\neg\neg r,& J_3&=G\lor\neg r,\\
+  S&=(G\to u)\to u,&
+  E_3&=\neg\neg S\land(S\to J_3),\\
+  B_3&=E_3\to\bigl(J_3\lor(G\to(L\lor r))\bigr),&
+  C_3&=B_3\lor E_3 .
+ \end{aligned}
+\]
+On the defining model $G$ picks out the pure prefixed
+cone and $\neg r$ picks out $t$. The formula $S$ holds
+on both pure parts. At a mixed point advance the internal
+entry to a point of $Y_0$ forcing $u$, keeping $t$. This
+is possible by density of $u$. At that pair $G\to u$
+holds and $u$ fails, so $S$ fails at the original mixed
+point. Therefore $E_3$ holds throughout the defining model.
+
+Since $L$ fails at $m$, it fails at $m^-$ as well, and
+$r$ is false there. Thus $B_3$ fails at the mixed root.
+All pure points satisfy $J_3$ and all strict mixed
+successors have their pure internal part inside $Y_0$,
+where $r$ holds. Hence $x_3$ is a maximal omission of
+$B_3$. Also $B_3\in\ML$ because $L\in\ML$.
+
+It is essential to check the product law for the new
+formulas. The letter consequent makes $S$ multiplicative.
+At a product with two entries retained, $E_3$ and failure
+of $J_3$ cannot coexist. Indeed $\neg\neg S$ ensures that
+all terminals force $S$. Opposite $r$-values can be taken
+from distinct factors if both occur in their union. Their
+product forces $S$ by multiplicativity but omits $J_3$.
+Consequently a witness against $B_3$ over a product must
+be pure, so $B_3$ is multiplicative. Further $x_3*d$ omits
+$E_3$ for every actual $d$, since it already omits $J_3$
+by deletion to $x_3$. Lemma~\ref{powers} now applies.
+
+Let $\eta(y)$ denote the pure theory of $y\in Y_0$ and
+put $R_a^3=S\to(J_3\lor(G\to a))$ for $a=u,v$.
+Just as in \eqref{atomread},
+\[
+          x_3*\eta(y)\models R_a^3
+                      \quad\Longleftrightarrow\quad y\models a.
+\]
+In detail, $S$ on a retained pair requires both entries
+to force $S$, and conversely by multiplicativity. Mixed
+$r$-values then require the first entry to be $t$, since
+the second is pure internal. The least $G$-extension is
+the second entry. Neither entry can be dropped in such
+a witness. This proves the reading.
+
+Above $x_3*\eta(m)$ the omissions of $C_3$ are exactly
+the $x_3*\eta(y)$ with $y\ge m$. Indeed the internal entry
+forces $B_3$, so $x_3$ must remain unchanged. Dropping the
+internal entry gives $E_3$. Translate $L$ as in
+\eqref{translate} with $C_3,R_a^3$. The resulting formula
+holds at $p_3$ by the first interval of
+Lemma~\ref{powers} and $L\in\ML$. It fails at
+$x_3*\eta(m)\ge p_3^2$ by the reading just proved and
+$m\omi L$. This separates $p_3$ from $p_3^2$.
+\end{proof}
+
+\section{One fixed point on two letters}
+
+We first construct a family of binary points and then
+give one member which suffices for the test.
+For $k$ letters write $X_k$ for the
+free space and $T_k$ for the Medvedev point. Products may
+be computed in the countable free model and then restricted
+to the finite alphabet, or directly on cones in $X_k$.
+For the latter, any two points in $X_k$ have extensions
+to the larger alphabet by constant values. Forgetting
+letters lifts extensions by prime-filter separation,
+so both computations agree.
+
+\begin{theorem}\label{binary}
+The following statements are equivalent.
+\begin{enumerate}
+\item $H=\ML$.
+\item Every $a\in X_2$ satisfying $a*T_2=a$ is idempotent.
+\item For every point $x_2$ from the construction below,
+$(x_2*T_2)^2=x_2*T_2$.
+\end{enumerate}
+\end{theorem}
+
+We use letters $u,v$. Terminal colours are named by their
+values in this order. The guards and formulas used in the
+construction are
+\[
+  I=\neg\neg u,\quad J=\neg\neg v,\quad
+  A_0=I\land\neg v,\quad B_0=I\land J,\quad C_0=\neg u\land J .
+\]
+The last three guards select $10,11,01$, respectively.
+Define
+\begin{align*}
+  U&=B_0\to u, &
+  N&=\bigl(J\land U\land(C_0\to v)\land(B_0\to v)\bigr)\to v,\\
+  M&=v\to(\neg C_0\lor\neg B_0),&
+  D&=\bigl(I\land(A_0\to u)\bigr)\to u,\\
+  K_2&=U\land\bigl(M\to(N\lor D)\bigr).
+\end{align*}
+The auxiliary tests are
+\begin{equation}\label{binarytests}
+ \begin{aligned}
+ E_2={}&\neg\neg(u\lor v)
+     \land \bigl((U\land D)\to(N\lor\neg A_0)\bigr)
+     \land \bigl(U\to(N\lor M)\bigr),\\
+ R(F)={}&N\to\bigl(I\lor\neg I\lor(I\to F)\bigr),\\
+ B(F)={}&E_2\to\bigl(N\lor R(F)\bigr).
+ \end{aligned}
+\end{equation}
+Here $R(F)$ and $B(F)$ are local notation for this section.
+An omission of $N$ sees a point with just colours $01,11$,
+with $v$ false at that point, true on the pure parts, and
+$u$ true throughout the $11$ part. Indeed both colours
+are necessary for failure of $v$ under the two guarded
+hypotheses. The formula $M$ excludes a point with $v$
+true and both colours present.
+
+\begin{lemma}\label{binaryoutside}
+On any product of two actual points, truth of $E_2$ implies
+truth of $N$. Thus $B(F)$ is multiplicative for every $F$,
+and belongs to $\ML$ whenever $F$ does.
+\end{lemma}
+\begin{proof}
+By the atomic consequent $N$ is multiplicative. If the
+product omits $N$, advance an omitting factor to a
+witness $w$ as just described and the other factor to
+a terminal $t$. If $t$ has colour $00$, the first conjunct
+of $E_2$ already fails at the starting product. In the
+other cases $w*t$ omits $N$ and satisfies $U$. The latter
+uses multiplicativity of $U$.
+
+If $t$ has colour $10$, the pair satisfies $D$. Indeed
+$w$ satisfies $D$ since all its $I$-successors are
+$B_0$-points forcing $u$, and $t$ satisfies $D$.
+Use multiplicativity again. The pair sees colour $10$,
+contradicting the second conjunct of $E_2$. If $t$ has
+colour $11$ or $01$, combine it with a terminal of $w$
+of the opposite one of these two colours. Their pair
+forces $v$ and sees both colours, so $M$ fails at $w*t$.
+This contradicts the third conjunct. Persistence proves
+the first assertion. Thus every witness against $B(F)$
+above a product must drop one factor. This gives
+multiplicativity. The last assertion follows by the
+displayed definitions.
+\end{proof}
+
+\paragraph{The construction of $x_2$.}
+Take any $y$ of $X_2$ forcing
+\[
+            \neg\neg u,\quad J\to u,\quad J\to v .
+\]
+In its cone, the terminal colours are $10,11$, $v$ is
+regular, and every pure $11$ point forces $u$. Use the
+deletion product of this cone and a two-vertex simplex
+$P$, with terminal colours $01,11$. On the whole edge
+of $P$ set both letters false. Keep the original valuation
+on the pure internal part. On a mixed pair with internal
+entry $z$ and nonempty external team $e$ set
+\begin{equation}\label{val}
+       u\text{ false},\qquad
+       v\text{ true exactly if } z\models v
+                        \text{ and } |e|=1 .
+\end{equation}
+This is a persistent clopen valuation. Write $x_2=x_2(y)$
+for its full theory and $c$ for the theory of the pure
+edge $P$. This is the family of points in statement 3.
+
+\begin{lemma}\label{binarycompute}
+In this model the following facts hold.
+\begin{enumerate}
+\item $N$ fails precisely at the points retaining the
+whole edge $P$, with or without the internal entry.
+$E_2$ holds throughout. Among points omitting $N$,
+only the pure edge forces $K_2$.
+\item At any pair retaining the full edge and an internal
+entry $z$, $R(F)$ reads $F$ at $z$. At $c$ it is true.
+\item With the ordinary conjunction product, for every
+$z\ge y$ and $a=u,v$,
+\begin{equation}\label{bit}
+ x_2*z\models K_2\to\bigl(N\lor R(a)\bigr)
+                 \quad\Longleftrightarrow\quad z\models a .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The pure edge witnesses failure of $N$. Without the whole
+edge, every extension forcing $J$ forces $v$ by
+\eqref{val} and regularity on the internal component.
+With the whole edge and some internal terminal of colour
+$11$, $U$ fails, by pairing this terminal with the external
+$11$ vertex. With a nonempty internal entry having only
+colour $10$, $M$ holds, and $D$ fails by pairing an
+internal terminal with the external $11$ vertex. This
+last pair forces $I$ and $A_0\to u$ but omits $u$.
+On the pure edge $U,D,M$ all hold and colour $10$ is
+absent. These cases give the first assertion by
+\eqref{binarytests}.
+
+For the second assertion an extension forcing $N$ and
+omitting $I\lor\neg I$ must retain the external $01$ vertex
+alone on the external side and some internal entry.
+At this pair the least $I$-extension is exactly the
+internal entry. This proves the reading and the assertion
+at $c$.
+
+For the last assertion first note two facts about $c*z$.
+Here the product uses conjunction on atoms, unlike
+\eqref{val}. The test $N$ still fails precisely when
+the whole edge is retained, by multiplicativity, since
+$N$ holds throughout the cone of $z$. The proof of the
+second assertion therefore gives
+\[
+                         c*z\models R(F)
+                             \quad\Longleftrightarrow\quad z\models F.
+\]
+Moreover $c*z\models K_2$. Indeed $U$ holds by
+multiplicativity. At any extension with $N$ false and
+$M$ true, the whole edge is present, and a retained
+internal part can only see colour $10$. Otherwise its
+$11$ terminal combined with the external $01$ vertex
+forces $v$ and refutes $M$. On a pure $10$ part $D$
+holds since $A_0$ holds throughout. Since $D$ holds on
+the edge too, it holds at the extension by multiplicativity.
+
+Now lift an extension of $x_2*z$ satisfying $K_2$ and
+omitting $N$ and $R(a)$. Its first factor must omit $N$
+and satisfy $K_2$, hence is $c$ by the first assertion.
+Its second factor cannot be absent, since $c\models R(a)$.
+It is thus some $z'\ge z$ omitting $a$ by the computation
+at $c*z'$. Conversely if $z\omi a$, the extension $c*z$
+is a witness. This proves \eqref{bit}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{binary}]
+If $H=\ML$ then $T_2$ is the least point, so the only
+point fixed by multiplication by $T_2$ is $T_2$. The
+second statement gives the third by $T_2^2=T_2$.
+
+Assume $H\ne\ML$. Take $L$ as in \eqref{side}. There is
+a point satisfying the premise of \eqref{side} and
+omitting $L$. Replacing $v$ by $\neg\neg v$ throughout
+preserves this premise and omission since $v$ occurs
+in \eqref{side} only through $\neg\neg v$. On the prime
+space this means taking inverse image under that substitution.
+The resulting point forces $J\to v$ too. Extend it to a
+maximal omission $y$ of $L$ by unions of chains. All three
+hypotheses for the construction of $x_2(y)$ persist there.
+
+Use $x_2=x_2(y)$, $B_2=B(L)$ and $C_2=B_2\lor E_2$.
+The only point in the defining model forcing $E_2$ and
+omitting $N\lor R(L)$ is the root, by
+Lemma~\ref{binarycompute} and maximality of $y$. Thus
+$x_2$ is a maximal omission of $B_2$, since the theory
+map lifts extensions. By Lemma~\ref{binaryoutside},
+$B_2$ is multiplicative and in $\ML$. Also $x_2$ forces
+$E_2$ while $x_2*d$ omits $E_2$ for every actual $d$,
+since it omits $N$. Hence Lemma~\ref{powers} applies.
+
+The pure internal point $y$ forces $N$ and thus $B_2$.
+As in \eqref{pure}, the points above $x_2*y$ omitting
+$C_2$ are exactly $x_2*z$ for $z\ge y$. For a successor
+of such a point in the restricted order, the unchanged
+first factor is compulsory. The second factor must advance
+and cannot be dropped. That is, the map from $\up y$
+onto this restricted cone is bounded, allowing the second
+factor to stay put as well.
+
+Translate $L$ by \eqref{translate}, using $C_2$ as
+relative bottom and the left side test of \eqref{bit}
+for each letter. By \eqref{bit} and boundedness this
+translation fails at $x_2*y$. It holds at $p_2=x_2*T_2$
+by Lemma~\ref{powers} since $L\in\ML$. Finally
+$x_2*y\ge x_2*x_2\ge p_2^2$ since $y\ge x_2$.
+Thus $p_2^2<p_2$, contradicting statement 3.
+\end{proof}
+
+We now fix the point in the binary test. The three conditions
+on $y$ in the construction have a least simultaneous solution
+$m_2$. To see this, use the substitution
+\[
+     v\longmapsto \neg\neg v,\qquad
+     u\longmapsto \neg\neg v\lor(\neg\neg u\to u).
+\]
+The image of $u$ is dense, since $\neg\neg u\to u$ is
+dense, and the image of $v$ is regular and implies it.
+At a point forcing all three conditions the substitution
+agrees with the identity throughout its cone. Consequently
+the inverse image of the free root satisfies the conditions
+and is below every such point. This is $m_2$.
+
+Put
+\[
+                 d=x_2(m_2),\qquad a=d*T_2 .
+\]
+The point $d$ is given without choosing $L$. Moreover
+$d\models E_2$, and every $x_2(y)$ in the construction
+is above $d$ by restriction of the defining product to
+the internal cone of $y$.
+
+\begin{theorem}\label{fixedbinary}
+For this one point in the binary free space,
+\[
+              H=\ML\qquad\Longleftrightarrow\qquad a^2=a .
+\]
+\end{theorem}
+\begin{proof}
+The forward implication is immediate. Assume strict inclusion
+and retain $x_2,B_2,p_2$ from the proof of
+Theorem~\ref{binary}. Suppose $a^2=a$. By monotonicity
+\[
+                    a=a^2\le p_2^2\le p_2 .
+\]
+Lift $p_2^2$ over $a=d*T_2$ to write $p_2^2=d'*t$ with
+$d'\ge d$ and $t\ge T_2$, allowing absence. Since
+$p_2^2$ omits the multiplicative Medvedev theorem $B_2$,
+$d'$ is actual and omits $B_2$. It also forces $E_2$
+by persistence from $d$. But $d'\ge p_2^2$, and the
+only omission of $B_2$ above $p_2^2$ forcing $E_2$ is
+$x_2$ by Lemma~\ref{powers}. Thus $d'=x_2$. This gives
+$p_2^2=x_2*t\ge x_2*T_2=p_2$, contrary to the strict
+inequality already proved.
+\end{proof}
+
+The unary calculation of \cite{review} gives $T_1=o_1$ for
+every candidate, where $o_1$ is the unary free root.
+Thus testing idempotence of points fixed by multiplication by
+$T_1$ always gives a positive answer, regardless of equality.
+
+\section{A formula witnessing the difference at the fixed point}
+
+The proof of Theorem~\ref{fixedbinary} shows that some
+formula distinguishes $a$ and $a^2$ under strict inclusion.
+We give a uniform choice from the original input $L$.
+The finite auxiliary list below is independent of $L$.
+
+For $i=u,v$ put $P_i=K_2\to(N\lor R(i))$. Choose the fixed
+depth $k$ equal to the larger of the implication depths of
+$P_u,P_v$, expanding all abbreviations. Let $\Lambda$ be a
+finite list representing all binary formulas of depth at
+most $k$ modulo intuitionistic equivalence. Such a list is
+obtained at depth zero by distributive normal forms and
+then by adjoining implications between the preceding
+representatives before taking the next distributive closure.
+
+Agreement on $\Lambda$ is preserved by multiplying both
+points by the same second factor. To recall why, at
+positive depth agreement determines precisely the set of
+accessible preceding types. A missing type is tested by
+the implication from its true representatives conjoined
+to its false ones joined. The claim follows by induction
+from \eqref{prod}, including the pure extensions, starting
+with conjunction of atomic values.
+
+Use $B_2=B(L)$, $C_2=B_2\lor E_2$, and let $\tau_L$
+commute with binary connectives, send bottom to $C_2$
+and send $i$ to $C_2\lor P_i$. Put
+\begin{align*}
+ \Omega_L&=\bigwedge_{F\in\Lambda}
+    \Big((E_2\to(B_2\lor F))\lor
+                    ((E_2\land F)\to B_2)\Big),\\
+                 W_L&=\Omega_L\to\tau_L(L).
+\end{align*}
+At a point forcing $\Omega_L$, all successors forcing
+$E_2$ and omitting $B_2$ agree on $\Lambda$.
+
+\begin{theorem}\label{formula-transfer}
+For every $L\in\ML$ of the form \eqref{side},
+\[
+        a\models W_L,\qquad
+        a^2\models W_L\quad\Longleftrightarrow\quad L\in H .
+\]
+The first assertion holds with $a$ replaced by $d'*T_2$
+for \emph{any} $d'\models E_2$.
+\end{theorem}
+\begin{proof}
+Take a point $z\ge d'*T_2$ forcing $\Omega_L$. If it forces
+$C_2$ it forces $\tau_L(L)$. Otherwise lift $z=b*t$ with
+$b\ge d'$, $t\ge T_2$. Multiplicativity and $B_2\in\ML$
+require $b$ actual and omitting $B_2$. The second entry
+is actual too since $b\models E_2$ and $z\omi E_2$.
+
+In the cone of $z$ restricted to omissions of $C_2$, the
+map
+\begin{equation}\label{rect}
+  \{b'\ge b:b'\omi B_2\}\times\up t
+               \longrightarrow\{z'\ge z:z'\omi C_2\},\quad
+                         (b',t')\longmapsto b'*t'
+\end{equation}
+is a bounded surjection. Indeed each indicated product
+omits $B_2$, hence $N$ since $N$ entails $B_2$, and
+so omits $E_2$ by Lemma~\ref{binaryoutside}. Every lift
+of a successor in the target must retain the first
+factor for the same reason as before and the second
+since the first forces $E_2$. This proves the assertion
+at every pair in the domain.
+
+Every $b'$ in \eqref{rect} agrees with $b$ on $\Lambda$
+by $\Omega_L$, since $b'\ge z$. Therefore the two tests
+$P_i$ on a pair read exactly their values on $b*t'$.
+These give clopen upset valuations on the cone of $t$.
+Projection from the rectangle onto this cone is bounded.
+Thus, pulling the valuation in \eqref{rect} back and using
+projection, the reading of $\tau_L(L)$ at $z$ is the
+reading of $L$ at $t$ under those valuations. It holds
+because $t\ge T_2$ and $L\in\ML$. This proves the first
+assertion.
+
+If $L\in H$, then $B_2$ and hence $W_L$ are in $H$.
+If $L\notin H$, use the point $x_2*y$ from
+Theorem~\ref{binary}. It lies above $a^2$ and omits
+$\tau_L(L)$. The only successor forcing $E_2$ and
+omitting $B_2$ is $x_2$, as in the fixed point proof.
+It therefore forces $\Omega_L$. This refutes $W_L$
+at $a^2$ and proves the converse.
+\end{proof}
+
+\section{A single binary substitution}
+
+The model used for $d$ in Theorem~\ref{fixedbinary} also
+has a short syntactic description. Put $D_0=\neg u\land
+\neg v$ for the fourth colour $00$. Recall $C_0=\neg u\land J$
+and $B_0=I\land J$. Use the substitution
+\begin{equation}\label{sigma}
+       \sigma u=(I\land(u\lor J))\lor D_0,\qquad
+       \sigma v=(\neg C_0\lor\neg D_0)\land(I\to J).
+\end{equation}
+On $X_2$ let $s_\sigma$ be inverse image by $\sigma$ and
+$o_2$ the free root. Set
+\[
+                   a_n=s_\sigma^n(o_2)*T_2\qquad(n\ge0).
+\]
+
+\begin{theorem}\label{orbit}
+We have $\sigma^3=\sigma^2$ modulo $H$ and
+\begin{equation}\label{orbitform}
+     a_0=o_2,\qquad a_1=a,\qquad
+                          a_n=m_2*T_2\quad(n\ge2).
+\end{equation}
+In particular $a_n^2=a_n$ for all $n\ne1$, while
+$a_1^2=a_1$ is equivalent to $H=\ML$.
+Under strict inclusion one has
+\[
+             o_2<\pi(a_1)\le a_1^2<a_1<a_2<T_2 .
+\]
+\end{theorem}
+
+\begin{proof}
+Partition the terminals of the free binary space into the
+three parts $I,D_0,C_0$. On a cone take its least restrictions
+to the available parts. These lift independent advances and
+deletions by the guard product lemma, which applies also when
+the guards use the original alphabet. For clarity, the proof
+uses least restrictions by Kreisel--Putnam and the strong union
+law for two complementary parts. Apply it first to $I$ and
+its complement, and then inside that complement to the other
+two parts. These assertions pass to the binary language by
+the same prime-filter lifting as in Section 8.
+
+Map the $I$-entry to its theory with letters $u\lor J,J$
+in place of $u,v$. This is a bounded map on the cone to
+the cone of $m_2$. Indeed its values satisfy the three
+conditions defining $m_2$, and it fixes every point of
+that cone. Substitutions lift advances by prime-filter
+separation, and lifts above an $I$-point still force $I$.
+Thus the least $I$-point maps to $m_2$. Send the $D_0$
+and $C_0$ entries to the external vertices $11$ and $01$,
+respectively. On any tuple the first output letter now
+holds exactly on the pure $I$-part with $u\lor J$ or
+on the pure $D_0$-part. The second holds if the two
+external vertices are not both present and any internal
+entry has $J$. These are precisely \eqref{val} and
+\eqref{sigma}. The bounded map so obtained proves
+$s_\sigma(o_2)=d$.
+
+After one substitution every terminal has a colour other
+than $00$. On any such cone $D_0$ is unavailable,
+$I\to J$ is equivalent to $J$ (any terminal omitting
+$v$ forces $u$), and \eqref{sigma} reads
+\[
+                          u\lor B_0,\qquad J .
+\]
+These formulas preserve the terminal colours there and
+a further application fixes the readings. This proves
+$\sigma^3=\sigma^2$. On the model of $d$ the
+second application groups the external $11$ vertex with
+the internal part and keeps the $01$ vertex separate.
+
+On the pure $I$-part of that model (the internal cone and
+the $11$ vertex with their mixed points), read $u\lor J,J$.
+The least such point has theory $m_2$ in this reading.
+It satisfies the three defining conditions and has an
+extension of theory $m_2$ by deleting the $11$ vertex.
+Reading the whole model as its $I$-part together with
+the $01$ vertex gives the product with conjunction.
+Indeed the first letter is false whenever that vertex
+is present, and the second on a pair is the $J$-value
+of the $I$-entry. Lifting holds by independent advances.
+Hence $s_\sigma^2(o_2)=m_2*t_{01}$ where $t_{01}$ is
+the Boolean theory $01$. Since $t_{01}\ge T_2$ this
+gives \eqref{orbitform}. Each defining condition of $m_2$
+is multiplicative, so $m_2^2=m_2$ by leastness and
+deletion. This proves the idempotence assertions.
+
+For strict inclusion take $L,y,x_2,B_2$ from the proof
+of Theorem~\ref{binary}. The point $a_2$ omits $L$
+since $m_2\le y$, so $a_2<T_2$. It forces $B_2$ since
+$m_2$ forces $N$ and $B_2$ is multiplicative. The point
+$a_1$ omits $B_2$ since $a_1\le d\le x_2$. Also
+$a_1\le a_2$ by $d\le m_2$. The strict comparison with
+$a_1^2$ is Theorem~\ref{fixedbinary}.
+
+It remains to distinguish $\pi(a_1)$ from $o_2$. First,
+some extension $z$ of $y$ sees both $10$ and $11$ and
+forces $u$. Otherwise all mixed points of its cone
+would have both letters false. If just one colour occurs,
+the $11$ part is constant and the $10$ part has only
+the dense letter $u$. Such a cone has a one- or two-vertex
+simplex realization of its root theory. Indeed collapse
+the points forcing $u$ to one label and the remaining
+points, if any, to a lower label, using density to lift.
+If both colours occur, least restriction to them gives a
+bounded map onto the product of the two pure cones.
+The mixed readings are constant by assumption. Use the
+same unary realization and one $11$ vertex on the other
+side, keeping both letters false on mixed points. The
+resulting simplex again realizes the root theory. Either
+case contradicts $y\omi L$.
+
+Write $F^{\rm op}$ for interchange of $u,v$, and similarly
+for points. In the model of $x_2$ take $z$ from the previous
+paragraph together with the external $11$ vertex only.
+After interchanging the letters this point forces $U$
+and omits $N,M$. Indeed all original pure $11$ restrictions,
+including the pair of two $11$ parts, have $v$ by
+\eqref{val}. The pair of the external vertex with an
+internal $10$ terminal witnesses the swapped failure of
+$N$ since the original $u$ is false on the pair but
+true on its two vertices. The pure internal $z$ witnesses
+the swapped failure of $M$ since $u$ is true there and
+both original colours occur. Consequently $x_2^{\rm op}$
+omits $E_2$. It is a maximal omission of $B_2^{\rm op}$.
+Thus
+\[
+                      (E_2\to B_2^{\rm op})\to B_2^{\rm op}
+\]
+fails there. This multiplicative Medvedev theorem holds
+at $d$ since $E_2$ holds there. So it holds at $a_1$
+and at every power of $a_1$, and hence at $\pi(a_1)$.
+It fails at $o_2$, proving the last comparison.
+\end{proof}
+
+\begin{corollary}\label{absorb}
+With the same substitution, each of the following is
+equivalent to $H=\ML$.
+\[
+                  a_1^2=a_1,\qquad
+                  a_1*a_2=a_1,\qquad
+                  a_1*m_2=a_1.
+\]
+Under strict inclusion, for each separating $L$ of the
+form \eqref{side} one has
+\[
+      a_1^2\le a_1*a_2<a_1,\qquad
+      a_1\models W_L,\qquad a_1*a_2\omi W_L .
+\]
+\end{corollary}
+\begin{proof}
+Since $a_1*T_2=a_1$, we have $a_1*a_2=a_1*m_2$.
+Also $a_1\le a_2$ and hence $a_1^2\le a_1*a_2\le a_1$.
+For strict inclusion take $x_2,y$ from the proof of
+Theorem~\ref{binary}. As $a_1\le x_2$ and $a_2\le m_2\le y$,
+\[
+                     a_1*a_2\le x_2*y .
+\]
+The right side already omits $W_L$ by the last paragraph
+of the proof of Theorem~\ref{formula-transfer}.
+The left side must omit it too. The positive assertion
+at $a_1$ is Theorem~\ref{formula-transfer}.
+\end{proof}
+
+\section{No finite stabilization under strict inclusion}
+
+The first inequality $a_1^2<a_1$ extends to all finite
+powers. We give the details because the point, the two
+letters and the formula used to produce the maximal
+omissions can all be kept fixed.
+
+\begin{lemma}\label{many}
+If $H\ne\ML$, one formula $L_*$ of the form \eqref{side}
+in $\ML$ has infinitely many distinct maximal omissions
+in $X_2$ forcing $\neg\neg u$, $J\to u$ and $J\to v$.
+\end{lemma}
+\begin{proof}
+We use the construction with four extra vertices in
+\cite[Theorem 3 and Section 4]{side}. We specify the input
+models and the distinguishing tests. Here are precisely
+the features of that construction used below. For
+\[
+          B=(\neg\neg h\land(k\to h))\to B'(h,k)
+\]
+in $\ML$, it gives a fixed $K_B\in\ML$ equivalent by
+currying to a formula of the form \eqref{side}, with the
+second letter used via its double negation. On a rooted
+input with $h$ dense, $k\le h$, both letters false at
+the root and $B$ false there, apply the construction
+provided the root is isolated and the indicated products
+validate $H$. The output has a regular second letter,
+satisfies the three conditions in the lemma, and omits
+$K_B$ only at its root. In the notation of \cite{side}
+only the root omits $F$ and the root forces $\Psi_B$.
+Moreover there is a fixed translation $A\mapsto A^*$
+of all input formulas which at the output root reads
+$A$ on the input product with a further vertex $\delta$.
+On this product both input letters are false whenever
+$\delta$ is present. Indeed the region omitting the
+relative bottom $E$ keeps both marker vertices and the
+column vertex, and on it the two readings are exactly
+the values $t,v_0$ of \cite[Section 4]{side}. These
+facts depend only on the stated properties of the input,
+not on choosing a particular substitution to obtain it.
+
+Take a separating $L$ of \eqref{side} and a cone rooted
+at a point $y$ satisfying the three conditions while
+omitting $L$, as in Theorem~\ref{binary}. In this cone
+put $h=u$ and $k=v$. Thus $k$ is regular, $k\le h$,
+and $h$ is dense. Take $B'=L$ with the letters renamed.
+This fixes $B\in\ML$ and the cone omits $B$ at its root.
+Both terminal values of $k$ occur by the unary argument
+in Theorem~\ref{orbit}.
+
+For each $i\ge1$ take a finite rooted order $P_i$ as
+follows. On the positive integers give $j$ the successors
+$j$ and every $r\le j-2$. Take the cone of $i$ and adjoin
+a greatest point $\infty$. Put $h$ true at $1$ if present
+and at $\infty$, and $k$ true only at $\infty$. The frame
+has a simplex cover. In fact any finite rooted frame
+with a greatest point has one. Use the interior points
+and two spare vertices. Send a team to the greatest
+omitted interior point if the omitted vertices form a
+nonempty chain of interior points, to the root if none
+are omitted, and to the greatest point otherwise.
+Any greater interior point can be omitted next, and
+omitting one spare vertex reaches the greatest point.
+
+Define
+\[
+    A_1=h\to k,\qquad D_1=h,\qquad
+    A_{j+1}=A_j\to D_j,\qquad D_{j+1}=A_j\lor D_j .
+\]
+At a numbered point $r$, $D_j$ holds precisely for
+$r\le j$, and $A_j$ precisely for $r<j$ or $r=j+1$.
+Both hold at $\infty$. Indeed the only numbered point
+with $A_j$ true and $D_j$ false is $j+1$, which gives
+the next implication calculation. The initial step
+follows directly from the successors of $1$.
+
+Use the conjunction product of the cone of $y$ and $P_i$,
+then adjoin an isolated predecessor with both letters
+false. Call this input $Y_i$. It still refutes $B$ by
+the pure cone of $y$. Density of $h$ and $k\le h$ persist.
+All product and prefix requirements above apply.
+For the formula $G_j=\neg\neg k\to D_j$, at the root of
+$Y_i$ with the additional vertex $\delta$ we have
+\begin{equation}\label{steps}
+                     G_j\text{ holds exactly if }i\le j .
+\end{equation}
+Indeed any point retaining $\delta$ has an extension
+where $k$ is permanently false. The new predecessor
+does not force $\neg\neg k$ either. In the original
+product, wherever $\neg\neg k$ holds, any retained
+entry from the cone of $y$ has $k$ and $h$ throughout
+by regularity there. If the $P_i$ entry is absent,
+all $D_j$ hold at such a point. If present, the readings
+are exactly those at this entry. For a direct verification,
+project this upper region to $P_i$, sending an absent
+$P_i$ entry to $\infty$. The map preserves the letters
+and lifts advances, including by retaining the $P_i$
+entry up to its top. The pure $P_i$ root is itself in
+the region. This proves \eqref{steps}.
+
+Use the same $K_B$ on all these inputs. The output
+theories are maximal omissions by lifting from the
+defining models. They are distinct by the tests $G_j^*$
+and \eqref{steps}. Currying $K_B$ gives the desired $L_*$.
+\end{proof}
+
+\begin{theorem}\label{allpowers}
+Let $a=a_1$ and $b=a_2$ be given by \eqref{orbitform}.
+Under strict inclusion, for every $n\ge1$,
+\begin{equation}\label{allineq}
+                  a^{n+1}<a^n*b\le a^n .
+\end{equation}
+Consequently $H=\ML$ is equivalent to the existence
+of \emph{any} $n\ge1$ with $a^{n+1}=a^n$.
+\end{theorem}
+\begin{proof}
+Use the one formula $B_*=B(L_*)$ of \eqref{binarytests}.
+For each maximal omission $y_i$ from Lemma~\ref{many}
+the point $x_i=x_2(y_i)$ is a maximal omission of $B_*$
+by the proof of Theorem~\ref{binary}. These points are
+distinct since $R(F)$ at $x_i$ reads $F$ at $y_i$.
+All are above $d$ and force $E_2$. Both $m_2$ and $T_2$
+force $B_*$.
+
+Fix $n$ and form $w=x_1*\cdots*x_{n+1}$. Then
+$w\ge a^{n+1}$. Any extension of $w$ omitting $B_*$
+must keep at least one $x_i$ unchanged, by multiplicativity
+and maximality. If it also forces $E_2$, it cannot keep
+any other factor. Indeed an omission of $B_*$ omits
+$N$, and Lemma~\ref{binaryoutside} excludes a product
+of two actual entries. Thus the extensions of $w$
+forcing $E_2$ and omitting $B_*$ are precisely these
+$n+1$ points.
+
+Suppose $w\ge a^n*b=d^n*m_2*T_2$. Lift $w$ to
+\[
+                    w=d_1*\cdots*d_n*m'*t
+\]
+with $d_j\ge d$, $m'\ge m_2$ and $t\ge T_2$, allowing
+absence. Each $x_i\ge w$ lifts in turn. It must come
+from just one of the $d_j$, since it forces $E_2$,
+omits $B_*$, and the last two entries force $B_*$ when
+present. This $d_j$ already omits $B_*$ and forces $E_2$
+by persistence from $d$. Since $d_j\ge w$, it must be
+among the $x_i$ by the preceding paragraph. By maximality
+it equals the very $x_i$ it supplies. Thus $n$ positions
+would have to supply $n+1$ distinct points, which is
+impossible.
+
+Thus $a^{n+1}\le w$ and $a^n*b\not\le w$. Since
+$a\le b$, this yields the strict comparison in
+\eqref{allineq}. The other inequality follows by deletion.
+For $H=\ML$ already $a=o_2$, proving the equivalence.
+\end{proof}
+
+\begin{proposition}\label{approx}
+For every candidate $H$, including $\ML$, take the same
+$d=s_\sigma(o_2)$ as above. If $t\in X_2$ has only finitely
+many extensions, the positive powers of $d*t$ are all
+strictly decreasing. This also holds for $d$ alone.
+In particular no one finite valued simplex can replace
+$T_2$ in the criterion of Theorem~\ref{allpowers}.
+\end{proposition}
+\begin{proof}
+Repeat Lemma~\ref{many} with
+\[
+                B=(\neg\neg h\land(k\to h))\to\bot .
+\]
+Now take a single point with $h$ true and $k$ false in
+place of the cone of $y$. As before multiply by $P_i$
+and add a predecessor with both letters false. This
+meets the same input conditions, including a failure
+of $B$. The distinguishing tests \eqref{steps} still
+work. All the models used here have simplex covers.
+For a predecessor, duplicate a vertex in a simplex
+cover, send the new whole team to the predecessor,
+and on proper teams compose projection with the old
+cover. Products use disjoint unions. Hence the resulting
+infinite family of distinct maximal omissions exists
+even for $H=\ML$. We make no claim of Medvedev validity
+for the resulting $L_*$ or $B_*$.
+
+As in Theorem~\ref{allpowers}, this gives infinitely many
+different $x_i\ge d$ forcing $E_2$ and maximally omitting
+the same multiplicative $B_*$. Take $n+1$ of them
+outside the finite cone of $t$ and let $w$ be their
+product. Then $(d*t)^{n+1}\le w$. If $(d*t)^n\le w$,
+lift $w$ over $n$ copies of $d$ and $n$ of $t$. Each
+selected $x_i$ above $w$ must arise from one lifted
+factor since $x_i$ forces $E_2$ and omits $N$. No
+$t$ factor is possible by the choice of $x_i$.
+As in the counting argument each lifted $d$ factor can
+supply only one of the selected $x_i$. This contradiction
+proves strict decrease. Omitting the $t$ factors entirely
+gives the assertion about $d$.
+
+The cone of a finite simplex theory is finite by lifting
+from the simplex. Such theories can converge to $T_2$,
+by the finite pattern argument for \eqref{temp}. Thus
+even when $H=\ML$, for each fixed $n$ the two distinct
+powers in these approximations converge to the same
+point as the approximation tends to $T_2$.
+\end{proof}
+
+\section{The unresolved implication}
+
+The shortest remaining condition from the binary construction is
+\[
+       \bigl(s_\sigma(o_2)*T_2\bigr)*m_2
+                              =s_\sigma(o_2)*T_2 .
+\]
+Both $m_2$ and $T_2$ are idempotent. The element on the
+right is below $m_2$. These facts alone give the
+inequality from left to right. The converse would settle
+the problem by Corollary~\ref{absorb}.
+
+The definition of $p$ uses only the two free spaces,
+the three colours and the one predecessor. In particular
+it does not use $L$. The theorem reduces equality to
+showing that the product $x*T$ loses no formula on taking
+its square.
+More precisely the condition on the product is
+\[
+                     A\in x*T\ \Longrightarrow\
+                               A\in x*x*T\quad\text{for all }A .
+\]
+Here $x*T$ denotes the product theory. It need not be the
+set-theoretic intersection of $x$ and $T$. The first
+interval in \eqref{thm} admits finite realization by
+Lemma~\ref{powers}. At the second interval a new generated
+cone \eqref{pure} already reads the full free model. The
+finite realization on the first interval alone supplies
+no proof of the displayed condition.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{woj} P. Wojtylak, \emph{On a problem of H.~Friedman
+and its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{context} \emph{Testing a substitution in an arbitrary
+context by two copies of each factor}, \texttt{ml-context.tex}.
+\bibitem{local} \emph{Localization of maximal failures in the
+Medvedev interval}, \texttt{ml-localization.tex}.
+\bibitem{review} \emph{Finite frames and free algebras in
+Friedman's Problem 41}, \texttt{friedman41-followup-review.tex}.
+\bibitem{side} \emph{One constant pure side and the four conditions
+in the Medvedev uniqueness problem}, \texttt{ml-one-side.tex}.
+\end{thebibliography}
+\end{document}

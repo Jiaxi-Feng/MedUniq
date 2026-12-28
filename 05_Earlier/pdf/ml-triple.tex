@@ -1,0 +1,549 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\sig}{\sigma}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\coh}{\mathrel{\smile}}
+\title{Three simultaneous witness conditions\\and a sharp four-vertex bound for Medvedev logic}
+\author{Research note}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that every structurally complete intermediate logic
+with the disjunction property agrees with Medvedev logic on
+implications whose hypotheses consist of lattice comparisons
+and three conditions $(P_i\to Q_i)\to Q_i$, with a lattice
+expression as conclusion. Four vertices suffice for refutations
+and are sometimes necessary. The proof uses a product with
+independent advances and deletion. A witness for one condition
+may require a further witness for another. We also give an
+application to formulas with at most three distinct positive
+implications. The proof leaves the unrestricted number of
+conditions open.
+\end{abstract}
+
+\section{The statement}
+
+For a finite nonempty set $V$ put $M_V=(2^V\setminus\{\eps\},\supseteq)$.
+Its elements are teams. Write $\ML$ for validity on all $M_V$.
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. We use $\mathsf{KP}\subseteq H\subseteq\ML$
+\cite{woj}.
+
+A lattice expression uses letters, constants, meets and joins.
+Take a finite conjunction $\Phi$ of implications between
+lattice expressions. Let $P_i,Q_i,W$ be lattice expressions,
+allowing shared letters. Put
+\[
+ U_i=(P_i\to Q_i)\to Q_i,\qquad
+ F=\left(\Phi\land\bigwedge_{i=1}^m U_i\right)\to W .
+\]
+
+\begin{theorem}\label{main}
+For $m\le3$ the following conditions are equivalent.
+\[
+     F\in H,\qquad F\in\ML,\qquad
+     F\text{ holds on all simplices with at most four vertices}.
+\]
+For $m=3$ one cannot replace four by three.
+\end{theorem}
+
+The hypotheses $U_i$ say that any failure of $Q_i$ can be
+retained at a successor forcing $P_i$. Arbitrary disjunctions
+can occur on either side of a comparison in $\Phi$.
+A further hypothesis $(G\to L)\to L$ with its own witness
+requirement lies outside the comparisons in $\Phi$ and
+must be counted.
+
+\section{A lemma on labelled simplices}
+
+Let $X$ be an ordered set with least element $o$ and a
+commutative increasing operation $*$ satisfying
+\begin{equation}\label{prod}
+ x*y\le x,y,\qquad \up(x*y)=\up x\cup\up y\cup
+              \{a*b:a\ge x,\ b\ge y\}.
+\end{equation}
+Write $x\coh y$ when $x,y$ have a common upper bound.
+Any $w\ge x*y$ lying above neither $x$ nor $y$ has a common
+upper bound with each of them. Indeed use $a,b$ in a
+representation $w=a*b$ as in \eqref{prod}.
+
+For $1\le i\le m$ let $P_i,Q_i$ now be arbitrary upsets of $X$.
+Assume
+\begin{equation}\label{w}
+ x\notin Q_i\quad\Longrightarrow\quad
+                 (\exists y\ge x)\ y\in P_i\setminus Q_i .
+\end{equation}
+Assume also that every omission of $Q_i$ extends to a maximal
+omission of $Q_i$. Set
+\[
+ \OO(x)=\{i:x\notin Q_i\},\qquad
+ \DD(x)=\{i\in\OO(x):x\notin P_i\}.
+\]
+Both sets decrease on passing to a successor. Call $x$ settled
+if $\DD(x)=\eps$. Every point extends to a settled point.
+Apply \eqref{w} to an index in $\DD$ until none remains.
+A witness for $i$ means an element of $P_i\setminus Q_i$.
+
+We seek a labelling $h:M_V\to X$ increasing in the frame order,
+with $h(V)=o$, such that
+\begin{equation}\label{task}
+ i\in\OO(h(S))\quad\Longrightarrow\quad
+  \text{some nonempty }T\subseteq S\text{ has }h(T)\in P_i\setminus Q_i .
+\end{equation}
+A label may witness its own omission. Labels of vertices must be
+settled. In the proof, above and below permit equality.
+
+\begin{lemma}\label{three}
+If $m\le3$, there is such a labelling with $|V|\le4$.
+\end{lemma}
+
+\begin{proof}
+A preliminary observation works at any point $x$ in place of $o$.
+A model with full label $y\ge x$ and $\DD(x)\subseteq\OO(y)$
+can be extended by one vertex to one with full label $x$.
+Duplicate one vertex and keep the labels assigned by projection
+except at the new whole team, which gets $x$. Every subteam of
+a projected team lifts inside the projecting team. One proper
+team projects onto the old whole team, so all outstanding
+indices at the new root have witnesses.
+
+If $|\DD(x)|\le2$, at most $1+|\DD(x)|$ vertices suffice.
+For zero take $x$ alone. For one take a witness above $x$,
+necessarily settled, on both vertices of an edge labelled $x$.
+For two, say $i,j$, if a witness for either above $x$ still
+omits both $Q_i,Q_j$, it has at most one outstanding index.
+Apply the preceding case there and duplicate once. Otherwise
+take one witness for each. Each is settled since it has
+lost the other omission. Use them on the vertices of an edge
+labelled $x$.
+
+We may now assume $\DD(o)=\{1,2,3\}$. If some witness for
+any of these indices omits all three $Q_i$, use the preceding
+bound there and duplicate once. Henceforth
+\begin{equation}\label{nofull}
+     \text{every witness omits at most two of the }Q_i .
+\end{equation}
+Let $J$ be the union of $\OO(x)$ over settled $x$. For
+$i\notin J$ every witness for $i$ has omission set $\{i,j\}$
+for some $j\ne i$, and $P_j$ is absent there.
+Above this witness one finds a settled point with omission
+set $\{j\}$. Indeed a witness for $j$ above it cannot retain
+$i$, since that would give a settled witness for $i$.
+Thus $J\ne\eps$.
+
+All whole teams below are labelled $o$. For two groups of
+vertices $Y,Z$, notation such as $YYZ$ denotes any team with
+two vertices in $Y$ and one in $Z$. A shared label on all
+teams of a given form specifies the labelling on each of them.
+
+\subsection*{A useful triangle}
+
+Suppose $i,j,k$ are distinct, $a$ witnesses $i$ with
+$\OO(a)=\{i,j\}$, and $a\coh z$ for a settled point $z$
+with $k\in\OO(z)$. Take a witness for $j$ above $a$.
+It is settled since $P_i$ persists. Use it on one vertex,
+and use a settled common upper bound of $a,z$ on two more.
+Label the edge between these last two by $z$ and both other
+edges by $a$. These labels increase on taking subteams.
+The first vertex provides the outstanding witness on either
+edge labelled $a$. All three indices have witnesses.
+
+\subsection*{At least two indices in $J$}
+
+First suppose two settled points $y,z$ between them omit exactly
+two indices $j,k$, and $y*z$ omits all three. Choose a witness
+$a$ for the remaining index $i$ above $y*z$. By \eqref{prod}
+it has a common upper bound with each of $y,z$, since both
+belong to $Q_i$. If $a$ has two omissions apply the useful
+triangle, choosing the point among $y,z$ that omits the
+index outside $\OO(a)$. Otherwise $a$ is settled with the
+sole omission $i$. If any settled point has two omissions
+then all three indices now belong to $J$, so two settled
+vertices together suffice.
+
+We may therefore take $\OO(y)=\{j\}$, $\OO(z)=\{k\}$, and
+assume every settled label has at most one omission. If
+$a*y$ omits all three, take a witness $b$ for $k$ above
+$a*y$. Again $b\coh a$ and $b\coh y$. Two omissions at
+$b$ give the useful triangle. With one omission at $b$ we
+have three pairwise compatible settled points $a,y,b$,
+one for each index. Use them on the three edges of a triangle,
+giving each vertex a settled common upper bound of its
+incident edges. The same argument applies to $a*z$.
+
+Otherwise $\OO(a*y)=\{i,j\}$ and
+$\OO(a*z)=\{i,k\}$. Use two vertices in each group $Y,Z$.
+Choose settled points $s\ge a,y$ and $t\ge a,z$. The
+following table gives the labels.
+\[
+\begin{array}{c|ccccccc}
+ &Y& Z& YY& ZZ& YZ& YYZ& YZZ\\ \hline
+ &s&t&y&z&a&a*y&a*z
+\end{array}
+\]
+The inequalities are immediate from the choices of $s,t$
+and \eqref{prod}. Each three-vertex team has its two
+required witnesses on its edges.
+
+This exhausts the case of a product of two settled labels
+gaining a third omission. Suppose no such pair exists.
+If $|J|=3$ and a settled point has two omissions, use two
+settled vertices as above. Otherwise, when $|J|=3$, choose
+three settled points with one different omission each.
+Use them on the vertices, with the corresponding products
+on the edges. Every edge has only the omissions of its vertices.
+
+If $J=\{j,k\}$, choose a witness $a$ for $i\notin J$,
+renaming $j,k$ so that $\OO(a)=\{i,j\}$. Take a settled
+$y\ge a$ omitting $j$ and a settled $z$ omitting $k$.
+Use $y,y,z$ on the vertices, $a$ between the two copies
+of $y$ and $y*z$ on the two other edges. The product omits
+just $j,k$, so the vertices supply all outstanding witnesses.
+
+\subsection*{Just one index in $J$}
+
+Write $J=\{j\}$, with $i,k$ the two other indices.
+An $i$-witness $a$ has omissions $i,j$, and a $k$-witness
+$b$ has omissions $k,j$. Each has a settled extension
+omitting $j$. Denote such extensions by $y\ge a$ and
+$z\ge b$, respectively.
+
+Suppose first that no $i$-witness has a common upper bound
+with any $k$-witness. Take any $a,b,y,z$ as above. Then
+\[
+             \OO(a*z)=\{i,j\},\qquad \OO(y*b)=\{j,k\}.
+\]
+Indeed a $k$-witness above $a*z$ could lie above neither
+$a$ nor $z$. Hence it would have a common upper bound with
+$a$, a contradiction. The other assertion is symmetric.
+As $y*z$ is above both products, it omits only $j$.
+Use two vertices in each group with labels
+\[
+\begin{array}{c|ccccccc}
+ &Y&Z&YY&ZZ&YZ&YYZ&YZZ\\ \hline
+ &y&z&a&b&y*z&a*z&y*b .
+\end{array}
+\]
+Monotonicity of the product gives all required inequalities.
+The pure edges witness $i,k$ and every vertex witnesses $j$.
+
+Henceforth take $a\coh b$. If for any choices of an $i$-witness,
+a $k$-witness and their settled extensions omitting $j$ we have
+$y\coh z$, choose those witnesses and extensions instead.
+Take a settled $t\ge y,z$ and use
+\[
+\begin{array}{c|ccccccc}
+ &Y&Z&YY&ZZ&YZ&YYZ&YZZ\\ \hline
+ &t&t&y&z&t&a&b .
+\end{array}
+\]
+The two types of triples witness $i,k$ and contain a pure
+edge witnessing $j$. This argument does not require the
+newly chosen $a,b$ to be the original pair.
+
+We may now assume that no settled $j$-witness above an
+$i$-witness is compatible with a settled $j$-witness above
+a $k$-witness. Return to the compatible pair $a,b$.
+Choose $y\ge a$ and $z\ge b$ maximal among omissions of
+$Q_j$. These are settled $j$-witnesses. Put $w=y*z$.
+
+If $\OO(w)=\{j\}$, take $y,z,t$ as vertices, with $t$ a
+settled common upper bound of $a,b$. Label their edges
+$yz,yt,zt$ by $w,a,b$, respectively. These edges retain
+$j$ at a vertex and supply the two other witnesses.
+
+If $\OO(w)=\{i,j\}$, take an $i$-witness $c\ge w$, so
+$c\coh z$ by \eqref{prod}. Take a settled $j$-witness
+$u\ge c$ and a settled $t\ge c,z$. Use a single vertex
+in $Y$ and three in $Z$ with the labels
+\[
+\begin{array}{c|cccccc}
+ &Y&Z&YZ&ZZ&YZZ&ZZZ\\ \hline
+ &u&t&c&z&w&b .
+\end{array}
+\]
+Here $w\le c,z$ and $b\le z$. The mixed triples contain
+a $c$-edge and a $z$-edge, while the pure triple witnesses
+$k$ and contains a $z$-edge. The case $\OO(w)=\{j,k\}$
+is symmetric.
+
+It remains that $\OO(w)=\{i,j,k\}$. By \eqref{prod} take
+witnesses $c$ for $i$ and $d$ for $k$ of the form
+\[
+            c=y_1*z_1,\qquad d=y_2*z_2,\qquad
+               y_1,y_2\ge y,\quad z_1,z_2\ge z .
+\]
+Indeed neither index is omitted at either $y$ or $z$.
+A settled $j$-witness $u\ge c$ is incompatible with $z$
+by our assumption. In the description of $\up(y_1*z_1)$
+in \eqref{prod}, all options except $\up y_1$ would make
+$u$ compatible with $z$. Hence $u\ge y_1\ge y$, so
+$u=y_1=y$ by maximality. Similarly $z_2=z$.
+It follows that
+\[
+ c=y*z_1,\qquad d=y_2*z,\qquad t=y_2*z_1\ge c,d .
+\]
+The only possible omission at $t$ is $j$. That omission
+would give a settled $j$-witness above both $c,d$, contrary
+to our assumption. Thus $t,y_2,z_1$ have no omissions.
+Use two vertices of each kind and put
+\[
+\begin{array}{c|ccccccc}
+ &Y&Z&YY&ZZ&YZ&YYZ&YZZ\\ \hline
+ &y_2&z_1&y&z&t&c&d .
+\end{array}
+\]
+In particular $c\le y,t$ and $d\le z,t$. Each triple
+witnesses its own index $i$ or $k$, and its pure edge
+witnesses $j$. This completes the proof.
+\end{proof}
+
+\section{Application to intermediate logics}
+
+For clarity we recall why the ordered set needed in
+Lemma~\ref{three} is available. Use the prime filters $X$
+of the countably generated free $H$-algebra, ordered by
+inclusion and identified with their theories. The disjunction
+property gives the least point $o=H$. Every formula upset
+is clopen, and a chain omitting a formula has a union omitting
+it. Thus maximal omissions exist above each omission.
+
+For $x,y$ take the product of their cones with deletion.
+The points are pairs or single retained coordinates.
+One can advance the retained coordinates independently or
+delete a coordinate, keeping at least one. Read a letter at
+a pair by conjunction of its readings on the pure parts.
+The theory at $(x,y)$ defines $x*y$. Here are details of
+the product argument of \cite[Lemma 3]{blocks}.
+
+For a regular guard $g$ (a double negation), the least extension
+forcing $g$ when available is obtained by adjoining $g$ to
+the filter. Primality follows from $\mathsf{KP}$. In a free
+model with an additional letter $t$, the map taking the least
+available restrictions to $\neg t,\neg\neg t$ and forgetting
+$t$ is a bounded map onto the product of two free models.
+Bounded means that every cone maps onto the cone of its image.
+To see the independence assertion, use the strong union formula
+\[
+ (((\neg A\to B)\land(\neg B\to A))\to(R\lor S))
+             \to ((A\to R)\lor(B\to S)).
+\]
+If it failed, structural completeness would give a substitution
+proving its premise and omitting both disjuncts. Apply structural
+completeness to the two disjuncts separately to obtain further
+substitutions proving their respective antecedents while omitting
+their consequents. Combine the two further substitutions
+$\theta_0,\theta_1$ on each letter $p$ by
+$(\neg u\land\theta_0p)\lor(\neg\neg u\land\theta_1p)$
+with $u$ fresh. Under the respective guards the corresponding
+antecedents hold, giving both implications inside the premise.
+Disjunction then gives one consequent as a theorem.
+Specializing $u$ to the corresponding constant contradicts
+its omission.
+
+Given prescribed advances $v_0,v_1$ of the least restrictions
+of a point $w$ before forgetting the tag, seek a point $h$
+between $w$ and both $v_i$ that contains $\neg A\to B$ and
+$\neg B\to A$ for all $A\in v_0,B\in v_1$. For finite
+requirements conjoin the positive tests on each side, including
+its guard, and disjoin its required omissions. The strong
+union formula at $w$ gives an extension meeting these tests
+on the implications and omitting both disjunctions. Compactness
+gives $h$. Each guard entails the negation of the opposite
+conjoined test, so the least restrictions of $h$ are the
+prescribed advances. A single pure advance is available directly.
+Forgetting the tag lifts advances by prime-filter separation
+for the inclusion of free algebras. Both pure restrictions
+of the free root forget to the free root by specialization.
+
+Thus the product valuation pulls back by
+$(\neg t\to p)\land(\neg\neg t\to p)$ on each letter.
+The product theories therefore lie in $X$. The theory map
+on any product cone has compact image. Indeed each formula
+on the paired part is clopen by induction, using finite
+unions of clopen rectangles and the clopen downsets of
+clopens in a prime-filter space for the implication step.
+An extension missing from the image could be separated by
+a neighbourhood $[A]\setminus[B]$ of that extension,
+contradicting the forcing clause for $A\to B$ at the cone
+root. Here $[A]$ denotes the truth set of $A$.
+This proves \eqref{prod}. Symmetry and monotonicity follow
+from the construction.
+
+\begin{proof}[Proof of Theorem~\ref{main}, upper bound]
+If $F\notin H$, structural completeness provides a substitution
+$\sigma$ with the premise of $F$ a theorem after substitution
+and $\sigma W\notin H$. Apply Lemma~\ref{three} to the
+upsets of $\sigma P_i,\sigma Q_i$. Condition \eqref{w}
+is exactly what $\sigma U_i$ gives at every point.
+Read each original letter $p$ on the simplex by membership
+of $\sigma p$ at the label of the team. Lattice expressions
+then have their membership readings. All comparisons in
+$\Phi$ hold pointwise and \eqref{task} gives all $U_i$.
+At the full team $W$ fails. This proves the required
+refutation. The other implications follow from
+$H\subseteq\ML$ and the definition of $\ML$.
+\end{proof}
+
+\section{Counting positive implications}
+
+Mark the root positive, reverse signs at implication antecedents
+and preserve them elsewhere. Count a syntactically identical
+positive implication only once, even if it occurs repeatedly.
+
+\begin{corollary}\label{four}
+For any implication with at most four distinct positive
+implications, including itself, the three tests in
+Theorem~\ref{main} are equivalent. For an arbitrary formula
+with at most four distinct positive implications, the same
+equivalence holds with six vertices in place of four.
+Both bounds are sharp.
+\end{corollary}
+\begin{proof}
+First take an omitted implication $A\to B$. Obtain $\sigma$
+proving $A$ and omitting $B$ after substitution. For each
+distinct proper positive implication $C\to D$ use the upsets
+of $\sigma C$ and $\sigma(C\to D)$ as $P_i,Q_i$.
+The implication clause gives \eqref{w}. Lemma~\ref{three}
+gives a simplex, with each letter $p$ read by membership
+of $\sigma p$ at the assigned label.
+
+For any proper positive occurrence, omission of its substituted
+formula at the label implies failure on the team. For any
+negative occurrence, membership implies truth.
+Induct simultaneously. Lattice steps use primality.
+An omitted positive implication has a witnessing subteam by
+\eqref{task}, where $\sigma C$ is present and $\sigma D$
+is absent since it would imply $\sigma(C\to D)$. For a
+present negative implication use persistence and modus ponens
+at every subteam, together with the induction assertions.
+At the full team this gives $A$ true and $B$ false.
+
+For $r$ proper positive implications the bound actually used
+here is $r+1$ for $0\le r\le3$, by the preliminary cases
+of Lemma~\ref{three}. Now take a general omitted formula
+and pass through its outer lattice operations. At a conjunction
+select one omitted conjunct and at a disjunction keep both
+disjuncts. Stop at letters, bottom and implications, all of
+which are omitted. Let $k$ be the
+number of distinct selected implications. If $k=0$, use one
+vertex with all letters false.
+
+Otherwise process the selected implications in decreasing
+order of length, skipping each one already refuted on a block.
+At the current implication choose $\sigma$ as above.
+If a proper positive implication $E$ in it satisfies
+$\sigma E\in H$, it needs no index in the lemma, since its
+omission is impossible. Every other proper positive implication
+is itself refuted at this block by the positive induction
+assertion applied at its occurrence. In particular no selected
+implication that costs an index on this block will later need
+a separate block.
+
+Suppose there are $b$ blocks. None of the $b$ implications
+starting them can cost an index on another block. An earlier
+one cannot be a proper subformula by length, and a later one
+would have been skipped. Thus each block has at most $4-b$
+indices and needs at most $5-b$ vertices. For $b\ge2$ take
+the disjoint union of their vertex sets, making letters false
+on teams meeting different blocks. This is persistent and
+the value of each formula within any block is unchanged.
+All selected implications fail at the whole team by persistence,
+and all selected letters fail there too. The size is at most
+$b(5-b)\le6$. For $b=1$ add a single vertex on which all
+letters are false and use the same convention on mixed teams,
+giving at most five vertices.
+\end{proof}
+
+\section{Sharpness}
+
+For the first lower bound use three pairs of letters and take
+\[
+ \Phi=\bigwedge_{i\ne j}(P_i\to Q_j)
+       \land ((P_1\land P_2)\to\bot)
+       \land (Q_3\to(Q_1\lor Q_2)),\qquad
+ W=Q_1\lor Q_2\lor Q_3 .
+\]
+In a simplex refutation pass to a team forcing the premise
+of $F$ and omitting $W$. Choose three subteams $S_i$
+witnessing $P_i$ without $Q_i$. They are pairwise incomparable
+under inclusion, since $S_i$ forces every other $Q_j$.
+On at most three vertices such an antichain consists of
+the three vertices or the three edges of a triangle. In the
+first case $S_1\cup S_2$ omits $Q_1,Q_2$ and hence $Q_3$.
+No subteam there witnesses $P_3$ without $Q_3$ since such
+a subteam must be incomparable with both $S_1$ and $S_2$.
+In the second case the vertex common to $S_1,S_2$ forces
+$P_1\land P_2$, also impossible.
+
+For the refutation use two vertices of each of two colours.
+Give the monochromatic edges labels $1,2$ respectively and
+all other edges label $3$. Make $P_i$ true on each edge
+of label $i$ and its vertices, and $Q_i$ true precisely on
+teams containing no edge of label $i$. Then $U_i$ holds
+since a missing $Q_i$ gives an actual edge of the indicated
+label. The first two parts of $\Phi$ hold by construction.
+A team containing edges of both labels $1,2$ also contains
+an edge labelled $3$, proving the last part. All $Q_i$ fail
+at the root. This $F$ has four distinct positive implications.
+
+For the other bound use two pairs of letters, a fresh $t$, and
+\[
+ \Lambda=U_1\land U_2\land(Q_2\to Q_1)\land(P_2\to Q_1),
+ \qquad B=Q_1\lor P_1 .
+\]
+Consider the disjunction
+\[
+ ((t\land\Lambda)\to B)\ \lor\
+                  ((\neg t\land\Lambda)\to B).
+\]
+Its only distinct positive implications are the two disjuncts
+and $P_1\to Q_1,P_2\to Q_2$. The occurrence of $\neg t$
+is negative. Any witnessing team forcing $\Lambda$ and
+omitting $B$ has a proper subteam forcing $P_1$ and omitting
+$Q_1$. That subteam still omits both $Q_2$ and $P_2$, so
+it too has a proper subteam. This requires at least three
+vertices. The two witnessing teams for the disjunction
+must be disjoint because of $t,\neg t$. To attain six
+vertices take two disjoint triples. On each triple let
+$P_1$ hold on teams of size at most two, $P_2$ and $Q_1$
+on singletons only, and $Q_2$ nowhere. Put $t$ throughout
+the first triple and nowhere else. All letters are false
+on teams meeting both triples. Each triple witnesses the
+failure of the corresponding disjunct.
+
+The count of distinct implications allows repetitions.
+For at most three distinct positive implications in a
+general formula, one can apply Lemma~\ref{three} directly
+with the identity substitution and the same signed induction
+at all occurrences. For an unbounded number of implications
+the proof would require an extension of the lemma or a
+different realization method.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{woj} P. Wojtylak, \emph{On a problem of H. Friedman
+and its solution by T. Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{blocks} \emph{Finite simplices for nested substitution
+witnesses in the Medvedev uniqueness problem},
+\texttt{ml-nested-blocks.tex}.
+\end{thebibliography}
+\end{document}

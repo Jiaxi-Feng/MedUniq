@@ -1,0 +1,575 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={Replacing an isolated root by a simplex},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}Replacing a root}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 27 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Req}{\mathcal J}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\Ter}{\operatorname{Ter}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\nil}{\mathord{\partial}}
+\newcommand{\rr}{\mathbin{\upharpoonright}}
+\newcommand{\st}{\mathbin{\ast}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\rightI}{\mathcal R_I}
+\newcommand{\finit}{\mathcal W}
+\newcommand{\extcl}{\mathcal E_I}
+\newcommand{\univI}{T_I}
+\newcommand{\fml}{\mathcal L}
+\newcommand{\al}{\Sigma}
+\newcommand{\mo}{m_i}
+\newcommand{\kw}{k}
+\newcommand{\oi}{\overline i}
+\newcommand{\RI}{\mathcal R_i}
+\newcommand{\vis}{\mathcal V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cw}{\operatorname{cw}}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\RG}{\mathcal R_G}
+\newcommand{\EG}{\mathcal E_G}
+\newcommand{\TG}{T_G}
+\newcommand{\mg}{m_G}
+\newcommand{\cls}{\mathcal C}
+\newcommand{\fs}{\mathcal S}
+\newcommand{\paral}{\mathrel{\Vert}}
+\newcommand{\ade}{\mathord{+}}
+\newcommand{\terset}{D}
+\newcommand{\full}{K}
+\newcommand{\tc}{\mu}
+\newcommand{\ineq}{\mathrel{\not\le}}
+\newcommand{\ep}{\mathcal E}
+\newcommand{\proj}{\rho}
+\newcommand{\rk}{\lambda}
+\newcommand{\rrf}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\amin}{a_*}
+\newcommand{\bmin}{b_*}
+\newcommand{\ma}{\mathcal M}
+\newcommand{\ca}{\mathcal A}
+\newcommand{\cb}{\mathcal B}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\Min}{\operatorname{Min}}
+\newcommand{\bx}{\mathsf X}
+\newcommand{\by}{\mathsf Y}
+\newcommand{\bp}{\mathsf P}
+\newcommand{\bq}{\mathsf Q}
+\newcommand{\bn}{\mathsf N}
+\newcommand{\bb}{\mathsf B}
+\newcommand{\nr}[1]{\neg_{#1}}
+\newcommand{\HG}{H_0}
+\newcommand{\pro}{\mathbin{\odot}}
+\newcommand{\ii}{\mathsf I}
+\newcommand{\jj}{\mathsf J}
+\newcommand{\mone}{m}
+\newcommand{\fail}{\not\Vdash}
+\newcommand{\fla}{\mathsf T}
+\newcommand{\Sb}{\mathcal S}
+\newcommand{\pen}{\mathcal P}
+\newcommand{\htest}{\mathsf H}
+\newcommand{\br}[1]{[#1]}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ax}{\mathsf A}
+\newcommand{\tp}{\mathrm{tp}}
+\newcommand{\NW}{\mathsf W}
+\newcommand{\halt}{\mathbf 0'}
+\newcommand{\data}{\mathsf D}
+\newcommand{\slot}{\mathsf S}
+\newcommand{\aux}{\mathsf L}
+\newcommand{\HH}{\mathsf{H}}
+\newcommand{\VV}{\mathsf{V}}
+\newcommand{\TT}{\mathsf{T}}
+\newcommand{\FR}{\mathsf{F}}
+\newcommand{\CPC}{\mathsf{CPC}}
+\newcommand{\FP}{\mathsf{A}^{\flat}}
+\newcommand{\leg}{\mathsf{Leg}}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 27 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries Replacing an isolated root by a simplex\par}
+\vspace{5pt}
+{\large\color{slate}A closure theorem for structurally complete logics with disjunction\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+Let $H$ be a structurally complete intermediate logic with disjunction.
+In a rooted Esakia space validating $H$ with an isolated root, remove
+the root. Below the entire remainder put a finite simplex, or even
+any rooted Esakia space validating Medvedev logic. The resulting
+space validates $H$. We give a proof by tracking the least number of
+identical factors needed to keep an omission. This permits a
+simultaneous test of different valuations at the root with the
+strict upper part fixed.
+
+\section{The operation}
+
+We use intermediate logics closed under substitution, and structural
+completeness for finite single-conclusion rules. In particular,
+\[
+ A\to B\notin H\quad\Longrightarrow\quad
+        \sigma A\in H,\quad\sigma B\notin H
+               \quad\text{for some substitution }\sigma.
+\]
+Disjunction means that a theorem $A\lor B$ has a disjunct in $H$.
+A space is an Esakia space with clopen upset valuations. It has
+a compact zero-dimensional topology, clopen upsets separate
+$x\nleq y$ by containing $x$ and omitting $y$, and downclosures of
+clopens are clopen. We order points towards greater information.
+We write $L\models H$ to mean that the space $L$ validates all
+formulas of $H$ under these valuations.
+
+Write $M_k$ for the nonempty subsets of $\{1,\ldots,k\}$ towards
+smaller subsets. Medvedev logic $\ML$ is validity on all these
+simplices, $1\le k<\infty$. We use $H\subseteq\ML$ \cite{woj}.
+For disjoint spaces $L,U$ write $L\oplus U$ for their ordinal sum,
+placing every point of $L$ below every point of $U$ and using
+the disjoint union topology. It is again an Esakia space, as
+one sees by separating points and taking downclosures in its two parts.
+
+\begin{theorem}\label{replace}
+For any space $U$, possibly empty or without a least point, and any
+nonempty rooted space $L$ validating $\ML$,
+\[
+                1\oplus U\models H
+              \quad\Longleftrightarrow\quad L\oplus U\models H.
+\]
+Here $1$ denotes a single point.
+\end{theorem}
+
+The operation removes the isolated least point before inserting
+the new lower order. The old upper part need not be a simplex image.
+An earlier prefix argument \cite{review,cones} permits adding points
+below an existing least point. For the related finite ordinal-sum
+results for $\ML$ see \cite[Chapter 6]{vio}.
+The distinction matters even for two incomparable terminal points
+as $U$. Then $U$ has no root to serve as an intermediate point.
+
+An increasing map is bounded if each upper cone maps onto the
+corresponding upper cone. Under a continuous bounded map, pullback
+preserves every formula value by induction on implication.
+Collapsing $L$ to one point is such a map onto $1\oplus U$.
+This proves the reverse implication. If $U$ is empty the forward
+one follows from $H\subseteq\ML$.
+
+\newpage
+\section{A finite simplex inside a set of omissions}
+
+Let $X$ be the space of prime theories in a finite-alphabet free
+$H$-algebra. The order is inclusion. The theorem filter is its least
+point $o$. We recall the product facts at the end. Adjoin an isolated
+greatest position $\nil$ for absence. There is a continuous, associative,
+commutative, increasing operation $\st$ with identity $\nil$, satisfying
+\[
+  u\st v\le u,v,\qquad
+  \up(u\st v)=\{a\st b:a\ge u,\ b\ge v\}
+\]
+in the enlarged space. A product with deletion allows independent
+advances and deletions of retained coordinates, with at least one
+retained. Finite products of principal cones of $X$ with deletion
+validate $H$, and the product map is bounded. A terminal of $X$
+is idempotent, as it is a Boolean assignment with a one-point cone.
+
+\begin{lemma}\label{free}
+Suppose $D\subseteq X$ is a nonempty clopen downset missing at
+least one terminal. For every $k\ge1$ there are a finite product
+$Y$ of free cones with deletion, a continuous bounded multiplication
+map $f:Y\to X$ and a continuous bounded surjection
+\[
+                  f^{-1}(D)\longrightarrow M_k
+\]
+for the induced order on this downset. The root of $Y$ belongs
+to $f^{-1}(D)$.
+\end{lemma}
+
+\begin{proof}
+Choose an idempotent $e$ minimal among the idempotents outside
+$D$. Such points exist by the terminal hypothesis, compactness
+and closedness of the order. We include the splitting argument of
+\cite{cover}. The powers of $w$ decrease to an idempotent $w^\omega$
+by compactness, closed order and continuity. Minimality gives
+\[
+ w\ge e \quad\Longleftrightarrow\quad w^\omega\st e\notin D.
+\]
+Indeed $e$ absorbs every extension, and the product on the right is
+an idempotent below $e$ and below $w$. The test uses a single finite
+power uniformly in $w$. The functions on $X\cup\{\nil\}$ testing
+$w\st u\notin D$ as $u$ varies have finite range as functions of
+$u$ indexed by $w$, since the clopen test on the compact square
+is a finite union of clopen rectangles. The functions for successive
+powers decrease, and equality at two consecutive powers persists
+by associativity. Thus $\up e$ is clopen.
+
+Choose $s$ maximal outside $\up e$, possible since $o\in D$ and
+the complement of $\up e$ is compact. All strict extensions of
+$s$ are above $e$. The point $s$ is isolated in $\up s$.
+Let $n\ge1$ be least with $s^n\st e\in D$, which exists by the
+displayed equivalence. Put $N=n+k-1$. Use $N$ copies of $\up s$
+and one copy of $\up e$, with deletion, as $Y$. Use multiplication
+as $f$ and put $W=f^{-1}(D)$. The full root belongs to $W$.
+
+\paragraph{Active indices.}
+For $w\in W$ let $S(w)\subseteq\{1,\ldots,N\}$ consist of those
+of the first $N$ entries still equal to $s$. Every other retained
+entry is above $e$, so that
+\[
+                f(w)\ge s^{|S(w)|}\st e,
+\]
+where $s^0=\nil$. Hence $|S(w)|\ge n$.
+Define
+\[
+                 m(w)=\min\{|S(v)|:v\ge w,\ v\in W\}.
+\]
+This number is increasing along extensions in $W$. The sets of
+points with $m(w)\le j$ are clopen, by taking the downclosure
+of the clopen test $v\in W,\ |S(v)|\le j$.
+
+\paragraph{Keeping a prescribed set.}
+For any $S'\subseteq S(w)$ of size at least $m(w)$ there exists
+$v\ge w$ in $W$ with
+\[
+                   S(v)=S',\qquad m(v)=m(w).
+\]
+To see this, choose an extension attaining the minimum. Permute
+its entries within $S(w)$ so that its active indices lie in $S'$.
+This preserves the product and still gives an extension of $w$,
+because all entries being permuted originally equalled $s$.
+At the indices in $S'$ return to $s$, leaving the other entries
+as in the permuted extension. The resulting $v$ lies between $w$
+and that extension, proving both assertions.
+
+\paragraph{The map.}
+Remove the $m(w)-1$ largest indices from $S(w)$ and denote the
+remaining nonempty set by $b(w)$. It lies in $\{1,\ldots,k\}$,
+since $m(w)\ge n$. On advancing $w$ the set of active indices
+shrinks and the number discarded cannot decrease. Equivalently
+an index is kept if it is active and at least $m(w)-1$ larger
+indices are active. Thus $b$ is increasing in the order of the
+simplex. It is continuous by the clopen tests just obtained.
+
+Given any nonempty subset of $b(w)$, adjoin to it the discarded
+indices, and apply the preceding paragraph to this $S'$.
+At the resulting extension the same number of indices is discarded,
+so the desired subset is obtained. This proves boundedness.
+At the full root one can keep just $n$ copies of $s$ together with
+$e$, so $m=n$ there and $b$ gives the entire simplex.
+\end{proof}
+
+The variation of $m(w)$ matters. The last coordinate may have advanced,
+so an extension with only $n$ active indices need no longer be
+available. Discarding a fixed $n-1$ indices could lose boundedness.
+
+\section{Transferring the upper part without a finiteness assumption}
+
+Let $U$ be nonempty, with $1\oplus U\models H$. Fix a clopen
+valuation of finitely many letters on $U$ and a finite list
+$\mathcal B$ of formulas. We first arrange the desired readings
+on a space with a lower downset mapping onto $M_k$.
+
+Give a fresh letter $a$ the value $U$ in $1\oplus U$,
+and make the old letters false at its added root.
+Record the truths and omissions there of
+\[
+         a,\qquad \neg\neg a,\qquad a\to C\quad(C\in\mathcal B).
+\]
+Write their positive conjunction as $P$ and their negative
+disjunction as $Q$, the disjunction of the omitted formulas.
+We have $P\to Q\notin H$. By structural completeness take
+$\sigma P\in H$, $\sigma Q\notin H$, and use the finite alphabet
+of this substitution as the input for the free space $X$.
+Write $[B]$ for the clopen truth set of $B$ there. Then
+$D=X\setminus[\sigma a]$ contains $o$ and misses every terminal,
+by density of $\sigma a$.
+
+For each $C\in\mathcal B$ consider the bit $u(C)$ which is one
+if $C$ held throughout $U$. If $u(C)=1$, then $\sigma C$ holds
+throughout $X\setminus D$. If $u(C)=0$, the formula
+$\sigma(a\to C)$ is missing at $o$, but it need not be missing
+at every point of $D$. We therefore impose one additional family
+of tests in the preceding application of structural completeness.
+For each $C$ with $u(C)=0$ require as a truth
+\begin{equation}\label{persist}
+                         (a\to C)\to a .
+\end{equation}
+This is true on $1\oplus U$, by failure of the antecedent at
+the only point outside $U$. Hence the same application, with
+these tests included, gives a substitution for which
+\[
+       x\in D\quad\Longrightarrow\quad
+       \big(x\holds\sigma(a\to C)\ \Longleftrightarrow\ u(C)=1\big).
+\]
+
+Apply Lemma~\ref{free} and keep its notation. On $Y\setminus W$
+use the valuation pulled back from the $\sigma$-images of the
+old letters under $f$. At every $w\in W$ the universal truth
+bits on its accessible upper part $({\up w})\setminus W$
+are exactly $u(C)$ for $C\in\mathcal B$. This follows from the
+last display and boundedness of $f$.
+
+\begin{proof}[Completion of Theorem~\ref{replace}]
+First consider $L=M_k$. Suppose some $A\in H$ fails in
+$M_k\oplus U$. Its failure can be taken at the least point,
+and every point of $U$ forces $A$ as $1\oplus U\models H$.
+Use the construction with all subformulas of $A$ as $\mathcal B$.
+On $W$ read the letters at the teams $b(w)$ of the proposed
+countermodel. These values and the preceding upper valuation
+form clopen upsets. Indeed an atomic truth at a lower point
+of $M_k\oplus U$ holds throughout $U$, hence at every accessible
+upper point by the test for that letter.
+
+Induction on the subformulas now reads each of them at $w\in W$
+as at $b(w)$ in $M_k\oplus U$. At an implication $C$, the
+condition on extensions still in $W$ is exact by boundedness
+of $b$. The condition on all upper extensions is precisely
+$u(C)=1$ in both spaces. The resulting failure at the least
+point of $Y$ contradicts $Y\models H$.
+
+For arbitrary $L\models\ML$ fix a valuation on $L\oplus U$.
+Replace each letter $p$ with $u(p)=0$ by $\bot$ and keep the
+remaining letters. Preserve constants, meets and joins.
+Translate an implication $C=B\to E$ by
+\[
+                      C^\flat=u(C)\land(B^\flat\to E^\flat)
+\]
+with bits interpreted as truth constants. This reads each
+formula exactly on $L$, by the same induction on upper and
+lower extensions. For $A\in H$ the translation $A^\flat$
+belongs to $\ML$. Otherwise a simplex refutation would give
+a valuation on $M_k\oplus U$ refuting $A$, using the fixed
+upper valuation and setting letters with $u(p)=0$ false on
+the simplex. Thus $A^\flat$ holds on $L$. The upper part
+already forces $A$, which proves the result.
+\end{proof}
+
+\section{Consequences for substitutions and intervals}
+
+Keep $U$ and its valuation fixed with $1\oplus U\models H$.
+Use the superscript $\flat$ just defined, taking all universal
+truth bits to be one if $U$ is empty. At an implication $C$
+the coefficient $u(C)$ tests the whole implication. The two
+bits for its arguments alone do not determine that bit.
+
+\begin{corollary}\label{coeff}
+For every $A\in H$ one has $A^\flat\in\ML$. If a formula $D$
+fails in $H$, some upper part $U$ and valuation as above give
+a $D^\flat$ failing even at a single point.
+\end{corollary}
+
+\begin{proof}
+The first assertion was proved in the preceding section.
+For the second choose a prime theory maximal among omissions
+of $D$ in the free space of its alphabet, by compactness and
+closed order. In its cone the root is isolated by the omission.
+The strict upper part $U$ is clopen there. Use the actual root
+values of the letters at the single point.
+\end{proof}
+
+\paragraph{A fixed nested premise.}
+Write $d=p\lor q$, $e=(p\leftrightarrow q)$ and
+$\ax=((e\to d)\to d)$. Suppose $\ax(P,Q)\in H$
+and $P,Q$ both hold throughout $U$. The implications in this
+expression for $\ax$, including the two in $e$, hold throughout
+$U$ after substitution. Consequently
+\[
+                       \ax(P^\flat,Q^\flat)\in\ML .
+\]
+A mask at the added point of $1\oplus U$ may turn on any
+subset of the raw input letters true throughout $U$.
+
+\begin{proposition}\label{direction}
+If some such mask gives $P,Q$ the values $10$ at the added
+point, then $Q^\flat\to P^\flat\in\ML$. In particular no other
+mask can give $01$. More generally $Q\to P$ holds under every
+compatible valuation on the lower part of $L\oplus U$, for every
+$L\models\ML$. The symmetric statement holds for $01$.
+\end{proposition}
+
+\begin{proof}
+Suppose some valued simplex gives $Q^\flat$ but not $P^\flat$
+at its root, passing to a subteam if needed. Adjoin one vertex
+with the prescribed mask, and use false raw letters on teams
+meeting both parts. The new vertex gives $10$ under the residual
+terms, and the old simplex forces $Q^\flat$ throughout.
+Every team meeting both parts has access to the new vertex and
+therefore omits $e$ under the residual terms. The pure parts
+force $d$. Hence $e\to d$ holds at the full team while $d$
+fails there, a contradiction. The last assertion follows by
+the evaluation rule for $\flat$ and truth of $P,Q$ throughout $U$.
+\end{proof}
+
+This compares a single root value to arbitrarily large lower models.
+It includes upper parts having no least point. Agreement of the
+two terms at terminal inputs alone would not ensure the universal
+hypothesis on $U$. The conclusion does not compare different
+upper valuations.
+
+\paragraph{Intervals in free algebras.}
+Let $a$ be a non-theorem of $H$. In a free algebra of $H$ on
+an alphabet containing its letters use the interval $[a,1]$,
+a Heyting algebra with bottom $a$ and the original binary operations.
+
+\begin{corollary}\label{interval}
+In the countably generated free algebra, the interval above
+every non-theorem has logic contained in $\ML$. For a finite
+alphabet defining $a$, each counterexample to $D\in\ML$ can
+be witnessed in the interval after adjoining at most
+$|\Var D|$ fresh letters.
+\end{corollary}
+
+\begin{proof}
+Fix a counterexample on a finite simplex $M_k$. In the free
+space on the letters of $a$ choose a maximal omission of $a$
+and delete its root from its principal cone to obtain $U$.
+All points of $U$ force $a$. In $M_k\oplus U$ give the old
+letters their original values on $U$ and their original root
+bits everywhere on $M_k$. The map collapsing $M_k$ to the
+original root is bounded, so $a$ fails precisely on $M_k$.
+By Theorem~\ref{replace} this is an $H$-space. Use fresh letters
+to name the input upsets of $M_k$ enlarged by $U$. Interpreting
+bottom by $a$ and inputs by the joins of $a$ with these letters
+reads the original formulas on $M_k$, with all translated
+formulas true on $U$. A failure on $M_k$ thus witnesses failure
+in the free interval.
+\end{proof}
+
+Equivalently, if $a$ and $D$ have disjoint variables and $a\notin H$,
+the translation of $D$ with bottom $a$ and inputs $a\lor p$
+can belong to $H$ only if $D\in\ML$. In the other direction
+even a theorem of $\ML$ need not survive an arbitrary change of
+bottom. Indeed \cite[fixed interval theorem]{review} gives
+particular $a$ with interval logic exactly $\IPC$.
+
+\section{Product facts used in the construction}
+
+For convenience we give the supporting arguments from
+\cite{woj,cover,review}. Free spaces on finite alphabets use the
+topology of truth and omission. They are compact since the axioms
+of a prime filter are closed conditions in a Boolean cube.
+Their order is closed. The truth lemma is prime filter extension
+for implication. The downclosure of $[A]\setminus[B]$ is the
+complement of $[A\to B]$, giving the Esakia property. Clopen upsets
+on closed cones are restrictions of formula values, by separating
+each member from each nonmember and using compactness twice.
+Thus these cones validate $H$.
+
+The following two schemes belong to $H$:
+\begin{align*}
+ (\neg A\to(B\lor C))&\to((\neg A\to B)\lor(\neg A\to C)),\\
+ (((\neg A\to B)\land(\neg B\to A))\to(R\lor S))
+                        &\to((A\to R)\lor(B\to S)).
+\end{align*}
+For a failure apply structural completeness to the outer arrow.
+The new left side is proved while both right disjuncts are unproved.
+Apply structural completeness to the two missing implications and
+paste the two resulting substitutions letterwise as
+$(\neg t\land\sigma_0 p)\lor(\neg\neg t\land\sigma_1 p)$,
+using fresh $t$. Under each guard the corresponding substitution
+is recovered. In the first scheme the pasted $\neg A$ holds under
+both guards, hence everywhere by density. In the second the guards
+imply respectively the pasted $A,B$, giving both $\neg A\to B$
+and $\neg B\to A$ after pasting. Disjunction and specialization
+of $t$ to the corresponding constant contradict one of the two
+chosen omissions.
+
+In a free space take the two guards $\neg t,\neg\neg t$.
+When consistent with a point, adjoining a guard generates a prime
+filter by the first scheme. It is the least extension forcing
+that guard. Use absence for an inconsistent guard. The two
+restrictions can be advanced independently, also deleting one.
+For two prescribed advances $v,w$ of the separate restrictions
+of $x$, seek a point above $x$, below both $v,w$, containing
+$\neg A\to B$ and $\neg B\to A$ for all $A\in v,B\in w$.
+For finitely many conditions take conjunctions of the selected
+truths on each side, including their respective guards, as
+$A_0,B_0$, and disjunctions of the required omissions as $R,S$.
+The second scheme gives a witness above $x$ forcing the two
+inner implications for $A_0,B_0$ and omitting $R,S$.
+It satisfies the finite conditions, so compactness gives the
+desired point. Its first restriction equals $v$, since the first
+guard excludes the second, and likewise for $w$. A lone advance
+can be taken directly.
+
+The map from the enlarged free space to the product with deletion
+of two copies of $X$, obtained by these restrictions and forgetting
+$t$, is continuous and bounded. Indeed the restrictions read a
+formula by implication from the guard. Forgetting letters lifts
+extensions, since the image of a cone is compact and a missing
+extension would be separated by $[A]\setminus[B]$, contradicting
+the truth lemma for $A\to B$. Each initial restriction forgets
+to the theorem filter by specialization of $t$. This gives
+surjectivity. Iterating and then restricting to a cone above the
+desired tuple of roots gives the corresponding property for
+finite products of free cones. Pullback proves validity of $H$
+on the products.
+
+Clopens of a finite product are finite unions of clopen rectangles
+on the pieces with fixed present coordinates, and downclosures
+are clopen by the coordinate calculation. For two factors take
+the theory at the initial pair with each input letter evaluated by
+conjunction of its retained readings. This defines $\st$.
+The theory map is continuous by the clopen observation, and
+bounded by the same compact-image argument as for forgetting
+letters. On pure points it is the identity, giving the two upper
+bounds and the unit rule. Symmetry gives commutativity and grouping
+three coordinates gives associativity, since the two ways of
+grouping give the same conjunctive valuation by bounded pullback.
+Monotonicity follows from persistence.
+
+\paragraph{Scope.}
+The replacement theorem gives arbitrary finite tests below a
+fixed strict upper part. It does not approximate that upper part
+itself by simplices. In particular the interval result gives
+an inclusion into $\ML$, whereas uniqueness needs the reverse
+inclusion already for the entire free algebra.
+
+\begin{thebibliography}{9}
+\small\raggedright\setlength{\itemsep}{1pt}
+\bibitem{woj}P.~Wojtylak, \emph{On a problem of H.~Friedman
+and its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{vio}N.~Vio, \emph{Unification and Structural Completeness in Intermediate Logics}, doctoral thesis, Scuola Normale Superiore, Chapter 6,
+\href{https://ricerca.sns.it/bitstream/11384/131303/5/Vio_thesis.pdf}{Friedman logics},
+in particular Lemma 6.28 and Proposition 6.29.
+\bibitem{review}\emph{Finite frames and free algebras in Friedman's
+Problem 41}, supplied manuscript,
+\texttt{friedman41-followup-review.tex}, prefix lemma.
+\bibitem{cones}\emph{An arbitrary upper cone and a fixed binary test
+for Medvedev unification}, supplied note \texttt{ml-upper-cones.tex}.
+\bibitem{cover}\emph{Successor requests at the root and its covers},
+companion draft \texttt{cover-transfer.pdf}, product and splitting lemmas.
+\end{thebibliography}
+\end{document}

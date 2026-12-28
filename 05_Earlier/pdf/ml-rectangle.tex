@@ -1,0 +1,305 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\up}{\mathord{\uparrow}}
+\title{A rectangular decomposition for one missing colour}
+\author{Research note}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider a Medvedev theorem evaluated in a free canonical model of a
+structurally complete intermediate logic with the disjunction property.
+Suppose every failure above a fixed point omits at most one terminal
+colour. If any two successful one-colour deletions imply success of
+every such deletion, the simultaneous success region is a product of
+one-coordinate upsets in a clopen representation. This yields exact
+finite simplex realizations under additional conditions on failures
+inside that region. For three colours the rectangular hypothesis
+amounts to excluding points with just one unsuccessful deletion.
+\end{abstract}
+
+\section{The setting}
+Let $H$ have the properties of the abstract, $X$ be its free
+prime-filter model on countably many letters, and $u\in\ML$.
+Here $\ML$ is validity on the frames $M_V$ of nonempty subsets of
+finite nonempty sets $V$ in reverse inclusion order. Fix a point $x$
+and a finite partition of maximal assignments into colours by
+Boolean tests. For a set $U$ of colours let $g_U$ be the double
+negation of its test. Write $S=\supp(x)$ for the set of colours
+of the maximal extensions of $x$, and $n=|S|\ge 3$.
+Assume that for all $y\ge x$,
+\[
+              y\not\Vdash u\quad\Longrightarrow\quad
+                      |S\setminus\supp(y)|\le1.
+\]
+The aim is to reproduce the observations at $x$ in one letter
+$p$, interpreted here by $u$, and all the guards $g_U$.
+
+Call a point full if it has support $S$. Set
+\[
+ C_i=S\setminus\{i\},\quad b_i=g_{C_i}\to p,\quad
+ m_S=\bigvee_{i\in S}g_{C_i},\quad
+ D=\left(\bigwedge_{i\in S}b_i\right)\to(m_S\lor p).
+\]
+At a full point write $F=\{i:b_i\text{ fails}\}$. It is the set
+of colours whose deletion still leaves a failure of $p$ at the
+least restriction. A full point is called upper if $F$ is empty,
+and lower otherwise. Thus $D$ excludes upper successors omitting $p$.
+We assume throughout the following condition at every full point:
+\begin{equation}\label{rect}
+  \text{if two distinct }b_i\text{ hold, all }b_i\text{ hold}.
+\end{equation}
+Equivalently $|F|\in\{0,n-1,n\}$. In particular for three colours
+this is exactly the case where $|F|$ never equals one.
+
+We use the representation in \cite[Corollary 3]{lift}. It replaces
+the cone of $x$ for formula evaluation by nonempty clopen subsets
+of a compact space of terminal assignments ordered by reverse
+inclusion, preserving every formula at the root. In particular
+the new model satisfies the hypotheses throughout. Indeed
+the support condition is asserted by $g_U\to p$ for
+$|U|\le n-2$, and \eqref{rect} by
+$(b_i\land b_j)\to(m_S\lor\bigwedge_k b_k)$ for $i\ne j$.
+We use only preservation of formulas, with the specified valuation.
+
+Every team has a subteam of the same support forcing $p$.
+For support $U$ write $m_U=\bigvee_{i\in U}g_{C_i}$.
+The formula $(u\to m_U)\to m_U$ belongs to $\ML$ and to the
+right fragment, hence to $H$ by \cite[Section 1]{it}.
+At a team of support $U$, failure of $m_U$ gives the claim.
+Consequently upper full teams are cofinal among full teams.
+
+\section{A product lemma}
+Write $Y_i$ for the nonempty clopen subsets of the colour class $i$
+in reverse inclusion order. A full team is a tuple in
+$\prod_{i\in S}Y_i$. The truth of $b_i$ depends only on the
+coordinates other than $i$, by restriction to their union. We will
+use the following general result. Cofinality means that every point
+has an extension in the given set.
+
+\begin{theorem}\label{product}
+Let $Y=\prod_{i\in S}Y_i$ be a finite product of nonempty posets,
+with $|S|\ge2$. Let $G_i\subseteq Y$ be an upset independent of
+coordinate $i$. If $G=\bigcap_iG_i$ is cofinal and
+$G_i\cap G_j\subseteq G$ whenever $i\ne j$, then, with
+$A_j=\pi_j(G)$, one has
+\[
+      G=\prod_j A_j,\qquad
+      y\in G_i\quad\Longleftrightarrow\quad
+                        y_j\in A_j\quad(j\ne i).
+\]
+Each $A_j$ is a cofinal upset of $Y_j$.
+\end{theorem}
+\begin{proof}
+Start with $y\in G_i$. Prescribe any starting value for its
+$i$-coordinate. This leaves membership in $G_i$ unchanged.
+Advance the resulting tuple to a member of $G$ by cofinality.
+Restore the coordinates $j\ne i$ to $y_j$, one at a time.
+Immediately after a restoration $G_j$ still holds by independence.
+Also $G_i$ holds because every other coordinate is still at least
+its original value. Hence $G$ holds after each restoration.
+In particular the values $y_j$ for $j\ne i$ all belong to $A_j$.
+
+Call an assignment on $J\subseteq S$ extendible if, for any
+starting values on the complement, the assigned coordinates
+can be kept fixed and the others advanced to obtain a point
+in $G$. Every one-coordinate assignment $a\in A_j$ is
+extendible. To see this, take a tuple of $G$ witnessing $a$.
+For each $i\ne j$ in succession use the preceding paragraph
+with its prescribed starting value at $i$, retaining all other
+coordinates. This leaves the tuple in $G$ at each step.
+
+Now take an assignment with all entries in the corresponding
+$A_j$. We prove extendibility by induction on $|J|$. The empty
+case is cofinality. For $|J|\ge2$, choose distinct $i,j\in J$.
+Starting from the assigned values and any other coordinates,
+use extendibility on $J\setminus\{i\}$. After reaching $G$,
+restore $i$ to its assigned value, preserving $G_i$.
+Next use extendibility on $J\setminus\{j\}$ and restore $j$
+to its assigned value. This preserves $G_j$, and $G_i$ still
+holds by persistence since the final tuple extends the one
+just before the second use of extendibility. This gives $G$.
+Taking $J=S$ proves the product equality. Taking
+$J=S\setminus\{i\}$ and using independence gives the remaining
+direction for $G_i$. Cofinality and upward closure of each
+projection follow directly from those of $G$.
+\end{proof}
+
+Apply Theorem~\ref{product} to the truth sets of $b_i$.
+Write $T(y)=\{i:y_i\notin A_i\}$. Then
+\begin{equation}\label{table}
+ F(y)=
+ \begin{cases}
+ \varnothing,&T(y)=\varnothing,\\
+ S\setminus\{i\},&T(y)=\{i\},\\
+ S,&|T(y)|\ge2 .
+ \end{cases}
+\end{equation}
+Every subset of $T(y)$ occurs at some full successor, by
+independently advancing the unwanted coordinates into $A_i$.
+For a lower $y$ omitting $D$, even more is true. For every
+nonempty $T'\subseteq T(y)$ it has a lower successor of set
+$T'$ still omitting $D$. Choose an upper successor $z$ omitting
+$p$. Keep the coordinates of $y$ in $T'$ and use those of $z$
+elsewhere. The resulting tuple is between $y$ and $z$.
+
+\section{Finite realization}
+The condition below is stated on the clopen representation just
+described. It suffices that one such representation satisfy it.
+\begin{theorem}\label{real}
+Suppose either of the following conditions holds.
+\begin{enumerate}
+\item $D$ is constant on the lower points.
+\item Each lower $y$ omitting $D$ has a full successor forcing
+$D$ with the same set $T(y)$.
+\end{enumerate}
+Then all observations at $x$ in $p$ and the guards are
+simultaneously realized at the root of a simplex with at most
+$3n$ vertices. In the first case, if $D$ is true on lower points,
+$2n$ suffice.
+\end{theorem}
+\begin{proof}
+An upper root is immediate. If it forces $p$ use one vertex per
+colour with $p$ everywhere. Otherwise duplicate one vertex and
+make $p$ true just off the whole team. Assume the root is lower.
+Write $T_0$ for its set $T$.
+
+We record the data sufficient for the comparison. On proper
+supports the only possible failure is at $C_i$. A failure there
+sees a truth at the same support. Every smaller nonempty support
+occurs, with $p$ true. Upper full tuples see just these true proper
+supports and a true full tuple, and see an upper failure exactly
+when they are themselves failures. For a lower tuple with record
+$(T,D)$, $p$ is false. Its proper-support successors include all
+nonempty proper supports with $p$ true, and failures precisely
+on the $C_i$ for $i\in F$ as in \eqref{table}. It sees a true
+upper point, and sees an upper failure exactly when $D$ is false.
+Under condition 1 its lower successors have exactly all nonempty
+subsets of $T$ with the same value of $D$. Under condition 2
+a true $D$ persists, and a false $D$ permits either value
+at every nonempty subset, by the preceding paragraph and condition 2.
+These lists include the present point. Matching them and the atomic
+values thus gives agreement for all formulas by induction.
+
+In the finite constructions we specify a cofinal family $A_i$
+of nonempty teams of each colour. On a $C_i$-team let $p$ hold
+exactly when every retained part lies in its $A_j$. Make $p$
+true on all smaller supports. On full teams allow $p$ only when
+all parts lie in the $A_j$. These rules give \eqref{table}.
+Every $C_i$-team sees a true team of that support by cofinality.
+
+For constant true $D$, take two vertices per colour of $T_0$,
+one per other colour, and use singletons for all $A_i$. Make $p$
+true precisely at upper full teams on full support.
+For constant false $D$, take three vertices instead of two and
+use all proper nonempty teams for $A_i$ in each such colour.
+Other colours still have one vertex. On full teams make $p$
+true just at tuples of singletons. Any lower tuple can keep a
+two-vertex part of one currently three-vertex colour and shrink
+all other parts to singletons. This gives an upper failure.
+Every full tuple reaches a full truth.
+
+Under condition 2 if the lower root forces $D$, use the constant
+true construction. Otherwise take two vertices in every colour,
+called its pair, and one additional vertex for each $i\in T_0$.
+Declare a colour part outside $A_i$ just when it retains the
+additional vertex and at least one member of the pair. On upper
+full teams make $p$ false exactly when every part contains its
+pair. This is persistent as a truth rule, since upper status
+persists and a missing vertex cannot return. A lower team sees
+an upper failure exactly when it retains every pair. In this
+case, dropping one member of a pair in a colour of $T$ keeps
+$T$ unchanged and makes $D$ true. Removing the additional
+vertices can realize any smaller set without losing any pair.
+Every full team can reach a full truth. Thus the indicated
+successor lists are obtained in each construction.
+\end{proof}
+
+\section{An intermediate range of possible changes}
+The preceding alternatives have a common generalization.
+For a full tuple $y$ put
+\[
+  \mathcal L(y)=
+     \{J\subseteq T(y):\text{some full }z\ge y
+                        \text{ has }T(z)=J\text{ and forces }D\}.
+\]
+This family is downward closed since coordinates can be advanced
+into $A_i$ without destroying $D$. It contains $\varnothing$
+since a true full $p$ is always attainable.
+\begin{theorem}\label{hereditary}
+The conclusion of Theorem~\ref{real} holds whenever
+\[
+             \mathcal L(y)=\mathcal L(x_0)\cap 2^{T(y)}
+              \qquad\text{for every full tuple }y,
+              \tag{*}
+\]
+where $x_0$ is the root of the clopen representation.
+\end{theorem}
+\begin{proof}
+Put $\mathcal L_0=\mathcal L(x_0)$.
+The cases of an upper root and a lower root forcing $D$ are
+already covered. If $T_0\in\mathcal L_0$, condition (*) gives
+condition 2 of Theorem~\ref{real}. Suppose $T_0\notin\mathcal L_0$.
+Use a triple of vertices for every $i\in T_0$ and one vertex
+for every other colour. In each triple distinguish a pair.
+A triple is outside $A_i$ precisely when all three vertices
+are retained. The remaining colours are always in $A_i$.
+Use the same assignment as before on proper supports.
+
+For a full team let $V$ be the set of colours retaining their
+distinguished pairs. Thus $T\subseteq V\subseteq T_0$.
+At full support assign $p$ precisely when $T=\varnothing$
+and $V\in\mathcal L_0$. This is persistent. Here $D$ holds
+exactly when $V\in\mathcal L_0$. Indeed, if $V$ is outside
+the family, make every triple proper while preserving $V$,
+giving an upper failure. If $V$ belongs to the family the
+downward closure excludes upper failures. From any tuple every
+$J\subseteq T$ can be reached without changing $V$, and one
+can reach $T'=V'=J$ by shrinking all coordinates outside $J$
+to singletons. Therefore the attainable $J$ with $D$ true
+are exactly $\mathcal L_0\cap 2^T$. When $D$ fails, every
+$J\subseteq T$ also occurs with $D$ false. This gives precisely
+the successor lists of the original model by (*) and the
+argument after \eqref{table}.
+\end{proof}
+
+\section{Scope of the condition}
+Here is a simple illustration of a remaining configuration.
+Take three colours. In colour 1 take vertices $a,b,c,d$. Its
+part lies outside $A_1$ when it contains $\{a,b,c\}$ or
+$\{a,d\}$. In the other two colours take two vertices each,
+with $A_i$ true just on singletons. Use the proper-support
+rule of Theorem~\ref{real}. On full teams assign $p$ when
+all three $A_i$ hold and the colour-1 part does not contain
+$\{b,c\}$. This is persistent. Every team can reach a true
+team of the same support, and \eqref{rect} holds. The root
+has $T_0=\{1,2,3\}$. Keeping only $a,d$ in the first part
+gives a point with the same set forcing $D$. In contrast,
+after deleting just $d$ the same set requires all of $a,b,c$
+to be retained. Such a team always sees an upper failure by
+keeping $b,c$ and one vertex of each other colour. Thus (*)
+need not hold even on a finite simplex. This example is about
+the geometric assumptions on a freely valued letter. It
+makes no assertion about a separation of logics.
+
+The product decomposition does not by itself provide finite
+realizations for arbitrary changes of $\mathcal L(y)$.
+For $n>3$ the hypothesis \eqref{rect} is also stronger than
+merely excluding singleton sets $F$.
+\begin{thebibliography}{9}
+\bibitem{lift} \emph{Prescribing overlapping faces in the free
+model of an intermediate logic}, companion note,
+\texttt{ml-overlap-lemma.tex}, December 2026.
+\bibitem{it} \emph{Iterating a single substitution with regular
+parameters in the Medvedev uniqueness problem}, companion note,
+\texttt{ml-iteration.tex}, December 2026.
+\end{thebibliography}
+\end{document}

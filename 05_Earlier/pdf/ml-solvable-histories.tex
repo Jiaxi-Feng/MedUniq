@@ -1,0 +1,728 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hmargin=1.02in,vmargin=.98in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\sig}{\sigma}
+\newcommand{\nr}{\neg_R}
+\newcommand{\one}{\boldsymbol{1}}
+\newcommand{\cc}{\mathbf c}
+\newcommand{\dd}{\mathbf d}
+\newcommand{\zz}{\mathbf z}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\lhdH}{\le_H}
+\title{Separating formulas in solvable histories\\of nested products}
+\author{Research note}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose a structurally complete intermediate logic with the
+disjunction property omits a theorem of Medvedev logic.
+From any such theorem we construct one history of substitutions
+and products with a separating section at every stage. Each
+section survives one substitution and becomes a theorem after
+the next one. At late stages a change of antecedent is invisible
+on every fixed finite list of observations when sufficiently few
+positions in a fixed prefix are used, even with arbitrary later
+entries. The selected tuples converge to a boundary point with
+infinite support. Nevertheless, the simultaneous witness
+requirements at every stage are satisfied on at most five vertices,
+even for all external tuples. This separates the problem of
+assembling the witnesses from the algebraic and topological
+consequences of a failed assembly. The construction is conditional
+and gives no example of a strictly weaker logic.
+\end{abstract}
+
+\section{The question about histories}
+
+Let $H$ be structurally complete and intermediate with the
+disjunction property. Use $H\subseteq\ML$ and the Kreisel--Putnam
+law for $H$ \cite{woj}, where $\ML$ denotes validity on
+$M_V=(2^V\setminus\{\eps\},\supseteq)$ for finite nonempty
+$V$. The members of $M_V$ are teams. We use the framework of
+\cite{nested}. We first give the definitions to distinguish two
+assertions about a single history.
+
+Let $X$ denote the prime theories of the countably generated free
+$H$-algebra, with least point $o=H$. Write $x\models A$ for
+$A\in x$. Adjoin an isolated greatest point $\one$ for an absent
+coordinate, at which every test counts as true. Put $X^1=X\cup
+\{\one\}$. The product $x*y$ reads letters by conjunction on
+the two cones with independent advances and deletions. It has
+unit $\one$. Write $a_\theta$ for inverse image under substitution
+$\theta$, fixing $\one$. The maps are continuous and increasing.
+On $X^1$ they satisfy
+\begin{equation}\label{back}
+ \up(x*y)=\{u*v:u\ge x,\ v\ge y\},\qquad
+ \up a_\theta(x)=\{a_\theta(u):u\ge x\}.
+\end{equation}
+These are the product and lifting facts recalled in
+\cite[Section 2]{nested}. The product is associative and
+commutative. In particular deleting an entry increases the output.
+
+A history is a sequence $(\theta_j)_{j\ge1}$ giving maps
+\[
+ F_0(x)=x,\qquad
+ F_{n+1}(x;\dd,d)=F_n(a_{\theta_{n+1}}(x)*d;\dd)
+\]
+with $\dd\in(X^1)^n$. Position one is the outermost.
+A section of a formula $A$ at $\dd$ is the formula value on
+$X$ given by $x\mapsto [F_n(x;\dd)\models A]$. A clopen upset
+is a formula value by order separation and compactness.
+A fixed formula has only finitely many sections at a fixed
+stage, since every clopen on a finite product is a finite union
+of clopen rectangles.
+
+Use pairs $(P_i,Q_i)$ satisfying $(P_i\to Q_i)\to Q_i\in H$.
+A tuple is essential for $i$ if its output omits $Q_i$ and
+deleting any one retained coordinate restores it. This includes
+deletion of the free coordinate $x$. Write $K_{i,\dd}(x)$ for
+the condition
+\begin{equation}\label{condition}
+ \begin{gathered}
+ y\ge x,\quad\zz\ge\dd,\quad
+ F_n(y;\zz)\models P_i,\quad F_n(y;\zz)\nf Q_i\\
+             {}\Longrightarrow F_n(x;\zz)\models P_i
+ \end{gathered}
+\end{equation}
+for all such $y,\zz$, with deletion allowed. A solution at
+stage $n$ is an increasing $h:M_V\to X$ with $h(V)=o$
+satisfying the following for every $i,\dd$. At each
+inclusion-minimal team $A$ whose label omits the section
+of $Q_i$, if $(h(A);\dd)$ is essential, require
+$K_{i,\dd}(h(A))$. At stage zero this simply asks for $P_i$
+at a minimal omission of $Q_i$.
+
+\begin{theorem}\label{main}
+Suppose $L\in\ML\setminus H$. There are two fixed pairs, a
+single history, and tuples $\cc_n$ retaining all $n$ positions
+with the following properties.
+\begin{enumerate}
+\item At stage zero select pair zero and thereafter pair one.
+The latter has the form
+\[
+                 P_1=g\to p,\qquad Q_1=p\lor g
+\]
+for a regular $g$ and a formula $p$. Write $B_n$ for the
+selected section of $Q_i$ at $\cc_n$. Each $B_n$ belongs to
+$\ML\setminus H$. The tuple $(o;\cc_n)$ is essential, and an
+advance of the free coordinate alone makes $P_i$ true while
+$Q_i$ still fails. Initially $P_i$ fails.
+\item At $n\ge1$ put $D_n=\theta_n B_{n-1}$. Then
+\begin{equation}\label{two}
+ B_n<_H D_n,\qquad (D_n\to B_n)\equiv_H B_n,\qquad
+                  \theta_{n+1}D_n\in H .
+\end{equation}
+Here $\le_H$ is entailment in $H$. The $P_1$-section at
+$\cc_n$ is $D_n$. Among all sections of both pairs at that
+stage missing from $H$, $D_n$ is greatest modulo $H$.
+\item For each finite list $\Lambda$ and each $k$ there is
+$m$ such that for $n\ge m$, for every $x$ omitting $B_n$
+and every $\dd$ retaining at most $k$ entries in its first
+$m$ positions,
+\begin{equation}\label{silent}
+           F_n(x;\dd)\cap\Lambda
+                 =F_m(o;\dd|_m)\cap\Lambda .
+\end{equation}
+There is no restriction on later positions. The selected
+tuples converge after padding to a boundary point as in
+\cite[Corollary 10]{nested}.
+\item Every stage has a solution on at most five vertices, for all
+external tuples simultaneously.
+\end{enumerate}
+\end{theorem}
+
+The hypothesis is also necessary for such an example, by
+the assertion about $B_0$. Hence even the nonexistence of
+these \emph{solvable} histories would imply $H=\ML$.
+The example does not satisfy the additional requirement of
+persistent unsolvability in the assembly lemma of \cite{nested}.
+
+\section{Separate readings on two parts}
+
+We recall how to read a point on one part of a Boolean
+partition of the maximal points. Its regular guard $J$ is the
+double negation of the Boolean description. If $x$ sees this
+part, write $x[J]$ for its least extension forcing $J$.
+It exists by the Kreisel--Putnam law, adjoining $J$ to the
+prime filter. Otherwise set $x[J]=\one$. Use $\one[J]=\one$.
+For $x\in X$,
+\[
+        x\models J\to A\quad\Longleftrightarrow\quad
+                                  x[J]\models A.
+\]
+Write $[J]A=J\to A$. Restricting to parts separately
+lifts independent advances, including deletions, whenever
+at least one part remains. This is the consequence of
+strong union and prime-filter separation in
+\cite[Lemma 3]{blocks}. Restricting the alphabet also
+lifts advances by separation. Restrictions compose by
+intersection of the guards. In addition
+\[
+             (x*y)[J]=x[J]*y[J].
+\]
+Indeed $J$ holds at a product exactly when it holds at
+both factors, by the description of maximal extensions
+in \eqref{back}. Use \eqref{back} again to find the least
+such extension. Forgetting letters commutes with products
+since the product reads the remaining letters by the
+same conjunction.
+
+Use a countable alphabet for $L$ called the core alphabet.
+All other letters below are fresh. Let $r,z$ be two letters
+and put
+\[
+ C=\neg\neg r,\qquad N=\neg r,\qquad
+ I=N\land\neg z,\qquad J=N\land\neg\neg z,\qquad
+ g=\neg J.
+\]
+Thus $C,I,J$ partition the maximal points, $N$ combines
+$I,J$, and $g$ excludes $J$. We will use $C,I$ for the
+two readings at the output and $C,N$ at the input.
+
+Use auxiliary letters $b,c,s,t,u_1,v_1,u_2,v_2$.
+On this alphabet take a second partition of maximal points,
+with guards
+\[
+    A=\neg b\land\neg c,\qquad R_1=\neg\neg b,\qquad
+    R_2=\neg b\land\neg\neg c.
+\]
+Let $m_i=\neg R_i$, for $i=1,2$. Define four formulas
+\begin{align*}
+ Z&=\bigwedge_{i=1}^2(m_i\lor[A]u_i),&
+ R&=\bigwedge_{i=1}^2(m_i\lor[A](u_i\to v_i)),\\
+ S_0&=s\lor Z\lor R,&
+ T&=S_0\to t,\qquad S=S_0\lor T .
+\end{align*}
+We have
+\begin{equation}\label{ST}
+       (Z\to R)\equiv_H R,\qquad
+       (S\to T)\equiv_H T,\qquad T,Z,R\le_H S .
+\end{equation}
+For a failure of $R$ choose a failing index $i$.
+Keep only parts $A,R_i$, retaining a terminal of part $R_i$
+and advancing the $A$-part to force $u_i$ and omit $v_i$.
+This is possible by independent lifting. The resulting
+point forces $Z$ and omits $R$. The second identity follows
+by contraction since $T=S_0\to t$ and $S_0$ entails $S$.
+
+\begin{lemma}\label{ordinary}
+There is a three-vertex simplex whose root omits all of
+$Z,R,S,T$ and with an extension forcing $Z$ and omitting
+both $R,T$. Hence the auxiliary free root omits all four.
+\end{lemma}
+\begin{proof}
+Use two vertices of part $A$ and one of part $R_1$. Let
+$u_1$ hold just at the two $A$ singletons. Set $s,t,v_1$
+false everywhere. At the root, $Z,R$ fail by the first
+index since the pair of $A$ vertices omits $u_1$ and
+each of its vertices omits $v_1$. Also $S_0$ fails.
+Keep one $A$ vertex and the $R_1$ vertex. There $Z$ holds,
+$R$ fails, and $t$ fails, so $T$ fails at this edge and
+at the root. This proves the assertion using $H\subseteq\ML$.
+\end{proof}
+
+Put
+\[
+ U=[C]L,\qquad p=U\lor[I]R\lor(g\land[I]Z).
+\]
+The two pairs are
+\[
+ (P_0,Q_0)=(g,U\lor[I]T),\qquad
+ (P_1,Q_1)=(g\to p,p\lor g).
+\]
+In $H$ we have
+\begin{equation}\label{read}
+        P_1=U\lor[I]R\lor[I]Z,\qquad Q_1=U\lor[I]R\lor g .
+\end{equation}
+For the first equality, restricting to $g$ keeps both
+$C,I$ readings unchanged. If $g$ is unavailable both
+readings are true. The second equality is immediate.
+At an omission of $Q_0$, dropping the $J$-part supplies
+$g$ while retaining the omission. At an omission of $Q_1$
+keep $C,J$ and use \eqref{ST} on the $I$-part to make
+$[I]Z$ true while keeping $[I]R$ false. Independent lifting
+proves both witness conditions.
+
+\section{Substitutions and their action on the auxiliary letters}
+
+Write $Y$ for the prime theories on the core alphabet and
+$W$ for those on the auxiliary alphabet. Define $\beta$ on
+the auxiliary letters by
+\[
+ \begin{array}{c|cccccccc}
+         &b&c&s&t&u_1&v_1&u_2&v_2\\ \hline
+ \beta   &\bot&\bot&\top&S&Z&R&S&T
+ \end{array}
+\]
+Since $\beta A$ holds identically,
+\begin{equation}\label{beta}
+      \beta Z=\beta R=\beta S=\top,\qquad \beta T=S .
+\end{equation}
+In particular $a_\beta^3$ is constant on actual points since
+the threefold images of all letters are constants.
+
+Let $\phi_j$ be substitutions on the core alphabet with
+\[
+        L_0=L,\qquad L_j=\phi_j L_{j-1}\notin H .
+\]
+We specify the choices in Section~\ref{choices}. All $L_j$
+belong to $\ML$ by substitution. Define the full substitutions by
+\[
+\begin{aligned}
+ \theta_j r&=C,& \theta_j z&=\bot,\\
+ \theta_j a&=C\land\phi_j a\quad(a\text{ in the core}),&
+ \theta_j q&=N\land\beta q\quad(q\text{ auxiliary}).
+\end{aligned}
+\]
+For $x\in X^1$ let $y(x)$ be the restriction $x[C]$
+on the core alphabet and let $w(x)$ be $x[N]$ on the
+auxiliary letters. The absent point projects to the
+absent point. Then
+\begin{equation}\label{coord}
+ a_{\theta_j}(x)
+  =\iota_C(a_{\phi_j}(y(x)))*\iota_I(a_\beta(w(x))).
+\end{equation}
+The embedding $\iota_C$ sets $r$ true and all other
+noncore letters false. The embedding $\iota_I$ keeps just
+the auxiliary letters, setting everything else false.
+Both preserve absence. For \eqref{coord}, the separate
+projections lift all advances and deletions. The two
+substitutions on the projections lift advances too.
+The displayed letter values are exactly the conjunction
+values on the product since a letter specific to a part
+is false at a pair. Induction on formulas using lifting
+proves the identity.
+
+Consequently the $C$-reading on $F_n(x;\dd)$ is obtained
+by iterating $y\mapsto a_{\phi_j}(y)*e_j$ from $j=n$
+down to $1$, starting at $y(x)$, where $e_j=y(d_j)$.
+The $I$-reading for $n\ge1$ is obtained in the same order
+starting at $w(x)$ by
+\[
+                   w\longmapsto a_\beta(w)*f_j ,
+\]
+where $f_j=w(d_j)$ for $j>1$ and $f_1$ is $d_1[I]$
+on the auxiliary letters. The distinction at $1$ is needed
+because only the final reading separates $I$ from $J$.
+These descriptions use the restriction identities of
+Section 2 and work also with absent parts. At stage
+$n\ge1$, $g$ depends only on $d_1$, since the output of
+$\theta_1$ always forces $g$.
+
+\begin{lemma}\label{transition}
+On $a_\beta(w)*f$ the four truth values $Z,R,S,T$ are
+determined by the same four values at $w\in W$ and by
+$f\in W^1$. In particular the pair $Z,R$ has the following
+values when $f$ is absent or a Boolean point of the
+indicated part.
+\[
+\begin{array}{c|cc}
+           f & Z & R\\ \hline
+           \one & 1&1\\
+           R_1  & Z(w)&R(w)\\
+           R_2  & S(w)&T(w).
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+A letter holds at a product exactly when it holds at both
+entries. This also holds for an implication with a letter
+as consequent. Indeed lift a witness to failure by
+\eqref{back}. The antecedent holds at each retained entry
+and the consequent fails at one. By restriction to $A$ the
+same product test holds for $[A]u_i$ and $[A](u_i\to v_i)$.
+The inner entry forces $A$. Thus $m_i$ on the product
+depends only on $f$, and the two bracket tests on the
+inner entry read $(Z,R)$ for $i=1$ and $(S,T)$ for $i=2$
+by \eqref{ST}. This proves the assertion about $Z,R$.
+Likewise $T$ at the product is the conjunction of $S(w)$
+and $T(f)$ by \eqref{beta}. The letter $s$ reads $s(f)$,
+which completes the computation of $S$. For the table,
+a Boolean point in $R_i$ makes all the $A$ brackets true
+on its own and activates just index $i$.
+\end{proof}
+
+
+\section{The selected sections}
+
+Fix Boolean auxiliary points $w_1,w_2$ of parts $R_1,R_2$
+respectively and a Boolean full point $v$ of part $J$.
+For $n\ge1$ set
+\[
+       c_{n,j}=\begin{cases}
+        \iota_I(w_1)&j<n,\\
+        \iota_I(w_2)&j=n,
+       \end{cases}
+       \qquad\text{then replace }c_{n,1}
+                         \text{ by }c_{n,1}*v .
+\]
+In particular the $I$-reading at position one uses $w_2$
+when $n=1$. All external $C$-parts are absent. The only
+outside entry for $g$ is at position one, since
+$\theta_1 g=\top$. None of the subsequent substitutions
+changes this last identity.
+
+Use $\cc_0=()$ and $B_0=Q_0$. For $n\ge1$ the sections of
+$Q_1,P_1$ respectively are
+\begin{equation}\label{sections}
+    B_n=[C]L_n\lor[N]T,\qquad D_n=[C]L_n\lor[N]S.
+\end{equation}
+Indeed, $U$ reads $L_n$ on $y(x)$. At position $n$,
+Lemma~\ref{transition} changes the readings of $Z,R$ to
+those of $S,T$ on $w(x)$, and every earlier position
+copies the resulting $Z,R$. If $w(x)$ is absent, the first
+retained auxiliary factor $w_2$ forces both $Z,R$ since
+it has no $A$-part. This gives the correct values in the
+absent case too. Now use \eqref{read}, the failure of $g$
+and $T\le_H S$. From \eqref{coord} and \eqref{beta} we obtain
+\[
+            \theta_n B_{n-1}=D_n,\qquad
+            \theta_{n+1}D_n=\top
+\]
+modulo $H$, including the step from $[I]T$ at stage zero.
+
+All $B_n,D_n$ are Medvedev theorems since $L_n$ is one.
+The projections of $o$ on each of the indicated alphabets
+after restriction to its part are the corresponding free
+roots $o_Y,o_W$. This follows by minimality, using the
+embeddings of the two alphabets. Therefore all displayed
+sections fail at $o$, by Lemma~\ref{ordinary} and the
+choice of $L_n$.
+
+At a failure of $B_n$ for $n\ge1$ retain the $C$-reading
+and advance the $N$-reading to force $S$ while still
+omitting $T$. This is possible by \eqref{ST}, alphabet
+lifting and independent restriction. Thus there is an
+extension forcing $D_n$ while omitting $B_n$, proving both
+the strict inequality and the implication in \eqref{two}.
+At stage zero drop the $J$-part of $o$, keeping the
+$C,I$ readings to obtain $P_0$ while $Q_0$ fails. This
+also proves the required change at the original tuple
+without advancing any external entry.
+
+Deleting the free coordinate at a designated tuple loses
+the $C$-part, so $U$ holds. Deleting position one removes
+$v$ and restores $g$. Deleting position $j>1$ makes $Z,R$
+both true at that step by \eqref{beta}, and the earlier
+positions all preserve these truths. This proves
+essentiality, with stage zero immediate.
+
+Finally let $x\nf D_n$ and take any $\dd$ at that stage.
+The core and auxiliary projections of $x$ are actual.
+Its core projection omits $L_n$, so $U$ fails on
+$F_n(x;\dd)$ by deletion of all external entries.
+The auxiliary projection omits $S$, hence all four
+formulas in Lemma~\ref{transition}, just as $o_W$ does.
+The four values therefore agree at the output with
+those obtained from $o$, even for this arbitrary $\dd$.
+The value of $g$ is unchanged too. Thus $x,o$ agree
+on every section of both pairs. Any such section missing
+from $H$ entails $D_n$, which is itself one of the missing
+sections. This proves the greatest-element assertion.
+
+\section{Choosing the core substitutions}\label{choices}
+
+Enumerate the full formulas. At step $n\ge1$ consider the
+following tests on $y\in Y$ for the first $n$ formulas $A$.
+\begin{equation}\label{prospect}
+       F_{n-1}\big((\iota_C(y)*\iota_I(w))*d\,;\dd\big)
+                                   \models A.
+\end{equation}
+Here $w\in W^1$, $d\in X^1$ and $\dd\in (X^1)^{n-1}$ are
+arbitrary. There are just finitely many distinct clopen
+upsets of $Y$ on this list, by the rectangle property.
+Among points omitting $L_{n-1}$ choose a point satisfying
+an inclusion-maximal set of these tests. The conjunction
+of their defining formulas does not entail $L_{n-1}$.
+By structural completeness choose $\phi_n$ making this
+conjunction a theorem and leaving $L_n=\phi_n L_{n-1}$
+unproved. This is on the countable core alphabet, by
+renaming variables. At each $y$ omitting $L_n$, the
+point $a_{\phi_n}(y)$ satisfies precisely the maximized
+set, since it still omits $L_{n-1}$. This applies in
+particular at $o_Y$.
+
+For $x\nf B_n$ both projected entries are actual and
+$y(x)\nf L_n$. By \eqref{coord} and \eqref{prospect},
+in reading any of the first $n$ formulas on $F_n(x;\dd)$
+we can replace $x$ by
+\[
+                       x^*=\iota_C(o_Y)*\iota_I(w(x)).
+\]
+This equality of readings holds with no restriction on
+$\dd$. If there are three consecutive absent positions,
+then in fact
+\[
+                      F_n(x^*;\dd)=F_n(o;\dd).
+\]
+To see this, track the two computations from inside
+outwards. Their core projections are identical at every
+step, and both auxiliary projections remain actual.
+The three absent positions apply $a_\beta$ successively
+with no intervening factor. After the third step the full
+points coincide by \eqref{coord}, since $a_\beta^3$ is
+constant on actual inputs. The remaining steps agree.
+
+Given $\Lambda,k$ choose $m\ge3(k+1)$ large enough for the
+first $m$ formulas to include $\Lambda$. At most $k$ retained
+positions in this prefix leave a run of three absent
+positions. Hence the two readings from $x,o$ agree on
+$\Lambda$ for each $n\ge m$. To obtain the fixed right side
+of \eqref{silent}, put $\dd^0$ equal to $\dd$ through $m$
+and absent afterwards. At each $j\ge m$ the point
+$a_{\theta_{j+1}}(o)$ omits $B_j$. The agreement just
+proved, applied at $j$ with $\dd^0|_j$, gives by induction
+\[
+           F_n(o;\dd^0)\cap\Lambda
+                         =F_m(o;\dd|_m)\cap\Lambda .
+\]
+Now $F_m(o;\dd|_m)\le F_n(x;\dd)\le F_n(x;\dd^0)$.
+The last term agrees with $F_n(o;\dd^0)$ on $\Lambda$,
+which proves \eqref{silent} by persistence.
+
+In the space of infinite tuples with the product topology
+consider the open set
+\[
+       \mathcal U=\{\dd:\exists j\ge0\quad
+                                   F_j(o;\dd|_j)\models Q_1\}.
+\]
+The padded $\cc_n$ converge to the tuple with $\iota_I(w_1)$
+everywhere, multiplied by $v$ at position one. At every
+nonempty finite prefix of this tuple the auxiliary computation
+copies the initial false readings of $Z,R$ at $o_W$. Also
+$U,g$ fail, and $Q_1$ already fails at $o$. The limit is
+outside $\mathcal U$. Deleting position $n$ of each padded
+$\cc_n$ for $n\ge1$ gives tuples in $\mathcal U$ with the
+same limit. Thus the limit is a boundary point with every
+position retained.
+
+
+\section{A single solution for every external tuple}
+
+We prove slightly more at $n\ge1$. Give each test one
+additional optional external entry $d$ with the identity
+substitution. Thus the output now reads $F_n(x*d;\dd)$,
+and $d$ may be advanced or deleted just like the entries
+of $\dd$. This is the kind of extra entry used in the
+assembly argument of \cite[Section 4]{nested}. Taking $d=\one$
+recovers the original tests.
+
+We record a sufficient condition that also applies to other
+pairs. A block is an increasing labelling of a simplex
+satisfying the conditions at minimal omissions, with no
+prescribed full label. Write $G$ for a regular guard and
+$\rho(x)$ for the restriction $x[G]$ read on a specified
+subalphabet. It sends the absent point to the absent point.
+
+\begin{lemma}\label{block}
+Fix a stage and some tests, possibly including the additional
+entry above. Suppose $a\in X$ has $\rho(a)=\one$ and
+$b\in X$ is an ordinary point forcing $G$, given as the
+root theory of a simplex on $l$ vertices. For each test
+allow all advances of its external entries. Suppose that for
+$u\le u'$ above $a*b$, whenever $\rho(u)=\rho(u')$ and
+the consequent fails on input $u'$ with these advanced
+entries, truth of the antecedent there implies its truth
+on input $u$ with the same entries. Then there is a block
+on $l+1$ vertices with full label $a*b$.
+\end{lemma}
+\begin{proof}
+Add one vertex labelled $a$ to the simplex for $b$. Label
+a team by the product of $a$ if present and the theory of
+its ordinary part if present. Each missing part contributes
+$\one$. At an essential minimal omission take an advance
+$u'$ of the team label $u$ as in \eqref{condition}.
+By \eqref{back} this advance is the product of advances
+of the two parts, allowing absence. The ordinary part
+lifts its advance to a subteam, with deletion corresponding
+to the empty subteam. Indeed the canonical theory map of
+a finite simplex lifts extensions by finite separation,
+as in \cite[Section 4]{nested}.
+
+If the subteam shrinks properly, keep the other part as
+it was. The resulting smaller team has label at most $u'$,
+so it still omits the consequent even with the original
+external entries. This contradicts minimality. The empty
+team is excluded by essentiality for the free coordinate.
+Thus the ordinary part stays unchanged. The other part
+has no $G$-extension even after advancing, so
+$\rho(u)=\rho(u')$. The stated condition gives
+\eqref{condition} on this team.
+\end{proof}
+
+Apply Lemma~\ref{block} with
+\[
+     G=N,\qquad \rho=w,\qquad
+     a=\iota_C(o_Y),\qquad b=\iota_I(w_*),
+\]
+where $w_*$ is the ordinary root of Lemma~\ref{ordinary}.
+The embedding simply adds constant letter values to its
+valuation. For any $u\le u'$ with $w(u)=w(u')$ the
+auxiliary readings agree, since even after an additional
+fixed factor $d$ the starting readings are both
+$w(u)*w(d)$. The value of $g$ depends only on position
+one. This handles $P_0$. If $Q_1$ fails on the advanced
+input, $U$ fails there. Thus any truth of $P_1$ must come
+from one of the auxiliary disjuncts in \eqref{read}, so
+it persists on undoing the advance. The lemma gives a
+four-vertex block.
+
+Its full label $a*b$ agrees with $o$ on every consequent
+section, including the additional factor $d$. Indeed the
+two initial core projections coincide. On the auxiliary
+side, both $w_* * w(d)$ and $o_W*w(d)$ omit all four
+formulas by deletion of $w(d)$. Lemma~\ref{transition}
+applies at every step. Duplicate one vertex, labelling
+proper teams by projection to this block and the whole
+team by $o$. On proper teams projection lifts subteams,
+so the conditions still hold. Every omission at the whole
+team already occurs on a proper team projecting onto
+the whole block. This gives the five-vertex solution.
+
+At stage zero three vertices suffice for the original
+two tests. Let $w_e$ be the edge point in
+Lemma~\ref{ordinary}. Label the whole triangle by $o$,
+each edge by $\iota_C(o_Y)*\iota_I(w_e)*v$ and each
+singleton by $\iota_C(o_Y)*\iota_I(w_e)$. The labels
+increase on shrinking teams. The minimal omissions of
+$Q_0$ are the singletons and force $g$. Those of $Q_1$
+are the edges and force $[I]Z$. This completes the proof
+of Theorem~\ref{main}.
+
+\section{The additional restriction on an obstruction}
+
+The previous argument yields a necessary condition in
+which the obstruction to assembly is used explicitly.
+Here the pairs and the history need not come from
+Theorem~\ref{main}. Use the original definition of a stage
+with any finite list of tests, without requiring the
+external tuples to be designated ones.
+
+\begin{proposition}\label{negative}
+If a stage has no solution, there is a test essential at
+$o$ with $K$ false at $o$ and section $B$ of its consequent
+such that all the following hold.
+\begin{enumerate}
+\item $B\in\ML\setminus H$. No block for the tests with
+an extra arbitrary identity entry has a full label omitting $B$.
+\item Whenever $a*b\nf B$ with $a,b,G,\rho$ as in
+Lemma~\ref{block}, there are a test, advanced external
+entries including the additional entry, and points
+$u\le u'$ above $a*b$ with $\rho(u)=\rho(u')$ at which
+the antecedent changes from false to true while the
+consequent remains false.
+\item The stage after adjoining any substitution $\theta$
+and its arbitrary external entry is still unsolvable if
+$\theta B\notin H$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The assembly proof of \cite[Section 4]{nested} works
+with arbitrary full labels of identity blocks. For clarity,
+suppose every outstanding test has such a block or has a
+solvable next stage for some $\theta$ preserving its
+omission at the substituted free root. In the latter case
+apply $a_\theta$ to all labels of that solution. This gives
+an identity block since advances lift by \eqref{back} and
+the tests were required for every extra entry.
+
+Take the product labelling on the disjoint union of the
+chosen blocks, multiplying the nonempty parts of each team.
+At a minimal essential omission lift a proposed advance of
+the label to advances in the separate parts. No part can
+be deleted by minimality or essentiality. For each part
+use the product of the other original labels as its extra
+entry. The omission is minimal in that part, and deletion
+of this extra entry when present restores the consequent
+since it shrinks the team. Deleting the part itself also
+restores the consequent, by minimality or essentiality.
+All earlier external deletions work by the original
+essentiality. Thus \eqref{condition} in each block undoes
+the advances one at a time, using the product of the
+remaining current labels as the advanced extra entry.
+The antecedent stays true and the consequent stays false.
+Duplicating a vertex and setting the new full label to $o$
+now solves the stage, since every outstanding test is
+already omitted on its own block. This is a contradiction.
+
+Choose a test for which both alternatives fail. Ordinary
+points supply identity blocks by the lifting argument
+in Lemma~\ref{block} applied directly to their simplices.
+Hence its section $B$ holds on every ordinary point, and
+it fails at $o$. The second assertion is the contrapositive
+of Lemma~\ref{block}, using persistence of the consequent
+and the first assertion.
+\end{proof}
+
+In the construction of Theorem~\ref{main} the ordinary
+part alone accounts for any necessary change of the
+antecedent at a positive stage. A system witnessing strict
+inclusion by persistent failure of assembly must evade
+that argument. Proposition~\ref{negative} does not rule
+out such a system. In particular its second assertion
+does not guarantee the existence of a decomposition
+with a prescribed guard and an ordinary second part.
+
+\section{Two systems from the same separator}
+
+Take $A\in\ML\setminus H$. As an example use the single
+formula $L=\tau(A)$ of \cite[Theorem 1]{interval}, renaming
+letters to the core alphabet. In that construction
+$L$ holds at $p=x*T$ and fails at $p^2$, where $T$ is
+the Medvedev point. This ensures $L\in\ML\setminus H$.
+The two pairs constructed here from $L$ have the
+solutions of Theorem~\ref{main}. On the other hand the
+finite system
+\[
+              (D,D\to F)
+            \qquad (D\to F\text{ an implication subformula of }L)
+\]
+has no solution at stage zero. Indeed read letters on
+a proposed simplex by membership in its labels. True
+implications persist and respect modus ponens. At any
+team omitting an implication, a minimal subteam still
+omitting it forces its antecedent by the test. Its
+consequent is absent, since that consequent entails
+the implication. Induction now reproduces every
+subformula value, contradicting $L\in\ML$ at the full
+team labelled $o$.
+
+Thus even for a fixed separator that distinguishes a
+point from its square, one must specify which witness
+requirements are being imposed. The history in this
+note preserves the section properties while omitting
+the subformula requirements of the second system.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{woj} P. Wojtylak, \emph{On a problem of H.~Friedman
+and its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{blocks} \emph{Finite simplices for nested substitution
+witnesses in the Medvedev uniqueness problem},
+\texttt{ml-nested-blocks.tex}.
+\bibitem{nested} \emph{Nested products and a necessary condition
+for nonuniqueness of Medvedev logic},
+\texttt{ml-nested-contexts.tex}.
+\bibitem{interval} \emph{Two intervals with a common upper
+endpoint in the Medvedev uniqueness problem},
+\texttt{ml-square-interval.tex}.
+\end{thebibliography}
+\end{document}

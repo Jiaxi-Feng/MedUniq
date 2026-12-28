@@ -1,0 +1,389 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\Max}{\operatorname{Max}}
+\title{Localization of maximal failures in the Medvedev interval}
+\author{Research note}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a multiplicative Medvedev theorem the maximal failures in
+the free model of a structurally complete intermediate logic with
+the disjunction property correspond homeomorphically to maximal
+idempotents omitting that theorem below the Medvedev filter.
+Each of the latter points has exactly one maximal failure in its
+cone. In particular one obtains a family of closed intervals of
+prime theories, indexed by an antichain. The idempotents below the
+Medvedev filter form an Esakia space and a complete lattice.
+Joint restriction to disjoint regular guards is a bounded
+surjection on these spaces. We also compare this
+construction with maximizing over all prime theories in the
+Medvedev interval.
+\end{abstract}
+
+\section{The product}
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. Write $X$ for the prime-filter model of
+the free $H$-algebra on countably many letters, ordered by inclusion
+and equipped with the compact topology of membership and omission.
+We identify points with theories. The least point is $o=H$.
+By Wojtylak's bound $H\subseteq\ML$, where $\ML$ is validity on
+all simplices of nonempty subsets of finite nonempty sets in
+reverse inclusion order. Its disjunction property makes
+$T=\ML$ a point of $X$. Put $J=[o,T]$.
+
+We recall the product $a*b$ of points from the companion review
+\cite[section on finite meet-semilattices]{review}. Form the
+product of their cones, allowing advances of either coordinate
+and deletion of either coordinate, but retaining at least one.
+At a pair a letter holds if it holds at both coordinates, and
+on pure points its original value is used. The theory of the
+pair of roots is $a*b$. This is a point of $X$: the valuation
+pulls back to a substitution via complementary fresh tags, taking
+the conjunction of the two implications from the tags. The
+least restrictions under the two tags give the required bounded
+map by the combination lemma of \cite{cube}. A pure coordinate
+condition is vacuous if its tag is absent. As in \cite{review},
+the operation is commutative, associative, increasing in each
+argument and satisfies $a*b\le a,b$. It is continuous: the
+truth of each formula on the product is determined by the
+types of its factors through the implication depth of the
+formula in its finite alphabet. This follows by induction by
+matching preceding-depth successor types independently.
+
+Call a formula $D$ multiplicative if on all such products of
+pointed Kripke models $D$ holds at the pair precisely when it
+holds at both roots. We use only the following two facts.
+First, if $D$ is multiplicative so is $A\to D$ for every $A$.
+Indeed any mixed successor witnessing failure has a coordinate
+omitting $D$, and this coordinate still forces $A$.
+Second, for each $L\in\ML$ there is a multiplicative $D\in\ML$
+entailing $L$. Take the conjunction of representatives of all
+Medvedev theorems in its alphabet through its implication depth.
+There are finitely many formula classes at a fixed depth in a
+finite alphabet. At a point satisfying the conjunction the
+recorded truths include all those of some pointed simplex.
+Otherwise the disjunction of the finitely many omitted classes
+would be a Medvedev theorem omitted there. Inclusion of types
+is preserved by taking products: each preceding-depth successor
+type accessible from the larger type is accessible from the
+smaller one, by the implication testing its absence. Inductively
+one may thus match successor types by retaining the same coordinates
+and matching them independently. Since products of simplices
+are simplices, the conjunction is multiplicative. These facts
+also show that $T*T=T$, since each such $D$ holds at $T*T$.
+
+For $a\in X$ write $a^\omega=\bigcap_{n\ge1}a^n$. The powers
+decrease, hence converge to this point. Continuity gives
+$a^\omega*a^\omega=a^\omega$. The idempotents in $J$ form a
+closed meet-semilattice under $*$. In particular $o$ and $T$
+are idempotents. Define
+\[
+                       j(a)=T*a^\omega.
+\]
+This is the greatest idempotent in $J$ below $a$. Indeed it is
+itself one, and for any other such $e$, we have
+$e=e^n\le a^n$, hence $e=e*e\le T*a^\omega$.
+The map $j$ is continuous. For each depth in a fixed finite
+alphabet, the powers stabilize uniformly since they decrease
+in the finite order of types and multiplication respects types.
+
+\section{Maximal failures}
+For a formula $B$ put $Z_B=\Max\{u\in X:B\notin u\}$ and
+$E_B=\Max\{x\in J:x*x=x,\ B\notin x\}$.
+Every failure lies below a member of $Z_B$ by taking unions
+of chains. The set $Z_B$ is closed: its elements omit $B$
+and contain $A$ or $A\to B$ for every formula $A$.
+For a point $a$ put $M(a)=\Max(\up a)$.
+
+\begin{theorem}\label{main}
+For every multiplicative $B\in\ML$ the map $j$ restricts
+to a homeomorphism $Z_B\to E_B$. For $u\in Z_B$ one has
+\[
+               \{v\ge j(u): B\notin v\}=[j(u),u].
+\]
+More generally, for any $a\in X$, any multiplicative $D\in\ML$
+and any $v\ge j(a)$ omitting $D$, there is $w\ge a,v$
+omitting $D$.
+\end{theorem}
+
+\begin{proof}
+For every multiplicative $D\in\ML$,
+\[
+                 D\in j(a)\quad\Longleftrightarrow\quad D\in a
+\]
+by taking powers and passing to the limit. This applies also
+with $A\to D$ in place of $D$, for arbitrary $A$. If $v\ge j(a)$
+omits $D$, for each finite meet $A$ of members of $v$ we have
+$A\to D\notin j(a)$, hence $A\to D\notin a$.
+There is thus a point above $a$ forcing $A$ and omitting $D$.
+Compactness gives one $w\ge a,v$ omitting $D$. Taking
+$a=u\in Z_B$ and $D=B$ forces $w=u$, proving the interval
+identity.
+
+In particular any idempotent in $J$ above $j(u)$ omitting $B$
+lies below $u$, so equals $j(u)$ by its greatest property.
+Conversely an $x\in E_B$ lies below some $u\in Z_B$ and then
+$x\le j(u)$. Maximality gives equality. Injectivity follows
+from the interval identity, and the continuous bijection is
+a homeomorphism by compactness.
+\end{proof}
+
+In fact $j$ can be read off from multiplicative Medvedev
+theorems alone.
+\begin{corollary}
+For $a,b\in X$ one has $j(a)\le j(b)$ if and only if every
+multiplicative $D\in\ML$ belonging to $a$ belongs to $b$.
+\end{corollary}
+\begin{proof}
+The forward direction follows from the proof above. For the
+converse suppose $A\in j(a)\setminus j(b)$. Use the finite
+alphabet and depth of $A$ and write $e$ for the type of $j(a)$.
+In the finite ordered semigroup of types let $s^\omega$ denote
+the eventual power of $s$. The condition $s^\omega\ge e$ is
+an upset, hence is defined by a formula $D$ of the same depth:
+take the disjunction of the conjunctions specifying the principal
+upsets. It is multiplicative since $e$ is idempotent and
+$(st)^\omega=s^\omega t^\omega\le s^\omega,t^\omega$.
+It holds at $j(a)$ and hence at $T$, so $D\in\ML$. It fails at
+$j(b)$ since the type there does not include $A$. The preceding
+equivalence for $D$ gives $D\in a\setminus b$.
+\end{proof}
+
+
+\section{Lifting in the idempotent subspace}
+Write $E(P)$ for the idempotents of $J(P)$ with alphabet $P$,
+and $j_P:X(P)\to E(P)$ for the projection just defined.
+The following properties contrast with possible failures of
+the corresponding assertions for the entire interval in
+\cite{guard}.
+
+\begin{theorem}\label{lift}
+The ordered space $E(P)$ is an Esakia space and a complete lattice.
+Let $P,Q$ be disjoint countable alphabets, with $P$ infinite. For any
+nonempty finite or countably infinite family of pairwise
+inconsistent nonzero regular guards $g_i$ on $Q$, the map
+\[
+        E(P\cup Q)\longrightarrow E(P)^I,\qquad
+        x\longmapsto\bigl(x[g_i]|_P\bigr)_{i\in I}
+\]
+is a continuous bounded surjection, where $x[g]$ is the least
+extension forcing $g$. In particular ordinary restriction has
+the back condition, taking the single guard $\top$.
+\end{theorem}
+\begin{proof}
+Given a clopen set $W\subseteq E(P)$,
+\[
+         \dn_{E(P)} W
+              =E(P)\cap\dn_{X(P)} j_P^{-1}(W)
+\]
+by monotonicity and the retraction property. The right side
+is clopen. Indeed each clopen in $X(P)$ is a finite union of
+differences $[A]\setminus[B]$, whose downsets are the complements
+of $[A\to B]$. The Priestley separation property passes to the
+subspace. Thus $E(P)$ is Esakia. For any family of points, the
+finite meets, with the empty meet taken as $T$, have a cluster
+point along the directed set of finite subsets. Closedness of
+the order shows it is the greatest lower bound. Arbitrary joins
+are therefore the meets of all upper bounds.
+
+Fix $g=g_i$. Write $\rho_g(a)=a[g]|_P$ on the clopen domain
+of points compatible with $g$. Here $a[g]$ is the prime filter
+generated by $a$ and $g$, using the Kreisel--Putnam axiom.
+The map is continuous and increasing on this domain by
+$A\in\rho_g(a)$ if and only if $g\to A\in a$.
+It is defined on all of $J(P\cup Q)$, where it takes values
+in $J(P)$, and $\rho_g(T)=T|_P$ by specialization of the
+letters of $Q$. The analogous equality holds for $o$.
+
+If $a,b$ are both compatible with $g$, then
+\[
+                   \rho_g(a*b)=\rho_g(a)*\rho_g(b).
+\]
+Indeed a regular guard holds at a pair precisely when it holds
+at both coordinates, by the Boolean descriptions at the terminal
+extensions. Among the successors in the product forcing $g$
+the least is the pair $(a[g],b[g])$. Its theory therefore tests
+all implications from $g$ at the original product root.
+Restriction to $P$ commutes with products since the product
+valuations of those letters and their accessible points are
+unchanged. Consequently $\rho_g$ takes idempotents in $J$ to
+idempotents and, on the entire domain, satisfies
+\[
+            \rho_g(j_{P\cup Q}(a))=j_P(\rho_g(a)).
+\]
+This follows by passing to powers and using the value at $T$.
+
+Now take $x\in E(P\cup Q)$ and $y_i\in E(P)$ with
+$y_i\ge\rho_{g_i}(x)$. For each $i$ choose
+$u_i\ge x[g_i]$ with $u_i|_P=y_i$. This uses the ordinary back
+condition on the entire free spaces. Indeed the filter generated
+by $x[g_i]$ and $y_i$ misses the ideal generated by $P$-formulas
+outside $y_i$, since otherwise some implication over $P$ in
+$x[g_i]$ would fail in $y_i$. Prime-filter separation gives $u_i$.
+Their maximal extension sets are pairwise disjoint.
+For every finite subfamily the combination lemma of \cite{cube}
+gives a point $a\ge x$ whose least $g_i$-extensions are exactly
+these $u_i$. Each imposed condition $a[g_i]=u_i$ is closed on
+its clopen domain. Compactness thus supplies $a$ satisfying every
+condition at once. Then $j_{P\cup Q}(a)\ge x$ has exactly the
+requested coordinates by the commuting identity. This proves
+the back condition. At $x=o$ it gives surjectivity.
+\end{proof}
+
+
+\begin{corollary}\label{normal}
+Every nonempty clopen upset in $E(P)$ is a finite union of
+principal clopen upsets. The principal clopen upsets are exactly
+the sets $[D]\cap E(P)$ for multiplicative $D\in\ML$.
+Writing $[D]_E=[D]\cap E(P)$, the Heyting implication of
+two nonempty such unions is given by
+\[
+ \left(\bigcup_i [M_i]_E\right)\Rightarrow
+ \left(\bigcup_j [N_j]_E\right)
+       =\bigcap_i\bigcup_j [M_i\to N_j]_E ,
+\]
+where every $M_i,N_j$ is a multiplicative Medvedev theorem.
+\end{corollary}
+\begin{proof}
+By the characterization of the order using multiplicative
+theorems, these clopens separate every point inside a clopen
+upset from every point outside it. Compactness, first of the
+complement and then of the upset, gives a finite union of
+finite intersections of the separating clopens. Conjunction
+preserves multiplicativity, and the full space is represented
+by $\top$. Each $[D]_E$ is closed under nonempty finite meets,
+so the compactness argument of Theorem~\ref{lift} gives its
+least point. Conversely if a finite union of these upsets has
+a least point, any constituent containing that point is the
+entire union.
+
+For the displayed equality, membership on the right gives
+membership on the left by persistence. Conversely suppose for
+some $i$ that $x$ omits $M_i\to N_j$ for every $j$. Choose
+$u_j\ge x$ in $X(P)$ containing $M_i$ and omitting $N_j$.
+Then $j_P(u_j)\ge x$ retains these two conditions by
+Theorem~\ref{main}. The meet in $E(P)$ of these finitely many
+points still contains $M_i$ and omits every $N_j$. This
+witnesses failure of the implication at $x$.
+\end{proof}
+
+
+\section{Atoms and coatoms}
+\begin{theorem}
+The lattice $E(P)$ on a countably infinite alphabet has no atoms.
+Its coatoms correspond bijectively under $j_P$ to maximal points
+of $X(P)\setminus\up T$. For any such maximal point $u$, the
+strict successors of $u$ have no least member. There are formulas
+$A,C$ each omitted by some strict successor such that $A\lor C$
+holds at every strict successor. For every choice of strict
+successors $v,w$ omitting $A,C$, respectively, one has
+\[
+                         M(u)=M(v)\cup M(w).
+\]
+\end{theorem}
+\begin{proof}
+For $e>o$ choose a multiplicative Medvedev theorem $D$ in
+$e\setminus o$ by the order characterization. Take a fresh
+letter $q$ and $g=\neg\neg q$. Both $g\to D$ and $\neg g\to D$
+are outside $H$ by specialization, so their disjunction is
+outside $H$. The switching lemma of \cite{cube} gives $x\in J$
+containing $g\to D$ and omitting $\neg g\to D$. Both conditions
+pass to $j_P(x)$ since both formulas are multiplicative Medvedev
+theorems. The least member of $[g\to D]_E$ thus lies strictly
+between $o$ and $e$: it omits $D$ as $j_P(x)$ does.
+
+If $u$ is maximal outside $\up T$, choose any $v>j_P(u)$
+in $E(P)$. If $v\ne T$ it omits a multiplicative Medvedev
+theorem $D$. By Theorem~\ref{main} some $w\ge u,v$ omits $D$.
+Then $w=u$ by maximality, contradicting the greatest property
+of $j_P(u)$. Conversely for a coatom $e$ choose $B$ multiplicative
+in $T\setminus e$. By Theorem~\ref{main}, $e=j_P(u)$ for a
+unique maximal $B$-failure $u$ above $e$. For $w>u$ we have
+$B\in j_P(w)$ and $j_P(w)\ge e$, hence $j_P(w)=T$. This proves
+maximality outside $\up T$. For injectivity, if $j_P(u')=e$
+and $u'$ is maximal outside $\up T$, it also omits $B$ and
+thus equals $u$.
+
+Suppose now that the strict successors of $u$ have a least
+member $v$. Let $L\in\ML$ fail at $u$. Since $v\ge T$, some
+finite valued simplex has exactly the subformula truths of $L$
+at $v$ at its root. Otherwise the implication from the
+conjunction of all true subformulas to the disjunction of the
+false ones would be a Medvedev theorem missing from $v$.
+Duplicate one vertex, pull the valuation back by projection
+on proper teams, and give the whole team the atomic truths of
+$u$. This is persistent since $u\le v$. All proper teams see
+the old valuation via the bounded projection, and one proper
+team projects onto the entire original simplex. Thus the
+implications holding at every proper team are exactly those
+holding at $v$. Induction, including the local test at the
+whole team, reproduces all subformula values at $u$, a
+contradiction. The strict cone is nonempty since maximal filters
+validate $\ML$.
+
+The intersection of the strict successors is therefore not
+prime, as it contains $T$ and would otherwise be a least
+strict successor. This gives $A,C$ as stated. Any common lower
+bound of $v,w$ above $u$ omits both $A$ and $C$, so equals $u$.
+The combination lemma of \cite{cube} now gives the equality of
+maximal extensions.
+\end{proof}
+The coatom correspondence does not guarantee the existence
+of a coatom. A chain of theories omitting some Medvedev theorem
+at every stage might have no single fixed omission.
+
+\section{Comparison with unrestricted maximality}
+For a formula $B\in\ML$ let $x$ be maximal among \emph{all}
+members of $J$ omitting $B$, when such points exist.
+If $u\ge x$ omits $B$ and $v\ge x$ omits any Medvedev theorem,
+then $M(u)\cap M(v)\ne\varnothing$. Indeed combine $u$ and $T$
+above $x$ by the combination lemma of \cite{cube}. Its resulting
+point is below $u,T$ and above $x$, so equals $x$ by maximality.
+Any successor of that point incompatible with $u$ extends $T$.
+
+Moreover all $B$-failures above $x$ have a common maximal
+extension. Minimize $y$ above $x$ and below $T$ containing $B$,
+using intersections of chains. Then $y$ covers $x$ and
+$M(y)=M(x)$ consists of all Boolean assignments. By the
+one-point conclusion of the order factorization theorem in
+\cite[section on where a change of truth can occur]{review},
+there is an assignment $s$ belonging to every nonempty clopen
+set where the least restrictions of $x$ and $y$ differ.
+If $u\ge x$ omits $B$, each clopen neighbourhood of $M(u)$
+is such a set: its regular guard $g$ satisfies
+$g\to B\in y\setminus x$. Hence $s\in M(u)$ by closedness.
+
+These conclusions distinguish the chosen formula from other
+Medvedev theorems. If a theorem $O(p,\neg\neg q)$ of $\ML$
+fails at $x$ after replacing $p$ by $L\in\ML$, then above $x$
+there must be failures of $L$ on both pure sides of $q$, by
+the common-colour theorem of \cite{common}. No single terminal
+can be common to those failures. Thus the common terminal for
+one chosen formula cannot directly give a common terminal for
+all inner formulas. The preceding results do not establish
+$H=\ML$.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{common} \emph{A common terminal colour and finite
+simplex realization}, companion note, \texttt{ml-common-colour.tex}.
+\bibitem{cube} \emph{Boolean cubes over a fixed set of maximal
+filters in the Medvedev uniqueness problem}, companion note,
+\texttt{ml-fibre-cubes.tex}.
+\bibitem{guard} \emph{Lifting a single extension in the interval
+between a candidate logic and Medvedev logic}, companion note,
+\texttt{ml-guard-back.tex}.
+\bibitem{review} \emph{Finite frames and free algebras in
+Friedman's Problem 41}, companion review,
+\texttt{friedman41-followup-review.tex}.
+\end{thebibliography}
+\end{document}

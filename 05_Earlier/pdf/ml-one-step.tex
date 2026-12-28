@@ -1,0 +1,677 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\D}{\Delta}
+\newcommand{\ww}{\operatorname{wd}}
+\title{One additional assignment at a time\\
+in the Medvedev uniqueness problem}
+\author{Research note}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. Suppose $H\ne\ML$. For each $m\ge3$ we
+give a two-letter implication in $\ML\setminus H$ with a fixed
+unary consequent. On a prescribed set of Boolean assignments a
+substitution proving the premise and missing the conclusion
+exists precisely when there are at least $m$ assignments and
+two of them share a true bit. For failure of the implication
+alone the shared bit suffices. We determine the least widths
+of the two substitution formulas, allowing fresh letters. The
+arguments use products with a single terminal point. We explain
+why the resulting sequence does not yet decide uniqueness.
+\end{abstract}
+
+\section{Two kinds of failure}
+A simplex on $V$ has the nonempty subsets of the finite nonempty
+set $V$ as worlds, ordered by reverse inclusion. Valuations
+persist on nonempty subteams. Write $\ML$ for the logic of all
+simplices. We use $\mathsf{KP}\subseteq H\subseteq\ML$
+\cite{woj}. The question is whether the second inclusion can
+be strict. All statements below about a separation are conditional.
+
+Take $n$ input letters. For $\varnothing\ne S\subseteq\{0,1\}^n$
+let $g_S$ be the double negation of a Boolean description of $S$.
+Call distinct assignments adjacent if some input letter is true
+in both. A substitution uses these $n$ letters as its only inputs.
+For a pair $A(u,v),B(u,v)$ write
+\[
+ \begin{split}
+ S\in {\cal W}(A,B)
+ &\iff \exists\sigma\quad
+       g_S\to\sigma A\in H,\quad g_S\to\sigma B\notin H,\\
+ S\in {\cal L}(A,B)
+ &\iff \exists\sigma\quad g_S\to\sigma(A\to B)\notin H.
+ \end{split}
+\]
+We call the former a witness and the latter a local failure.
+The first asks that the premise be proved on the whole guard.
+The second allows it to hold only at an extension witnessing
+the failure. On the whole Boolean cube the guard is a theorem.
+
+The companion review \cite{review} gives a shift by three
+assignments for a construction with a regular marker and two
+pure failures. Its earlier section on a single unary conclusion
+uses one extra simplex vertex. Here we use that unary construction
+at the last step only. To make a step repeatable we use the
+ordinary truth of the marker on its positive side, as well as
+its Boolean value at the terminals.
+
+\section{The two operations}
+
+Put $\D(u,v)=\neg\neg u\land(v\to u)$. Assume
+\begin{equation}\label{ass}
+                   H\vdash A\to(\D(u,v)\land(u\to B)).
+\end{equation}
+In the new letters $p,q$ put
+\[
+ C=\neg\neg q,\qquad I=\neg q,\qquad e=C\lor I,\qquad
+ W=C\lor(C\to p),\qquad \rho(q)=C\lor(C\to q).
+\]
+For a formula $T(u,v)$ let $T^+$ replace bottom by $e$ and
+$(u,v)$ by $(e\lor(C\to q),e\lor p)$. For $T^\circ$ use
+$(e\lor(C\to p),e\lor p)$ instead. Both translations preserve
+the binary connectives. They hold off the mixed order of points
+omitting $e$, and read $T$ on that induced order. This follows
+by induction, since all nonmixed successors satisfy the translated
+consequent of each implication. Define
+\begin{align*}
+ A^+_{\rm out}&=\neg\neg p\land(q\to p)\land A^+
+                                   \land(B^+\to W),&
+ B^+_{\rm out}&=W,\\
+ A^\circ_{\rm out}&=\neg\neg p\land A^\circ
+                                   \land(B^\circ\to\rho(q)),&
+ B^\circ_{\rm out}&=\rho(q).
+\end{align*}
+We call the two output pairs the ordinary and unary operations.
+The ordinary output satisfies \eqref{ass} with $p,q$ as $u,v$,
+since $p$ implies $W$. It can therefore be iterated.
+
+\begin{theorem}\label{step}
+For either operation, with output $(A',B')$,
+\[
+ S\in{\cal W}(A',B')
+ \quad\Longleftrightarrow\quad
+ \exists\,\varnothing\ne D\subsetneq S\quad D\in{\cal W}(A,B).
+\]
+The same equivalence holds on replacing the final implication
+in either output premise by a biconditional.
+\end{theorem}
+
+\subsection*{Canonical facts used in the proof}
+Let $X$ be the prime-filter model of the free $H$-algebra on a
+countable alphabet, with canonical valuation. Its least point is
+the theorem filter by the disjunction property. Its maximal points
+are Boolean assignments. By $\mathsf{KP}$ a consistent regular
+condition has a least restriction above any point where it is
+possible. Indeed adjoining the condition generates a prime filter.
+Write $x_S$ for the least point forcing $g_S$. At $x_S$ a formula
+$F$ holds precisely when $g_S\to F\in H$. The maximal extensions
+project onto exactly $S$ in the input alphabet. Restricting further
+to $D\subseteq S$ nonempty gives $x_D$.
+
+We use the product with deletion of coordinates $Y\star Z$.
+One may retain a single coordinate or both and advance retained
+coordinates independently. The least restrictions of a point
+to complementary regular guards give a bounded surjection onto
+the product of the two pure cones when both are available.
+The back condition is the two-guard pasting lemma. See
+\cite[Section 2]{eight} for a proof from structural completeness.
+One factor can be collapsed to a singleton. A pure coordinate
+test required whenever that coordinate is present pulls back by
+implication from its guard. In a product of a canonical cone with
+a fixed terminal point, give each input its old values on the pure
+parts and the conjunction on mixed pairs. This valuation also
+validates the theorems of $H$ on that product. Use fresh tags
+for the two coordinates, forget the tag, and restrict to a
+preimage of the prescribed roots. The two conditional coordinate
+tests conjoined give the indicated value at every tuple.
+This argument concerns formula valuations.
+
+For a Boolean assignment $i$ and a formula $F$ let $\lambda_i F$
+read its value at $(z,i)$ as a formula at $z$. Denote the constant
+truth value at $i$ by $[F]_i$. One can use
+\[
+ \begin{split}
+ \lambda_i a&=a\land[a]_i,\qquad \lambda_i\bot=\bot,\\
+ \lambda_i(F\to G)&=(F\to G)\land[F\to G]_i
+                            \land(\lambda_i F\to\lambda_i G)
+ \end{split}
+\]
+and commute with meets and joins. The three conjuncts test the
+two pure parts and the mixed part. No new inputs occur.
+The same calculation works when $z$ lies in a simplex. Iterating
+the operation appends the indicated vertices, with each letter
+true on a team precisely when it is true at all its vertices if
+the initial coordinate is itself a vertex.
+
+\begin{proof}[Proof of Theorem~\ref{step}]
+Suppose the output pair has a witness on $S$, with substituted
+values $P,Q$ of $p,q$. Put $D=\{s\in S:s(Q)=1\}$. Omission
+of $W$ or $\rho(Q)$ implies that both colours occur. At $x_D$
+we have respectively $P$ false or $Q$ false, by the least
+restriction property. For any $i\in S\setminus D$ form
+$(\up x_D)\star\{i\}$ as above. All terminals satisfy $g_S$,
+so the substituted premise holds throughout. The mixed order
+is exactly the copy $(z,i)$ of $\up x_D$, and the conclusion
+fails at its root. Consequently $A$ holds and $B$ fails at
+$x_D$ with inputs
+\begin{equation}\label{down}
+ (Q,\lambda_i P)\quad\text{in the ordinary case},\qquad
+ (P,\lambda_i P)\quad\text{in the unary case}.
+\end{equation}
+This proves the forward implication, including the claim for
+every choice of $i$.
+
+Conversely take a witness $u=U,v=V$ on $D$ and set
+$r=B(U,V)$. On $Y=\up x_D$ we have $V\le U\le r$, $U$ dense,
+and $r$ false at the root. Use $Y\star\{*\}$ with the table
+\[
+\begin{array}{c|cc|cc}
+ &\multicolumn{2}{c|}{\text{ordinary}}&
+                   \multicolumn{2}{c}{\text{unary}}\\
+ &p&q&p&q\\ \hline
+ y&r(y)&U(y)&U(y)&r(y)\\
+ *&1&0&1&0\\
+ (y,*)&V(y)&0&V(y)&0
+\end{array}
+\]
+Persistence follows from the two inequalities. Both $U,r$ are
+dense on $Y$, so $C$ picks out the pure first side and $I$ the
+second. The mixed readings are $U,V$, and the conclusion reads
+$r$ there. Off the mixed part both the translated $B$ and the
+conclusion hold. Thus even the biconditional is satisfied and
+the root omits the conclusion.
+
+For explicit formulas put $h=g_D$ and
+\[
+        T_h(Z,V)=(h\to Z)\land\bigl(h\lor(h\to V)\bigr).
+\]
+On $\up x_S$ the pullbacks in the two cases are
+\[
+ (P,Q)=\bigl(T_h(r,V),h\land U\bigr),\qquad
+ (P,Q)=\bigl(T_h(U,V),h\land r\bigr).
+\]
+Project the $D$-part by least restriction and collapse the
+$S\setminus D$ part to $*$. The formulas give exactly the table
+because $V$ entails $Z$ on the first part. The root maps to
+$(x_D,*)$. This proves the reverse implication.
+\end{proof}
+
+\section{The exact spectrum}
+
+The starting point from \cite[section on a single unary
+conclusion]{review} under $H\ne\ML$ is
+\[
+             A_d=\D(u,v),\qquad
+             B_d=\D(u,v)\to L(u,v)\in\ML\setminus H.
+\]
+Here $d$ counts the steps still to be placed outside the chosen
+base, which can be the same for all $d$. This pair meets
+\eqref{ass}. Indeed $B_d(\top,v)$ is a unary Medvedev theorem,
+and $H$ agrees on all unary formulas by Scott's law and the
+five-type calculation \cite{woj,review}. For $d\ge1$ form
+$(A_{j-1},B_{j-1})$ from $(A_j,B_j)$ for $j=d,d-1,\ldots,1$.
+Use the ordinary operation at each step, optionally using the
+unary operation at $j=1$. Rename the output letters after each
+step. In particular $B_0$ is always $W$ or $\rho(q)$.
+
+\begin{lemma}\label{edge}
+If $S$ has no adjacent pair, no instance of a Medvedev theorem
+in the $n$ input letters fails under $g_S$ in $H$.
+\end{lemma}
+\begin{proof}
+This is the independent-set lemma of \cite{assignment}.
+Here is a verification. Project $\up x_S$ onto the product with
+deletion of its least singleton-assignment cones. Pasting gives
+a bounded surjection. At a tuple with at least two coordinates
+each input is false, since no bit is true on both assignments.
+Thus this projection preserves the inputs with the mixed-false rule.
+
+On a single factor all maximal extensions have the same assignment
+on the inputs, hence agree on every formula in them. Filter by
+a finite subformula-closed list, ordered by inclusion of recorded
+truths. There is a greatest class. A recorded true implication
+persists to every larger record, and a false one retains a witness.
+Each such finite rooted order is a bounded image of a simplex.
+For a nonsingleton order use a vertex for each nonextremal point
+and two spares. Map the full team to the root, a team omitting
+a nonempty chain of internal points and nothing else to the
+greatest omitted point, and all other teams to the greatest point.
+Append a larger point to the chain or omit a spare to lift a move.
+For a singleton use a single vertex.
+
+Choose the lists to record the types of the required implication
+depth. On a finite alphabet there are finitely many types at each
+depth, determined at depth zero by atomic bits and thereafter by
+the bits and the set of accessible types at the preceding depth.
+Absence of such a type is tested by implication from its true
+representatives to the disjunction of its false representatives.
+Thus finite lists suffice. Independent advances and deletions
+show inductively that equal factor types give equal product types
+at the same depth. The product of the realizing simplices is the
+simplex on their disjoint union. This transfers any alleged failure.
+\end{proof}
+
+\begin{theorem}\label{threshold}
+For either final conclusion and either choice of implication
+or equivalence at each step,
+\[
+ \begin{aligned}
+  &A_0\to B_0\in\ML\setminus H,\\
+  &S\in{\cal W}(A_0,B_0)
+       &&\Longleftrightarrow\quad |S|\ge d+2
+                         \text{ and $S$ has an adjacent pair},\\
+  &S\in{\cal L}(A_0,B_0)
+       &&\Longleftrightarrow\quad S\text{ has an adjacent pair}.
+ \end{aligned}
+\]
+Consequently the minimum number of unrestricted input letters
+is $\lceil\log_2(d+2)\rceil$ for a witness and two for local failure.
+\end{theorem}
+\begin{proof}
+At the base a witness requires an adjacent pair by
+Lemma~\ref{edge}. Given such a pair $D$, take a common true
+input $s$, and another input $t$ distinguishing its two members.
+Use $u=s$, $v=s\land t$. The guard gives $\D$.
+If the guarded $B_d$ were provable, specialize all other inputs
+to Boolean functions of $t$ matching the two assignments.
+Under $\neg\neg s$ the resulting guard holds, as can be checked
+at every terminal. Thus $H$ would prove
+$\neg\neg s\to B_d(s,s\land t)$. Under $\D(s,t)$ the second
+argument agrees with $t$, contradicting $B_d\notin H$.
+The same assignment pair works inside any $S$ by the successive
+enlargements of Theorem~\ref{step} for the stated $d\ge1$.
+Conversely each step removes at least one assignment and leaves
+a witness at the next level.
+
+For validity in $\ML$, suppose an output implication fails at
+a team forcing its premise and missing its conclusion. Keep the
+whole $C$-part and one $I$-vertex. The conclusion still fails,
+since $C$ fails and the pure $C$-part continues to witness the
+other failure. The induced mixed order on this smaller team
+is the simplex on the $C$-part. Its root forces the translated
+premise and omits the translated conclusion of the input pair.
+This contradicts validity of the input implication. Induct from
+the base. The constructed witness gives nonmembership in $H$.
+
+Finally both outer premises imply $\neg\neg p$. For local failure
+on a set with an adjacent pair use $p=s,q=t$ directly. If the
+guarded implication were in $H$, restrict to the pair and
+specialize the other inputs as before. This would prove
+$\neg\neg s\to (A_0(s,t)\to B_0(s,t))$ and hence the unguarded
+implication itself. The converse uses Lemma~\ref{edge}.
+The least cardinalities of the full cubes now give the counts.
+\end{proof}
+
+For example with $d=1$ the guard consisting of $11,10,00$
+works, whereas the equally large guard $10,01,00$ does not.
+The output implication has a local failure already on $11,10$.
+The same pair suffices locally for all $d$.
+
+\section{The substitution formulas on a single simplex}
+
+For a formula $F$ define its width by
+\[
+ \begin{gathered}
+ \ww(a)=\ww(\bot)=\ww(\top)=1,\qquad
+ \ww(F\to G)=\ww(G),\\
+ \ww(F\land G)=\max\{\ww(F),\ww(G)\},\qquad
+ \ww(F\lor G)=\ww(F)+\ww(G).
+ \end{gathered}
+\]
+Abbreviations are expanded. Counting bottom as one is important.
+On a simplex with the valuation specified below, every failure contains a nonempty failing subteam
+of size at most the width. For a disjunction take the union of
+two witnessing teams, and for an implication first pass to a
+witness forcing the antecedent. A conjunction uses a single
+failed conjunct. For an atomic input the assertion here requires
+that it be true on a team exactly when it holds at all its
+vertices. We use only this valuation in the width argument.
+
+\begin{theorem}\label{width}
+Use the one-way premises in the construction with $d\ge1$.
+Among all witnesses, allowing arbitrarily many input letters,
+the simultaneous minimum widths of the images $P_0,Q_0$ of
+$p,q$ are
+\[
+\begin{array}{c|cc}
+ B_0 &\ww(P_0)&\ww(Q_0)\\ \hline
+ W &1+\lceil d/2\rceil &1+\lfloor d/2\rfloor\\
+ \rho(q)&1+\lceil d/2\rceil&1 .
+\end{array}
+\]
+The lower bounds hold also with biconditionals, on every
+permitted guard, and for formulas equivalent in $H$ to the
+substitution images.
+\end{theorem}
+
+\begin{proof}[Lower bounds]
+Start with a witness on $S_0=S$. Use Theorem~\ref{step}
+successively, setting
+\[
+ S_j=\{s\in S_{j-1}:s(Q_{j-1})=1\},\qquad
+ i_j\in S_{j-1}\setminus S_j,\qquad Q_j=\lambda_{i_j}P_{j-1}.
+\]
+For $P_j$ use $Q_{j-1}$ except when $j=1$ and the outer operation
+is unary, in which case use $P_0$. Each pair $P_j,Q_j$ is a
+witness on $S_j$. At the last stage choose $i_{d+1}\in S_d$
+where $Q_d$ is false. Such a point exists. Otherwise
+$\neg\neg Q_d$ holds throughout $\up x_{S_d}$. The readings
+$P_d,Q_d$ are then both dense. Every finite list of observations
+of two dense letters in a canonical cone has a simplex realization. Indeed every point sees a point forcing both, and all such points agree
+on the whole two-letter language. The filtration therefore has
+a greatest class, and the proof of Lemma~\ref{edge} applies.
+This contradicts failure of $B_d\in\ML$.
+
+Use the simplex on $i_1,\ldots,i_{d+1}$ with the vertexwise
+conjunction valuation for every input. Define
+\[
+             T_j=\{i_j,i_{j-2},i_{j-4},\ldots\}\cup\{i_{j+1}\}
+                 \qquad (1\le j\le d)
+\]
+where the descending list stops at index 1 or 2.
+For odd $j$ this is an inclusion-minimal failure of $P_0$.
+For even $j$ it is an inclusion-minimal failure of $Q_0$ for
+the ordinary outer operation and of $P_0$ for the unary
+outer operation.
+
+Indeed $Q_j$ is false at $i_{j+1}$, and
+$Q_j=\lambda_{i_j}P_{j-1}$. For $j\ge3$ we have
+$P_{j-1}=Q_{j-2}$. Unwinding gives exactly the asserted
+failure. For minimality first delete $i_{j+1}$ or $i_j$.
+What remains after unwinding the earlier indices tests
+$P_{j-1}$ at just one vertex of $S_{j-1}$. This is true by
+the density premise at that step.
+
+Now delete $i_\ell$ in the descending list with $\ell<j$.
+Unwind just the lower indices. It suffices to prove
+$P_{\ell-1}$ on the remaining team of higher indices, all
+of which lie in $S_{\ell+1}$. On $\up x_{S_{\ell+1}}$
+the conclusion $B_\ell$ at $P_\ell,Q_\ell$ holds since
+$\neg\neg Q_\ell$ holds, and $B_\ell=W$ here.
+The mixed copy paired with $i_\ell$ therefore forces the
+translated $B_\ell$. The outer premise implies its conclusion
+there. If step $\ell$ is ordinary this gives $P_{\ell-1}$
+throughout $\up x_{S_{\ell+1}}$, by the pure first restriction.
+In the exceptional unary step $\ell=1$ the conclusion gives
+$Q_0$ instead. We address this separately below.
+In the ordinary case the guarded theorem so obtained holds on
+the simplex in question because $H\subseteq\ML$.
+
+For the unary outer operation with $\ell=1$ we have odd
+$j\ge3$. The remaining team $R=T_j\setminus\{i_1\}$ lies
+in $S_2$. On $\up x_{S_2}$, step 2 gives
+\[
+                    B_2(P_2,Q_2)\to P_1
+\]
+by pairing with $i_2$, so this implication holds on $R$.
+Here $B_2=W$. The $\neg\neg Q_2$ part of $R$ is precisely
+$R\setminus\{i_3\}$. For $j=3$ this is the singleton $i_4$,
+where $P_2$ holds by density. For $j\ge5$ this part lies in
+$S_4$, where the preceding ordinary argument with $\ell=3$
+gives $P_2$. Thus $W(P_2,Q_2)$ holds on $R$, proving $P_1=P_0$
+there. This completes the deletion check in all cases.
+
+Since $|T_j|=1+\lceil j/2\rceil$, the largest odd and even
+indices give the stated bounds, using width at least one
+when there is no even index. Equivalent formulas in $H$
+have the same truth sets on this simplex.
+\end{proof}
+
+\begin{proof}[Attaining the bounds]
+At the base take $P_d=\neg\neg s\to s$ and $Q_d=P_d\land t$,
+both of width one. They witness the base pair at the free root.
+Indeed the first is dense and agrees with $s$ under $\neg\neg s$.
+The proof of Theorem~\ref{threshold} therefore preserves the
+failure of $B_d$.
+
+At each step take a fresh marker with regular guard $h$ and
+a fresh letter $a$. If $b=B_j(P_j,Q_j)$ put
+\[
+                r=(b\to a)\to a .
+\]
+This formula has width one and $b\to r$ is intuitionistically
+valid. Apply the table of Theorem~\ref{step} with $D$ the
+$h$-side, $U=P_j,V=Q_j$, and this new $r$. The one-way
+implication in the premise holds. The failure of $r$ on the
+positive guard follows by specializing $a$ to $b$ and the
+marker to true. We thus have an unguarded witness at each
+stage. For an ordinary step the two widths are at most
+$1+\ww(Q_j)$ and $\ww(P_j)$. In the unary case at the last
+step they are at most $\max\{\ww(P_1),1+\ww(Q_1)\}$ and $1$.
+The recurrences give the table. They use fresh letters freely.
+\end{proof}
+
+
+\section{The letters shared by the two images}
+
+The unary conclusion has a further consequence. Allowing arbitrarily
+many letters private to the two substitution images cannot reduce
+the necessary number of common letters. The next argument uses
+both parity classes of the sets $T_j$.
+
+\begin{lemma}\label{marker}
+Use the unary outer operation and $d\ge3$. For every witness on
+$S$, the Boolean value of $Q_0$ on $S$ is determined by the input
+letters occurring in $P_0$.
+\end{lemma}
+\begin{proof}
+Suppose $a,b\in S$ agree on all these letters, with $Q_0$ false
+at $a$ and true at $b$. Take $i_1=a$. Then
+$Q_1(b)=(\lambda_aP_0)(b)$ is true. Indeed the edge on $a,b$
+is constant on the inputs of $P_0$, and $P_0$ is true at its
+vertices. Thus $b\in S_2$. Choose any $i_2\in S_1\setminus S_2$.
+Since $P_1=P_0$, we have $Q_2(b)=(\lambda_{i_2}P_0)(b)$ false:
+the edge on $b,i_2$ agrees on those inputs with the edge on
+$a,i_2$, which omits $P_0$ by the choice of $i_2$. Thus we can
+choose $i_3=b$. The width proof shows that $\{a,b,i_4\}$ is a
+minimal failure of $P_0$, with the last point chosen as in that
+proof when $d=3$. Identifying $a$ and $b$ gives a bounded
+surjection onto the face $\{a,i_4\}$ preserving all the inputs
+of $P_0$, since those inputs use the conjunction valuation.
+This contradicts minimality.
+\end{proof}
+
+\begin{theorem}\label{common}
+For the unary version, among unguarded witnesses the least
+possible number of input letters occurring in both images is
+\[
+                       \lceil\log_2(d+2)\rceil .
+\]
+If $d\ge3$ and the outer step has a biconditional, then $Q_0$
+is equivalent in $H$ to a formula in the common letters alone.
+\end{theorem}
+\begin{proof}
+Specialize every letter occurring only in $P_0$ to false. This
+preserves the proved premise and leaves the entire conclusion
+unchanged. Write $J$ for the original set of common letters.
+After specialization $P_0$ uses only letters in $J$. Decode once.
+Both $P_1=P_0$ and $Q_1=\lambda_{i_1}P_0$ use only $J$.
+The inner witness works on the projection of $S_1$ to $J$.
+Indeed a guarded failure persists on enlarging the guard set.
+For guarded truth, choose Boolean functions of the $J$-letters
+selecting one preimage of each projected assignment. Specialize
+the other inputs to these functions. Under the projected guard
+the specialized original guard then holds, proving the claim.
+
+Consequently the projection has at least $d+1$ members and
+contains an adjacent pair. For $d\ge3$, Lemma~\ref{marker}
+excludes the projection of $i_1$ from this set. This gives
+$2^{|J|}\ge d+2$. For $d=1,2$ the adjacent pair alone forces
+at least two input letters, as required. Conversely the full
+cube of the stated rank already gives a witness by
+Theorem~\ref{threshold}.
+
+For the final assertion keep the specialization, which did not
+alter $Q_0$. By Lemma~\ref{marker}, $C=\neg\neg Q_0$ is equivalent
+to a regular test $h$ in $J$ alone. Fix $i_1$ of the opposite
+colour. At every $z$ forcing $h$, pair $z$ with $i_1$.
+The outer biconditional on that pair identifies $Q_0$ at $z$
+with $B_1(P_0,\lambda_{i_1}P_0)$ at $z$. Since $Q_0$ entails
+$h$, this gives
+\[
+          Q_0\ \leftrightarrow\
+              h\land B_1(P_0,\lambda_{i_1}P_0)
+                       \quad\text{in }H.
+\]
+The right side uses only $J$. No assertion of uniform definability
+of $Q_0$ in the single formula $P_0$ is needed here.
+\end{proof}
+
+
+\section{Two possible choices of the marker}
+
+Assume $d\ge3$, take the unary outer operation, and suppose
+$|S|=d+2$. Work on the simplex with one vertex per assignment
+of $S$ and the conjunction valuation on the input letters.
+For an image $P_0$ put an edge between distinct vertices if
+their two-element team omits $P_0$. This is a different graph
+from the adjacency graph defined in Section 1.
+
+\begin{theorem}\label{path}
+For a witness on $S$, the only edges are
+$\{i_1,i_2\}$ and $\{i_2,i_3\}$ in the notation of the width
+proof. In particular the unique negative vertex of $Q_0$ must
+be an endpoint of this path. With the outer biconditional, a
+fixed $P_0$ therefore admits at most two $Q_0$ up to equivalence
+under $g_S$ in $H$. If $S$ contains an adjacent pair, this bound
+is attained, even if all the steps use biconditionals.
+\end{theorem}
+\begin{proof}
+At each step precisely one assignment is discarded, since the
+final support needs two. Thus $S_{j-1}\setminus S_j=\{i_j\}$.
+At the first step $\lambda_{i_1}P_0=Q_1$ gives exactly the
+first edge among those incident with $i_1$. At the second step
+$\lambda_{i_2}P_1=Q_2$ and $P_1=P_0$ give exactly the second
+edge among the remaining edges incident with $i_2$. On $S_2$
+the width proof gives $B_2(P_2,Q_2)\to P_1$. Here $B_2=W$
+and $P_2$ is dense. Every two-vertex team satisfies this $W$:
+either the colours agree or the positive part is a singleton
+forcing $P_2$. Thus there are no other edges. For each possible
+endpoint the outer equation determines $Q_0$ on the positive
+guard by $B_1(P_0,\lambda_{i_1}P_0)$, and $Q_0$ implies that
+guard. This proves the upper bound.
+
+For attainment retain an adjacent pair at the base, choose
+an order for all other labels, and apply the exact table of
+Theorem~\ref{step} at every level. Exchange the first and third
+discarded labels, leaving the middle label and all deeper
+choices fixed. We claim the two resulting images of $p$ agree
+under $g_S$ in $H$. It suffices to check this on the product
+of the common inner cone $\up x_{S_3}$ and the three singleton
+factors $1,2,3$, standing for $i_1,i_2,i_3$. Indeed the three
+successive pullbacks use this same projection in either order.
+Successive least restrictions intersect their guards, and the
+presence of each singleton depends just on its own terminal label.
+
+Write $y$ for the inner coordinate when present. Every tuple
+retaining 2 and at least one of 1 and 3 omits $P_0$ by the two
+edges and persistence. With neither 1 nor 3 retained the
+tables are unchanged. In more detail, with just $y$ they give
+truth by $W$ at level 2, with just 2 they give truth, and with
+$2,y$ they read $Q_2(y)=P_3(y)$. With 2 absent, the singleton
+labels 1 and 3 separately give truth. With exactly one of them
+and $y$ retained the answer in both cases is $P_2(y)$.
+For label 1 this is $Q_1(y)$ by the outer table. For label 3
+it is the value of $W$ at level 2 on $(3,y)$ by the ordinary
+table. Finally when both 1 and 3 are present and 2 is absent,
+the answer is $P_2$ at the tuple retaining 3 and the available
+inner coordinate. This gives truth without $y$ and $Q_3(y)$
+with $y$, independently of which endpoint is called 3.
+This proves symmetry on the entire product. The negative
+terminal label of $Q_0$ has changed, so the two images of $q$
+are inequivalent. Substitution of the common image of $p$ in
+both witnesses is justified by the guarded equivalence.
+\end{proof}
+
+Thus recovering the marker from the input letters occurring
+in $P_0$ is compatible with ambiguity when only $P_0$ itself
+is prescribed. The ambiguity is already present in the exact
+tables and persists on the whole guard.
+
+\section{The cost of requiring width one}
+
+\begin{proposition}\label{cost}
+In the unary version, if $\ww(Q_0)=1$ then a witness uses at least
+$1+\lceil\log_2(d+1)\rceil$ inputs.
+\end{proposition}
+\begin{proof}
+Keep the notation of the width proof. On $S_1$ the formula
+$Q_0$ fails at the least point. Choose a maximal failure $z$
+above that point, by unions of chains. Write $D$ for its nonempty
+support in the input alphabet. Then $D\subseteq S_1$ and $Q_0$
+fails also at $x_D$. Pair with $i_1$ as in Theorem~\ref{step}.
+This gives a witness for the inner pair on $D$. Hence
+$|D|\ge d+1$ by the threshold calculation, including the base
+case for $d=1$.
+
+A width-one formula has no disjunction on a path obtained by
+following conjunctions and implication consequents. Starting
+from $Q_0$ at $z$, follow a false conjunct or the consequent
+of a false implication. At each stage the current formula is
+true at every strict successor. In the implication case its
+antecedent must hold at $z$ itself, so this property passes to
+the consequent. Since $Q_0$ is true at the terminals over $z$,
+there is a strict successor and the process cannot end in
+bottom. It ends at a letter true at every such terminal. Hence
+$D$ lies in a single positive coordinate half of the cube,
+giving $d+1\le 2^{n-1}$.
+\end{proof}
+
+The base separator can even be chosen with width two. Apply
+one ordinary operation to a preliminary base, obtaining an
+implication $K=A'\to W$ in $\ML\setminus H$ with $A'$ implying
+$\D$. Use $B_d=\D\to K$ with $A_d=\D$ in a new sequence.
+It has width two and is equivalent to $K$. This observation
+allows the width calculation to start with a fixed small
+conclusion even when the original separator has large width.
+
+\section{The remaining issue}
+The quantity tending to infinity in Theorem~\ref{threshold}
+is the minimum for a sequence of different rules. At stage
+$d$ we peel off one assignment and obtain a witness for the
+previous rule. The argument never returns a witness for the
+same rule on a strictly smaller set. Indeed an implication
+with a maximal depth parameter fixed in this construction
+has the explicit finite witnesses of Theorem~\ref{step}.
+Structural completeness permits the input alphabet to vary
+with the rule.
+
+For comparison, even with $H=\ML$ the counting mechanism works
+if the base is changed to $\D$ and
+$u\lor\neg v\lor\neg\neg v$. The base conclusion requires two
+assignments, and the substitution $u=s\lor\neg s,\ v=s$
+on two opposite assignments refutes it with the premise true.
+More generally any two assignments distinguished by $s$ work.
+Thus the repeated unit increase alone carries no contradiction.
+The new restriction specific to the hypothesized separation is
+the need for an adjacent pair in the final support after all
+the deletions. Whether such a separation exists remains open
+in this argument.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman and
+its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{review}\emph{Finite frames and free algebras in
+Friedman's Problem 41}, companion review,
+\texttt{friedman41-followup-review.tex}.
+\bibitem{eight}\emph{Eight vertices for a two-colour fragment
+of the Medvedev uniqueness problem}, \texttt{ml-eight-vertices.tex}.
+\bibitem{assignment}\emph{Two edges and two disjoint edges in
+the Medvedev uniqueness problem}, \texttt{ml-assignment.tex}.
+\end{thebibliography}
+\end{document}
+

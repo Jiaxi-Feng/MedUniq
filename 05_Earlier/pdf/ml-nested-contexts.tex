@@ -1,0 +1,920 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hmargin=1.04in,vmargin=.98in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\sig}{\sigma}
+\newcommand{\nr}{\neg_R}
+\newcommand{\one}{\boldsymbol{1}}
+\newcommand{\cc}{\mathbf c}
+\newcommand{\dd}{\mathbf d}
+\newcommand{\zz}{\mathbf z}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Th}{\operatorname{Th}}
+\newcommand{\sat}{\mathrel{\Vdash}}
+\title{Nested products and a necessary condition\\for nonuniqueness of Medvedev logic}
+\author{Research note}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose a structurally complete intermediate logic with the
+disjunction property is strictly contained in Medvedev logic.
+We construct an infinite sequence of substitutions and products
+for a single fixed system of witness conditions. At each stage
+a section of one consequent is itself a Medvedev theorem missing
+from the candidate logic. A change of the free coordinate can
+supply the required antecedent while this consequent still fails.
+Deleting any coordinate restores the consequent. Eventually, on
+the entire set of omissions of the section, every preassigned
+finite list of observations is constant whenever only a bounded
+number of external coordinates are used. Their positions and
+their values are arbitrary. The proof uses structural completeness
+at successive stages and a finite choice at each stage. The result
+is conditional. We do not rule out the resulting infinite sequences.
+\end{abstract}
+
+\section{A fixed system of conditions}
+
+Let $H$ be a structurally complete intermediate logic with
+the disjunction property, and $\ML$ validity on the orders
+$M_V$ of nonempty subsets of finite nonempty sets, towards
+smaller subsets. We use $H\subseteq\ML$ and the
+Kreisel--Putnam law in $H$ \cite{woj}. Let $X$ be the space of
+prime theories of the countably generated free $H$-algebra,
+with least point $o=H$. Write $x\models B$ for $B\in x$.
+We study finitely many pairs of formulas $(P_i,Q_i)$ such that
+\begin{equation}\label{witness}
+ x\nf Q_i\quad\Longrightarrow\quad
+ \exists y\ge x\quad y\models P_i,\quad y\nf Q_i .
+\end{equation}
+This holds exactly when $(P_i\to Q_i)\to Q_i\in H$.
+A realization is an increasing map $h:M_V\to X$, with $h(V)=o$,
+such that for each $i$ every inclusion-minimal team $T$ with
+$h(T)\nf Q_i$ has $h(T)\models P_i$. No back condition on
+the whole of $X$ is required.
+
+\begin{lemma}\label{source}
+If $H\ne\ML$, there are pairs satisfying \eqref{witness}
+without a realization. One can take all but one of the $P_i$
+to be finite disjunctions of regular guards.
+\end{lemma}
+\begin{proof}
+For the first claim take $A\in\ML\setminus H$.
+For every implication subformula $B\to C$ use the pair
+$(B,B\to C)$. Given a realization, read letters by membership
+in the assigned theories. Induction gives the membership reading
+for every subformula. An implication present in a label persists
+and respects modus ponens. If absent, take a minimal subteam
+still omitting it. There $B$ holds and $C$ fails. Thus $A$
+would fail at the whole simplex.
+
+For the refinement use the translation of
+\cite[Theorem 8]{joint}, in the form of
+\cite[Section 1]{square}. It gives a separator
+\[
+ \left(\Phi\land\bigwedge_i ((p_i\to q_i)\to q_i)\right)\to W ,
+\]
+where $\Phi$ consists of lattice comparisons and $W,p_i,q_i$
+are lattice expressions allowing regular guards. Except for
+one index the $p_i$ are disjunctions of guards. By structural
+completeness take a fixed substitution making all the hypotheses
+theorems and leaving $W$ unproved. Use the substituted pairs.
+
+Here one must ensure the guards have their intended meanings
+on a realizing simplex. For each guard $g$ used in the comparisons
+or expressions, include the two additional pairs
+$(\neg g,g)$ and $(g,\neg g)$, with the same substitution.
+They satisfy \eqref{witness} by regularity, including after
+substitution. A minimal omission of $g$ must force $\neg g$,
+and conversely. At vertices this requires a decision, and
+at every team $g$ holds exactly when it holds on all its
+vertices. At each vertex choose a maximal extension of its
+label and use the resulting Boolean values of the substituted
+marker bits. This realizes all the guards simultaneously.
+The marker bits occur only inside guards. Read ordinary
+letters by membership of their images. The comparisons and
+hypotheses would hold and $W$ would fail, a contradiction.
+\end{proof}
+
+\section{Products with an optional coordinate}
+
+Use a formal isolated greatest point $\one$ in
+$X^1=X\cup\{\one\}$, standing for a missing factor.
+Every test is declared true there, including $\bot$. This
+convention is only for bookkeeping. Write $a_\theta$ for
+the inverse-image map of a substitution $\theta$ on $X$,
+extended by $a_\theta(\one)=\one$.
+Use the continuous increasing associative and commutative
+product $*$ of \cite[Lemma 3]{blocks}, with unit $\one$.
+The facts we need are
+\begin{equation}\label{back}
+ \up(x*y)=\{u*v:u\ge x,\ v\ge y\},\qquad
+ \up a_\theta(x)=\{a_\theta(u):u\ge x\}
+\end{equation}
+in $X^1$. In particular $x*y\le x,y$. The product comes
+from taking the two cones with independent advances and
+deletions, reading letters at pairs by conjunction. Its
+theory lies in $X$ by the product lemma, which uses least
+restrictions to complementary regular guards and the strong
+union law. The image of the product cone is compact.
+A missing extension could be separated from the image by
+a basic neighbourhood $[B]\setminus[C]$, contradicting the
+truth lemma for $B\to C$. This gives the first equality.
+For the second, an extension of $\theta^{-1}x$ lifts by
+prime-filter separation. A failure to lift would put
+$\theta(B\to C)$ in $x$ for a finite conjunction $B$ of
+required truths and a disjunction $C$ of required omissions.
+Continuity of $a_\theta$ is immediate. Both maps send a tuple
+to $\one$ precisely when every input is $\one$.
+
+A history of length $n$ is given by substitutions
+$\theta_1,\ldots,\theta_n$. Define
+\begin{align}
+ F_0(x)&=x,\notag\\
+ F_{n+1}(x;\cc,d)&=F_n(a_{\theta_{n+1}}(x)*d;\cc).
+ \label{history}
+\end{align}
+Here $\cc\in(X^1)^n$. The first argument is the free
+coordinate. Each map is continuous and increasing, and
+lifts extensions by \eqref{back}. Put
+$\supp(\cc)=\{j:c_j\ne\one\}$. Deletion replaces an entry by
+$\one$. Only retained entries can be deleted.
+
+We use two elementary compactness facts. A clopen upset of
+$X$ is given by a formula, by order separation and compactness.
+For a finite product of copies of $X^1$, a clopen test is a
+finite union of clopen rectangles. This follows by taking
+a finite subcover by basic rectangles. Holding some entries
+fixed therefore gives only finitely many distinct tests on
+the remaining entries. We also use that the downset of a
+clopen set is clopen. On $X$ this follows from the truth
+lemma on basic sets $[B]\setminus[C]$ and finite unions.
+It passes to $X^1$ and finite products by rectangles.
+
+\section{A sequence of separating formulas}
+
+\begin{theorem}\label{main}
+Fix pairs as in \eqref{witness} without a realization.
+There is a single infinite history with the following properties.
+At each $n\ge0$ there are $i=i_n$, $\cc=\cc_n\in(X^1)^n$,
+$u=u_n\in X$ and $\zz=\zz_n\ge\cc$ such that:
+\begin{enumerate}
+\item The formula $B_n$ given on $X$ by
+\[
+          x\models B_n\quad\Longleftrightarrow\quad
+                         F_n(x;\cc)\models Q_i
+\]
+belongs to $\ML\setminus H$. Also
+$\theta_{n+1}B_n\notin H$.
+\item At $(o;\cc)$ the output omits $Q_i$. Deleting any
+one retained coordinate, including the free coordinate,
+makes $Q_i$ true.
+\item The tuple $\zz$ retains exactly the same positions as
+$\cc$, and
+\begin{equation}\label{change}
+\begin{split}
+  F_n(o;\zz)&\nf P_i,\qquad F_n(u;\zz)\models P_i,\\
+  F_n(u;\zz)&\nf Q_i .
+\end{split}
+\end{equation}
+The section with $\zz$ in place of $\cc$ also belongs to
+$\ML\setminus H$.
+\item For every finite list $\Lambda$ of formulas and every
+$k\ge0$, at all sufficiently late stages, for \emph{every}
+$x\in X$ omitting $B_n$ and \emph{every}
+$\dd\in(X^1)^n$ with $|\supp(\dd)|\le k$,
+\begin{equation}\label{silent}
+       F_n(x;\dd)\cap\Lambda=F_n(o;\dd)\cap\Lambda .
+\end{equation}
+The entries of $\dd$ can be unrelated to $\cc$ and $\zz$.
+\end{enumerate}
+In particular $|\supp(\cc_n)|\to\infty$. Some one index
+occurs infinitely often. No such index can have a right
+antecedent $P_i$.
+\end{theorem}
+
+A right formula is built from constants by conjunction,
+disjunction, and implication with arbitrary antecedent and
+right consequent. In the refined version of Lemma~\ref{source}
+only the exceptional index can occur at sufficiently late
+stages. Thus the conclusion applies to a \emph{fixed}
+substituted pair, with a varying history. We prove the theorem
+in the next three sections.
+
+\section{When can an advance be undone?}
+
+At stage $n$ consider a finite list of tests $(i,\cc)$.
+All definitions below use $F=F_n$. Say that a tuple $(x;\cc)$
+is essential for $i$ if its output omits $Q_i$ and deleting
+any one retained entry restores $Q_i$. We use the following
+condition on the free coordinate:
+\begin{equation}\label{retract}
+ K_{i,\cc}(x):\quad
+ \begin{gathered}
+ \text{for every }u\ge x,\ \zz\ge\cc,\quad
+ F(u;\zz)\models P_i,\ F(u;\zz)\nf Q_i\\
+ \hfill\Longrightarrow\quad F(x;\zz)\models P_i .
+ \end{gathered}
+\end{equation}
+The quantifiers use $X^1$. This says one can undo the advance
+of the free coordinate in a witness, leaving all external
+advances in place. Failure of $Q_i$ persists on undoing an
+advance. The test $K$ is increasing in $x$ by persistence
+and clopen jointly in the entries by the downset fact above.
+If $x$ is a maximal omission of the section
+$Q_i(F(-;\cc))$ in $X$ and $(x;\cc)$ is essential,
+then $K_{i,\cc}(x)$ holds. Indeed $u=\one$ is excluded by
+deletion and $u\in X$ in the premise must equal $x$.
+
+An assignment for the stage is an increasing map $h:M_V\to X$.
+For each listed test, at each inclusion-minimal team $T$
+omitting its section, require
+\begin{equation}\label{stage}
+ (h(T);\cc)\text{ essential for }i
+             \quad\Longrightarrow\quad K_{i,\cc}(h(T)).
+\end{equation}
+The stage is called solvable if there is such an assignment
+with full label $o$. At stage zero use all original indices
+and empty tuples. At $n=0$ the condition at an omission says
+exactly that $P_i$ holds, by \eqref{witness} and persistence.
+Thus the initial stage is unsolvable.
+
+\paragraph{Passing to the next list.}
+For each old test $(i,\cc)$ add the tests $(i,\cc,d)$ at
+the next stage for all $d\in X^1$, with the new substitution
+in \eqref{history}. It suffices to keep a finite list.
+Indeed the section, essentiality and $K$ are clopen tests of
+$(x,d)$ with $\cc$ fixed. Take one representative of each
+joint section in $x$ and keep $\one$ as well. This finite
+choice gives precisely \eqref{stage} for all $d$.
+It is made anew for the chosen substitution.
+
+An ordinary point is the theory of a team in a valued finite
+simplex. It belongs to $X$ since $H\subseteq\ML$. On any
+such simplex the map to its theories lifts all extensions in
+$X$ by finiteness and the basic neighbourhood argument for
+\eqref{back}. It satisfies \eqref{stage} for every history and
+all external values. Indeed, at an essential minimal failure
+any $u$ as in \eqref{retract} still omits the section by
+monotonicity. Its lift to a subteam cannot be proper, so
+$u=h(T)$. This observation applies to the next list with the
+identity substitution in particular.
+
+\begin{lemma}\label{assembly}
+Suppose the current stage is unsolvable. There is a listed
+test $(i,\cc)$ essential at $o$ with $K_{i,\cc}(o)$ false
+for which both of the following hold.
+\begin{enumerate}
+\item No ordinary $x$ omits $Q_i(F(x;\cc))$.
+\item For every substitution $\theta$ with
+$F(a_\theta(o);\cc)\nf Q_i$, the next stage using $\theta$
+is unsolvable.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Call the tests essential at $o$ with $K$ false outstanding.
+There is at least one, since otherwise a singleton labelled
+$o$ suffices. If the conclusion fails, for each outstanding
+test choose a separate block of one of the following forms.
+Use an ordinary omitting team with the identity substitution
+and its theory map, or a solution of a next stage with the
+indicated substitution. Write $h_j$ for the assignment on
+block $j$ and $a_j$ for its substitution map. In either case
+the full label after applying $a_j$ omits the selected section
+and the block satisfies the next tests for \emph{all} old
+tests and all extra values $d$.
+
+On the disjoint union of the blocks assign to a team the
+product of $a_j(t_j)$ over its nonempty parts, where $t_j$
+is the label by $h_j$ of the part. This is increasing under
+passage to subteams. Take a minimal failure of a listed
+section, essential at its label
+$w=\prod_j^* a_j(t_j)$. To prove $K_{i,\cc}(w)$ take a
+witness with $w'\ge w$ and $\zz\ge\cc$ in \eqref{retract}.
+By \eqref{back} write
+\[
+                    w'=\prod_j^* a_j(v_j),\qquad v_j\ge t_j .
+\]
+No factor was dropped. Otherwise its deletion alone still
+omits the section by monotonicity, contradicting minimality,
+or, in the one-factor case, essentiality.
+
+For the $j$th block put
+\[
+             d_j=\prod_{\ell\ne j}^* a_\ell(t_\ell)
+\]
+with empty product $\one$. This is the extra coordinate
+\emph{outside} the substitution of block $j$ in
+\eqref{history}. The current part is a minimal omission of
+the new section with $(\cc,d_j)$, since shrinking it would
+shrink the original team. Essentiality for old external
+entries is unchanged. Deleting the free coordinate or the
+retained $d_j$ deletes the part or all other parts,
+respectively. This restores the consequent by minimality,
+or by old essentiality when there is only one part.
+Thus the condition $K$ of the block applies.
+
+Undo the advances $v_j$ to $t_j$ one at a time. For each
+application of $K$ use $\zz$ for the old external entries
+and the product of all other current entries after their
+respective substitutions as the advance of $d_j$. This
+product is at least $d_j$. The antecedent stays true by
+\eqref{retract}, and the consequent stays false by monotonicity.
+We obtain $F(w;\zz)\models P_i$, as required.
+
+Finally duplicate one vertex. On proper teams use the assignment
+just constructed after projection, and give the enlarged full
+team label $o$. Projection lifts subteams on every proper team.
+Each outstanding test still has a proper subteam omitting its
+section, by its designated block. All other tests satisfy
+\eqref{stage} at the new root automatically. This contradicts
+unsolvability.
+\end{proof}
+
+\section{Choosing a substitution}
+
+Use Lemma~\ref{assembly} and let $B_n$ be its selected section.
+This is a formula value by clopenness and monotonicity. It is
+missing at $o$ but holds on all ordinary points, proving
+$B_n\in\ML\setminus H$. Failure of $K$ gives \eqref{change}.
+No retained entry can have been deleted, by essentiality at
+$o$ and monotonicity. In particular $u\in X$. The section for
+$\zz$ is above $B_n$ and is still omitted at $o$.
+
+We may decide which additional truth to gain at this step.
+Suppose $L$ is a formula absent at $o$ and true at some
+$x\in X$ omitting $B_n$. Structural completeness gives a
+substitution $\theta_{n+1}$ such that
+\[
+              \theta_{n+1} L\in H,\qquad
+              \theta_{n+1} B_n\notin H .
+\]
+If there is no additional requirement use the identity.
+In every case the next stage remains unsolvable. In particular
+there is no fixed bound on the length of the construction.
+
+\section{Observations using few coordinates}
+
+For a formula $A$ and a budget $k\ge0$, consider at stage $n$
+all tests
+\begin{equation}\label{probe}
+             x\longmapsto [F_n(x;\dd)\models A],
+                      \qquad |\supp(\dd)|\le k .
+\end{equation}
+These are clopen upsets, and at each stage there are only
+finitely many distinct ones. The brackets in \eqref{probe}
+denote truth values. An observation is available for a gain
+if false at $o$ but true at some $x$ omitting the selected
+$B_n$. We show that any schedule can gain tests from a fixed
+$(A,k)$ only finitely often. This holds even with arbitrary
+intervening stages for other purposes.
+
+Start at stage zero with the observation $A$ and remaining
+budget $k$. A current observation $L$ at stage $n$ continues
+at the next stage as $L(a_{\theta_{n+1}}(x))$, using the
+same budget. If the budget is positive it also produces the
+tests
+\begin{equation}\label{derivative}
+            L(a_{\theta_{n+1}}(x)*d),\qquad d\in X,
+\end{equation}
+each with budget one smaller. Here $L$ is understood as a
+truth function on $X$. Keep only finitely many distinct
+children per observation, by the rectangle argument. These
+rules give exactly \eqref{probe}, since the last position
+is missing in the continuation and present in
+\eqref{derivative}. A test true at $o$ has only constantly
+true descendants and can be discarded.
+
+\begin{lemma}\label{budget}
+For any one observation at any stage the number of subsequent
+gains chosen from it and its descendants is finite.
+\end{lemma}
+\begin{proof}
+Induct on its remaining budget. Until a first such gain there
+is nothing to count. At that gain the chosen descendant
+becomes true at the next root after substitution, with the
+newest position absent. It lies below the continuation of
+its ancestor with \emph{all} intervening new positions
+absent. Indeed deletion can only increase the output.
+Consequently that continuation is now constantly true.
+This disposes of the only lineage on which the budget has
+never decreased. There are just finitely many other
+descendants at that finite stage, each of smaller budget.
+Apply induction to those. For budget zero the single
+continuation is all there was.
+\end{proof}
+
+Enumerate all pairs $(A,k)$. At stage $n$ look at the first
+$n+1$ pairs, choosing a gain for the earliest pair allowing
+one, after the test in Lemma~\ref{assembly} is fixed. For
+each fixed pair there are only finitely many selections
+of it or earlier pairs by Lemma~\ref{budget}. Thus eventually
+no gain for it is available. Applied to each member of
+$\Lambda$, this gives \eqref{silent}. In particular
+$u_n\nf B_n$ by \eqref{change}. Use $\Lambda=\{P_i:i\}$
+in \eqref{silent}. If $|\supp(\cc_n)|\le k$ at a sufficiently
+late stage, $\dd=\zz_n$ gives a contradiction. This proves
+the assertion about the number of retained positions.
+
+\paragraph{Right formulas.}
+If $R$ is right, define $b$ by giving constants weight one,
+taking maxima at meets and sums at joins, and ignoring
+antecedents at implications. An omission of $R$ at a tuple
+of \eqref{history} persists on a nonempty subtuple of at most
+$b(R)$ retained entries. For implication lift a witness by
+\eqref{back}, shrink to the entries required for the missing
+consequent, and retain the corresponding entries of the
+original tuple. The advanced subtuple still forces the
+antecedent by persistence. For joins take the union of the
+two sets of entries. The other steps are immediate.
+
+If $P_i$ is right and \eqref{change} holds, any such small
+subtuple witnessing failure at $(o;\zz)$ must include the
+free coordinate. Otherwise it also witnesses failure at
+$(u;\zz)$. On that subtuple the change of the free coordinate
+still makes $P_i$ true. This contradicts \eqref{silent} for
+$k=b(P_i)-1$ at all sufficiently late stages, completing the
+proof of Theorem~\ref{main}.
+
+\section{Two consequences and a limitation}
+
+\begin{corollary}\label{restriction}
+In Theorem~\ref{main}, fix a stage $j$ and consider the tail
+of \eqref{history} from $j+1$ to $n$. Use its output in the
+language at stage $j$, before applying any of the first $j$
+steps. For every fixed finite list and budget, this tail has
+property \eqref{silent} on all $x$ omitting the same $B_n$,
+for all sufficiently large $n$. The history can be chosen
+to have this property for all $j$ simultaneously.
+\end{corollary}
+\begin{proof}
+Add the starting index $j$ to the enumeration, activating a
+triple only when the stage has reached $j$. Start its budget
+argument at $j$ with $F_0$ on the then current alphabet.
+The proof of Lemma~\ref{budget} is unchanged. Each triple
+still has just finitely many predecessors in the enumeration.
+\end{proof}
+
+Equivalently, for each observation $L$ covered by the
+eventual conclusion at a given stage,
+\[
+                    L\in H\qquad\text{or}\qquad
+                           (L\to B_n)\in H .
+\]
+Indeed the second alternative is the absence of an available
+gain for $L$ when $L$ fails at $o$. Thus the conclusion
+concerns the entire omission set of $B_n$, even though
+the witness to \eqref{change} uses just one point.
+
+\begin{corollary}\label{cut}
+If $H\ne\ML$, use the refined system of Lemma~\ref{source}
+with exceptional pair $(P,Q)$. There is an infinite history
+with the following property. Form the sections of $P$
+using arbitrary values in at most $k$ external positions.
+For every fixed $k$, at all sufficiently late stages these
+sections are constant on the omission set of $B_n$. The
+section of $P$ at $\zz_n$ is nonconstant there and its
+corresponding section of $Q$ belongs to $\ML\setminus H$.
+The same constancy holds simultaneously for the sections
+with \emph{all} positions available of each formula in
+any fixed finite list of right formulas.
+\end{corollary}
+\begin{proof}
+The first part follows from Theorem~\ref{main} since all
+other antecedents are right. For the last assertion, a
+change of a right formula between the free root and a
+point omitting $B_n$ would already be visible with at
+most $b(R)-1$ external entries by the small subtuple
+argument. The same bound works for arbitrary external
+values, so \eqref{silent} excludes such a change.
+\end{proof}
+
+\section{Two successive substitutions}
+
+The choice in Theorem~\ref{main} can be refined.
+Use $\le_H$ for entailment in $H$ and $\equiv_H$ for mutual
+entailment. The following formulas are sections at stage $n$:
+\[
+       D_n=\theta_n B_{n-1}\quad(n\ge1),\qquad
+       E_n(x)=[F_n(x;\zz_n)\models P_{i_n}],\qquad
+       C_n(x)=[F_n(x;\zz_n)\models Q_{i_n}].
+\]
+Indeed the first uses the earlier tuple followed by $\one$.
+We write $E_n,C_n$ for any formulas defining the displayed
+truth functions.
+
+\begin{theorem}\label{two}
+The choices of Theorem~\ref{main} and
+Corollary~\ref{restriction} can simultaneously ensure,
+for every $n\ge1$,
+\begin{align}
+ B_n&\le_H C_n<_H(E_n\lor C_n)\le_H D_n ,
+                  \label{chain}\\
+ (D_n\to B_n)&\equiv_H B_n,\qquad
+ (D_n\to C_n)\equiv_H C_n,\label{fixed}\\
+ \theta_{n+1}D_n&\in H,\qquad
+ \theta_{n+1}B_n\notin H .\label{twochoices}
+\end{align}
+All four entries of \eqref{chain} belong to $\ML\setminus H$.
+In particular, with composition in application order from right
+to left,
+\[
+       B_j\notin H,\qquad
+       \theta_{j+1}B_j\notin H,\qquad
+       \theta_{j+2}\theta_{j+1}B_j\in H\quad (j\ge0).
+\]
+At every stage $n\ge1$, $D_n$ is a greatest element modulo
+$H$ among all the nontheorems that are sections of the
+original $P_i,Q_i$ at that stage, with arbitrary external
+entries, including entries outside the finite test list.
+\end{theorem}
+
+\begin{proof}
+Before choosing $\theta_n$ at stage $n-1$, form the finite
+list of distinct sections in the variable $y\in X$ of the form
+\begin{equation}\label{prospective}
+        [F_{n-1}(y*d;\dd)\models A].
+\end{equation}
+Here $d$ and $\dd$ are arbitrary, and $A$ runs over
+the original $P_i,Q_i$. Include all implications between these
+sections. Add also the versions of \eqref{prospective} for the
+observations the priority schedule can consider at stage $n$,
+including observations starting at any $j<n$. These use the
+corresponding tail and the finitely many scheduled formulas
+for stage $n$. For this last instruction postpone the use of
+each new starting index until one step after that index.
+This does not affect the eventual priority argument.
+All lists are finite by the rectangle fact. Their computation
+as sets of truth functions makes no effectiveness assumption.
+
+For any formula $L$ on this list, its stage $n$ reading is
+$\theta_n L$. This also holds for the added implications by
+\eqref{back}. At stage $n-1$ choose a point omitting
+$B_{n-1}$ and satisfying the scheduled gain, if any, and
+the additional requirement specified below. Among these
+points maximize by inclusion the set of true entries on
+the finite list. By structural completeness take $\theta_n$
+making all these truths and the requirements theorems
+while still omitting $\theta_n B_{n-1}$. The next stage
+is unsolvable by Lemma~\ref{assembly}.
+
+Every $x$ omitting $D_n$ agrees with $o$ on the readings of
+this list. Indeed $a_{\theta_n}(x)$ omits $B_{n-1}$ and
+retains all maximized truths and requirements, so it gains
+no further entry. Hence each stage $n$ reading $L'$ of the
+list satisfies
+\begin{equation}\label{greatest}
+                     L'\in H\quad\text{or}\quad L'\le_H D_n .
+\end{equation}
+This proves the greatest-element assertion, since $D_n$
+itself is a section of a consequent.
+
+Apply \eqref{greatest} to $E_n,C_n$ and $E_n\to C_n$.
+The first two fail at $o$ by \eqref{change}, and the third
+fails by the point $u_n$ in the same display. All three
+therefore entail $D_n$. Also $B_n\le_H C_n$ by monotonicity.
+The point $u_n$ proves the strict inequality in \eqref{chain}.
+Since $B_n$ is a Medvedev theorem and $D_n$ is not an
+$H$-theorem, the membership statements follow. Now
+\[
+        (D_n\to B_n)\ \le_H\ (D_n\to C_n)\
+             \le_H\ (E_n\to C_n)\ \le_H\ D_n .
+\]
+Whenever $D\to B\le_H D$, modus ponens gives
+$D\to B\le_H B$. The reverse inequality is intuitionistic.
+This proves both assertions in \eqref{fixed}.
+
+It remains to specify the extra requirement in the choice of
+$\theta_{n+1}$. At stage zero there is none. At stage $n\ge1$
+require $D_n$ true. If there is a scheduled gain, every point
+achieving it already forces $D_n$ by \eqref{greatest}, since
+that observation was included in the prospective list.
+If there is no scheduled gain, take $u_n$, which forces
+$E_n$ and thus $D_n$ while omitting $B_n$. In both cases
+maximization and structural completeness apply as above.
+This proves \eqref{twochoices} and completes the induction.
+\end{proof}
+
+\section{The position of the deleted colour}
+
+We can arrange for the exceptional pair in Lemma~\ref{source}
+to have the more specific form
+\begin{equation}\label{special}
+                  P=g\to p,\qquad Q=p\lor g ,
+\end{equation}
+where $g$ is regular and $p$ is a fixed formula. Indeed use
+the deletion translation in \cite[Section 8]{joint} or
+\cite[Theorem 2]{depth}. In the latter version give each
+reading $[U]=\gamma_U\to p$ a new name $z_U$. Impose the
+comparisons $\gamma_U\land z_U\to p$, $p\to z_U$ and the
+witness condition $(\gamma_U\to z_U)\to z_U$. On a cone
+these imply $z_U=\gamma_U\to p$ by the two comparisons
+and the witness condition. Conversely the intended value
+satisfies them. All other comparisons are lattice comparisons
+with guards. Apply structural completeness to this expanded
+test as in Lemma~\ref{source}. In \eqref{special} we now
+write $p,g$ for the fixed substituted formulas. The only
+non-guard antecedent in the witness list is $P$.
+
+Put $G_0=g$ and $G_j=\theta_j G_{j-1}$. Call an actual free
+entry at stage $n$ inside if it forces $G_n$. Call a retained
+external entry at position $j$ inside if it forces $G_{j-1}$.
+An entry which is not inside is called outside. It may still
+have inside successors. These conventions follow from
+\begin{equation}\label{g}
+ F_n(x;\dd)\models g
+ \quad\Longleftrightarrow\quad
+ x\models G_n\quad\text{and}\quad
+ d_j\models G_{j-1}\quad(1\le j\le n).
+\end{equation}
+Indeed regular tests are determined by maximal extensions.
+The maximal extensions of a product are the union of those
+of its factors by \eqref{back}. Substitution commutes with
+the regular tests.
+
+\begin{theorem}\label{position}
+For the fixed pair \eqref{special} in this system, the history
+of Theorem~\ref{two} has one of the following properties at
+all sufficiently late stages. They apply both to $\cc_n$
+and to $\zz_n$ at the free root.
+\begin{enumerate}
+\item The free entry is outside and has an inside successor.
+Every retained external entry is inside.
+\item There is one fixed integer $b$ such that the free
+entry and every retained entry at a position $j>b$ are
+inside. At least one of positions $1,\ldots,b$ is outside.
+\end{enumerate}
+In either case the number of retained inside external entries
+tends to infinity. At every sufficiently late stage at most
+one retained external entry can have no inside successor. If
+there is such an entry, every other retained entry, including
+the free entry, is inside.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{main} only \eqref{special} is selected at
+late stages. For any external tuple $\dd$ write
+$p_{\dd}(x)$ for the truth of $p$ at $F_n(x;\dd)$.
+If any external entry of $\cc_n$ is outside then
+$B_n=p_{\cc_n}$. The failure of $P$ at $F_n(o;\zz_n)$
+lifts by \eqref{back} to a tuple $(v;\mathbf w)$ above
+$(o;\zz_n)$ forcing $g$ and omitting $p$. The free entry
+cannot be deleted in this lift. Otherwise the same tuple
+would be above $(u_n;\zz_n)$, contradicting its truth of
+$P$. Consequently
+\[
+                  v\models G_n,\qquad
+                  F_n(v;\cc_n)\nf p .
+\]
+When some external entry of $\cc_n$ is outside, $v$ thus
+omits $B_n$. By \eqref{silent} applied to $g$ at budget zero,
+$G_n$ must then hold at $o$.
+
+If no $G_j$ is a theorem, it follows that all retained
+external entries of $\cc_n$ are eventually inside. The same
+is true of $\zz_n$ by persistence. The free root is outside
+and has the inside extension $v$ just found. If $G_b$ is
+a theorem, every later $G_j$ is one by substitution.
+Equation~\eqref{g} and the omission of $Q$ at both tuples
+give the second alternative. The count follows from
+Theorem~\ref{main}.
+
+Finally, at either tuple, an entry having no inside successor
+must be deleted in every lift to $g$. If some other entry
+is outside, deleting just the first entry makes $Q$ true
+by essentiality but leaves $g$ false. Hence $p$ is true
+there and persists in the lifted witness to failure of
+$g\to p$, a contradiction. Essentiality at $\zz_n$ follows
+from that at $\cc_n$ by monotonicity.
+\end{proof}
+
+Here is a further restriction on the actual sections of $p$.
+For $\dd=\cc_n$ or $\zz_n$ the corresponding section of
+$Q$ is either $p_{\dd}$ or $p_{\dd}\lor G_n$. In the second
+case $G_n$ fails at the root, so it is outside $\ML$ by
+right-fragment agreement \cite[Section 2]{blocks}. Disjunction
+in $\ML$ and Theorem~\ref{main} therefore show in both cases
+that $p_{\dd}\in\ML\setminus H$.
+
+For the second alternative, let $\dd'$ be obtained from
+$\zz_n$ by replacing each outside entry by its least inside
+successor, or deleting it if there is none. Only positions
+in the fixed initial segment can be affected. Least inside
+successors exist by Kreisel--Putnam applied to the regular
+guard. Since $G_n$ is a theorem, the least tuple above
+$(x;\zz_n)$ satisfying the right hand side of \eqref{g} is
+$(x;\dd')$. Lifting by \eqref{back} therefore gives
+\[
+              E_n=p_{\dd'},\qquad C_n=p_{\zz_n}.
+\]
+In particular \eqref{chain} now gives two strictly ordered
+sections of the \emph{same} proposition, each in
+$\ML\setminus H$, agreeing on the choice of every external
+entry after position $b$. In the first alternative the
+corresponding identities are
+\[
+         E_n=G_n\to p_{\zz_n},\qquad
+         C_n=p_{\zz_n}\lor G_n .
+\]
+For the first identity lift any failure of $g\to p$ at
+$F_n(x;\zz_n)$. If the free coordinate were deleted, the
+lifted point would also lie above $(u_n;\zz_n)$, contrary
+to \eqref{change}. External advances can be undone by
+monotonicity of failure of $p$, since all the original
+external entries are inside. Conversely a free extension
+forcing $G_n$ and omitting $p_{\zz_n}$ directly witnesses
+the failure by \eqref{g}.
+
+\section{An unlimited tail of external entries}
+
+The restriction to $k$ entries in Theorem~\ref{main} can be
+confined to a fixed initial segment. In particular a context
+responsible for changes at late stages cannot keep moving
+all its essential positions further out.
+
+\begin{theorem}\label{tail}
+For every finite $\Lambda$ and $k\ge0$ there exists $m$ such
+that for every $n\ge m$, every $x$ omitting $B_n$ and every
+$\dd\in(X^1)^n$ with at most $k$ retained positions among
+the \emph{first} $m$, we have
+\[
+          F_n(x;\dd)\cap\Lambda
+              =F_m(o;\dd|_m)\cap\Lambda .
+\]
+Here $\dd|_m$ is the prefix of length $m$. There is no
+restriction on the number, positions or values of the
+entries after $m$.
+\end{theorem}
+\begin{proof}
+Choose $m$ so that \eqref{silent} holds from stage $m$
+onward for this list and budget. Write $\dd^0$ for the
+tuple equal to $\dd$ on the first $m$ positions and
+$\one$ elsewhere. There is a useful identity at the free
+root:
+\[
+               F_n(o;\dd^0)\cap\Lambda
+                =F_m(o;\dd|_m)\cap\Lambda .
+\]
+Indeed at each intervening step $j$ the point
+$a_{\theta_{j+1}}(o)$ omits $B_j$ by Theorem~\ref{main}(1).
+Apply \eqref{silent} at $j$ to that point and the prefix
+$\dd^0|_j$, then use \eqref{history} with the next entry
+absent. This proves the identity by induction. Finally
+\[
+ F_m(o;\dd|_m)\ \le\ F_n(x;\dd)\ \le\ F_n(x;\dd^0).
+\]
+The left inequality follows since the inner part contributes
+an extension of $o$. The right follows by deletion. The right
+endpoint agrees on $\Lambda$ with $F_n(o;\dd^0)$ by
+\eqref{silent}. The identity and persistence prove the claim.
+\end{proof}
+
+\begin{corollary}\label{limit}
+Pad $\cc_n,\zz_n$ by absent entries to give elements of
+$Z=(X^1)^{\mathbb N_{>0}}$. Along a subsequence take the
+same selected index $i$ and a joint limit
+$(\cc_\infty,\zz_\infty)$. Such a subsequence exists.
+Every such limit has the same infinite set of retained
+positions in its two components.
+
+Define an open subset of $Z$ by
+\[
+     U_i=\{\dd:\ \exists m\quad
+                          F_m(o;\dd|_m)\models Q_i\}.
+\]
+Both limit tuples belong to the boundary of $U_i$.
+For the system of Theorem~\ref{position}, all but finitely
+many of their retained entries are inside.
+\end{corollary}
+\begin{proof}
+The spaces are compact metrizable by countability of the
+language. Being the absent entry is clopen. For each $k$ take
+$m$ from Theorem~\ref{tail} with all antecedents in the
+list. Since $u_n$ omits $B_n$, the change in \eqref{change}
+forces more than $k$ retained positions in the first $m$
+of $\zz_n$ for every $n\ge m$. The same holds for $\cc_n$.
+This passes to the limit and proves the first assertion.
+
+For either sequence and each fixed $m$, the prefix of a
+tuple at stage $n\ge m$ still gives an omission of $Q_i$
+when read with free input $o$. This follows by monotonicity
+from the full omission. The prefix condition is clopen and
+therefore persists at the limit. The limit is outside $U_i$.
+For arbitrarily late terms, delete the last retained
+external entry. Its position tends to infinity. These
+modified sequences have the same limits, and each modified
+term belongs to $U_i$ by essentiality. This gives the
+boundary assertion. The location of the outside entries
+follows from Theorem~\ref{position} and clopenness at each
+fixed position.
+\end{proof}
+
+There is a related distinction between the two ends of
+a tuple at infinity. For $\dd=\zz_\infty$ the sequences
+$F_m(o;\dd|_m)$ and $F_m(\one;\dd|_m)$ are increasing and
+decreasing, respectively. After the first retained entry
+both are in $X$. Their limits are ordered and distinct.
+The lower limit omits both $P_i$ and $Q_i$, while the upper
+limit contains both. Indeed each lower prefix omits the two
+formulas by \eqref{change} and passage to the limit. Each
+upper prefix is above the corresponding later witness for
+$P_i$ before taking the limit, and above the result of deleting
+the free coordinate for $Q_i$. These tests are clopen.
+This strict difference alone does not give a contradiction.
+
+\section{A limitation of the size argument}
+Even an intuitionistically valid witness condition admits a
+\emph{single infinite history} displaying the unbounded changes
+and the boundary phenomenon. Take $P=p$, $Q=p\to q$.
+Then $(P\to Q)\to Q$ follows by contraction.
+Use a third letter $b$ and at every step the same substitution
+$\theta$ given by
+\[
+ \eta=\neg b\lor\neg\neg b,\qquad
+       p\longmapsto\eta\lor(\neg b\to p),\qquad
+       q\longmapsto\eta\lor(\neg b\to q),
+\]
+sending all other letters, including $b$, to bottom. At each
+$n\ge1$ take $c_1=\one$ and $c_2,\ldots,c_n$ equal to a
+fixed maximal point forcing $b$. Set $\zz_n=\cc_n$.
+
+At the innermost application $a_\theta(o)$ omits $p$,
+since $o$ omits $\eta$ and has an extension forcing
+$\neg b$ but not $p$. Let $u$ be the theory of an ordinary
+two-vertex team with opposite terminal values of $b$,
+with $p$ true at the $\neg b$ vertex and $q$ false everywhere.
+Then $a_\theta(u)$ forces $p$ but not $q$.
+In every subsequent application to an inner factor and a
+designated external singleton, the inner factor forces
+$\neg b$, and the external singleton forces $b$.
+The least extension satisfying $\neg b$ is the pure inner
+point, and $\eta$ fails on the pair. Thus the output
+letters $p,q$ read exactly the inner $p,q$. It follows
+that the final output omits $p$ with free input $o$,
+and forces $p$ while omitting $q$ with free input $u$.
+In particular $Q$ fails in both cases.
+
+Deleting any retained external entry makes the corresponding
+step pure inside, giving both $p$ and $q$. Deleting the free
+entry makes the innermost retained singleton pure outside,
+with the same effect, or gives the absent point at $n=1$.
+These truths propagate through the remaining outer steps.
+Thus the consequent holds after each deletion.
+
+For \emph{arbitrary} external entries, if one of positions
+$2,\ldots,n$ is absent, the inner input there forces
+$\neg b$ by the next substitution. At the corresponding
+outer step the output is a fixed Boolean theory, since
+$p,q$ hold and all other letters are forced false throughout.
+Consequently for $m=k+2$ the conclusion of
+Theorem~\ref{tail} holds for all formulas and all free
+inputs in $X$. Indeed some position from $2$ through $m$
+is absent whenever the prefix retains at most $k$ entries.
+The infinite tuple retaining all positions after the first
+is outside the open set of Corollary~\ref{limit}, but deleting
+any one of those entries puts it inside.
+
+There are two precise differences from the necessary
+conditions. The designated section $B_n$ fails at the
+ordinary point $u$, so it is not a Medvedev theorem.
+Moreover $\theta B_n$ is already an $H$-theorem. Replacing
+$o$ by $a_\theta(o)$ makes the innermost input force $\neg b$,
+so the first application to it gives both $p$ and $q$.
+
+The argument gives a necessary condition for strict inclusion.
+It does not show that arbitrarily large changes with separating
+sections are impossible. Conversely, changes on their own give
+no logic with the required structural completeness property.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{woj} P. Wojtylak, \emph{On a problem of H.~Friedman
+and its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{blocks} \emph{Finite simplices for nested substitution
+witnesses in the Medvedev uniqueness problem},
+\texttt{ml-nested-blocks.tex}.
+\bibitem{joint} \emph{Two valuations on one simplex and a
+dependency test for the Medvedev uniqueness problem},
+\texttt{ml-joint-transfer.tex}.
+\bibitem{square} \emph{Independent losses on squaring in the
+Medvedev uniqueness problem}, \texttt{ml-independent-squares.tex}.
+\bibitem{depth} \emph{An exact depth threshold for one proposition
+with regular parameters in Medvedev logic},
+\texttt{ml-guard-depth.tex}.
+\end{thebibliography}
+\end{document}

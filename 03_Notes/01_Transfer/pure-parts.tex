@@ -1,0 +1,692 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={Products with prescribed pure parts},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}Prescribed pure parts}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 26 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Req}{\mathcal J}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\Ter}{\operatorname{Ter}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\nil}{\mathord{\partial}}
+\newcommand{\rr}{\mathbin{\upharpoonright}}
+\newcommand{\st}{\mathbin{\ast}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\rightI}{\mathcal R_I}
+\newcommand{\finit}{\mathcal W}
+\newcommand{\extcl}{\mathcal E_I}
+\newcommand{\univI}{T_I}
+\newcommand{\fml}{\mathcal L}
+\newcommand{\al}{\Sigma}
+\newcommand{\mo}{m_i}
+\newcommand{\kw}{k}
+\newcommand{\oi}{\overline i}
+\newcommand{\RI}{\mathcal R_i}
+\newcommand{\vis}{\mathcal V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cw}{\operatorname{cw}}
+\newcommand{\ord}{\mathcal O}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 26 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries Products with prescribed pure parts\par}
+\vspace{5pt}
+{\large\color{slate}A partial result on the uniqueness of Medvedev logic\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+Fix an upward closed set $D$ of labels. A system of strict
+successor requests at the root and arbitrary requests to reach
+specified labels in $D$ can be realized on a product with
+deletion in which each individual factor is a vertex or starts
+in $D$. A single labelling satisfies all these requests.
+In a minimal product for a general system, every remaining
+nontrivial factor must therefore participate in a particular
+four-label configuration. Separately, we give a sufficient
+condition for turning one terminal colour into finitely many
+vertices, using the number of factors whose deletion is essential.
+The results apply without assuming the finite model property.
+
+\section{Statement and conventions}
+
+Let $H$ be a structurally complete intermediate logic with
+the disjunction property. We use finite-premise single-conclusion
+structural completeness, in the form
+\[
+ A\to B\notin H\quad\Longrightarrow\quad
+        (\exists\sigma)\ \sigma A\in H,\quad\sigma B\notin H .
+\]
+A space is a rooted Esakia space, with clopen upset valuations.
+We use $H$-spaces, the spaces validating $H$. A product with
+deletion has finitely many components. A position specifies
+a point in each of a nonempty selection of components.
+An extension can advance any of those points and delete any of
+the components, leaving at least one. Use $\nil$ for an absent
+coordinate, treated as an isolated greatest point. A product of
+one-point spaces, or vertices, is the simplex of nonempty
+subsets of those vertices ordered by reverse inclusion.
+Write $U\odot V$ for a product and $\up x$ for the extensions of $x$.
+In particular, the pure part of a factor means all positions
+in which that factor alone is present.
+
+Fix a finite order $P$ with least label $r$. Labellings are
+increasing maps with clopen fibres, and a rooted labelling
+sends the least point to $r$. Fix an upset $D$ of $P$.
+We allow the following finite lists of requests.
+\begin{itemize}
+\item At any label $a$, a visibility request $B\subseteq D$
+requires every occurrence of $a$ to have an extension with
+label in $B$. The present point may be used.
+\item At $r$, a strict request is a downset $J$ containing $r$.
+Every occurrence of $r$ must have an extension with label
+in $J\setminus\{r\}$.
+\end{itemize}
+Call a product acceptable for $D$ under a labelling if each
+factor of more than one point has its pure root labelled in $D$.
+
+\begin{theorem}\label{select}
+If these lists have a rooted realization on an $H$-space,
+they have one on an acceptable product of $H$-spaces.
+The factors may be chosen to be principal cones of
+finite-alphabet free $H$-spaces or vertices.
+\end{theorem}
+
+For $D=\emp$ the result is the strict root theorem
+of \cite[Theorem 2]{exact}. For general $D$ the visibility
+targets may be singletons. Thus one can retain each prescribed
+individual answer in $D$, even when the source is outside $D$.
+The permitted nontrivial factors are an essential qualification.
+All conclusions here concern the same labelling.
+
+\subsection*{Free spaces and finite diagrams}
+
+We recall the facts of \cite[Sections 2--3]{cover} and
+\cite[Lemma 1]{remove}. The space $X$ of prime theories
+of $H$ in a finite alphabet is compact, with closed inclusion
+order and clopen formula truth sets. It has a least point $o$
+by disjunction. Downclosures of clopen sets are clopen.
+A bounded map carries every principal cone onto the cone of
+its image. A clopen labelling pulls back along a continuous
+bounded map, preserving its requests. Products with deletion
+of $H$-spaces validate $H$. One proof first factors a finite
+valuation through finitely many clopen upset tests in each
+coordinate, by compactness and order separation. The theory maps
+are bounded onto free cones by the implication excluding a
+missing finite pattern. The free-cone product assertion uses
+the least restrictions to complementary regular guards and
+independent lifting of their advances.
+
+A finite system of visibility tests with \emph{any} target
+sets transfers from an $H$-space to a whole $X$ with the same
+least label and using only the old range. Name the principal
+upsets of the range by $p_a$ and put $e_a=\bigvee_{b>a}p_b$.
+Use an implication from the positives to the disjunction of
+the negatives to forbid each pattern of true names other than
+a principal downset. To require visibility of $B$ at $a$, use
+\[
+ \left(p_a\land\bigwedge_{b\in B}(p_b\to e_b)\right)\to e_a .
+\]
+Strict requests also have this form by taking the appropriate
+target sets. The implication from the diagram to $e_r$ fails.
+A substitution from structural completeness makes the diagram
+true everywhere on $X$ and $e_r$ false at $o$. The names give
+the desired labelling there.
+
+There is a continuous increasing associative commutative operation
+$\st$ on $X$, with formal identity $\nil$. Read a letter
+conjunctively on the present coordinates of a product of two
+cones and take the theory at the root. This defines $x\st y$,
+which is below $x$ and $y$. Multiplication on the product of
+the two cones is bounded onto $\up(x\st y)$. Indeed the
+theory map is bounded as above, and at any tuple it is exactly
+the product of its present entries. The construction on three
+factors proves associativity. For continuity, the clopen
+formula values on the product of two full free spaces are
+finite unions of clopen rectangles. An idempotent $e$ absorbs
+every $w\ge e$, by $e\st e\le e\st w\le e$.
+
+\section{A point associated with the permitted factors}
+
+After the whole-space transfer write $h_0:X\to P$ for the labelling.
+Let
+\[
+        K=h_0^{-1}(D)\ \cup\ \Ter(X).
+\]
+Here $\Ter(X)$ is the set of Boolean terminal assignments.
+Let $T_K$ be the limit of the products of all elements of
+finite nonempty multisets from $K$, directed by multiset inclusion.
+The products form a decreasing net. It converges because each
+formula truth bit eventually stabilizes, and $X$ is compact.
+This limit is idempotent by continuity and cofinality of the
+doubled multisets. We have $T_K\le y$ for every $y\in K$.
+Every finite approximation in the net gives an acceptable
+product under $h_0$ composed with multiplication. Indeed the
+cone at each element of $K$ is either a vertex or has its
+root labelled in $D$.
+
+\begin{lemma}\label{split}
+Let $d\le T_K$ be idempotent, with $\up d$ clopen.
+Let $g:\up d\to P$ be increasing with clopen fibres,
+$g(d)=r$ and $g(T_K)>r$. There are an idempotent
+$d<e\le T_K$ with clopen cone, a point $s\ge d$
+outside $\up e$, and a positive integer $n$ such that,
+putting $p=s^n$ and $z=s^{n-1}\st e$, with $s^0=\nil$,
+\[
+ \begin{gathered}
+   g(p\st e)=r,\qquad g(z)>r,\qquad h_0(p)\notin D,\\
+   y\st v\ge z\quad(y>p,\ v\ge e),\qquad
+   u\st z=z\quad(u>s).
+ \end{gathered}
+\]
+Deletions are permitted wherever the displayed position is actual.
+\end{lemma}
+
+\begin{proof}
+This is the splitting argument of \cite[Lemma 3]{cover}
+with the indicated idempotent bound. Choose a minimal idempotent
+$e\in[d,T_K]$ with $g(e)>r$, by compactness and closedness.
+Powers decrease to an idempotent limit $w^\omega$. For $w\ge d$,
+\[
+                   w\ge e\quad\Longleftrightarrow\quad
+                         g(w^\omega\st e)>r .
+\]
+Indeed the idempotent on the right is below $e$ and at least $d$,
+so the strict label forces equality with $e$. The converse uses
+absorption. For a uniform finite power in this test, note that
+the functions $v\mapsto g(w\st v)$ on $\up d$ with absence
+allowed for $v$ form a finite family, by clopen rectangles.
+Equality is preserved on multiplying the indices by a common
+member of $\up d$. Along powers these functions decrease
+and hence stabilize in a uniformly bounded number of steps.
+This proves clopenness.
+
+Choose $s$ maximal in $\up d\setminus\up e$.
+The equivalence just proved gives a least positive $n$ with
+$g(s^n\st e)=r$. Each strict extension of $s$ lies above $e$.
+A strict extension of $p$ uses at most $n-1$ unchanged copies
+of $s$ by bounded multiplication. Every advanced or absent
+copy is absorbed by $e$. This proves the inequalities, including
+the absorption at $z$. Finally $p\le s$ is outside $\up e$,
+whereas every member of $K$ is above $e$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{select}}
+
+We induct on the number $k$ of strict requests. If $r\in D$,
+the whole free space with $h_0$ suffices. Suppose $r\notin D$.
+
+\subsection*{The case $k=0$}
+
+Choose one answer $d_j$ at the free root for each visibility
+request there, and a corresponding point $y_j$ of that label.
+Use the product of the $\up y_j$ and two more vertices, each
+given any terminal of $X$. Use $h_0$ after multiplication.
+Change the value to $r$ on the set where both extra vertices
+and all chosen factors are present and each chosen factor
+still has pure value $d_j$. This is a clopen downset containing
+the least tuple. In its complement the old cones are unchanged.
+At its points all designated pure answers are still available.
+The pure readings are unchanged, proving acceptability. This
+also works when the list is empty.
+
+\subsection*{A fixed free coordinate}
+
+Suppose $k>0$. Start with the domain $\up d\odot V$,
+where $d=o$ initially and $V$ is initially absent.
+We maintain a rooted realization $h$, where $d\le T_K$ is
+idempotent with clopen cone, and $V$ is an acceptable product
+on its pure part. The only possibly unapproved factor is
+$\up d$. For each position $v$ of $V$, allowing absence, keep
+some $t_v\in X\cup\{\nil\}$, absent exactly on absence, with
+\begin{equation}\label{context}
+                        h(w,v)=h_0(w\st t_v).
+\end{equation}
+This holds initially. Write $b$ for the least position of $V$,
+or absence. If $h(T_K,b)=r$, approximate $T_K$ by a finite
+product from $K$ keeping the same label. The factors are
+above $d$, as is their product. Bounded multiplication with
+the fixed $V$ pulls back all requests. Pure new entries read
+$h_0$ by \eqref{context}, so the product is acceptable.
+
+Otherwise apply Lemma~\ref{split} to $g=h(-,b)$. Keep its
+notation and write $Z=h(z,b)>r$. Pull back to the product
+of a row factor $\up p$ and the column domain
+$W=(\up e)\odot V$ by multiplying the free coordinates.
+Denote the resulting map by $f$. The root reads $r$,
+the pure row root has label $h_0(p)\notin D$, and every
+entry in a strict row, including deletion of the row, is
+at least $Z$. These statements persist on restricting the
+columns to a cone whose joint root still has label $r$.
+
+\subsection*{Replacement with exact targets}
+
+On the indicated product record the row
+$R_y=(f(y,v))_{v\in W\cup\{\nil\}}$ at every actual $y$,
+and likewise the columns. Use pointwise order. The ranges
+are finite with clopen fibres by clopen rectangles.
+Attach to each row the set of original rows reachable from
+it, ordered by reverse inclusion, using the Esakia property
+for clopenness. At each augmented row require visibility of
+every attached original row whose pure entry is in $D$.
+The targets are all augmented records with that original
+row. These are requests into the upset defined by the pure
+entry being in $D$. Use the analogous rule for columns.
+The original maps meet these requirements.
+
+We may replace one or both factors by acceptable products
+solving their respective instances, with additional strict
+tests as specified below. Evaluate a joint entry using the
+original row and column of the new records. It is independent
+of representatives and increasing, including under deletion.
+Every pure constituent of a replacement has the required
+pure label or is a vertex. The retained $V$ is unchanged
+when just the rows are replaced.
+
+Every visibility request of the old system survives. Indeed
+use representatives at a new position, and choose an old
+answer. Each coordinate present at the answer has pure value
+at least the joint value and hence in $D$. Its original
+record is therefore an exact target in the corresponding
+factor. These records are attained independently, with any
+indicated deletions. An unchanged factor uses its old advance.
+This argument includes the cases of pure positions and pure
+answers.
+
+\subsection*{Strict requests}
+
+If all strict downsets contain $Z$, use the cone of $(z,b)$
+in the intermediate domain. Every visibility request at $r$
+has an answer there. To see this, lift an answer from the
+joint root of $f$. It cannot retain $p$ unchanged, since
+the pure row root is outside $D$, and so its position after
+multiplication is above $(z,b)$. At the least label $Z$ of
+this cone we want these extra answers only at its root.
+Attach the set of reachable $D$-labels, ordered by reverse
+inclusion, and request each of them at every augmented label.
+This keeps the extra answers at the least record. Use the
+case $k=0$ on this cone, retaining all old visibility requests.
+The construction there supplies a product with at least
+two vertex factors if the least label is outside $D$.
+
+We can insist on at least one vertex factor in this application.
+If the least label lies in $D$, take the whole free space
+after the diagram transfer with two additional terminal
+vertices and use multiplication. The free root absorbs the
+vertices and the pure free root is allowed. Otherwise the
+case $k=0$ already supplies two vertices. Duplicate one
+vertex by projection. On the enlarged domain, wherever both copies
+are present and the old projected label is the least augmented
+record, lower the projected $P$-label to $r$. This is a clopen
+downset. Dropping one copy preserves the old record and its
+entire cone, so the strict requests and the extra visibility
+requests at $r$ are all met. Pure labels are unchanged.
+This completes the case of all downsets containing $Z$.
+
+Suppose now that some strict downset $J_0$ misses $Z$.
+The pure row root has label strictly above $r$, since every
+strict extension of it has label at least $Z$. At a position
+in the initial row labelled $r$, call a request available
+if it is answered by staying in that row, by its pure entry
+or by the current pure column. If all requests are available
+at all these positions, replace just the rows using $k=0$.
+Every occurrence of $r$ uses the least original row by the
+bound $Z$ on strict rows. All the available answers remain.
+
+If a request $J_1$ is unavailable, advance its column
+maximally retaining $r$, and restrict to the cone there.
+The request remains unavailable by downward closure and
+strictness on the pure parts. Now only the joint root has
+label $r$. Discard strict requests already paid by the pure
+roots. Each remaining request has a mixed answer. If its
+row is strict, move the column back to the least column.
+The entry is still an answer since it is at least $Z$.
+Assign this downset test to the rows at the least row,
+evaluating at the least column. Otherwise assign it to the
+columns at the least column, evaluating at the least row.
+These are strict tests by the uniqueness of the joint root.
+The test $J_1$ must go to the rows and $J_0$ cannot go to
+the rows, so each new instance has fewer than $k$ strict
+requests. Apply induction to both. In each product pass to
+a maximal occurrence of its least original record. Its cone
+remains acceptable by persistence of pure labels. The least
+original record came only from the least point, so its
+attachment is unique. Recombine. Only the joint root has
+label $r$ and all its strict requests are met.
+
+\subsection*{Termination}
+
+After a row-only replacement keep $\up e$ as the free part.
+Adjoin the new product to $V$. For each actual position of
+the replacement take a representative $y$ of its original
+row, using $p$ at the full root and absence on absence.
+Then \eqref{context} holds with the old $t_v$ multiplied by
+$y$. The maps $w\mapsto h_0(d\st w)$ for successive free
+indices $d$ form an increasing chain in a fixed finite set
+by the rectangle argument. At each replacement the functions
+for $d,e$ differ at $t_b$, since $h(d,b)=r<h(e,b)$.
+Thus there are only finitely many such replacements,
+completing the proof.\hfill$\square$
+
+\section{The cost of retaining a nontrivial factor}
+
+Consider now a general finite system with a list of strict
+downset requests at \emph{each} label. A request at $a$ now
+asks for a strict increase from $a$ within its downset. A
+rooted realization exists on a principal free cone whenever
+it exists on an $H$-space, by the diagram argument.
+An acceptable product with $D=\emp$ is a simplex.
+
+For a rooted product realization count the non-vertex factors
+according to the labels of their pure roots. Order the finitely
+many labels by a linear extension, smaller labels first.
+Minimize the vector of counts lexicographically, over finite
+products of free cones and vertices. In particular a replacement
+of one non-vertex factor of pure label $c$ by any finite number
+of non-vertex factors with pure labels strictly above $c$, and
+any vertices, would improve this vector. Choose the cone of
+a maximal occurrence of $r$. Pure labels can only increase,
+so the vector is still minimal. The only occurrence of $r$
+is now the joint root.
+
+\begin{theorem}\label{four}
+In this minimal product let $Y$ be any non-vertex factor,
+with pure root label $c$. The product $V$ of the other
+factors is nonempty. Write $y_0,v_0$ for the roots, and
+$f$ for the labelling of $Y\odot V$. There exist
+$y_0<y<y'$ in $Y$, an actual column $v\ge v_0$ and a
+request $J$ at $d$ with
+\begin{align*}
+ &r<f(y,v_0)\le d=f(y,v)<t=f(y',v)<c,\\
+ &f(y,\nil)=f(y',\nil)=c,\qquad
+              t\in J,\quad c\notin J,\quad f(\nil,v)\notin J.
+\end{align*}
+Every answer to this request starting at $(y,v)$ must move
+the row strictly, retaining it at pure label $c$, and must
+retain an actual column. In particular each non-vertex factor
+has a pure root above a chain of at least three strict steps.
+\end{theorem}
+
+\begin{proof}
+If $V$ were absent, $c=r$. Use Theorem~\ref{select}
+with $D=P\setminus\{r\}$. At the nonroot labels all strict
+requests are visibility requests into $D$. The resulting
+product improves the vector.
+
+Otherwise take the row records of $f$, including the pure
+entries, with their reachable original records attached.
+Only $y_0$ has the least original row, by testing at $v_0$.
+Use as designated upset the rows whose pure entries exceed
+$c$. At each augmented record require visibility of each
+attached original row in that upset.
+
+A request at an actual row and any column, including absence
+when appropriate, can be paid without further tests if it
+has an answer in the same row, by dropping the row, or by
+an actual row of pure label strictly above $c$. In the last
+case use the prescribed visibility and the same later column.
+Suppose every request in every row $y>y_0$ can be paid this
+way. At the least row and any entry $a$ for which a request
+$J$ cannot be so paid, there must be a strict actual row
+providing an answer at a later or equal column. Returning
+to the original column keeps the entry in $J$, though it
+may return to $a$. Require a strict increase of the least
+row within the downset testing membership in $J$ at this
+original column. There are only finitely many different
+tests since the row range is finite.
+
+Theorem~\ref{select} gives a replacement of $Y$. Keep $V$
+unchanged and read the entries of the selected rows.
+The replacement is strictly better in the vector of counts.
+The old pure $V$ cones are unchanged. At a least-row
+occurrence each new strict test gives a later, nonleast
+row. If the entry there is still $a$, that row already
+pays the request by hypothesis, so the request is answered
+in either case. This proves realizability, contradicting
+minimality.
+
+Hence a request at some $y>y_0$ cannot be paid in the three
+indicated ways. Any answer uses a strict row $y'>y$ of
+pure value $c$, so the starting pure value is also $c$.
+Write $d$ for the requesting label. The answer lies above
+$d$ and at most $c$. Therefore $c>d$, and $c\notin J$
+since otherwise the starting pure entry would answer.
+The answering column $v$ must be actual. Moving just to $v$
+at the starting row still gives $d$ by downward closure and
+lack of an answer in that row. The pure column cannot be
+in $J$, since it dominates the answer. The three exclusions
+persist at this later starting position, and $f(y,v_0)>r$
+by the uniqueness of the joint root. This proves the claims.
+\end{proof}
+
+For a finite rooted frame take, at each $a$, all requests
+$\dn t$ for covers $t$ of $a$. These requests are precisely
+the lifting condition for a bounded map, by iteration along
+chains. In Theorem~\ref{four} the value $t$ is then a cover
+of $d$. For general systems, the two pure bounds on $t$ need
+not be distinct. The four-label condition explains why a
+further replacement can fail even though the entire pure
+factor already carries a single passive label. A mixed
+request can require movement that the pure reading cannot
+detect.
+
+\section{A bound when only one colour is counted}
+
+Return to an arbitrary finite visibility diagram $\Gamma$
+on labels $P$, without a required least label for its models.
+A model may use a subset of $P$. Let $I$ be an upset bit
+that is a regular guard in every model. Regular means equal
+to its double negation. This condition can be included by
+adding the truth tables of a double negation to $\Gamma$.
+A position is inside if it satisfies $I$. It is inside
+precisely when all terminals above it are inside, by compactness
+and regularity. Other terminals are called outside.
+
+Let $Q$ be an upward test on $P$. Use the following number $N$
+for $\Gamma,I,Q$. In a product model on finitely many free
+cones count a factor if
+\begin{enumerate}
+\item its pure root is outside the truth set of $I$, and
+\item $Q$ fails at the joint root but holds on deleting
+that whole factor.
+\end{enumerate}
+For a product of one factor the deletion condition is automatic
+when $Q$ fails. Take the supremum of the counts, with zero
+permitted and infinity allowed. There is no requirement on
+the uncounted factors. A counted factor can have terminals
+of both kinds. The deletion used here removes its inside
+points as well.
+
+\begin{theorem}\label{count}
+If $N$ is finite and $Q$ fails in a model of the diagram on
+an $H$-space, it fails in a product model with at most one
+inside $H$-space and at most $N$ outside vertices. Either
+part may be absent, with a nonempty result.
+\end{theorem}
+
+In particular, suppose a formula fails over $H$ but holds
+whenever one chosen colour is represented solely by external
+vertices, with the remaining factor unrestricted. For its
+truth-table diagram and this colour the count is unbounded.
+This conclusion requires the counted factors to see the
+specified colour. It does not require that removing just
+that colour from any one of them restores the formula.
+
+\begin{proof}
+We first obtain a product whose factors are inside free cones
+or outside vertices, allowing any finite number. We induct
+on the finite bound $N$, for arbitrary finite diagrams with
+the indicated bits. If any model in question has a failure
+of $Q$ at an inside point, its cone suffices, using the
+finite diagram transfer to a free space to retain this
+root pattern. In particular this disposes of $N=0$, since
+any outside failure transfers to a single counted factor.
+
+Pass to the cone of a maximal failure, transfer its actual
+range to a whole free $X$, and call the labelling $h_0$.
+Denote its least label by $r$. By the range restriction
+this is the only label failing $Q$, though it may occur
+many times. Use $D$ given by $I$, and form $K,T_K$ as in
+Section~2. If $h_0(T_K)=r$, a finite approximation gives
+the required product. Otherwise apply Lemma~\ref{split}
+to $h_0$ with $d=o$. The points $s,z$ of that lemma obey
+\[
+    h_0(s\st z)=r,\qquad h_0(z)>r,\qquad u\st z=z\quad(u>s).
+\]
+Both $s$ and $z$ fail $I$. Indeed $s$ is outside $\up e$
+and all inside points are above $e$. Also $z\le e\le T_K$
+is below all terminals, one of which must be outside by
+regularity at $o$.
+
+\subsection*{Two counted factors}
+
+If $h_0(s)>r$, use multiplication on $\up s\odot\up z$
+followed by $h_0$. Both factors count and only the least
+row of $\up s$ can give $r$ at the full column, by the
+absorption identity. In particular every row giving $r$
+there has its pure entry outside $I$.
+
+If $h_0(s)=r$, we give the duplication argument of
+\cite[Lemma 3]{width} with the colour specified. Every strict
+extension of $s$ is above $e$ and therefore above $z$.
+Every visibility request at $r$ not answered by $r$ itself
+has an answer above $z$. Choose an outside terminal
+$t\ge e$ and two vertices $1,2$ with that reading.
+On $\up z\odot M_{\{1,2\}}$ set
+\[
+ \psi(y,A)=
+ \begin{cases}
+     y\st t & A\ne\emp,\\
+     y & A=\emp .
+ \end{cases}
+\]
+Use absence for a missing $y$. The map is bounded onto
+$\up z$, since $z\st t=z$ and the two-vertex simplex maps
+boundedly to the terminal. Start with $h_0\psi$, which
+never takes $r$. Change the value to $r$ just where both
+vertices are present and every request at $r$ not answered
+by $r$ itself has an answer above $\psi(y,A)$ under $h_0$.
+This is a clopen downset containing the joint root.
+Each required answer lifts by $\psi$ and can be kept
+unchanged by discarding one of the two vertices if both
+were retained. The other old cones are unchanged.
+
+Group $\up z$ with vertex $1$ as the first factor and leave
+vertex $2$ as the second. Both pure roots see an outside
+terminal and satisfy $Q$. The whole product fails $Q$.
+In this case we can leave the second factor as a vertex.
+
+\subsection*{Decreasing the count on the rows}
+
+Use first the case $h_0(s)>r$. On $\up s$ use the row
+diagram including all entries over $\up z$ and absence.
+Keep the pure column entries fixed. Attach reachable original
+rows as in Section~3 and require visibility of \emph{every}
+attached original row. A new model of this finite row
+diagram combines with the unchanged columns to give a
+$\Gamma$-model, since any answer at an original pair lifts
+to an attached row and a later column. The pure row entry
+supplies the guard on the row domain. It is regular, since
+that domain is a pure cone of the combined product.
+Use as row test $Q$ at the full column.
+
+For any product model of this diagram failing the row test,
+each counted row factor is counted on recombination. Deleting
+it gives exactly the successful row test at the remaining
+factors, or only the pure column root if it was the last
+row factor. The pure column factor is also counted, since
+all pure row entries satisfy $Q$ and the pure column root
+fails $I$. The count for the row diagram is therefore
+at most $N-1$. Apply induction and keep the resulting row
+product, denoted by $U$. Its full pure root still fails $I$
+because every original row failing the row test had that
+property. The full pure root also satisfies $Q$.
+
+Apply the same reasoning to the columns with $U$ fixed.
+The recombined product counts at least one extra factor:
+group $U$ into a single factor, as its pure root fails $I$
+and all pure column entries satisfy $Q$. Grouping here
+is legitimate in the definition by free cones. In detail,
+a finite clopen labelling on a fixed $H$-space times the
+other factors factors through a principal free cone on
+the fixed side by finitely many clopen upset tests, as in
+Section~1. This continuous bounded surjection preserves
+both the pure-root bits and every deletion reading.
+Thus the column count too is at most $N-1$. A second use
+of induction gives the desired product.
+
+In the duplication case perform only the first replacement.
+Its row domain is the grouped factor $\up z\odot\{1\}$,
+an $H$-space, so the induction hypothesis applies.
+The count decreases by the outside vertex $2$ just as
+before. No constraint on the final pure row bit is needed
+in this case. Either two-factor construction already gives
+a count of at least two, so if $N=1$ it cannot arise.
+
+\subsection*{Counting the vertices}
+
+In the product just obtained, pass to a maximal failure
+of $Q$ and restrict to its cone. Each outside vertex still
+present now counts. All inside factors may be grouped into
+one inside $H$-space by the product lemma. Their number
+before grouping is immaterial, and at most $N$ outside
+vertices remain. This proves the theorem.
+\end{proof}
+
+When $I$ is always false the count reduces to the usual
+essential factor bound of \cite{width}. With a nonempty inside
+part it is only a sufficient bound. For instance, give a
+letter $p$ a value on a simplex where $I$ selects the
+inside vertices and $p$ fails precisely on teams containing
+all $n$ inside vertices. For $Q=I\to p$, group each inside
+vertex with its own additional outside vertex. Each of the
+$n$ factors counts. Yet $Q$ has a refutation with no outside
+vertex at all. Thus the finite count does not characterize
+the ability to retain the inside part.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{cover}\emph{Successor requests at the root and its covers},
+companion draft.
+\bibitem{remove}\emph{Removing a terminal at the root},
+companion draft.
+\bibitem{width}\emph{Essential factors and finite simplex bounds},
+companion draft.
+\bibitem{exact}\emph{Preserving restrictions to terminal colours
+in the Medvedev uniqueness problem}, supplied note
+\texttt{ml-exact-restrictions.tex}.
+\end{thebibliography}
+\end{document}

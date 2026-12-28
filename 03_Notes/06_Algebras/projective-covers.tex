@@ -1,0 +1,658 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={Projective covers of free Heyting algebras},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}Projective covers}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 27 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\pro}{\mathbin{\odot}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\Jfin}{H_{\rm fin}}
+\newcommand{\ct}{2^{\aleph_0}}
+\newcommand{\negR}{\mathord{\sim}}
+\newcommand{\rhoF}{\rho_{\mathrm{fin}}}
+\newcommand{\rg}{\mathcal G}
+\newcommand{\sub}{\mathcal M}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\imp}{\Rightarrow}
+\newcommand{\D}{\mathcal D}
+\newcommand{\BS}{\mathcal B}
+\newcommand{\nil}{\varnothing}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ssr}{\mathord{\mathsf{s}}}
+\newcommand{\rad}{\mathcal R}
+\newcommand{\rb}[1]{[#1]}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\cl}{\mathscr C}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\kerf}{\operatorname{ker}_1}
+\newcommand{\FI}{\mathcal I}
+\newcommand{\coat}{\mathord{\uparrow}}
+\newcommand{\img}{\operatorname{im}}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\Elim}{\mathsf E}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 27 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries Projective covers of free Heyting algebras\par}
+\vspace{5pt}
+{\large\color{slate}A transition from two generators to three in the Medvedev problem\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. Let $J$ be its finite-model logic or
+Medvedev logic. In the variety of $H$-algebras the natural
+surjection onto the two-generated free $J$-algebra is a rigid
+projective cover. If $H\ne J$, the free $J$-algebra on three
+or more generators has no projective cover at all. In fact
+any subalgebra of the corresponding free $H$-algebra mapping
+onto it can be strictly reduced by one endomorphism over the
+quotient. We give a direct elimination of the conclusion
+variable from $U(\mathbf p,z)\to z$ and describe all possible
+lifts of a free generator by intervals in the free algebra.
+The existence of the strict case remains open.
+
+\section{The change of rank}
+
+An intermediate logic $H$ lies between intuitionistic propositional
+logic $\IPC$ and classical logic. We assume that it is closed
+under substitution and modus ponens and satisfies
+\[
+\begin{aligned}
+   P\lor Q\in H &\ \Longrightarrow\ P\in H\text{ or }Q\in H,\\
+   P\to Q\notin H &\ \Longrightarrow\
+     (\exists\sigma)\ (\sigma P\in H,\ \sigma Q\notin H).
+\end{aligned}
+\]
+The second line is structural completeness for finitary rules.
+Let $\ML$ be the logic of all finite simplices, the nonempty
+subsets of a nonempty finite set ordered towards smaller sets.
+Write $\Jfin$ for the logic of the finite Heyting algebras
+validating $H$. We use $H\subseteq\Jfin\subseteq\ML$
+\cite{woj}, and throughout take $J\in\{\Jfin,\ML\}$.
+For a set $X$ of free letters put
+\[
+ B_X=F_H(X),\qquad A_X=F_J(X),\qquad
+ \pi_X:B_X\twoheadrightarrow A_X,\qquad
+ R_X=\pi_X^{-1}(1).
+\]
+The filter $R_X$ is the $1$-class of the quotient congruence.
+For $J=\Jfin$ this is the intersection of the kernel filters
+of all maps from $B_X$ to finite algebras. Indeed the image of
+each such map validates $H$, and all valuations in finite
+$H$-algebras are included. We use rank subscripts for standard
+sets of letters. We identify subalphabets with their free
+subalgebras by retraction of unused letters to bottom.
+
+All projectivity statements refer to the variety $\VV(H)$ of
+Heyting algebras validating $H$ and to surjective homomorphisms.
+A surjection $f:P\to A$ is a \emph{cover} if no proper subalgebra
+of $P$ maps onto $A$. A cover is projective if $P$ has the lifting
+property against surjections. We call $f$ rigid if $fe=f$ for an
+endomorphism of $P$ implies $e=1_P$, the identity map. The
+cover convention agrees with Day \cite[Section 2]{day}.
+
+\begin{theorem}\label{main}
+The following statements hold.
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+\item For $|X|\le2$ the map $\pi_X$ is a rigid projective cover.
+\item If $H\ne J$ and $|X|\ge3$, every $S\le B_X$ with
+$\pi_X(S)=A_X$ admits an endomorphism $\theta$ of $B_X$ with
+\[
+        \pi_X\theta=\pi_X,\qquad
+        \theta(S)\subseteq\theta(B_X)\subsetneq S .
+\]
+In particular there is no minimal such subalgebra.
+\item For $|X|\ge3$ the algebra $A_X$ admits a projective cover
+in $\VV(H)$ if and only if $H=J$.
+\end{enumerate}
+\end{theorem}
+
+The last assertion quantifies over \emph{all} projective domains.
+In particular the same three-generator test, with the two
+choices of $J$, asks respectively about finite approximation
+and equality with Medvedev logic. The proof uses one result
+on the binary filter from \cite{intervals}. We state exactly
+where it enters in Section~\ref{binary}. The variable elimination
+and the description of the fibres do not depend on it.
+
+\section{Eliminating the conclusion variable}\label{elim}
+
+Pitts proved uniform interpolation in $\IPC$ for arbitrary
+formulas \cite{pitts}. We need a particular case in which the
+\emph{same} formula works in several logics. We give its full
+construction. An implication with conclusion $z$ may contain
+arbitrarily many other occurrences of $z$ in its antecedent,
+of either polarity.
+
+\begin{theorem}\label{uniform}
+Given $U(\mathbf p,z)$ one can compute a formula $Q(\mathbf p)$
+such that
+\begin{equation}\label{eq:uniform}
+     D\to(U\to z)\in L
+        \quad\Longleftrightarrow\quad D\to Q\in L
+\end{equation}
+for $L=\IPC,H,\Jfin,\ML$ and every $D$ omitting $z$, even
+with additional letters. In particular
+\[
+   U\to z\in J
+      \quad\Longrightarrow\quad
+   Q\in J\quad\text{and}\quad \IPC\vdash Q\land U\to z .
+\]
+\end{theorem}
+
+We recall the model operation used here. At the root of a
+model add a single point strictly below that root, copying all
+the old letters at the old root. Use a new letter $z$ false at
+the added point and true on the entire old model. We call this
+a duplication. For the proof it suffices that failures obtained
+by duplication are genuine failures of the logic in question.
+We may start with rooted finite models for $\IPC,\Jfin,\ML$,
+using simplices for $\ML$. For $H$ use the usual prime-filter
+models of Heyting algebras in $\VV(H)$ with the valuations
+given by their elements.
+
+\begin{lemma}\label{prefix}
+The duplication has this property for all four logics.
+\end{lemma}
+\begin{proof}
+For $\IPC$ this holds on every frame. For $\ML$ duplicate one
+vertex of the simplex. Send the full new team to the new
+point, and any proper team to its projection on the old vertices.
+This increasing map takes each cone onto the cone of its image.
+Every old team, including the old full team, occurs as such a
+projection. Thus valuations pull back preserving all formulas.
+
+Here are details for $H$, following the prefix argument in
+\cite{review}. The free algebra $B_\omega$ has a least prime
+filter $\{1\}$ by disjunction. Insert a new coatom $a$ between
+its proper elements and top. The enlarged algebra validates $H$.
+In fact, in a free algebra with an extra letter $w$ take a
+deductive filter maximal among those omitting $w$ and containing
+all $b\to w$ for old $b<1$. Existence follows by substituting
+each finite join of the relevant $b$'s for $w$, using disjunction,
+and then by the maximal principle. In the quotient every proper
+element is below the image of $w$, by maximality. Each old proper
+element stays proper, since it is below that image. Applying
+this to implications reflects all old inequalities. The old
+algebra has no greatest proper element, by adjoining a fresh
+disjunct. The image of $w$ is therefore new. Its implication
+to any old proper $b$ is $b$, since every proper element is
+below the new coatom. This gives the required subalgebra.
+
+On the dual side this inserts an isolated root below the free
+model. To duplicate an arbitrary rooted $H$-model for a given
+test, record at its old root the truth and falsity of the old
+subformulas of the test after putting $z=\top$, including the
+old letters. The implication from the conjunction of the truths
+to the disjunction of the omissions fails in $H$. Structural
+completeness realizes these bits by a single substitution at
+the free root. The readout at the new point now agrees by
+induction. An implication holds there precisely if it holds
+throughout the old model and the new point respects its local
+truth condition. The copied letters are realized by the embedded
+old elements, and $z$ by the new coatom.
+
+The same argument permits any persistent choice of the new
+root bits, by replacing old values by their meets with the
+coatom when necessary. Thus adding a root to a rooted finite
+$H$-frame gives a finite $H$-frame, proving the claim for $\Jfin$.
+\end{proof}
+
+For a subformula $V$ write $V^+=V(\mathbf p,\top)$.
+Let $\Lambda$ consist of the old letters in $U$ and the
+formulas $V^+$ for all implication subformulas $V$ of $U$.
+For $S\subseteq\Lambda$ put
+\[
+         M_S=\bigwedge S,\qquad N_S=\bigvee(\Lambda\setminus S).
+\]
+An empty meet is top and an empty join is bottom. Compute a
+Boolean bit $b_S(V)$ for each subformula of $U$ by setting $z$
+false, reading old letters by membership in $S$, and using the
+usual constants, meets and joins. The implication clause is
+\[
+ b_S(V\to W)=1
+ \quad\Longleftrightarrow\quad
+ (V\to W)^+\in S
+       \ \text{and}\ 
+          \big(b_S(V)=0\text{ or }b_S(W)=1\big).
+\]
+In the duplication of a root realizing precisely $S$ on
+$\Lambda$, these are exactly the bits at the added point.
+Use the formula
+\begin{equation}\label{Q}
+ Q=\bigwedge_{S\subseteq\Lambda}
+       \bigl(U(\mathbf p,N_S)\to N_S\bigr)
+        \ \land\
+        \bigwedge_{\substack{S\subseteq\Lambda\\ b_S(U)=1}}
+                       (M_S\to N_S).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{uniform}]
+Given the left side of \eqref{eq:uniform}, the first conjunction
+under $D$ follows by substitution. If a conjunct in the second
+part fails under $D$, take a root with $D$ and pattern $S$.
+Duplicate it. The old letters have the same values at both
+roots, so the projection collapsing the added root preserves
+$D$. The computed bit gives $U$ at the added root with $z$
+false, contradicting Lemma~\ref{prefix} and the hypothesis.
+
+For the converse we prove $Q\land U\to z$ already in $\IPC$.
+In a finite countermodel take a maximal omission $x$ of $z$
+above a witness forcing $Q,U$. Thus $z$ holds exactly at the
+strict successors in this cone. Let $S$ be the pattern at $x$.
+If no strict successor has the same pattern, $N_S$ is true
+exactly at the strict successors by persistence. Substitution
+of $N_S$ for $z$ contradicts the first conjunction.
+
+Otherwise a strict successor realizes $S$. For every listed
+implication $V$, the assertion that $V^+$ holds at all strict
+successors is now equivalent to $V^+\in S$. One direction
+uses that successor, the other persistence. Since $z$ is true
+on the strict part, the bits $b_S$ compute all subformulas at
+$x$. Thus $b_S(U)=1$, contradicting the second conjunction.
+\end{proof}
+
+\section{All lifts of a generator}\label{binary}
+
+Consider $X=Y\sqcup\{z\}$. A lift of $z$ is any $u\in B_X$
+with $\pi_Xu=z$. We may use the same symbol for a term and its
+class when the algebra is clear.
+
+\begin{theorem}\label{fibre}
+In the free algebra there is the equality
+\begin{equation}\label{eq:interval}
+        \pi_X^{-1}(z)=
+          \bigcup_{c\in R_Y}[\,c\land z,\ c\to z\,].
+\end{equation}
+Moreover for a term $U$ representing a lift one can choose
+$c$ effectively from $U$, with
+$\IPC\vdash c\to(U\leftrightarrow z)$.
+\end{theorem}
+\begin{proof}
+If $U\leftrightarrow z\in J$, let $Q$ be \eqref{Q} and put
+$c=Q\land U^+$. Both factors belong to $J$. Theorem~\ref{uniform}
+gives $c\land U\le z$ already in $\IPC$. Since $U=U^+$ under
+the assumption $z$, we also have $c\land z\le U$. This proves
+one inclusion. In the quotient both bounds of each interval
+become $z$, proving the reverse inclusion.
+\end{proof}
+
+This formula describes the endomorphism monoid over the quotient
+without requiring compatibility between different coordinates.
+An arbitrary assignment of one element from the corresponding
+interval union to each letter extends freely to an endomorphism
+$e$ with $\pi_Xe=\pi_X$, and all of them occur in this way.
+The endpoints in \eqref{eq:interval} are themselves attained
+by idempotent endomorphisms moving only $z$.
+
+\begin{corollary}\label{rigid}
+For any nonempty finite $X$, the following are equivalent.
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+\item $H$ and $J$ agree on $|X|-1$ letters.
+\item Each free generator has just one lift through $\pi_X$.
+\item $\pi_X$ is rigid.
+\item $\pi_X$ is a cover.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Under (i) all intervals are singletons, giving (ii).
+The latter implies both (iii) and (iv), since a subalgebra
+mapping onto $A_X$ has to contain the original letters.
+If (i) fails, choose $c<1$ in $R_Y$. Sending $z$ to $z\land c$
+and fixing $Y$ gives an idempotent over the quotient.
+It moves $z$, as seen by setting $z=\top$. Its image is a
+proper subalgebra still mapping onto $A_X$. This rules out
+both (iii) and (iv).
+\end{proof}
+
+The logics $H$ and $\ML$ agree on one letter by the unary
+calculation of \cite{review}. For clarity, only the following
+five states are needed. For a letter $p$ separate points
+seeing only true terminals, only false terminals, or both.
+In the first case record whether $p$ already holds, in the
+second it is always false. In the mixed case record whether
+a successor sees only true terminals and still omits $p$.
+If so the other mixed state is also accessible. Indeed,
+advance the least $\neg\neg p$ restriction to a terminal,
+retaining the $\neg p$ restriction by the complementary-guard
+lifting lemma \cite{review,res}. The resulting mixed point
+has no delayed true side. These observations determine the
+sets of accessible states in all five cases. They are realized
+together on a three-vertex simplex where $p$ holds just on
+two specified singleton teams. This proves unary agreement
+by induction on formulas. Hence Corollary~\ref{rigid} proves
+Theorem~\ref{main}(i), with the zero-generator case immediate.
+
+\paragraph{The binary input.}
+For the strict case we use exactly this assertion:
+\begin{equation}\label{eq:strict}
+    H\ne J\quad\Longrightarrow\quad
+    (\forall c\in R_{\{p,q\}})(\exists r\in R_{\{p,q\}})\ r<c .
+\end{equation}
+It is Theorem~1 of \cite{intervals}. Its weaker conclusion used
+here follows also from the binary depth construction there.
+A formula for $c$ is true in every finite simplex. For its
+depth there is a valued $H$-space agreeing at that depth
+with a simplex while omitting another binary $J$-theorem $b$.
+Thus $c\nleq b$ in the free algebra and $r=c\land b$ works.
+Equivalently the binary kernel filter has no least element.
+This dependency is independent of the projection and cover
+arguments below.
+
+\section{Strict reduction by one endomorphism}\label{shrink}
+
+Write $X=\{p,q,z\}\sqcup W$ and set $B=B_{\{p,q\}}$,
+$R=R_{\{p,q\}}$. For $v\in B$ let
+$\lambda_v:B_X\to B$ fix $p,q$, send $z$ to $v$, and send
+all of $W$ to bottom. The common target is always the original
+binary free algebra.
+
+\begin{lemma}\label{two}
+If $a,b$ are lifts of $p,q$ respectively and $w'$ lifts
+a letter of $W$, then for every $v\in B$,
+\[
+       \lambda_v(a)=p,\qquad \lambda_v(b)=q,\qquad
+       \lambda_v(w')=0.
+\]
+If $u$ is a lift of $z$, there is $c_u\in R$ such that for
+every $v\in B$,
+\[
+                  c_u\land\lambda_v(u)=c_u\land v.
+\]
+\end{lemma}
+\begin{proof}
+Modulo $J$ the displayed generator values are forced by
+substitution. Binary uniqueness proves the first two equalities.
+The bottom fibre is a singleton since a classically false
+formula is intuitionistically refutable. For the last assertion
+specialize $W$ to bottom and apply Theorem~\ref{fibre}.
+\end{proof}
+
+\begin{theorem}\label{avoid}
+Assume $H\ne J$. Given any finite nonempty list $E$ of lifts
+of $z$, there is a single $r\in R$ with the following property.
+For every subalgebra $S\le B_X$ mapping onto $A_X$, there
+exists an endomorphism $\theta$ over $\pi_X$ such that
+\[
+       \theta(B_X)\subseteq S,\qquad
+       \lambda_1\theta=\lambda_r\theta,\qquad
+       \theta(B_X)\cap E=\varnothing .
+\]
+\end{theorem}
+\begin{proof}
+Choose $c=\bigwedge_{u\in E} c_u$ by Lemma~\ref{two},
+then $r<c$ by \eqref{eq:strict}. For every $u\in E$,
+\begin{equation}\label{eq:separate}
+       c\land\lambda_1(u)=c,\qquad c\land\lambda_r(u)=r .
+\end{equation}
+Consequently the two maps disagree at every listed element.
+
+Choose in $S$ one lift $s_x$ of each $x\in X$. A term for $r$
+uses only $p,q$. Define
+\begin{equation}\label{eq:theta}
+ \theta(x)=s_x\quad(x\ne z),\qquad
+ \theta(z)=s_z\land r(s_p,s_q).
+\end{equation}
+This gives an endomorphism with image in $S$, over $\pi_X$
+since $r\in R$. The two specializations agree on all images
+except possibly the last by Lemma~\ref{two}. On the last
+they give $\lambda_1(s_z)\land r$ and $\lambda_r(s_z)\land r$.
+These are equal. Indeed the two assignments on $X$ agree
+modulo the principal filter generated by $r$, so their values
+on \emph{any} term agree after meeting with $r$. This proves
+the middle assertion. Equation~\eqref{eq:separate} now excludes
+every member of $E$ from the whole image.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}(ii) and (iii)]
+Take $E$ to consist of a lift of $z$ belonging to $S$.
+Theorem~\ref{avoid} gives (ii). For (iii), suppose
+$f:P\twoheadrightarrow A_X$ is a projective cover.
+By freeness lift $\pi_X$ to $h:B_X\to P$ with $fh=\pi_X$.
+The image maps onto $A_X$, hence $h$ is onto. Projectivity
+gives $s:P\to B_X$ with $hs=1_P$. Then $\pi_Xs=f$ and
+$s(P)$ is minimal among subalgebras mapping onto $A_X$,
+since $s$ is an isomorphism onto its image. This contradicts
+(ii). When $H=J$ the identity of the free algebra is the
+required cover.
+\end{proof}
+
+In particular, the two maps in the proof do not need to
+separate the entire algebra jointly. They certify that one
+explicit endomorphism has a proper image. No limit of maps or
+extension of compatible partial maps is used.
+
+\section{Adjoining a free generator and comparing retracts}
+
+The proof only uses that binary $J$-theorems hold at two
+of the distinguished generators in the target.
+
+\begin{corollary}\label{coprod}
+Suppose $H\ne J$ and let $X=\{p,q,z\}\sqcup W$.
+Consider any factorization by surjections
+\[
+          B_X\xrightarrow{f}D\xrightarrow{g}A_X,\qquad
+          gf=\pi_X,\qquad f(R_{\{p,q\}})=\{1\}.
+\]
+No subalgebra of $B_X$ mapping onto $D$ under $f$ is
+minimal with this property, and $D$ has no projective
+cover in $\VV(H)$. In particular the coproduct
+\[
+                    A_2\amalg_{\VV(H)} B_1
+\]
+has no projective cover, although both factors do.
+\end{corollary}
+\begin{proof}
+Given $S$ mapping onto $D$, choose $s_x$ in $S$ with
+$f(s_x)=f(x)$ and take $E=\{s_z\}$. Every such $s_x$ is a
+lift through $\pi_X$. In \eqref{eq:theta} we now have
+$f(r(s_p,s_q))=1$, so $f\theta=f$. The same strict reduction
+and splitting argument works. The indicated coproduct is
+$B_3$ modulo the filter generated there by the old binary
+$R_{\{p,q\}}$, by its universal mapping property. This is one
+of the displayed factorizations.
+\end{proof}
+
+For this coproduct alone one can even avoid the elimination
+theorem. If $f(u)=f(z)$, the description by a generated
+filter gives some $c_u\in R_{\{p,q\}}$ below $u\leftrightarrow z$
+directly. Binary rigidity is still needed for the other two
+coordinates. The elimination is what allows the target to
+impose \emph{all} of $J$, including identities using $z$.
+
+\begin{proposition}\label{lattice}
+For each $r\in R$ let $e_r$ send $z$ to $z\land r$, fixing
+the other letters. Put $S_r=e_r(B_X)$. These retracts all map
+onto $A_X$ and satisfy
+\[
+\begin{aligned}
+   S_r\subseteq S_s &\quad\Longleftrightarrow\quad r\le s,\\
+   S_r\cap S_s &= S_{r\land s},\qquad
+   \langle S_r\cup S_s\rangle=S_{r\lor s}.
+\end{aligned}
+\]
+If $H\ne J$, the intersection of the $S_r$ for $r\in R$
+contains no lift of $z$. More strongly, for every lift $u$
+there is $c\in R$ such that the map
+\[
+                \{r\in R:r\le c\}\longrightarrow R,\qquad
+                          r\longmapsto\lambda_r(u)
+\]
+is injective and reflects order.
+\end{proposition}
+\begin{proof}
+When $r\le s$, the element $z\land r$ is $(z\land s)\land r$.
+Conversely $\lambda_1$ and $\lambda_s$ agree on $S_s$.
+Equality on $z\land r$ then gives $r=s\land r$.
+The idempotents commute and their composite is $e_{r\land s}$,
+so their common fixed subalgebra is the asserted intersection.
+The generated join follows from distributivity. For the last
+assertion use $c=c_u$ in Lemma~\ref{two}. Meeting the output
+with $c$ recovers the input, and it is a $J$-theorem by
+substitution. Choosing $r<c$ gives $\lambda_1(u)\ne\lambda_r(u)$,
+so $u\notin S_r$.
+\end{proof}
+
+Thus \cite[Theorem~1]{intervals} also gives a lattice embedding
+of the underlying bounded lattice of a free intuitionistic
+algebra of countable rank into an interval of these retracts,
+using the bounds of that interval. One may obtain a descending
+sequence of retracts whose intersection misses every lift of
+$z$ by taking successive finite meets in an enumeration of the
+binary filter. The strict reduction of Theorem~\ref{avoid} works
+even for subalgebras outside this family.
+
+\begin{theorem}\label{oneletter}
+Let $D=A_2\amalg_{\VV(H)}B_1$ and write $f:B_3\to D$
+for the natural map. The lifts of $p,q$ through $f$ are
+unique. For any $S\le B_3$,
+\[
+             f(S)=D\quad\Longleftrightarrow\quad
+                   (\exists r\in R)\ S_r\subseteq S .
+\]
+Thus the retracts $S_r$ form a downward cofinal family among
+all the subalgebras mapping onto this coproduct. The existence
+of a minimal one is equivalent to the existence of a least
+element of $R$.
+\end{theorem}
+\begin{proof}
+Every $r\in R$ satisfies $r\land p=p=r\to p$ and likewise
+for $q$, since both endpoints are binary lifts of the indicated
+letter. These equalities remain true in $B_3$. A lift of $p$
+through $f$ belongs to the interval $[r\land p,r\to p]$ for
+some binary $r\in R$, by the description of the filter of $f$.
+This proves uniqueness for the two old letters.
+If $S$ maps onto $D$, it therefore contains $B$ and a lift
+$u$ of $z$. For some $r\in R$ one has $r\land u=r\land z$.
+Hence $S$ contains $S_r$. Conversely $S_r$ maps onto $D$
+since $f(r)=1$. The last assertion follows from the order
+embedding and meet formula in Proposition~\ref{lattice}.
+If $R$ has a least element $r_0$, then $S_{r_0}$ itself
+gives a projective cover by restriction, being a retract of
+the free algebra.
+\end{proof}
+
+\section{Endomorphisms fixing all right formulas}
+
+Let $\mathcal C$ be the class generated from constants by
+$\land,\lor$ and $V\to T$ with arbitrary $V$ and $T\in\mathcal C$.
+The class is closed under substitution. On the countably
+infinite alphabet let $\mathcal C_H$ be its image in $B_\omega$.
+
+\begin{proposition}\label{fixed}
+For $J=\ML$ one has the identity of monoids
+\[
+   \{e\in\End B_\omega:\pi_\omega e=\pi_\omega\}
+    =
+   \{e\in\End B_\omega:e|_{\mathcal C_H}=1_{\mathcal C_H}\}.
+\]
+Consequently $H\ne\ML$ is equivalent to the existence of a
+nonidentity idempotent endomorphism moving just one letter
+and fixing every right formula.
+\end{proposition}
+\begin{proof}
+A right formula in $\ML$ belongs to $H$. For a disjunction use
+disjunction in $\ML$, obtained by placing two refutations on
+disjoint faces of a simplex. For an implication outside $H$
+use structural completeness and apply induction to the
+substituted right consequent. This argument is uniform under
+substitution. Hence $\pi_\omega$ is injective on
+$\mathcal C_H$ by applying agreement to both implications.
+This proves the inclusion from the left.
+
+Conversely suppose $e$ fixes $\mathcal C_H$, and a letter $x$
+and $ex$ differ on some valued simplex. Take a team witnessing
+the difference and restrict to it. Use fresh Boolean markers,
+absent from $x,ex$, to distinguish each vertex. There is a
+right test $g$ true precisely at the proper subteams. Take the
+disjunction, over vertices, of the negations of their Boolean
+marker patterns. On a singleton use bottom. Now $x\to g$ and
+$ex\to g$ differ at the whole team. Yet $e$ fixes both $g$ and
+$x\to g$, a contradiction. This proves equality on generators
+modulo $\ML$. For the last assertion take $e_r$ for a proper
+binary kernel element when the gap exists. If $H=\ML$, then
+$\pi_\omega$ is an isomorphism.
+\end{proof}
+
+\section{What would settle the question?}
+
+For $J=\ML$ the entire issue has the following form. The
+surjection $\pi_2$ is always a projective cover, while
+$A_2$ itself is projective in $\VV(H)$ exactly when $H=\ML$.
+Indeed projectivity would split $\pi_2$, and a section of a
+cover must be onto. Then $R_2$ is trivial, contradicting
+\eqref{eq:strict} in the strict case. The argument works with
+$J=\Jfin$ as well.
+
+It would suffice to prove that in this setting the coproduct
+of $A_2$ with one free generator admits \emph{some} projective
+cover in $\VV(H)$. Alternatively it would suffice to find
+even one minimal subalgebra mapping onto $A_3$ inside $B_3$.
+The projectivity of a free algebra by itself does not give
+either minimality assertion. The explicit reductions in
+Section~\ref{shrink} show exactly what must be excluded. No
+existence theorem for such a cover, or example refuting
+uniqueness, is proved here.
+
+\begin{thebibliography}{9}
+\small\raggedright\setlength{\itemsep}{2pt}
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman
+and its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\href{https://rml.tcs.uj.edu.pl/rml-38/wojtylak.pdf}{Article}.
+\bibitem{day} A.~Day, \emph{Splitting algebras and a weak
+notion of projectivity}, Proceedings of the University of
+Houston Lattice Theory Conference (1973), 466--485.
+\href{https://www.math.uh.edu/~hjm/1973_Lattice/p00466-p00485.pdf}{Article}.
+\bibitem{pitts} A.~M.~Pitts, \emph{On an interpretation of
+second order quantification in first order intuitionistic
+propositional logic}, Journal of Symbolic Logic
+57 (1992), 33--52.
+\href{https://doi.org/10.2307/2275175}{Article}.
+\bibitem{review} \emph{Finite frames and free algebras in
+Friedman's Problem 41}, supplied manuscript
+\texttt{friedman41-followup-review.tex}, especially the
+section on a single unary conclusion.
+\bibitem{res} \emph{Finite residuals and independent binary
+axioms}, companion draft, \texttt{finite-residuals.tex},
+Section~2 on restrictions and independent advances.
+\bibitem{intervals} \emph{Free intervals in the finite residual},
+companion draft, \texttt{residual-intervals.tex}, Theorem~1
+and the section on encoding at indistinguishable facets.
+\end{thebibliography}
+\end{document}

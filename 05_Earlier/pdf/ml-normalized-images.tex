@@ -1,0 +1,470 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\sig}{\sigma}
+\newcommand{\nr}{\neg_R}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\tym}{\operatorname{tp}}
+\title{Three images of a normalized root\\and a rule with one premise}
+\author{Research note}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $H$ be a structurally complete intermediate logic with
+disjunction. In its binary free space consider the cone for
+a dense proposition and a regular proposition below it.
+Under its own endomorphisms the least point of this cone
+has at most three images after multiplication by the
+Medvedev point. They are all idempotent. Under strict
+inclusion there are exactly three. We give a sequence of
+rules with one premise and one conclusion. Under strict
+inclusion every sufficiently late rule passes all these
+endomorphism tests, yet one fixed substitution on three raw
+letters refutes every sufficiently late rule. The premise
+and conclusion are both multiplicative.
+This isolates the change of domain in the admissibility
+test. It does not settle the unrestricted uniqueness question.
+\end{abstract}
+
+\section{The normalized algebra}
+
+Let $\ML$ be validity on finite simplices, the orders of
+nonempty subsets of nonempty finite sets under reverse
+inclusion. Suppose $H$ is a structurally complete intermediate
+logic with the disjunction property, so that
+$\mathsf{KP}\subseteq H\subseteq\ML$ \cite{woj}.
+Use the space $X$ of binary prime $H$-theories, with letters
+$u,v$, ordered by inclusion. Let $o$ be the least point
+and $T$ the theory of binary Medvedev theorems. Put
+$\ord=\up T$. We use the continuous operation $*$ obtained
+by taking the product of two cones with independent advances
+and deletions, reading a letter by conjunction. Set
+$\rho x=x*T$. The product facts recalled in
+\cite[Section 1]{cancel} give
+\[
+ \rho x\le x,\qquad \rho x=T\ \Longleftrightarrow\ x\in\ord,
+ \qquad \rho(x*y)=\rho x*\rho y .
+\]
+In particular $T*T=T$. A point above a product can be
+written as a product of independently advanced entries,
+allowing deletion but retaining at least one.
+A formula is multiplicative if its truth at a product is
+equivalent to truth at both entries. Implication into a
+multiplicative formula preserves multiplicativity by lifting
+a witness and retaining a coordinate omitting the consequent.
+Letters, constants and negations are multiplicative.
+
+We write
+\[
+\begin{gathered}
+ C=\neg\neg v,\quad I=\neg v,\quad e=C\lor I,\qquad
+ \Delta=\neg\neg u\land(C\to v)\land(C\to u),\\
+ d=I\to u,\qquad n=u\to e,\qquad l=n\to e,\qquad
+ G=(d\land l)\to(e\lor u).
+\end{gathered}
+\]
+The normalized cone is $Y=[\Delta]$. Its least point $m$
+is the inverse image of $o$ under
+$u\mapsto C\lor(\neg\neg u\to u)$, $v\mapsto C$.
+Indeed this substitution yields $\Delta$ and fixes $Y$.
+A \emph{normalized endomorphism} is a substitution $\tau$
+on $u,v$ with $\Delta\vdash_H\tau\Delta$. This is precisely
+an endomorphism of the two-generated algebra presented over
+$H$ by $\Delta$. We write $s_\tau$ for inverse image on
+theories. Its root image is $s_\tau(m)$.
+
+A point of $Y$ is pure if it forces $e$, and mixed otherwise.
+On pure $C$ points both letters hold. On pure $I$ points
+$v$ is absent and $u$ is dense. A mixed point is upper
+when $d$ holds and active when $d$ fails. Every mixed point
+has a maximal mixed successor, by maximizing omission of $e$.
+At such a successor each of the two least pure restrictions
+is terminal, since otherwise a strict advance could be
+pasted while retaining the other side. Here we use the guard
+pasting lemma recalled in \cite[Section 2]{types}. Thus the
+maximal mixed points are valued edges, distinguished by the
+truth of $u$ there. We call the signs positive and negative,
+respectively. All these edges are upper.
+At a mixed point $n$ says that all accessible edges are
+negative and $l$ says that all are positive. Indeed a mixed
+truth of $u$ persists to an edge, and a negative edge forces
+$n$. The condition $G$ forbids upper omissions of $u$ with
+only positive edges.
+
+\begin{theorem}\label{three}
+The set $Y\cap[G]$ has a least point $m_+$. Put
+$b=\rho m$ and $c=\rho m_+$. Then
+\begin{equation}\label{images}
+ \{\rho s_\tau(m):\tau\text{ a normalized endomorphism}\}
+                              =\{b,c,T\}.
+\end{equation}
+All three elements are idempotent. Under $H\subsetneq\ML$
+they satisfy $b<c<T$. Under equality they coincide.
+\end{theorem}
+
+\section{Proof of the classification}
+
+Two facts used below are consequences of
+\cite[Theorem 1]{types}.
+\begin{enumerate}
+\item Every point of $Y$ with no positive edge, or with
+no negative edge, lies in $\ord$.
+\item If $H\subsetneq\ML$, some point of $Y\cap[G]$ lies
+outside $\ord$.
+\end{enumerate}
+For the first assertion use the exclusions of type 1 and
+type 2 there. For the second use the exclusion of type 3.
+The previous statements use a parameter $\neg\neg q$.
+On $Y$ it may be read as $v$, and conversely taking inverse
+image under $v\mapsto\neg\neg q$ yields the required
+regularity. In particular these statements concern the
+whole binary theory on the indicated cones.
+
+We also use that a cone in $Y$ on which both pure parts
+force $u$ has a simplex theory. This is the two-constant-side
+calculation of \cite[final section]{side}. Briefly, on the
+mixed order the first true entry of
+$u,n,l,l\to(e\lor u),\top$ gives the five types with lists
+of accessible mixed types
+\[
+                        1,\quad 2,\quad 13,\quad 124,\quad 12345 .
+\]
+These follow from the relative Scott law there and are
+realized on at most four vertices. All pure successors
+have their prescribed constant values.
+
+\begin{lemma}\label{normal}
+The maps on $Y$ given by replacing $u$ by $d\land l$
+or by $d\land n$ and leaving $v$ fixed both have image
+$Y\cap[G]$.
+\end{lemma}
+\begin{proof}
+They preserve the pure readings, hence preserve $d$, and
+make $u$ false at each active point. Above an upper mixed
+point the two changes on the mixed order replace $u$ by
+its relative double negation and its relative negation,
+respectively, with bottom the loss of mixedness. Both
+outputs are therefore regular on that order. This says
+exactly $G$ there. The first map fixes every point satisfying
+$G$ in $Y$, and the square of the second equals the first
+on $Y$. This proves the image assertion. The image of $m$
+under either map is the least point $m_+$ by monotonicity.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{images} and idempotence]
+Write $U=\tau u$, $V=\tau v$. Since $V$ is regular on
+$Y$, it is determined by its two terminal values. If constant
+there, the output has just one dense variable apart from
+constants. Its root theory is realized on a vertex or a
+two-vertex simplex. In the other two cases $V$ agrees on
+$Y$ with $v$ or $I$. All old pure $C$ points have a constant
+valuation and therefore force $U$ by density. If $V=I$,
+the old pure $I$ points force $U$ as well. In this case,
+and whenever both pure parts force $U$, the preceding
+two-constant-side result puts the image in $\ord$.
+
+It remains to consider $V=v$ with some pure $I$ point
+omitting $U$. All old pure $I$ points omitting $u$ have
+the same theory, since the one dense letter has just two
+states. Density of $U$ gives truth on the terminal state.
+Thus $U$ agrees with $u$ on both pure sides. It follows
+that $U$ is false at every active point and that the test
+$d$ is unchanged.
+
+There are two input edge types. If $U$ has the same value
+on both then one output sign is absent. To see that this
+holds on the entire image, recall that substitution lifts
+successors by prime-filter separation. An output maximal
+mixed point can be lifted and then the input advanced to
+a maximal mixed point, since $V=v$ and the original output
+was already maximal mixed. The first fact above now puts
+the image in $\ord$.
+
+If $U$ is true only on the old positive edge among the two
+edges, it is false at every mixed point seeing a negative
+edge. At upper points with only positive edges, the old $u$
+is either true or has the unique type of an omission reaching
+only positive edges. Indeed in this subcone every mixed
+omission sees a mixed truth, the pure readings are fixed,
+and the two mixed states suffice for back and forth.
+Thus the old true state has the theory of the positive
+edge, and on the omission state $U$ has just one choice
+of truth value for the whole cone. Hence $U$ agrees on
+$Y$ with $u$ or $d\land l$.
+
+If $U$ is true only on the old negative edge, it is false
+at any mixed point seeing a positive edge. At an upper point
+seeing only negative edges all mixed successors have both
+letters false and see both pure truth states for $u$.
+Every such point has the theory of a negative edge.
+Therefore $U$ agrees with $d\land n$. This proves the list
+in \eqref{images} by Lemma~\ref{normal}. Identity, the
+first replacement in that lemma and the constant pair
+$(\top,\top)$ attain all entries.
+
+The cone $Y$ is closed under products since $\Delta$ is
+multiplicative. The subcone $Y\cap[G]$ is closed as well.
+At a mixed successor of a product satisfying $d,l$,
+the pure coordinates satisfy $d,l$ by deletion. A mixed
+coordinate forces $u$ by $G$ and a pure coordinate forces
+it by $d$ or by $C\to u$. Hence the whole successor
+forces $u$. Both least points are therefore idempotent
+by deletion and leastness. Applying $\rho$ gives idempotence
+of $b,c$.
+\end{proof}
+
+\section{A fixed substitution with three inputs}
+
+We give a point $w\in Y$ which under strict inclusion lies
+outside $\ord$ although all its extensions satisfying $G$
+belong to $\ord$. We will also need a realization of $w$
+by one substitution, with no dependence on a separator.
+
+Use the construction $D$ of \cite[Section 2]{count}.
+On input letters $h,k$ it uses
+\[
+      \Delta_0=\neg\neg h\land(k\to h),\qquad
+      W=\neg\neg k\lor(\neg\neg k\to h).
+\]
+Let $m_0$ be the least point satisfying $\Delta_0$, obtained
+from the free root by
+\[
+                 H_0=\neg\neg h\to h,\qquad K_0=k\land H_0 .
+\]
+Set $w=D(m_0)$. We recall the table to specify the substitution.
+Use the cone of $m_0$ and four additional vertices
+$\delta,b_1,b_2,c_0$ with deletion. Call the first part $z$
+the old coordinate $y$ together with $\delta$, either of which
+may be absent. When $z$ is nonempty let $t,w_0$ be $h,k$
+if $y$ alone is present, and both false otherwise. Let $p_0$
+be $W(y)$ if $y,\delta$ are both present, and true otherwise.
+Without $c_0$ the value of $u$ is
+\[
+\begin{array}{c|ccc}
+\toprule
+ &\text{neither }b_i&\text{one }b_i&\text{both }b_i\\
+\midrule
+ z\text{ present}&p_0&t&w_0\\
+ z\text{ absent}&\text{--}&1&1\\
+\bottomrule
+\end{array}
+\]
+With $c_0$ present, $u$ holds just on $c_0$ alone and
+the two edges $\{b_i,c_0\}$. The letter $v$ holds on
+$c_0$ alone.
+
+\begin{lemma}\label{fixed}
+There is a single substitution $\lambda$ on the three raw
+letters $h,k,r$ such that
+\[
+                    s_\lambda(o_3)=w ,
+\]
+where $o_3$ is the free root on those three letters. Every
+extension of $w$ forcing $G$ belongs to $\ord$. If
+$H\subsetneq\ML$, then $w\notin\ord$.
+\end{lemma}
+\begin{proof}
+Partition the terminal assignments into the five parts
+$a,\delta,b_1,b_2,c_0$. Take $a$ to be $r=1$ and take
+the remaining four parts to be $r=0$ with values of $h,k$
+equal to $00,01,10,11$, in that order. For a union of parts
+$S$ let $g_S$ be the double negation of its Boolean description.
+Use $g_a$ for $g_{\{a\}}$. On $a$ take the internal reading
+$H_0,K_0$, whose image has least point $m_0$ by forgetting
+$r$ and then applying the indicated retraction. On the
+other parts use the four singleton factors. Least restrictions
+to the parts lift independent advances and deletions, by
+successive use of guard pasting. Forgetting $r$ on the $a$
+part is onto by specialization $r=\top$, and lifts advances
+by free inclusion.
+
+For an output letter $i=u,v$ and each nonempty set of
+parts $S$, let $f_{i,S}$ be its entry in the table on
+exactly these parts, with $a$ the old coordinate. This entry
+is a constant or one of $H_0,K_0,W(H_0,K_0)$. Define
+\begin{equation}\label{formula}
+ \lambda i=\bigvee_{S\ne\varnothing}
+            \bigl(g_S\land f'_{i,S}\bigr),\qquad
+ f'_{i,S}=
+ \begin{cases}
+ f_{i,S}& f_{i,S}\text{ a constant},\\
+ g_a\to f_{i,S}&\text{otherwise}.
+ \end{cases}
+\end{equation}
+At the exact support the corresponding entry gives the
+desired value by the least $a$ restriction. Larger supports
+cannot add an incorrect truth, by persistence of the table
+under deletion. This proves the root assertion.
+
+In the table $G$ fails precisely when $b_1,b_2,c_0$ are
+all present \cite[Lemma 2]{count}. A successor without
+$c_0$ has only a dense letter and a constant, giving a simplex
+theory. If a $b_i$ is absent, the only old formulas needed
+anywhere in the remaining table are $h,W$. On the old cone
+their possible values form the chain
+\[
+                          00<01<11.
+\]
+Every point of type $00$ reaches $01$ since failure of $W$
+supplies a successor forcing $\neg\neg k$ and omitting $h$.
+Every type reaches $11$ by density. Thus the type map takes
+each cone onto the corresponding final segment, with the
+back property. Each such chain is covered by the simplex
+on as many vertices as there are states, using team size
+in decreasing order. Adding the remaining singleton factors
+preserves a simplex cover, and the residual table pulls
+back along it. This also covers the case where the old
+coordinate is absent, by using the finite external team
+alone. Cone lifting therefore puts every $G$-extension in
+$\ord$.
+
+Under strict inclusion there exists $z\ge m_0$ maximally
+omitting $W$ and outside $\ord$ by \cite[equation (3)]{count}.
+Then $D(z)\ge w$ and $D(z)\notin\ord$ by
+\cite[Lemma 2]{count}. This proves the last assertion.
+\end{proof}
+
+\section{Testing the same rule in two domains}
+
+For each nonnegative integer $j$ let $L_j$ be the conjunction
+of representatives of all intuitionistic equivalence classes
+of binary Medvedev theorems of implication depth at most $j$.
+There are finitely many classes. At depth zero take distributive
+normal forms over the letters and constants, and at the next
+depth add implications between earlier representatives before
+again taking distributive normal forms.
+
+Each $L_j$ is multiplicative \cite[Lemma 2]{back}. To recall
+why, if $x$ forces $L_j$, its type through depth $j$ includes
+the type of some valued simplex. Otherwise the disjunction
+of all omitted representatives would be a Medvedev theorem
+omitted there. Type inclusion is preserved by products.
+At positive depth every successor type through the preceding
+depth on the larger side occurs on the smaller side, by
+the implication excluding that type. Match the coordinates
+independently and induct, starting with conjunction of
+atomic values. Two simplex types combine to give another
+one, proving product closure. Deletion gives the converse.
+
+\begin{proof}[Completion of Theorem~\ref{three}]
+Under strict inclusion $c<T$ by the second fact in Section 2
+and $c\le m_+$. For large enough $j$ the point $w$ of
+Lemma~\ref{fixed} omits $L_j$, while it forces $G\to L_j$.
+The multiplicative Medvedev theorem
+\[
+                      (G\to L_j)\to L_j
+\]
+holds at $m_+$ since it forces $G$, and so holds at $c$.
+It fails at $w$ and therefore at $b\le m\le w$. Since
+$b\le c$, we obtain $b<c$. Under equality $\rho$ is constant
+with value $T$.
+\end{proof}
+
+For a binary rule $A/B$ consider the following two tests.
+\begin{enumerate}
+\item For every normalized endomorphism $\tau$,
+if $\tau A\in m$ then $\tau B\in m$.
+\item For every substitution $\sigma$ on arbitrary input
+letters with $\sigma\Delta\in H$, if $\sigma A\in H$
+then $\sigma B\in H$.
+\end{enumerate}
+The second test implies the first by composing with the
+retraction defining $m$. By structural completeness of $H$
+the second test is equivalent to
+$(\Delta\land A)\to B\in H$. The first test restricts
+both the available inputs and the domain on which the
+premise must hold.
+
+\begin{theorem}\label{rule}
+Consider the sequence of rules
+\begin{equation}\label{rules}
+                         \frac{G\to L_j}{L_j}\qquad(j\ge0).
+\end{equation}
+Then $H=\ML$ if and only if the two tests agree for
+infinitely many $j$. More precisely, if $H\subsetneq\ML$,
+then from some index on each rule passes the first test and
+fails the second. The same $\lambda$ of \eqref{formula}
+witnesses all these failures.
+\end{theorem}
+\begin{proof}
+Under equality all conclusions belong to $H$. Under strict
+inclusion choose $j$ large enough that both $m_+$ and $w$
+omit $L_j$. Such a choice works at all later indices. Since
+$m_+$ forces $G$, neither $m_+$ nor $m$ forces $G\to L_j$.
+The root images in the proof of Theorem~\ref{three} are
+$m,m_+$ or members of $\ord$ before projection. Thus the
+only normalized endomorphism images that can satisfy
+the premise already contain $L_j$. Equivalently one may
+read both multiplicative Medvedev formulas on the three
+projected points. This proves the first test.
+But $w$ forces $G\to L_j$ by Lemma~\ref{fixed}, and
+$w\in Y$. By \eqref{formula} the substitution $\lambda$
+makes the normalization and premise theorems of $H$ and
+leaves the conclusion unproved. This refutes the second test.
+\end{proof}
+
+The point
+$\rho w$ lies above $b$. Under strict inclusion it is
+incomparable with $c$. In fact it omits $(G\to L_j)\to L_j$
+and forces $G\to L_j$, whereas $c$ gives the opposite two
+answers for all large $j$.
+
+\begin{corollary}
+Under strict inclusion the powers of $\rho w$ are strictly
+decreasing. No finite product of projected normalized
+endomorphism images equals $\rho w$.
+\end{corollary}
+\begin{proof}
+Use $x_i=D(z_i)$ for the distinct inputs in
+\cite[equation (3)]{count}. They are incomparable by the
+reading of the old formulas and are outside $\ord$.
+Moreover $\rho x_i\to T$ by the convergence of $z_i$
+to a point of $\ord$ and preservation of $\ord$ by $D$.
+They lie above $w$, force $P$ and omit $N$, with $P,N$
+as in \cite[Lemma 2]{count}. Every $q$ with $w\le q\le x_i$
+forces $P$ and omits $N$, so cannot be a product of two
+actual points by \cite[Lemma 3]{count}. Apply
+\cite[Lemma 2]{cancel} with $d=w$ and $s=T$.
+A repetition of successive powers would give
+$T\le\rho w$, impossible by Lemma~\ref{fixed}. Each finite
+product in the last assertion is idempotent by commutativity
+and Theorem~\ref{three}.
+\end{proof}
+
+Structural completeness in the original problem controls
+the second test. A proof that the first test implies the
+second for infinitely many of \eqref{rules} would settle
+uniqueness. This implication has not been established.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{woj} P. Wojtylak, \emph{On a problem of H.~Friedman
+and its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{cancel} \emph{Cancellation at a fixed binary substitution
+in the Medvedev uniqueness problem}, \texttt{ml-cancellation.tex}.
+\bibitem{types} \emph{Which upper types suffice for the uniqueness
+problem for Medvedev logic?}, \texttt{ml-upper-types.tex}.
+\bibitem{side} \emph{One constant pure side and the four conditions
+in the Medvedev uniqueness problem}, \texttt{ml-one-side.tex}.
+\bibitem{count} \emph{Counting factors in a two-letter cone
+of prime theories}, \texttt{ml-counting-factors.tex}.
+\bibitem{back} \emph{Lifting a single extension in the interval
+between a candidate logic and Medvedev logic}, \texttt{ml-guard-back.tex}.
+\end{thebibliography}
+\end{document}

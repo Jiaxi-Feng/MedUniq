@@ -1,0 +1,481 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hmargin=1.04in,vmargin=.955in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\sig}{\sigma}
+\newcommand{\nr}{\neg_R}
+\newcommand{\ns}{\neg_{R'}}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\cc}{\mathbf c}
+\title{Alignment in the free model and an exact\\five-vertex increase for a Medvedev translation}
+\author{Research note}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the missing converse in the free model for a translation
+using two successive sign tests. The two signs at the first level
+become independent of the column and of every assignment of inputs
+on an edge. A product of two principal cones then recovers the
+source formula. Requiring its failure strictly inside one of the
+cones gives a second translation. It preserves theoremhood separately
+in each candidate logic and in Medvedev logic. For source formulas
+valid on simplices with at most two vertices, it adds exactly five
+to the minimum number of vertices in a simplex refutation.
+These are reductions of the uniqueness problem.
+\end{abstract}
+
+\section{The two formulas}
+
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. We use $H\subseteq\ML$, where $\ML$ is
+validity on all $M_V=(2^V\setminus\{\eps\},\supseteq)$ with
+$V$ finite and nonempty. Its points are teams. Write $\kappa(A)$
+for the minimum number of vertices in a simplex refuting $A$,
+using infinity if there is none. The formulas of \cite{one} are
+\[
+\begin{gathered}
+ C=\neg\neg q,\quad I=\neg q,\quad e=C\lor I,\quad
+ d=I\to p,\quad R=e\lor d,\\
+ n=p\to e,\quad l=n\to e,\quad j=l\to(e\lor p),\\
+ W=(d\land j)\to(e\lor p\lor n),\quad
+ N=n\to R,\quad G=l\to R,\\
+ D=\neg\neg p\land(C\to p)\land((d\land l)\to(e\lor p)),\\
+ T=n\lor l,\quad n'=T\lor W,\quad l'=n'\to T,
+ \quad Q=(N\land l')\to R,\\
+ R'=T\lor N,\quad \ns A=A\to R',\quad
+ W'=N\to(T\lor W\lor l'),\\
+ A'_1=\ns n'\land W',\quad A'_2=\ns n'\land\ns W',\\
+ \Phi'=\big((A'_1\to R')\lor(A'_2\to R')\big)
+                 \to(R'\lor n'\lor\ns n'),\\
+ N'=n'\to R',\quad G'=l'\to R',\quad
+ F'=N'\lor G',\quad E'=G'\lor l',\\
+ U'=(G'\land\ns W')\to R',\quad V'=G'\to R',
+ \qquad \HH=D\land G\land Q\land\Phi'.
+\end{gathered}
+\]
+Write $\ZZ$ for the points omitting $R'$. In $\ZZ$ write
+$L$ for the condition $W$ and $P$ for the condition $l'$.
+Thus $N',G'$ exclude access to $L,P$, respectively.
+Accessibility includes the current point. For
+\[
+       B=(\neg\neg u\land(v\to u)\land(\neg\neg v\to v))
+                                  \to A(u,v)
+\]
+replace $\bot,u,v$ by $E',E'\lor U',E'\lor V'$ respectively
+to obtain $B'$, retaining the binary connectives. This evaluates
+$B$ on the induced order omitting $E'$ and is true elsewhere.
+Consider the original test $J_B$ of \cite{one} and a new test $K_B$:
+\[
+ J_B=(\HH\land(B'\to F'))\to F',
+ \qquad
+ K_B=(\HH\land((N'\to B')\to F'))\to F'.
+\]
+
+\begin{theorem}\label{main}
+For $J=H$ and for $J=\ML$ separately,
+\[
+              B\in J\quad\Longleftrightarrow\quad J_B\in J
+                     \quad\Longleftrightarrow\quad K_B\in J .
+\]
+If $3\le\kappa(B)<\infty$, then
+\[
+      \kappa(B)+4\le\kappa(J_B)\le\kappa(K_B)=\kappa(B)+5 .
+\]
+\end{theorem}
+
+The additional $N'$ in $K_B$ forces a proper advance in the
+internal simplex. For $J_B$ the earlier argument established
+$B\in\ML\Rightarrow J_B\in\ML$ and
+$B\notin H\Rightarrow J_B\notin H$. We first prove a uniform
+alignment lemma needed for the converse in $H$.
+
+\section{The raw inputs}
+
+Let $X$ be the prime-filter model of the countably generated
+free $H$-algebra. We recall the model facts used here from
+\cite[Section 2]{types}. A finite Boolean partition of the maximal
+points gives regular guards. A point has a least restriction to
+any group represented among its terminals. For complementary
+groups the map giving the two least restrictions, discarding a
+missing part, lifts arbitrary advances in each coordinate and
+deletion of either. A maximal point seeing both groups has
+exactly two strict successors, the two terminals. These facts
+also apply inside a principal cone. More than two groups can be
+handled by successively splitting a part, since the least
+restriction to a subgroup is unchanged by restricting to its
+group first.
+
+The product $Y\star Z$ has one or both coordinates present,
+with extension by independent advances and deletion, retaining
+at least one coordinate. We use principal cones of $X$ and
+additional singletons as factors. Such products validate $H$ on
+persistent valuations clopen on each part, with formula values
+again clopen there. A slice of a formula at fixed remaining
+coordinates is a formula value on a principal cone, by
+compactness and order separation. A formula omission in $X$
+extends to a maximal omission by compactness and the closed order.
+
+Fix a substitution proving $\HH$ in $H$. Its finitely many
+relevant input letters are called raw. We suppress the
+substitution. Every raw valuation on a simplex or one of the
+products just described satisfies the substituted hypotheses.
+A terminal of colour $I$ is a row, one of colour $C$ a column.
+A row and a column form an edge with sign given by $p$.
+The input mask at an edge can be any subset of the common true
+raw inputs. Copies of the same assignment are allowed. The same
+convention applies to pure pairs of rows.
+
+A mixed point sees both colours. There $n$ means all signs are
+negative, $l$ means all positive. This follows by passing to
+maximal mixed points, using density and the definition of $n$.
+A mixed point is upper when $d$ holds and active otherwise.
+On upper points $p$ holds precisely for all-positive signs by
+$D$. Thus $W$ excludes an upper successor of both signs.
+A point in $\ZZ$ sees both signs and has an all-negative active
+successor. At such a point, if $W$ fails but an $L$ is accessible,
+$\Phi'$ requires two successors in $\ZZ$, one with $A'_1$, one
+with $A'_2$. They are distinct and neither can see an $L$.
+
+We use the following convention on products with a singleton.
+For each raw assignment above a cone choose a compatible edge
+mask with the singleton. At a pair with that singleton use the
+mask for the unique raw assignment of its internal terminals
+if there is just one such assignment, intersected with the
+inputs true at the internal point. Use no true inputs at
+nonuniform points. This is persistent and clopen by the
+regular guards, and gives all the chosen edge values. Distinct
+singletons permit independent choices. On larger combinations
+use no raw truths unless specified otherwise. A sign in a
+product with these singleton columns is read on the corresponding
+terminal edges.
+
+\begin{lemma}\label{alignment}
+Suppose an $L$ occurs in $X$. There are a principal cone
+$Y=\up x$ with all terminals rows, a row $b$ and a column $c$
+with the following properties.
+\begin{enumerate}
+\item On $Y$ the proposition $p$ fails just at $x$.
+\item Each terminal assignment of $Y$ is negative and $b$
+is positive against every column, for every compatible mask.
+In fact every raw row has a fixed sign.
+\item Each terminal assignment of $Y$ makes a pure omission
+of $p$ with every positive row, for every compatible mask.
+\end{enumerate}
+In (1) the cone is allowed to carry a further substitution
+on the raw inputs. Its terminal assignments in (2)--(3)
+are their values after this further substitution.
+\end{lemma}
+\begin{proof}
+Since $W\to R'$ fails for the substituted formulas, structural
+completeness gives a further substitution making $W$ a theorem
+and leaving $R'$ false at the new free root. For these new inputs
+any one row assignment has a single sign. Two different signs
+with that row and two copies of columns would give an upper point
+of both signs, contradicting $W$. Both signs occur on edges by
+maximal mixed extension. Every pair of opposite rows omits $p$
+on every compatible pure pair, since otherwise the two rows with
+one column give the same contradiction.
+
+Take an all-negative active successor, then its pure $I$
+restriction and a maximal omission $x$ of $p$ above this
+restriction. The terminals of $Y=\up x$ are negative rows by
+independent lifting. Take any positive row and any column in
+these new inputs. Return to the original raw alphabet by reading
+the further substitution. This gives $b,c$, the indicated
+valuation on $Y$, and specific masks making $b$ positive and
+the terminals of $Y$ negative against $c$, with each of their
+pure pairs with $b$ omitting $p$. If several terminals give the
+same original raw assignment, one can keep any one of their
+masks for each edge in question. An edge with that mask and
+those endpoints has the same theory on the raw letters.
+This proves the initial configuration on $Y\star\{b\}\star\{c\}$.
+
+First let $b'$ be any row positive against $c$ with some mask.
+If some terminal of $Y$ can make a pure truth with $b'$, add
+$b'$ using these choices. The root omits $W$ and sees $L$ at
+$(x,b,c)$. A point in $\ZZ$ must keep $x$, since precisely the
+internal terminals are negative and every strict internal
+advance forces $p$. It must also keep $c$ and at least one
+positive row. Of the three possible positions only $(x,b',c)$
+can fail to see $(x,b,c)$. This contradicts the two demands
+of $\Phi'$. Thus all such pure pairs omit $p$.
+
+Next take a second column $c'$ and choose arbitrary masks with
+$b$ and with each terminal assignment of $Y$. If all internal
+signs remain negative but $b$ changes, the root again omits
+$W$ and sees $L$. Yet $W'$ holds everywhere. To see this,
+a failure needs a point of both signs with $N$ true and $W,l'$
+false. With $c$ alone every two-sign point forces $W$, since
+each internal terminal makes a pure omission with $b$. With
+$c'$ alone only negative signs occur. With both columns one
+must retain $b$. Retaining an internal part as well falsifies
+$N$ by keeping an internal terminal, $b$ and $c'$. With $b$
+alone among the rows, $l'$ holds. Thus $A'_2$ is impossible.
+
+If an internal sign changes, the signs against $c'$ cannot
+all be positive by $G$ at $(x,c')$. At this point $N$ holds
+since every strict internal advance forces $p$, and $Q$
+requires an accessible two-sign point forcing $W$. It must
+be $(x,c')$ itself since all its strict mixed successors are
+upper. Consequently no strict successor of $x$ in $Y$ sees
+both sign groups for $c'$. They are given by Boolean tests
+on the raw assignments, by our choice of masks. Therefore
+$x$ is maximal mixed for these two groups and $Y$ consists
+of $x$ and two terminals. Call the changing row $i$ and the
+other $j_0$. Since $ib$ omits $p$, $G$ makes $b$ negative
+against $c'$. The signs are
+\[
+ \begin{array}{c|cc}
+ &c&c'\\ \midrule
+ i&-&+\\
+ j_0&-&-\\
+ b&+&-
+ \end{array}
+\]
+and all pure pairs omit $p$. At the full team $\Phi'$ again
+requires $A'_2$ in $\ZZ$. With one column $W$ holds on every
+two-sign team. Keeping both columns and all rows retains the
+old $L$. A single row cannot be active. The pair $i,b$ has
+$N$ throughout, and either other pair with the two columns
+has $W'$ since $N$ fails there and no proper subteam can see
+a point with $N$ true and $W,l'$ false. This exhausts the
+cases and proves that no sign can change.
+
+We now have the original configuration with any column in
+place of $c$. The first argument gives pure omissions against
+every row positive anywhere. Use any such row in place of
+$b$ in the second argument. It is positive everywhere. This
+proves all assertions.
+\end{proof}
+
+\section{Recovering the source}
+
+\begin{lemma}\label{good}
+If the free root omits $F'$, there are, in addition to
+$Y$ of Lemma~\ref{alignment}, a cone $Z=\up z$ of negative
+rows with $p$ false just at $z$, and a positive row $a$
+such that every terminal assignment of $Z$ can make a pure
+pair forcing $p$ with $a$.
+\end{lemma}
+\begin{proof}
+Take a $P$ point. The sign partition is now absolute. Choose
+a positive terminal $a$, a column $c_0$ and, from an all-negative
+active successor, a pure negative restriction omitting $p$.
+Extend that restriction to a maximal omission $z$ of $p$.
+For each terminal $t\ge z$ lift $t,a,c_0$ together above
+the $P$ point, using the three groups of the terminal partition.
+The lift sees both signs and forces $N$, since its negative
+restriction is the terminal $t$. It still forces $l'$, so
+$Q$ gives $d$. Its pure row restriction forces $p$ and sees
+the two terminal assignments.
+
+For clarity, a pure point seeing these two assignments and
+forcing $p$ supplies a raw edge forcing $p$ between them.
+Use Boolean guards for the two assignments and their union.
+The implication from $p$ and the union guard to the disjunction
+of the individual guards fails. Structural completeness makes
+the premise a theorem while leaving both guards unproved.
+Since they are regular, Boolean refutations of them give the
+two required assignments after this last substitution.
+Apply it to a valued edge with those endpoints in the new
+inputs and read back the raw letters. This gives the required
+mask. The lifting used here leaves only the indicated two
+assignments on the row restriction.
+\end{proof}
+
+\begin{proposition}\label{extract}
+If $J_B$ or $K_B$ fails in $H$, then $B$ fails in $H$.
+On a simplex, a refutation on $t$ vertices gives a refutation
+of $B$ on at most $t-4$ or $t-5$ vertices, respectively.
+\end{proposition}
+\begin{proof}
+Apply structural completeness to the outer implication. We have
+a substitution proving its entire premise with $F'$ false at
+the free root. Use Lemmas~\ref{alignment} and \ref{good}.
+On
+\[
+                    Y\star Z\star\{a\}\star\{c\}
+\]
+keep the internal valuations on $Y,Z$ and the raw assignments
+of $a,c$. Use the masks of Lemma~\ref{good} on the pairs of
+$Z$ with $a$ as explained before Lemma~\ref{alignment}.
+Give no other combinations any raw truths. All signs and
+all pure omissions of Lemma~\ref{alignment} persist.
+
+A two-sign position must keep $a,c$ and an internal part.
+There $l'$ holds exactly when $Y$ is absent. In fact a
+terminal of $Y$ with $a,c$ gives $W$ with both signs. When
+only $Z$ is present internally, every two-sign position sees
+a terminal of $Z$ with $a,c$ giving an upper point of both
+signs. On this latter part membership in $\ZZ$ requires
+exactly $z,a,c$. Thus $G'$ fails precisely when $z,a,c$
+are retained, allowing any $Y$-part or none. The order
+omitting $E'$ is the copy
+\[
+                       (y,z,a,c),\qquad y\in Y .
+\]
+The full root omits $F'$ since $(x,a,c)$ is an $L$ and
+$(z,a,c)$ is a $P$. The substituted premise forces $B'$ to
+fail at that root in the first case, or $N'\to B'$ to fail in
+the second. In the latter case a witness is still on the copy
+and has $y>x$ since the root omits $N'$. Reading $U',V'$ on
+this copy gives a countermodel to $B$. Its valuation is
+admissible on $Y$ by the slice property. This proves the
+assertion for $H$.
+
+For a simplex pass to a witnessing team for the outer arrow.
+The finite alignment argument of \cite[Lemma 2 and its
+corollary]{one} gives a minimal pure negative omission $S$
+from an $L$, a minimal pure negative omission $M$ from a $P$,
+a common positive row $a$ and column $c$. All pairs from $S$
+with $a$ omit $p$, all pairs from $M$ with $a$ force it.
+In particular $S,M$ are disjoint. Repeating the preceding
+calculation on $SMac$ gives $M_S$ as the copy, and in the
+second case a proper nonempty subset of $S$ suffices for
+the refutation. Since $|M|\ge2$, the two bounds follow.
+\end{proof}
+
+\section{One extra internal vertex}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Since $B'$ entails $N'\to B'$, the implication $J_B\to K_B$
+is intuitionistically valid. By Proposition~\ref{extract} it
+remains to refute $K_B$ when $B$ fails.
+
+Take a rooted countermodel $Y$ for $B$ in which $u$ is dense,
+$v$ regular, $v\le u$ and the root omits $A$. On a simplex
+restrict to a witnessing team. For a failure in $H$ use
+structural completeness and the free root. In the latter case
+adjoin a new least point copying both root values as in
+\cite[Section 5]{types}. This gives an admissible complement
+of the new root while preserving truth by the bounded collapse.
+
+First suppose $Y$ has both terminal values of $v$ and $u$
+fails somewhere. Put $K=Y\star\{\delta\}$, with root $k_0$.
+On $K$ use two persistent predicates
+\[
+\begin{array}{c|cc}
+ k&t_1&t_2\\ \midrule
+ y\text{ alone}&u(y)&v(y)\\
+ \delta\text{ alone}&0&1\\
+ (y,\delta)&0&0
+\end{array}
+\]
+and take
+\[
+        S=K\star M_{\{a_1,a_2\}},\qquad
+        S\star\{b\}\star\{c\}.
+\]
+Use the regular guard $h$ on $S$ for retaining only the $a_i$.
+Define $f$ on $S$ by the table
+\[
+\begin{array}{c|ccc}
+ &\text{no }a_i&\text{just }a_i&\text{both}\\ \midrule
+ k\text{ present}& k\ne k_0&t_i(k)&0\\
+ k\text{ absent}&\text{--}&1&0
+\end{array}
+\]
+where the middle entry uses the index of the retained vertex.
+This is persistent since $t_i(k_0)=0$, and is admissible by
+the choice of coatom and the finite product construction.
+Let $q$ hold at $c$ alone. Put $p$ true at $b,c,bc$ and,
+for $s\in S$, use
+\[
+          p(s)=f(s),\qquad p(s,b)=f(s)\land h(s).
+\]
+At positions with $c$ and an $S$-part give $p$ value zero.
+
+All rows from $S$ are negative and $b$ is positive. This
+gives $D,G$. On the two-sign positions $(s,b,c)$ one has
+\[
+                 N=f,\qquad W=\neg h,\qquad l'=h .
+\]
+Indeed an all-negative active successor exists just when $f$
+fails, and an upper successor of both signs requires an
+accessible $f\land h$, equivalent to access to $h$ by density.
+Regularity gives $l'=h$. Thus $Q$ holds, since $N\land l'$
+at a two-sign position gives $d$. Off those positions an
+active point is all negative.
+
+On the copy of $S$, $\ZZ$ is the failure of $f$. There is
+one $L$ given by $k_0$ with neither $a_i$, and one $P$ given
+by $a_1a_2$ without $K$. We omit the fixed $b,c$ from these
+descriptions. Thus only the full root omits $F'$. Positions
+omitting $E'$ have both $a_i$ and a nonempty $K$-part.
+On a position in $\ZZ$, $W'$ excludes an accessible $f$-truth
+retaining both a $K$-part and an $a_i$. This follows from
+the three displayed identities.
+
+We check $\Phi'$. Its demands arise only when $k_0$ and at
+least one $a_i$ are present. Keep just that $a_i$. For $i=1$,
+the point with $\delta$ supplies $A'_1$, since its $t_1$ is
+false. Any $y$ omitting $u$ supplies $A'_2$, since at each
+accessible $t_1$-failure on $Y$ a terminal with $u$ true
+is accessible. For $i=2$ a terminal omitting $v$ supplies
+$A'_1$. A terminal forcing $v$ together with $\delta$
+supplies $A'_2$. There $t_2$ fails, but each of the two
+separate terminals has $t_2$ true. In each case $k_0$ has
+been lost. Hence the required $\ns n'$ holds as well.
+
+On the part of the copy of $K$ omitting $E'$ where $y$ alone
+is retained internally, $N'$ holds. To fail $V'$ one must
+drop one $a_i$ and see a $t_i$-failure. Dropping both cannot
+work since $k_0$ is unavailable. Thus $V'$ reads $u\land v=v$.
+For $U'$ the witness must also force $\ns W'$. Every failure
+of $t_1$ on $Y$ does so by density of $u$. At any failure of
+$t_2$ a terminal still omitting $v$ supplies a $W'$-truth
+in $\ZZ$ by regularity. Thus $U'$ reads $u$. This part is an
+upper cone within the copy. The source failure gives a failure
+of $N'\to B'$ at the full root. Since no other point omits
+$F'$, the premise of $K_B$ holds. This proves the refutation.
+
+Without the assumptions on $Y$ use $K=Y\star M_{\{\delta,s,t\}}$.
+On $Y$ alone keep the original readings, on either singleton
+$s,t$ use $(1,1)$, and elsewhere use $(0,0)$. In the check
+of $\Phi'$, for either $a_i$ use $\delta$ for $A'_1$ and
+the pair $st$ for $A'_2$. All other calculations are
+unchanged, including $N'$ on the copy of $Y$. This proves
+the unrestricted membership equivalences.
+
+For a minimum simplex refutation with $\kappa(B)\ge3$, the
+first construction always applies. If $v$ is constantly true,
+so is $u$. If $v$ is constantly false, a dense $u$ has just
+the two possible states of truth and omission, the latter
+seeing both. One or two vertices realize the same root theory.
+If $u$ is true everywhere, the support of the regular $v$
+determines the whole theory, again requiring at most two
+vertices. These alternatives contradict minimality.
+The first construction adds just $\delta,a_1,a_2,b,c$.
+Proposition~\ref{extract} and the implication $J_B\to K_B$
+give the stated bounds.
+\end{proof}
+
+The principal cones in Proposition~\ref{extract} can be
+infinite. In particular, the extraction gives no uniform
+way to realize their internal valuations on a finite simplex.
+The numerical increase concerns simplex refutations only.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{one} \emph{One required sign still suffices for the
+full Medvedev uniqueness problem}, \texttt{ml-one-active-sign.tex}.
+\bibitem{types} \emph{Which upper types suffice for the uniqueness
+problem for Medvedev logic?}, \texttt{ml-upper-types.tex}.
+\end{thebibliography}
+\end{document}

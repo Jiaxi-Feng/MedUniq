@@ -1,0 +1,536 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\test}{\mathcal T}
+\title{One varying edge and an entire Boolean class\\ in Medvedev unification}
+\author{Research note}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Under the hypothesis of a strictly weaker structurally complete
+intermediate logic with disjunction, we give a Medvedev theorem in
+each alphabet with the following property. If the output on one
+edge can change while its distinct terminal outputs are held fixed
+at fixed inputs, every output is constant on the class of each
+endpoint. This includes changes first visible at arbitrary depth.
+The main lemma works on a product of two simplices with an arbitrary
+binary matrix. A minimal witness may use several columns. We retain
+all those columns and prove that its rows avoid a second witness.
+The argument also applies to a finite order placed below a simplex.
+The existence of the required unifiers for general Medvedev theorems
+remains open here.
+\end{abstract}
+
+\section{Statement}
+
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. We use $\mathsf{KP}\subseteq H\subseteq
+\ML$ \cite{woj}. Here $\ML$ is validity on all simplices $M_X$,
+the nonempty subsets of a finite nonempty set $X$, ordered by
+reverse inclusion. A point of a simplex is a team. A terminal
+point is a maximal point.
+
+For terms $\boldsymbol\alpha=(\alpha_1,\ldots,\alpha_m)$ in $k$
+raw letters write $\lambda(r)$ for their classical output mask
+at input mask $r\subseteq[k]$. A mask is the set of indices
+assigned true. Let $\mathcal E(r,s)$ be the set of output masks
+at the root of the two-vertex simplex with fixed terminal inputs
+$r,s$, as the input at the root ranges over the subsets of
+$r\cap s$. Write $g_r$ for the double negation of the conjunction
+of literals describing $r$, and $\bar\alpha_{i,r}$ for the truth
+constant given by the $i$th bit of $\lambda(r)$. On orders where
+each point has a maximal extension, $g_r$ says that all accessible
+terminal inputs equal $r$.
+
+\begin{theorem}\label{main}
+Suppose $H\ne\ML$. For every $m\ge2$ there is one theorem
+$\test_m\in\ML$ in $m$ letters with the following property.
+Let $\test_m(\boldsymbol\alpha)\in H$. If
+\begin{equation}\label{pair}
+       \lambda(r)\ne\lambda(s),\qquad |\mathcal E(r,s)|\ge2 ,
+\end{equation}
+then for $t=r,s$ and every $i$,
+\[
+       g_t\to(\alpha_i\leftrightarrow\bar\alpha_{i,t})\in H.
+\]
+The arity $k$ of the inputs is arbitrary.
+\end{theorem}
+
+The earlier test in \cite{five} proved constancy on edges with
+equal inputs. Theorem 10 of \cite{class} proved constancy at
+arbitrary depth using two partners of distinct output types.
+Here one partner suffices.
+
+\begin{theorem}\label{multi}
+Under the same hypotheses on $H,\test_m,\boldsymbol\alpha$,
+consider any persistent input valuation on $P\oplus M_T$, where
+$P$ is any finite nonempty rooted order and every point of $P$
+lies strictly below the entire simplex. Let $\mathcal B$ consist
+of the input masks at its vertices. Suppose for some mask $s$
+and output index $\ell$,
+\[
+ \lambda(s)\notin\lambda[\mathcal B],\qquad
+ \text{bit $\ell$ takes both values in $\mathcal E(r,s)$
+ for every $r\in\mathcal B$}.
+\]
+Then all points of $P$ have the output of the root of $M_T$.
+\end{theorem}
+
+\section{The formula on rectangles}
+
+For a formula $L$ write $L_D(t_1,\ldots,t_n)$ for the translation
+sending bottom to $D$, letters to $D\lor t_i$ and preserving the
+three binary connectives. The result holds on $D$ and elsewhere
+evaluates $L$ on the induced order omitting $D$ with the indicated
+letter values. This follows by induction.
+
+Given a binary formula $B(u,v)\in\ML$ define the following formulas
+in $h,C$. The argument $C$ will be regular in the models used below.
+\begin{align*}
+ I&=\neg C, & e&=C\lor I, &a&=C\to h, &d&=I\to h,\\
+ A&=e\lor a, & R&=e\lor d, & N&=d\to(e\lor h), & V&=a\to(e\lor h).
+\end{align*}
+Put
+\begin{align*}
+ G&=N\to R,& Z&=G\to R,&
+ \Phi&=(Z\to(R\lor N))\to(R\lor G\lor Z),\\
+ b&=V\to A,& w&=b\to A,&
+ \Xi&=(w\to(A\lor G))\to(A\lor G),\\
+ J&=b\to(A\lor d),& F&=G\lor J,& E&=b\lor J .
+\end{align*}
+Finally let
+\begin{align}
+ \Theta &= \neg\neg h\land\Phi\land(N\to A)\land\Xi,\label{theta}\\
+ B^* &= B_E\big(w\to(A\lor V),\ J\to(A\lor d)\big),\label{read}\\
+ K_B(h,C)&=\big(\Theta\land(B^*\to F)\big)\to F .\label{outer}
+\end{align}
+
+Consider the Cartesian product $M_X\times M_D$. A point $(U,L)$
+is a rectangle with nonempty sets of rows and columns. A successor
+shrinks the row set and the column set independently, keeping
+both nonempty. The value of $h$ is an arbitrary upset of $M_X$
+pulled back by the first projection. Given an arbitrary binary
+matrix on $X\times D$, let $C$ hold when all retained entries
+are one. Thus $I$ means all zero. We call a rectangle mixed when
+it omits $e$.
+
+\begin{proposition}\label{matrix}
+For every such matrix and every such $h$, $K_B(h,C)$ holds on
+the product.
+\end{proposition}
+
+We prove the proposition in several steps. Restrict to any
+rectangle forcing $\Theta$, renaming its sets of rows and columns
+$X,D$. By density, $h$ holds on each singleton row set.
+Call $S$ minimal if $h$ fails there and holds on every nonempty
+proper subset of $S$. Write $S+c$ for $S\cup\{c\}$ and $j$ for
+a singleton column set when this causes no confusion.
+An omission of $R$ is a mixed rectangle containing an all-zero
+subrectangle omitting $h$. The dual description with ones applies
+to $A$. The formula $N$ requires that every mixed subrectangle
+omitting $h$ contain an all-zero subrectangle omitting $h$.
+
+Say that $(S,c,j)$ is a witness if $S$ is minimal, is all zero in
+column $j$, row $c$ is one there and $(S+c,j)$ forces $N$.
+In this case the only row sets inside $S+c$ omitting $h$ are
+$S$ and $S+c$. Indeed, an omission involving $c$ must involve
+another row by density and must contain $S$ by $N$ and minimality.
+
+\begin{lemma}\label{seed}
+A rectangle omits $G$ precisely when it contains a witness.
+For fixed $S,j$, if one positive row in column $j$ gives a witness
+then every positive row there does.
+\end{lemma}
+\begin{proof}
+A witness omits $R$ and forces $N$. Conversely pass to a
+subrectangle forcing $N$ and omitting $R$. Some column must be
+mixed. Otherwise there would be columns of both constant signs
+and the positive one, with the same row set, would witness
+failure of $A$, contrary to $N\to A$. On a mixed column $j$,
+$h$ still fails and $N$ holds. Hence $d$ fails. Choose a minimal
+all-zero omission $S$ and any positive row $c$ there.
+
+If $c,c'$ of sign one disagree about the witness property,
+consider $(S+c+c',j)$. Only this rectangle and the two
+rectangles dropping one of $c,c'$ omit $R$ in its cone.
+At the two smaller rectangles $N$ holds at one and $G$ at
+the other. Hence $R,G,Z$ all fail at the original rectangle.
+But no rectangle in its cone forces $Z$ while omitting $R,N$.
+This contradicts $\Phi$.
+\end{proof}
+
+\begin{lemma}\label{zeros}
+If $(S,c,j)$ is a witness then $S$ is all zero in every column
+of $D$.
+\end{lemma}
+\begin{proof}
+Consider another column $k$. If it is all one on $S$, then
+$(S,\{j,k\})$ forces $N$ and omits $A$. Only the full row set
+can omit $h$ and mixing the two colours then retains both
+columns. This contradicts $N\to A$.
+
+Suppose $k$ is mixed on $S$. Now $(S,\{j,k\})$ omits $R$
+and forces $G$. Indeed this is the only omission of $R$
+in its cone, and $N$ fails by $(S,k)$, where $d$ holds.
+Consequently $(S+c,\{j,k\})$ omits $R,G,Z$, using the witness
+in column $j$. No subrectangle can force $Z$ while omitting
+$R,N$. With only $j$ it forces $N$. With only $k$ it forces
+$d$, since every omission of $h$ requires $S$. With both
+columns an omission of $R$ retains $S$ and therefore sees
+$(S,\{j,k\})$, refuting $Z$. This violates $\Phi$.
+\end{proof}
+
+\begin{lemma}\label{move}
+If $(S,c,j)$ is a witness and row $t$ is one in column $k$,
+then $(S,t,k)$ is a witness.
+\end{lemma}
+\begin{proof}
+If $t$ is positive in $j$, apply Lemma~\ref{seed} in $j$.
+The description of omissions of $h$ inside $S+t$, together
+with Lemma~\ref{zeros}, then proves $N$ on $(S+t,k)$.
+If $c$ is positive in $k$, first transfer $c$ to $k$ by the
+same argument and then use Lemma~\ref{seed} there.
+
+It remains to consider the case when $t$ is zero in $j$
+and $c$ is zero in $k$. Suppose $(S+t,k)$ fails $N$.
+A mixed omission of $h$ with $d$ true in its cone must use
+$t$ and miss part of $S$. Shrink those rows to a minimal
+omission $U$. It still contains $t$ and at least one other
+row. At $j$ it is all zero. Now $(U+c,j)$ must fail $N$,
+since otherwise Lemma~\ref{zeros} applied to $U$ contradicts
+the sign of $t$ at $k$. This rectangle is the only omission
+of $R$ in its cone, hence forces $G$.
+
+At $(S+c+t,\{j,k\})$ we therefore have three failures
+$R,G,Z$, using $(S+c,j)$ and $(U+c,j)$. By $\Phi$ some
+subrectangle forces $Z$ and omits $R,N$. It omits $G$, hence
+contains a witness. Its minimal zero set is all zero in both
+columns by Lemma~\ref{zeros}, so is contained in $S$ and
+equals $S$. The witness must use $c,j$, since $t,k$ was
+assumed to fail. Row $t$ cannot remain, as $(U+c,j)$ would
+refute $Z$. But in $S+c$ every omission of $h$ contains $S$,
+all zero in both columns. This forces $N$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{apart}
+Fix a witness $(S,c,j)$. If a rectangle forces $b$ and omits
+$A$, its rows are disjoint from $S$.
+\end{lemma}
+\begin{proof}
+For any minimal omission $W$ all one in a column $k$ we have
+\[
+                   (S\cup W,k)\nf A\lor G .
+\]
+Indeed $W$ gives failure of $A$ and Lemma~\ref{move} gives
+failure of $G$. No proper subrectangle has both failures.
+Failure of $A$ needs all of $W$ and failure of $G$ entails
+failure of $R$, requiring all of $S$. Thus $\Xi$ forces $w$
+at $(S\cup W,k)$. For each $s\in S$, $(W+s,k)$ still omits
+$A$, so must omit $b$ by $w$.
+
+Now in any rectangle omitting $A$ choose an all-one minimal
+omission $W$ in a column $k$ there. If any $s\in S$ remains,
+the rectangle sees $(W+s,k)$, so cannot force $b$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{matrix}]
+Suppose $B^*\to F$ also holds and $F$ fails. By failure of
+$G$ take a witness $(S,c,j)$. By failure of $J$ choose a
+rectangle $(T,L)$ minimal under deletion among those forcing
+$b$ and omitting $A,d$. By Lemma~\ref{apart}, $S\cap T=\eps$.
+At $(S\cup T,L)$, $G$ fails by Lemma~\ref{move} using any
+positive entry of $(T,L)$, and $J$ fails by $(T,L)$.
+
+Within this cone a rectangle omits $J$ exactly when it retains
+all of $T,L$. Indeed every witness to this omission avoids
+$S$ by Lemma~\ref{apart}, and minimality applies inside $(T,L)$.
+Among these rectangles $b$ fails precisely when a nonempty
+part of $S$ is retained, again by Lemma~\ref{apart} and the
+failure of $A$ at $(T,L)$. The induced order omitting $E$
+is therefore
+\[
+              \{(T\cup S',L):\eps\ne S'\subseteq S\}
+                      \ \cong\ M_S .
+\]
+Both readings in \eqref{read} are persistent, so $B\in\ML$
+gives $B^*$ at $(S\cup T,L)$. This contradicts $B^*\to F$.
+No reduction of $L$ to a single column was used.
+\end{proof}
+
+\section{Failure on a model of the smaller logic}
+
+We recall the initial data from \cite{review,side,class}. Under
+strict inclusion there is a formula
+\[
+ B=(\neg\neg u\land(v\to u))\to B_0(u,v)\in\ML\setminus H .
+\]
+There is a rooted model $Y$ with least point $y_0$ omitting
+$u,v,B$, with $u$ dense and $v\le u$. Each point reaches a
+terminal. Its algebra of admissible upsets validates $H$ and
+contains $Y\setminus\{y_0\}$. One takes the free prime-filter
+model after unifying the premise by structural completeness,
+and adjoins a new least point omitting both letters by the
+prefix lemma. Failure of $B_0$ persists downwards.
+We use the deletion product $Y\star M_D$ for nonempty finite
+$D$. A point retains a $Y$-coordinate, a nonempty subset of $D$,
+or both. A successor may advance or delete the coordinate and
+delete vertices, keeping a nonempty result. This product validates
+$H$ for persistent valuations with admissible slices on $Y$
+at each fixed set of vertices, by the product lemma of \cite{review}.
+Further such products simply add disjoint vertices.
+
+Here is the construction from \cite{class}, with the checks for
+the new formulas included. Take $n\ge2$. For each $i\in[n]$ use
+three pairs $\Gamma_i,\mu_i,L_i$ of vertices. Use four further
+vertices $\delta,\zeta,\tau,o$, all sets and additional vertices
+disjoint. Write
+\[
+ \Gamma=\bigcup_i\Gamma_i,\quad
+ M=\{\delta,\zeta\}\cup\bigcup_i\mu_i,\quad
+ W=\{\tau,o\}\cup\bigcup_i L_i,\quad X=Y\star M_\Gamma .
+\]
+The model is $(X\star M_M)\star M_W$. Write $x=(y,D)$, where
+$y$ is the optional coordinate in $Y$ and $D\subseteq\Gamma$.
+The part $x$ can itself be absent. Write $U\subseteq M$,
+$T\subseteq W$ for the other retained vertices and
+$x_0=(y_0,\Gamma)$. Read $u(x),v(x)$ at $y$ when present
+and as true otherwise. Let $C$ hold just on the pure $W$-side,
+so $I$ holds just when $T=\eps$.
+
+A marker $i$ is present if any of these conditions holds.
+\begin{align}
+ &\Gamma_i\subseteq D,\quad y=y_0; \tag{G}\label{g}\\
+ &\mu_i\subseteq U,\quad
+ \big[T\ne\eps\ \text{or}\
+ (\delta\in U\ \text{and}\ (\zeta\in U\ \text{or}\ v(x)=0))\big];
+ \tag{M}\label{m}\\
+ &L_i\subseteq T,\quad\tau\in T,\quad
+ [o\in T\ \text{or}\ U\ne\eps\ \text{or}\ u(x)=0].
+ \tag{L}\label{l}
+\end{align}
+Let $h$ mean that at least one marker is missing. Each absence
+condition is persistent with admissible slices, using the coatom,
+$u,v$ and truth constants in positive combinations. Every terminal
+forces $h$. Any chosen subset of the present markers can be
+disabled without affecting any others. Break every intact pair
+of each chosen index by deleting one member. This leaves the
+nonemptiness of $U,T$ unchanged and never deletes the last
+coordinate.
+
+\begin{lemma}\label{fail}
+With this valuation the root omits $K_B(h,C)$.
+\end{lemma}
+\begin{proof}
+At mixed points $a$ holds just when $T\ne W$, and $d$ reads
+$h$ on the pure part $(x,U)$. With $U$ empty this pure part
+omits $h$ just at $x_0$, and with $x$ absent just at $U=M$.
+
+At mixed points $G$ fails exactly when $x=x_0$. For sufficiency
+retain $x_0$, no $U$, and one vertex of $T$. Here $R$ fails
+and $N$ holds since only \eqref{g} can supply a marker.
+Conversely when $x\ne x_0$ and $d$ fails, the pure part uses
+\eqref{m} for at least one index. Drop $\delta,\zeta$ and keep
+just one vertex of $T$. Every marker remains present since
+$T$ enables \eqref{m}. But $d$ now holds, so $N$ fails.
+The same reasoning applies at every successor still omitting $R$.
+
+To verify $\Phi$, consider a point omitting $R,G,Z$.
+It keeps $x_0$ and sees a point forcing $G$ and omitting $R$.
+Such a point uses \eqref{m} for some index $i$ on its pure
+part. Retain $x_0$, exactly $\mu_i$ in $M$ and one vertex of $T$.
+Here $R,N$ fail. For $N$ delete one member of $\Gamma_i$,
+making $d$ true while \eqref{m} still supplies $i$.
+Every successor omitting $R$ keeps $x_0$ since $\delta$ is absent.
+Thus $Z$ holds as required.
+
+An omission of $A$ retains $W$ and a nonempty $(x,U)$.
+Retaining just one terminal of the latter part together with
+$W$ gives $d$ true and $h$ false by \eqref{l}. Thus $N\to A$
+holds. On the order omitting $A$ we have
+\begin{equation}\label{val}
+ V\ \Longleftrightarrow\ U=\eps\text{ and }u(x)=1,\qquad
+ b\ \Longleftrightarrow\ x\text{ absent},\qquad
+ w\ \Longleftrightarrow\ U=\eps .
+\end{equation}
+For the first assertion, if $U\ne\eps$ or $u(x)=0$, drop just
+$o$ and use \eqref{l}. Otherwise \eqref{g} and \eqref{m} are
+impossible and \eqref{l} cannot cover all indices with a proper
+subset of $W$. For the second assertion a retained $x$ can
+advance to force $u$ and $U$ can be dropped. For the third, a
+nonempty $U$ allows dropping $x$. In particular at any omission
+of $A,G$, drop $U$ while retaining $x_0,W$. This preserves both
+omissions and forces $w$, proving $\Xi$. We have verified $\Theta$.
+
+By \eqref{val}, $J$ fails precisely when $U=M,T=W$, as a witness
+to failure must drop $x$. Thus $F$ fails only at the full root.
+The order omitting $E$ is a copy of $X$ with $M,W$ fixed.
+There the two readings in \eqref{read} are $u(x),v(x)$.
+For the first, drop $U$ and use \eqref{val}. For the second,
+if $v(x)=0$, drop just $\zeta$ and use \eqref{m}. If $v(x)=1$
+then $u(x)=1$, making \eqref{g} impossible. On the pure part
+with a proper subset of $M$, \eqref{m} cannot cover all indices.
+This remains true if $x$ is dropped. The cone at
+$(y_0,\eps)$ in $X$ therefore recovers $Y$, so $B^*$ fails
+there and at the full root by persistence. Hence $B^*\to F$
+holds, proving the claim.
+\end{proof}
+
+\section{Recovering the matrix from a substitution}
+
+For each Boolean output mask $c$ let $g_1$ be its regular
+description and $g_0=\neg g_1$. Define
+\[
+       D_0=g_0\lor g_1,\qquad H_i=g_0\to p_i,\qquad
+       Q_\ell=(p_\ell\to D_0)\to D_0 .
+\]
+Use the conjunction
+\begin{equation}\label{test}
+       \test_m=\bigwedge_{c,i,\ell}
+                   (K_B)_{D_0}(H_i,Q_\ell)
+\end{equation}
+over all $c$ and $i,\ell\in[m]$. In a simplex the order
+omitting $D_0$ is empty or the Cartesian product of the two
+simplices on the vertices of types $g_0,g_1$. There $H_i$
+reads $p_i$ on the part of type $g_0$. Relative double negation
+makes $Q_\ell$ true just when every retained pair of opposite
+types forces $p_\ell$ on its two-vertex team. Thus
+Proposition~\ref{matrix} proves $\test_m\in\ML$.
+
+\begin{proof}[Proof of Theorem~\ref{multi}]
+Suppose $\alpha_i$ holds at the upper root and fails at a
+lower point. Pass to the cone of a maximal omission so that
+$\alpha_i$ fails just at the lower root $r_0$. We recall the
+map of \cite[Section 7]{class}, giving the details for clarity.
+
+Use the model of Lemma~\ref{fail} as a core. Take one marker
+for each point of $P\setminus\{r_0\}$ and one spare for each
+vertex of $T$, adding a spare if needed to have at least two
+indices. Give the six members of the three pairs for each
+vertex spare the label of that vertex. Give all other vertices
+and the optional $Y$-coordinate one fixed label from $T$.
+Let $S$ be the set of retained labels. If $J'$ is the set of
+missing markers, map a point to
+\[
+ \begin{cases}
+ r_0 & J'=\eps,\\
+ \max J' & J'\text{ is a nonempty chain of ordinary point labels},\\
+ S\in M_T &\text{otherwise}.
+ \end{cases}
+\]
+In the first two cases all vertex spares are present and
+$S=T$. The map is increasing. In the last case every successor
+stays in that case and any nonempty subset of the retained
+labels is attainable by deleting the others. In the first
+two cases every strictly higher lower point can be reached
+by disabling its marker alone. One can also disable a spare
+while keeping all labels, and then reach every upper team.
+Thus each cone maps onto the cone of its image. Each terminal
+maps to a singleton. For fixed external data with $Y$ retained,
+$S$ is fixed, and inverse images of upsets are upward conditions
+on missing sets, hence admissible by finite positive combinations.
+Pulling back the given valuation therefore makes $\alpha_i$
+read exactly $h$, since bounded maps preserve and reflect
+forcing by induction.
+
+Adjoin a single vertex with input $s$ by deletion product. Use
+$c=\lambda(s)$ in \eqref{test}. For every $r\in\mathcal B$
+choose two compatible input masks $m_{r,0},m_{r,1}\subseteq
+r\cap s$ realizing the two signs of output bit $\ell$ on
+the edge with inputs $r,s$. At a point retaining both the
+new vertex and a core point $z$, use the following raw input.
+If $z$ has uniform terminal input $r$ and all its terminals have
+one colour $\epsilon$ (one for $C$, zero for $I$), use the
+intersection of the actual input at $z$ with $m_{r,\epsilon}$.
+Otherwise use the empty mask. This is persistent, including
+when either part is deleted. Slices are admissible since
+uniformity of the input and colour are regular tests in the
+core. The new and old pure valuations have been kept unchanged.
+
+The order omitting $D_0$ is exactly the core with the new
+vertex retained, since the new terminal output is absent in
+the core. There $H_i$ reads $h$. The maximal points are
+edges on which the selected masks give exactly the prescribed
+signs. Hence $Q_\ell$ reads $C$ throughout this order. By
+Lemma~\ref{fail} the selected conjunct of \eqref{test} fails,
+contrary to $\test_m(\boldsymbol\alpha)\in H$. The opposite
+change of an output bit is impossible by persistence.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Suppose the asserted implication fails for $r$. Work in the
+prime-filter model of the free $H$-algebra. On a cone forcing
+$g_r$ every terminal has mask $r$. A bit false there is false
+throughout, with its negation true. Hence some bit true there
+fails at a point of the cone. Extend to a maximal omission of
+$\alpha_i$ by taking unions of chains of prime filters.
+In the resulting cone record the truth sets of subformulas
+of $\alpha_i$ and all raw letters. Order distinct records by
+inclusion. This finite order preserves those truths. For an
+implication in a record every larger record contains the
+implication and respects modus ponens. An omitted implication
+has a recorded witness. There is a least record, the only
+omission of $\alpha_i$, and a greatest record, the common
+terminal record above all records. The order is thus of the
+form $P\oplus M_{\{t\}}$. Apply Theorem~\ref{multi} with any
+bit varying in \eqref{pair}. Interchanging $r,s$ gives the
+second assertion.
+\end{proof}
+
+\begin{corollary}\label{eq}
+Equality $H=\ML$ is equivalent to the following requirement.
+For every binary $L\in\ML$ there is an $H$-unifier with a pair
+$r,s$ satisfying \eqref{pair} and some output coordinate taking
+a value different from $\bar\alpha_{i,r}$ somewhere on a
+simplex with terminal input $r$ throughout.
+\end{corollary}
+\begin{proof}
+Under equality use the identity with $r=\{1,2\}$ and $s=\{1\}$.
+A two-vertex team with both inputs $r$ can omit the first letter.
+The converse follows from Theorem~\ref{main} and $H\subseteq\ML$.
+\end{proof}
+
+\begin{corollary}\label{spare}
+Under strict inclusion suppose a unifier of $\test_m$ in the
+same $m$ letters fixes all two-vertex valuations with distinct
+terminal masks. In Theorem~\ref{multi} it suffices for invariance
+that $|\mathcal B|\le 2^{m-1}-1$.
+\end{corollary}
+\begin{proof}
+For each bit $i$ true at the upper root all terminal masks
+contain $i$. Choose a missing mask containing $i$ and vary
+$i$ on each of its edges to those masks. Apply
+Theorem~\ref{multi}. When no bit holds at the upper root the
+conclusion is immediate.
+\end{proof}
+
+The required unifier in Corollary~\ref{eq} must unify $L$
+in $H$. Variation of a substitution on finite frames alone
+does not prove this. The case of arbitrary attachments along
+proper faces is also outside Theorem~\ref{multi}.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{woj} P. Wojtylak, \emph{On a problem of H. Friedman
+and its solution by T. Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{review} \emph{Finite frames and free algebras in
+Friedman's Problem 41}, \texttt{friedman41-followup-review.tex}.
+\bibitem{side} \emph{One constant pure side and the four conditions
+in the Medvedev uniqueness problem}, \texttt{ml-one-side.tex}.
+\bibitem{five} \emph{Five points and the unification of Medvedev
+theorems}, \texttt{ml-five-points.tex}.
+\bibitem{class} \emph{Testing an entire Boolean class with a single
+Medvedev theorem}, \texttt{ml-boolean-class.tex}.
+\end{thebibliography}
+\end{document}

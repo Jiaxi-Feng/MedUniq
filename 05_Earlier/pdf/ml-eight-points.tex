@@ -1,0 +1,564 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\UU}{\operatorname{Up}}
+\title{One eight-point valuation for the uniqueness\\of Medvedev logic}
+\author{Research note}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We reduce uniqueness among structurally complete intermediate
+logics with the disjunction property to a lifting problem at a
+fixed two-generated finite Heyting algebra. Both the frame and
+the valuation are independent of the formula and the logic.
+For each binary Medvedev theorem in a specified family we ask
+for a unifier whose evaluation at the fixed pair of generators
+returns that pair. The four minimal points impose four simultaneous
+requirements. Deleting any one of them admits an explicit
+solution uniform in the logic and formula. Among finite frames of Medvedev validity with the
+specified pair generating their upset algebra, we classify the
+eight-point obstructions admitting a realization without a
+dense inverse. The simultaneous case remains unresolved. The reduction uses the two-colour
+encoding of the companion review.
+\end{abstract}
+
+\section{The fixed algebra}
+
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. We use $H\subseteq\ML$ and the
+Kreisel--Putnam axiom in $H$ \cite{woj}. The logic $\ML$ is
+validity on the nonempty subsets of finite nonempty sets in
+reverse inclusion order, with persistent valuations. We call
+these frames simplices. Put
+\[
+ C=\neg\neg q,\quad I=\neg q,\quad e=C\lor I,\quad
+ U=e\to p,\quad j=(p\to e)\to e,\quad
+ F_0=(C\to p)\lor(I\to p).
+\]
+A point is pure if $e$ holds, mixed otherwise. Consider
+\begin{equation}\label{fam}
+       F=(\neg\neg p\land A(p,C))\to F_0 ,
+\end{equation}
+where $A$ is arbitrary in the displayed arguments.
+
+Define the poset $\TT$ by the following table. The middle
+column gives all immediate successors, ordered towards
+increasing information. The last two columns specify
+the fixed valuation. In a subscript, the first coordinate is
+for $C$ and the second for $I$.
+\[
+\begin{array}{c@{\qquad}l@{\qquad}cc}
+\toprule
+ \text{point}&\text{immediate successors}&p&q\\ \midrule
+ P_{10}&\varnothing&1&1\\
+ P_{01}&\varnothing&1&0\\
+ P_{20}&P_{10}&1&0\\
+ P_{11}&P_{10},P_{01}&1&0\\ \midrule
+ Q_{30}&P_{20}&0&0\\
+ Q_{02}&P_{01}&0&0\\
+ Q_{11}&P_{10},P_{01}&0&0\\
+ Q_{21}&P_{20},P_{11}&0&0\\
+\bottomrule
+\end{array}
+\]
+The cone of $Q_{21}$ has five points. A valuation
+of an input must agree on the overlaps of the cones.
+Each point cone is a bounded image of a simplex, by counting
+vertices of each colour. Thus $\TT$ validates $\ML$.
+In particular it cannot refute a Medvedev theorem.
+
+Let $K=\UU(\TT)$ be its Heyting algebra of upsets, with
+$a,b$ the two truth columns. The pair generates $K$.
+Indeed the principal upsets are defined as follows.
+\[
+\begin{array}{c|l@{\qquad}c|l}
+ P_{10}&q&Q_{30}&C\\
+ P_{01}&I\land p&Q_{02}&I\\
+ P_{20}&C\land p&Q_{11}&(C\to q)\land(I\to p)\land(p\to e)\\
+ P_{11}&p\land(C\to q)&Q_{21}&U\land j
+\end{array}
+\]
+Take unions to obtain all upsets. In fact $|K|=38$.
+For the eight choices of an upset on the four positive points,
+in increasing binary order with $P_{10}$ the least significant
+bit and the points listed as above, the numbers of extensions
+are $1,1,2,4,2,8,4,16$. Each negative point can be included
+independently if all its strict successors are already included.
+
+\begin{theorem}\label{main}
+Using the encoding recalled in Section~\ref{input}, the
+following statements are equivalent.
+\begin{enumerate}
+\item $H=\ML$.
+\item For every $F$ of \eqref{fam} in $\ML$ there are formulas
+$s(p,q),t(p,q)$ such that
+\begin{equation}\label{lift}
+        F(s,t)\in H,\qquad s^K(a,b)=a,\quad t^K(a,b)=b .
+\end{equation}
+Here $F(s,t)$ substitutes $s$ for $p$ and $t$ for $q$.
+\item For every such $F$ an $H$-unifier, with arbitrarily many
+input letters allowed, realizes the prescribed $p$ and $C$
+on $\TT$ under some persistent valuation of its inputs.
+\end{enumerate}
+\end{theorem}
+
+The first implication uses the identity and the second is
+immediate. Any unifier in item 3 can be converted to
+one in item 2. Replace each input by a formula defining
+its value in $K$. This gives a unifier $(s,t_0)$ with the right
+first value and the right double negation of the second value.
+Use $t=\neg\neg t_0\land(\neg\neg q\to q)$. The second conjunct
+is intuitionistically dense, so $\neg\neg t$ and $\neg\neg t_0$
+are equivalent. On the given frame $t$ has exactly value $b$.
+
+\section{The earlier encoding used in the proof}\label{input}
+
+Here is the precise input from the section on one dense
+and one regular proposition in \cite{review}, in particular
+equation (26) and the proof under \emph{Realizing the readings}.
+If $H\subsetneq\ML$, there is a formula $F=\Psi_B$ of
+\eqref{fam} belonging to $\ML$ with the following refutation.
+We use the final disjunction up to intuitionistic equivalence.
+
+There is an internal rooted model $Y$ with least point $x_0$,
+a fresh predecessor of the free canonical model. Write
+$r=Y\setminus\{x_0\}$. Two definable upsets $v\subseteq u$
+are contained in $r$. Use three markers
+$\lambda,\lambda',\mu$ and two exterior vertices $1,2$.
+Writing $M_V$ for the simplex on $V$, the refutation is on
+\[
+ Z\star M_{\{1,2\}},\qquad
+ Z=Y\star M_{\{\lambda,\lambda',\mu\}} .
+\]
+The product $\star$ allows independent advances and deletion
+of coordinates, retaining at least one. Call $Z$ the $C$-side
+and $M_{\{1,2\}}$ the $I$-side. The parameter $C$ holds
+exactly on the pure $C$-side. The first letter, written $p_*$
+here, is true on each pure side except at its root.
+It is false at mixed points retaining both exterior vertices.
+On the two singleton exterior slices the values are as follows,
+where $\gamma$ is either $\lambda$ or $\lambda'$.
+\begin{equation}\label{table}
+\begin{array}{lcc}
+\toprule
+ \text{point of }Z &1&2\\ \midrule
+ x\in Y\text{ alone}&r(x)&r(x)\\
+ \gamma\text{ alone}&1&0\\
+ \mu\text{ alone}&0&1\\
+ (x,\{\gamma\})&u(x)&0\\
+ (x,\{\mu\})&0&v(x)\\
+ \text{at least two markers, with or without }x&0&0\\
+\bottomrule
+\end{array}
+\end{equation}
+The product validates $H$ under all persistent input valuations
+whose slices, on fixing the markers and exterior vertices, are
+in the given algebra on $Y$. This is the prefix and finite
+product closure used in \cite{review}. In particular $r,u,v$
+are allowed. We make no assumption of validity under arbitrary
+upsets of an infinite frame.
+
+The earlier construction starts with an omitted Medvedev
+theorem $B=(\neg\neg u\land(v\to u))\to L(u,v)$, makes the
+premise true by structural completeness and adjoins the predecessor.
+The five extra vertices allow $\Psi_B$ to read $B$ on an
+induced copy of $Y$. The finite decoding in \cite{review}
+establishes $\Psi_B\in\ML$. The new argument below starts
+with \eqref{table} and uses no bound on the complexity of $L$.
+
+\section{Transport from eight points}
+
+\begin{lemma}\label{transport}
+Suppose a substitution $(\alpha,\beta)$ realizes $p,C$ on
+$\TT$. On the product of Section~\ref{input} it admits a
+valuation by the allowed upsets for which $\alpha=p_*$ and
+$\neg\neg\beta$ is precisely the pure $C$-side.
+\end{lemma}
+\begin{proof}
+At each of the eight points record the mask of input letters
+true there. Use grade $3$ at the $Z$-root, grade $2$
+at a strict point of $Z$ with row $00$ in \eqref{table}, and
+grade $1$ at any other point of $Z$. For an exterior coordinate
+use grade $2$ on the pair and grade $1$ at a singleton. Use
+grade zero for a deleted coordinate. Write $g$ for the resulting
+pair of grades. Grades decrease weakly on advances, by persistence
+of the two columns and the root convention.
+
+At every point forcing $p_*$ we want the mask of $P_g$.
+These are precisely the four possible positive grades. At
+such a point the grade map is bounded onto the cone of $P_g$.
+For the pure grade $2$ on the $C$-side, each $00$ row has a
+successor with nonzero row, by retaining just one marker or
+advancing from $x_0$ to the old root. At a positive mixed
+point the row is already nonzero and the exterior is a
+singleton. The mixed successors stay positive and either
+coordinate can be deleted. These observations give the back
+conditions.
+
+At each maximal omission of $p_*$ we want the mask of $Q_g$.
+We verify the full list of possibilities.
+\begin{enumerate}
+\item The two pure roots have grades $(3,0)$ and $(0,2)$.
+The first sees pure positive grades $2$ and $1$, witnessed
+by a pair of markers and one marker. The second sees
+the positive exterior singleton grade.
+\item A mixed maximal omission cannot retain both exterior
+vertices since the pure exterior pair still omits $p_*$.
+It cannot retain the $Z$-root for the analogous reason.
+For a nonzero row a failed entry is maximal only at a
+single marker alone. Indeed an internal point alone has
+two equal entries. A point with both an internal point and
+a marker can drop the former and retain the wrong marker
+whenever its nonzero row has a failed entry. At the wrong
+marker alone the two strict successors are pure of unit
+grade. This gives $Q_{11}$.
+\item For a $00$ row at a mixed maximal omission the grade
+is $(2,1)$. All strict successors force $p_*$. Every strict
+mixed successor therefore has grade $(1,1)$ and at least
+one exists by the nonzero-row advance above. Deleting the
+exterior coordinate gives $P_{20}$. The two pure terminal
+grades are also reached. These are precisely the strict
+successors required by $Q_{21}$.
+\end{enumerate}
+
+We need a definable valuation producing these masks.
+For any grade $g$ in the eight-point table let $L_g$ mean
+grade at most $g$ componentwise, and $S_g$ mean grade at
+most $g$ and unequal to $g$. These are persistent and have
+allowed slices. Indeed row nonzeroness is the disjunction of
+the two entries of \eqref{table} and being off the $Z$-root
+uses $r$ on the full marker slice. For an input $d$ use
+\begin{equation}\label{value}
+ \bigvee_{d\in P_g}(p_*\land L_g)
+ \ \lor\
+ \bigvee_{d\in Q_g}
+       \bigl(L_g\land(p_*\leftrightarrow S_g)\bigr),
+\end{equation}
+where membership in $P_g,Q_g$ denotes membership in their
+masks. At a positive point of grade $h$ the positive terms give
+exactly the mask of $P_h$. A negative term can contribute
+only when $h$ is strictly smaller than $g$, in which case
+$P_h$ is a strict successor of $Q_g$ by the table.
+At a maximal omission the equivalence $p_*\leftrightarrow S_g$
+holds on the whole cone for its grade $g$. No other negative
+grade contributes since $L_g$ and omission of $S_g$ pin the
+grade. Thus \eqref{value} gives precisely the requested masks.
+Its slices are allowed by the product closure. This avoids
+assuming that the set of maximal omissions is definable.
+
+Every omission extends to a maximal omission by unions of
+chains of prime filters after the finite coordinates stabilize.
+Boundedness on positive cones and the cones of maximal
+omissions gives truth and failure of $\alpha$ there. Persistence
+gives all remaining failures. At maximal points the two masks
+of unit grade give the correct signs of $\beta$, proving the
+assertion about $\neg\neg\beta$.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+Under strict inclusion take the formula and product refutation
+from Section~\ref{input}. A unifier in item 3 would reproduce
+the refutation by Lemma~\ref{transport}. But every $H$-theorem
+holds on that product under the allowed valuation. This
+contradiction proves item 1.
+\end{proof}
+
+\section{Deleting one requirement at a time}
+
+\begin{theorem}\label{delete}
+For each $F$ of \eqref{fam} in $\ML$, deleting any one of the
+four minimal points of $\TT$ permits \eqref{lift} on the
+remaining frame. The following substitutions work uniformly,
+with $t=q$ in every row.
+\[
+\begin{array}{c|l}
+  \text{deleted point} & s\\ \hline
+ Q_{30}&p\lor C\\
+ Q_{02}&p\lor I\\
+ Q_{11}&U\land(p\lor(p\to e))\\
+ Q_{21}&U\land j
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+On the fixed valuation, $U$ fails exactly at the two pure
+negative points. The implication $p\to e$ fails exactly at
+$P_{11},Q_{21}$, and $j$ fails just at $Q_{11}$. Thus
+each row changes $p$ only at the indicated point.
+In the first two rows a disjunct of $F_0$ becomes a theorem.
+
+For the last two rows suppose $F(s,q)\notin H$. Apply
+structural completeness to the outer implication. Use the
+product of two canonical cones with maximal pure omissions of
+the substituted $s$ at their roots, one of each colour, as
+in \cite[Lemma 6 and proof of Theorem 1]{lift}. For clarity,
+the substitution given by structural completeness makes the
+whole premise true. Its input letters have their canonical
+values on the pure sides and are false on mixed pairs.
+Pasting with two fresh complementary guards gives validity of
+$H$ for these values. We suppress the substitution in what
+follows. In particular $s$ is dense, agrees with $p$ on pure
+points and is true at every strict pure successor.
+The product root refutes $F$ with first value $s$.
+
+For the third row every pair of maximal coordinates forces
+$U$. Its only strict successors are pure, hence
+$p\lor(p\to e)$ holds there. Thus all entries of the terminal
+matrix for $s$ are positive. The all-positive matrix lemma
+of \cite[section on terminal matrices]{review}, also proved
+in \cite{eight}, gives a finite simplex realization of the
+root theory in $s,C$. This contradicts $F\in\ML$.
+
+For the last row suppose a pair of strict successors of the
+pure roots has $s$ true at all pairs of maximal coordinates
+above it. At a pair of maximal coordinates $j$ implies $p$,
+since all strict successors there are pure. Thus all these
+maximal pairs force $p$. Each mixed successor reaches such
+a pair, so $j$ holds at the given pair. Its pure successors
+all force $p$, hence $U$ holds as well. This proves the
+no-defect condition on the product. The no-defect lemma
+\cite[Lemma 12]{lift} gives a finite simplex refutation of
+$F$, again impossible.
+\end{proof}
+
+Combining different unifiers on the four generated cones
+requires agreement on the values of their inputs and a proof
+of theoremhood for the resulting single substitution.
+
+
+\section{Smaller tests and the role of the eighth point}
+
+Here a target is a finite poset with a prescribed dense $p$
+and a prescribed $q$. Realization asks for the given $p$ and
+$\neg\neg q$. A substitution $(\alpha,\beta)$ has a dense inverse
+if a further substitution recovers $p,\neg\neg q$ from
+$\alpha,\neg\neg\beta$ under $\neg\neg p$ in intuitionistic
+logic. This property is stronger than the realization required
+in Theorem~\ref{main}.
+
+\begin{proposition}\label{small}
+Fix $F$ of \eqref{fam} in $\ML$. Suppose no $H$-unifier of
+$F$ realizes a finite target. The target has at least seven
+points. At seven points realization by any substitution is
+equivalent to having a dense inverse. There is a substitution
+realizing $\TT$ with no dense inverse.
+\end{proposition}
+\begin{proof}
+Apply the four unifiers of Theorem~\ref{delete} with the
+prescribed input valuation. The first two force the presence
+of a pure omission on each side. Each has a terminal extension
+forcing $p$, giving four pure points. The last two unifiers
+are inflationary in $p$ at this valuation. Failure of the
+third to realize it gives a mixed omission with $U$ and
+$p\to e$ true. Failure of the fourth gives a mixed omission
+with $U$ and $j$ true. Choose each maximal among mixed
+omissions extending its witness. They remain distinct and
+incomparable since $p\to e$ and $j$ imply $e$ together.
+The second reaches a mixed point forcing $p$, giving seven
+points in all.
+
+At equality the two pure omissions give two-point chains.
+Neither can be above the two mixed omissions by $U$.
+The first mixed omission therefore gives the fork on the
+two terminals. The second gives a predecessor of the positive
+fork on those very terminals. These are exactly the compatible
+tests for a dense inverse in \cite[Proposition 15]{lift}.
+In particular there is no choice of different input masks at
+the two occurrences of the same terminal.
+
+For an example on $\TT$ put $d(h)=\neg\neg h\to h$ and take
+\[
+          \beta=q,\qquad
+          \alpha=p\lor\bigl(U\land j\land(e\to d(h))\bigr).
+\]
+Let $h$ hold exactly at the two terminals. The extra disjunct
+fails at $Q_{21}$ because $P_{20}$ omits $d(h)$, and at the
+other negative points by $U$ or $j$. This realizes $\TT$.
+On the seven-point test, however, the pure points above the
+mixed omissions are terminals, where $d(h)$ is always true.
+At the positive fork root the input $p$ must be true, since
+otherwise $p\to e$ would hold there, precluding the output.
+At its new predecessor the extra disjunct then holds, an
+impossibility. This is also the example of
+\cite[Proposition 14]{lift}.
+\end{proof}
+
+There is a more precise statement when the two displayed values
+generate the whole upset algebra. This assumption makes any two
+distinct points distinguishable by a formula in the two letters.
+
+\begin{proposition}\label{shape}
+Suppose a finite target validates $\ML$ as a frame, its two
+values generate its upset algebra, and it has at most eight
+points. Suppose no $H$-unifier of the given $F$ realizes it,
+but some substitution without a dense inverse realizes it.
+Then the target is isomorphic, including the two truth columns,
+to $\TT$ or to the variant $\TT'$ in which $Q_{21}$ has
+only $P_{11}$ as immediate successor.
+\end{proposition}
+\begin{proof}
+There are exactly two terminals. Indeed a terminal forces $p$,
+and terminals with the same $q$-value would be indistinguishable.
+Let $t,z$ be maximal pure omissions on the respective sides.
+Use the two maximal mixed omissions $f,d$ from the preceding
+proof, with $p\to e$ true at $f$ and $j$ true at $d$.
+Choose a mixed positive successor $k$ of $d$.
+The preceding proposition leaves exactly one extra point.
+
+If all pure positive points are terminals, every mixed
+positive point has the same binary theory. Its mixed successors
+all have $p$ true and $q$ false, and it reaches the two
+terminals. Induction on formulas, or the bounded map to the
+positive fork, proves the assertion. Hence $k$ is the only
+mixed positive point. The cones of $t,z,f,d$ are now exactly
+the seven-point test, regardless of any additional negative
+point. Restriction of the realizing substitution would yield
+a dense inverse. Thus the extra point $c$ is pure, positive
+and nonterminal.
+
+It must lie on the $C$-side and omit $q$, since otherwise it
+has the same two-letter theory as its terminal. Its only
+strict successor is $P_{10}$. Neither $f$ nor $k$ can see $c$.
+To verify this, in any finite frame validating $\ML$ the
+least pure restrictions at a mixed point admit independent
+advances, by the pasting schema of \cite[Lemma 6]{lift}.
+Indeed the finite upset algebra has the frame itself as its
+prime-filter order, so the same proof applies. If either
+point saw $c$, advancing its pure $C$-restriction to the
+terminal and keeping the other terminal would give a strict
+mixed successor. But $f$ cannot have one by maximality and
+$p\to e$, and $k$ is the only positive mixed point.
+
+We show that $t$ sees $c$. Suppose
+$t$ does not. Use the unifier of \cite[Theorem 13]{lift},
+\[
+ s=(e\to(h\to p))\land(p\lor e),\qquad
+ \alpha=s\lor\bigl((e\to s)\land((s\to e)\to e)
+                                    \land(e\to h)\bigr),
+ \quad \beta=q .
+\]
+Make $h$ true just on the pure points other than $c$.
+This is persistent under the supposition. On pure points
+$\alpha=p$ and on mixed points $s=p$, since every mixed
+point has only positive pure successors. If $d$ sees $c$,
+the factor $e\to h$ prevents a change at $d$, and at $f$
+the factor $((s\to e)\to e)$ does so. This would realize
+the target. If $d$ does not see $c$ either, the seven-point
+test already occurs. Hence $t$ sees $c$.
+
+The only remaining choice is whether $d$ sees $c$.
+The orders are then exactly $\TT$ and $\TT'$ respectively.
+Persistence forces $q$ false at $t$ since $c$ omits it.
+This determines the two truth columns as claimed.
+\end{proof}
+
+\begin{proposition}\label{variant}
+Theorem~\ref{main} holds with $\TT'$ in place of $\TT$.
+Its upset algebra has 42 elements. There is a substitution realizing both targets with no
+dense inverse.
+\end{proposition}
+\begin{proof}
+The modified cone is a predecessor of a two-ended fork,
+covered by a simplex on two vertices of one colour and one
+of the other. Send the full team to the predecessor, proper
+mixed teams to the fork and pure teams to the corresponding
+terminal. The formulas for principal upsets still work
+after replacing the formula for $Q_{21}$ by
+$U\land j\land(C\to q)$. Thus the argument about two generators
+is unchanged. The count on the positive points changes only
+for the subset $\{P_{10},P_{01},P_{11}\}$, which now permits
+eight choices of negative points in place of four.
+
+Use the product of Section~\ref{input} again. This time assign
+grade $2$ on the strict $C$-side exactly when all three markers
+are retained. Use grade $1$ on the other strict $C$-points,
+and keep grade $3$ at its root. No mixed positive point
+retains all three markers. Nor does any maximal mixed
+omission. Indeed one can keep just a wrong marker and the
+exterior singleton, still omitting $p_*$. Every pure
+grade $2$ point can drop a marker to reach grade $1$,
+and grade $2$ is reached from the root by keeping just
+the three markers.
+
+Consequently all mixed maximal omissions have grade $(1,1)$.
+Use the mask of $Q_{11}$ if there is no strict mixed successor
+and the mask of the modified $Q_{21}$ otherwise. In the latter
+case all strict mixed successors map to $P_{11}$, with
+the two terminal grades as pure successors. This is just the
+modified cone. For definability, replace the two mixed
+negative conditions of \eqref{value} by
+\[
+  L_{11}\land(e\to p_*)\land(p_*\to e),\qquad
+  L_{11}\land(e\to p_*)\land((p_*\to e)\to e)
+\]
+respectively, where $L_{11}$ means grade at most $(1,1)$
+and $e$ means that a side has been deleted. At the maximal
+mixed failures these select exactly the indicated masks.
+At positive points the first can contribute only on the two
+pure unit grades, and the second only at those grades or
+$P_{11}$. Neither contributes at a pure omission. All
+conditions are allowed since the new grade test on the
+marker set is finite. The same proof as Lemma~\ref{transport}
+therefore applies.
+
+For both frames take
+\[
+ \alpha=p\lor\bigl(C\land(p\to(q\lor\neg q))\bigr),\qquad
+ \beta=q .
+\]
+At $Q_{30}$ the extra disjunct is excluded by $P_{20}$.
+At every other negative point $C$ fails. Thus the given
+valuation realizes the target. Yet on any two-point chain
+where the terminal forces $q$, the bottom must force
+$\alpha$. If $p$ fails there, every point forcing $p$
+is terminal and decides $q$. The pure positive-sign chain
+test for a dense inverse is impossible.
+\end{proof}
+
+In particular, under strict inclusion these two shapes are
+both attained as obstructions for the separating $\Psi_B$.
+The qualification about the displayed generators in
+Proposition~\ref{shape} is needed in the proof. The result
+concerns finite targets for the stated notion of realization.
+
+\section{The point left open}
+
+The finite frame is fixed, but the first condition in
+\eqref{lift} is theoremhood in $H$. It cannot be checked
+merely by evaluating the substitution in $K$. For example,
+the identity always satisfies the two equations in $K$.
+Moreover every individual cone of $\TT$ is covered by a
+simplex, and the theorem above supplies much more than
+separate lifts on individual cones. What is missing is a
+proof that an $H$-unifier can meet the four requirements
+jointly for every Medvedev theorem of \eqref{fam}, or an
+actual structurally complete logic with disjunction for
+which this fails.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{woj} P. Wojtylak, \emph{On a problem of H. Friedman
+and its solution by T. Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{review} \emph{Finite frames and free algebras in
+Friedman's Problem 41}, companion research note,
+\texttt{friedman41-followup-review.tex}.
+\bibitem{eight} \emph{Eight vertices for a two-colour fragment
+of the Medvedev uniqueness problem}, companion research note,
+\texttt{ml-eight-vertices.tex}.
+\bibitem{lift} \emph{Lifting valuations on finite simplices
+and the uniqueness of Medvedev logic}, companion research note,
+\texttt{ml-simplex-lifting.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,286 @@
+% !TeX root = ../main.tex
+Proposition~\ref{prop:T} proves \eqref{eq:reflection}.
+It lets us pass from $\Tr(A)$ in $K^+$ to $A$ in $K$.
+To prove (III) we need a step in the other direction \textit{within the same logic}.
+
+Fix $B\in\Med$.
+We seek a formula $F_B$ with $B$ as a conjunct.
+Every $K\in\D$ containing $F_B$ should also contain $\Tr(F_B)$.
+For the proof that $F_B\in\Med$ we need the descent argument of Section~\ref{sec:main}.
+Given a simplex refuting $F_B$, we must produce a simplex with fewer vertices refuting $\Tr(F_B)$.
+
+\subsection{The Order of Construction}
+
+It is tempting to take $\Tr(F_B)$ as a second conjunct of $F_B$.
+This is impossible, since $\Tr(F_B)$ already contains a relativized copy of $F_B$ and is longer than $F_B$.
+We shall instead describe the syntax of $F_B$ so that we can evaluate its translation.
+
+How can we describe $F_B$ before we have finished writing it?
+We leave one place blank and describe the resulting expression, treating the blank as a single symbol.
+We then fill the blank with that description.
+
+More precisely, a \textit{template} is a formula in which an extra symbol $\bullet$ may stand in place of a letter.
+It may occur any finite number of times.
+For a template $A$ we shall construct an ordinary formula $\Desc_*(A)$ describing its syntax.
+For every subformula $t$ of $A$, including $A$ itself, put
+$$\bar t:=t[\bullet:=\Desc_*(A)].$$
+For example, the template $A=p\to\bullet$ has just three subformulas, $p,\bullet,A$.
+Their replacements are $p$, $\Desc_*(A)$ and $p\to\Desc_*(A)$, respectively.
+The description itself contains no blank, so the operation stops after this one replacement.
+
+Choose the letters $c,d,h$ of Section~\ref{sec:reflection} outside $B$ and reserve them for the translation.
+The templates under consideration will omit these letters, as will their descriptions.
+We shall also use two fixed formulas $\Phi$ and $\Omega$ independent of the template.
+Put
+\begin{equation}\label{eq:req}
+    \Req_A:=(\Phi\wedge\Desc_*(A))\to\Omega.
+\end{equation}
+\Needspace{6\baselineskip}
+A refutation supplies a point forcing the description and $\Phi$ but omitting $\Omega$.
+We require the following two properties of this construction.
+\begin{enumerate}[label=(\alph*)]
+    \item
+    If a simplex refutes $\Req_A$, a simplex with fewer vertices refutes $\Tr(\bar A)$.
+    \item
+    If $\Tr(\bar A)\notin K$ for $K\in\D$, then $\Req_A\notin K$.
+\end{enumerate}
+
+To see the use of these properties, suppose $\Phi$ and $\Omega$ have been written down.
+We can then form the template
+\begin{equation}\label{eq:template}
+    A:=B\wedge\bigl((\Phi\wedge\bullet)\to\Omega\bigr).
+\end{equation}
+Filling its one blank gives $F_B:=\bar A=B\wedge\Req_A$.
+Since $B\in\Med$, a simplex refuting $F_B$ refutes $\Req_A$, so (a) applies.
+If $F_B\in K$, then $\Req_A\in K$ by conjunction elimination, so (b) gives $\Tr(F_B)\in K$ by contraposition.
+
+To evaluate $\bar A$ we proceed in two steps.
+First evaluate the description, which treats $\bullet$ as a single symbol.
+Then evaluate the template, using the value just obtained wherever $\bullet$ occurs.
+For $\Tr(\bar A)$ both evaluations must be relative to $E$.
+We now develop the description.
+Section~\ref{sec:checks} gives the fixed checks on these evaluations, and Section~\ref{sec:diagonal} proves (a) and (b).
+
+\Needspace{8\baselineskip}
+\subsection{Four Colors}\label{sec:colors}
+
+Consider again $p\to\bullet$.
+At any point of the model we must refer to three expressions at once, the implication itself and its two immediate subformulas.
+We attach three vertices of different colors to the point.
+Colors $1,2,3$ stand for the whole implication, its antecedent and its consequent, respectively.
+Color $0$ is reserved for the part of the model on which we evaluate formulas.
+Write $J:=\{1,2,3\}$ and $\Cols:=\{0,1,2,3\}$.
+
+Two letters $a_1,a_2$ suffice to color the vertices of a simplex.
+For $i=0,1,2,3$ let $\beta_i$ be the conjunction of literals corresponding to $00,01,10,11$, respectively.
+A digit $0$ means the negated letter and $1$ the letter itself.
+For example, $\beta_1=\neg a_1\wedge a_2$.
+At a singleton each letter or its negation holds, so there is a unique $i$ such that $\beta_i$ holds.
+We call $i$ the \textit{color} of the vertex.
+
+We need to restrict a team to certain colors and evaluate a formula on the remaining vertices.
+For $S\subseteq\Cols$ put
+\begin{itemize}
+    \item
+    $\gamma_S:=\neg\neg\bigvee_{i\in S}\beta_i$.
+    By the singleton test in Section~\ref{sec:prelim}, this holds iff every vertex of the team has a color in $S$.
+    \item
+    $\delta_S:=\bigvee_{i\in S}\gamma_{\Cols\setminus\{i\}}$.
+    This holds iff at least one color in $S$ is absent.
+    \item
+    $[S]P:=(\gamma_S\to P)$.
+    If no vertex has a color in $S$, this implication is vacuously true.
+    Otherwise the team of all vertices whose colors lie in $S$ is the least successor forcing $\gamma_S$.
+    By persistence, it suffices to test $P$ there.
+\end{itemize}
+We may list the colors in a subscript or inside brackets.
+For example, $[02]P$ tests $P$ on the part of the team with colors $0$ and $2$.
+
+We shall also need to attach colored vertices to points of an arbitrary rooted frame $X$.
+Use the connected product $X\odot\M_V$, where the vertices of $V$ have colors in $J$.
+Make $a_1,a_2$ false everywhere on pure $X$.
+Then $\beta_0$ holds throughout $X$.
+For a pair $(x,U)$ we can treat $x$ as the part of color $0$.
+
+Indeed, a double negation holds at $(x,U)$ iff it holds at both pure successors $x$ and $U$.
+One direction is persistence.
+For the converse, every mixed successor has a pure successor.
+Thus, under the assumption on $x$ and $U$, each successor has a further successor forcing the formula under the double negation.
+It follows that $\gamma_S$ holds at the pair iff $0\in S$ and every vertex in $U$ has color in $S$.
+To evaluate $[S]P$, retain $x$ iff $0\in S$ and restrict $U$ to the colors in $S$.
+Discard any empty part.
+The result, when nonempty, is again the least successor forcing $\gamma_S$.
+If nothing remains, $[S]P$ holds vacuously.
+
+\subsection{Subformulas and Their Labels}
+
+A position alone identifies neither the subformula nor the operation used to evaluate it.
+We need to record both.
+For example, $p\to q$ and $q\to p$ are distinct subformulas of $(p\to q)\wedge(q\to p)$, but the same clause for implication applies to both.
+
+Expand all abbreviations in $A$.
+Once $A$ is fixed, each distinct subformula $t$ will receive a fresh letter $m_t$, its \textit{mark}.
+Repeated occurrences of $t$ use the same mark.
+Write $k(t)$ for the triple of subformulas associated with $t$, and $\vec m_{k(t)}$ for the corresponding triple of marks.
+$$k(t):=\begin{cases}
+    (t,t,t) &\text{if $t$ is a leaf},\\
+    (t,u,v) &\text{if $t=u\circ v$}.
+\end{cases}$$
+Here a leaf is a letter, $\bot$ or $\bullet$.
+A vertex of color $i\in J$ whose singleton forces $m_t$ is called a \textit{marker} for $t$ in position $i$.
+
+Three propositional letters, denoted by $\Eq,\Op,\Out$, record relations among markers.
+The letter $\Eq$ will hold on triples for three copies of the same subformula.
+For a compound $t$ we use $\Op$ on the triple for $k(t)$.
+We use $\Out$ on the triple for $k(A)$ to identify the whole template.
+
+To ensure that a refutation supplies markers of every color in $J$, choose a further letter $\fflag$.
+We can now specify the consequent of \eqref{eq:req} by putting
+$\Omega:=\bigvee_{i\in\Cols}[i]\fflag.$
+If a team omits $\Omega$, each color occurs, since an absent color would make its disjunct vacuously true.
+Moreover, the full subteam of each color omits $\fflag$.
+
+Each subformula $t$ also has a \textit{label} $\ell(t)$ that specifies the clause for evaluating it.
+For a compound this is its outer connective.
+For $\bot$ and $\bullet$ the label is the symbol itself.
+Most letters can share one label, written $\Ord$.
+
+Consider the color letter $a_1$ used to write the description.
+It may also occur in $A$ itself when we expand $\Phi$ in \eqref{eq:template}.
+The two evaluations must use the same value for this particular letter.
+The same applies to $a_2,\fflag,\Eq,\Op,\Out$ and to the letters used to write the labels themselves.
+
+If we use $k$ letters as bits, we need $6+k$ individual letter labels, three further leaf labels $\bot,\bullet,\Ord$ and three connective labels $\wedge,\vee,\to$.
+Thus, $2^k\ge 12+k$ suffices.
+For $k=4$ we have equality.
+Choose four new letters $b_1,b_2,b_3,b_4$ and put
+$$\Bits:=\{a_1,a_2,b_1,b_2,b_3,b_4,\fflag,\Eq,\Op,\Out\}.$$
+Each $b\in\Bits$ has label $b$.
+All other letters of the template are \textit{ordinary letters} and have label $\Ord$.
+The ten letters of $\Bits$ can be fixed before the template is chosen.
+The marks $m_t$ are chosen afterwards, distinct from all letters already in use.
+
+\Needspace{12\baselineskip}
+In the following table the row gives the values of $b_1,b_2$ and the column those of $b_3,b_4$.
+\begin{center}
+    \begin{tabular}{@{}c@{\hspace{1.3em}}cccc@{}}
+        \toprule
+        $b_1 b_2\backslash b_3 b_4$ & $00$ & $01$ & $10$ & $11$\\
+        \midrule
+        $00$ & $\bot$ & $\wedge$ & $\vee$ & $\to$\\
+        $01$ & $\bullet$ & $\Ord$ & $a_1$ & $a_2$\\
+        $10$ & $b_1$ & $b_2$ & $b_3$ & $b_4$\\
+        $11$ & $\fflag$ & $\Eq$ & $\Op$ & $\Out$\\
+        \bottomrule
+    \end{tabular}
+\end{center}
+Let $\Tag_\ell$ be the conjunction of the four literals specified by the entry for $\ell$.
+For example, $\Tag_\bullet=\neg b_1\wedge b_2\wedge\neg b_3\wedge\neg b_4$.
+The symbol $\bullet$ occurs only in the name of this formula.
+A singleton forces exactly one $\Tag_\ell$ because it decides each bit.\footnote{A larger team need not force any tag.
+In Example~\ref{ex:two}, take $b_1$ in place of $p$.
+The root forces neither $b_1$ nor $\neg b_1$.}
+
+\subsection{The Description}
+
+We now express the requirements on the markers by formulas.
+First, for a given mark $p$ we need a singleton of each color in $J$ forcing $p$.
+On a nonempty team of color $i$, failure of $\neg p$ supplies such a singleton by persistence.
+When $\Omega$ fails, the full subteam of each color omits $\fflag$.
+The following formula then rules out $\neg p$ at each such subteam of color $i\in J$.
+\begin{equation}\label{eq:N}
+    \marktest(p):=\bigwedge_{i\in J}\bigl((\gamma_i\wedge\neg p)\to\fflag\bigr).
+\end{equation}
+
+Next we want a relation letter $b\in\{\Eq,\Op,\Out\}$ to hold at a triple with specified marks $\vec p=(p_1,p_2,p_3)$.
+Use $\gamma_J$ to exclude color $0$ and $\delta_J$ to allow the loss of any of the three positions.
+Put
+\begin{equation}\label{eq:relation}
+    \Rel_b(\vec p):=\left(\gamma_J\wedge\bigwedge_{i\in J}[i]p_i\right)\to(\delta_J\vee b).
+\end{equation}
+At a team consisting of one vertex of each color in $J$, each $[i]p_i$ tests just the corresponding singleton.
+If these three tests succeed, $\delta_J$ is false and \eqref{eq:relation} requires $b$.
+
+For each label $\ell$ we can now give a formula $P_\ell$ with three formal arguments.
+The first argument names the subformula being described.
+We require markers for it in all three positions, relate the copies by $\Eq$, and put the label on the first copy.
+For a compound we also relate the first copy to its two immediate subformulas by $\Op$.
+\begin{equation}\label{eq:pattern}
+    \begin{aligned}
+        P_\ell(\vec p):={}&\marktest(p_1)\wedge\Rel_{\Eq}(p_1,p_1,p_1)
+            \wedge\bigl((\gamma_1\wedge p_1)\to\Tag_\ell\bigr)\\
+        &{}\wedge
+        \begin{cases}
+            \top &\text{if $\ell$ labels a leaf},\\
+            \Rel_{\Op}(\vec p) &\text{if $\ell$ is a connective}.
+        \end{cases}
+    \end{aligned}
+\end{equation}
+The description of a compound also includes the descriptions of its two immediate subformulas.
+
+\begin{definition}\label{def:description}
+    For each subformula $t$ of a template $A$ define
+    \begin{equation}\label{eq:description}
+        \Desc(t):=
+        \begin{cases}
+            P_{\ell(t)}(\vec m_{k(t)}) &\text{if $t$ is a leaf},\\
+            P_{\ell(t)}(\vec m_{k(t)})\wedge\Desc(u)\wedge\Desc(v)
+                &\text{if $t=u\circ v$}.
+        \end{cases}
+    \end{equation}
+    The \textit{description} of $A$ is
+    \begin{equation}\label{eq:star}
+        \Desc_*(A):=\Desc(A)\wedge\Rel_{\Out}(\vec m_{k(A)}).
+    \end{equation}
+\end{definition}
+
+Only letters of $\Bits$ and marks occur in $\Desc_*(A)$.
+The list of formulas $P_\ell$ is fixed.
+As the template grows, we use more instances of those same formulas.
+
+\Needspace{12\baselineskip}
+\begin{example}\label{ex:markers}
+    Let $A=p\to\bullet$ with $p$ ordinary.
+    Its three marks are $m_A,m_p,m_\bullet$.
+    In the diagram an entry $t$ in column $i$ stands for a marker of color $i$ for $t$.
+    Each row is a triple for $\Eq$.
+    The circled entries give $k(A)=(A,p,\bullet)$, a triple for both $\Op$ and $\Out$.
+    \input{pictures/markers.tex}
+    The first entry in each row has label $\to$, $\Ord$ or $\bullet$, respectively.
+    In the larger template $p\to(p\vee\bullet)$ the two occurrences of $p$ would still use just one mark $m_p$.
+\end{example}
+
+For (a) we must recover the required triples under an arbitrary valuation on a simplex.
+We use only the clauses just imposed on the marks and the failure of the marker disjuncts of $\Omega$.
+
+\begin{lemma}\label{lem:choose}
+    Suppose a team in a simplex forces $\Desc_*(A)$ and omits $[i]\fflag$ for each $i\in J$.
+    For each subformula $t$ and $i\in J$ we can choose a marker $v_i(t)$ in the team.
+    Write $V(t_1,t_2,t_3):=\{v_1(t_1),v_2(t_2),v_3(t_3)\}$.
+    The choices satisfy
+    \begin{enumerate}
+        \item
+        $\{v_1(t)\}\forces\Tag_{\ell(t)}$ and $V(t,t,t)\forces\Eq$ for every $t$,
+        \item
+        $V(k(t))\forces\Op$ for every compound $t$,
+        \item
+        $V(k(A))\forces\Out$.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    For each $i\in J$ take the subteam of all vertices of color $i$.
+    It is nonempty and omits $\fflag$, since $[i]\fflag$ fails.
+    For every $t$, the description contains $\marktest(m_t)$ as a conjunct.
+    By \eqref{eq:N} the subteam cannot force $\neg m_t$.
+    Some subteam therefore forces $m_t$, and so does each of its singletons.
+    Choose one such vertex for each $(i,t)$ and keep the choices fixed.
+
+    The singleton $\{v_1(t)\}$ forces $\gamma_1\wedge m_t$, so \eqref{eq:pattern} gives $\Tag_{\ell(t)}$ there.
+    At each indicated triple, $[i]$ reads the chosen singleton of color $i$ and $\delta_J$ is false.
+    The corresponding instance of \eqref{eq:relation} gives $\Eq$, $\Op$ or $\Out$ as required.
+\end{proof}
+
+Distinct subformulas need not have distinct markers under the given valuation.
+The lemma gives the required relations for the chosen triples.
+It places no restriction on which additional triples may satisfy a relation.

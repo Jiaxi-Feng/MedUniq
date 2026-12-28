@@ -1,0 +1,465 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\sig}{\sigma}
+\newcommand{\nr}{\neg_R}
+\newcommand{\nh}{\neg_h}
+\newcommand{\negg}{\neg_e}
+\title{A six-vertex test and an exact translation\\with one additional letter}
+\author{Research note}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compare two conclusions in the uniqueness problem for
+Medvedev logic. The extra letter must hold on both pure sides
+and wherever all mixed edges have the same sign. For the
+second state the resulting problem has a sharp six-vertex
+test. For the fourth state agreement is equivalent to
+unrestricted equality, even with two more restrictions.
+The translation uses two distinguishable occurrences of
+the second state. Their presence forces a unique omitted
+pair in a minimal finite witness and identifies an internal
+cone in a product over the free model.
+\end{abstract}
+
+\section{The distinction}
+
+Let $H$ be a structurally complete intermediate logic with
+the disjunction property, and $\ML$ validity on all simplices
+$M_V$ of nonempty subsets of a nonempty finite set $V$ in
+reverse inclusion order. We use $H\subseteq\ML$. Write
+\[
+\begin{gathered}
+ C=\neg\neg q,\quad I=\neg q,\quad e=C\lor I,\quad
+ d=I\to p,\quad R=e\lor d,\quad \neg_J B=B\to J,\\
+ n=p\to e,\quad l=n\to e,\quad j=l\to(e\lor p),\quad
+ W=(d\land j)\to(e\lor p\lor n),\\
+ N=n\to R,\quad G=l\to R,\quad
+ D=\neg\neg p\land(C\to p)\land((d\land l)\to(e\lor p)),\\
+ Z_2=(N\land\nr W)\to R,\qquad
+ Z_4=N\to(R\lor\nr W\lor\nr\nr W).
+\end{gathered}
+\]
+A mixed point sees both colours $I,C$. On the mixed order,
+$n,l$ each assert unanimity of one sign, negative and positive
+respectively, where the sign of an edge is given by $p$.
+A mixed point is upper when it forces $d$, and active
+otherwise. Under $D$, mixed truth of $p$ is equivalent to
+$d\land l$. Under $D,G,N$ every active point sees both signs
+and $W$ excludes access to an upper point seeing both signs.
+Use the following terminology on this cone \cite{four}:
+\begin{itemize}
+\item State 1 means active with $W$ true.
+\item State 2 means active without access to state 1.
+\item State 4 means access to both states 1 and 2.
+\end{itemize}
+A witness to failure of $Z_i$ forces $N$ and has state $i$.
+Thus we may add $N$ to premises when testing implication
+to $Z_i$, by passing to a witness. For the extra letter $t$
+put
+\[
+ \begin{gathered}
+ h=e\lor n\lor l,\quad m=t\to h,\quad r=m\to h,\quad
+ s=r\to(h\lor t),\qquad J=d\to(h\lor r\lor s),\\
+ F_i(A)=(D\land G\land(h\to t)\land A(p,C,t))\to Z_i .
+ \end{gathered}
+\]
+Here and below $I$ may be written as $\neg C$. The formula
+$h\to t$ forces $t$ on both pure sides and on all mixed
+points of unanimous sign.
+
+\begin{theorem}\label{class}
+The following assertions hold for every such $H$.
+\begin{enumerate}
+\item For arbitrary $A$, membership of $F_2(A)$ in $H$
+is equivalent to membership in $\ML$ and to validity on
+simplices on at most six vertices. Six is best possible,
+even including $t\to R$ in $A$.
+\item Agreement on all $F_4(A)$ is equivalent to $H=\ML$.
+This remains true with both $t\to R$ and $J$ required as
+additional premises.
+\item In part 1, replacing $h\to t$ by
+$((e\lor p)\to t)\land\negg\negg t$ makes agreement
+equivalent to $H=\ML$, even requiring $t\to R$.
+\end{enumerate}
+\end{theorem}
+
+The second and third parts follow from individual translations
+below. They do not assert a difference between the logics.
+
+\section{The six-vertex bound}
+
+Suppose $F_2(A)\notin H$. Apply structural completeness with
+$N$ added, making the premises theorems and leaving $Z_2$
+unproved. Use the single-column product of \cite[Section 4]{cone}.
+The internal factor $K=\up x$ is a principal pure $I$-cone of
+the free model. There is one external vertex $c$ of colour $C$.
+One can advance or drop the internal coordinate and drop $c$,
+retaining at least one. The whole product forces the premises.
+On $K$ alone $p$ fails just at $x$. The point $(x,c)$ is
+the sole active point and has state 2. In particular some
+strict internal advance still sees both signs, since $W$
+fails. At $(y,c)$ the positive sign test $l$ is a regular
+guard $g$ on $K$, and $n$ is its negation. Indeed the edge
+sign at an internal terminal depends just on its Boolean input
+assignment against $c$ with fixed mask. Let $t_0(y)$ be truth
+of $t$ at $(y,c)$. This is a formula upset on $K$ by the
+product lemma. It holds wherever $g\lor\neg g$ holds.
+
+\subsection*{The five possible types inside the cone}
+
+On the part of $K$ omitting $g\lor\neg g$, use the first
+true entry of
+\[
+                        t,\qquad m,\qquad r,\qquad s,\qquad\top
+\]
+at $(y,c)$. This amounts to the unary calculation for $t_0$
+with bottom $g\lor\neg g$. The accessible types within that
+part, including the current one, are respectively
+\[
+                 1,\qquad 2,\qquad 13,\qquad 124,\qquad 12345.
+\tag{1}
+\]
+For completeness, types 1 and 2 see only themselves as types.
+Type 3 omits $t$, has access to it and cannot reach type 2.
+Types 4 and 5 have access to 1 and 2, and only 5 of these
+can reach 3. For access to 4 use
+\[
+             (s\to(h\lor m\lor r))\to(h\lor m\lor r),
+\tag{2}
+\]
+read on $K$ with the indicated bottom and letter. This
+formula is right in the internal language. It is valid on
+simplices for every regular $g$. Indeed an edge between the
+two $g$-colours forcing $t_0$ and one omitting it are available
+when the conclusion in (2) fails. Change endpoints one at a
+time between those edges. The union of two consecutive edges
+of different values has just these two proper mixed edges,
+so gives type 4. Right agreement \cite[Section 2]{cone}
+proves (2) on $K$. This verifies (1).
+
+The set of types at strict internal successors still seeing
+both signs is nonempty. By (1) it is one of
+\[
+                 1,\quad 2,\quad 13,\quad 12,\quad
+                 124,\quad 1234,\quad 12345 .
+\tag{3}
+\]
+For example, if the root has type 5, all of 1 through 4
+must occur strictly, and 5 may recur. The root value of
+$t$ is false except that it may also be true for the
+first set in (3).
+
+The set (3) and this last bit determine every formula in
+$p,C,t$ at the product root. At strict internal positions
+without $c$, $p,t$ are true and $C$ false. At the column
+alone $p,C,t$ are true. With $c$ and a strict internal
+point of uniform sign, $p$ reads the sign and $t$ is true.
+At a strict point of both signs with $c$, $p,C$ are false,
+$t$ reads type 1, and its successors with $c$ include the
+types in (1) and both uniform signs. Both signs occur by
+passing to terminals. The pure $I$ root is the only pure
+omission of $p$. At the full root $p,C$ fail. These lists
+give the assertion by induction on formulas.
+
+\subsection*{Realizations and optimality}
+
+Use $c$ and an internal set of signed rows. On the pure
+$I$-side omit $p$ just on the full internal set. Give $p$
+to $c$ and to mixed teams with every row positive. Give
+$t$ to both pure sides and to every mixed team of uniform
+sign. We describe $t$ on sets of both signs, with $c$
+understood. Each construction has a proper set of both
+signs. The full team is the only active one and has state 2.
+
+For $1,2,12$ use three rows, one positive and two negative.
+Give $t$ to both opposite pairs, neither pair, or just one
+pair, respectively. Omit $t$ at the full team, except for
+the optional true bit in case $1$. For $13,124$ duplicate
+a row in cases $1,12$ respectively, with the false root bit.
+Pull back the signs and $t$ by projection, keeping the pure
+omission of $p$ only at the new full internal set.
+A proper subset still projects onto the old whole set.
+
+For $1234$ take two positive and two negative rows.
+Among sets of both signs give $t$ just to the two pairs
+using the first negative row. The triple with two positive
+rows and the first negative has type 3. Each triple with
+both negatives has type 4. The whole set has type 5, and
+no proper subset does. Duplicate one row as before to get
+$12345$. This proves the upper bound and agreement, since
+$H\subseteq\ML$.
+
+For the lower bound use $A=(t\to R)\land(J\to Z_2)$.
+On any witnessing simplex pass to a state 2 team, keep
+one column by \cite[Lemma 4]{four} and shrink its rows to
+a minimal pure omission. These choices retain state 2.
+At this team $J$ must fail. Thus a strict row subset gives
+an upper mixed point of type 5 for $t$ with bottom $h$.
+At least four rows are needed there. It sees type 3, which
+needs three rows since a pair is terminal among sets of
+both signs. Type 3 is a proper successor of type 5. Adding
+the dropped row and the column gives six vertices. The last
+construction above witnesses equality since only the root
+omits $Z_2$ and $J$ fails there.
+
+\section{Two witnesses in the fourth state}
+
+For a formula $B(u,v)$ and formulas $Q,U,V$, let $B^Q(U,V)$
+replace $\bot,u,v$ by $Q,Q\lor U,Q\lor V$ and preserve
+the binary connectives. It holds where $Q$ holds, and
+elsewhere evaluates $B$ on the order omitting $Q$ with
+inputs $U,V$. We use source formulas
+\[
+ B=(\neg\neg u\land(v\to u)\land(\neg\neg v\to v))
+                       \to B_0(u,v).
+\tag{4}
+\]
+Agreement on these is equivalent to $H=\ML$, by
+\cite[Theorem 1]{side}, substituting $v=\neg\neg q$
+and using regularity in the converse direction.
+
+Write
+\[
+ \begin{gathered}
+ H_0=d\to t,\qquad
+ P_2=N\land\nr W,\qquad
+ L=((P_2\land H_0)\to R)\lor(P_2\to(R\lor H_0)),\\
+ E=R\lor W\lor\nr W,\qquad
+ U=(d\land r)\to(h\lor t),\qquad
+ K=(d\land m)\to h,\quad V=K\to E,\\
+ A_4(B)=(t\to R)\land J\land(L\to Z_4)
+                         \land(B^E(U,V)\to Z_4).
+ \end{gathered}
+\]
+At a point omitting $Z_4$ the third conjunct demands
+two state 2 witnesses, one forcing $H_0$ and one omitting
+it. In the language of (1), $U$ excludes upper type 3,
+$K$ excludes upper type 2, and $J$ excludes upper type 5.
+These exclusions refer to $t$ on the region of both signs.
+
+\begin{theorem}\label{translation}
+For each formula (4) and each $T=H,\ML$,
+\[
+                   F_4(A_4(B))\in T\quad\Longleftrightarrow\quad B\in T .
+\]
+\end{theorem}
+
+\subsection*{Extraction on a simplex}
+
+Given a finite failure, pass to an inclusion-minimal team
+of state 4 forcing $N$ and the premises. It has one column
+$c$ by \cite[Lemma 4]{four}. Let $P$ be the row set.
+On pure rows let $\mathcal D$ be the minimal omissions
+of $p$ of size two, and $\mathcal B$ those of size at
+least three. There are no singleton omissions by density.
+Each minimal omission sees both signs with $c$ by $N,G$.
+A team with $c$ can reach state 1 exactly when it contains
+a pair of $\mathcal D$. Such a pair with $c$ suffices,
+whereas a larger minimal omission has a true opposite
+pair, contradicting $W$ if reached from state 1.
+It can reach state 2 exactly when it contains a member
+of $\mathcal B$, since state 2 is activity without access
+to state 1.
+
+Both families are nonempty. For every $D_0\in\mathcal D$ and
+$B_1\in\mathcal B$,
+\[
+              D_0\cup B_1=P,\qquad
+              \eps\ne P\setminus B_1\subseteq\bigcap\mathcal D .
+\]
+The union already gives state 4 with $c$, and $B_1$ cannot
+contain a pair of $\mathcal D$. If at least two pairs
+occur, they have a common centre $a$ and $\mathcal B$
+consists solely of $P\setminus\{a\}$. Only this latter
+row set with $c$ has state 2. This contradicts the two
+witnesses required by failure of $L$.
+
+Write $\mathcal D=\{\{a,b\}\}$. The points omitting $E$
+retain $a,b,c$ and at least one further row. Indeed access
+to state 1 requires the pair. On $abc$ the formula $W$
+holds. Each additional row makes an opposite pair with
+one of $a,b$, and this new pair forces $p$ on the pure
+side, giving an upper point of both signs. Thus the order
+omitting $E$ is exactly the simplex on $P\setminus\{a,b\}$.
+Since $B^E(U,V)$ fails, this simplex refutes $B$.
+
+\subsection*{Extraction in the free model}
+
+For a failure in $H$ use structural completeness and the
+product of \cite[Lemma 5]{cone}, with all the present premises.
+Its root is of state 4, so $L$ fails there.
+Corollary 6 of \cite{cone} identifies the order omitting
+$E$ with a principal internal cone by retaining the two
+external rows and the column. The values of $U,V$ on that
+copy are formula slices. Hence a failure of $B^E(U,V)$
+there gives a failure of $B$ in $H$.
+
+\subsection*{Constructing the two witnesses}
+
+For $B\notin H$ take the free model with a substitution
+making the premise of (4) a theorem and leaving $B_0$ false
+at the root. For $B\notin\ML$ take a simplex refuting (4)
+at a witnessing team. Call the resulting rooted model $Y$.
+There $u$ is dense and $v$ is regular with $v\le u$.
+
+First adjoin a positive and a negative singleton by the
+deletion product $\star$, to form $Y_0$. Give terminals of
+$Y$ negative sign where $v$ holds, positive elsewhere.
+Extend $v$ to unanimity of the negative sign. Extend $u$
+by reading it on a retained $Y$ coordinate and giving it
+truth when that coordinate is absent. The extended values
+are admissible, $u$ remains dense, and $v$ is regular with
+$v\le u$. The copy of $Y$ is still a generated cone. Adjoin
+a fresh least element $x$ below $Y_0$ to form $X_0$. Both
+signs are visible already at the root of $Y_0$.
+
+Use the product
+\[
+               X_0\star\{a\}\star\{b\}\star\{c\}
+\]
+with $a$ negative and $b$ positive. Give $q$ truth only at
+$c$, so this is the only column. The prefix and product
+lemmas of \cite{review} apply, since every slice used
+below is admissible. On pure rows omit $p$ exactly when
+$x$ is retained or $a,b$ are both retained. Give $p$ to
+$c$ and to mixed points of all-positive sign. Thus the
+active points are precisely the mixed points retaining
+$x$ or retaining both $a,b$. They all see both signs,
+and $D,G,N$ hold.
+
+Give $t$ to all pure points and to no active point. On
+upper mixed points, write $y$ for the internal coordinate
+when present, necessarily in $Y_0$. Use the following table:
+\[
+ \begin{array}{c|ccc}
+ \toprule
+ \text{external rows retained}&\eps&\{a\}&\{b\}\\
+ \midrule
+ y\text{ present}&\top&u(y)&(\neg v)(y)\\
+ y\text{ absent}&\text{pure column}&\top&\top\\
+ \bottomrule
+ \end{array}
+\]
+These values are persistent under advances and deletion.
+In the $a$ column of the table, unanimous sign forces $v$
+and hence $u$. In the $b$ column, unanimity gives $\neg v$.
+Thus $h\to t$ and $t\to R$ hold.
+
+At an upper point seeing both signs with $a$ retained,
+there is no access to type 2. To check this at any successor
+still seeing both signs and retaining $a$, keep a positive
+internal terminal. Density gives $u$ there. Dropping $a$
+gives truth of $t$ as well. With $b$ retained, each omission
+of $t$ sees a negative terminal and hence a type 2 witness
+on that terminal together with $b,c$. Thus there is no type 3
+above an upper point retaining $b$. Without either row $t$
+is true. This verifies $J$.
+
+A mixed point reaching state 1 must retain $a,b$. Indeed
+when $x$ is retained one can advance it to the root of $Y_0$
+and drop the external rows, reaching an upper point of both
+signs. The triple $abc$ itself has state 1. State 2 requires
+$x$ and at most one external row. The root is consequently
+the only state 4 point. At $(x,c)$ we have state 2 and
+$H_0$. At $(x,b,c)$ we have state 2 but $H_0$ fails by the
+negative singleton. Hence $L$ fails at the root.
+
+The order omitting $E$ consists of the internal points with
+$a,b,c$ attached. With any internal terminal one external
+row is opposite and gives an upper mixed point of both
+signs, whereas $abc$ alone forces $W$. At $(y,a,b,c)$
+for $y\in Y_0$ the two tests have values
+\[
+                         U=u(y),\qquad K=(\neg v)(y).
+\]
+An upper type 3 is available just when $u(y)$ fails.
+In that case $y$ sees a positive terminal because $v\le u$,
+and dropping $b$ gives the required type 3 with $a$.
+Conversely any such witness must retain $a$ and omit $u$.
+An upper type 2 is available precisely with access to
+a negative internal terminal, by the calculation with $b$.
+Consequently $V=K\to E$ reads $\neg\neg v=v$ on this
+copy of $Y_0$. The copy of $Y$ refutes $B$, so $B^E(U,V)$
+fails at the product root. Since only the root omits $Z_4$,
+both implications in $A_4(B)$ hold. This refutes the
+translated formula.
+
+In the finite construction $Y_0$ is a simplex. To handle the
+prefix, duplicate one vertex of $Y_0$, map the entire new
+team to $x$, and map every proper team to its projection.
+This is bounded since a proper team still projects onto the
+old whole team. Extend the map by the external identity and
+pull back the valuation. This gives a simplex countermodel
+and finishes Theorem~\ref{translation}.
+
+\section{What happens with no requirement on negative teams}
+
+Use the weaker condition
+\[
+         P=((e\lor p)\to t)\land\negg\negg t\land(t\to R).
+\]
+It already forces $t$ on both pure sides and every mixed
+edge, and forbids $t$ at active points.
+
+\begin{theorem}\label{second}
+For $B$ of (4) and $T=H,\ML$,
+\[
+       \big(D\land G\land P\land(B^e(t,l)\to Z_2)\big)\to Z_2
+                      \ \in T\quad\Longleftrightarrow\quad B\in T .
+\]
+\end{theorem}
+\begin{proof}
+From a simplex failure keep a single column at a state 2
+witness as in Section 2. The mixed part is now a simplex
+on the rows. From an $H$-failure take the single-column
+product used in Section 2. Its mixed part is a copy of a
+principal cone and both readings are formula slices.
+In either case $B^e(t,l)$ fails, giving a failure of $B$.
+
+Conversely use $X_0$ above with the signs reversed, so the
+extended $v$ now means unanimity of the positive sign.
+Use only the extra column $c$. At pure internal points
+omit $p$ just at $x$, and give $p$ to $c$ and to mixed
+points of positive unanimity. Give $t$ to pure points and
+at $(y,c)$ for $y\in Y_0$ use $u(y)$. Set $t$ false at
+$(x,c)$. The latter is the only active point, of state 2
+by the strict advance to the root of $Y_0$ with $c$.
+The values satisfy $D,G,N,P$ by $v\le u$ and density of
+$u$. On the mixed copy of $Y$ the readings $t,l$ are
+$u,v$. Thus $B^e(t,l)$ fails and only the root omits $Z_2$.
+The same prefix cover works in the finite case.
+\end{proof}
+
+Theorems~\ref{translation} and~\ref{second} and the reduction
+to (4) finish Theorem~\ref{class}. Agreement at the fourth
+state with the indicated restrictions remains open.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{cone} \emph{Right parameters and a single exceptional
+point in two tests for Medvedev logic}, \texttt{ml-root-right.tex}.
+\bibitem{four} \emph{Four fixed conclusions for Medvedev
+uniqueness and the cones of their maximal failures},
+\texttt{ml-four-conclusions.tex}.
+\bibitem{side} \emph{One constant pure side and the four conditions
+in the Medvedev uniqueness problem}, \texttt{ml-one-side.tex}.
+\bibitem{review} \emph{Finite frames and free algebras in
+Friedman's Problem 41}, \texttt{friedman41-followup-review.tex}.
+\end{thebibliography}
+\end{document}

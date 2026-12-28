@@ -1,0 +1,905 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hmargin=1.03in,vmargin=.98in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\eps}{\varnothing}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\om}{\Omega}
+\newcommand{\ev}{\varepsilon}
+\newcommand{\Thh}{\Theta}
+\newcommand{\PS}{\mathcal P}
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\Tcal}{\mathcal T}
+\newcommand{\our}{\mathcal R}
+\title{The exact iteration bound for one letter\\ with regular parameters}
+\author{Research note}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose a structurally complete intermediate logic with disjunction
+is strictly weaker than Medvedev logic. For every finite palette of
+$N$ terminal colours there is a Medvedev theorem in the colour guards
+and one letter whose first $N-1$ iterates all fail in the given
+logic. The same inflationary substitution is used at every step.
+This attains the upper bound of $N$, including for palettes of
+three and four colours. We obtain the lower bound by retaining
+a finite tree inside the set of omissions of a unary formula.
+A relative double negation selects the next subtree. A second
+implication reads a value on that subtree after the original
+witness has ceased to be available.
+\end{abstract}
+
+\section{The question and the result}
+
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. We use the inclusions
+$\mathsf{KP}\subseteq H\subseteq\ML$ of \cite{woj}.
+Here $\ML$ is validity on the frames $M_U$ of nonempty subsets of
+a finite nonempty set $U$, ordered by reverse inclusion. We call
+such a frame a simplex and its points teams.
+
+Fix an ordered palette $\om$ of $N\ge1$ colours. Take a surjection
+from the Boolean assignments of finitely many marker bits to $\om$.
+For $T\subseteq\om$ let $g_T$ be the double negation of a Boolean
+description of the inverse image of $T$. The bits may themselves
+be double negated. Only the guards $g_T$ are available to a term
+$t(p)$, in addition to one unrestricted letter $p$, bottom and the
+three binary connectives. Put $p_0=p$ and $p_{j+1}=t(p_j)$, leaving
+the guards unchanged. For $t\in\ML$ write
+\[
+ \nu_H(t)=\min\{j\ge1:p_j\in H\},\qquad
+ D_H(N)=\sup_{t\in\ML}\nu_H(t).
+\]
+Use $D_H^+(N)$ for the same supremum with the extra requirement
+$\IPC\vdash p\to t(p)$. Taking $N=2^k$ and the identity colouring
+recovers the language of $k$ regular parameters up to intuitionistic
+equivalence.
+
+\begin{theorem}\label{main}
+For each of the indicated palettes,
+\[
+             D_H^+(N)=D_H(N)=
+   \begin{cases}
+       1&\text{if }H=\ML,\\
+       N&\text{if }H\subsetneq\ML.
+   \end{cases}
+\]
+Under strict inclusion the lower bound is attained even with
+$\IPC\vdash g_{\{i\}}\to t$ for every $i$ when $N\ge2$.
+\end{theorem}
+
+The upper bound is the one-letter argument of \cite[Section 2]{iter}.
+In the free prime-filter frame a point has as support the colours
+of its maximal extensions. The unary realization lemma there says
+that if a proposition holds on all successors of strictly smaller
+support, its theory with the guards is realized on a finite simplex.
+The proof works for a partition into any finite number of nonempty
+classes. Consequently $p_j$ holds on supports of size at most $j$,
+by induction. This proves the bound and deals with $N=1$.
+We prove the lower bound assuming $H\subsetneq\ML$ and $N\ge2$.
+
+The previous bound $N-2$ for sufficiently large palettes
+\cite{tree} used three coordinates to compare two words. Here we
+use a finite order on just the first coordinate. A difficulty is
+that the scalar term must already produce the desired values on
+pairs after one substitution. Another is that a clause for a
+larger support can act one step early. Sections~\ref{base}
+and~\ref{ind} treat these two issues separately.
+
+\section{Two inputs and the models used below}\label{inputs}
+
+Write $X\star Y$ for the product allowing deletion. A point has
+one or both coordinates. An extension can independently advance
+or discard coordinates, retaining at least one. Products with
+several factors use the same convention. Brackets and absence
+tests will be written
+\[
+ [T]B=g_T\to B,\qquad
+ m_T=\bigvee_{i\in T}g_{\om\setminus\{i\}}.
+\]
+A string of colour names in a bracket denotes their set. On a
+simplex the bracket reads $B$ at the entire $T$-part, with truth
+if the part is empty. On the product with one factor for each
+colour it reads the restriction to the indicated coordinates,
+with the same convention. Give each pure factor the bits of a
+chosen assignment of its colour, retaining a bit on a tuple
+when all its coordinates have that bit.
+
+We use countable Heyting algebras validating $H$ and their
+prime-filter spaces with clopen upsets. Principal cones, adjoining
+one new least point to a rooted model, and finite deletion products
+are used with the valuations of \cite{review,context}. In the
+prefix operation the old space is a clopen upset. In a product
+we allow persistent valuations clopen on each fixed retained set.
+For precision, the prefix lemma in \cite{review} applies to the
+algebra with a new coatom representing the old space. The product lemma in
+\cite[Section 2]{context} applies to the pointed spaces of these
+algebras. Clopen upsets on a retained set are finite unions of
+rectangles of clopen upsets, by compactness and order separation.
+The proof uses the bounded projection of a free space to the
+product of its pure colour cones. Coordinate tests pull back by
+brackets. Iterated products can also be flattened before applying
+the lemma. Singletons of added roots are clopen, as are products
+of such singletons with fixed finite coordinates. All points have
+maximal extensions.
+
+We specify the two inputs from earlier notes.
+
+\smallskip\noindent
+\emph{A binary formula.}
+By \cite[Theorem 1]{side} there is $L(u,w)\in\ML$ with a rooted
+countermodel validating $H$ in which $w$ is regular and $w\le u$.
+Indeed take the implication in that theorem, writing its regular
+parameter as $\neg\neg w$, and pass to a cone witnessing its
+failure. Interpret $w$ there by the regular parameter itself.
+Adjoin a duplicate least point, with the same old values as at
+the old root. The map identifying the two roots is bounded, so
+$L$ still fails and regularity is preserved. Denote this space
+by $X$ and the new point by $o$.
+
+\smallskip\noindent
+\emph{A formula on two colours.}
+We recall exactly the part of \cite[Section 2]{five} that we use.
+There is a rooted model
+\[
+       B=B_-\star B_+,\qquad B_+=M_{\{1,2,3\}},
+\]
+a dense upset $h$ and a two-colour Medvedev theorem $K(q,C)$
+with regular parameter $C$. The value of $h$ on either pure side
+is true except at its root. Write $r$ for absence of $B_-$.
+For $I=\neg C$, $e=I\lor C$, put
+\[
+ d=I\to q,\qquad n=q\to e,\qquad l=n\to e,\qquad R=e\lor d .
+\]
+We need the following two facts.
+\begin{enumerate}
+\item $K$ is an implication with consequent
+$(n\to R)\lor(l\to R)$.
+\item On $B\star\{b\}$, with $C$ the pure $b$-side,
+$q$ given by $h$ on $B$, by $1$ on $b$, and by $h\land r$
+on pairs, $K$ fails at the root.
+\end{enumerate}
+These are formula $L_D$ and the outer valuation in \cite{five}.
+In particular the root of $B$ omits $h$. No assumption about
+$K$ at other points will be needed.
+
+\section{A finite order inside the first coordinate}\label{finite}
+
+For a finite poset $Z$ with an upset $e$ define
+\[
+ T=\{x\in Z:x\Vdash\neg\neg e\},\qquad
+ Z'=\{x\in Z:x\nf\neg e,\ x\nf\neg\neg e\},\qquad
+ e'=Z'\setminus\downarrow_Z(T\setminus e).
+ \tag{1}
+\]
+All negations in (1) use the order $Z$. Thus $Z'$ retains
+a point if it sees both a truth of $e$ and a point from which
+$e$ is impossible. At a retained point $e'$ fails just when a
+successor forces $\neg\neg e$ and omits $e$.
+
+\begin{lemma}\label{tree}
+There is a finite rooted tree with an upset for which $N-2$
+applications of (1) retain the original root. It can be realized
+by a downset $\Dcal$ of a finite simplex, with an upset relative
+to $\Dcal$, preserving the root and all the operations in (1).
+\end{lemma}
+\begin{proof}
+Work backwards from a singleton with any upset. Given a desired
+tree $Z'$ and upset $e'$, keep its nodes and attach at every
+node two new immediate successors, one a true leaf and one a
+false leaf. At every old node outside $e'$ attach also a new
+false successor with a single true leaf above it. All old nodes
+are false. The new truth set is an upset. Exactly the old nodes
+survive the first test in (1). The points of $T\setminus e$
+are precisely the additional false nodes with a true leaf
+above them. Their old predecessors are exactly the complement
+of $e'$ in the old tree.
+
+For a simplex realization take a set $D$ with one vertex per
+nonroot node of the initial tree and two spare vertices. Allow
+a team if the omitted vertices are a chain of named nodes, with
+neither spare omitted. These teams form a downset $\Dcal$ of
+$M_D$. Send each to the last omitted node, or the root when
+none is omitted. This is bounded and onto, since one can omit
+any further descendant. Pull back the upset. Boundedness
+preserves (1) and remains true on restricting to the inverse
+image of the new order. This proves the assertion.
+\end{proof}
+
+\section{The coordinate and its tests}\label{coord}
+
+Use a copy of the following model at each colour.
+\[
+        Y=X\star M_D\star\{*\},\qquad
+        Z=B\star\{\delta\}\star Y .
+\]
+A point of $Z$ has underlying factors $B,\delta,X,M_D,*$.
+Write $y$ for its $Y$-part when present, and $z_0$ for the root
+of $Z$. Extend $h,r$ by truth when $B$ is absent. Write $b(z)$
+for the condition that the $B$-part is present at its root.
+Write $j(z)$ for presence of $\delta$. In what follows $b,j$
+are conditions in a countervaluation, not letters in a term.
+For a condition on $X$ extend it by truth if $X$ is absent.
+Let $k$ mean that the entire team $D$ is not retained, allowing
+the empty part.
+
+Define a persistent predicate $v$ by the following two conditions
+for its \emph{failure}, either of which suffices.
+\begin{enumerate}
+\item The point retains $*$.
+\item Its $X$-part is $o$ and its $D$-part belongs to $\Dcal$.
+\end{enumerate}
+Define a second persistent predicate by
+\[
+ s=\begin{cases}
+          k\land u&\text{when $*$ is absent},\\
+          k\land w&\text{when $*$ is present}.
+     \end{cases}                                                   \tag{2}
+\]
+Persistence uses $w\le u$. Both predicates are true if $Y$ is
+absent. Define the following formulas in two arguments.
+\[
+ \begin{aligned}
+ C&=\neg\neg v,& e&=C\lor\neg v,& A&=\rho(v)=C\lor(C\to v),\\
+ Q(v,s)&=\big((s\to e)\to e\big)\to(e\lor s),&&&
+ P(v,s)&=L^\circ\to A .
+ \end{aligned}                                                     \tag{3}
+\]
+The translation $L^\circ$ uses bottom $e$ and arguments
+$e\lor(C\to s),e\lor s$. More generally $R_E(U,V)$ replaces
+bottom by $E$ and the arguments by $E\lor U,E\lor V$, preserving
+the binary connectives. It holds outside the order omitting $E$
+and evaluates $R$ on that order, by induction on implications.
+
+\begin{lemma}\label{read}
+The formula $P(v,s)\to A$ belongs to $\ML$. On $Z$ the
+following hold.
+\begin{enumerate}
+\item $P$ holds everywhere. Failure of $A$ is exactly the
+simultaneous occurrence of both conditions for failure of $v$.
+\item $Q$ is false exactly when $*$ and the full team $D$
+are present.
+\item Failure of $A$ implies failure of $s$. Every omission of
+$s$ has an extension still omitting $s$ but forcing $A$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+On a simplex, at a failure of $A$ the whole positive part
+for $v$ omits $v$ and a negative vertex is present. Retain
+the positive part and just one negative vertex. The failure
+persists and the mixed order, where $e$ fails, is a simplex
+on the positive vertices. There $L^\circ$ holds by $L\in\ML$,
+contradicting $P$.
+
+In $Z$ the only negative terminal is $*$ and $C$ means its
+absence. Thus the $C$-restriction gives the stated test for $A$.
+Whenever $A$ fails, retain just $X$ at $o$ and $*$. On the mixed
+order above this point the two readings of $L^\circ$ are
+$u,w$ on $X$, so $L^\circ$ fails at that point and therefore
+at the original one. This proves $P$ everywhere.
+
+On the mixed order $Q$ tests whether relative double negation
+of $s$ implies $s$. With $D$ proper or absent, $s$ on that order
+is $w$ with truth if $X$ is absent. It is regular there.
+Indeed an omission retains $X$ and can advance to a terminal
+of $X$ omitting $w$, keeping just this terminal and $*$.
+If $D$ is full and $*$ present, keep just these two parts.
+At this mixed point $s$ fails but is relatively dense, since
+$|D|\ge2$ and all proper nonempty $D$-parts force $k$.
+
+Finally $w(o)=0$. Otherwise $w=u=1$ throughout $X$ and
+$L$ would hold by classical validity. At a failure of $A$
+advance $o$ to the old root, preserving $w$ and $k$ but
+restoring $A$. This gives the last assertion.
+\end{proof}
+
+Define
+\[
+ Z_2=\{z\in Z:b(z),\ j(z),\ z\nf A\}.
+\]
+This is a downset isomorphic to $\Dcal$. The only variable part
+is the $D$-team. Let $\ev_2$ on $Z_2$ be the initial upset of
+Lemma~\ref{tree}. Extend it to $Z$ by testing the $D$-team alone,
+using truth outside $\Dcal$ and on absence. In particular
+$\ev_2$ is independent of $B,\delta$. Recursively take $T_n$
+and $Z_{n+1}$ from (1) on $Z_n$ with $\ev_n$ restricted to that
+order. Extend the new upset to $Z$ by
+\[
+ \ev_{n+1}(z)=1\quad\Longleftrightarrow\quad
+   \text{no }z'\ge z\text{ lies in }T_n\text{ with }\ev_n(z')=0 .
+                                                                    \tag{4}
+\]
+All $Z_n$, $2\le n\le N$, contain $z_0$. We shall use that
+\[
+          b(z),\quad j(z),\quad z\nf A,\quad z\nf Q
+            \quad\Longleftrightarrow\quad z=z_0                   \tag{5}
+\]
+where the conditions on the left are taken jointly.
+
+\section{The scalar term}\label{term}
+
+For $|S|\ge2$ put
+\[
+ M_S(p)=\bigwedge_{i\in S}[S\setminus\{i\}]p,\qquad
+ D_S(p)=[S]\big(M_S(p)\to p\big).
+\]
+For $2\le n<N$ write an ordered $(n+1)$-set as
+$S=\{b_1<\cdots<b_{n-1}<c<a\}$ and set $W=S\setminus\{c\}$.
+In this section the symbols $b_i$ are colour names. Use
+\[
+ \begin{aligned}
+ E&=g_{\om\setminus\{c\}}\lor[W]p,
+ & U_i&=[S\setminus\{b_i\}]p,\\
+ F&=E\lor U_1,& V&=[S\setminus\{a\}]p,\qquad D'=D_S(p),\\
+ \Lambda&=\bigwedge_{i=1}^{n-1}\big(F\leftrightarrow(E\lor U_i)\big),
+ & B'&=(\neg v\to s)_E(V,D').
+ \end{aligned}
+\]
+Set
+\[
+\begin{aligned}
+ \Psi_S&=\Lambda\land(\rho_E(V)\to F)\land
+                            P_E(V,D')\land B',\\
+ \Thh_S&=[S](\Psi_S\to F)\lor[S]\big(B'\to Q_E(V,D')\big),\\
+ \Phi_S&=\Thh_S\lor[S]\big((D'\to E)\to E\big).
+\end{aligned}                                                       \tag{6}
+\]
+In particular the second disjunct of $\Thh_S$ and the final
+disjunct of $\Phi_S$ are separate tests. For the guard use
+\[
+ \begin{aligned}
+ G_S&=\bigwedge_{T\subset S,\ |T|=n-1}[T]p
+            \ \land\!
+      \bigwedge_{T\subset S,\ |T|=2}
+               [T]\big((p\to m_T)\to m_T\big),\\
+ K_S&=[S]\big(G_S\to(m_S\lor\Phi_S)\big).
+ \end{aligned}                                                       \tag{7}
+\]
+For $|J|=n+2$ with
+$J=\{b_1<\cdots<b_{n-1}<d<c<a\}$ also use
+\[
+       R_J=m_J\lor\Thh_{J\setminus\{c\}}\lor D_{J\setminus\{d\}}(p).
+                                                                    \tag{8}
+\]
+Here $d$ takes the penultimate position in the $\Thh$ test.
+
+\begin{lemma}\label{valid}
+Each $[S](\Psi_S\to F)$ belongs to $\ML$.
+\end{lemma}
+\begin{proof}
+Suppose a team on $S$ forces $\Psi_S$ and omits $F$.
+It has a $c$-part and its nonempty $W$-part omits $p$.
+In turn minimize each $b_i$-part, possibly to the empty set,
+preserving the omission on $W$. The test $U_i$ is unchanged
+in its own step, so $\Lambda$ keeps $F$ false. Every minimized
+part is now fixed among the remaining subteams omitting $E$.
+A smaller part witnessing omission could be used at the original
+step by restoring all other parts to their sizes at that step.
+
+On this order projection to nonempty $c$-subteams is bounded,
+and $V$ depends only on this projection. Thus $\rho_E(V)$,
+false by $\rho_E(V)\to F$, stays false on minimizing the
+$a$-part subject to the $W$-omission. We no longer need $F$
+to remain false at this last step. All external parts are now
+fixed in the order omitting $E$, which is a simplex on the
+$c$-part. On it $P$ holds and $\rho$ fails, contradicting
+Lemma~\ref{read}.
+\end{proof}
+
+We need two initial families of clauses. For $i<a$ write
+$e_{ia}=m_{ia}$ and define
+\[
+ \begin{aligned}
+ l_{ia}&=(p\to e_{ia})\to e_{ia},\\
+ q_{ia}&=[i](\neg\neg p\to p)\land l_{ia},\\
+ H_{ia}&=[ia]K(q_{ia},g_{\{a\}}),\\
+ J_{ia}&=[ia]\big(([i]p\land[a]p\land l_{ia})\to(e_{ia}\lor p)\big),\\
+ I_{ia}&=m_{ia}\lor H_{ia}\lor J_{ia},\\
+ I_{ica}&=m_{ica}\lor H_{ia}\lor D_{ica}(p)\qquad(i<c<a).
+ \end{aligned}                                                       \tag{9}
+\]
+Here $K$ is the binary theorem of Section~\ref{inputs}, distinct
+from $K_S$. In its two-colour use on the $ia$-part the regular
+parameter $g_{\{a\}}$ has complement $g_{\{i\}}$.
+Our single term is
+\[
+ t(p)=p\lor\left(
+ \bigwedge_{i<a} I_{ia}\ \land\!
+ \bigwedge_{i<c<a} I_{ica}\ \land\!
+ \bigwedge_{|S|\ge3} K_S\ \land\!
+ \bigwedge_{|J|\ge4} R_J\right).                                  \tag{10}
+\]
+All sets are drawn from $\om$. Empty meets are true. By
+Lemma~\ref{valid} and the choice of $K$ this is a theorem of
+$\ML$. It is inflationary and true under any single-colour guard
+in $\IPC$. For the latter assertion each displayed absence test
+for two or more distinct colours holds under such a guard.
+
+\section{The initial valuation}\label{base}
+
+Take the deletion product of $N$ copies of $Z$. At a tuple
+write $z_i$ for its $i$-coordinate. Use $h_i,r_i,v_i,s_i,j_i$
+and $b(i)$ for the values of $h,r,v,s,j$ and $b$ at $z_i$.
+In the following table all conditions and their complements
+are descriptions of sets of points. Define the omission
+condition
+\[
+             O(i,a):\quad j_i=1,\quad z_i\nf A,\quad v_a=0.
+\]
+Set $p_0$ by the table
+\[
+\begin{array}{c|l}
+ \text{retained set}&\text{condition for truth}\\ \hline
+ i & h_i=1\\
+ i<a & h_i=h_a=r_i=1\text{ and }O(i,a)\text{ fails}\\
+ i<c<a &\text{all pair restrictions true, }s_c=1,\ \ev_2(z_i)=1\\
+ \text{at least four colours}&\text{never}.
+\end{array}                                                       \tag{11}
+\]
+Each condition persists and implies the required smaller
+restrictions. These are permitted clopen valuations by
+Section~\ref{inputs}.
+
+\begin{lemma}\label{pair}
+On a pair $i<a$, under (11),
+\[
+       H_{ia}\text{ fails iff } b(i),\qquad
+       J_{ia}\text{ fails iff } O(i,a).
+\]
+On a triple $i<c<a$,
+\[
+                 D_{ica}(p_0)= s_c\land\ev_2(z_i).               \tag{12}
+\]
+\end{lemma}
+\begin{proof}
+On the two-colour order the maximal mixed points are pairs of
+terminals. At such a pair the sign of $p_0$ is just $r_i$,
+since $h$ is dense and $A$ holds at terminals. Consequently
+$l_{ia}$ reads $r_i$ on pairs. The normalized input $q_{ia}$
+reads $h_i$ on the pure $i$-part, $1$ on the pure $a$-part,
+and $h_i\land r_i$ on pairs. If $b(i)$ holds, drop the other
+parts of $z_i$ and advance $z_a$ to a terminal. We obtain
+exactly the failure of $K$ in Section~\ref{inputs}.
+
+Conversely, failure of $H_{ia}$ gives an extension omitting
+both $n\to R$ and $l\to R$ of that section. At a witness for
+the first omission there is no positive mixed edge, so only
+$B_-$ remains in the first coordinate. Its $h$ is false, hence
+it is the root of $B_-$. At a witness for the second omission
+there is no negative edge, so $B_-$ is absent. As $h$ is
+false, $B_+$ must be at its root. Both parts were therefore
+at their roots at the original point.
+
+The only possible failure in the test $J_{ia}$ is caused by
+$O(i,a)$. When this condition holds, retain just $\delta$
+and $Y$ in the first coordinate and just $Y$ in the last.
+Both $Y$-parts are present. This proves the converse.
+For (12), if the right side holds, (11) gives the required
+implication at every successor. If it fails, keep only $Y$
+in each coordinate where available and otherwise take any
+terminal in that coordinate. This preserves the failed test,
+as $s$ and $\ev_2$ are true on absence of $Y$. All pair values
+now hold, since a retained $Y$ alone lacks $\delta$ and a
+terminal forces $A$. The triple still omits $p_0$.
+\end{proof}
+
+For $n\ge2$ put $u_n=p_{n-1}$. We will prove that $u_n$
+holds below support size $n$ and that on
+$i_1<\cdots<i_{n-1}<a$ its omission is given by
+\[
+      z_{i_1}\in Z_n,\qquad
+      z_{i_2}=\cdots=z_{i_{n-1}}=z_0,\qquad v_a=0 .               \tag{13}
+\]
+The middle list is empty for $n=2$. On
+$S=\{i_1<\cdots<i_{n-1}<c<a\}$ we need
+\[
+ \text{if }[S\setminus\{c\}]u_n\text{ fails, then}\qquad
+              D_S(u_n)=s_c\land\ev_n(z_{i_1}).                  \tag{14}
+\]
+On a pair, only (9) for that pair can fail. Lemma~\ref{pair}
+gives (13) for $n=2$, since $b(i)$ implies $h_i=0$.
+On all smaller supports $u_2$ holds.
+
+\subsection*{What a triple can do at the first step}
+
+We give some detail about an early use of (7). For a triple
+$i<c<a$ abbreviate the following condition by $C(i,c,a)$.
+\[
+   j_i=1,\quad z_i\nf A,\quad j_c=1,\quad
+          y_c\text{ is the root of }Y,\quad v_a=0 .             \tag{15}
+\]
+Here $y_c$ denotes the $Y$-part of $z_c$. In particular $b(c)$
+is not required in (15).
+
+\begin{lemma}\label{early}
+If $K_{ica}(p_0)$ fails on a triple, then $C(i,c,a)$ holds.
+Consequently $s_c=0$. If $M_{ica}(u_2)$ holds and $u_2$
+fails there, at least one of the following holds.
+\begin{enumerate}
+\item $b(i)$ holds and $s_c\land\ev_2(z_i)=0$.
+\item $K_{ica}(p_0)$ fails and (15) holds.
+\end{enumerate}
+Under the same face assumption, $b(i)$ excludes the second
+alternative.
+\end{lemma}
+\begin{proof}
+Take a full successor witnessing failure of (7). Its pure $h$
+values are true and the pair tests in $G_S$ give $r_i=r_c=1$
+by the terminal calculation in Lemma~\ref{pair}. On this cone
+a pair $k<l$ omits $p_0$ exactly under $O(k,l)$.
+Failure of the first disjunct in $\Thh_S$ supplies omissions
+on $ia$ and $ca$. Thus $j_i=j_c=1$, both $A$-tests fail and
+$v_a=0$ at the chosen successor.
+
+On the order omitting $E$ the $ia$ omission is retained,
+$V$ reads $v_c$ and $D'$ reads $s_c\land\ev_2(z_i)$ by (12).
+Every advance of $c$ alone is allowed. Failure of the second
+disjunct of $\Thh_S$ gives a point in this order with $B'$
+true and $Q_E(V,D')$ false. Its $c$-part is mixed for $v$,
+as $Q$ holds on the pure parts. It can therefore advance to
+$*$ alone, keeping $i,a$ fixed. There $\neg v$ holds, so $B'$
+forces $\ev_2(z_i)=1$ at the point before this advance.
+Throughout its cone within the order omitting $E$, $D'$ now
+reads $s_c$. Projection onto $c$ is bounded there. Hence
+$Q(v_c,s_c)$ fails and the full $D$-team is retained,
+by Lemma~\ref{read}. Combining this with the earlier failure
+of $A$ at the chosen successor gives the root of $Y$ there.
+All conditions in (15) pass down to the original point.
+
+Under $M_{ica}(u_2)$ the pair clauses hold, so the only possible
+causes of failure are the triple clause in (9) and (7).
+Lemma~\ref{pair} gives the first alternative. Finally $b(i)$
+together with (15) would contradict the $ia$ face of (13).
+\end{proof}
+
+To verify (14) for $n=2$, failure of the $ia$-face gives
+$b(i)$ and $O(i,a)$. If $s_c\land\ev_2(z_i)=1$, the preceding
+lemma excludes a failure at any successor satisfying the face
+assumption. On a smaller support $M_S(u_2)$ already implies
+$u_2$. For the reverse direction discard $\delta$ in $i$ and
+in $c$ if present, retaining the other parts. If $c$ would be
+empty, keep it unchanged at its singleton. All three pair
+values of $u_2$ now hold. The original $B$-part at $i$ is
+unchanged and (12) is still false, so $I_{ica}$ fails.
+Also $p_0$ fails by $h_i=0$. This proves (14).
+
+\section{The induction}\label{ind}
+
+Assume (13), (14) and truth of $u_n$ on smaller supports.
+All of the following calculations use $u_n$ as input to
+(6)--(8). First fix $S$ as in Section~\ref{term} and write
+$x=z_{b_1}$. We record the two different tests of $x$:
+\[
+\begin{aligned}
+ \Thh_S\text{ fails}\quad\Longleftrightarrow\quad&
+ x\in Z_n\text{ sees a truth of }\ev_n\text{ in } Z_n,\\[-2pt]
+ &z_{b_i}=z_0\ (2\le i<n),\qquad z_c=z_0,\qquad v_a=0;\\
+ \Phi_S\text{ fails}\quad\Longleftrightarrow\quad&
+ x\in Z_{n+1},\qquad z_{b_i}=z_0\ (2\le i<n),\qquad
+ z_c=z_0,\qquad v_a=0 .
+\end{aligned}                                                       \tag{16}
+\]
+The display refers to full $S$-tuples.
+
+\begin{proof}[Proof of (16)]
+Omission of $E$ requires the full support, and on it gives
+$x\in Z_n$, the stated root conditions on the $b_i$ for $i>1$,
+and $v_a=0$. The $c$-part is unconstrained. On this order $V$
+reads $v_c$ and $D'$ reads $s_c\land\ev_n(x)$ by (14).
+For $n=2$, $U_1$ fails exactly when $z_c\in Z_2$.
+For $n\ge3$, each $U_i$ fails exactly when $z_c=z_0$.
+In particular when $b_1$ is deleted, the new first coordinate
+is at the root, which belongs to $Z_n$. Thus $\Lambda$ holds,
+and $\rho_E(V)\to F$ holds since failure of $F$ entails
+failure of $A$ at $c$.
+
+At a witness against the first disjunct of $\Thh_S$ the
+$c$-coordinate retains $*$. As in the proof of
+Lemma~\ref{early}, $B'$ implies $\ev_n(x)=1$ there.
+The second disjunct's failure likewise requires a successor
+where $Q(v_c,s_c)$ fails. By (5) and the failure of $U_1$
+at the first witness, the original $c$-coordinate is the
+root. Conversely, suppose $z_c=z_0$ in the order omitting $E$
+and advance $x$ to a truth of $\ev_n$ in $Z_n$. The readings
+now depend only on $c$ and are $v_c,s_c$. The projection is
+bounded, $P$ holds by Lemma~\ref{read}, and $B'$ holds since
+$\neg v$ singles out $*$ where $s$ holds. Both disjuncts
+of $\Thh_S$ therefore fail. This proves its test.
+
+In the order omitting $E$ the $x$ and $c$ coordinates advance
+independently. The predicate $s$ is dense, since (2) holds at
+all terminals. Consequently $(D'\to E)\to E$ there is true
+exactly at $x\in T_n$. Indeed after any allowed advance one
+can still reach a truth of $D'$ precisely when this holds
+for $\ev_n$ in $Z_n$. Equation (1) gives the second test.
+\end{proof}
+
+At this step (9) holds everywhere. In fact all pure values
+of $u_n$ are true, so $d$ in the normalized $K$ test is true
+throughout its two-colour order. All clauses from earlier
+stages hold as well. In (6) at those stages the set $W$ has
+size less than $n$, so $E$ holds throughout. Larger clauses
+are automatic on supports missing one of their colours.
+On $S$, $G_S$ holds throughout, since the size $n-1$ tests
+hold and the pair values at terminal pairs are true by
+(13) for $n=2$, and by size for $n>2$. Thus $K_S$ reads
+$\Phi_S$. A failure of $\Phi_S$ already entails failure
+of $u_n$ by the $W$-face. This proves (13) and the smaller
+support assertion for $u_{n+1}$.
+
+\subsection*{Excluding an early failure when the new $s$-value is true}
+
+For each $n\ge3$ we include the following assertions in the
+induction. On an $(n+1)$-tuple as in (13)--(14), if $M_S(u_n)$
+holds but $u_n$ fails, then
+\begin{enumerate}
+\item[(a)] the second coordinate retains $\delta$ and its
+entire $Y$-part at the root;
+\item[(b)] if $s_c=1$, the first coordinate has its $B$-part
+at the root, is different from $z_0$, and omits $\ev_n$.
+\end{enumerate}
+In particular the second coordinate in (a) need not still
+have its $B$-part.
+
+Suppose now $n+2\le N$. Consider
+$J=\{b_1<\cdots<b_{n-1}<d<c<a\}$ as in (8), and suppose
+$M_J(u_{n+1})$ holds but $u_{n+1}$ fails. All the current
+$K_S$ clauses hold on their faces by (16). They have brackets
+on those faces, so also hold on $J$. The only possible causes
+are $R_J$ and the clause $K_J$ for the following stage acting
+on $u_n$.
+
+If $R_J$ fails, the first part of (16) on
+$J\setminus\{c\}$ shows that the second coordinate is $z_0$,
+and that $x\in Z_n$ sees a truth of $\ev_n$ in $Z_n$.
+Since this face forces $u_{n+1}$, the second part of (16)
+gives $x\in T_n$. In particular $x\ne z_0$. The face with
+both $d,c$ deleted omits $u_n$. Hence (14) applied on
+$J\setminus\{d\}$ gives $s_c\land\ev_n(x)=0$. If $s_c=1$,
+(4) gives $\ev_{n+1}(x)=0$ with witness $x$ itself.
+This proves (a),(b) for this cause.
+
+If $K_J$ fails, take a full successor with $G_J$ true and
+$\Phi_J$ false, still with input $u_n$. There all $n$-faces
+force $u_n$, and the two $(n+1)$-faces
+\[
+             J\setminus\{c\},\qquad J\setminus\{b_1\}
+                                                                    \tag{17}
+\]
+omit $u_n$, since the first disjunct of $\Thh_J$ fails.
+For $n\ge3$ apply (a) to the first face. This gives (a) for
+the new tuple as presence at a root persists downwards.
+If $s_c=1$, (b) on the second face would make its first
+coordinate different from $z_0$ while retaining its $B$-part
+at the root. This contradicts (a) on the first face, since
+these are the same coordinate. This proves that this cause
+is impossible when $s_c=1$.
+
+For $n=2$ write $J=\{i<d<c<a\}$. We justify the corresponding
+argument without using (a) or (b) at $n=2$. At the full
+successor just chosen we claim $b(i)$ is impossible.
+Otherwise $M_{ida}(u_2)$ and Lemma~\ref{early} rule out
+$K_{ida}(p_0)$ failing there or anywhere above. Throughout
+the order omitting the new $E$, the face $ida$ omits $u_2$.
+Hence $b(i)$ and $s_d\land\ev_2(z_i)=0$ hold there, by that
+lemma. The very same two conditions force the $idc$-face
+to omit $u_2$, by (9), (12) and $h_i=0$. Thus $V$ is
+constantly false on this order. It follows that $\rho_E(V)$
+holds there, inconsistent with a witness against
+$\Psi_J\to F$. This proves the claim.
+Therefore $K_{ida}(p_0)$ fails and (15) gives (a), as well
+as $v_a=0$. If $s_c=1$, the omission of $u_2$ on $dca$
+would require $b(d)$ by Lemma~\ref{early}. This would make
+$z_d=z_0$ and contradict the truth of $u_2$ on $da$ by (13).
+This completes the initial case of (a),(b).
+
+\subsection*{Reading the next value}
+
+We now establish (14) at $n+1$ on $J$. If $s_c=1$ and
+$\ev_{n+1}(x)=1$, then (b) at the new stage excludes every
+full successor satisfying $M_J(u_{n+1})$ but omitting
+$u_{n+1}$. A smaller successor satisfying all the face tests
+automatically satisfies $u_{n+1}$. This gives the positive
+direction.
+
+Suppose the face $J\setminus\{c\}$ omits $u_{n+1}$. Thus
+$x\in Z_{n+1}$, the coordinates between $b_1$ and $c$ are
+all at their roots, and $v_a=0$. If $\ev_{n+1}(x)=0$, advance
+$x$ to a point $x'\in T_n$ with $\ev_n(x')=0$, using (4).
+If instead $\ev_{n+1}(x)=1$ and $s_c=0$, advance $x$ to
+a truth $x'$ of $\ev_n$ in $Z_n$, possible by (1). It too
+lies in $T_n$. In either case advance $c$ to a truth of $A$,
+keeping $s_c$ false if it was false, by Lemma~\ref{read}.
+We obtain
+\[
+         x'\in T_n,\qquad s_c\land\ev_n(x')=0,\qquad
+                          z_c\ne z_0 .
+\]
+Every one-colour deletion now forces $u_{n+1}$. Deleting
+$c$ or $a$ leaves the first coordinate outside $Z_{n+1}$.
+Any other deletion puts $c$ in a position requiring the root
+in (13). Yet $\Thh_{J\setminus\{c\}}$ fails by (16), and
+the face with both $d,c$ removed still omits $u_n$. Thus
+$D_{J\setminus\{d\}}(u_n)$ fails by (14). This refutes
+$R_J$ while $u_n$ is also false. It is the required witness
+against $D_J(u_{n+1})$. The induction is complete.
+
+At the tuple of all roots, (13) gives $p_{N-1}=u_N$ false.
+All the models used for this valuation validate $H$ for the
+indicated upsets. Hence $p_{N-1}\notin H$. Together with
+the upper bound this proves Theorem~\ref{main}.
+
+\section{What the bound decides}
+
+\subsection*{Changing the number of input letters}
+
+There is also an unconditional estimate that does not use the
+construction. The number of letters available to a substitution
+can matter even when the palette of the term is much larger.
+
+\begin{theorem}\label{rank}
+Let $t$ be any scalar term of $\ML$ in the language of Section 1.
+For every substitution $\sigma$ of all its letters, markers included,
+by formulas on $k\ge1$ input letters,
+\[
+                   \sigma p_{2^k-k}\in H .
+\]
+The substitution is applied after forming the iterate.
+The same bound holds for successive layers of different
+Medvedev theorems with any finite number of input places and
+arbitrary changes of regular parameters, as specified below.
+For the terms of Theorem~\ref{main} with $N=2^k$, if $H\ne\ML$,
+there is a strict chain modulo $H$,
+\[
+     p_{2^k-k}<p_{2^k-k+1}<\cdots<p_{2^k-1}<p_{2^k}=\top .
+\]
+All $k$ entries below $\top$ belong to $\ML$ and all become
+theorems of $H$ under every such $\sigma$. They use only $k+1$
+letters before substitution.
+\end{theorem}
+\begin{proof}
+Fix the $k$ input letters. Take $\mathcal C_1$ to be all
+Medvedev theorems on these letters. Form $\mathcal C_{j+1}$
+from any Medvedev theorem in finitely many ordinary letters
+and finitely many regular parameters. Replace the ordinary
+letters by members of $\mathcal C_j$ and the regular parameters
+by double negations of arbitrary formulas on the $k$ letters.
+The two alphabets of the outer theorem are disjoint.
+All resulting formulas still belong to $\ML$, and
+$\sigma p_j\in\mathcal C_j$ for $j\ge1$.
+We work in the prime-filter model of the free $H$-algebra
+on the input letters.
+
+We need two facts. First, if a formula of $\mathcal C_{j+1}$
+fails at $x$, then for each terminal assignment $\alpha$ above
+$x$ there is an extension omitting one of the indicated
+$\mathcal C_j$ inputs from which $\alpha$ is absent. Otherwise
+$\alpha$ would be present at every omission of every such input
+in the cone. By the common colour theorem
+\cite[Section 2]{common}, taking the raw assignments as the
+colours, the observations in those inputs and the guards at
+$x$ could be reproduced on a finite simplex, interpreting
+the inputs as letters. This contradicts Medvedev validity of
+the outer theorem. Each regular parameter is a regular Boolean
+test on the raw assignments. One can equally work in a countably
+generated free space by forgetting the unused letters.
+
+Second, if all terminal assignments above a point have at most
+one true input, every Medvedev theorem on the inputs holds
+there. This is the independent-set argument in
+\cite[Section 3]{step}. To recall it, distinct such assignments
+have no common true letter. Projection to the individual
+assignment cones, allowing deletion, is bounded by the
+complementary-guard pasting property. All inputs are false on
+any tuple retaining two or more distinct assignments, so the
+valuation factors through this projection. On a pure cone all
+terminal assignments agree. Filtration for a finite list of
+formulas gives a finite rooted order with a greatest point,
+the common terminal type. It is covered by a simplex by the
+omitted-chain construction with two spare vertices, sending
+invalid omissions to the greatest point. Taking the list to
+contain representatives up to the required implication depth
+preserves that depth in the product. At each step one matches
+successors independently in the retained coordinates. The
+deletion product of the simplex covers is itself a simplex.
+
+Mark the $2^k-k-1$ Boolean input assignments with at least two
+true bits. At a point with none present every formula in
+$\mathcal C_1$ holds by the second fact. Inductively all
+formulas in $\mathcal C_{j+1}$ hold at points with at most
+$j$ marked assignments. If any is present, failure would
+require its deletion to leave an omission from $\mathcal C_j$
+by the first fact. If none is present the second fact applies
+directly. This gives $\mathcal C_{2^k-k}\subseteq H$.
+
+For the last assertion take $k$ marker bits with their $2^k$
+assignments distinguished, and the additional letter $p$.
+The iterates increase by inflationarity. Equality at any two
+successive steps would persist by replacement of equivalents,
+contradicting $p_{N-1}\notin H$ and $p_N\in H$. Substitution
+preserves the implications between successive iterates, giving
+the stated conclusion.
+\end{proof}
+
+For example, on the four-colour palette the proposed term would
+have $p_2<p_3<\top$ under strict inclusion, with both $p_2$ and
+$p_3$ becoming theorems under arbitrary two-letter substitutions.
+Structural completeness concerns substitutions on arbitrarily
+many letters. It cannot be applied on the strength of the
+two-letter calculation alone.
+
+\subsection*{Two criteria for equality}
+
+\begin{corollary}
+For any fixed $N\ge2$, equality $H=\ML$ is equivalent to
+the following assertion. Every inflationary Medvedev theorem
+in one letter with the $N$-colour guards, true under each
+single-colour guard in $\IPC$, reaches a theorem of $H$ by
+its $(N-1)$-st iterate.
+\end{corollary}
+
+For three colours this is a test on a single self-composition.
+For two regular parameters with all four colours distinct
+it is a test on a third iterate. In both cases strict inclusion
+would give the maximum possible delay.
+
+\begin{corollary}\label{depth}
+If $H\subsetneq\ML$, there is an integer $d$ such that for
+every $N\ge2$ the maximum in Theorem~\ref{main} is attained by
+a term of ordinary implication depth at most $d$. The bound
+is on the term before iteration. Moreover the term for $N+1$
+colours restricts, on any $N$ of them in their induced order,
+to the term for $N$ colours.
+\end{corollary}
+\begin{proof}
+Use the same two formulas $K,L$ for every $N$. In (6)--(10)
+only the lengths of meets and joins depend on $N$. Each guard
+can be written as the double negation of a disjunction of
+conjunctions of literals in the regular parameters. This gives
+a uniform depth bound even when negation is counted as
+implication to bottom. Upon restricting the palette, every
+clause using a missing colour is true by its absence test.
+The others use just the induced order and the restricted
+guards. These reductions hold intuitionistically under the
+guard of the smaller palette.
+\end{proof}
+
+Consequently equality follows if, for each fixed depth $d$,
+there is even one palette size $N\ge2$ at which all the indicated
+terms of depth at most $d$ succeed by step $N-1$. This condition
+is also necessary. We have not proved the improved upper bound.
+In particular the construction neither provides a strictly
+weaker candidate nor excludes one.
+
+\begin{thebibliography}{9}
+\raggedright\small\setlength{\itemsep}{1pt}
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman
+and its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{iter} \emph{Iterating a single substitution with regular
+parameters in the Medvedev uniqueness problem},
+\texttt{ml-iteration.tex}.
+\bibitem{tree} \emph{Asymptotically sharp iteration of a single letter
+in the Medvedev uniqueness problem}, \texttt{ml-scalar-tree.tex}.
+\bibitem{review} \emph{Finite frames and free algebras in
+Friedman's Problem 41}, \texttt{friedman41-followup-review.tex}.
+\bibitem{context} \emph{Testing a substitution in an arbitrary
+context by two copies of each factor}, \texttt{ml-context.tex}.
+\bibitem{side} \emph{One constant pure side and the four conditions
+in the Medvedev uniqueness problem}, \texttt{ml-one-side.tex}.
+\bibitem{five} \emph{Five points and the unification of Medvedev
+theorems}, \texttt{ml-five-points.tex}.
+\bibitem{common} \emph{A common terminal colour and finite simplex
+realization}, \texttt{ml-common-colour.tex}.
+\bibitem{step} \emph{One additional assignment at a time in the
+Medvedev uniqueness problem}, \texttt{ml-one-step.tex}.
+\end{thebibliography}
+\end{document}

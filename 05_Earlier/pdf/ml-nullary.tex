@@ -1,0 +1,915 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\KP}{\mathsf{KP}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\forces}{\Vdash}
+\newcommand{\nf}{\not\Vdash}
+\title{A four-variable test for nullary exact unification\\
+in the Medvedev uniqueness problem}
+\author{Research note}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose a structurally complete intermediate logic $H$ with the
+disjunction property is strictly weaker than Medvedev logic.
+We exhibit a Medvedev theorem $\Omega$ in one letter and three
+regular parameters for which both ordinary and exact unification
+in $H$ are nullary. Any two unifiers have a common generalization,
+yet each unifier proves an additional right formula on these same
+four letters that fails on a finite simplex. The proof uses
+cyclically coloured paths to distinguish an unbounded number of
+rows and columns of a Boolean matrix. The obstruction persists
+when the kernels are compared modulo Medvedev logic. A separate
+example proves nullarity of both unification types for Medvedev
+logic itself. The distinction is that this last example is not
+a Medvedev theorem.
+\end{abstract}
+
+\section{The setting}
+
+Write $M_V$ for the nonempty subsets of a finite nonempty set $V$
+ordered by reverse inclusion. Its elements are teams. A valuation of
+a letter is closed under taking nonempty subteams. Let $\ML$ be the
+logic of these simplices and let $H$ be a structurally complete
+intermediate logic with the disjunction property satisfying
+$\KP\subseteq H\subsetneq\ML$. A right formula is generated from
+constants by conjunction, disjunction and implication with arbitrary
+antecedent and right consequent. Right formulas are closed under
+substitution, and $H$ agrees with $\ML$ on them. Indeed, induct on
+their construction. Disjunction uses the disjunction property of
+$\ML$, obtained by placing two countermodels on disjoint faces.
+If $F\to G$ is outside $H$, structural completeness supplies a
+substitution making $F$ a theorem and leaving $G$ unproved. For a
+right consequent the induction applies to all such substitutions,
+so the original implication fails in $\ML$.
+
+We work in the setting of the five-colour construction
+\cite{matrix}. Fix a separator
+\[
+       A(u,v)=\neg\neg u\to B(u,\neg\neg v)\in\ML\setminus H .
+\]
+Such a separator is supplied by the reduction in \cite{review}.
+Use the four letters $P=\{p,r_1,r_2,r_3\}$ and a surjection of
+Boolean assignments of the $r_i$ onto the colours
+$X,U_0,U_1,V_0,V_1$. Write $g_D$ for the double negation of the
+Boolean description of a set $D$ of colours, and abbreviate
+$g_{\{W\}}$ by $g_W$. Put
+\begin{align*}
+ E&=\bigvee_{W}g_{\overline{\{W\}}},&
+ P_i&=g_{\{X,U_i\}}\to p,& Q_i&=g_{\{X,V_i\}}\to p,&
+ R_i&=(Q_i\to E)\to E .
+\end{align*}
+\[
+ D=((E\lor P_0)\leftrightarrow(E\lor P_1))\land(R_0\leftrightarrow R_1).
+\]
+A team is active if it omits $E$, equivalently if all five colours
+occur. Write $A_E(F,G)$ for the translation replacing bottom by
+$E$ and the two letters by $E\lor F,E\lor G$. This evaluates $A$
+on the active order and is true at all inactive points. Put
+\[
+                      \Omega=D\to A_E(P_0,R_0).
+\]
+Above an active team, its active subteams form the product of the
+five simplices of colour classes. There $P_i$ tests $p$ on the
+current $X$- and $U_i$-parts together. Likewise $Q_i$ uses the
+$X$- and $V_i$-parts. At maximal active points these are two-vertex
+tests. In particular $R_i$ holds exactly when every current
+$X,V_i$ pair forces $p$, and $R_i\to E$ exactly when none does.
+If $D$ holds, equality of $P_0,P_1$ throughout this product and
+independence of the two auxiliary parts show that their common
+value depends only on the $X$-part. The same holds for $R_0,R_1$.
+The projection to the $X$-simplex is bounded, so $A\in\ML$ gives
+$\Omega\in\ML$.
+
+\section{A path on three cyclic colours}
+
+For the moment work with formulas $a_0,a_1$ and a colouring of
+vertices by $0,1,2$ given by Boolean descriptions $\chi_i$.
+Indices $i$ in this section
+are taken modulo three. Set
+\[
+ d_i^1=\neg\chi_i,\quad
+ d_i^2=(a_0\lor a_1)\to(d_i^1\lor d_{i+1}^1),\quad
+ d_i^k=d_{i+2}^{k-1}\to(d_i^{k-1}\lor d_{i+1}^{k-1})
+ \quad(k\ge3).
+\]
+For a binary word $w$ of length $k-1$, write $w_L,w_R$ for its
+prefix and suffix of length $k-2$. Also put
+\[
+ d_{i,e}^2=a_e\to(d_i^1\lor d_{i+1}^1)\quad(e=0,1),\qquad
+ d_{i,w}^k=d_{i+2}^{k-1}\to
+       (d_{i,w_L}^{k-1}\lor d_{i+1,w_R}^{k-1})\quad(k\ge3).
+\]
+All these formulas are right. Failure of a labelled test implies
+failure of its unlabelled version, by induction.
+
+Take a path of $N$ consecutive vertices cyclically coloured
+$0,1,2,0,1,2,\ldots$ and give every edge one bit. On teams
+meeting at least two colours require $a_e$ to hold exactly
+on consecutive pairs of bit $e$. A window is a team of consecutive vertices, read
+in the order of the path.
+
+\begin{lemma}\label{path}
+For $2\le k\le N$, any team omitting $d_i^k$ has at least $k$
+vertices. Among teams of exactly $k$ vertices the omissions are
+precisely the windows starting in colour $i$. The same assertion
+holds for $d_{i,w}^k$ with the additional requirement that the
+edge word be $w$.
+\end{lemma}
+\begin{proof}
+At $k=2$ the edge test and the two endpoint colours give exactly
+the assertions. An unordered pair of different colours determines
+the starting colour of a consecutive edge, since the cycle has
+length three. Suppose $k\ge3$. A failure gives a subteam at which
+the two consequent tests fail. By induction this requires at least
+$k-1$ vertices. Equality is impossible, since a single window
+cannot start in two different colours. On a team with $k$ vertices
+the witnessing subteam is therefore the whole team.
+
+Each of the two failures of order $k-1$ now has a proper witnessing
+subteam. For $k=3$ this follows from the edge condition. For
+$k\ge4$ a witness equal to the whole team for the first failure
+would force $d_{i+2}^{k-2}$ there. This precludes the second
+failure, whose witness must omit that very test, possibly in
+labelled form. A whole-team witness for the second failure would
+likewise force $d_i^{k-2}$, precluding the first failure. Hence
+the two proper witnesses have exactly $k-1$ vertices each, by
+induction. They are distinct windows and overlap in $k-2$ vertices.
+Their union is a window, and their starting colours $i,i+1$
+force them to occur in that order. In the labelled case their
+words give exactly $w$.
+
+Conversely, on such a window the two shorter windows give both
+consequent failures. The antecedent $d_{i+2}^{k-1}$ holds there.
+Indeed a proper witness to failure would be a third length-$(k-1)$
+window, impossible. A whole-team witness is excluded by the
+edge condition for $k=3$. For $k\ge4$ it would force
+$d_{i+1}^{k-2}$, contradicted by the middle length-$(k-2)$ window.
+This proves both assertions.
+\end{proof}
+
+\section{Forcing the matrix on a fixed alphabet}
+
+We implement both the path labels and the five colours with $P$
+alone. Read the following triples in the order $r_1,r_2,r_3$.
+Use two groups $X,V$, the second being the union of $V_0,V_1$.
+\[
+\begin{array}{c|ccc|c}
+   &0&1&2&\text{marker }h_W\\ \hline
+ X&111&110&100&r_1\\
+ V&011&001&101&r_3
+\end{array}
+\]
+Give column $0$ of group $V$ primary colour $V_0$, columns $1,2$
+primary colour $V_1$. Use $010$ and $000$ for $U_0,U_1$.
+All three columns in a group have its marker true.
+For each group $W$ let $g^W_J$ test containment in columns
+$J\subseteq\{0,1,2\}$ of that group, by the regular guard
+for their triples. Use as $\chi_i$ the Boolean description of
+column $i$ of $W$ on the $W$-part. For its path formulas take
+\[
+           a_0=p,\qquad a_1=h_W\land g^W_{\{0,1\}}.
+\]
+In the intended model only edges of type $01$ can have bit one.
+On the two remaining pairs of column types we can use $h_W$
+to tell whether a team stays inside a single block.
+
+Fix $m\ge0$, $n=3m+1$ and $k=3n$. For each binary string $w$
+of length $n$ let $\widehat w$ be the word of length $k-1$
+placing $w$ in positions $1,4,\ldots,3n-2$ and zeros elsewhere.
+Write $d^k_{0,\widehat w}(W)$ for the specified path test. Put
+\[
+\begin{aligned}
+ \alpha_W&=(g^W_{\{0,2\}}\to h_W)\land(g^W_{\{1,2\}}\to h_W),\\
+ \beta_{W,w}&=\left(\bigvee_{i=0}^2g_{\text{all triples except column }i
+                         \text{ of }W}\right)
+             \lor\bigl(g_W\to d^k_{0,\widehat w}(W)\bigr).
+\end{aligned}
+\]
+Here $g_V$ denotes the guard for $V_0,V_1$ together. At an
+active team say the $W$-part has label $w$ if $\alpha_W$ holds
+and $\beta_{W,w}$ fails. This depends only on that part.
+Each $\beta_{W,w}$ is a right formula. The $\alpha_W$ will be
+used only as antecedents.
+
+Use a label $\epsilon$ for each of the $2^n$ rows and choose
+$n$ distinct strings $\lambda_j$ of length $n$ for the columns.
+Put $T_i^1=R_i$, $T_i^0=R_i\to E$ and
+$Z_j=E\lor\beta_{V,\lambda_j}$. Let $\Gamma$ be the conjunction,
+for all applicable $i=0,1$, $j$ and $\epsilon$, of
+\begin{align*}
+ &(P_i\to E)\to E,\\
+ &(\alpha_X\land\alpha_V)\to
+             (Z_j\lor\beta_{X,\epsilon}\lor T_i^{\epsilon_j}),\\
+ &(\alpha_V\land P_i)\to (Z_j\lor R_i\lor(R_i\to E)).
+\end{align*}
+The required right formula on $P$ is
+\[
+ C_m=\Gamma\to\left(
+ \bigvee_\epsilon\bigl(\alpha_X\to(E\lor\beta_{X,\epsilon})\bigr)
+ \ \lor\
+ \bigvee_j\bigl(\alpha_V\to Z_j\bigr)
+ \right).
+\]
+
+\begin{lemma}\label{force}
+$C_m\notin\ML$. In any simplex refutation there exist distinct
+vertices $x_\epsilon,s_i,t_{i,j}$ of respective colours
+$X,U_i,V_i$ satisfying
+\begin{align}
+ \{x_\epsilon,s_i\}&\forces p,\qquad
+ \{x_\epsilon,x_\delta,s_i\}\nf p\quad(\epsilon\ne\delta),
+       \label{three}\\
+ \{x_\epsilon,t_{i,j}\}&\forces p
+                    \quad\Longleftrightarrow\quad\epsilon_j=1 .
+       \label{two}
+\end{align}
+\end{lemma}
+\begin{proof}
+For each row and each column use a disjoint path of $k$ vertices
+in $X$ and $V$, respectively. Start in secondary colour zero and
+give the path its edge word $\widehat\epsilon$ or $\widehat\lambda_j$.
+Add a singleton $s_i$ of each colour $U_i$. Use the displayed
+Boolean values at vertices. Within each group let $h_W$ be true
+on every team inside one block using only columns $0,2$ or only
+columns $1,2$, and on the $01$ edges of the path with bit one.
+Make all unspecified marker values false at nonsingleton teams.
+Make $p$ true at all vertices and on the following pairs only:
+\begin{itemize}
+\item the edges of each path with bit zero,
+\item every pair from $X$ and $s_i$,
+\item every pair from row $\epsilon$ and column $j$ with
+$\epsilon_j=1$.
+\end{itemize}
+These assignments are persistent. Inside each block the tests
+$a_e$ have the path values on teams meeting two different
+secondary colours. At a singleton in column $2$, $a_1$ can be
+false, which has no effect since a witness at order two must
+meet both specified colours. Whenever all three secondary
+colours occur, $\alpha_W$ requires just one block. Indeed the
+whole $02$-part and the whole $12$-part must each be inside
+a block and they share the nonempty $2$-part. Conversely both
+tests hold within any block. Lemma~\ref{path} therefore gives
+the indicated label exactly on the whole corresponding block.
+
+The first clause of $\Gamma$ holds since $P_i$ holds at all
+maximal active points. The second follows from the prescribed
+pairs. For the third, $P_i$ at an active team requires a singleton
+$X$-part, whose pair readings are constant on the indicated
+$V$-block. Inactive points satisfy each required consequent.
+Thus $\Gamma$ holds. Every label is realized while keeping all
+five colours, so every disjunct in the consequent of $C_m$ fails.
+
+Conversely, take a team forcing $\Gamma$ and omitting that
+consequent. Its subteams witnessing the omitted disjuncts provide
+a nonempty labelled $X$-part for each $\epsilon$ and a nonempty
+labelled $V$-part for each $j$. Choose one $x_\epsilon$
+of each selected row, one $t_{i,j}$ of each primary colour
+$V_i$ in each selected column, and any $s_i$ of colour $U_i$. These labels need have no
+particular internal structure in an arbitrary refutation.
+Any selected $X$-part can be used together with any selected
+$V$-part, keeping the other colours present, since the active
+order is a product. The second clause of $\Gamma$ now gives
+\eqref{two}. In particular different strings require different
+$x_\epsilon$, and different columns require different $t_{i,j}$
+for fixed $i$. The first clause gives the positive half of
+\eqref{three} at maximal active points. For the other half choose
+a column $j$ where $\epsilon,\delta$ differ. Keep the two chosen
+$X$-vertices, the singleton $s_i$, and the whole selected
+$V$-part of label $\lambda_j$, retaining the other colours.
+Both $R_i$ and $R_i\to E$ fail by the different pair readings.
+The third clause forces failure of $P_i$, giving the required
+three-vertex failure.
+\end{proof}
+
+\section{Consequences for unifiers}
+
+\begin{theorem}\label{kernel}
+If $\sigma\Omega\in H$ and
+$|\Var(\sigma p)|\le m$ then
+$\sigma C_m\in H$. 
+\end{theorem}
+\begin{proof}
+Otherwise $\sigma C_m$ is outside $\ML$ by right-fragment
+agreement. Reading $\sigma$ as an output valuation, take the
+vertices of Lemma~\ref{force}. Write $h(T)$ for the set of true
+input letters on $T$ among those occurring in $\sigma p$ alone. The triples
+\[
+       \bigl(h(\{x_\epsilon\}),h(\{x_\epsilon,s_0\}),
+                               h(\{x_\epsilon,s_1\})\bigr)
+\]
+have at most $5^m\le 2^{3m}$ values. Indeed each letter absent
+from the singleton must be absent at both pairs, and each letter
+present at the singleton permits at most four further choices.
+Two strings agree on this triple.
+Choose $j$ where they differ, call their vertices $x_0,x_1$
+according to bit $j$, and put $t_i=t_{i,j}$.
+
+We detail why these readings suffice in the transfer of
+\cite{matrix}. Use a cone $Z$ in the canonical prime-filter
+model of $H$ whose root forces $\neg\neg u$ and omits
+$B(u,\neg\neg v)$. Form its product with deletion with the four
+one-point factors $s_0,s_1,t_0,t_1$. Points retain any nonempty
+selection of factors. Successors may drop factors and advance
+the retained core point $z\in Z$. This product validates $H$
+for persistent assignments definable by formulas on each slice
+with the core present, as recalled below.
+
+On the pure core use input set $h(\{x_0\})$ if $u$ holds and
+$h(\{x_0,x_1\})$ otherwise. On each pure auxiliary singleton
+use its original input set. At $(z,s_i)$ use $h(\{x_0,s_i\})$
+if $u$ holds and $h(\{x_0,x_1,s_i\})$ otherwise. At $(z,t_i)$
+use $h(\{x_1,t_i\})$ if $u\land\neg\neg v$ holds and
+$h(\{x_0,t_i\})$ if $u\land\neg v$ holds. Elsewhere use the
+empty set. These slices are definable and persistent by the
+common triple and persistence on the simplex. Any remaining
+input letters used only in marker images are given the values
+of the original $x_0$ vertex on the pure core, the corresponding
+original values at each auxiliary singleton, and false on mixed
+teams. This preserves all required output colours because only
+Boolean values of the marker images at maximal points matter.
+
+All maximal core points force $u$, so the output colours there
+are $X$, and the auxiliary points have their given output colours.
+The active order for $\sigma E$ is thus precisely the copy of
+$Z$ retaining every factor. At such a point $\sigma P_i$ tests
+$\sigma p$ at $(z,s_i)$. The original face on $x_0,x_1,s_i$
+maps boundedly to the order of counts of retained $X$-vertices
+and the indicator of $s_i$, ordered by decreasing counts.
+The inputs factor through the counts because the triples agree.
+On the cone of $(z,s_i)$ use core count $1$ when $u$ holds,
+$2$ when it fails and $0$ when absent. Together with the
+indicator of $s_i$ this is bounded onto the corresponding count
+cone, since $\neg\neg u$ supplies a transition from $2$ to $1$.
+Inputs are exactly the pullbacks there. Thus \eqref{three}
+identifies $\sigma P_i$ with $u$ throughout the active order.
+
+At a maximal core point $z$, the cone at $(z,t_i)$ has the same
+inputs as the two-vertex face $x_e,t_i$ with $e$ the truth
+value of $v$ at $z$. Thus \eqref{two} identifies $\sigma Q_i$
+with $v$ at maximal active points. Every active point has a
+maximal active extension. Hence $\sigma R_i$ agrees with
+$\neg\neg v$ on the active order. The active root therefore
+forces $\sigma D$ and refutes $\sigma A_E(P_0,R_0)$, contradicting
+$\sigma\Omega\in H$.
+\end{proof}
+
+\paragraph{Justification of the product.}
+Here are details of the fact used in the proof, following
+\cite{it,cubes}. In the free prime-filter model, for a regular
+guard $g$ consistent at $y$ the extension generated by $y,g$
+is prime by $\KP$. Its membership test for $F$ is $g\to F\in y$.
+Use a partition by five regular guards on fresh tags. Send $y$
+to the tuple of its least extensions for the available guards,
+retaining only the old letters in the core coordinate and
+collapsing each other coordinate to a point. This map onto the
+product with deletion is bounded. In fact any advance of the old
+core theory lifts along restriction of prime filters of a free
+algebra, by prime-filter separation. To see this, generate a
+filter from the given extended-alphabet point and the desired
+larger old theory. If it implied an old formula outside that
+theory, an implication between old formulas in the given point
+would contradict the prescribed theory. One then separates from
+the ideal of old omissions.
+
+For the combination of the retained coordinates use the following
+schema of $H$:
+\[
+ (((\neg a\to b)\land(\neg b\to a))\to(r\lor s))
+                \to ((a\to r)\lor(b\to s)).
+\]
+Indeed a failure would, by structural completeness and disjunction,
+give a substitution proving the antecedent and leaving both
+disjuncts unproved. Two further substitutions would respectively
+prove the resulting $a,b$ and leave the corresponding $r,s$
+unproved. Combine the latter two substitutions on each letter
+$q$ by $(\neg t\land\sigma_0q)\lor(\neg\neg t\land\sigma_1q)$
+for fresh $t$. On the two indicated regions one recovers the two
+substitutions, so $\neg a\to b$ and $\neg b\to a$ are proved
+after combination. Disjunction applied to $r\lor s$ now
+contradicts specialization at $t=\bot$ or $t=\top$.
+
+For two tagged successors $u,v$ of $y$ require $y\le h\le u,v$
+and $\neg a\to b,\neg b\to a\in h$ for every $a\in u,b\in v$.
+Finitely many conditions are met by conjoining the required
+$a$'s and $b$'s separately, taking $r,s$ to be disjunctions of
+the required omissions at $u,v$ respectively, and applying the
+schema at $y$. Its conclusion fails, giving the desired
+witness by the truth lemma. Compactness of the prime-filter
+space gives $h$. Using the two disjoint tags as $a,b$ shows
+that above $h$ restriction to either tag gives precisely its
+prescribed point, and no other tags occur at maximal extensions.
+Iterate with unions of the tags to obtain the full lifting
+assertion. Surjectivity follows by starting at the theorem filter
+and using specialization for the core tag. Restricting to the
+cone over the desired tuple gives the product with core $Z$.
+
+Finally a slice with auxiliary set $I$ and core formula $F$
+is represented by the guard allowing just the core and $I$,
+conjoined with $g_{\rm core}\to F$. Include this term only
+if $I$ is empty or the pure team $I$ makes the letter true.
+Add the guards for all true pure auxiliary teams. Their
+disjunction with the slice terms gives the exact pullback by
+persistence. Boundedness and substitution now justify the use
+of $H$ for these assignments.
+
+\begin{corollary}\label{noninjective}
+Each $H$-unifier of $\Omega$ induces a noninjective homomorphism
+from the free $\ML$-algebra on $P$ to the countably generated
+free $\ML$-algebra. The same is true over $H$.
+\end{corollary}
+\begin{proof}
+Each substitution uses only finitely many inputs on $P$.
+For that bound $m$, Lemma~\ref{force} separates $C_m$ from
+the top modulo $\ML$ and therefore also modulo $H$, whereas
+Theorem~\ref{kernel} identifies their images in both quotients.
+\end{proof}
+
+\section{Right tests with only regular marker parameters}\label{sect:regular}
+
+The tests $C_m$ used the values of $r_1,r_3$ on larger teams.
+In fact one can detect the extra kernel already on the subalgebra
+generated by $p,\neg\neg r_1,\neg\neg r_2,\neg\neg r_3$.
+We keep the same $\Omega$ and the same assignment of triples to
+columns and primary colours.
+
+\begin{theorem}\label{regular-kernel}
+For every $m\ge0$ there is a right formula $C_m^\circ$ built
+from $p$ and the three regular parameters alone, outside $\ML$,
+such that $\sigma C_m^\circ\in H$ for every $H$-unifier $\sigma$
+of $\Omega$ with $|\Var(\sigma p)|\le m$. No bound on the
+marker images is needed.
+\end{theorem}
+\begin{proof}
+Write $W[c]$ for column $c$ of group $W=X,V$.
+Thus $V[0]$ belongs to $V_0$ and $V[1],V[2]$
+to $V_1$. In either group call the three columns phases.
+As before $g$ with a list of classes as subscript tests containment
+in their union. All such guards and the negated phase descriptions
+use only the regular parameters, by double negating each marker
+inside the Boolean description.
+
+\paragraph{Storing a word on a path.}
+Take $n=3m+1$ and $k=3(2n+1)$. In each block use a path of
+$k$ vertices starting in phase $0$. It has $2n+1$ vertices
+of phase $2$. Encode a word $w$ of length $n$ by $2n$ bits
+replacing $0$ by $10$ and $1$ by $01$. These codewords all
+have the same number of ones. Inside a block make $p$ true
+on singletons, consecutive edges of the path, every nonempty
+subset of phase $0$ or of phase $1$, and a pair of consecutive
+phase-$2$ vertices in their own order just when the corresponding
+code bit is one. There are no other true teams inside the block.
+Use no true team meeting distinct blocks of the same group.
+
+Take the unlabelled $d_i^q$ of Lemma~\ref{path} with $p$ in
+place of $a_0\lor a_1$. Only consecutive edges can witness a
+failure at order two, since the witness needs two phases. The
+lemma therefore applies to these tests. For a prescribed word
+$w$ form a modified copy $L_{W,w}$ of $d_0^k$. In the recursion
+associate the top test with the entire position interval
+$[1,k]$, and the two consequent tests with the windows obtained
+by dropping the last or the first position respectively.
+Leave all antecedent tests unmodified. At each length-four
+window beginning in phase $2$ whose two endpoints specify a
+one in the code of $w$, replace the corresponding occurrence
+of $d_2^4$ by
+\[
+ \bigl(d_1^3\land(g^W_{\{2\}}\to p)\bigr)
+                  \to(d_2^3\lor d_0^3).
+\]
+Every modified test is right. Failure implies failure of its
+unmodified version by induction, since only antecedents of
+the indicated length-four tests were strengthened.
+
+On a block carrying word $w'$ the test $L_{W,w}$ fails exactly
+on the whole block with $w=w'$. Indeed, at each minimum-size
+window the two consequent failures occur on precisely its two
+shorter windows, by the proof of Lemma~\ref{path}. The proof
+still applies because the antecedent tests used to exclude
+whole-team witnesses are retained. On a length-four window
+starting in phase $2$, the extra condition reads $p$ on the
+pair of endpoints. Inducting upwards, failure thus requires
+that each specified one occur in the actual
+code. Conversely these conditions suffice by the two shorter
+windows at each step. Every length-four window occurs in the recursion, and
+equal numbers of ones give equality of words.
+
+\paragraph{Recognizing the two required phases.}
+Set
+\[
+  \alpha_W^\circ=(g^W_{\{0\}}\to p)\land(g^W_{\{1\}}\to p),
+       \qquad \beta_{W,w}^\circ=g_W\to L_{W,w}.
+\]
+If $\alpha_W^\circ$ holds and $\beta_{W,w}^\circ$ fails in
+the indicated valuation, the $W$-part contains the entire
+block of word $w$ and can have extra vertices only in phase $2$.
+Indeed, failure of $d_0^k$ requires an edge of phases $0,1$,
+by following the first consequent test to order two. Thus
+$\alpha_W^\circ$ puts all phase-$0$ and phase-$1$ vertices of
+the part in the same block. Each remaining vertex from another
+block is isolated from all edges meeting two phases in the part.
+Removing these extra vertices preserves failure of the modified
+test. At order two every witnessing edge stays. At higher orders
+restrict a witnessing subteam to the block. The two consequent
+failures persist by induction, hence the restricted witness
+is nonempty, and its antecedent stays true by persistence.
+The single-block analysis proves the claim. Conversely the
+whole block alone has the required label.
+
+\paragraph{Reading the matrix.}
+Take $E^\circ$ to express absence of at least one of the classes
+$X[0]$, $U_0$, $U_1$, $V[0]$, $V[1]$ by the disjunction of
+the corresponding guards. A team omitting $E^\circ$ has all
+five of these classes, and may also contain other vertices.
+Put
+\[
+ Q_i^\circ=g_{\{X[0],V[i]\}}\to p,\qquad
+ R_i^\circ=(Q_i^\circ\to E^\circ)\to E^\circ
+                    \qquad(i=0,1).
+\]
+On these teams $R_i^\circ$ tests all pairs from $X[0],V[i]$,
+since maximal teams in the relative order have just one
+representative of each required class and no other vertices.
+Use the construction of $C_m$ with $\alpha,\beta,E,R_i$
+replaced throughout by their circled versions, retaining
+the original $P_i$. Call the resulting right formula $C_m^\circ$.
+
+Use one path block for each row and column as above, with the
+same two $U$-vertices and the same mixed $X,U_i$ and $X,V$
+pairs as in Lemma~\ref{force}. There are no other mixed-group
+truths of $p$. The labelled parts have the intended phase-$0$
+and phase-$1$ vertices, so the second clause of the modified
+$\Gamma$ holds. The first clause holds on account of the
+$X,U_i$ pairs. The third holds because $P_i$ on a team
+omitting $E^\circ$ still requires a singleton $X$-part, and
+the extra phase-$2$ vertices of a labelled $V$-part are ignored
+by $R_i^\circ$. Taking whole blocks witnesses every required
+label, proving $C_m^\circ\notin\ML$.
+
+In any simplex refutation select $x_\epsilon$ in $X[0]$ and
+$t_{i,j}$ in $V[i]$ from the corresponding witnessing parts.
+Each label still depends on its own group only. Combining any
+two selected parts gives \eqref{two} by the second clause.
+At a maximal team omitting $E^\circ$ the first clause gives
+the positive half of \eqref{three}. For the negative half retain
+two selected $X[0]$ vertices from different rows, the whole
+labelled $V$-part for a distinguishing column, and one vertex
+of each $U$-colour. Both relative pair tests $R_i^\circ$ and
+$R_i^\circ\to E^\circ$ fail, forcing failure of $P_i$ by the
+third clause. These are exactly the data used in
+Theorem~\ref{kernel}, so its proof gives the assertion.
+\end{proof}
+
+
+\section{Combining unifiers}
+
+For a substitution $\sigma$ on $P$, use a tuple of formulas in
+a countable alphabet. Write $\sigma\succeq\tau$ when there is a
+substitution $\delta$ satisfying $H\vdash\delta\sigma t
+\leftrightarrow\tau t$ for each $t\in P$. Thus the left member
+is at least as general. For $K=H,\ML$ put
+\[
+    \mathcal K_K(\sigma)=\{F\text{ on }P:\sigma F\in K\}.
+\]
+The exact preorder for $H$ uses reverse inclusion of
+$\mathcal K_H$ \cite{exact}. This is the usual kernel comparison,
+since equality is tested by bi-implication. We also compare
+the same $H$-unifiers by reverse inclusion of $\mathcal K_{\ML}$.
+Ordinary generality implies both comparisons.
+
+\begin{lemma}\label{mix}
+Any two $H$-unifiers of $\Omega$ have a common generalization
+which is an $H$-unifier.
+\end{lemma}
+\begin{proof}
+Let the given substitutions be $\sigma_0,\sigma_1$ and take a
+letter $t$ fresh for both tuples. Put $h_0=\neg t$, $h_1=\neg\neg t$
+and, for $a\in P$, set
+\[
+             \tau a=(h_0\land\sigma_0 a)\lor(h_1\land\sigma_1 a).
+\]
+Specializing $t$ to bottom and top recovers the two tuples.
+
+In the canonical prime-filter model, read all the displayed tests
+for $\Omega$ under $\tau$. At maximal points each primary colour
+also carries one of the two tags $h_0,h_1$. A point whose maximal
+extensions see both tags fails $\tau p$. At any point with a
+single tag the whole cone uses the corresponding substitution.
+It remains to check an active point $x$ forcing $D$ and forcing
+the relative double negation of $P_0$. On its active cone
+$P_0=P_1$, so each $P_i$ is cofinal among active successors.
+
+If some $X$-vertex and some $U_i$-vertex above $x$ have opposite
+tags, restrict by a regular guard to these tags in the two
+classes, allowing all other colours. The least restriction is
+still active. At every active successor the $X,U_i$ restriction
+has both tags, so $P_i$ is false. This contradicts cofinality.
+Hence the three classes $X,U_0,U_1$ have one common tag.
+
+We give the needed independence argument for $R_j$. At an active
+point $z$, $R_j$ holds exactly when $Q_j$ is cofinal on the
+active cone. This is determined by $z[\{X,V_j\}]$, the least
+restriction to the indicated colours. In fact the restriction
+map from the active cone is bounded onto the successors of
+$z[\{X,V_j\}]$ retaining both colours. To lift an advance, paste
+it with the unchanged complementary restriction using the
+combination lemma proved above. The same construction works
+at each active successor. As $Q_j$ simply reads $p$ on this
+projection, cofinality is equivalent on the two orders.
+
+Suppose a vertex of $V_i$ has the other tag, and take $j=1-i$.
+If an active $z\ge x$ forced $R_j$, retain $z[\{X,V_j\}]$
+and paste it above $x$ with the restriction of $x$ to both
+$U$-classes and just the opposite tag in $V_i$. The resulting
+active point still forces $R_j$ by the preceding paragraph.
+But $Q_i$ fails throughout its active cone, since all its
+$X,V_i$ restrictions have both tags. This contradicts $D$.
+Thus $R_j$ and, by $D$, $R_i$ are false throughout the
+active cone of $x$. On that cone the required conclusion reduces
+to $A(P_0,\bot)$.
+
+For clarity, $A(P_0,\bot)$ holds here because a dense letter
+on any intuitionistic frame is represented at each point by
+the one-point model if true, and otherwise by the two-point
+chain with truth just at its top. The map in the latter case
+is bounded by density. This chain is a bounded image of a
+two-vertex simplex with the endpoints identified. Hence the
+Medvedev theorem $A(u,\bot)$ holds for this dense letter.
+If there is no opposite tag, all five colours have one tag and
+the corresponding original unifier applies. This covers every
+active point forcing the antecedents, proving $\tau\Omega\in H$.
+\end{proof}
+
+\begin{theorem}\label{nullary}
+For ordinary unification in $H$, exact unification in $H$,
+and the kernel comparison modulo $\ML$ on the same unifiers,
+the problem $\Omega$ has nullary type. In fact, from any
+unifier one can pass to a strictly more general one in all
+three preorders at once.
+\end{theorem}
+\begin{proof}
+Given $\sigma$, put $m=|\Var(\sigma p)|$. Theorem~\ref{kernel}
+gives $\sigma C_m\in H$. By Lemma~\ref{force},
+$\Omega\to C_m\notin\ML$, hence this implication is outside
+$H$. Structural completeness supplies an $H$-unifier $\rho$
+with $\rho C_m\notin H$ and therefore $\rho C_m\notin\ML$
+by right-fragment agreement. Lemma~\ref{mix} combines
+$\sigma,\rho$ into a common generalization $\tau$. Its two
+kernels are contained in the respective kernels of $\sigma$,
+and neither contains $C_m$ since $\rho$ is an instance.
+Thus both inclusions are strict, also proving strictness for
+ordinary generality.
+
+A complete family must contain a generalization of every
+unifier. It cannot be an antichain modulo equivalence, since
+above each of its members lies a strictly more general unifier
+and above that another member of the family. Unifiers exist by
+the same structural completeness argument. This proves the claim.
+\end{proof}
+
+\begin{corollary}\label{presented}
+Under strict inclusion, the quotient of the free $H$-algebra on
+$P$ by the filter generated by $\Omega$ has join-prime top.
+Every finite list of pairs of distinct elements
+can be separated by a single homomorphism to the countably
+generated free $H$-algebra. Nevertheless the quotient does not
+embed in any finite power of this free algebra.
+The same statements hold unconditionally with $\Omega_{A_*}$
+from Theorem~\ref{unconditional} below in place of $\Omega$.
+\end{corollary}
+\begin{proof}
+Write $F$ for the chosen defining relation. The homomorphisms
+in question are exactly those induced by $H$-unifiers of $F$.
+For a pair of distinct elements represented by $U,V$, the
+implication $F\to(U\leftrightarrow V)$ is outside $H$. By
+structural completeness a unifier keeps them distinct.
+Repeated application of Lemma~\ref{mix} gives a common
+generalization for finitely many pairs. It keeps each pair
+distinct since equality persists on passing to instances.
+If two proper elements joined to the top, one homomorphism
+could keep them both proper, contradicting the disjunction
+property in the target.
+
+If a finite family of homomorphisms jointly separated all
+elements, a common generalization of their tuples would itself
+separate all elements. That unifier would have the smallest
+possible kernel and hence be maximal in the exact preorder.
+Theorems~\ref{nullary} and~\ref{unconditional} exclude this.
+\end{proof}
+
+\section{The converse for a given input}
+
+Use the same construction with any formula
+$A(u,v)=\neg\neg u\to B(u,\neg\neg v)$, independently of the
+separation hypothesis in Section 1. Write $\Omega_A$ for the result.
+
+\begin{theorem}\label{pointwise}
+For every structurally complete intermediate logic $H$ with the
+disjunction property,
+\[
+                A\in H\quad\Longleftrightarrow\quad\Omega_A\in H .
+\]
+For $A\in\ML$ these conditions are also equivalent to existence
+of a maximal unifier of $\Omega_A$ in any one of the three
+preorders of Theorem~\ref{nullary}.
+\end{theorem}
+\begin{proof}
+If $A\notin H$, the transfer in Theorem~\ref{kernel} applies
+directly to the identity substitution and the prescribed valuation
+of Lemma~\ref{force} for $m=4$. It constructs a refutation of
+$\Omega_A$. The construction uses only a refuting cone for $A$.
+
+Suppose $A\in H$ and $\Omega_A\notin H$. By structural
+completeness take $\sigma$ with $\sigma D\in H$ and
+$\sigma A_E(P_0,R_0)\notin H$. Work at the free root for
+the input letters, reading the five colours and $P_i,Q_i,R_i$
+through $\sigma$. The root is active. For each auxiliary
+colour choose a fixed Boolean input assignment producing it.
+We claim that at every active point $z$ the two readings
+$P_0,R_0$ are given by formulas on $z[X]$ alone.
+
+For an auxiliary colour $c$, let $f_c$ be the input formula
+that reads $\sigma p$ on a pair consisting of a core point
+and the fixed singleton of colour $c$. Use the original
+inputs on the core, the selected assignment at the singleton,
+and all inputs false on pairs. This formula exists uniformly
+for every cone. On a pair, a letter reads bottom and the
+lattice operations are evaluated pointwise. For $F\to G$
+take the conjunction of the implication between the two
+pair readings, the original $F\to G$ on the core, and
+the Boolean truth constant for $F\to G$ on the singleton.
+This recursion covers exactly the three kinds of successors.
+
+First take the entire cone of $z[\{X,U_0\}]$ and adjoin by
+the product with deletion the three fixed singletons of the
+remaining colours. Use the same convention on inputs, with
+empty input sets whenever at least two factors are retained.
+The product justification above gives $\sigma D$ throughout.
+At its active root $P_0$ reads exactly its old value at $z$,
+since its least restriction is the original core root.
+The reading $P_1$ there is $f_{U_1}$ at $z[X]$. Equality
+throughout the product therefore gives the first claim.
+
+For the second claim start with the cone of $z[\{X,V_0\}]$
+and adjoin the complementary singletons. The cofinality
+argument of Lemma~\ref{mix} shows that $R_0$ at the new
+root has its old value at $z$. Indeed the order of
+two-colour successors of the retained cone is unchanged.
+For $R_1$, the two-colour order is the cone of $z[X]$
+paired with the fixed $V_1$ singleton. Consequently $R_1$
+there reads $\neg\neg f_{V_1}$ at $z[X]$. To justify this
+use of cofinality in the product, an advance of the two-colour
+restriction lifts to an active advance by restoring the
+other singletons and, inside the core, pasting the advanced
+$X$-part with the current $V_0$-part. The corresponding
+statement for $R_0$ simply restores the three singletons.
+Now $\sigma D$ gives the second claim.
+
+Finally $z\mapsto z[X]$ from the active order onto the pure
+$X$ cone of the root is bounded by complementary pasting,
+just as in Lemma~\ref{mix}. The two readings are the pullbacks
+of $f_{U_1}$ and $\neg\neg f_{V_1}$ there.
+The substitution instance of $A\in H$ in these formulas
+gives the translated conclusion at the free root, a contradiction.
+
+For $A\in\ML$ the case $A\notin H$ is the setting of
+Theorem~\ref{nullary}. In the other case $\Omega_A\in H$
+and the identity is a most general unifier.
+\end{proof}
+
+\section{A fixed-rank criterion}
+
+\begin{corollary}\label{criterion}
+For a structurally complete intermediate logic $H$ with the
+disjunction property the following conditions are equivalent.
+\begin{enumerate}
+\item $H=\ML$.
+\item Each Medvedev theorem $F(p,\neg\neg r_1,\neg\neg r_2,
+\neg\neg r_3)$ has a maximal $H$-unifier in the ordinary preorder.
+\item Each such formula has a maximal $H$-unifier in the exact
+preorder for $H$.
+\item For each such formula some $H$-unifier induces an embedding
+of the free $\ML$-algebra on these four generators into its
+countably generated free algebra.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Under equality the identity works for all conditions. Under
+strict inclusion Theorem~\ref{nullary} rules out 2 and 3,
+and Corollary~\ref{noninjective} rules out 4. A regular test
+made from the Boolean marker descriptions can be written using
+only $\neg\neg r_i$ by double negating each marker inside
+the description. This preserves its double negation
+intuitionistically, since it preserves the Boolean truth table.
+The standard bounds on $H$ are those of Wojtylak \cite{woj}.
+\end{proof}
+
+In conditions 3 and 4 one can also use just the subalgebra
+generated by $p,\neg\neg r_1,\neg\neg r_2,\neg\neg r_3$ when
+comparing kernels or testing injectivity. Indeed, in the proof of
+Theorem~\ref{nullary} one can use $C_m^\circ$ throughout by
+Theorem~\ref{regular-kernel}. Strict kernel decrease is already
+witnessed on this smaller domain.
+
+No fixed finite list of right tests outside $\ML$ can replace
+the full family $C_m$. Its disjunction $J$ would be outside
+$\ML$ and so would $\Omega\to J$. Structural completeness
+then supplies an $H$-unifier leaving the whole disjunction
+unproved. In particular the proof gives, conditionally on
+strict inclusion, an infinitary admissible rule with premise
+$\Omega$ and conclusions $C_m$ for $m\ge0$ having no finite
+admissible subrule. Structural completeness as assumed here
+concerns finitary rules. The existence of a maximal unifier in
+the corollary remains to be established or refuted independently.
+
+\section{Why the hypothesis of Medvedev validity matters}
+
+There is an unconditional example of the same failure of maximality.
+
+\begin{theorem}\label{unconditional}
+Every structurally complete intermediate logic with the disjunction
+property, including $\ML$ itself, has nullary exact unification and
+nullary ordinary unification. A single problem witnessing both can
+be written in one letter and three regular parameters.
+\end{theorem}
+\begin{proof}
+Let $e=\neg\neg v\lor\neg v$ and take
+\[
+        A_*(u,v)=\neg\neg u\to
+          \bigl(((u\to e)\to e)\to(e\lor u)\bigr).
+\]
+A three-vertex simplex with both terminal values of $v$ and
+$u$ true exactly on the proper teams refutes $A_*$.
+At the whole team $u$ is dense, $e$ and $u$ fail, and every
+mixed team has a mixed subteam forcing $u$. Thus $A_*\notin\ML$
+and $A_*\notin H$. On the other hand, on every simplex with
+$u$ true just at singletons, $u\to e$ holds everywhere, so
+$A_*$ holds under every choice of $v$.
+
+Form $\Omega_{A_*}$ as in Section 1. The proof of
+Theorem~\ref{kernel} uses just a cone refuting $A_*$, so still
+applies. Likewise Lemma~\ref{mix} only needs validity on the
+one- and two-point models with constant second reading and dense
+first reading, which follows here from $e$. What requires a
+separate check is that $\Omega_{A_*}\to C_m$ fails on a simplex
+for every $m$.
+
+Use the very valuation in Lemma~\ref{force}. At each active
+team, both $P_i$ hold exactly when the $X$-part is a singleton.
+Indeed each $U_i$ has just one vertex and mixed triples omit $p$.
+Above any active team forcing $D$, the two $R_i$ have a common
+value depending only on the $X$-part as in Section 1. Project
+the active order to the $X$-simplex. There the first reading
+holds just at singletons, so $A_*$ holds. This proves
+$\Omega_{A_*}$ throughout the same model that refutes $C_m$.
+It also works in the model refuting $C_m^\circ$.
+The argument of Theorem~\ref{nullary} now gives the claim.
+\end{proof}
+
+For completeness, the case of $\ML$ itself uses no hypothesis
+about uniqueness. Its disjunction property follows by the
+disjoint-face argument. For structural completeness, take a
+finite simplex on which $F$ holds at the root and $G$ fails.
+Choose fresh marker bits, label their assignments surjectively
+by its vertices, and replace each letter by the disjunction of
+the regular containment guards for the teams on which it holds.
+On every simplex, projection onto sets of labels is bounded onto
+the corresponding face. This makes the instance of $F$ valid
+and leaves the instance of $G$ false on the original simplex
+with its vertices labelled individually.
+
+Thus the unrestricted assertion that every unifiable formula
+has a maximal unifier is false even in the proposed unique logic.
+The fixed-rank criterion concerns precisely formulas known in
+advance to belong to $\ML$. The example $\Omega_{A_*}$ lies
+outside that class by Theorem~\ref{pointwise}.
+
+\begin{thebibliography}{9}
+\bibitem{exact} L.~M. Cabrer and G.~Metcalfe,
+\emph{Exact unification and admissibility}, Logical Methods in
+Computer Science 11 (2015), \href{https://lmcs.episciences.org/1599}{journal version}.
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman and
+its solution by T.~Prucnal}, Reports on Mathematical Logic 38
+(2004), 69--86.
+\bibitem{matrix}\emph{Injective substitutions and the Medvedev
+uniqueness problem}, companion note, five-colour construction.
+\bibitem{it}\emph{Iterating a single substitution with regular
+parameters in the Medvedev uniqueness problem}, companion note,
+Section~5.
+\bibitem{cubes}\emph{Boolean cubes over a fixed set of maximal filters
+in the Medvedev uniqueness problem}, companion note, Section~2.
+\bibitem{review}\emph{Finite frames and free algebras in Friedman's
+Problem 41}, companion review, section on one dense proposition
+and one regular proposition.
+\end{thebibliography}
+\end{document}
+
+

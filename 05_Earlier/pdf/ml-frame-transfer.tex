@@ -1,0 +1,426 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\KP}{\mathsf{KP}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\RO}{\operatorname{RO}}
+\newcommand{\supp}{\operatorname{supp}}
+\title{Kripke completeness and cones with finitely many regular atoms}
+\author{Research note}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. If $H$ is Kripke complete, it is complete
+for frames with finite Boolean algebra of regular upsets.
+Every nontheorem has arbitrarily many pairwise incompatible
+counterexamples in a single such frame under one valuation.
+Under strict inclusion in Medvedev logic, the orders of points
+with a fixed support must admit bounded surjections onto Boolean
+cubes of arbitrarily high dimension in every complete class. We also give a transfer result inside
+a fixed frame for observations of Medvedev theorems in regular
+parameters.
+\end{abstract}
+
+\section{A formula forcing two counterexamples}
+A frame for $H$ validates all its theorems under all valuations
+by upsets. We order points towards greater information and call
+two points incompatible if they have no common successor.
+Write $\RO(Y)$ for the complete Boolean algebra of regular upsets
+of a frame $Y$, namely those fixed by double negation.
+
+\begin{theorem}\label{global}
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property, complete for a class $\mathcal K$ of
+Kripke frames. If $A\notin H$ and $k\ge 1$, there are a member
+$X$ of $\mathcal K$, a cone $Y$ in $X$ with $|\RO(Y)|<\infty$,
+and a valuation on $Y$ under which $k$ pairwise incompatible
+points refute $A$. In particular $H$ is complete for the cones
+with finitely many regular upsets in members of $\mathcal K$.
+\end{theorem}
+
+The proof uses the four-cycle obstruction \cite[Theorem~1]{cycle}.
+For any cone $Y$ in a frame for $H$ let
+$b_y=\neg\neg_Y(\up y)$ for $y\in Y$.
+The algebra $\RO(Y)$ is atomic, and the sets of atoms below
+$b_y$ are linearly ordered by inclusion modulo finite sets.
+In particular, of two incompatible points in $Y$, at least one
+generates a cone with finite regular algebra. Indeed their
+regularizations are disjoint. Also intersection with $\up y$
+gives an order isomorphism from $[0,b_y]$ in $\RO(Y)$ onto
+$\RO(\up y)$. The inverse takes a regular upset of the cone
+to its double negation in $Y$. This follows because restriction
+commutes with double negation and because
+$\neg\neg_Y(h\cap\up y)=h\cap b_y$ for regular $h$.
+
+For any formula $A$ and fresh letter $r$ put
+\[
+                  D_r(A)=(r\to A)\lor(\neg r\to A).
+\]
+\begin{lemma}\label{double}
+For every formula $A$ one has $D_r(A)\in H$ if and only if
+$A\in H$. On any intuitionistic frame a failure of $D_r(A)$
+has two incompatible successors refuting $A$ under the same valuation.
+\end{lemma}
+\begin{proof}
+If $D_r(A)\in H$, the disjunction property gives one of the
+disjuncts. Set $r=\top$ in the first case and $r=\bot$ in
+the second to obtain $A\in H$. The converse is intuitionistic.
+A failure of $D_r(A)$ gives two successors omitting $A$, one
+forcing $r$ and one forcing $\neg r$. They are incompatible.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{global}]
+Choose $m\ge0$ with $2^m\ge k$. In the iterates of $D$ use a
+fresh letter each time and suppress the subscripts. By Lemma~\ref{double}, $D^{m+1}(A)\notin H$, so there
+is a refutation in a member of $\mathcal K$. Of the two
+incompatible successors refuting $D^m(A)$, at least one
+generates a cone with finite regular algebra, by the four-cycle
+obstruction. Within that cone the remaining $m$ iterations give
+$2^m$ pairwise incompatible failures of $A$, since successors
+of incompatible points are incompatible. The valuation restricts
+unchanged to the cone. This proves both assertions.
+\end{proof}
+
+Completeness was used only to obtain a refutation of the iterated
+formula. For an arbitrary $H$ as above, if a formula $A$ holds
+on all frames for $H$ with finite regular algebra, then $D_r(A)$
+holds on every frame for $H$. Thus if also $A\notin H$,
+the formula $D_r(A)$ itself witnesses Kripke incompleteness.
+
+\section{A result inside a fixed frame}
+Write $\ML$ for validity on all simplices $M_V$ of nonempty
+subsets of a finite nonempty set $V$, ordered by reverse inclusion.
+We use $\KP\subseteq H\subseteq\ML$ \cite{woj}. Theorem~\ref{global} implies
+that a Kripke-complete $H$ equals $\ML$ if all its frames
+with finite regular algebra validate $\ML$.
+The next result treats a particular class of failures without
+changing the ambient frame.
+
+For a finite palette $T$, a guard $g_D$ with $D\subseteq T$
+tests that every visible colour belongs to $D$. On a simplex
+the vertices have colours in $T$ and a guard tests the colours
+of a team. An observation $B$ is a formula in letters
+$p_1,\ldots,p_l$ and these guards. We assume it holds on every
+finite coloured simplex for all persistent values of the letters.
+This includes any Medvedev theorem with finitely many regular
+parameters. Indeed the Boolean patterns of the parameters give
+the colours, and the parameters test the corresponding sets of
+colours. Every colouring by such patterns is realized by assigning
+the underlying marker letters their specified values on vertices
+and taking double negations.
+
+\begin{theorem}\label{local}
+In a frame for $H$ let $x$ refute $B$ for some choice of regular
+parameters after replacing $p_i$ by $u_i\in\ML$. There exist
+$z\ge x$ and an index $i$ for which
+\[
+      z\not\Vdash u_i,\qquad
+      2\le |\operatorname{At}(\RO(\up z))|<\infty,
+      \qquad |\RO(\up z)|<\infty .
+\]
+The original valuation on the cone is sufficient.
+\end{theorem}
+
+\section{Restrictions without least points}
+Work in $Y=\up x$. Take a finite partition $(g_i)_{i\in S}$
+of the Boolean unit in $\RO(Y)$ into nonzero pieces, discarding
+absent colours. Thus $S\subseteq T$. For $U\subseteq S$ let
+$g_U$ be the Boolean join of its pieces. When a guard refers to
+a subset of $T$, intersect the subset with $S$. For $y\in Y$ put
+\[
+  \supp(y)=\{i\in S: \up y\cap g_i\ne\varnothing\}.
+\]
+This set is nonempty, decreases on extension, and $y\in g_U$
+exactly when $\supp(y)\subseteq U$. These assertions follow by
+taking the Boolean complement of $g_U$, since a Boolean join
+is the double negation of the union. Call a point full when its
+support is $S$ and write $F$ for the order of full points. It has
+least point $x$.
+
+For $y\in F$ and $\varnothing\ne U\subseteq S$ set
+$D_U(y)=\up y\cap g_U$. This nonempty set is downward directed.
+Indeed if two of its members $a,b$ had no common lower bound in
+the set, the upsets $Y\setminus\dn a$ and $Y\setminus\dn b$
+would cover it with neither covering it alone. This contradicts
+$\KP$ at $y$ with antecedent $g_U$, a negation.
+Consequently some member of $D_U(y)$ has support exactly $U$,
+by taking a common lower bound of one point in each $g_i$ above
+$y$ for $i\in U$.
+
+\begin{lemma}\label{lift}
+If $y\in F$, $z\ge y$ and $V=\supp(z)$, there is $w\in F$
+above $y$ with $D_V(w)=\up z$.
+\end{lemma}
+\begin{proof}
+Take $w=z$ if $V=S$. Otherwise choose $z'\ge y$ of support
+$S\setminus V$ as above. Use the strong union schema of $H$
+from \cite[section on pasting]{review},
+\[
+  \bigl(((\neg A\to B)\land(\neg B\to A))\to(R\lor L)\bigr)
+          \to ((A\to R)\lor(B\to L)).
+\]
+Assign $A,B$ the upsets $\up z,\up z'$ and $R,L$ the respective
+upsets $Y\setminus\dn z,Y\setminus\dn z'$. Both disjuncts of
+the conclusion fail at $y$. Thus some $w\ge y$ lies below both
+$z,z'$ and forces both inner implications. It is full. Every
+member of $D_V(w)$ forces $\neg B$, hence $A$, so is above $z$.
+Conversely $\up z\subseteq D_V(w)$.
+\end{proof}
+
+On $F$ use letters $P_{i,U}$ true at $y$ exactly when every member
+of $D_U(y)$ forces $u_i$. These valuations are persistent.
+Translate an observation $A$ to $A_U$ on $F$ by replacing
+$p_i$ by $P_{i,U}$ and each guard $g_D$ by the truth constant
+for $U\subseteq D$. Preserve bottom, conjunction and disjunction,
+and put
+\[
+  (A\to C)_U=
+  \bigwedge_{\varnothing\ne V\subseteq U}(A_V\to C_V).
+\]
+For $y\in F$ one has
+\begin{equation}\label{truth}
+ y\Vdash_F A_U
+ \quad\Longleftrightarrow\quad
+ t\Vdash A(u_1,\ldots,u_l)\quad\text{for all }t\in D_U(y).
+\end{equation}
+For guards use a member of support exactly $U$. For disjunction
+use downward directedness, since two failures have a common lower
+bound in the set. For implication, truth throughout $D_U(y)$
+implies the translated condition at every full successor and
+each smaller nonempty support. Conversely a counterexample $z$
+to the implication with $A$ true and $C$ false in $D_U(y)$ lifts
+by Lemma~\ref{lift} to $w$ with $D_V(w)=\up z$. The induction
+hypothesis gives $A_V$ true and $C_V$ false at $w$. This proves
+\eqref{truth}. On a finite coloured simplex the same translation
+holds, since restriction to a nonempty set of colours has a least
+point and one may restore the missing colours to lift a subteam.
+
+\section{Realization with one common colour}
+We recall the finite construction from \cite{common}, with the
+preceding interpretation of the letters $P_{i,U}$.
+
+\begin{lemma}\label{common}
+Suppose $c\in S$ is present at every point of $Y$ where at least
+one $u_i$ fails. The truth values at $x$ of any finite list of
+observations are realized on a finite coloured simplex with
+independent valuations for the letters $p_i$.
+\end{lemma}
+\begin{proof}
+Every full point has a full successor satisfying all $u_i$.
+Put $u=\bigwedge_i u_i$ and
+$e=\bigvee_{j\in S}g_{S\setminus\{j\}}$.
+The formula $(u\to e)\to e$ belongs to $\ML$ and therefore to
+$H$ by agreement on the right fragment \cite{cycle}. Indeed each
+guard can be represented by a double negation of a disjunction
+of fresh letters assigned the pieces $g_j$. Since $e$ fails at
+a full point, the asserted successor exists.
+
+Filter $F$ by all subformulas of the translations at $S$ of the
+listed observations, including all letters $P_{i,U}$ in the
+filtering list. Order the distinct truth records by inclusion and
+call the resulting finite poset $Q$. Each listed formula has its
+recorded value in this model. For implication, a true implication
+is recorded at every greater record and a failed implication
+has an actual witness whose record is greater or equal. The
+record of $x$ is least. There is a greatest record since above
+every full point there is a full point satisfying all $u_i$.
+At such a point every letter $P_{i,U}$ holds permanently, so
+these points all have the same record.
+
+A finite poset $Q$ with least and greatest points is a bounded
+image of a simplex. In the one-point case take one vertex.
+Otherwise take one vertex for each nonextremal element and two
+extra vertices. Send the whole team to the least point. When
+the omitted vertices form a nonempty chain of nonextremal
+elements, use its largest element. In all other cases use the
+greatest point of $Q$. This map $b$ is increasing in the order
+of reverse inclusion. To reach a larger nonextremal element
+append it to the chain of omissions. To reach the greatest
+element omit an extra vertex while retaining the other.
+
+Colour all vertices of this simplex by $c$, and add one vertex
+of every other colour in $S$. At a team of support $U$ retaining
+$c$, assign $p_i$ the value of $P_{i,U}$ at the image under $b$
+of the $c$-part. At a team missing $c$ assign every $p_i$ truth.
+This is persistent because $P_{i,U}$ implies $P_{i,V}$ for
+$\varnothing\ne V\subseteq U$ at each record, and $b$ is
+increasing. For $c\notin U$, $P_{i,U}$ is always true by the
+hypothesis. For $c\in U$ the least restriction of a full team to
+$U$ keeps its $c$-part unchanged. Thus on the full teams all
+translated letters have exactly the values pulled back from
+$Q$ by $b$. Boundedness of $b$ on these teams preserves the
+translations. Equation~\eqref{truth} at $U=S$ finishes the proof.
+\end{proof}
+
+\section{Using the four-cycle obstruction}
+\begin{proof}[Proof of Theorem~\ref{local}]
+By the four-cycle theorem \cite[Theorem~1]{cycle}, $\RO(Y)$ is
+complete atomic. With $I$ its set of atoms, the sets
+$S_y=\{a\in I:a\le b_y\}$ are linearly ordered by inclusion
+modulo finite sets. In particular $\RO(\up y)$ is finite exactly
+when $S_y$ is finite. A colour $j$ is present at $y$ precisely
+when some atom in $S_y$ lies below $g_j$, by
+$b_y\cap g_j=\neg\neg_Y(\up y\cap g_j)$.
+
+The infinite sets among the $S_y$ have the finite intersection
+property. For a finite subfamily take a least member modulo
+finite sets and discard its finitely many exceptional atoms.
+Thus the visible supports of these points also have the finite
+intersection property. As the palette is finite they share one
+colour $c$. If there are no such points take any $c\in S$.
+By Lemma~\ref{common} there is a failure of some $u_i$ missing
+$c$, since otherwise $B$ would fail on a finite simplex. Its
+point $z$ has finite $S_z$.
+
+Finally a cone with just one regular atom and finite regular
+algebra is upward directed. Otherwise two disjoint nonempty
+principal upsets would have disjoint nonzero regularizations.
+On an upward directed cone every finite filtration by subformulas
+has a greatest truth record, by taking a common successor of
+one representative of each record. It also has a least record
+at its root. The simplex map in Lemma~\ref{common} therefore
+transfers any formula failure there to a finite simplex. Such
+a cone cannot refute $u_i\in\ML$, proving $|S_z|\ge2$.
+\end{proof}
+
+
+\section{The orders within a fixed support}
+
+For a cone $Y$ with finite regular algebra write $I$ for the set
+of its regular atoms. Put $S(y)=\{i\in I:i\le b_y\}$, where
+$b_y$ is calculated in $Y$. For $w\in Y$ consider the order
+\[
+                 F_w=\{z\ge w:S(z)=S(w)\}.
+\]
+The calculation using $[0,b_w]$ shows this definition is
+unchanged if made in the cone of $w$. A bounded surjection is an
+order-preserving surjection $f$ for which any $q\ge f(z)$ can
+be written as $f(z')$ for some $z'\ge z$.
+
+\begin{theorem}\label{cubes}
+If $H\subsetneq\ML$ is complete for $\mathcal K$, then for
+each $n\ge1$ there is a cone $Y$ with finite regular algebra
+in a member of $\mathcal K$, and $w\in Y$, such that $F_w$
+maps by a bounded surjection onto the Boolean cube
+$(\mathcal P(\{1,\ldots,n\}),\subseteq)$.
+Consequently the orders $F_w$ in any such class have unbounded
+height and unbounded width. Every finite poset having both
+a least and a greatest point is a bounded image of one of them.
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{global} to $A\in\ML\setminus H$ and $k=n$.
+Let $x_1,\ldots,x_n$ be the incompatible failures in the cone
+$Y$. Their supports are disjoint. Above each $x_i$ there are
+two comparable distinct points $u_i<v_i$ of the same support
+$T_i$. Indeed, every nonempty subset of $S(x_i)$ is realized
+as a support by directedness in the corresponding guard, as
+shown in Section 3. Two points of the same support have a
+common predecessor of that support above $x_i$ by the same
+argument. If no comparable distinct points of the same support
+existed, the support map on the cone of $x_i$ would thus be
+bijective. It would be an order isomorphism onto the simplex,
+since every nonempty subsupport can be realized above any
+point. This is impossible at a failure of $A$.
+
+We use the following consequence of strong union. For a finite
+list of points $z_i$ above $y$ with pairwise disjoint supports
+$T_i$, there is a point $z\ge y$ of support $\bigcup_i T_i$
+with $z\le z_i$ for all $i$ such that
+\[
+       \{s\ge z:S(s)\subseteq T_i\}=\up z_i .
+\]
+For two points apply the proof of Lemma~\ref{lift}, using
+the two given points and the guards of their two supports.
+No further colour can occur at the resulting point, since an
+extension of a third colour would force both negated principal
+upsets, violating the two inner implications. Both displayed
+equalities hold by symmetry. Iterating the construction preserves
+the earlier equalities by first restricting to the earlier union.
+For a single point simply take that point.
+
+Apply this consequence to the $u_i$ to get $w$. For $s\in F_w$
+put
+\[
+                     f(s)=\{i:s\not\le u_i\}.
+\]
+This map is increasing and $f(w)=\varnothing$. Given
+$J\supseteq f(s)$ choose a point $z_i\ge s$ of support $T_i$
+for each $i$. For $i\notin J$ take $u_i$, which is possible
+since $s\le u_i$. For $i\in J\setminus f(s)$ take $v_i$.
+For $i\in f(s)$ use any such point by directedness in the
+guard. Combine these points above $s$ by the preceding
+construction. The resulting $z$ has full support $S(w)$.
+For each newly added index, $z\le u_i$ would imply
+$u_i\ge v_i$ by the displayed equality, which is impossible.
+The other indices have the required values by construction
+and monotonicity. Thus $f(z)=J$. This proves both the lifting
+property and surjectivity.
+
+Lifting a chain gives the assertion about height, and choosing
+preimages of an antichain gives the assertion about width.
+For the final statement label the coordinates of a Boolean cube
+by the nonextremal elements of the desired finite order and one
+extra symbol. Send the empty set to the least element, a nonempty
+chain of nonextremal elements to its largest element, and everything
+else to the greatest element. The map is increasing. Appending a
+larger element or the extra symbol gives the back condition.
+Compose with $f$.
+\end{proof}
+
+\begin{corollary}
+For a structurally complete intermediate logic $H$ with the
+disjunction property, equality $H=\ML$ is equivalent to the
+existence of a complete class of Kripke frames in which the
+orders $F_w$ of cones with finite regular algebra have uniformly
+bounded height. One may equivalently require uniformly bounded
+width, or require that some fixed finite poset with a least
+and a greatest element is never a bounded image of any $F_w$.
+\end{corollary}
+\begin{proof}
+Under equality take the simplices themselves, whose $F_w$ are
+singletons. For the converse use Theorem~\ref{cubes}.
+\end{proof}
+
+In particular the uniqueness conclusion holds if $H$ has a
+complete class of frames with maximal extensions in which
+a world is determined by the set of its maximal extensions.
+It suffices that this determination hold separately within
+each cone. In that case the regular atoms correspond to maximal
+extensions and the orders $F_w$ are singletons.
+
+\section{Scope}
+The cone in Theorem~\ref{local} can still have infinitely many
+points. In Theorem~\ref{global} the counterexample
+to $D_r(A)$ may occur in a different frame from a given
+counterexample to $A$. Taking products with deletion of coordinates need not preserve
+unrestricted frame validity, even for $\ML$. For example the
+frame of all nonempty finite subsets of an infinite set with
+one new root validates $\ML$ \cite{cycle}. The product of two
+copies with coordinate deletion has two pure roots with disjoint
+infinite sets of maximal extensions. The four-cycle obstruction
+rules it out as a frame for $H$, hence also for $\ML$.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{common} \emph{A common terminal colour and finite simplex
+realization}, companion note, \texttt{ml-common-colour.tex}.
+\bibitem{cycle} \emph{A four-cycle obstruction for structurally
+complete intermediate logics with the disjunction property},
+companion note, \texttt{ml-four-cycle.tex}.
+\bibitem{review} \emph{Finite frames and free algebras in Friedman's
+Problem 41}, companion review, section on pasting in the canonical
+frame of a Friedman logic, \texttt{friedman41-followup-review.tex}.
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman and its
+solution by T.~Prucnal}, Reports on Mathematical Logic 38 (2004), 69--86.
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,586 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={Two pure chains and a finite test for a cover},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}Two pure chains}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 26 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Req}{\mathcal J}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\Ter}{\operatorname{Ter}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\nil}{\mathord{\partial}}
+\newcommand{\rr}{\mathbin{\upharpoonright}}
+\newcommand{\st}{\mathbin{\ast}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\rightI}{\mathcal R_I}
+\newcommand{\finit}{\mathcal W}
+\newcommand{\extcl}{\mathcal E_I}
+\newcommand{\univI}{T_I}
+\newcommand{\fml}{\mathcal L}
+\newcommand{\al}{\Sigma}
+\newcommand{\mo}{m_i}
+\newcommand{\kw}{k}
+\newcommand{\oi}{\overline i}
+\newcommand{\RI}{\mathcal R_i}
+\newcommand{\vis}{\mathcal V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cw}{\operatorname{cw}}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\RG}{\mathcal R_G}
+\newcommand{\EG}{\mathcal E_G}
+\newcommand{\TG}{T_G}
+\newcommand{\mg}{m_G}
+\newcommand{\cls}{\mathcal C}
+\newcommand{\fs}{\mathcal S}
+\newcommand{\paral}{\mathrel{\Vert}}
+\newcommand{\ade}{\mathord{+}}
+\newcommand{\terset}{D}
+\newcommand{\full}{K}
+\newcommand{\tc}{\mu}
+\newcommand{\ineq}{\mathrel{\not\le}}
+\newcommand{\ep}{\mathcal E}
+\newcommand{\proj}{\rho}
+\newcommand{\rk}{\lambda}
+\newcommand{\rrf}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\amin}{a_*}
+\newcommand{\bmin}{b_*}
+\newcommand{\ma}{\mathcal M}
+\newcommand{\ca}{\mathcal A}
+\newcommand{\cb}{\mathcal B}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\Min}{\operatorname{Min}}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 26 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries Two pure chains and a finite test for a cover\par}
+\vspace{5pt}
+{\large\color{slate}A construction for the Medvedev uniqueness problem\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+For two-terminal frames with a two-point pure chain on
+each side, we give a finite test for a cover of the mixed
+part by a product of two orders with least and greatest
+points. The test involves only three sets of minimal points
+and simultaneous choices in the original order. If it passes,
+a finite simplex covers the whole frame. Under the hypotheses
+on the three fibres below, a counterexample validating a
+structurally complete intermediate logic with disjunction
+would have to admit a product representation in which one
+of the two factors is already a simplex with at least three
+vertices. The other factor has a terminal above all its root
+covers, but its terminal rows must differ. This argument leaves
+the asymmetric case open.
+
+\section{The four fibres}
+
+A cover means an increasing surjection which maps each
+principal upset onto the principal upset of its value.
+We also call this a bounded surjection. A simplex
+$M_V$ is the order of nonempty subsets of a finite nonempty
+set $V$ under reverse inclusion. An order cover $p\prec q$
+means $p<q$ with no intervening point.
+
+Let $F$ be a finite frame with root $r$ and terminals $i,j$.
+The points seeing only $i$ form a chain of two points ending
+in $i$. Assume the analogous condition for $j$. The remaining
+points form the mixed part $K$. Assume least pure extensions
+exist, coded by $0$ for the lower pure point and $1$ for
+the terminal. The two projections give a pair of bits
+$\pi(x)$. Write
+\[
+   K_{00}=\{r\},\qquad A=K_{10},\qquad B=K_{01},\qquad R=K_{11}.
+\]
+In particular the first equality is a hypothesis. Suppose
+$A,B,R$ are nonempty with greatest elements $\amin,\bmin,z$
+respectively. We impose two further order conditions.
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+\item From any mixed point one can advance within $K$ to
+each greater or equal pair of projections.
+\item Every $x\le y$ in $K$ has both intermediate pairs of
+projections in $[x,y]$, combining one coordinate of $\pi(x)$
+with the other of $\pi(y)$.
+\end{enumerate}
+These are independent lifting and the interval condition of
+\cite{paths}. They hold for frames validating a structurally
+complete intermediate logic with disjunction \cite{fibres}.
+In particular $z$ dominates $K$, and every element of $R$
+is above some member of $A$ and some member of $B$.
+
+Call $h:X\times Y\to K$ a representation if it is a bounded
+surjection on the ordinary Cartesian product of two rooted
+orders, with first projection depending only on $X$ and
+second projection only on $Y$. A representation by two finite
+orders with greatest elements suffices for a simplex cover.
+Indeed each such rooted order is covered by a simplex. Use
+one vertex per interior point and two markers. If a marker
+is missing or incomparable interior vertices are missing, use
+the greatest point. Otherwise use the largest omitted point,
+or the root if none is missing. Deleting vertices lifts
+every increase. For a singleton use a single vertex.
+
+On the disjoint union of the two simplices evaluate a team
+meeting both parts by the representation. On each pure team
+use the appropriate projection, interpreted on the pure
+chain. This is increasing, and pure lifts follow from (i)
+and projection independence by deleting the other side.
+Conversely, any simplex cover gives a representation by
+two simplices upon grouping the vertices by their
+terminal images \cite[Proposition 6]{full}.
+
+\section{A finite test}
+
+For $a\in A$ or $a\in B$ define
+\[
+            M(a)=\Min(R\cap\up a),\qquad
+            U=M(\bmin),\quad V=M(\amin).
+\]
+Inequalities between a set and a point mean that every
+element satisfies the inequality. The test asks for one
+$a_\alpha\in A$ for each $\alpha\in U$ and one $b_\beta\in B$
+for each $\beta\in V$, satisfying
+\begin{align}
+ &M(a_\alpha)\le\alpha,\qquad M(b_\beta)\le\beta,
+                                                     \label{min}\\
+ &\forall\alpha\in U,\ \beta\in V\quad
+ \exists w\in R\quad
+       a_\alpha,b_\beta\le w\le\alpha,\beta .           \label{cross}
+\end{align}
+The same choices must work for every pair.
+
+\begin{theorem}\label{test}
+The test \eqref{min}--\eqref{cross} is equivalent to the
+existence of a representation by two finite orders with
+greatest elements. In particular it suffices for a simplex
+cover of $F$.
+\end{theorem}
+
+\begin{proof}[Necessity]
+Restrict the representation to a cone at a maximal preimage
+of $r$. Both orders retain their greatest points, denoted
+$T_X,T_Y$. Their roots are denoted $o_X,o_Y$. Only the roots
+have projection zero, since otherwise another tuple would
+have value $r$. Consequently the two axes off the root
+have values in $A$ and $B$ respectively. In particular
+\[
+     h(T_X,o_Y)=\amin,\qquad h(o_X,T_Y)=\bmin,\qquad
+     h(T_X,T_Y)=z.
+\]
+For example every member of $A$ lifts on the first axis.
+For $\alpha\in U$ lift $\alpha$ from $(o_X,T_Y)$, obtaining
+$(x_\alpha,T_Y)$. Put $a_\alpha=h(x_\alpha,o_Y)$.
+For $t\in M(a_\alpha)$ a lift from $(x_\alpha,o_Y)$ gives
+some $(x',y')$ with value $t$, where $y'>o_Y$. Then
+\[
+              a_\alpha\le h(x_\alpha,y')\le t,\alpha .
+\]
+The middle value lies in $R$, so it is $t$. This proves
+the first test on rows. The column test follows by symmetry
+with positions $y_\beta$. At $(x_\alpha,y_\beta)$ the label
+gives \eqref{cross}.
+\end{proof}
+
+The construction proving sufficiency will allow both axes
+to make additional choices after the projections reach
+one. The upper bounds in \eqref{min} need not be greatest
+elements of $R$.
+
+\section{Constructing the two orders}
+
+A row starts by choosing a pair $(a,L)$ in
+\[
+             \{(a_\alpha,\alpha):\alpha\in U\}
+                         \ \cup\ \{(a,z):a\in A\}.
+\]
+A column starts by choosing $(b,N)$ in the analogous set
+$\{(b_\beta,\beta):\beta\in V\}\cup\{(b,z):b\in B\}$.
+Call these the initial pairs. For any initial pairs
+there is a default $w$ satisfying
+\[
+                         a,b\le w\le L,N,\qquad w\in R.
+\]
+For two selected pairs use \eqref{cross}. If either bound
+is $z$, take the other bound, since it dominates the entire
+opposite axis. Also $M(a)\le L$ and $M(b)\le N$.
+
+\subsection*{Extra choices at the first step}
+
+When $N=z$ a column may make an offer to a particular row
+pair $(a,L)$ by specifying $w,t\in R$ with
+\[
+                      a,b\le w\le L,\qquad w\le t .
+\]
+Offers in the opposite direction are symmetric and require
+$L=z$. An offer is optional. Give each side a bit, with both
+values always available. At an intersection only a column
+offer can be used if the bits agree, and only a row offer
+can be used if they differ. The selected offer is used
+only when made and addressed to the opposite initial pair.
+Use its $w$ in place of the default. In all other cases keep
+the default and declare no offer in use. The resulting
+$w$ always satisfies the displayed bounds with $L,N$.
+
+Each side's initial pair, offer and bit remain fixed for
+all of its ordinary positions in this branch. In particular
+the decision at an intersection does not depend on later
+moves. Making an offer to a row requires knowing just its
+initial pair, with no reference to that row's own offer.
+
+\subsection*{Ordinary positions and endpoints}
+
+On a chosen row branch an ordinary position further specifies
+\[
+        a'\in A,\quad a'\ge a,\qquad L'\in R,\quad L'\ge L,
+                    \qquad E\subseteq R .
+\]
+Require $L'=z$ if $a'>a$ or $E\ne\emp$.
+Order these triples componentwise using inclusion of sets.
+Different branches are incomparable. Put a common least
+point $o_X$ below them all and a greatest point $T_X$
+above them. The column order is symmetric, with further
+data $(b',N',D)$ and endpoints $o_Y,T_Y$.
+All orders are finite.
+
+At the joint root give value $r$. On the first axis give
+$a'$ at an ordinary row and $\amin$ at $T_X$. On the
+second axis give $b'$ and $\bmin$ respectively.
+At an ordinary row paired with $T_Y$ give $L'$, and at
+$T_X$ paired with an ordinary column give $N'$.
+At $(T_X,T_Y)$ give $z$.
+
+\subsection*{Two ordinary positions}
+
+First choose a base value $g\in R$.
+\begin{enumerate}
+\item If $a'=a$ and $b'=b$, use $w$.
+\item If $a'>a$ and $b'=b$, use $N$, except that if a column
+offer is in use with target $t$ and $a'\le t$, use $t$.
+\item If $a'=a$ and $b'>b$, use $L$, with the symmetric
+exception for a row offer whose target dominates $b'$.
+\item If $a'>a$ and $b'>b$, use $z$.
+\end{enumerate}
+This value is increasing on a fixed pair of branches.
+Indeed it starts above both initial axis values, and a
+change in the exceptional case of step 2 can only replace
+$t$ by $N=z$, since a column offer requires $N=z$.
+Entering that case raises $w$ to $t\ge w$. The same
+verification applies in step 3. We have
+\[
+                          a',b'\le g\le L',N'.
+\]
+
+Let $D_0=E\cap D$. We use a version of the common marks
+from \cite[Section 4]{paths}. If $D_0$ is a chain and
+each of its members is comparable with every $v\in R$
+below or equal to $g$, give the value
+\[
+                        \max(\{g\}\cup D_0).
+\]
+Otherwise give $z$. The maximum exists in the first case
+by comparison with $g$ itself. The operation is increasing
+in $g$ and $D_0$, since failure persists under enlargement
+and successful maxima are ordered. With any common mark
+both $L'$ and $N'$ are $z$. The comparisons with all axis
+values and endpoints therefore hold. This proves that the
+map is increasing everywhere.
+
+\subsection*{Lifting}
+
+At two ordinary positions with value $q$, every $t\ge q$
+is in $R$. If $q<t$, add $t$ on either side on which it is
+not yet marked and raise both bounds to $z$, leaving
+$a',b'$ fixed. The base $g$ does not change. The previous
+comparison test passed because $q<z$. The new mark $t$
+dominates $g$ and every previous common mark, so the new
+value is $t$.
+
+On a row axis an increase within $A$ is realized by raising
+$a'$ and setting $L'=z$. For a target $t\in R$ above $a'$,
+choose $w\in M(a)$ with $w\le t$. Then $w\le L$, and there
+is $b\in B$ below $w$ by the interval condition. Take a new
+ordinary column with initial pair $(b,z)$, unchanged $b$,
+empty marks and an offer $(w,t)$ addressed to $(a,L)$.
+Choose its bit equal to the row's. The value at this pair
+is $w$ if $a'=a$ and $t$ otherwise. The preceding lifting
+argument reaches $t$ in either case. Lifting from an ordinary
+column on its axis is symmetric, now choosing unequal bits.
+
+From $(T_X,o_Y)$ the only mixed increases are to members
+$t\in R$ above $\amin$. Take $\beta\in V$ below $t$, start
+a column with $(b_\beta,\beta)$ and set $N'=t$ without
+changing $b_\beta$ or using marks. At $T_X$ paired with
+an ordinary column, any larger value is reached just by
+raising $N'$. The other endpoint cases are symmetric.
+
+All members of $A,B$ occur on the axes by the choices with
+upper bound $z$. Every member of $R$ is above an axis value,
+so it too occurs. This proves boundedness at the root,
+completing Theorem~\ref{test}.\hfill$\square$
+
+\section{A consequence of structural completeness}
+
+Assume $F$ validates an intermediate logic $H$ with disjunction
+and finitary single-conclusion structural completeness. The
+test will be applied without assuming that the mixed part is
+already covered by a product of two simplices.
+
+\begin{lemma}\label{repr}
+There is a representation by two principal cones $X,Y$ of
+finite-alphabet free $H$-spaces. In each cone the root is
+isolated and is the only point with projection zero.
+The labelling is continuous into the finite discrete space.
+\end{lemma}
+\begin{proof}
+Every atom of $K$, meaning a point covering $r$, changes at
+least one of the two projections, since $K_{00}=\{r\}$.
+Thus at most one coordinate can realize the atom without
+changing the opposite projection. This implies the hypothesis
+of \cite[Proposition 1]{axes}: if a coordinate passes the
+test there, its opposite projection must equal the root's.
+That proposition gives a representation by rooted $H$-spaces.
+Its proof uses the relative guard transfer to split every
+factor seeing both colours.
+
+Here are details on passing to free cones. Record the rows
+of this map, with the first projection, and the columns with
+the second. There are finitely many by clopen rectangles
+on the compact product. Order the rows pointwise and attach
+to each point the set of original rows accessible there,
+ordered by reverse inclusion. The sets are clopen observations
+by the Esakia property. Require visibility of every attached
+original row. Use the same procedure for columns. Structural
+completeness transfers each finite diagram to a whole free
+space with the same least record \cite[Section 2]{cover}.
+Combine the original rows and columns. For a target lift
+from a pair of representatives, each required new record
+can be reached independently by the attachments. This gives
+a continuous bounded map with the same projection dependence.
+Restrict at a maximal preimage of $r$, which exists by
+compactness and closedness of the order. The root of each
+cone is now the only point with projection zero, so both
+roots are isolated.
+\end{proof}
+
+In a cone as in Lemma~\ref{repr} call a terminal common if
+it is above every order cover of the root. Every strict point
+is above a cover, by compactness of the strict part. The
+terminal theorem of \cite[Section 4]{support} gives the
+following alternative: a cone has a common terminal, or
+it is isomorphic to the simplex on its actual terminals.
+Neither cone is a singleton since both projection bits
+can increase.
+
+\begin{lemma}\label{common}
+If both cones have common terminals then the finite test
+passes.
+\end{lemma}
+\begin{proof}
+Write $o_X,o_Y$ for the two roots and $h$ for the
+representation. For every terminal $u$ of $X$ we have
+$h(u,o_Y)=\amin$. Indeed an increase in $A$ to $\amin$
+would have to keep the second root and could not advance
+the first coordinate. Similarly $h(o_X,v)=\bmin$ for each
+terminal $v$ of $Y$.
+
+Choose common terminals $u,v$. For each $\alpha\in U$ lift
+$\alpha$ from $(o_X,v)$, then retreat the first coordinate
+to a root cover $x_\alpha$ below that lift. The value
+$h(x_\alpha,v)$ belongs to $R$ above $\bmin$ and is at
+most $\alpha$, hence equals $\alpha$. Put
+$a_\alpha=h(x_\alpha,o_Y)$. Given $t\in M(a_\alpha)$,
+lift $t$ from that axis position. Retreat the row to
+$x_\alpha$ and the column to any root cover $y$ below
+the lift. The new value in $R$ is above $a_\alpha$ and
+at most $t$, so equals $t$. Since $y\le v$, we have
+$t\le\alpha$. Use $u$ symmetrically to choose $y_\beta$
+and $b_\beta$. Finally $x_\alpha\le u$ and $y_\beta\le v$,
+so $h(x_\alpha,y_\beta)$ proves \eqref{cross}.
+\end{proof}
+
+\begin{theorem}\label{asym}
+Suppose $F$ has no simplex cover. For every representation
+as in Lemma~\ref{repr}, after interchanging the sides if
+necessary, the following hold.
+\begin{enumerate}[label=\textnormal{(\alph*)}]
+\item $X$ has a common terminal, and $Y=M_V$ is a simplex
+with $|V|\ge3$.
+\item $|A|\ge2$, and some two terminals of $X$ give
+different rows on a proper team of $Y$ of size at least two.
+In particular $\up\amin\cap R$ has at least two elements.
+\item For every $\beta\in M(\amin)$ one can select
+$b_\beta$ satisfying the second half of \eqref{min}.
+For every $\alpha\in M(\bmin)$ and vertex $v$ of $Y$ there
+is a root cover $x$ of $X$ with $h(x,\{v\})=\alpha$.
+For $a=h(x,o_Y)$ at most one $t\in M(a)$ fails $t\le\alpha$.
+If present, it occurs on the facet $V\setminus\{v\}$ of
+this row and on no other facet of it.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+If both sides were simplices the representation would
+give a simplex cover. If both had common terminals, use
+Lemma~\ref{common} and Theorem~\ref{test}. Thus we may
+assume $X$ has a common terminal $u$ and $Y$ is a simplex.
+
+If all terminal rows of $X$ are equal, the finite order of
+actual rows has a least point and a greatest point. Indeed
+each row is below a terminal row. Use the order of these rows
+in place of $X$ and keep $Y$. The resulting map is bounded:
+lift from a representative, whose later row is greater or
+equal in the pointwise order. Its two projection bits are
+still independent, the first being read at the initial
+column. Cover the finite row order by a simplex as in
+Section 1. This gives a simplex cover of $F$, a contradiction.
+The terminal rows must differ. At the full column they all
+give $\amin$ and at every vertex they all give $z$, by
+boundedness at a terminal pair. This proves the claimed size
+and location of a disagreement.
+
+For $\beta\in M(\amin)$ choose a facet $y_\beta$ of $Y$
+with $h(u,y_\beta)=\beta$ by lifting and retreating as
+before. Put $b_\beta=h(o_X,y_\beta)$. The column proof of
+\eqref{min} uses only the fact that $u$ is common. For
+$\alpha,v$ choose $x$ as in Lemma~\ref{common} with
+$v$ in place of the common terminal. Every $t\in M(a)$
+must occur on a facet in row $x$ by the same retreat
+argument. Any facet containing $v$ gives a value at most
+$\alpha$, proving (c).
+
+Finally suppose $A=\{\amin\}$. For any $\beta$ use the
+chosen $y_\beta$. For each $\alpha$ take a vertex $v$ in
+that facet and choose $x$ from (c). We have
+\[
+             \amin\le h(x,y_\beta)\le\beta,\alpha,
+             \qquad h(x,y_\beta)\in R .
+\]
+Thus $h(x,y_\beta)=\beta$ and $\beta\le\alpha$ for all
+these pairs. Taking $a_\alpha=\amin$ gives \eqref{min}
+and using $w=\beta$ gives \eqref{cross}. This contradiction
+proves (b).
+\end{proof}
+
+In particular if both $A$ and $B$ are singletons then
+$F$ has a simplex cover, with no bound on the height of
+$R$. The asymmetric case in Theorem~\ref{asym} allows the
+exceptional facet to depend on the vertex and the row.
+The examples below distinguish the test from a criterion
+for arbitrary simplex covers. The full uniqueness problem
+remains open in this argument.
+
+\section{Examples and limits of the test}
+
+In all three examples put the pure chains over the mixed
+part using their indicated projections. The mixed order
+is generated by the comparisons stated, with $r$ least
+and $z$ greatest. A diamond is a least point, two incomparable
+middle points and a greatest point, in this order in a table.
+It is covered by $M_3$ (the simplex on three vertices):
+send the full team to the least point, two different edges
+to the middle points and everything else to the greatest.
+A fork is $M_2$ with its root listed first.
+
+\paragraph{A passing example.}
+Take $a_1,a_2$ incomparable below $\amin$ in $A$, and
+$b_1,b_2$ incomparable below $\bmin$ in $B$. In $R$ put
+$u,v$ incomparable below both of two incomparable points
+$L,N$, below $z$. Put all four $a_i,b_j$ below both $u,v$,
+and put $\amin<N$ and $\bmin<L$. The test passes with
+$a_L=a_1,b_N=b_1$ and $w=u$. There is no least lift from
+$r$ into $A$ or $B$. An advance of a boundary fibre maximum
+can enter $R$ below its greatest point. Thus both the
+least-lift and the boundary hypotheses of the respective
+constructions of \cite{fibres,paths} fail.
+
+\paragraph{A failure with a simplex cover.}
+Let $A=\{a<\amin\}$ and $B=\{b\}$. Put $u,v$ incomparable
+below $z$ in $R$, both above $a,b$. The only element of
+$R$ above $\amin$ is $z$. The test fails at $\alpha=u$,
+since $M(a)=\{u,v\}$ and $M(\amin)=\{z\}$. There is still
+a cover using a diamond and a fork.
+
+The two examples admit the following respective tables,
+with the first using two diamonds.
+\[
+ \begin{array}{c|ccc}
+    r&b_1&b_2&\bmin\\ \hline
+    a_1&u&v&L\\
+    a_2&v&u&L\\
+    \amin&N&N&z
+ \end{array}
+ \qquad\qquad
+ \begin{array}{c|cc}
+   r&b&b\\ \hline
+   a&u&v\\
+   a&v&u\\
+   \amin&z&z
+ \end{array}
+\]
+Every upper rectangle at a cell realizes exactly the
+successors of its entry, using the diamond and fork orders.
+The accompanying \texttt{check\_pure\_chains.py} verifies
+the tests and checks all 63 and 31 nonempty teams after
+passing to the six- and five-vertex simplices.
+
+\paragraph{A failure impossible over $H$.}
+Keep the second example but identify $a$ with $\amin$.
+Both axes are singletons, and $M(\amin)=M(\bmin)=\{u,v\}$.
+The test fails. All projections lift and every interval
+has the two required corners. Still, the resulting frame
+cannot validate $H$, by Theorem~\ref{asym}.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{paths}\emph{Choosing lifts from finite paths in
+the two-terminal simplex problem}, supplied research note
+\texttt{ml-path-lifts.tex}.
+\bibitem{fibres}\emph{A linear simplex cover for two-terminal
+frames with linearly ordered projection fibres}, supplied
+research note \texttt{ml-projection-fibres.tex}.
+\bibitem{full}\emph{Lifting at points seeing every terminal},
+companion draft.
+\bibitem{axes}\emph{Competing lifts at a common root},
+companion draft on the exclusion test, \texttt{competing-lifts.pdf}.
+\bibitem{cover}\emph{Successor requests at the root and its covers},
+companion draft.
+\bibitem{support}\emph{Terminal colours and the strict successors
+of a point in the Medvedev uniqueness problem}, supplied research
+note \texttt{ml-terminal-support.tex}.
+\end{thebibliography}
+\end{document}

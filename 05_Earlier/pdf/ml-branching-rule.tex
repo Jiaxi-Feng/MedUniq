@@ -1,0 +1,417 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hmargin=1.02in,vmargin=.95in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\fail}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\om}{\Omega}
+\newcommand{\pr}{\Pi}
+\newcommand{\zz}{\mathbf z}
+\newcommand{\nn}{\mathbb N}
+\title{An exponential matching requirement for\\a decreasing sequence of four-letter premises}
+\author{Research note}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose a structurally complete intermediate logic $H$ with
+disjunction is strictly weaker than Medvedev logic. On four
+fixed letters we construct a fixed conclusion $K$ and a
+decreasing sequence $D_n$ of premises, all Medvedev theorems.
+On a specified input support there is a substitution proving
+$D_n$ in $H$ and failing $K$ precisely when the assignments
+admit $7^n$ disjoint pairs, the members of each pair sharing
+a true letter. The least number of input letters is
+$\lceil\log_2(2\cdot7^n+1)\rceil$. The implication $D_n\to K$
+itself already fails on the same seven assignments for every
+$n$. A single prime theory forces all the premises and omits
+the conclusion. The construction uses the six incident pairs
+of each of seven colours to read four recursive inputs and two
+auxiliary values.
+\end{abstract}
+
+\section{The sequence}
+
+Let $\ML$ be validity on the simplices $M_T$ of nonempty
+subsets of a finite nonempty set $T$, ordered by reverse
+inclusion. Let $H$ be intermediate, structurally complete
+and have the disjunction property. We use
+$\mathsf{KP}\subseteq H\subseteq\ML$ \cite{woj}.
+Assuming strict inclusion, fix by \cite[Theorem 1]{side}
+\[
+ L(u,w)=(\neg\neg u\land(\neg\neg w\to u))
+                        \to B(u,\neg\neg w)
+                                     \quad\in\ML\setminus H .     \tag{1}
+\]
+Thus there is a witnessing cone in the free $H$-model on
+which $u$ is dense and $w$ can be taken regular below $u$.
+
+Write $\zz=(q_1,q_2,q_3,p)$ for the four letters.
+Colour terminals by their three $q$-bits. Use the seven
+nonzero masks as colours, assigning the zero mask to the
+first colour as well. Write $\om$ for the palette.
+For $A\subseteq\om$ let $g_A$ be the double negation of a
+Boolean description of the corresponding assignments. Put
+$[A]C=g_A\to C$ and abbreviate the brackets for singletons
+and pairs as $[i]$ and $[ij]$. Define
+\[
+ h=q_1\lor q_2\lor q_3,\qquad
+ Z=\bigvee_{j\in\om}[j]h,\qquad
+ E_i=g_{\om\setminus\{i\}}\lor\bigvee_{j\ne i}[j]h .              \tag{2}
+\]
+Choose once and for all an ordering $\eta(i,1),\ldots,\eta(i,6)$
+of the other colours at each $i$. Put
+\[
+              s_{it}=[i\,\eta(i,t)]p,\qquad
+              \mathbf s_i=(s_{i1},s_{i2},s_{i3},s_{i4}).
+\]
+For any formula $A$, $A_E(\mathbf v)$ replaces bottom by
+$E$, each letter by $E\lor v_t$ in the indicated order,
+and preserves the three binary connectives. At points
+omitting $E$ this reads $A$ on the induced order omitting $E$
+with values $\mathbf v$. At other points it holds, by
+induction on formulas. The translation acts on the entire
+formula, including any guards in it.
+
+Define $\pr_n$ recursively for $n\ge1$. In each relative
+translation of a four-letter formula use the list $\zz$.
+\[
+\begin{aligned}
+ \pr_1&=\bigwedge_{z\in\zz}(z\to Z)
+         \ \land\ \bigwedge_{i\in\om}
+                    \big(L_{E_i}(s_{i5},s_{i6})\to Z\big),\\
+ \pr_{n+1}&=\pr_1\ \land\ \bigwedge_{i\in\om}
+          \left((\pr_n)_{E_i}(\mathbf s_i)
+                  \land\big(Z_{E_i}(\mathbf s_i)\to Z\big)\right),\\
+ K&=\pr_1\to Z,\qquad D_n=\pr_n\lor K .
+\end{aligned}                                                     \tag{3}
+\]
+Relative translation preserves intuitionistic entailment,
+by its interpretation on induced orders. Hence
+$\IPC\vdash D_{n+1}\to D_n$ and $\IPC\vdash K\to D_n$.
+Also $K\in\ML$. Indeed, take a team forcing $\pr_1$ and
+omitting $Z$. Fix $i$ and shrink each other part $j$ to
+a minimal nonempty subteam omitting $h$. Then $Z$ is still
+false. The order of extensions omitting $E_i$ is a simplex
+on the $i$-part, since all other parts must stay fixed.
+Thus $L_{E_i}$ holds, contrary to $\pr_1$. This proves
+$K\in\ML$ and consequently $D_n\in\ML$.
+
+A finite set $S$ of Boolean assignments on a raw alphabet
+will always be nonempty. Regard the assignments as sets
+of true letters. Let $\nu(S)$ be the maximum number of
+disjoint pairs of distinct assignments in $S$ such that
+the two members of each pair intersect. For the regular
+guard $g_S$ of the raw assignments put
+$\vdash_S A$ if $g_S\to A\in H$.
+
+\begin{theorem}\label{main}
+If $H\subsetneq\ML$, the formulas in (3) have the following
+properties for every $n\ge1$.
+\begin{enumerate}
+\item Some substitution $\sigma$ from the four letters into
+the raw alphabet has $\vdash_S\sigma D_n$ and
+$\not\vdash_S\sigma K$ if and only if $\nu(S)\ge 7^n$.
+\item Let $T$ be the seven assignments on $\zz$ with a
+nonzero $q$-mask and $p$ true. Then
+$g_T\to(D_n\to K)\notin H$. There is one prime $H$-theory
+on these four letters forcing $g_T$ and every $D_n$, and
+omitting $K$.
+\end{enumerate}
+\end{theorem}
+
+For illustration, the first four matching thresholds and
+minimum alphabet sizes for part 1 on the full cube are
+\[
+ \begin{array}{c|rrrr}
+     n&1&2&3&4\\ \hline
+     7^n&7&49&343&2401\\
+     \text{input letters}&4&7&10&13
+ \end{array}
+\]
+At the same time $\nu(T)=3$. The distinction between
+the two parts is essential.
+
+\section{Extracting seven independent witnesses}
+
+Use the prime-filter space of the free $H$-algebra with
+its canonical valuation. The point $x_S$ obtained by
+adjoining $g_S$ to the theorem filter is least under
+this guard, by disjunction and Kreisel--Putnam.
+Its theory is exactly $\{A:\vdash_S A\}$. Its set of
+terminal assignments on the raw letters is $S$.
+At a point meeting a set of colours there is a least
+restriction to that set, by adjoining its guard. The
+bracket reads the formula at this least restriction, with
+truth when the part is absent. Successive restrictions
+intersect.
+
+By (3) the condition in part 1 at $x_S$ is exactly
+\[
+                 x_S\Vdash\sigma\pr_n,\qquad
+                 x_S\fail\sigma Z .                              \tag{4}
+\]
+This uses primality and $Z\to K$. We iterate the independent restrictions of \cite{match}.
+We recall three facts
+from the companion notes.
+\begin{enumerate}
+\item For a partition, the least restrictions to the
+nonempty parts project a free cone boundedly onto their
+product with deletion \cite[Section 5]{iter}. A bounded
+map takes each upper cone onto the upper cone of the image.
+In a product an extension may advance retained coordinates
+and delete any of them, keeping at least one.
+\item Products of the cones validate $H$ under persistent
+valuations clopen on each retained set \cite[Section 2]{context}.
+If on a two-factor product all mixed raw letters are false,
+at pairs $(y,t)$ for a fixed $t$ every raw formula is
+represented by a raw formula in the first factor alone. For
+implications take the two pure checks and all mixed slice
+implications corresponding to $t'\ge t$. There are only
+finitely many different pairs of formulas for the two
+arguments by induction, and the second pure check is a
+truth constant.
+\item If a set of assignments has no edge, all Medvedev
+theorems in its raw letters hold at the corresponding
+least point \cite[Lemma 2]{assign}.
+\end{enumerate}
+
+Suppose (4) holds. Partition $S$ by the terminal colours
+of the images of the three marker bits. All $S_i$ are
+nonempty. Fix $i$. Use the deletion product of the cones
+of $x_{S_i}$ and $x_{S\setminus S_i}$, keeping the original
+raw valuation on the pure parts and giving all mixed raw
+letters value zero. Its root satisfies $g_S$, so
+$\sigma\pr_n$ holds there by (4) and the product lemma.
+Also $\sigma Z$ fails there since the pure colour
+restrictions are unchanged.
+
+In the second factor choose $t$ maximal still omitting all
+the substituted $[j]h$ for $j\ne i$. This is possible by
+compactness, clopenness of the conditions and closedness
+of the order. The point $(x_{S_i},t)$ still omits
+$\sigma Z$. Above it the order omitting $\sigma E_i$
+consists of exactly
+\[
+                        (y,t),\qquad y\ge x_{S_i}.                \tag{5}
+\]
+In fact the second coordinate cannot advance without losing
+one of the omissions. Dropping a coordinate restores $E_i$.
+
+For $n=1$, the last two readings on (5) therefore refute
+$L$ at $x_{S_i}$ with raw formulas by the slice calculation.
+This requires an edge in $S_i$. For $n>1$, the first four
+readings on (5) give a substitution satisfying (4) at
+$x_{S_i}$ for $n-1$. Here the translated premise holds
+everywhere on (5), while its translated $Z$ fails at the
+least point. Induction now gives at least $7^{n-1}$
+disjoint edges in each $S_i$. Adding the seven bounds
+proves necessity.
+
+\section{Six readings of one letter}
+
+We describe the common step for the two existence assertions.
+Suppose each of seven factors $X_i$ carries a persistent
+clopen value $b_i$ true at all terminals and false at its
+root, and six persistent clopen values $a_{it}$ with
+\[
+ \begin{aligned}
+       &a_{it}\le b_i\quad(1\le t\le6),\\
+       &L(a_{i5},a_{i6})\le b_i .
+ \end{aligned}                                                  \tag{6}
+\]
+An inequality of values means implication everywhere on the
+factor. For a step producing level $n>1$, assume further
+\[
+     \pr_{n-1}(a_{i1},\ldots,a_{i4})=1,\qquad
+     Z(a_{i1},\ldots,a_{i4})=b_i .                               \tag{7}
+\]
+At the first step take the first four values to be false.
+
+Give the three marker bits on each pure $i$ the bits of
+its nonzero mask when $b_i$ holds, and zero otherwise.
+On all mixed tuples give them zero. On any singleton
+retained set give $p$ the value true, and on a tuple of
+at least three factors give it false. On the pair $i,j$
+put
+\[
+ p(x_i,x_j)=a_{it}(x_i)\lor a_{jv}(x_j),
+ \quad j=\eta(i,t),\quad i=\eta(j,v).                                 \tag{8}
+\]
+This is persistent. The notation $\eta(j,v)$ means the $v$-th
+neighbour of the colour named $j$. Every terminal has the
+corresponding nonzero mask and $p$ true.
+
+On the product, $[i]h$ reads $b_i$ when $i$ is present
+and is true otherwise. Thus $Z$ fails precisely on full
+tuples where every $b_i$ fails. In particular it fails
+at the root, and all four letters imply $Z$.
+On the order omitting $E_i$ all factors are present and
+every $b_j$ with $j\ne i$ fails. Therefore
+\[
+                   s_{it}=a_{it}(x_i)\quad(1\le t\le6)           \tag{9}
+\]
+by (6) and (8). The second disjunct of (8) is zero.
+On this order projection onto $X_i$ is bounded since $i$
+can advance without any change to the other coordinates.
+The conclusion $Z$ there reads $b_i$. This proves $\pr_1$
+throughout the product by (6). For $n>1$, equation (7)
+proves the additional conjuncts of $\pr_n$. At points
+where $E_i$ holds the relative translations and $Z$ hold.
+This proves
+\[
+                  \pr_n=1,\qquad \text{$Z$ false at the root}.  \tag{10}
+\]
+Notice that $b_j$ need not be a coatom. Its omissions can
+vary freely during the projection in (9).
+
+\section{Constructing substitutions}
+
+We prove sufficiency in part 1 with an additional assertion.
+In (4) one can also supply two raw formulas $u^*,w^*$ with
+\[
+       u^*,w^*,L(u^*,w^*)\ \le\ \sigma Z
+                  \quad\text{on the cone of }x_S.                \tag{11}
+\]
+We first supply the single edge used to start the construction.
+For any $R$ containing two distinct assignments sharing a
+letter $\alpha$, use a distinguishing letter $\beta$ and set
+\[
+    a=\neg\neg\beta\lor(\neg\neg\alpha\to\alpha),\qquad
+    b=\neg\neg\beta,\qquad C=L(a,b).
+\]
+Then $C$ is false at $x_R$. Indeed in the witnessing cone
+for (1), give $\alpha,\beta$ the respective values $u,w$.
+Give the other letters values among $\bot,\top,w,\neg w$
+to reproduce the two assignments at terminals. This makes
+$g_R$ true and the two inputs exactly $u,w$. Furthermore
+$a,b\le C$ in the free model. Under $a$, the formula reduces
+to a Medvedev theorem in a regular parameter, valid by
+bounded projection onto the simplex of the available
+terminal colours. Also $b\le a$. The value $C$ holds at all
+terminals by classical validity.
+
+Partition $S$ into seven parts $S_i$ each containing
+$7^{n-1}$ edges of the given matching. Assign extra vertices
+arbitrarily. Use $X_i=\up x_{S_i}$. When $n=1$ use $a,b$
+from the preceding paragraph for $a_{i5},a_{i6}$ on
+the corresponding factor and $C$ for $b_i$.
+When $n>1$ the induction hypothesis gives the four images
+$a_{i1},\ldots,a_{i4}$ on the factor. Use their $Z$ as
+$b_i$ and their auxiliary pair (11) for $a_{i5},a_{i6}$.
+Every terminal forces $b_i$ since at a terminal all but one
+colour are missing in the evaluation of $Z$. These are
+exactly the inputs for (6)--(7).
+
+For clarity, the valuation of Section 3 is definable by
+raw formulas under $g_S$. Use $f_D$ for the regular test
+of the union of the raw classes $S_i$ with $i\in D$,
+and $[i]_f A=f_{\{i\}}\to A$. Substitute
+\[
+ \begin{aligned}
+  q_\ell&\longmapsto
+         \bigvee_{i:\,i_\ell=1}\big(f_{\{i\}}\land b_i\big),\\
+  p&\longmapsto
+        \bigvee_i f_{\{i\}}\ \lor\
+        \bigvee_{\{i,j\}\subseteq\om}
+         \left(f_{\{i,j\}}\land
+                ([i]_f a_{it}\lor[j]_f a_{jv})\right),
+ \end{aligned}                                                    \tag{12}
+\]
+where the second join is over distinct pairs, $t,v$ as in
+(8), and $i_\ell$ is bit $\ell$ of mask $i$.
+The least-restriction map onto the product of the $X_i$
+is bounded. Formula (12) pulls back exactly the displayed
+product values. In particular the terminal colours defined
+by the new marker bits agree with the intended raw classes.
+Thus (10) proves (4).
+
+For (11) choose a single colour $i$, for instance the first.
+Use
+\[
+                     u^*=[i]_f a_{i5},\qquad
+                     w^*=[i]_f a_{i6}.
+\]
+At every point omitting $\sigma Z$ its $i$-restriction omits
+$b_i$. There both readings and $L$ on them are false by (6).
+On the pure restriction these two brackets agree with their
+arguments throughout its cone. Persistence of $L(u^*,w^*)$
+would give truth at that restriction, so it too fails at the
+original point. This proves (11) and closes the induction.
+
+\section{One fixed support for implication failures}
+
+For a given $n$, take a sufficiently large raw alphabet with
+$7^n$ disjoint edges, and use the seven factors of the
+preceding construction. Give the four original letters
+directly the valuation of Section 3 on the deletion product,
+without making any substitution. This valuation validates
+$H$ by the product lemma. Its terminal support is exactly
+$T$ and the root satisfies (10). Thus it forces $D_n$ and
+omits $K$, proving the claimed nonmembership in part 2.
+
+The sets of prime theories on $\zz$ containing $g_T,D_n$
+and omitting $K$ are clopen, nonempty and decreasing.
+Compactness gives a point in their intersection. In fact
+every colour must occur there by omission of $Z$, so its
+support is exactly $T$. This finishes Theorem~\ref{main}.
+
+\begin{corollary}\label{inf}
+Under strict inclusion the countable rule
+$\{D_n:n\ge1\}/K$ is admissible for substitutions in $H$.
+No finite part is admissible. On the full cube the minimum
+number of input letters for a counterexample to $D_n/K$
+is exactly $\lceil\log_2(2\cdot7^n+1)\rceil$.
+\end{corollary}
+\begin{proof}
+The maximum matching on $k\ge1$ letters has size $2^{k-1}-1$.
+The empty assignment is isolated, and one can pair every
+nonempty mask on the first $k-1$ letters with its union with
+the last letter. Theorem~\ref{main} gives the minimum.
+Every individual substitution on the four letters uses a
+finite input alphabet and must therefore pass all sufficiently
+late rules. A counterexample at the last stage of a finite
+list works throughout that list by monotonicity.
+\end{proof}
+
+\paragraph{Scope.}
+The countable rule of \cite{omega} uses just two letters.
+The distinction here is exponential growth of the exact
+matching requirement, with a single four-letter recursion.
+The growth estimate uses the recursion index. Expanded
+premises themselves can be exponentially long. The cost in raw letters grows
+linearly in that index. Structural completeness is imposed on
+finite rules only. The prime theory in part 2 need not be the
+inverse image of the theorem filter under one substitution.
+Consequently this construction does not establish either
+existence or impossibility of a strictly weaker $H$.
+
+\begin{thebibliography}{9}
+\raggedright\small\setlength{\itemsep}{1pt}
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman
+and its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{side} \emph{One constant pure side and the four conditions
+in the Medvedev uniqueness problem}, \texttt{ml-one-side.tex}.
+\bibitem{iter} \emph{Iterating a single substitution with regular
+parameters in the Medvedev uniqueness problem},
+\texttt{ml-iteration.tex}.
+\bibitem{context} \emph{Testing a substitution in an arbitrary
+context by two copies of each factor}, \texttt{ml-context.tex}.
+\bibitem{assign} \emph{Two edges and two disjoint edges in
+the Medvedev uniqueness problem}, \texttt{ml-assignment.tex}.
+\bibitem{omega} \emph{A countable rule in two letters and
+the uniqueness of Medvedev logic}, \texttt{ml-omega-rule.tex}.
+\bibitem{match} \emph{Nonisolated assignments and disjoint
+pairs in a family of single-premise rules},
+\texttt{ml-matching-rules.tex}.
+\end{thebibliography}
+\end{document}

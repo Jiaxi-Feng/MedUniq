@@ -1,0 +1,406 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\bad}{\mathrel{\not\Vdash}}
+\title{Two edges and two disjoint edges in the Medvedev uniqueness problem}
+\author{Research note}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Assume a structurally complete intermediate logic with the disjunction
+property omits a Medvedev theorem in one dense and one regular
+proposition. We give a binary implication for which a local
+counterexample requires two edges in the graph of terminal assignments,
+whereas a substitution witnessing structural completeness requires
+two disjoint edges. Both conditions are sufficient. In particular the
+minima are three and four assignments, and two and three input letters,
+respectively. The construction also gives an observation in three
+ordered inputs, two of which are Medvedev theorems.
+\end{abstract}
+
+\section{The test}
+Write $M_V$ for the nonempty subsets of a finite nonempty set $V$
+ordered by reverse inclusion, and $\ML$ for validity on all such
+simplices. Let $H$ be a structurally complete intermediate logic with
+the disjunction property. We assume a separator
+\begin{equation}\label{sep}
+ B(p,q)=\neg\neg p\to L(p,\neg\neg q)\in\ML\setminus H .
+\end{equation}
+The companion review \cite[section on one dense and one regular
+proposition]{review} reduces $H\ne\ML$ to this hypothesis. The
+results below can be read conditionally on \eqref{sep} alone.
+
+Write $[R]Z=R\to Z$. Define
+\begin{align*}
+ P&=\neg\neg p,& G&=q\to p,& J&=G\to B(p,q),\\
+ Y&=\neg p\land q,&
+ T_2&=[P]J\lor([P]q\to q),&
+ T_1&=T_2\land[P](G\lor J).
+\end{align*}
+Then $T_1,T_2\in\ML$ and $Y\to T_1$, $T_1\to T_2$ hold
+intuitionistically. For the moment regard $U,V,Z$ as independent
+letters and set
+\begin{align*}
+ C&=\neg\neg Z, & W&=\neg Z, & E&=W\lor[W]U,\\
+ F&=E\lor[C]Z, & D_*&=[W]U\to(C\lor W\lor V),&
+ \Gamma&=B_E(D_*,V)\to F .
+\end{align*}
+Here $B_E(D_*,V)$ replaces bottom by $E$ and the two atoms by
+$E\lor D_*,E\lor V$, retaining the binary connectives. It is
+automatic where $E$ holds. Elsewhere it evaluates $B$ on the
+induced order omitting $E$, by induction on implications.
+Put $\Omega(U,V,Z)=\Gamma\to F$ and
+\[
+          \Theta(p,q)=\Omega(T_1,T_2,Y)=\Gamma_0\to F_0 .
+\]
+The subscripts $0$ denote this last replacement.
+
+We have $\Omega\in\ML$. Indeed, at any team omitting $F$, the
+$W$-part omits $U$ and the $C$-part omits $Z$. Shrink the former
+to a minimal nonempty subteam omitting $U$, leaving the latter
+unchanged. The new team still omits $F$. Its successors omitting
+$E$ are precisely this fixed $W$-part together with an arbitrary
+nonempty subteam of the $C$-part. They form a simplex, so
+$B_E(D_*,V)$ holds at the new team. This refutes $\Gamma$ above
+every failure of $F$. In particular $\Theta\in\ML$.
+
+Let $S$ be a nonempty set of Boolean assignments on $n$ raw letters.
+Its regular guard $g_S$ is the double negation of a Boolean description
+of $S$. Form a simple graph on $S$ by joining distinct assignments
+when some raw letter is true in both. Substitutions $\tau$ below
+send $p,q$ to formulas in the $n$ raw letters.
+\begin{theorem}\label{main}
+\begin{enumerate}
+\item There is a substitution with $g_S\to\tau\Theta\notin H$
+if and only if the graph has two distinct edges.
+\item There is a substitution with $g_S\to\tau\Gamma_0\in H$
+and $g_S\to\tau F_0\notin H$ if and only if the graph has two
+vertex-disjoint edges.
+\end{enumerate}
+\end{theorem}
+The path on $10,11,01$ gives the first minimum. For the second
+one may use $100,101$ and $010,011$. There are no disjoint edges
+in the whole two-letter cube, since $00$ is isolated. Thus the
+least numbers of raw letters are two and three, even when the
+guard is omitted. The second count concerns the displayed
+implication, including the particular choice of premise.
+
+\section{Facts about products}
+We use the free prime-filter frame $X$ on countably many letters,
+with its canonical valuation. Its least point exists by the
+disjunction property. The maximal points are Boolean assignments.
+For a point $x$, its support in a finite alphabet is the set of
+restrictions of these maximal extensions to that alphabet.
+A regular guard holds exactly when the support lies in its
+designated set. By the Kreisel--Putnam axiom in $H$ \cite{woj},
+if the guard meets the support there is a least extension forcing
+it, obtained by adjoining it to the prime filter. The support of
+that extension is the indicated intersection.
+
+We use the two-tag amalgamation and product facts of
+\cite[Section 5]{it}. For complementary regular guards, mapping
+a point to its least available restrictions is a bounded map to
+the product of the two pure cones. In this product, denoted by
+$\star$, one retains a nonempty list of coordinates and successors
+may drop coordinates or advance them independently. From a cone
+with both colours present the map is onto the product of its two
+least pure cones. Indeed two prescribed pure advances can be
+pasted as the two least pure restrictions of one successor.
+The same facts hold for finite partitions by iteration.
+A product of simplices is a simplex on the disjoint union.
+
+For clarity, products of independent canonical cones used below
+validate $H$ for the specified valuations. Use fresh tags, take
+least pure restrictions and forget the tags to obtain a bounded
+map onto a product of free frames, then restrict to the desired
+cone. A one-point factor uses a constant projection, and an
+arbitrary finite simplex can be obtained by taking the support
+in a finite partition. Pure tests and the truth of a formula in
+a retained coordinate, counted as true when dropped, pull back
+to formulas by guards and guarded implications. Thus the tables
+below, formed by finite meets and joins of these tests, are
+legitimate. A value prescribed solely on a pure part can be
+conjoined with its guard. This argument does not assume validity
+on arbitrary upsets of an infinite product.
+
+\begin{lemma}\label{independent}
+If the support of a canonical point has no edge, any finite list
+of observations in the raw alphabet is realized at the whole
+team of a finite simplex.
+\end{lemma}
+\begin{proof}
+Each raw letter can hold on at most one pure colour and is false
+at any point with two or more colours. Hence the product projection
+to the pure cones preserves the raw valuation with all mixed
+letters false. Each pure cone has a single terminal assignment
+in the raw alphabet. Its maximal extensions all agree on every
+raw formula. Filtration by any finite subformula-closed list,
+ordered by inclusion of recorded truths, has a greatest class,
+since every point sees a maximal extension. The usual filtration
+argument applies. A recorded implication respects larger classes
+and a failure has an actual witness.
+
+A finite rooted poset with greatest point is covered by a simplex.
+For a nonsingleton use one vertex for each nonextremal point and
+two extra vertices. Map a team according to its omitted vertices.
+No omissions give the least point, a nonempty chain of internal
+points gives its greatest member, and all other omissions give
+the greatest point of the poset. Appending a greater point to
+the chain or omitting an extra vertex gives the back condition.
+For a singleton one vertex suffices.
+
+To see that sufficient pure observations can be chosen, fix a
+bound $d$ on implication depth of the given formulas. There are
+finitely many types of depth $d$ on a finite alphabet. At depth
+zero record the atomic values. At the next depth record also
+all preceding types seen at successors. These sets are detected
+by implications testing absence of each type, using a finite
+conjunction of truths and disjunction of failures. Thus each
+pure filtration can reproduce its depth-$d$ type. The product
+type is determined by the factor types at that depth, by induction
+using independent advances and deletions and the fixed mixed
+atomic rule. This proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{slice}
+Suppose one factor is a finite simplex all of whose points force
+$C$, and the other is a canonical cone all of whose points force
+$W$, where $Z$ is a raw formula. Give all raw letters false values
+on mixed points, leaving the pure valuations unchanged. If $U,V$
+are raw theorems of $\ML$, every finite observation in $U,V,Z$
+at the product root is realizable on a finite simplex, with
+$U,V,Z$ now treated as individual letters.
+\end{lemma}
+\begin{proof}
+For each nonempty team $A$ of the finite factor the truth of a
+raw formula $R$ at $(A,w)$ is represented by a formula $R_A$
+of $w$. On atoms use bottom, and keep lattice operations. For
+$R\to R'$ require the pure second-factor implication, the
+truth constant for the pure first-factor implication at $A$,
+and every $R_D\to R'_D$ for $\varnothing\ne D\subseteq A$.
+This calculation works also with an arbitrary simplex as second
+factor. Hence every $U_A,V_A$ is in $\ML$ by closure of simplices
+under $\star$, as are the two pure second-factor readings.
+The letter $Z$ is false on mixed and pure second-factor points,
+by persistence and the $W$ condition. Its first-factor values
+remain fixed.
+
+Translate the listed observations by the same slice calculation,
+now using these readings as individual letters and the actual
+first-factor values. Filter the second factor by the translated
+subformulas including all reading letters. The readings are
+simultaneously true above each point since their conjunction is
+classically valid. Once all readings hold they persist and the
+resulting theories in these letters coincide. Thus the filtration
+has a greatest class and is covered by a finite simplex as in
+Lemma~\ref{independent}. On its product with the first simplex
+use the filtered readings for the pure and mixed values of $U,V$.
+These are persistent across different slices and deletions,
+since all pointwise inequalities between readings are preserved
+in each actual class. The same applies to the constraints from
+pure first-factor values. The slice calculation gives all
+observations, as claimed.
+\end{proof}
+
+\section{Necessity}
+First suppose a local failure is witnessed under $g_S$. Pass
+to a canonical point forcing $\Gamma_0$ and omitting $F_0$,
+suppressing the substitution. Both colours occur. The least
+$W$-point omits $T_1$, so its support contains an edge by
+Lemma~\ref{independent}. If there is only one edge, every
+$C$-assignment is isolated. Consequently all raw letters are
+false at every mixed point and the two-tag product projection
+preserves their values. Replace the pure $C$-cone by a simplex
+with the same raw type to a depth covering the substituted
+$\Theta,C,W$. This is possible by Lemma~\ref{independent},
+and the same induction on depth given there works with the
+second factor left unchanged. Lemma~\ref{slice} would now
+give a simplex refuting $\Omega$, a contradiction.
+
+Next suppose the guarded premise is a theorem and the guarded
+conclusion fails. Again the $W$-part requires an edge. We claim
+\[
+                   g_S\to\tau([C]Y)\in\ML ,
+\]
+where $C=\neg\neg Y$ after the first replacement.
+Otherwise take a simplex cone with $g_S,C$ true and $Y$ false
+at its root. Paste it with the pure $W$-cone omitting $T_1$,
+with all raw variables false on mixed points. The product
+satisfies $g_S$ throughout by the terminal assignments, hence
+the premise by the product argument. Its root omits both
+$[W]T_1$ and $[C]Y$, so it omits $F_0$. Lemma~\ref{slice}
+again contradicts $\Omega\in\ML$. The least $C$-extension of
+the original witness omits $Y$, so the displayed theorem fails
+there. Its support must contain an edge by
+Lemma~\ref{independent}. The two pure supports are disjoint,
+giving the second necessity.
+
+\section{A calculation on two factors}
+The following table is useful for both constructions. On the
+first factor, called the core, use formulas $u,v,r$ with
+$v\le u\le r$, $u$ dense, and $B(u,v)\le r$.
+On the second factor use $p_W,q_W$, with $p_W$ dense. Use
+the following output values on the product.
+\[
+\begin{array}{c|ccc}
+  &\text{core only}&\text{second only}&(c,w)\\ \hline
+ p&0&p_W(w)&0\\
+ q&r(c)&q_W(w)&q_W(w)\land((p_W(w)\land u(c))\lor v(c)).
+\end{array}
+\]
+Density means that every point has an extension forcing the
+given formula. The table is persistent and uses only the
+tests specified above. The guards $C,W$ of $Y$ pick out the
+two pure factors, respectively, and $P$ picks out the second.
+On the second factor $T_2$ holds and $T_1$ reads $G\lor J$.
+Thus the points omitting $E$ are exactly the mixed pairs with
+$w\bad G,J$. Call these pairs active. At all active pairs
+\begin{equation}\label{table}
+           T_2=v(c),\qquad D_*=u(c),\qquad F=r(c)
+\end{equation}
+after the first replacement.
+
+Indeed, if $w\bad G$ there is a successor with $q_W$ true
+and $p_W$ false. Thus $[P]q\to q$ on the mixed pair reads
+$v(c)$ by the table, including the pure checks since $v\le r$.
+If $w\Vdash G$ but $w\bad J$, then $w\bad B$, hence there
+is a successor with $q_W$ true. Here we use that a constant
+second regular input leaves a unary dense first input, which
+is realized on a simplex by the two-type calculation (a true
+point or a false point seeing a true one). Accordingly
+$[P]q\to q$ now reads $u(c)$. When $w\Vdash J$ the first
+disjunct of $T_2$ holds. Finally any active $w$ sees a successor
+forcing $G$ and omitting $B$, hence omitting $J$. The test
+$[W]T_1\to(C\lor W\lor T_2)$ therefore reads exactly $u(c)$.
+The last equality in \eqref{table} follows by the pure core
+restriction.
+
+Projection of the active region onto the core is bounded,
+since one can keep $w$ fixed. Thus $B_E(D_*,T_2)$ reads
+$B(u,v)$ there. This proves $\Gamma_0$ everywhere, and $F_0$
+fails whenever the pair is active and $r(c)$ fails.
+
+\section{Two disjoint edges suffice}
+Partition the Boolean assignments by regular guards $C_0,W_0$
+so that one given edge of $S$ lies in each part. Assign any
+remaining assignments arbitrarily. For $i=C,W$ choose a raw
+letter $a_i$ true at both endpoints of its edge and a raw
+letter $b_i$ distinguishing them. Put $d_i=\neg\neg a_i\to a_i$.
+Use the table with
+\[
+   u=d_C,\quad v=d_C\land b_C,\quad r=u\lor B(u,v),
+                 \qquad p_W=d_W,\quad q_W=b_W .
+\]
+These formulas are read on their respective pure factors.
+The output substitution is explicitly
+\begin{align*}
+ p&\longmapsto W_0\land d_W,\\
+ q&\longmapsto(C_0\land r)\lor(W_0\land b_W)\\
+ &\hspace{20mm}{}\lor
+ \bigl([W_0]b_W\land
+ (([W_0]d_W\land[C_0]u)\lor[C_0]v)\bigr).
+\end{align*}
+The additional disjunct on the core is bounded by $u\le r$
+and on the other side by $b_W$. By the two-tag projection
+this is exactly the table above, so the premise holds.
+
+For the root check choose a canonical point forcing
+$\neg\neg p$ and refuting $L(p,\neg\neg q)$ by \eqref{sep}.
+On its cone denote the first atom by $u_0$ and put
+$v_0=u_0\land\neg\neg q$. Then $B(u_0,v_0)$ fails at the
+point, since $u_0$ is dense. Here $u_0$ is false at the point,
+as a constant true first input would leave only a regular
+test, realized on a simplex by its support. Both terminal
+values of $v_0$ occur by the unary dense argument above.
+
+For either edge realize these data with $a_i=u_0$ and
+$b_i=v_0$. Set every other raw bit by the Boolean description
+of its two prescribed values using $v_0$ at terminals. This
+gives a valuation by formulas supported on the chosen edge.
+On the core edge the formula $r$ fails. On the other edge
+$G$ holds and $B$ fails, so $J$ fails. Also $G$ itself can
+fail on that edge. Use a two-point chain with $a_W$ true
+only at the top and $b_W$ true throughout, choosing the
+terminal assignment from that edge with $b_W=1$. This chain
+is simplex-covered. All these failures persist downwards to
+the corresponding least pure points above the least
+$g_S$-point. Its two projections therefore give an active
+pair with $r$ false. This proves part 2 and covers the
+disjoint case of part 1.
+
+\section{Two adjacent edges suffice locally}
+Keep the preceding cone and $u_0,v_0$. Use a copy as core with
+$u=u_0$, $v=v_0$, $r=u\lor B(u,v)$. For the second factor
+take another copy, called the trigger, together with one
+extra vertex $m$ by $\star$. We have three distinct prescribed
+assignments $c,a,b$, with edges $ca,ab$. Assign $c$ to the
+core, $a$ to the extra vertex, and $a,b$ to the trigger
+according as $v_0$ is true or false at a terminal. Denote
+the Boolean guard of $\{a,b\}$ by $W_0$. Unspecified raw
+letters can be assigned by these terminal tests on each
+factor and conjunction on combinations, using the original
+tags for this valuation. We construct raw values and output
+formulas giving the table, with the second-factor root
+omitting $G,J$. This suffices for a local failure, since the
+root then forces $g_S$ and omits $\Theta$.
+
+Suppose first there is no bit common to the three assignments.
+Take a bit $s$ common to $a,b$ and $t$ common to $c,a$.
+They are false at $c$ and $b$, respectively. Use the raw
+letters $s,t$ directly as the output $p,q$. On the second
+factor give them values $u_0,v_0$ on the trigger, both true
+at $m$, and $0,v_0$ when both are retained. This makes $p_W$
+dense. On the trigger $G$ holds and $B$ fails, so $J$ fails
+at the second-factor root. Retaining $m$ and advancing to
+a trigger terminal with $v_0$ true refutes $G$ there as
+well. Complete the raw valuation on the core and mixed
+points according to the table. These values give exactly
+the prescribed assignments.
+
+Finally suppose a bit $s$ is common to all three. Choose
+$t$ distinguishing $a,b$, interchanging their roles on the
+trigger if needed so that $t$ is true on the positive trigger
+terminal and at $m$. In this case all three pairs are edges,
+so this relabelling is harmless. Use the output formulas
+\[
+   p=W_0\land s\land(\neg\neg t\to t),\qquad
+   q=s\land[W_0]\neg\neg t .
+\]
+On the trigger set $s=u_0$, $t=\neg\neg v_0$ and at $m$
+set both true. With both retained set $s=u_0$, $t=0$.
+On the trigger the outputs are $u_0,v_0$, so again $J$
+fails at the second-factor root. On retaining $m$ and a
+positive trigger terminal, $\neg\neg t$ holds but $t$
+fails, giving $q_W$ true and $p_W$ false. At all second-factor
+terminals $p_W$ is true. Give $t$ its prescribed constant
+value on the core and use false for it on mixed points.
+Give $s$ the value $r$ on the core and the mixed $q$-entry
+of the table on mixed points. This is persistent since
+$q_W\le s$ on the second factor. The output $q$ indeed has
+that mixed entry, since whenever it is prescribed true the
+second factor forces $\neg\neg t$. The output $p$ is false
+there and on the core. This proves part 1 and completes
+Theorem~\ref{main}.
+
+The two graph conditions both hold in sufficiently large
+finite alphabets. Their difference does not contradict
+structural completeness, which permits new input letters.
+The construction gives no unconditional separator
+\eqref{sep} and no proof that such a separator is impossible.
+\begin{thebibliography}{9}
+\bibitem{it} \emph{Iterating a single substitution with regular parameters
+in the Medvedev uniqueness problem}, companion note,
+\texttt{ml-iteration.tex}.
+\bibitem{review} \emph{Finite frames and free algebras in Friedman's
+Problem 41}, companion note, \texttt{friedman41-followup-review.tex}.
+\bibitem{woj} P. Wojtylak, \emph{On a problem of H. Friedman and its
+solution by T. Prucnal}, Reports on Mathematical Logic 38 (2004), 69--86.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,804 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\nr}{\neg_R}
+\newcommand{\abs}{\mathord{*}}
+\title{Testing an entire Boolean class with a single\\ Medvedev theorem}
+\author{Research note}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose that a structurally complete intermediate logic with the
+disjunction property is strictly contained in Medvedev logic.
+We construct one binary Medvedev theorem $K(h,q)$ with the following
+property. If all terminal inputs have one Boolean assignment $b$,
+then substituting an arbitrary term for $h$ and keeping $q$ fresh
+gives a theorem under this restriction precisely when the term
+is constant there. The same $K$ works for all input arities, depths
+and finite branching patterns. A second application uses two
+independent changes of output on edges to test a whole Boolean
+class of an unrestricted unifier. The existence of a strictly
+weaker logic remains undecided here.
+\end{abstract}
+
+\section{The test}
+
+Write $M_V$ for the nonempty subsets of a finite nonempty set $V$,
+ordered by reverse inclusion. We call $M_V$ a simplex and its points
+teams. Write $\ML$ for validity on all simplices. Let $H$ be a
+structurally complete intermediate logic with the disjunction
+property. We use $\mathsf{KP}\subseteq H\subseteq\ML$ \cite{woj}.
+
+For raw letters $\mathbf x=(x_1,\ldots,x_k)$ and a Boolean mask
+$b\subseteq [k]$ put
+\[
+     g_b=\neg\neg\left(\bigwedge_{i\in b}x_i
+                  \land\bigwedge_{i\notin b}\neg x_i\right).
+\]
+At points with maximal extensions above each successor this requires
+all accessible terminal assignments to be $b$. Write $\bar\alpha_b$
+for the truth constant given by classical evaluation of a term
+$\alpha(\mathbf x)$ at $b$.
+
+\begin{theorem}\label{main}
+Suppose $H\ne\ML$. There is one $K(h,q)\in\ML$, using $q$ only
+through its regular value, such that for every $k,b,\alpha$ and
+$q$ fresh,
+\begin{align*}
+ g_b\to K(\alpha,q)\in H
+ &\quad\Longleftrightarrow\quad
+ g_b\to(\alpha\leftrightarrow\bar\alpha_b)\in H\\
+ &\quad\Longleftrightarrow\quad
+ g_b\to(\alpha\leftrightarrow\bar\alpha_b)\in\ML .
+\end{align*}
+In particular if $\alpha$ is dense, then $K(\alpha,q)\in H$
+implies constancy on every such class.
+\end{theorem}
+
+Here density means $\neg\neg\alpha\in H$. The last implication
+also applies without the density assumption. The test on the right
+uses only ordinary validity. The test on the left involves unification
+in the hypothetical smaller logic. It is essential to keep the
+parameter independent. Section~\ref{edges} supplies a way of obtaining
+it from the outputs of a single substitution.
+
+We use two earlier results \cite{review,side}. If $H\ne\ML$, there is
+\begin{equation}\label{source}
+ B=(\neg\neg u\land(v\to u))\to B_0(u,v)\in\ML\setminus H .
+\end{equation}
+There is a rooted model $Y$ with root $y_0$ where $u,v,B$ all
+fail at $y_0$, $u$ is dense and $v\le u$. Every point reaches
+a terminal. Its algebra of admissible upsets validates $H$ and
+contains the coatom $Y\setminus\{y_0\}$. In detail, structural
+completeness first realizes the premise and failure of $B_0$ at
+the root of the free prime-filter model. Adjoin a new least
+point omitting both letters, using the prefix lemma of \cite{review}.
+Failure of $B_0$ persists downwards. For any finite nonempty $V$,
+the deletion product $Y\star M_V$ validates $H$ on persistent
+valuations whose slices on $Y$ are admissible, by the product lemma
+of \cite{review}. A point retains a $Y$-coordinate or a nonempty
+subset of $V$, or both. A successor may advance or delete the
+coordinate and delete vertices, keeping a nonempty result. Products
+with further simplices may be combined by disjoint union of vertices.
+
+\section{Two relative interpretations}
+
+For a formula $L$ let $L_Z(t_1,\ldots,t_s)$ mean its translation
+with bottom $Z$ and letters $Z\lor t_i$, preserving conjunction,
+disjunction and implication. It is true wherever $Z$ is true and
+elsewhere evaluates $L$ with the indicated readings on the induced
+order of points omitting $Z$. This follows by induction, since
+points forcing $Z$ never refute a translated implication.
+
+Start with $B$ in \eqref{source}. For letters $P,V$ set
+\[
+ w=\neg\neg V,\qquad b_0=\neg w\to P,\qquad
+ E=\neg w\lor b_0,\qquad F_0=(w\to P)\lor b_0 ,
+\]
+\[
+ B^\flat=B_E(w\to V,b_0\to P),\qquad
+ D(P,V)=(B^\flat\to F_0)\to F_0 .
+\]
+
+\begin{lemma}\label{inner}
+$D\in\ML$.
+\end{lemma}
+\begin{proof}
+At a team forcing $B^\flat\to F_0$ and omitting $F_0$ both
+parts given by $w$ and $\neg w$ are nonempty and omit $P$.
+This uses regularity of $w$, which selects the vertices where
+$V$ is true. Shrink the negative part to a minimal omission,
+keeping the positive part. Failure of $F_0$ survives. The order
+omitting $E$ now consists of the entire negative part together
+with any nonempty subset of the positive part. This is a simplex,
+so $B^\flat$ holds, a contradiction.
+\end{proof}
+
+For the outer formula put
+\[
+\begin{aligned}
+ C&=\neg\neg q,& I&=\neg q,& e&=C\lor I,\\
+ a&=C\to h,& d&=I\to h,&
+ A&=e\lor a,\qquad R=e\lor d,\\
+ N&=d\to(e\lor h),& V&=a\to(e\lor h),&
+ \nr T&=T\to R .
+\end{aligned}
+\]
+Define
+\begin{align}
+ \Phi&=\big(\nr\nr N\to(R\lor N)\big)
+                  \to(R\lor\nr N\lor\nr\nr N),\label{align}\\
+ F&=(N\to R)\lor\big((V\to A)\to(A\lor d)\big),\label{F}\\
+ K(h,q)&=\big(\neg\neg h\land\Phi\land(D_A(d,V)\to F)\big)
+                     \to F .\label{test}
+\end{align}
+We write $I$ as $\neg C$ if necessary. The disjunct $e$ in $A$
+removes the pure $C$-team even when that team omits $h$.
+
+\begin{lemma}\label{alignment}
+Suppose $\Phi$ holds on a simplex and $S$ is a minimal pure
+$I$-omission of $h$. If $S$ together with some $C$-vertex forces
+$N$, it does so with every $C$-vertex.
+\end{lemma}
+\begin{proof}
+If two vertices disagree, retain them with $S$. Only three teams
+in this cone omit $R$, namely this team and its two restrictions
+using one of the vertices. Within these three, $N$ holds at just
+one of the two upper points. Its relative negation holds at just
+the other one. Its relative double negation agrees with $N$.
+This refutes \eqref{align}.
+\end{proof}
+
+\begin{proposition}\label{finite}
+$K\in\ML$.
+\end{proposition}
+\begin{proof}
+Suppose the premise in \eqref{test} holds and $F$ fails. The first
+failure gives a mixed team forcing $N$ whose pure $I$-part omits
+$h$. Shrink that part to a minimal omission $S$ and retain one
+$C$-vertex. Lemma~\ref{alignment} applies. The second failure
+gives a mixed team forcing $V\to A$ whose two pure parts omit $h$.
+Call its $I$-part $T$ and shrink its $C$-part to a minimal omission
+$W$. At $T\cup W$ the second witness survives. On
+$S\cup T\cup W$ the first failure also survives, since $S$ with
+any vertex of $W$ forces $N$ and omits $R$. The points omitting
+$A$ in this cone keep $W$ intact and any nonempty part of
+$S\cup T$. This is a simplex, so $D_A(d,V)$ holds by
+Lemma~\ref{inner}. This contradicts the premise.
+\end{proof}
+
+
+\section{A model with independently removable markers}\label{model}
+
+Fix any integer $k\ge2$. For each $i\in[k]$ take three disjoint
+pairs of vertices $\Gamma_i,\mu_i,L_i$. Use four additional
+vertices $\delta,\zeta,\tau,o$. All these sets are mutually
+disjoint. Put
+\[
+ \Gamma=\bigcup_i\Gamma_i,\quad
+ M=\{\delta,\zeta\}\cup\bigcup_i\mu_i,\quad
+ W=\{\tau,o\}\cup\bigcup_i L_i,\quad X=Y\star M_\Gamma .
+\]
+Use the model
+\[
+                  (X\star M_M)\star M_W .
+\]
+Call $X\star M_M$ the $I$-side and $M_W$ the $C$-side. Let $q$
+hold exactly on the pure $C$-side. At a point write $y$ for the
+optional $Y$-coordinate, $G\subseteq\Gamma$, $U\subseteq M$ and
+$T\subseteq W$ for the retained subsets. Write $x=(y,G)$, possibly
+absent, and $x_0=(y_0,\Gamma)$. Put $u(x)=v(x)=1$ if $y$ is
+absent, otherwise use their truth values at $y$.
+
+A marker $i$ is \emph{present} if at least one of the following
+three conditions holds:
+\begin{align}
+ &\Gamma_i\subseteq G,\quad y=y_0; \tag{G}\label{g}\\
+ &\mu_i\subseteq U,\quad
+ \big[T\ne\varnothing\ \text{or}\
+  \big(\delta\in U\ \text{and}\ (\zeta\in U\ \text{or}\ v(x)=0)\big)\big];
+                                                    \tag{M}\label{m}\\
+ &L_i\subseteq T,\quad \tau\in T,\quad
+       [o\in T\ \text{or}\ U\ne\varnothing\ \text{or}\ u(x)=0].
+                                                     \tag{L}\label{l}
+\end{align}
+Let $h$ hold iff some marker is missing. Absence is persistent,
+and its slices on $Y$ belong to the algebra, using only the coatom,
+$u,v$ and constants in positive combinations. Every terminal forces
+$h$.
+
+\begin{lemma}\label{delete}
+From a point with present markers $J$, any subset $J'\subseteq J$
+can be made the exact set of present markers at a successor.
+\end{lemma}
+\begin{proof}
+For each $i\in J\setminus J'$ delete one member of every still
+intact pair of index $i$. Keep all other data. Neither $U$ nor $T$
+can change from nonempty to empty, since a member of any broken
+pair remains. Thus other markers are unaffected and the resulting
+point is nonempty.
+\end{proof}
+
+\begin{proposition}\label{counter}
+For every $k\ge2$, $K(h,q)$ fails at the root of this model.
+\end{proposition}
+\begin{proof}
+We give the checks separately. For nonempty $(x,U)$ let $P(x,U)$
+be the value of $h$ on this pure $I$-point. At a mixed point
+$d$ reads $P(x,U)$, and $a$ holds iff $T\ne W$. Indeed on the
+pure $C$-side only \eqref{l} can be used and all indices are
+present exactly at $W$. With $U$ empty, $P$ fails just at $x_0$.
+With $x$ absent, $P$ fails just at $U=M$.
+
+\smallskip\noindent
+\emph{Reading the inner formula.}
+Omission of $A$ retains $W$ and a nonempty $(x,U)$. On this copy
+of $X\star M_M$ we have
+\begin{equation}\label{V}
+             V\quad\Longleftrightarrow\quad
+                    U=\varnothing\ \text{and}\ u(x)=1 .
+\end{equation}
+Indeed $V$ tests $h$ at mixed successors with proper $T$.
+If $U\ne\varnothing$ or $u(x)=0$, drop just $o$. All indices
+are then present by \eqref{l}. Otherwise \eqref{g} cannot apply
+since $u(y_0)=0$, and \eqref{m} cannot apply either. To cover all
+indices by \eqref{l} would require $T=W$. This reasoning persists
+to successors.
+
+On this copy $w=\neg\neg V$ selects the pure $X$-side by density
+of $u$. The test $b_0$ holds exactly when $U\ne M$. Thus $F_0$
+fails only at $(x_0,M)$, and the order omitting $E$ is a copy
+of $X$ retaining $M$. At $(x,M)$ the readings for $B$ are
+\[
+                 w\to V=u(x),\qquad b_0\to P=v(x).
+\]
+For the second equality, if $v(x)=0$, drop just $\zeta$ and
+use \eqref{m}. If $v(x)=1$, then $u(x)=1$ and \eqref{g} is
+impossible. On a proper subset of $M$, \eqref{m} cannot cover
+all indices. The pure $M$-successors with proper $U$ also force $P$.
+On the cone at $(y_0,\varnothing)$ in $X$ the readings recover
+$Y$. Hence $B^\flat$ fails at the root of the inner model by
+persistence. Since only its root omits $F_0$, $D_A(d,V)$ fails
+at the root of the whole model.
+
+\smallskip\noindent
+\emph{The two failures in \eqref{F}.}
+At a mixed point, $N\to R$ fails exactly when $x=x_0$.
+For sufficiency, keep $x_0$, no $U$, and one vertex of $T$.
+Here $d$ fails. At every mixed successor with $d$ true,
+\eqref{m} and \eqref{l} are impossible, so $h$ holds. Thus $N$
+holds. Conversely if $x\ne x_0$ and $d$ fails, the pure $I$-part
+must use \eqref{m} for at least one index. Drop $\delta,\zeta$
+and retain a single vertex of $T$. All indices are still present,
+since $T$ now enables \eqref{m} wherever needed. But $d$ holds,
+since \eqref{g} alone does not suffice. Thus $N$ fails. This
+argument applies to every successor still omitting $R$.
+
+At an omission of $A$, the implication $V\to A$ holds exactly
+when $x$ is absent, by \eqref{V} and density on $X$. Hence the
+second disjunct of $F$ fails exactly when $U=M$ and $T=W$.
+Together the two failures require the entire root. It follows that
+$D_A(d,V)\to F$ holds everywhere.
+
+\smallskip\noindent
+\emph{Checking \eqref{align}.}
+Consider any point omitting $R,\nr N,\nr\nr N$. It sees, within
+the order omitting $R$, both $N$ and $\nr N$. The first witness
+requires $x=x_0$. The second witness cannot retain $x_0$, by
+the preceding paragraph, so its pure $I$-omission uses \eqref{m}
+for some $i$. In particular $\mu_i$ is available. Retain $x_0$,
+just $\mu_i$ in $M$, and one vertex of $T$. At this point $R$
+fails. So does $N$, since deleting one vertex of $\Gamma_i$
+makes $d$ true while \eqref{m} still supplies $i$ and \eqref{g}
+supplies all remaining indices. Every successor omitting $R$
+must keep $x_0$, because $\delta$ is absent. Each therefore
+sees $N$ within the order omitting $R$. This proves $\nr\nr N$
+at the selected point, refuting the antecedent in \eqref{align}
+where required. Thus $\Phi$ holds everywhere. This proves the
+proposition.
+\end{proof}
+
+
+\section{From one omission to any finite upper order}
+
+\begin{lemma}\label{filter}
+If $g_b\to(\alpha\leftrightarrow\bar\alpha_b)$ is outside $H$,
+then $\bar\alpha_b=\top$. There is a finite valued poset $Q$
+with distinct least and greatest points $r,t$, with mask $b$ at
+$t$, where $\alpha$ fails precisely at $r$.
+\end{lemma}
+\begin{proof}
+Work in the prime-filter model of the free $H$-algebra on the
+raw variables. On a cone forcing $g_b$ the terminal masks are
+all $b$. If $\bar\alpha_b=\bot$, persistence makes $\alpha$
+false throughout, so its negation holds. Otherwise take a point
+forcing $g_b$ and omitting $\alpha$ and extend it to a maximal
+omission, using unions of chains. In this last cone record all
+subformula truths of $\alpha$ and all raw variables. Order the
+distinct records by inclusion. Implications are preserved because
+a true implication in a smaller record is true in each larger
+one and a failed implication has a recorded witness. The root
+record is least and is the only omission. All terminal records
+are equal and every record lies below one of them.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $Q$ as in Lemma~\ref{filter}. Assign one marker to each point
+of $Q\setminus\{r,t\}$ and use two spare markers. For a set $J$
+of \emph{missing} markers define
+\[
+ f(J)=
+ \begin{cases}
+ r & J=\varnothing,\\
+ \max J & J\ne\varnothing\text{ consists of a chain of point labels},\\
+ t & \text{otherwise}.
+ \end{cases}
+\]
+The middle line excludes spare markers. This is increasing under
+inclusion. From a chain one can reach any larger proper label
+by adjoining it, and the top by adjoining a spare. From the
+empty set use a singleton for any proper label. Thus
+Lemma~\ref{delete} makes the composite from the model of
+Section~\ref{model} a bounded map onto $Q$, taking every upper
+cone onto the corresponding upper cone. All terminal points map
+to $t$ since all markers there are missing.
+
+Pull back the raw valuation along this map. Its slices are
+admissible since every upward condition on missing sets is a
+finite join of meets of individual absence conditions. Bounded
+maps preserve and reflect truth by induction. Consequently
+$g_b$ holds everywhere and $\alpha$ reads exactly $h$. Use the
+independent $q$ of Section~\ref{model}. Proposition~\ref{counter}
+gives a refutation of $g_b\to K(\alpha,q)$ in an algebra
+validating $H$.
+
+The same $Q$ is covered by a simplex. Take the markers as vertices
+and use the identical map with $J$ the set of deleted vertices.
+Whenever the image is below $t$, both spares are still present,
+so a spare can be deleted while keeping the team nonempty.
+This proves the implication from constancy in $\ML$ to constancy
+in $H$. The converse uses $H\subseteq\ML$.
+
+Finally, under the constancy condition in $H$ one may replace
+$\alpha$ by its truth constant under $g_b$. With $h=\bot$ the
+premise of $K$ is impossible, and with $h=\top$ the disjunct
+$N\to R$ in $F$ is true. This proves all directions.
+\end{proof}
+
+\begin{corollary}\label{delay}
+For each integer $n\ge2$ there is a term $h_n$ which is true
+under every valuation on simplices of fewer than $n$ vertices
+and satisfies $K(h_n,q)\notin H$ if $H\ne\ML$, with the same
+$K$ for all $n$. In the witnessing model every omission of $h_n$
+has at least $2n$ distinct terminal extensions.
+\end{corollary}
+\begin{proof}
+Use enough fresh Boolean letters to label vertices by $[n]$, with
+a surjective decoding of the Boolean masks. Let $m_n$ be the
+disjunction of the regular guards saying that a particular label
+is absent, and take $h_n=m_n\lor z$ with $z$ fresh. The small
+simplex assertion follows by counting. In the model of
+Section~\ref{model} take $k=n$, give each vertex of the three
+pairs for index $i$ label $i$, and give all other terminals label
+$1$. This can be done with a constant mask on the $Y$-part and
+the designated masks on the external singletons, using the
+intersection of retained masks at other points. Put $z=h$.
+Whenever $h$ fails every index retains an intact pair, so all
+labels are present and $m_n$ fails. Hence $h_n=h$ throughout
+and Proposition~\ref{counter} applies.
+\end{proof}
+
+\begin{corollary}\label{height}
+For every $n\ge2$ a dense term $\theta_n$ in $n-1$ raw letters
+can first fail on an $n$-vertex simplex with \emph{all} its
+terminal input masks equal. For $H\ne\ML$ one has
+$K(\theta_n,q)\notin H$ for all $n$.
+\end{corollary}
+\begin{proof}
+Put $\theta_1=\bot$, $d_i=\neg\neg x_i\to x_i$, and
+\[
+              \theta_{i+1}=d_i\lor(d_i\to\theta_i).
+\]
+The $d_i$ are dense. A failure of $\theta_{i+1}$ requires
+a strict successor omitting $\theta_i$, hence a chain of at
+least $i+1$ points. On $M_{[n]}$ let $x_i$ hold on teams of
+size at most $i$. Then $d_i=x_i$, and $\theta_i$ fails on each
+team of size $i$ by induction. All terminals have the full mask.
+Apply Theorem~\ref{main}.
+\end{proof}
+
+Thus one cannot replace the entire Boolean class in the theorem
+by the tests on simplices up to any prescribed size, uniformly
+in the arity and term. Corollary~\ref{delay} has the additional
+feature that its parameter $z$ may be arbitrary on the teams
+carrying all labels.
+
+
+\section{Reading the parameter on two kinds of edges}\label{edges}
+
+Let $\boldsymbol\alpha$ be a tuple of $m$ terms in any finite
+number of raw letters. Write $\lambda(r)$ for its Boolean output
+at a raw mask $r$. For two vertices with masks $r,s$ write
+$\mathcal E(r,s)$ for the set of output masks at their joint
+team as its raw mask varies through all subsets of $r\cap s$.
+The two terminal masks stay fixed.
+
+\begin{theorem}\label{two}
+If $H\ne\ML$, for every $m\ge2$ there is one $J_m\in\ML$ in
+$m$ letters with the following property. For any $H$-unifier
+$\boldsymbol\alpha$ of $J_m$, suppose $r,s_1,s_2$ satisfy
+\[
+ \lambda(r),\,\lambda(s_1),\,\lambda(s_2)
+       \text{ pairwise distinct},\qquad
+       |\mathcal E(r,s_1)|,\,|\mathcal E(r,s_2)|\ge2 .
+\]
+Then, for every output coordinate $i$,
+\[
+          g_r\to(\alpha_i\leftrightarrow
+                        \bar\alpha_{i,r})\in H .
+\]
+The conclusion also holds with $\ML$ in place of $H$.
+\end{theorem}
+
+\begin{proof}
+Choose distinct output masks $b,c_1,c_2$. Partition the Boolean
+output masks into three classes $Z,D_1,D_2$ containing them
+respectively, assigning other masks to $Z$. For a union $U$ of
+these classes write $g_U$ for the double negation of a Boolean
+description of $U$ in the output letters $\mathbf p$. Put
+\[
+ E=g_{D_1\cup D_2}\lor g_{Z\cup D_1}\lor g_{Z\cup D_2},
+ \qquad H_i=g_Z\to p_i,\qquad
+ T_j=g_{Z\cup D_j}\to p_{\ell_j}\quad(j=1,2).
+\]
+Here $i,\ell_1,\ell_2$ range independently over the output
+indices. Let $\neg_E T=T\to E$ and $Q_j=\neg_E\neg_E T_j$.
+Take $J_m$ to be the conjunction over these choices of
+\[
+          (Q_1\leftrightarrow Q_2)\to K_E(H_i,Q_1).
+\]
+
+On a simplex, failure of a conjunct would give a team retaining
+all three classes, with $Q_1,Q_2$ agreeing throughout its cone.
+The order omitting $E$ is a direct product of three simplices.
+At its maximal points, one vertex per class, $Q_j$ reads the
+bit $p_{\ell_j}$ on the edge joining the $Z$-vertex to the
+$D_j$-vertex. Hold the $Z$-vertex fixed. Since the two other
+vertices can be chosen independently, agreement forces each bit
+to depend only on the $Z$-vertex. Relative double negation
+therefore makes $Q_1$ the corresponding regular parameter on
+the whole $Z$-simplex pulled back by projection. Also $H_i$
+reads $p_i$ on the $Z$-part. Projection onto that factor is
+bounded, proving $K_E(H_i,Q_1)$ by Proposition~\ref{finite}.
+This proves $J_m\in\ML$.
+
+Suppose now that the asserted constancy fails at $r$ for
+coordinate $i$. Use Lemma~\ref{filter} and the model constructed
+in the proof of Theorem~\ref{main} as the core. The core has
+terminal input mask $r$ everywhere at its terminals, $\alpha_i$
+reads $h$ and $K(h,q)$ fails at its root. Its terminals have
+two colours $I,C$ as in Section~\ref{model}. Add two external
+vertices by the deletion product, with masks $s_1,s_2$. Choose
+$b=\lambda(r)$ and $c_j=\lambda(s_j)$. For each $j$ choose a
+varying output index $\ell_j$ together with two allowed raw edge
+masks giving respectively $0,1$ at this index.
+
+Keep the original inputs within the core. At a point retaining
+the core and just external vertex $j$, if the core is pure $I$
+or pure $C$, intersect its actual raw mask with the chosen
+edge mask for $0$ or $1$, respectively. If the core is mixed,
+use the empty mask. Also use the empty mask with both external
+vertices present. These choices persist, since pure colours
+persist and each edge mask is contained in $s_j$. They have
+admissible slices. At the terminals of the core the intersections
+give exactly the chosen edge masks, because each is contained
+in $r$.
+
+Omitting $E$ now keeps both external vertices and a nonempty
+core coordinate, hence gives a copy of the core. Its maximal
+points are precisely the terminal core choices with both
+vertices retained. At them $T_j$ reads the selected edge bit
+since the point using just the core terminal and vertex $j$
+is the least extension satisfying $g_{Z\cup D_j}$. On the
+entire copy $Q_1,Q_2$ therefore both read $C$, and $H_i$
+reads $\alpha_i=h$ by restriction to the core. Both $Q_j$
+are true off this copy. We have refuted the selected conjunct
+in an algebra validating $H$, contrary to unification.
+\end{proof}
+
+\begin{corollary}\label{equiv}
+$H=\ML$ if and only if every binary Medvedev theorem has an
+$H$-unifier with three masks as in Theorem~\ref{two} such that
+some output is nonconstant on the class of $r$. Nonconstancy
+may be tested by an ordinary simplex of any finite size.
+\end{corollary}
+\begin{proof}
+For equality use the identity with $r=11$, $s_1=10$,
+$s_2=01$. On two vertices with terminal mask $11$ the first
+letter can fail at their joint team. The reverse follows
+from Theorem~\ref{two} and Lemma~\ref{filter} with its simplex
+cover.
+\end{proof}
+
+The five-point test \cite{five} requires just one other
+terminal output but detects a change at an equal-input edge.
+Theorem~\ref{two} uses two other outputs and detects a change
+at any finite depth. The proofs above leave open whether a single other terminal
+output suffices to detect all depths.
+
+\section{Two fixed inputs and arbitrarily large finite tests}\label{seq}
+
+There is a stronger distinction. Even the input alphabet, the
+theorem being unified and the substitution one wishes to
+approximate can all be kept fixed. We use a relative version of
+the Rieger--Nishimura recursion and give the finite calculations.
+
+In raw letters $p,q$ put
+\[
+  c=\neg\neg p,\quad d=\neg\neg q,\quad
+  e=c\lor\neg c,\quad f=d\lor\neg d,\quad
+  s=c\land((p\to f)\to f),\quad t=d\land((q\to e)\to e).
+\]
+Write $a=c\to p$, $b=d\to q$. Define
+\[
+ U_1=a\lor b,\quad V_1=U_1\to b,\qquad
+ U_{j+1}=U_j\lor V_j,\qquad V_{j+1}=V_j\to U_j .
+\]
+These terms are evaluated with relative bottom $b$. Both $a,b$
+are dense. For $N\ge2$ take
+\[
+   \sigma=(s,t),\qquad
+   \sigma_N=\big(s\land((c\land d)\to U_{2N-1}),\ t\big).
+\]
+
+\begin{lemma}\label{rn}
+$U_{2N-1}$ holds on every simplex of at most $N$ vertices.
+It fails on a simplex of $2N$ vertices on which all terminal
+masks are $11$.
+\end{lemma}
+\begin{proof}
+At an omission of $U_{j+2}$ both $U_{j+1}$ and $V_{j+1}$
+fail. There is a successor forcing $V_j$ and omitting $U_j$.
+It is strict because $V_j$ fails at the given point.
+An omission of $U_1$ has a strict successor since $b$ holds
+at every terminal. Iteration gives at least $N+1$ points on
+a chain from an omission of $U_{2N-1}$, proving the first claim.
+
+For the other direction use points $1,\ldots,2N$ with strict
+successors of $i$ given by the positive integers $j\le i-2$.
+Keep the cone of $2N$ and adjoin a greatest point $*$.
+Let $p$ be true just at $1,*$ and $q$ just at $*$. Then
+$a=p,b=q$. Below $*$ the calculation gives
+\[
+    U_j:\ \{1,\ldots,j\},\qquad
+    V_j:\ \{1,\ldots,j-1\}\cup\{j+1\},
+\]
+intersecting with the cone. Indeed $V_1$ excludes access to
+$1$, and $V_{j+1}$ excludes access to $j+1$. The recursion for
+$U_{j+1}$ takes the union of the two sets. The calculation can
+equivalently be made before taking the cone. Thus $U_{2N-1}$
+fails at $2N$. Use one vertex for each of $1,\ldots,2N-2$
+and two spares in the cover of Theorem~\ref{main}. All
+vertices map to $*$.
+\end{proof}
+
+\begin{theorem}\label{limit}
+The substitutions above have the following properties.
+\begin{enumerate}
+ \item $\sigma$ unifies every binary Medvedev theorem in $H$.
+ \item $\sigma_N$ increases coordinatewise towards $\sigma$
+in the sense of implication and agrees with $\sigma$ on
+all valuations on all simplices of at most $N$ vertices.
+Every composition of two members of $\{\sigma\}\cup
+\{\sigma_N:N\ge2\}$ equals $\sigma$ modulo $H$.
+ \item If $H\ne\ML$, the \emph{same} $J_2$ of Theorem~\ref{two}
+ satisfies $\sigma_N J_2\notin H$ for every $N\ge2$.
+ In fact each $\sigma_N J_2$ belongs to $\ML\setminus H$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For the first assertion call a formula right if it is built from
+constants by meets, joins and implications with arbitrary antecedent
+and right consequent. Every right Medvedev theorem is in $H$.
+For a join use the disjunction property of $\ML$, obtained by
+placing two countermodels on disjoint faces of one simplex. For
+an implication $A\to R$ outside $H$, structural completeness gives
+a substitution proving $A$ and leaving $R$ unproved in $H$.
+The substituted $R$ has the same right construction, so by induction
+it is outside $\ML$, which excludes $A\to R$ from $\ML$.
+The other steps are immediate. Now $s,t$ are right and substitution
+of them makes every binary formula right. Apply substitution
+closure of $\ML$.
+
+The finite agreement follows from $U_j\to U_{j+1}$ and
+Lemma~\ref{rn}. For composition put $j_r(x)=(x\to r)\to r$.
+This operation is idempotent and preserves binary meets by
+intuitionistic logic. Every indicated substitution fixes $c,d$
+up to equivalence. Indeed both coordinates have the original
+Boolean values, so their double negations agree with the original
+ones by double-negation translation of classical equivalences.
+For the extra factor $W_N=(c\land d)\to U_{2N-1}$ we have
+$j_f(W_N)\in H$. Indeed this is a right formula valid on every
+simplex. At any team omitting $f$, keep one vertex of each sign
+of $q$. The resulting edge still omits $f$ and forces $W_N$
+by Lemma~\ref{rn}. Apply right-fragment agreement. Consequently
+each substitution in the list fixes $s,t$ modulo $H$, using
+$c\land j_f(c)=c$ and $d\land j_e(d)=d$. It also makes every
+$W_N$ true, since under $c\land d$ its second output $t$ is
+true, making $b$ and all $U_j$ true. This proves the composition
+claim. We use agreement with $\ML$ for the right formula here.
+The implication $c\land d\to f$ alone would not suffice.
+
+For the third, all the substitutions fix the
+Boolean masks. At the pair $11,10$ changing the edge bit of $p$
+changes the first output, since $f$ fails at the edge and holds
+at its strict successors. At $11,01$ the bit of $q$ changes the
+second output. These facts apply to $\sigma_N$ by the second
+assertion. But on the all-$11$ cone $c,d,e,f,s,t$ are all true,
+so the first term of $\sigma_N$ is exactly $U_{2N-1}$. Its
+failure in Lemma~\ref{rn} contradicts the necessary condition of
+Theorem~\ref{two} for a unifier of $J_2$. Substitution closure
+gives the last membership in $\ML$.
+\end{proof}
+
+\begin{corollary}\label{eventual}
+$H=\ML$ if and only if for every binary $L\in\ML$ there is
+one $N\ge2$ with $\sigma_N L\in H$. Equivalently, for each
+such $L$ there is a finite bound $n$ such that every binary
+substitution agreeing with $\sigma$ on simplices of size at
+most $n$ unifies $L$ in $H$.
+\end{corollary}
+\begin{proof}
+Equality gives both assertions. Theorem~\ref{limit} contradicts
+both for the same $L$ under strict inclusion.
+\end{proof}
+
+This last statement concerns the recognition of a particular
+unifier from its finite action. It is consistent with the
+five-point test for the \emph{existence} of some unifier with a
+specified action. A single term can work for all Medvedev theorems
+while every finite list of its values can be shared by a term
+failing to unify a fixed one of them, conditional on strict
+inclusion.
+
+\section{Adding a finite order below a simplex}\label{prefixsec}
+
+The independently removable markers also work without a common
+terminal input. Write $R\oplus M_T$ for the ordinal sum obtained
+by placing every point of a finite nonempty rooted order $R$
+strictly below every point of a simplex $M_T$. Its valuations
+are arbitrary subject to persistence. The lower order can have
+branching of any finite size.
+
+\begin{lemma}\label{sum}
+Let $\alpha$ be true at the root of $M_T$ and false somewhere
+below it in $R\oplus M_T$. For the $K$ of Theorem~\ref{main},
+if $H\ne\ML$ then $K(\alpha,q)\notin H$ with $q$ fresh.
+The raw terminal masks in the witnessing model are among the
+original masks at the vertices of $T$.
+\end{lemma}
+\begin{proof}
+Restrict to the cone of a maximal omission of $\alpha$. It
+has the same upper simplex, and we may assume $\alpha$ fails
+exactly at the least point $r$ of $R$.
+
+Take an index in Section~\ref{model} for each member of
+$R\setminus\{r\}$ and a spare index for each vertex of $T$,
+adding another spare if needed to obtain at least two indices.
+For the spare belonging to $v\in T$ give all six vertices of
+its three pairs label $v$. Give the remaining external vertices
+and the $Y$-coordinate a fixed label in $T$. Let $S$ be the
+nonempty set of currently retained labels, counting the label
+of $Y$ whenever it is present.
+
+Map a point as follows, writing $J$ for its missing indices.
+\begin{itemize}
+ \item If $J$ is empty, use $r$.
+ \item If $J$ consists of a nonempty chain of ordinary point
+ labels, use its greatest member in $R$.
+ \item Otherwise use the team $S$ in $M_T$.
+\end{itemize}
+In the first two cases $S=T$ since every spare is present.
+In the third case every successor remains in that case, and
+every nonempty subset of $S$ can be retained by deleting the
+other labels. From a lower point every higher point of $R$ is
+obtained by adding its label to $J$, by Lemma~\ref{delete}.
+One can also disable one spare while keeping every label, since
+the disabling operation leaves one member of each intact pair
+and keeps all other vertices. One can then pass to any team.
+This proves boundedness and surjectivity.
+
+For fixed external data and $Y$ retained, $S$ is fixed and the
+map is increasing in the set of missing indices. The pulled-back
+slices are therefore admissible by the same positive expressions
+as in Theorem~\ref{main}. Each terminal is sent to a singleton
+of $M_T$. Under pullback $\alpha$ is exactly $h$, proving the
+claim by Proposition~\ref{counter}.
+\end{proof}
+
+For instance, let $e_x=\neg x\lor\neg\neg x$ and
+$\alpha=e_x\lor y$. On every cone with one terminal input mask
+this term is constantly true. On the two-vertex simplex with
+opposite $x$-bits, give $y$ value true throughout. Add one
+point below the whole simplex with both letters false.
+Then $\alpha$ is false at this new point. Thus the lemma can
+exclude a substitution that the single-class tests do not
+exclude.
+
+\begin{theorem}\label{multiple}
+Take the very same $J_m$ as in Theorem~\ref{two}, using
+$D_1=\{c_1\}$ and $D_2=\{c_2\}$. Assume $H\ne\ML$, and let
+$\boldsymbol\alpha$ unify $J_m$ in $H$. In any valued
+$R\oplus M_T$ let $\mathcal B$ be the set of raw masks of its
+terminals. Suppose there are raw masks $s_1,s_2$ such that
+\[
+ \lambda(s_1)\ne\lambda(s_2),\qquad
+ \{\lambda(s_1),\lambda(s_2)\}\cap\lambda[\mathcal B]
+        =\varnothing,
+\]
+and indices $\ell_1,\ell_2$ such that for each $j=1,2$ and
+each $r\in\mathcal B$ the $\ell_j$-bit varies in
+$\mathcal E(r,s_j)$. Then the output mask at every point of
+$R$ equals the output mask at the root of $M_T$.
+\end{theorem}
+\begin{proof}
+A difference would give some $\alpha_i$ true at the upper
+root and false below. Use the core in Lemma~\ref{sum} and
+adjoin the two vertices with masks $s_j$. Choose
+$c_j=\lambda(s_j)$ and let $Z$ consist of all other outputs.
+For each $j,r$ choose two compatible masks producing the
+two values of bit $\ell_j$. On a slice retaining only vertex
+$j$ outside the core, use the construction of
+Theorem~\ref{two} when the core has a single terminal input
+mask $r$ and a single colour. Intersect its actual input
+mask with the chosen mask for $j,r$ and that colour. Otherwise
+use the empty input mask. The two uniformity requirements are
+persistent regular guards, hence give admissible slices.
+They hold at every core terminal, where the selected edge
+masks are therefore realized. The two relative readings agree
+throughout the active copy, and $H_i$ reads $h$, just as in
+Theorem~\ref{two}. This refutes the corresponding conjunct.
+\end{proof}
+
+For a direct consequence suppose the substitution fixes all
+two-vertex valuations with distinct terminal masks. If bit $i$
+is true in the output at the root of $M_T$, every terminal
+mask contains $i$. If at least two masks containing $i$ are
+absent from $\mathcal B$, use them for $s_1,s_2$ and use
+$\ell_1=\ell_2=i$. The bit stays true on every finite order
+placed below that simplex. In particular, for $m\ge3$ the
+entire output stays unchanged whenever the number of terminal
+masks is at most $2^{m-1}-2$.
+
+A similar statement holds if the terminal map permutes the
+letters and every edge map on distinct masks is onto the
+compatible masks of the output pair. For bit $i$ take the
+two missing masks containing the inverse image of $i$.
+These sufficient hypotheses hold for the maximal-rank
+unifiers in the companion note on ranks. No invariance is
+asserted here for arbitrary attachments along proper faces
+of the upper simplex.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{woj} P. Wojtylak, \emph{On a problem of H. Friedman
+and its solution by T. Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{review} \emph{Finite frames and free algebras in
+Friedman's Problem 41}, \texttt{friedman41-followup-review.tex}.
+\bibitem{side} \emph{One constant pure side and the four conditions
+in the Medvedev uniqueness problem}, \texttt{ml-one-side.tex}.
+\bibitem{five} \emph{Five points and the unification of Medvedev
+theorems}, \texttt{ml-five-points.tex}.
+\end{thebibliography}
+\end{document}

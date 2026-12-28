@@ -1,0 +1,513 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={Two colours on a downset of teams},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}Two colours on a downset}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 26 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Req}{\mathcal J}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\Ter}{\operatorname{Ter}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\nil}{\mathord{\partial}}
+\newcommand{\rr}{\mathbin{\upharpoonright}}
+\newcommand{\st}{\mathbin{\ast}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\rightI}{\mathcal R_I}
+\newcommand{\finit}{\mathcal W}
+\newcommand{\extcl}{\mathcal E_I}
+\newcommand{\univI}{T_I}
+\newcommand{\fml}{\mathcal L}
+\newcommand{\al}{\Sigma}
+\newcommand{\mo}{m_i}
+\newcommand{\kw}{k}
+\newcommand{\oi}{\overline i}
+\newcommand{\RI}{\mathcal R_i}
+\newcommand{\vis}{\mathcal V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cw}{\operatorname{cw}}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\RG}{\mathcal R_G}
+\newcommand{\EG}{\mathcal E_G}
+\newcommand{\TG}{T_G}
+\newcommand{\mg}{m_G}
+\newcommand{\cls}{\mathcal C}
+\newcommand{\fs}{\mathcal S}
+\newcommand{\paral}{\mathrel{\Vert}}
+\newcommand{\ade}{\mathord{+}}
+\newcommand{\terset}{D}
+\newcommand{\full}{K}
+\newcommand{\tc}{\mu}
+\newcommand{\ineq}{\mathrel{\not\le}}
+\newcommand{\ep}{\mathcal E}
+\newcommand{\proj}{\rho}
+\newcommand{\rk}{\lambda}
+\newcommand{\rrf}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\amin}{a_*}
+\newcommand{\bmin}{b_*}
+\newcommand{\ma}{\mathcal M}
+\newcommand{\ca}{\mathcal A}
+\newcommand{\cb}{\mathcal B}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\Min}{\operatorname{Min}}
+\newcommand{\bx}{\mathsf X}
+\newcommand{\by}{\mathsf Y}
+\newcommand{\bp}{\mathsf P}
+\newcommand{\bq}{\mathsf Q}
+\newcommand{\bn}{\mathsf N}
+\newcommand{\bb}{\mathsf B}
+\newcommand{\nr}[1]{\neg_{#1}}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 26 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries Two colours on a downset of teams\par}
+\vspace{5pt}
+{\large\color{slate}A reduction of uniqueness and a sharp six-vertex theorem\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+The uniqueness question can be phrased using just two
+propositions on an order of teams closed under taking
+supersets. Their values are prescribed by the two colours
+of the vertices. We make this consequence of the supplied
+two-colour translation explicit. If one pure colour is
+inaccessible, there is a finite realization by a family
+of chains. If both are accessible, a six-vertex theorem
+holds under a decision condition on the two regions where
+just one pure colour remains accessible. Six is sharp.
+The proof shows how the decisions at mixed points are
+determined by individual Boolean assignments on the
+opposite side. It does not impose a bound on the length
+of chains in the initial model.
+
+\section{The two-colour question}
+
+Let $H$ be an intermediate logic with disjunction and structural
+completeness for finite single-conclusion rules. Write $\ML$
+for validity on all orders $M_V$ of nonempty subsets of a
+finite nonempty $V$ ordered by reverse inclusion. We use
+$H\subseteq\ML$ \cite{woj}.
+
+Colour $V$ with two colours. Allow a nonempty family $L$ of
+teams such that every superset of a member belongs to $L$,
+and no singleton belongs to $L$. On this order with the
+induced reverse inclusion use only the two letters
+\[
+         c=\text{all vertices have the first colour},
+       \qquad
+         w=\text{all vertices have the second colour}.
+\]
+All implications, including negations, are evaluated within
+$L$. In particular $\neg c$ need not be $w$.
+Call these finite models the \emph{team models}.
+
+There is also a version on an $H$-space, a rooted Esakia
+space validating $H$ under clopen upset valuations. Colour
+its maximal points by a clopen partition. Take $L$ to be a
+nonempty clopen downset missing all maximal points. Give
+$c,w$ their indicated meanings on the maximal extensions in
+the ambient space. Again evaluate formulas on $L$. Call this
+an \emph{active model}. The terminal colour tests are clopen
+regular upsets in the ambient space. Indeed the two closed
+sets of terminals can be separated by a clopen upset, and
+double negation and negation then read the two colours.
+The set $L$ is precisely the omission of a dense clopen upset
+$p$ in the ambient space. Here density means $\neg\neg p$
+holds everywhere.
+
+\begin{theorem}\label{equiv}
+$H=\ML$ if and only if every finite list of formulas in $c,w$
+at the root of any active model has the same truth values
+at the root of some team model.
+\end{theorem}
+
+\begin{proof}
+For a formula $B$, let $B_p(C,W)$ replace bottom by $p$ and
+the letters by $p\lor C,p\lor W$, preserving all three binary
+connectives. With $C=\neg\neg q$, $W=\neg q$ in the ambient
+space, this translation is true outside $L$ and reads exactly
+$B$ inside $L$, by induction on implications. If $H=\ML$,
+take the implication from the conjunction of the desired
+truths to the disjunction of the desired omissions, using
+constants for empty lists. Its translation under the premise
+$\neg\neg p$ fails in $H$ and hence on a simplex. At a
+witnessing team the induced downset gives the whole list.
+
+For the converse we use the specific separating family in
+the supplied note \cite[Sections 2--4]{old}. We identify
+the reduction precisely. Write $B_J(S,T)$ for the same
+relative translation with bottom $J$ and indicated letter
+readings, and $\nr J A=A\to J$. In the language of $L$ put
+\[
+\begin{aligned}
+ a&=\neg c,&d&=\neg w,& e&=c\lor w,\\
+ E&=w\lor d,& F&=e\lor a\lor d,& R&=e\lor a,\\
+ D&=(a\land d)\to e,& Q&=\neg d,&
+ j&=\nr R\nr R D\to(R\lor D),\\
+ L_1&=d\to\nr R\nr R D,& L_2&=d\to\nr R D,&
+ G&=(L_1\to F)\lor(\nr E Q\to F).
+\end{aligned}
+\]
+Define
+\[
+  \Psi=(d\to(j\to(D\lor\nr R D)))\land
+                     \nr F\nr F(L_1\lor L_2),
+ \qquad
+  T_B=(\Psi\land(B_E(a,Q)\to G))\to G .
+\]
+The supplied construction states that if $H\subsetneq\ML$
+there is a binary $B$ in $\ML$ for which the ambient formula
+$O_B$ of that note belongs to $\ML$ and fails in $H$.
+That formula is equivalent to
+\[
+                         \neg\neg p\to (T_B)_p(C,W).
+\]
+Indeed the ambient terms for $a,d$ are $C\to p,W\to p$.
+Inside $L$ their values are $\neg c,\neg w$. The ambient
+$D$ uses consequent $e\lor p$ and the ambient $Q$ uses
+consequent $p$. All of $a,d,E,F,R,D,Q,j,L_1,L_2,G$
+in that construction hold on $p$, so every remaining
+implication with one of those consequents restricts to $L$.
+The external density premise can be curried. This verifies
+the identification, including the use of $F$ since $d$
+holds on $C$ and $a$ holds on $W$.
+
+A prime cone witnessing failure of the ambient implication
+therefore supplies an active countermodel to $T_B$. A team
+countermodel would refute $O_B$ by taking $p$ true on the
+complement of its downset. This proves the converse.
+\end{proof}
+
+Thus it suffices to consider formulas in two prescribed
+letters on $L$. Only the finite realization is in question.
+An arbitrary active downset need not validate $H$ under all
+valuations on that downset.
+
+\section{The six regions}
+
+Call the pure points of $L$ of the two colours $\bx,\by$.
+At a mixed point the following table records accessibility
+within $L$. The letters $c,w$ are both false at each mixed
+point. Retain $a,d,e,F$ from the preceding proof.
+\[
+\begin{array}{c|cc|l}
+\toprule
+ \text{Region} & a & d &\text{Accessible pure regions}\\
+\midrule
+ \bb &0&0&\bx,\by\\
+ \bp &0&1&\bx\\
+ \bq &1&0&\by\\
+ \bn &1&1&\text{none}\\
+\bottomrule
+\end{array}
+\]
+Put
+\[
+        r=\neg(a\land d),\qquad R_c=e\lor a,\qquad R_w=e\lor d.
+\]
+Here $r$ excludes access to $\bn$, and agrees with $D$ above.
+Points of $\bx,\by,\bn$ each have a constant theory within
+their respective region, because all their successors have
+the same atomic values.
+
+\begin{proposition}\label{absent}
+At a root missing access to at least one of $\bx,\by$,
+every finite list has a team realization. No decision
+hypothesis is needed.
+\end{proposition}
+\begin{proof}
+A pure root or one in $\bn$ uses one active pair with
+the indicated colours. Suppose the root lies in $\bp$.
+On the mixed part the unary predicate $a$ suffices to
+evaluate all formulas. Both letters are false there. For
+an implication use the implication of the two readings on
+the mixed part. If the implication fails at the constant
+pure $\bx$ state, conjoin $a$ to exclude that state.
+This gives unary readings by induction.
+
+Filter the mixed order by the subformulas of these readings
+and $a$, ordered by inclusion of truths. This preserves the
+readings, since every false implication retains a witness
+and every true one persists and respects modus ponens.
+Let $Q$ be the resulting finite rooted order with its
+persistent test $a$.
+
+Take first-colour vertices consisting of the nonroot points
+of $Q$ and two further markers, with whole set $U$.
+Take one second-colour vertex $v$. For each chain $J$ of
+nonroot points let $q_J$ be its greatest member, defaulting
+to the root. Include in $L$ exactly
+\[
+  (U\setminus J)\cup\{v\}\quad\text{for all }J,\qquad
+  U\setminus J\quad\text{if }q_J\not\holds a.
+\]
+This is closed under supersets, and both markers remain.
+The mixed teams map boundedly onto $Q$ by $q_J$, since
+a larger point can be appended. Access to a pure first-colour
+team holds exactly at mixed teams where $a$ is false.
+This realizes the unary readings. The case of $\bq$
+interchanges the colours.
+\end{proof}
+
+\section{Decisions on the two regions}
+
+Say that the model satisfies the following two conditions.
+\begin{equation}\label{decision}
+  d\to\bigl(r\lor(r\to R_c)\bigr),\qquad
+  a\to\bigl(r\lor(r\to R_w)\bigr).
+\end{equation}
+They mean precisely that $r$ cannot change on a comparable
+pair within $\bp$, or within $\bq$, respectively. For instance
+at a point in $\bp$ the successors omitting $R_c$ are exactly
+the $\bp$ successors. We call a point of either of these
+regions positive if $r$ holds there, negative otherwise.
+
+\begin{theorem}\label{six}
+On active models satisfying \eqref{decision}, every finite
+list at the root is realized by a team model satisfying the
+same conditions on at most six vertices. The bound is sharp.
+\end{theorem}
+
+\begin{proof}
+First transfer the finite list to a whole free $H$-space $X$
+on finitely many letters, retaining both decisions and density.
+Explicitly, translate the desired list and the decisions to
+the ambient space. Take the conjunction of truths including
+density and both decisions, and the disjunction of omissions
+including $p$. The implication between them fails, so a
+substitution can make the conjunction a theorem while leaving
+the disjunction unproved. Disjunction gives the least prime
+theory, at which we now work. The letters $p,q$ below denote
+the substituted formulas. We can enlarge the list by the
+tests $a,d,e,r$ to retain the initial region.
+
+We recall three properties of the free space
+\cite[Sections 2--4]{cover}. Each nonempty part of the
+terminal colours gives a least restriction. Two disjoint
+restrictions can be advanced independently. Finally the
+conjunction product $s*t$ lies below both points, has as
+terminals the union of theirs, and commutes with restriction,
+using absence as identity. A terminal multiplied by itself
+is itself. These properties apply to the raw prime theories
+before evaluating the substituted formulas. In particular
+at a mixed point the pure first restriction fails $p$ exactly
+when $\bx$ is accessible. The other colour works in the
+same way.
+
+For a root in $\bp$, the only possible regions above it are
+$\bx,\bp,\bn$, and $r$ is constant on $\bp$. Use two
+first-colour vertices and one second-colour vertex. Keep
+the triple and the pure first pair, adding a mixed pair
+exactly when $r$ is false at the root. This gives the same
+successor regions and the same constant atomic values.
+Interchange the colours for $\bq$. The other cases outside
+$\bb$ use a single pair. We henceforth assume the root is
+in $\bb$.
+
+\subsection*{A sign attached to a terminal}
+
+Each second-colour terminal $v$ gives a sign as follows.
+Pair it with a pure first point omitting $p$, using the
+product. This is in $\bp$ by density at $v$. Any two
+points of $\bp$ with second restriction $v$ have the same
+sign: their product is again in $\bp$, since its second
+restriction is $v$ and its first restriction still omits
+$p$. The first decision forces agreement. This defines the
+sign of $v$ independently of the first point. First-colour
+terminals similarly receive their signs from $\bq$.
+
+For any point of $\bp$ all second-colour terminals above
+it have its sign. Advance the second restriction to each
+of them while keeping the first unchanged. The resulting
+point remains in $\bp$, and the first decision applies.
+In particular any pure second point seeing both signs
+must omit $p$. Otherwise its product with a pure first
+omission would give a $\bp$ point with both signs above it.
+Both facts hold with the colours interchanged.
+
+\subsection*{The role of the region with no pure access}
+
+If $\bn$ occurs, there are negative terminals of both colours.
+For example multiply a point of $\bn$ by a pure first omission.
+The result is in $\bp$, with access to $\bn$, so the second
+terminals of the original point are negative. Interchange
+the colours. This also proves that \emph{every} terminal
+above any $\bn$ point is negative.
+
+Every pure omission now sees a negative terminal of its
+own colour. Indeed pair a pure first omission with any
+negative second terminal. The resulting negative $\bp$
+point has a successor in $\bn$. Its first terminals are
+negative and belong to the original omission. The same
+holds on the other side. Consequently every $\bb$ point
+can see negative $\bp$ and negative $\bq$, by advancing
+one of its pure restrictions to a negative terminal.
+It also sees $\bn$. It sees a positive $\bp$ point precisely
+when some second terminal is positive, by the sign rule and
+independent advance. Access to positive $\bq$ has the
+analogous description.
+
+If $\bn$ never occurs, the $\bp$ and $\bq$ points are all
+positive. Every $\bb$ point sees both, as well as both
+pure states, so there is only one $\bb$ theory. Take two
+vertices of each colour and let the active teams be those
+containing a whole same-colour pair. This has precisely
+the given regions with the stated successor lists.
+
+\subsection*{A three-point calculation on each side}
+
+Assume now that $\bn$ occurs. For each pure omission on
+either side give it one of three labels:
+\[
+ \begin{array}{c|l}
+ 0 & \text{No positive terminal is accessible.}\\
+ 1 & \text{Every later pure omission, including this one,
+ sees a positive terminal.}\\
+ * & \text{A positive terminal and an omission labelled 0 are accessible.}
+ \end{array}
+\]
+Order $*$ below $0$ and $1$, which are incomparable.
+The labelling maps each cone of pure omissions onto the
+cone of its value in this order. The only lift to check
+is from $*$ to $1$. Retain a positive and a negative
+terminal by restriction, and maximize a point still seeing
+both. This uses compactness and the clopen tests for the
+two assignments. It omits $p$ by the two-sign rule.
+All strict successors are terminals. Indeed if an extension
+with just one of the assignments could strictly advance
+its least restriction, this advance could be lifted with
+the other least restriction unchanged, contradicting
+maximality with both assignments present. Thus no strict
+successor omits $p$, and this point has label $1$.
+
+At $\bb$ record the ordered pair of the labels of the pure
+restrictions. Its accessible $\bb$ pairs form exactly the
+product of the two upper cones, by independent advance.
+The other accessible regions are
+\[
+       \bx,\ \by,\ \bn,\ \bp^-,\ \bq^-,
+       \qquad \bp^+\text{ if the second entry is not }0,
+       \qquad \bq^+\text{ if the first entry is not }0 .
+\]
+From $\bp^+$ the regions are itself and $\bx$, and from
+$\bp^-$ they are itself, $\bx$ and $\bn$, by the decision
+condition. Use the symmetric lists from $\bq^\pm$.
+The regions with these refinements therefore determine
+all formula values by induction.
+
+\subsection*{Realization}
+
+Choose vertices of each colour according to its root entry.
+For $0$ take two negative vertices, for $1$ one negative
+and one positive, and for $*$ two negative and one positive.
+Let the active teams be exactly the supersets of the following
+pairs:
+\begin{itemize}
+\item any two vertices of the same colour,
+\item any two negative vertices of different colours.
+\end{itemize}
+Thus the pure omissions are exactly the sets of size at
+least two on a side. They have the prescribed three-point
+readings. A $\bp$ team has a single second vertex, and it
+sees $\bn$ exactly when that vertex is negative, since each
+first omission has a negative vertex. This verifies the
+decision and all the successor lists on this side, and the
+other follows by interchange. Independent advance on the
+two pure parts verifies the pair calculation at $\bb$.
+This realizes the whole theory with at most six vertices.
+\end{proof}
+
+\subsection*{Sharpness}
+
+Take the last model with entries $(*,*)$. For a formula test
+put
+\[
+       f=(a\land r)\to R_w,\qquad
+       g=(d\land r)\to R_c .
+\]
+At $\bb$ these test absence of positive first and second
+vertices respectively. Require the two decisions, omission
+of $F$ and of $r$, and omission of each of
+\[
+                         f,\quad g,\quad f\to F,\quad g\to F .
+\]
+All these observations hold as specified at this root.
+In a team model the sign argument applies directly. For a
+fixed second vertex, all $\bp$ teams with that vertex as
+their second part have a common $\bp$ predecessor using
+the entire first part. For a larger second part, shrink to
+each vertex in turn. An inactive pure team with opposite
+signs would then be impossible. The corresponding assertions
+hold for the first colour. A point of $\bn$ has only negative
+vertices, as one sees by enlarging either side to the entire
+side. Thus the sign interpretation of $f,g$ applies.
+The two omitted implications require a pure omission with
+no positive vertices on each side. Each needs at least two
+vertices. The omissions of $f,g$ require an additional
+positive vertex of each colour. This proves the lower bound.
+
+The accompanying \texttt{check\_downsets.py} also checks
+all 21,036 cases obtained by taking one colour split of
+each size up to interchange and all allowed families on
+two through five vertices. Of these, 14,660 satisfy both
+decisions and none has the sharpness pattern. The nine
+models in the construction are checked separately.
+
+\section{What a separation would require}
+
+By Theorem~\ref{equiv} a separation gives a finite list with
+no team realization. By Proposition~\ref{absent} and
+Theorem~\ref{six} any such active model must see all three
+regions $\bx,\by,\bn$. On at least one of $\bp,\bq$ it
+must have a comparable pair on which access to $\bn$ is
+lost. The reduction does not show how to handle all such
+changes. Structural completeness of $\ML$ and the known
+upper inclusion therefore still leave the unrestricted
+reverse inclusion to prove.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{woj} P.~Wojtylak, On a problem of H.~Friedman and
+its solution by T.~Prucnal, \emph{Reports on Mathematical
+Logic} 38 (2004), 69--86.
+\bibitem{old}\emph{A single Medvedev theorem and two terminal
+colours}, supplied research note, \texttt{ml-two-colour.tex}.
+\bibitem{cover}\emph{Successor requests at the root and its
+covers}, companion draft, \texttt{cover-transfer.pdf}.
+\end{thebibliography}
+\end{document}

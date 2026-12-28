@@ -1,0 +1,780 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={Disjunction on a fixed number of variables},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}Bounded disjunction}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 27 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\pro}{\mathbin{\odot}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\Jfin}{H_{\rm fin}}
+\newcommand{\ct}{2^{\aleph_0}}
+\newcommand{\negR}{\mathord{\sim}}
+\newcommand{\rhoF}{\rho_{\mathrm{fin}}}
+\newcommand{\rg}{\mathcal G}
+\newcommand{\sub}{\mathcal M}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\imp}{\Rightarrow}
+\newcommand{\D}{\mathcal D}
+\newcommand{\BS}{\mathcal B}
+\newcommand{\nil}{\varnothing}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ssr}{\mathord{\mathsf{s}}}
+\newcommand{\rad}{\mathcal R}
+\newcommand{\rb}[1]{[#1]}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\cl}{\mathscr C}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\kerf}{\operatorname{ker}_1}
+\newcommand{\FI}{\mathcal I}
+\newcommand{\coat}{\mathord{\uparrow}}
+\newcommand{\img}{\operatorname{im}}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\Elim}{\mathsf E}
+\newcommand{\kk}{\mathcal K}
+\newcommand{\elts}{\mathcal A}
+\newcommand{\Up}{\operatorname{Up}}
+\newcommand{\Th}{\operatorname{Th}}
+\newcommand{\cov}{\mathcal L}
+\newcommand{\xx}{\mathrm{X}}
+\newcommand{\aaa}{\mathcal I}
+\newcommand{\om}{\mathord{\not\Vdash}}
+\newcommand{\SP}{\mathscr P}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 27 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries Disjunction on a fixed number of variables\par}
+\vspace{5pt}
+{\large\color{slate}Binary identities and the obstruction to projective covers above Medvedev logic\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+For each integer $k\ge2$ we construct continuum many extensions
+of Medvedev logic having the finite model property and the
+disjunction property on $k$ variables, with failure on $k+1$.
+The choice of an arbitrary subset of the positive integers is
+detected by a fixed sequence of two-variable formulas. For all
+but countably many of these logics the two-generated free
+algebra has a rigid projective cover in the variety of Medvedev
+algebras, whereas the three-generated free algebra has no
+projective cover there. All identities are closed under
+unrestricted substitutions. This gives a limitation of a
+proposed approach to the uniqueness problem. The constructed
+logics fail unrestricted disjunction.
+
+\section{The assertion and its scope}
+
+Write $M_V$ for the set of nonempty subsets of a finite nonempty
+set $V$, ordered towards smaller subsets. We call them teams,
+and use $M_n$ when $|V|=n$. Write $\ML$ for validity on all
+these simplices under persistent valuations. It is structurally
+complete and has the disjunction property \cite{woj}.
+A logic has $\mathrm{DP}_k$ if $A\lor B$ in the logic implies
+that a disjunct is in it whenever the \emph{union} of their
+alphabets has size at most $k$.
+
+\begin{theorem}\label{main}
+Fix $k\ge2$. There are binary formulas $C_i$, computable
+uniformly in $k,i$, and intermediate logics $K_I$ indexed
+by all $I\subseteq\mathbb N_{>0}$ such that
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+\item $\ML\subsetneq K_I\subseteq\Log(M_{2^k})$. Each $K_I$
+is generated semantically by finite algebras and satisfies
+$\mathrm{DP}_k$ but fails $\mathrm{DP}_{k+1}$.
+\item $C_i\notin K_I$ exactly when $i\in I$. In fact
+$K_I\subseteq K_J$ exactly when $J\subseteq I$.
+\item For all but countably many $I$, the free $K_I$-algebra
+on two generators has a rigid projective cover in $\VV(\ML)$.
+The free $K_I$-algebra on three or more generators has no
+projective cover in that variety. One such index set is given
+by a diagonal formula in Section~\ref{covers}.
+\end{enumerate}
+\end{theorem}
+
+A projective cover here is a surjection from a projective algebra
+which cannot be restricted to a proper subalgebra and remain
+surjective. Rigidity means that an endomorphism over the
+surjection must be the identity. The question motivating
+\cite{projective} is whether a structurally complete intermediate
+logic $H$ with disjunction must be $\ML$. There the ambient variety
+is $\VV(H)$ and the target algebras are free over $\ML$.
+Here the ambient logic is itself $\ML$. The targets are free
+over stronger logics. This distinction is essential. The result
+tests whether disjunction in any fixed number of variables in
+the target could suffice to obtain a cover in this setting.
+
+We first give two ingredients. One is a family of matrices that
+cannot be assembled across a cut where only a bounded number of
+different rows are visible. The other is a way to ask for one
+such matrix in two-letter intuitionistic logic. We then construct
+the algebras and prove the assertions.
+
+\section{A family of bipartite graphs}\label{graph}
+
+Set
+\[
+     L=2^k,\qquad h=2L,\qquad d=h+3,\qquad b=h+6,\qquad
+     D=\{1,2\}\cup\{b2^j:0\le j\le h\}.
+\]
+For any $n>2\max D$ take rows $R_a$ and columns $T_a$ indexed
+by the residues modulo $n$. Let $G_n$ have an edge $R_aT_c$
+exactly when $c-a\in D$ modulo $n$. We also use $G_n$ for the
+zero-one incidence matrix. In particular $n-d>h+2$.
+
+\begin{lemma}\label{cut}
+The graph is $d$-regular, and distinct rows share at most one
+neighbour, as do distinct columns. Removing at most $h$ vertices
+leaves a connected graph. For a set of its vertices $U$, suppose
+the rows in $U$ have at most $L$ distinct neighbourhoods on the
+columns outside $U$, and the analogous condition holds for the
+columns in $U$ on the external rows. Then
+\[
+                  \min(|U|,2n-|U|)\le h .
+\]
+\end{lemma}
+\begin{proof}
+All positive differences of two elements of $D$ are distinct.
+The differences between powers times $b$ use uniqueness of
+the power of two dividing a difference of powers of two.
+They are multiples of $b$. The other differences are $1$
+and numbers in the two distinct classes $-1,-2$ modulo $b$,
+with no repetitions in either class. The choice of $n$
+keeps positive and negative differences separate modulo $n$.
+The assertions on pairs of neighbours follow.
+
+After deletion of at most $h$ vertices consider any consecutive
+surviving rows $R_a,R_{a+t}$ in cyclic order, so $1\le t\le h+1$.
+Before deletion there are $h+1$ internally disjoint paths
+between them. For each $m=b2^j$, start at $R_a$, use columns
+$T_{a+m},\ldots,T_{a+m+t}$ in order, and finish at $R_{a+t}$.
+Between columns $T_{a+m+s}$ and $T_{a+m+s+1}$ insert
+$R_{a+m+s-1}$. The outer edges use difference $m$, the others
+use $1,2$. These sets of internal indices are disjoint by the
+spacing of the $m$'s, and do not wrap into the endpoints.
+At least one path survives. All remaining columns have a
+surviving row neighbour.
+
+Group the rows of $U$ by the indicated neighbourhoods. For
+each singleton group its member meets all crossing edges from
+the group. A group with at least two rows has at most one
+common external neighbour, which suffices if there are any
+crossing edges. Thus $L$ vertices suffice for the row direction
+and $L$ more for the other direction. Removing them would
+disconnect two nonempty sides if both sides had size greater
+than $h$. This proves the bound.
+\end{proof}
+
+\section{Distinguishing finitely many labels with two letters}
+
+We need markers that can be selected by formulas on a pure
+team independently of the row and column bits. Here is a
+construction using small finite orders. For a finite poset $Y$
+write $\Up(Y)$ for its algebra of upsets. An increasing map is
+bounded if the image of every upper cone is exactly the cone
+of the image point. Such maps preserve implication by pullback.
+
+Define a rooted finite order $P_j$ for $j\ge1$, with a greatest
+point and with two persistent letters $p,q$. Its top has bits
+$11$, the two points $a,b'$ immediately below have bits $10,01$,
+and all other points have bits $00$. Use the following layers,
+with all unlisted comparisons obtained by transitivity.
+\begin{itemize}
+\item Just below $a,b'$ put a layer $L_0$ of three points.
+Their respective sets of immediate successors are $\{a\}$,
+$\{b'\}$ and $\{a,b'\}$.
+\item For $1\le i\le j$, layer $L_i$ has three points, with
+the three different two-element subsets of $L_{i-1}$ as sets
+of immediate successors.
+\item The root lies immediately below all three points of $L_j$.
+\end{itemize}
+
+\begin{lemma}\label{marker}
+There are computable pairs of formulas $(\delta_j,\kappa_j)$
+and finite disjoint blocks of vertices representing $P_j$
+with these properties. On a union of any finite number of such
+blocks, use the given valuation on each block and both letters
+false on teams meeting several blocks. Then the teams forcing
+$\delta_j$ and omitting $\kappa_j$ are precisely the teams in
+a block of index $j$ mapping to its root. Each such team has
+a nonsingleton subteam forcing $q$. All singletons have bits $11$.
+\end{lemma}
+\begin{proof}
+First $p,q$ generate the entire algebra $\Up(P_j)$.
+Indeed the map to prime theories in the two letters is bounded
+onto its finite image. For a direct verification, a missing
+extension within the image is excluded by an implication from
+a conjunction of its truths to a disjunction of its omissions,
+using separating formulas against each accessible point.
+Process the points in reverse topological order, so that the
+strict successors of each new point are already processed.
+Assume the map injective on the processed upset. On that upset
+it reflects order by boundedness. No cover of the new point
+can have the same image as the new point. Indeed all other
+covers would then lie above this one by order reflection,
+leaving a single cover, which always has different bits.
+Consequently its strict cone maps exactly onto the strict cone
+of its image. This also holds at the processed points, by
+injectivity there. If the new point had the same image as
+an old one, their strict cones would be identical. In the
+given construction distinct points with identical strict
+cones always have different bits. This proves injectivity
+by induction. The bounded map is now an order isomorphism
+onto its image.
+Separation and finite meets and joins give terms for every
+upset, obtainable by closure under the Heyting operations.
+
+Fix such a term for each upset. Let $\delta_j$ assert all
+operation tables on these terms, using bi-implications, and
+identify the terms for the distinguished upsets with $p,q$.
+Let $\kappa_j$ name the complement of the root. At a team
+with $\delta_j$ true and $\kappa_j$ false the valuation of
+the terms gives an injective homomorphism from $\Up(P_j)$
+to the algebra of the team cone. Indeed any nontrivial
+kernel filter contains the greatest proper element.
+Equivalently the cone maps boundedly onto $P_j$, preserving
+both bits and taking the team to the root. This is the finite
+duality between upsets and ordered sets, obtained here by
+sending each point to the prime filter of the named upsets
+holding there. A missing extension would contradict the table
+for implication.
+
+For each block take a simplex covering $P_j$. Use one vertex
+per interior point and two extra vertices. Send the whole
+team to the root. When the omitted vertices form a nonempty
+chain of interior points, take its largest point. Otherwise
+take the top. This is bounded, since a desired higher interior
+point can be omitted next and a spare vertex can be omitted
+to reach the top. All singletons go to the top.
+
+On a team in one block, any second such bounded map factors
+through its image in that block, since every named upset is
+read by a formula in $p,q$. The resulting map on the image
+cone is injective since $p,q$ there already generate every
+upset. It follows that this cone must be isomorphic to $P_j$.
+Only the root has three covers and the sizes distinguish the
+indices. On a team spanning two blocks a pair from different
+blocks has bits $00$ and only $11$ singletons above it.
+No such image is possible in $P_j$, since every $00$ point
+has a $10$ or $01$ point above it. Finally $b'$ is accessible
+from the root, and any team mapped to it forces $q$ and is
+not a singleton.
+\end{proof}
+
+\section{A binary formula for a matrix}\label{matrix}
+
+We adapt the two successive partitions and links in
+\cite[Sections 3--5]{binary}. The labelled blocks of
+Lemma~\ref{marker} allow us to dispense with a phase partition.
+No separator between logics is used.
+
+\begin{theorem}\label{encode}
+For any square zero-one matrix $G$ of positive size with
+distinct rows and distinct columns there is a computable
+two-letter formula $C(G)$ with the following properties.
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+\item If $C(G)$ fails on a simplex, there are distinct
+vertices $x_i$ of bits $11$ and distinct vertices $t_j$ of
+bits $01$ such that $q$ on $\{x_i,t_j\}$ has value $G_{ij}$.
+\item There is a specific valued simplex $B(G)$ refuting
+$C(G)$. It has a single vertex of bits $10$. All other
+vertices are of bits $11$ or $01$. Between these two classes,
+the $q$-matrix is $G$ with additional constant rows.
+\end{enumerate}
+\end{theorem}
+
+\subsection{The three primary classes}
+
+Use primary classes $X=11$, $S=10$, $T=01$, $O=00$ at
+singletons. For a union $U$ of these classes let $g_U$ be the
+double negation of its Boolean description and put
+$[U]B=g_U\to B$. In a team this reads $B$ on the part of
+class $U$, vacuously if empty. Work below the guard $g_{XST}$.
+Put
+\[
+ E=g_{\bar X}\lor g_{\bar S}\lor g_{\bar T},\qquad
+ P=[XS]p,\quad Q=[XT]q,\quad nB=B\to E,\quad jB=n(nB).
+\]
+Complements are among all four classes. On teams omitting
+$E$, called active, $jB$ means that every active triple
+with one vertex of each class satisfies $B$. Likewise $nB$
+means none do. Write $\mathrm{dec}(B)=jB\lor nB$ and impose
+\begin{equation}\label{eq:dec}
+ [X](p\land q)\to
+ \big(E\lor(\mathrm{dec}(P)\land(nP\to\mathrm{dec}(Q)))\big).
+\end{equation}
+On each active triple mark its $X$-vertex by $R$ if $P$,
+by $D_1$ if neither $P$ nor $Q$, and by $D_2$ otherwise.
+By retaining one $X$-vertex together with all $S,T$ vertices,
+\eqref{eq:dec} makes the mark independent of the other choices.
+
+For a set $I$ of marks, let $\chi_I$ be $j$ applied to the
+disjunction of their descriptions $P,nP\land nQ,nP\land Q$.
+Define
+\[
+ \langle I\rangle B=\chi_I\to(E\lor B),\qquad
+ E'=E\lor\bigvee_{a\in\{R,D_1,D_2\}}
+                      \chi_{\{R,D_1,D_2\}\setminus\{a\}} .
+\]
+At an active team the angle bracket tests $B$ after keeping
+only $X$-vertices of the indicated marks and keeping the
+whole $S,T$ parts. This is the largest active subteam forcing
+$\chi_I$. If no such team exists the bracket is true.
+Teams omitting $E'$ have all five parts $R,D_1,D_2,S,T$
+present. Call these teams full.
+
+\subsection{Reading the labels}
+
+In the following definitions the angle bracket for a list of
+marks uses the set of those marks. For $D=D_1,D_2$ let
+$p_D=\langle D\rangle[X]p$, $q_D=\langle D\rangle[X]q$.
+Write $B^D$ for $B$ with bottom $E'$, inputs
+$E'\lor p_D,E'\lor q_D$ and all binary connectives retained.
+On a full team this reads $B$ on its pure $D$-part. Indeed
+that part can be shrunk independently to any nonempty subteam,
+and the translation is true on nonfull teams. The latter fact
+uses the outer disjunction with $E'$ on both inputs.
+
+Define the links
+\begin{equation}\label{eq:links}
+\begin{aligned}
+ L_1&=\langle R,D_1\rangle
+   \big((\langle R\rangle[X]q\land q_{D_1})\to(E\lor[X]q)\big),\\
+ L_2&=\langle D_2\rangle\big([X]q\to(E\lor[XT]q)\big).
+\end{aligned}
+\end{equation}
+On full teams $L_1$ depends only on $R,D_1$. It tests $q$
+on every subteam of their union when $q$ holds on its
+separate parts, counting an empty part as true. Similarly
+$L_2$ depends only on $D_2,T$, testing $q$ on the union
+whenever it holds on a nonempty $D_2$-part, with a nonempty
+$T$-part. These readings follow by keeping the other required
+classes as witnesses to activity. The disjunct $E$ in each inner consequent
+restricts the check to active subteams. For the first link
+this is necessary. Without it, dropping all $S$-vertices
+makes both inner angle brackets true even if the remaining
+$X$-part omits $q$.
+
+For a row $i$ use $a_i=L_1\land\delta_i^{D_1}$,
+$b_i=\kappa_i^{D_1}$ and $M_i=a_i\to b_i$.
+For a column $j$ use $a'_j=L_2\land\delta_j^{D_2}$,
+$b'_j=\kappa_j^{D_2}$ and $M'_j=a'_j\to b'_j$.
+Write $Z=\langle R\rangle[XT]q$, $j'B=(B\to E')\to E'$,
+$V_1=j'Z$, $V_0=Z\to E'$. On a full team $V_e$ says
+that every $R,T$ pair gives bit $e$ to $q$, since the
+maximal full subteams take one vertex of each part.
+Let $\Gamma$ be the conjunction of \eqref{eq:dec} and
+\[
+       (a_i\land a'_j)\to(b_i\lor b'_j\lor V_{G_{ij}})
+                           \quad\text{for all }i,j .
+\]
+Set
+\begin{equation}\label{eq:matrix}
+       C(G)=(g_{XST}\land\Gamma)\to
+                   \left(\bigvee_i M_i\lor\bigvee_j M'_j\right).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{encode}(i)]
+Take a team witnessing failure in \eqref{eq:matrix}.
+For each $i$ choose a subteam forcing $a_i$ and omitting $b_i$.
+It is full. Retain one of its row vertices $x_i$ and all its
+$D_1$-part. Similarly choose one $t_j$ and the $D_2$-part
+from a column witness. The two selections can be united
+with any one $S$-vertex. The labels depend only on their
+marker parts. The links persist under shrinking on their
+respective pairs of parts and are independent of the other
+parts by \eqref{eq:links}. Thus the combined team forces both
+$a_i,a'_j$ and omits both $b_i,b'_j$. The relevant conjunct of
+$\Gamma$ gives the required bit. No two selected rows coincide
+because their bit strings differ, and the same holds for columns.
+\end{proof}
+
+\subsection{The stipulated simplex}
+
+\begin{proof}[Proof of Theorem~\ref{encode}(ii)]
+Use one $11$ vertex $x_i$ per row, one $01$ vertex $t_j$ per
+column and a single $10$ vertex $s$. Add two disjoint
+collections of $11$ vertices. In $D_1$ take one block from
+Lemma~\ref{marker} per row and in $D_2$ one per column.
+Let $R=\{x_i\}$ and $T=\{t_j\}$. The following list specifies
+all additional true bits. Unspecified bits on nonsingleton
+teams are false.
+\begin{itemize}
+\item Use the block valuations within each $D_1,D_2$.
+On pure $T$ give $q$ truth everywhere.
+\item Give $p$ truth on each $\{x_i,s\}$. Give $q$ value
+$G_{ij}$ on $\{x_i,t_j\}$.
+\item On teams meeting precisely $R,D_1$, give $q$ truth
+when the row part is $\{x_i\}$ and the marker part is a
+$q$-true subteam of block $i$.
+\item On teams meeting precisely $D_2,T$, give $q$ truth when
+the $D_2$ part is a singleton, or when it is a $q$-true
+subteam of block $j$ and the $T$-part is $\{t_j\}$.
+\end{itemize}
+The assignment persists to subteams. In particular all $D_2,T$
+pairs are $q$-positive, and all $D_1,T$ pairs are negative.
+This gives the asserted matrix including the extra rows.
+
+On active triples these bits assign exactly the stipulated
+marks. If $[X](p\land q)$ holds on an active team, all its
+$X$-vertices are in a single class among $R,D_1,D_2$.
+For $R$ all corresponding $P$-bits at triples are true.
+For $D_1,D_2$ they are false and the $Q$-bits are constant
+within the class. This proves \eqref{eq:dec}.
+By Lemma~\ref{marker}, a full team forcing $a_i$ and omitting
+$b_i$ uses a root team of block $i$ on $D_1$.
+The first link forces exactly $x_i$ in $R$, by testing any
+marker singleton with any retained row vertex.
+Conversely these choices satisfy that link. A column label
+forces exactly $t_j$, since its marker team contains a
+nonsingleton $q$-true subteam, and conversely this choice
+works by the last rule. All labels occur, and at any
+combined label the matrix entry is correct. Thus $\Gamma$
+holds and \eqref{eq:matrix} fails.
+\end{proof}
+
+\section{Finite algebras defining the logics}\label{class}
+
+A member of the construction is a finite simplex together
+with a Heyting subalgebra of its upsets. Letters are evaluated
+in that subalgebra. We keep the simplex in the description,
+since the same algebra can have different representations.
+
+Enumerate $n_i=2\max D+i$ for $i\ge1$ with $D$ as in
+Section~\ref{graph}. Given $I$, start with the full algebra
+on $M_L$ and the subalgebras generated by the two displayed
+values on $B(G_{n_i})$ for $i\in I$. Close under these three
+operations, using finite expressions only.
+\begin{enumerate}[label=\textnormal{(\arabic*)}]
+\item Restrict all elements to a nonempty team and take the
+image algebra on that team.
+\item Duplicate a vertex. Project each team onto the original
+vertices and pull back all old elements. Adjoin also the
+coatom consisting of all proper teams.
+\item Take the disjoint union of two vertex sets. Choose $k$
+elements on each of the two simplices. For each index use
+the chosen values on the two pure faces and falsity at all
+teams meeting both sides. Take the subalgebra generated by
+these $k$ new values.
+\end{enumerate}
+In (2) the resulting algebra is exactly the old copy plus the
+coatom. Any old proper value lies strictly below that element
+because a proper team still projects onto the old full team.
+The coatom implies an old proper value with result that same
+value. The remaining operations with it are immediate.
+In particular the construction realizes the root duplication
+of \cite[Lemma~3]{projective} for tests in the old parameters.
+Write $K_I$ for the identities of the resulting finite algebras,
+reading validity as equality to top. This is an intermediate
+logic closed under all substitutions.
+
+\begin{proposition}\label{dp}
+The first assertion of Theorem~\ref{main} holds.
+\end{proposition}
+\begin{proof}
+All algebras belong to $\VV(\ML)$ since they are represented
+on finite simplices. The full algebra of $M_L$ is among them.
+If two formulas on a common alphabet of size at most $k$
+fail separately, apply (3) to their witness valuations and
+fill unused positions by constants. Each pure face retains
+its evaluation. Thus both fail at the joint root, giving
+$\mathrm{DP}_k$.
+
+Call two vertices of a represented algebra equivalent if
+all its elements have the same truth at those singletons.
+At most $L$ classes occur. This holds initially by the
+vertex count or two-generation. Operation (1) cannot increase
+the number, (2) adds no new singleton type, and (3) has only
+$2^k$ possible Boolean masks. For $L+1$ distinct Boolean
+assignments to $k+1$ letters let $\xi_i$ be the conjunction
+specifying assignment $i$. Each valuation misses at least
+one pattern on singletons. Therefore
+\[
+                         \bigvee_{i=1}^{L+1}\neg \xi_i\in K_I.
+\]
+None of the disjuncts is even classically valid. The formula
+fails on $M_{L+1}$ with one vertex per pattern, also proving
+strictness above $\ML$. Applying binary disjunction repeatedly
+would yield an individual theorem, so $\mathrm{DP}_{k+1}$ fails.
+\end{proof}
+
+\section{Why another matrix cannot occur}\label{extract}
+
+For a represented algebra, the type of a vertex means its
+equivalence class in the preceding proof. In a formula
+evaluation at a pair, all subformula values are determined by
+the two singleton inputs and the input bits at the pair itself.
+This follows by induction since the only proper subteams are
+the two singletons.
+
+\begin{lemma}\label{tree}
+Suppose an evaluation of two elements on a member of the
+construction contains the rows and columns specified in
+Theorem~\ref{encode}(i) for $G_n$, where $n>2\max D$.
+In a derivation tree for that member, trace the $2n$ selected
+vertices downwards, splitting at (3), retaining them at (1),
+and projecting duplicates at (2). At each node the vertices
+traced there are distinct. Whenever two have the same type
+there, they have the same final singleton bits and identical
+final pair bits towards each selected vertex outside that node.
+The two final elements on pairs and singletons within any
+node are given by some two elements of its own algebra.
+\end{lemma}
+\begin{proof}
+Start with the selected vertices at the top node. Under
+restriction (1) lift the two elements to preimages. Vertex
+types coinciding in the child coincide after restriction, so
+all conditions on the exterior are retained.
+
+At (3) use the restrictions to the pure faces. They are in
+the respective old algebras since restriction to a face
+preserves the operations. When two vertices have the same
+type in a child, each of the $k$ new generators agrees at
+these vertices, so their types agree at the parent. On pairs
+to the other child, the generator values are all false.
+Consequently any two such pairs using the same opposite
+vertex have identical readings by the pair observation.
+This proves the conditions for the larger exterior.
+
+At (2), if the parent has more than two vertices, all pairs
+and singletons are proper teams. On them the coatom acts
+as top, and all other values are old. If two selected vertices
+projected to one, they would have the same singleton bits
+and the same pair bits to every other selected vertex, both
+inside the node and outside it. The external equality uses
+their identical type in the parent. Distinct rows and
+columns and the different singleton colours rule this out.
+When the parent has two vertices, these are copies of a
+single vertex. They have identical singleton types. If both
+were selected, all vertices of the opposite class would be
+external, giving the same contradiction. With at most one
+selected vertex only the singleton reading has to be lifted.
+Finally equal types in the child imply equal types for the
+chosen copies at the parent. These observations complete the
+induction.
+\end{proof}
+
+\begin{theorem}\label{independence}
+With $C_i=C(G_{n_i})$, one has $C_i\notin K_I$ if and only
+if $i\in I$.
+\end{theorem}
+\begin{proof}
+For $i\in I$ the starting algebra contains the prescribed
+valuation. Conversely take a failure, put $n=n_i$ and apply
+Theorem~\ref{encode}(i). Trace the resulting vertices by
+Lemma~\ref{tree}. For the part $U$ at any node the two
+external neighbourhood bounds of Lemma~\ref{cut} hold,
+since there are at most $L$ vertex types there. Thus every
+node has at most $h$ selected vertices or at least $2n-h$.
+
+The top node has all $2n$. From a node with at least $2n-h$
+one can always descend to a child with at least that many,
+unless already at a leaf. Indeed the two smaller alternatives
+would together contain at most $2h<2n-h$ vertices. The
+leaf reached cannot be the initial full algebra on $M_L$.
+Hence it comes from some $B(G_m)$ with $m=n_j$, $j\in I$.
+At most $h$ selected vertices lie outside this leaf.
+
+Within the leaf the final row and column vertices must use
+disjoint original singleton classes, since final singleton
+bits depend only on original ones. There are only $X=11$,
+$T=01$ and the one $S=10$ vertex. Each side inside has at
+least $n-h>1$ vertices. Consequently one side uses $X$ and
+the other $T$, with the possible extra vertex $S$ on one side.
+Any selected vertex outside the leaf has constant pair bits to
+the entire opposite class within it, except possibly $S$.
+It would have at most $h+1$ neighbours or at most $h+1$
+nonneighbours, impossible since $d,n-d>h+1$. Thus all selected
+vertices lie in this leaf.
+
+The singleton $S$ also cannot participate. Towards $X$ its
+original pair bits may depend on the $X$-mark, so this
+case needs care. If $S$ is with $X$, all opposite vertices
+are $T$ and its pair bits are constant. If $S$ is with $T$,
+all opposite vertices are $X$. For an $X$-vertex from a
+marker block the pair bits to $T$ are constant, so such a
+vertex is excluded by the same degree count, allowing one
+exception. All remaining $X$-vertices are original rows,
+towards which $S$ has constant pair bits. This excludes
+$S$ in both cases. With only $X,T$ left, the same count
+excludes every marker vertex.
+
+For an original $X,T$ pair the two singleton inputs are fixed
+and the only varying value is its original $q$-bit. The final
+$q$-bit is a single Boolean function of that bit, since both
+final elements on the leaf are obtained by terms in the
+original two values. This function cannot be constant. It
+cannot be complementation either, as the original submatrix
+has degree at most $d$ on each side and $n>2d$. Hence $G_n$
+is a submatrix of $G_m$, allowing transposition and permutations.
+A $d$-regular nonempty subgraph of a connected $d$-regular
+graph uses all its vertices, by closure under neighbours.
+This proves $n=m$ and $i=j$.
+\end{proof}
+
+The generating classes increase with $I$, so their logics
+decrease. Theorem~\ref{independence} proves reflection of
+this order and concludes part (ii) of Theorem~\ref{main}.
+
+\section{The projective covers}\label{covers}
+
+Put $B_X=F_{\ML}(X)$ and $A_X=F_{K_I}(X)$. Use rank
+subscripts for standard finite alphabets. Write
+$\pi_X:B_X\twoheadrightarrow A_X$ for the quotient and
+$R_I=\pi_2^{-1}(1)$ for the filter in $B_2$ with generators
+$p,q$.
+
+\begin{lemma}\label{nonprincipal}
+For all but countably many $I$, the filter $R_I$ has no
+least element. In particular this holds for
+\[
+       I_*=\{i:(U_i\to C_i)\in\ML\},
+\]
+where $U_1,U_2,\ldots$ is any enumeration of all two-letter
+formulas.
+\end{lemma}
+\begin{proof}
+The distinctness of the binary filters follows from
+Theorem~\ref{independence}, and $B_2$ is countable.
+If $R_{I_*}$ were generated by the class of $U_j$, then
+$C_j\in K_{I_*}$ would be equivalent to $U_j\to C_j\in\ML$,
+hence to $j\in I_*$. This contradicts that theorem.
+\end{proof}
+
+We give the application of \cite{projective} with its
+hypotheses spelled out, since the upper logic has changed.
+For a term $U(\mathbf p,z)$ with
+$U\leftrightarrow z\in K_I$, there exists $c(\mathbf p)\in K_I$
+such that
+\begin{equation}\label{eq:elim}
+                   \IPC\vdash c\to(U\leftrightarrow z).
+\end{equation}
+Indeed the elimination of \cite[Theorem~2]{projective} for
+$U\to z$ uses substitution and the following duplication test.
+At a team copy the old letters onto an extra point immediately
+below it and set $z$ true everywhere except at the new point.
+Any failure there must refute $K_I$. This holds by (1) and
+(2) of Section~\ref{class}. On the enlarged simplex the full
+team reads the added point and its proper subteams project
+onto the entire old face. The reverse implication $z\to U$
+uses $U(\mathbf p,\top)$ as a conjunct of $c$. This proves
+\eqref{eq:elim}.
+
+Since $K_I$ lies between $\ML$ and $\Log(M_L)$ with $L\ge4$,
+it has the same unary fragment as $\ML$. Indeed on a simplex
+there are just five possible states for one letter. With
+all singleton values true distinguish truth at the team from
+delay. With none true the letter is everywhere false.
+With both sorts of vertices distinguish whether a delayed
+all-true team is accessible. These five cases determine the
+sets of accessible cases and are all realized in $M_3$ by
+truth just at two singletons. Every smaller simplex occurs
+as a face of $M_L$.
+
+Now any lift of $p$ through $\pi_2$ equals $p$. In
+\eqref{eq:elim} the coefficient is unary and hence a theorem
+of $\ML$. Likewise $q$ lifts uniquely. Every subalgebra
+mapping onto $A_2$ contains both generators, so $\pi_2$ is
+a rigid projective cover.
+
+Suppose $R_I$ has no least element and $|X|\ge3$.
+Write $X=\{p,q,z\}\sqcup W$. Given $S\le B_X$ with
+$\pi_X(S)=A_X$, choose a lift $s_x\in S$ for each letter.
+Let $\lambda_v:B_X\to B_2$ keep $p,q$, send $z$ to $v$,
+and send $W$ to bottom. Binary uniqueness gives
+$\lambda_v(s_p)=p,\lambda_v(s_q)=q$. All $s_w$ for
+$w\in W$ go to bottom because classical falsity implies
+intuitionistic refutability. Equation~\eqref{eq:elim} for
+$s_z$, with the extra letters set to bottom, supplies
+$c\in R_I$ with $c\land\lambda_v(s_z)=c\land v$ for all $v$.
+Choose $r<c$ in $R_I$. Then $\lambda_1,\lambda_r$ disagree
+on $s_z$ but agree on all the generators of
+\[
+           S'=\langle s_x\ (x\ne z),\
+                             s_z\land r(s_p,s_q)\rangle .
+\]
+Thus $S'$ is properly contained in $S$ and still maps onto
+$A_X$. There is no minimal such domain. Any projective cover
+would give one by lifting the free map to the cover and
+splitting the resulting surjection, as in
+\cite[Theorem~1]{projective}. This proves part (iii).
+
+The same failure applies to the coproduct
+$A_2\amalg_{\VV(\ML)}B_1$. Its defining filter in $B_3$ is
+generated by the old binary $R_I$. In the argument take lifts
+through this map. The equation with coefficient $c$ follows
+from membership of $s_z\leftrightarrow z$ in that generated
+filter, and the last reduction still preserves surjectivity.
+
+\section{Consequences for the uniqueness question}
+
+The binary kernels are fully invariant. The target logics
+satisfy the finite model property, and for every proposed fixed
+bound on the variables in disjunction one may begin with a
+larger $k$. The ambient logic $\ML$ has both unrestricted
+disjunction and structural completeness. Thus these assumptions
+alone cannot force a projective cover of the three-generated
+target, or preservation of the existence of a projective cover
+upon freely adjoining one generator to the binary target.
+
+None of the $K_I$ is a candidate for a second structurally
+complete logic with disjunction. The obstruction to disjunction
+uses only Boolean patterns and occurs exactly at the next
+alphabet size. In the original problem one has the additional
+information that the target is $\ML$ itself and satisfies
+disjunction without a bound. Our construction does not test
+whether those additional hypotheses force a cover.
+
+\paragraph{Dependencies.}
+The matrix construction uses the primary partition and link
+formulas of \cite{binary}, with the marker orders of
+Lemma~\ref{marker} in place of labelled paths. Only the
+elementary elimination and lifting arguments of
+\cite{projective} are used. No conditional result asserting
+a nontrivial kernel below $\ML$ enters any example.
+
+\begin{thebibliography}{9}
+\small\raggedright\setlength{\itemsep}{2pt}
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman
+and its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\href{https://rml.tcs.uj.edu.pl/rml-38/wojtylak.pdf}{Article}.
+\bibitem{projective} \emph{Projective covers of free Heyting
+algebras}, companion draft, \texttt{projective-covers.tex}.
+\bibitem{binary} \emph{Binary nullary unification and the
+uniqueness of Medvedev logic}, supplied manuscript,
+\texttt{ml-binary-nullary.tex}, Sections~3--5.
+\end{thebibliography}
+\end{document}

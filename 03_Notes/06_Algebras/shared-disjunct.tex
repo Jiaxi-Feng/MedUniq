@@ -1,0 +1,921 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={One shared disjunct and two finite algebras},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}One shared disjunct}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 27 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\pro}{\mathbin{\odot}}
+\newcommand{\Jfin}{H_{\rm fin}}
+\newcommand{\bs}{\mathord{\Box}_s}
+\newcommand{\uA}{\mathsf U}
+\newcommand{\vA}{\mathsf V}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 27 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries One shared disjunct and two finite algebras\par}
+\vspace{5pt}
+{\large\color{slate}A reduction of finite approximation and Medvedev uniqueness\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+For a structurally complete intermediate logic with disjunction,
+we reduce theoremhood to two layers of meet and implication.
+The only joins in the target are $s\lor(s\to U)$, with the same
+letter $s$ throughout and $U$ join-free and independent of $s$.
+The reduction also works for the logic of its finite models and
+for Medvedev logic. For each finite alphabet the resulting test
+is a comparison of two finite implicative semilattices with a
+map between them. Every maximal relevant omission admits a single
+terminal common to all remaining omissions of $s$. We give an
+exact finite-set condition for realization of each such test
+on a simplex, and solve it under two conditions on the labels that
+disappear. In particular we solve it when the labels lost at
+every strict successor share exactly one terminal colour.
+
+\section{The reduction}
+
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property, for finite single-conclusion rules. Write
+$\Jfin$ for the logic of its finite algebras and $\ML$ for
+validity on the finite simplices $M_W$ of nonempty subsets of
+$W$, ordered by reverse inclusion. We have
+$H\subseteq\Jfin\subseteq\ML$ \cite{woj}. For a fresh letter $s$
+put
+\[
+                       \bs U=s\lor(s\to U).
+\]
+This is an abbreviation in the propositional language.
+Call $U$ an upper term if it uses only letters other than
+$s$, constants, meet and implication. Lower terms are built
+from $s$, $\top$ and the $\bs U$ by meet and implication.
+They are always above $s$. In particular no join occurs in an
+upper term or inside another join.
+
+\begin{theorem}\label{th:reduction}
+There is a computable translation $A\mapsto T_A$ into lower
+terms, independent of $H$, such that for $J=H,\Jfin,\ML$
+\[
+                 A\in J\quad\Longleftrightarrow\quad T_A\in J.
+\]
+One may require $s$ dense when testing $T_A$. Each finite
+countermodel to the original formula gives a countermodel
+on the product with deletion of the original cone and
+$m+2$ singletons, where $m$ is the number of distinct join
+subformulas, increased to one when necessary.
+\end{theorem}
+
+The translation is based on the use of a common core in
+\cite{shared}. The extra vertex for testing a reverse inclusion
+allows the same $s$ at every join. A second extra vertex makes
+the conclusion itself a lower term. These changes let us apply
+local finiteness. As one consequence, validity for this fragment
+over $\ML$ is undecidable by \cite{ak}, even though each fixed
+finite alphabet gives only finitely many inequivalent lower terms.
+
+\paragraph{Model conventions.}
+Use prime-filter spaces with clopen upsets, including their
+closed cones. An $H$-space validates $H$ for these valuations.
+A terminal is a maximal point. Truth of a regular guard,
+the double negation of a Boolean test, means that every
+terminal above the point passes the test. For a partition
+of the terminals into colours, $g_D$ means that all colours
+present belong to $D$. These guards have join-free upper
+terms, since Boolean tests can use just meet and negation
+before taking double negation.
+
+We use the following model facts, proved in \cite[Section 2]{res}
+and \cite{review}. In an $H$-space there is a least extension
+$x[D]$ restricting to $D$ whenever possible. This follows by
+adjoining the regular guard to the prime filter, using
+Kreisel--Putnam. A restriction has exactly the available colours
+in $D$ and restrictions compose by intersection. For two
+complementary guards, any two advances of the restrictions
+can be lifted jointly with exactly these pure restrictions,
+by strong union. In particular, a prescribed core advance
+can be combined with any advance of the complementary part.
+Products $X\pro Y$ allow either coordinate to be absent,
+excluding joint absence. Successors advance or delete
+coordinates independently. Finite such products of rooted
+$H$-spaces are $H$-spaces, and products of simplices are
+simplices. A clopen valuation on a cone may be extended to
+the whole space. For finite frames all upsets are admissible.
+
+\section{Proof of Theorem~\ref{th:reduction}}\label{sec:proof}
+
+Give every distinct subformula $B$ of $A$ a new name $x_B$.
+Allow the constant $\top$ as an additional named subformula.
+Let $U$ be the conjunction of the correct constant, meet and
+implication tables on the names, with only the two inclusions
+\[
+                      x_B\to x_D,\qquad x_C\to x_D
+                          \qquad(D=B\lor C)
+\]
+for each join. Equations are written by their two implications.
+When no join occurs add a dummy index with $B=C=D=\top$.
+Index the triples $(B_i,C_i,D_i)$ by $i=1,\ldots,m$.
+
+Use separate Boolean marker variables for colours
+$X,a,z,1,\ldots,m$, where $X$ denotes the core.
+A fixed surjection from the Boolean masks suffices. Subscripts
+of $g$ list the permitted colours. Use lower terms
+\[
+ \widehat g_D=\bs g_D,\qquad
+ Z_B=\bs(g_X\to x_B),\qquad b=\bs t,
+\]
+where $t$ is an independent fresh letter. Put
+\[
+      H_i=\widehat g_{Xai},\qquad
+      K_i=\widehat g_{Xazi},\qquad
+      V_i=(\widehat g_{azi}\to s).
+\]
+Conjoin the following lower terms to form $\Delta$:
+\begin{align}
+ &(\bs\bot\to s),\qquad(\widehat g_X\to s),\qquad
+                         \bs(g_X\to U), \label{eq:core}\\
+ &(H_i\land Z_{D_i})\to Z_{C_i},\qquad
+           (K_i\land(H_i\to s))\to Z_{B_i}
+                                  && (1\le i\le m), \label{eq:rows}\\
+ & Z_A\to b,\qquad V_i\to b       && (1\le i\le m).\label{eq:exit}
+\end{align}
+Set $T_A=\Delta\to b$. All three kinds of implication
+in the last two lines are read in the lower region, since
+their ingredients are at least $s$.
+
+\paragraph{Decoding.}
+Suppose at some point $\Delta$ holds and $b$ fails. Work on
+its cone. The first clause is equivalent to $\neg\neg s$.
+Call points forcing $s$ upper, the others lower. On lower
+points $\widehat g_D$ agrees with $g_D$ since every terminal
+is upper. The second clause makes all pure core points upper.
+The third gives $U$ there. On a lower point with core present,
+$Z_B$ reads $x_B$ at its least pure core restriction. Indeed
+this restriction is upper. With the core absent $Z_B$ holds.
+In particular the least core restriction exists and omits
+$x_A$. For every $i$ there is a lower external point $v_i$
+with support contained in $\{a,z,i\}$, since $V_i$ fails at
+the starting point.
+
+Let $w$ be any point above the least pure core restriction,
+and fix $i$. Lift $w,v_i$ jointly to $y$ with these two
+restrictions. Since $v_i$ is lower, $y$ is lower. Suppose
+$x_{D_i}$ holds at $w$ but $x_{C_i}$ does not. The restriction
+$y[Xai]$ still has pure core $w$. If it were lower, the first
+clause of \eqref{eq:rows} would be contradicted. Thus it is
+upper. It follows that $H_i\to s$ holds at $y$, as every lower
+point satisfying $H_i$ would have to extend that restriction.
+Since $K_i$ holds at $y$, the second clause gives $x_{B_i}$
+at $w$. This proves all missing inclusions. On the core the
+names therefore compute the genuine subformula values, giving
+a countermodel to $A$. A finite cone remains finite, and on
+a simplex the core is itself a simplex.
+
+\paragraph{Encoding.}
+Start with a rooted countermodel to $A$ and take its product
+with one vertex of each of the $m+2$ external colours. Implement
+the colours by Boolean bits at terminals. On the pure core set
+$x_B$ to the original value of $B$, and set these names false
+elsewhere. At a tuple let $J$ be the set of external indices
+retained, excluding $a,z$. Declare $s$ true by the following
+table, where a missing core satisfies every tested $B_i$:
+\[
+\begin{array}{ll}
+ \toprule
+ \text{condition}&\text{value of }s\\\midrule
+ a\text{ absent or } J=\varnothing &1\\
+ a,z\text{ present and }J\ne\varnothing &0\\
+ a\text{ present},\ z\text{ absent},\ J\ne\varnothing
+                           &\bigwedge_{i\in J} B_i\text{ at the core}\\
+ \bottomrule
+\end{array}
+\]
+This is persistent and dense. Let $t$ hold if the core is
+absent, some member of $\{z,1,\ldots,m\}$ is absent, or $A$
+holds at the core. This also is persistent. All assignments
+are clopen by the finite table.
+
+At a lower point $b$ fails exactly if the core is present
+and omits $A$ and all of $z,1,\ldots,m$ are present. In this
+case one drops $a$ to reach an upper omission of $t$. In
+particular $b$ fails at the joint root. At any such failure
+$Z_A$ fails and every $V_i$ fails by the lower point on
+$a,z,i$ alone. This gives \eqref{eq:exit}. The core conditions
+hold by construction. For the first clause of
+\eqref{eq:rows}, a lower point with $H_i$ retains $a,i$,
+omits $z$ and has a core omitting $B_i$. A truth of $D_i$
+there requires $C_i$. For the second clause a lower point
+with $K_i$ must retain $a,i$. If its core omitted $B_i$,
+discarding $z$ if present would give a lower point with $H_i$,
+contrary to $H_i\to s$. With no core $Z_{B_i}$ holds anyway.
+This proves $\Delta$ everywhere and completes the reduction.
+\hfill$\square$
+
+\section{Two finite implicative semilattices}
+
+An implicative semilattice has meet and its residual $\to$.
+Every finite bounded one has a unique Heyting algebra structure
+on its order, since all joins exist. Such internal joins can
+differ from joins in a larger algebra. We shall keep track of
+only meet, implication and the bounds in maps between these
+algebras.
+
+Fix $n$ ordinary input letters. Let $\uA_n$ be the algebra of
+upper terms modulo intuitionistic equivalence. Let $\vA_J(n)$
+be the algebra of lower terms in the free $J$-algebra with
+$\neg\neg s$ imposed, using $s$ as bottom. Equivalences there
+are tested by implication from $\neg\neg s$. We have a map
+\[
+      \gamma_J:\uA_n\longrightarrow\vA_J(n),\qquad
+                     U\longmapsto\bs U.
+\]
+It preserves the bounds and meets. It is not required to
+preserve implication. Diego's theorem \cite{diego} first
+makes $\uA_n$ finite, then makes $\vA_J(n)$ finite since it
+is generated by the finite range of $\gamma_J$. This also
+follows by using the nucleus $x\mapsto s\lor x$ and the
+bounded nuclear generalization of Diego's theorem.
+All orders hereafter refer to the finite algebras unless
+another space is specified.
+
+\begin{lemma}\label{lem:upper}
+Every $\gamma_J$ is an order embedding. More precisely every
+proper filter of $\uA_n$ occurs as the set of upper terms $U$
+for which $\bs U$ holds at a maximal omission of $s$ on a
+finite simplex.
+\end{lemma}
+\begin{proof}
+A proper filter has a nonzero least element $u$.
+The quotient $x\mapsto x\land u$ onto $[0,u]$ preserves
+the implicative operations with relative bounds. Represent
+this finite Heyting algebra as the upsets of a nonempty finite
+order $P$. Take one vertex for each point of $P$ and one extra
+vertex. Among the proper nonempty teams designate all the
+principal upsets $\up p$ on the first vertices and assign
+them label $p$. Also designate every singleton, assigning the
+one for $p$ a maximal element above $p$, with the extra one
+assigned any maximal element. The prescriptions agree and the
+map on the designated order is bounded onto $P$.
+
+Give any upper atom the value true at a proper team when
+all its designated subteams have labels forcing the atom.
+The same statement holds for every upper term. For a meet
+this is immediate, and bottom works by the singletons. A
+failure of implication at a designated label lifts to
+a designated subteam. Conversely a failure at any subteam
+has a designated subteam still failing the consequent and
+retaining the antecedent. This proves the assertion by
+induction. Set $s$ true just at proper teams and assign the
+atoms false at the root. There $\bs U$ now tests truth on
+all labels, exactly $u\le U$. These simplices validate each $J$.
+\end{proof}
+
+There are natural surjections
+\begin{equation}\label{eq:finitechain}
+   \vA_H(n)\longrightarrow\vA_{\Jfin}(n)
+          \longrightarrow\vA_{\ML}(n)
+\end{equation}
+commuting with the three maps from $\uA_n$.
+Since they are onto and preserve the implicative operations,
+they are homomorphisms also for the \emph{internal} joins.
+Indeed the kernel of an onto implicative homomorphism is
+the filter of preimages of top, and the quotient by this filter
+has the same order as its target.
+
+\begin{theorem}\label{th:finite}
+The free $H$-algebra is residually finite if and only if the
+first map of \eqref{eq:finitechain} is injective for every $n$.
+Every finite $H$-algebra validates $\ML$ if and only if the
+second map is injective for every $n$. For equality $H=\ML$
+both conditions are necessary and sufficient.
+\end{theorem}
+\begin{proof}
+An omitted $A$ gives an omitted $T_A$ already under density,
+with the same finite-model qualification, by
+Theorem~\ref{th:reduction}. Equal logics give identical
+term tables. The statement about the free algebra follows
+by testing bi-implications against all finite images.
+\end{proof}
+
+\paragraph{A concrete obstruction to automatic injectivity.}
+Fix $J$ and use the dual finite order
+$Q_J$ of $\vA_J(n)$. For $q\in Q_J$ put
+\[
+                 f_q=\{U\in\uA_n:\gamma_J(U)\in q\}.
+\]
+Here a point is a prime filter. These $f_q$ are proper filters.
+By Lemma~\ref{lem:upper}, each possible proper filter occurs
+at a terminal of $Q_J$. Indeed evaluation at a maximal
+omission of $s$ is a bounded implicative homomorphism from
+$\vA_J(n)$ to the two-element algebra, when one evaluates
+lower terms on the order omitting $s$. An onto map of this
+kind gives a maximal prime filter. Conversely every terminal
+is determined by $f_q$, since the indicated generators
+determine all Boolean values. Thus the maps in
+\eqref{eq:finitechain} preserve the entire set of terminals
+on the dual side. In particular the least element $k$ of
+each kernel filter is dense. The image quotient can be
+identified with $[0,k]$ and has a meet, implication and
+bounds preserving section $x\mapsto k\to x$. This follows
+from $k\land(k\to x)=x$ for $x\le k$, density, and the
+relative implication law. The section need not fix the
+distinguished images of $\uA_n$ in the larger algebra.
+
+\section{Descriptions by finite ordered sets}\label{sec:traces}
+
+For a finite Heyting algebra $C$ use its representation by
+upsets of its prime-filter order $P$. If a map into a Heyting
+algebra of upsets preserves the bounded implicative operations,
+at any point $x$ the elements read true form a proper filter of
+$C$. Its least element is a nonempty upset $K_x\subseteq P$.
+Thus an input upset $U$ is true at $x$ exactly if $K_x\subseteq U$.
+The sets $K_x$ shrink at successors. They have the property
+\begin{equation}\label{eq:principal}
+    p\in K_x\quad\Longrightarrow\quad
+             \text{some }y\ge x\text{ has }K_y=\up p .
+\end{equation}
+Indeed the implication from $\up p$ to $\up p\setminus\{p\}$
+is the complement of the downset of $p$. Its failure gives the
+indicated point. Conversely shrinking nonempty upsets satisfying
+\eqref{eq:principal} give such a map. For a failed inclusion
+$K_x\not\subseteq (U\to V)$, take a point of $K_x$ in
+$U\setminus V$ and lift it. This also proves the implication
+clause in the opposite direction.
+
+Fix $P$ dual to $\uA_n$ and $Q$ dual to $\vA_H(n)$.
+Write $K_q\subseteq P$ for the least element of $f_q$.
+These nonempty upsets shrink as $q$ increases. For an upset
+$L$ of $Q$ write
+\[
+                    K(L)=\bigcup_{q\in L}K_q .
+\]
+At a valuation on an $H$-space with $s$ dense, the upper terms
+on the order forcing $s$ have sets $P_y\subseteq P$ as in
+\eqref{eq:principal}. On the lower order omitting $s$ use
+$L_x\subseteq Q$ for the corresponding sets for the lower
+terms. This order computes lower implications correctly since
+both sides are true on the upper order. By the definition of
+$\bs$ we have the exact compatibility equation
+\begin{equation}\label{eq:union}
+             K(L_x)=\bigcup_{y\ge x,\ y\holds s}P_y.
+\end{equation}
+Both sides are upsets, and inclusion in any $U\in\uA_n$ on
+each side means the same truth at $x$. In particular the
+terminal labels of $K(L_x)$ are exactly the terminal labels
+seen from $x$. Here labels of terminals refer to $P$.
+This follows from \eqref{eq:principal} by advancing witnesses
+to maximal points.
+
+\begin{proposition}\label{prop:points}
+Let $J=\Jfin$ or $\ML$. The map $\vA_H(n)\to\vA_J(n)$
+is injective if and only if every $q\in Q$ is realized as
+$L_x=\up q$ at a lower root on, respectively, a finite
+$H$-frame or a finite simplex.
+\end{proposition}
+\begin{proof}
+The two elements $\up q$ and $\up q\setminus\{q\}$ must be
+separated. Failure of their implication in that order gives
+the required valuation on a cone. Density can be imposed as
+a premise in the finite test. Conversely any two distinct
+upsets of $Q$ differ at such a principal reading.
+\end{proof}
+
+Each $q\in Q$ already occurs in the free $H$-space with
+$\neg\neg s$ imposed, by applying the same separation to
+the two distinct elements. It is maximal among omissions of
+some generator $\gamma_H(U)$, with bottom counted as
+$\gamma_H(\bot)$. To see this, start with the element
+$Q\setminus{\downarrow q}$ expressed in the lower language.
+For a meet follow a failed factor. For an implication follow
+its consequent, since its antecedent must hold at the maximal
+omission. Thus for each $q$ there is at least one
+\[
+             p\in K_q\setminus\bigcup_{r>q} K_r .
+\]
+In the free space choose a realization of $\up q$ maximal
+in its fibre, by compactness of the finite truth conditions.
+Every strict successor forces $\bs U$, so this is a maximal
+omission of the actual formula $\bs U$.
+
+\section{A common terminal}\label{sec:terminal}
+
+The next fact concerns a single common terminal label for
+\emph{all} lower points of a cone. For a finite set $P$
+write $M(p)$ for the maximal elements above $p$, and $M(K)$
+for the maximal elements in an upset $K$.
+
+\begin{lemma}\label{lem:common}
+Fix a finite Boolean partition of the terminals of a free
+$H$-space, and put $D_i=g_{\overline{\{i\}}}\to s$ for
+omission of colour $i$. For any $U$ one has
+\begin{equation}\label{eq:common}
+         \left(\bigwedge_i(D_i\to\bs U)\right)\to\bs U\in H .
+\end{equation}
+Consequently every maximal omission of $\bs U$ forces some
+$D_i$. In particular for every $q\in Q$,
+\[
+                    \bigcap_{r\ge q}M(K_r)\ne\varnothing .
+\]
+\end{lemma}
+\begin{proof}
+Otherwise a substitution proves the premise of
+\eqref{eq:common} and leaves both $s$ and $s\to U$ unproved.
+Use the letters in this paragraph also for their substituted
+values. Take a further substitution $\tau$ proving $s$ and
+leaving $U$ unproved. In two copies of a free space use the
+raw inputs themselves on the first and their $\tau$-values
+on the second, and false on mixed positions in their product
+with deletion. Take enough raw letters for both copies.
+Keep the second root fixed. The joint root omits $s$ by the
+first pure side. Maximize the first coordinate subject to this
+omission, using compactness and allowing absence. It remains
+present since the pure second root forces $s$. The resulting
+point omits $\bs U$, by the second pure root.
+
+Choose a terminal colour $i$ available on the surviving first
+coordinate alone. Any successor losing that colour must have
+strictly advanced or dropped the first coordinate. It therefore
+forces $s$, by first making that change with the second root
+kept fixed. Thus $D_i$ holds, a contradiction. At a maximal
+omission of $\bs U$, if no $D_i$ held, every $D_i\to\bs U$
+would hold, which proves the next assertion.
+
+Apply this to the maximal omission obtained at the end of
+Section~\ref{sec:traces}, colouring by the Boolean values of
+the $n$ upper letters. Terminal labels of $P$ correspond
+bijectively to such assignments. This follows by evaluation
+at terminals and generation by the letters. Every lower
+successor must retain the chosen colour $i$. Since each
+$r\ge q$ occurs by \eqref{eq:principal}, the intersection
+contains the corresponding terminal label.
+\end{proof}
+
+\begin{proposition}\label{prop:anchor}
+The cone realizing $\up q$ can be replaced by its product
+with a vertex $*$ of the common terminal type, with exactly
+the same lower order and readings. Every lower point of the
+new model retains $*$. The construction preserves finiteness,
+and a simplex remains a simplex.
+\end{proposition}
+\begin{proof}
+For the initial cone $X$ take a maximal omission as above.
+On $X\pro\{*\}$ let $s'$ hold on both pure sides and at
+$(x,*)$ just when $s$ held at $x$. Give each upper letter
+$u$ the value $s\to u$ on the first side, the indicated
+terminal value at $*$, and the conjunction of the two values
+at mixed points. These are persistent clopen valuations.
+On the first side each upper term $U$ has the value $s\to U$.
+For bottom use density of $s$. For implication use
+\[
+     (s\to(A\to B))=((s\to A)\to(s\to B)),
+\]
+which holds intuitionistically. At a mixed point the value
+of an upper term is the conjunction of its pure values, by
+induction. For a failed implication in one component one may
+discard the other, and if both implications hold every mixed
+successor satisfies the local condition.
+
+At a lower $(x,*)$, truth of $s'\to U$ is therefore equivalent
+to the old $s\to U$ at $x$. Truth of the latter includes the
+terminal test at $*$ since the same terminal type occurs above
+$x$. The lower order is unchanged, so all lower terms agree.
+\end{proof}
+
+\section{The remaining finite-set problem}\label{sec:sets}
+
+For $q\in Q$ take a finite set of vertices $W$, coloured by
+$t:W\to M(K_q)$. Use the following data.
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+\item Give every nonempty $A\subseteq W$ an upset
+$L_A\subseteq\up q$, possibly empty, shrinking when vertices
+are removed, with $L_W=\up q$. For every $r\in L_A$ some
+nonempty $B\subseteq A$ must have $L_B=\up r$.
+Call $A$ active when $L_A$ is nonempty.
+\item Mark some nonempty subsets $D$ of $W$ by elements $p_D$
+of $P$, one per marked set. Mark every singleton by its
+colour. If $D'\subseteq D$ are both marked, require
+$p_{D'}\ge p_D$. For each $p\ge p_D$ some marked
+$D'\subseteq D$ must have $p_{D'}=p$.
+\item For every active $A$ require
+\begin{equation}\label{eq:table}
+                 K(L_A)=\{p_D:D\subseteq A\text{ marked}\}.
+\end{equation}
+\end{enumerate}
+No condition identifying two different marked copies of the same
+label is imposed.
+
+\begin{theorem}\label{th:sets}
+There is a simplex realization of $\up q$ if and only if
+\textnormal{(i)--(iii)} can be met. Thus $H=\ML$ if and only
+if they can be met for all $n$ and $q\in Q$.
+\end{theorem}
+\begin{proof}
+From a realizing simplex take the lower sets $L_A$ of
+Section~\ref{sec:traces}, assigning the empty set to the upper
+teams. Mark every upper team with a principal upper reading
+by its label. The singletons are upper by density.
+Properties \eqref{eq:principal} and \eqref{eq:union} give the
+conditions. Conversely assign the upper letters on $M_W$
+by the marked sets, testing each atom at all marked subteams.
+The argument of Lemma~\ref{lem:upper} applies. Add a new
+vertex $*$ of a type in the intersection of
+Lemma~\ref{lem:common}. Retain the valuations on $M_W$,
+use that type at $*$ and conjunction on mixed teams.
+Set $s$ false exactly on $A\cup\{*\}$ with $A$ active.
+At these teams the upper information tested by $\bs U$
+is exactly the union in \eqref{eq:table}. The newly added
+type belongs to every such union and the mixed upper points
+introduce no additional upper requirement, by the conjunction
+calculation in Proposition~\ref{prop:anchor}. Hence the
+lower generators have the specified readings. Condition
+\textnormal{(i)} and \eqref{eq:principal} give all lower
+implications. The conclusion follows from
+Theorem~\ref{th:finite} and Proposition~\ref{prop:points}.
+\end{proof}
+
+\paragraph{Two necessary conditions without the marked sets.}
+For a team $A$ and a set $D$ of terminal labels put
+$A|D=\{w\in A:t(w)\in D\}$. For active $A,B$ one must have
+\begin{align}
+         M(K(L_A))&=t[A],\label{eq:palette}\\
+ p\in K(L_A),\quad A|M(p)\subseteq B
+                    &\quad\Longrightarrow\quad p\in K(L_B).
+                                             \label{eq:local}
+\end{align}
+Indeed the singletons of a marked set of label $p$ have
+exactly the colours $M(p)$ by \textnormal{(ii)}. Every
+witness for $p$ within $A$ is thus retained under the
+hypothesis of \eqref{eq:local}.
+
+\begin{proposition}\label{prop:reserves}
+Suppose \textnormal{(i)}, \eqref{eq:palette} and
+\eqref{eq:local} hold. If each nonterminal $p\in K_q$ has
+at least one colour in $M(p)$ present in every active team,
+then after enlarging $W$ one can arrange
+\textnormal{(i)--(iii)}.
+\end{proposition}
+\begin{proof}
+For each active $A$ and nonterminal $p\in K(L_A)$ make
+a separate set of new vertices
+\[
+                   b_{A,p,v}\qquad(v\ge p,\ v\text{ nonterminal}),
+\]
+one for each indicated $v$. Give it a colour from $M(v)$
+present in all active teams. Write $B_*$ for all added
+vertices. Declare $A\cup B_*$ active with its old reading
+for every old active $A$ and use no other active teams.
+This preserves \textnormal{(i)}.
+
+Mark all singletons by their colours. For each fixed $A,p$
+mark by $v$ the following set for every nonterminal $v\ge p$:
+\[
+          (A|M(v))\ \cup\
+               \{b_{A,p,w}:w\ge v,\ w\text{ nonterminal}\}.
+\]
+It contains old vertices of each colour in $M(v)$ by
+\eqref{eq:palette}, and also at least its own new vertex.
+Sets from different blocks are incomparable. Within a block
+inclusion has the required direction by the new vertices.
+Each nonterminal successor has its designated subset,
+and terminal successors are supplied by the old singletons.
+This proves \textnormal{(ii)}. At an active team $A'\cup B_*$
+the intended marks for $A'$ are present. Any other mark $v$
+there has $A|M(v)\subseteq A'$, so it is permitted by
+\eqref{eq:local}. The new singleton colours were already
+available. This proves \eqref{eq:table}.
+\end{proof}
+
+\section{Which colours can change?}\label{sec:private}
+
+For $q\in Q$ put
+\[
+ T=M(K_q),\quad
+ R_q=K_q\setminus\bigcup_{r>q}K_r,\quad
+ I=\bigcap_{p\in R_q}M(p),\quad J=T\setminus I.
+\]
+Call $R_q$ the private labels at $q$. This set is nonempty by
+Section~\ref{sec:traces}. At a lower point $y$ in a cone
+realizing $\up q$, the presence of even one private label in
+$K(L_y)$ forces $L_y=\up q$. The following argument uses
+the ordered factorization idea of \cite{review}. We allow
+the upper endpoint to have fewer colours.
+
+\begin{lemma}\label{lem:fixed}
+Take a realization $x$ of $\up q$ in the free space, maximal
+in its fibre. If $q$ is nonterminal then $I\ne\varnothing$.
+Every lower $y\ge x$ retains all colours in $J$ and, for
+$J\ne\varnothing$,
+\[
+                             y[J]=x[J].
+\]
+In particular every $p\in K_q$ absent from some $K_r$,
+$r\ge q$, has $M(p)\cap I\ne\varnothing$.
+\end{lemma}
+\begin{proof}
+For a lower $y\ge x$ we construct a chain starting at $x$,
+ending below $y$, one step for every $p\in R_q$. Each step
+preserves restriction to $M(p)$. At the last point the
+restriction to $J$ agrees with that of $y$, counting absence
+on both sides. If $I$ is empty the last point is $y$ itself.
+
+Here are details of the construction. It suffices to obtain
+the chain with endpoints $x',y'$ in arbitrary basic
+neighbourhoods of $x,y$, with the chain running from $x'$ to
+a point below $y'$. Require $x'$ to realize $\up q$, and
+require both endpoints to be lower, have the stated original
+supports and force $\neg\neg s$. These are clopen conditions.
+The order is closed and restrictions, with an isolated value
+for absence, are continuous by the test $g_D\to B$. Compactness
+of the finite product of spaces then suffices.
+
+Write the two neighbourhoods as $[A]\setminus[B]$ and
+$[C]\setminus[D]$, with brackets denoting truth sets.
+The point $x$ omits $B\lor(C\to D)$ and forces $A$.
+By structural completeness take a substitution $\sigma$
+proving $A$ after substitution and leaving
+$B\lor(C\to D)$ unproved after substitution. Take $\tau$
+proving $\sigma C$ and leaving $\sigma D$ unproved.
+Use the two free spaces and the assignment of raw inputs
+as in Lemma~\ref{lem:common}, applying $\sigma$ to read the
+original letters. Send each product point $v$ to its truth
+theory $b(v)$ in the free space. The joint root maps into
+the first neighbourhood, by the failure of $\sigma B$
+on the first pure root. The second pure root maps into
+the second neighbourhood. Take these images as $x',y'$.
+Restrictions commute with $b$ by the guard test. In the
+product they simply restrict each coordinate, allowing
+absence, using the terminal colours of the output letters.
+
+Keep the second coordinate fixed at its root. At the step
+for $p$, restrict just the remaining first coordinate to
+$M(p)$, deleting it if no such colour remains. Restriction
+of the joint point to $M(p)$ has not changed. Indeed the
+first coordinate is already being so restricted in that
+calculation. Every joint point remains lower since $y'$ is
+lower. Every one retains the reading $\up q$, inductively.
+For if $p\in K(L_v)$ at the previous image $v$, an upper
+witness with reading $\up p$ exists by \eqref{eq:union}
+and \eqref{eq:principal}. It sees just the colours $M(p)$,
+hence lies above $v[M(p)]$. The unchanged restriction keeps
+the witness available and privacy forces $\up q$ again.
+In particular the required restriction exists at each step.
+At the end the first coordinate has colours only in $I$.
+This proves the asserted properties of the chain.
+
+On passing to the prescribed endpoints every step still has
+reading $\up q$. By maximality the chain is constant at $x$.
+If $I$ were empty this would give $y=x$ for every lower $y$,
+impossible when $q$ has a strict successor by
+\eqref{eq:principal}. The equality on $J$ also gives retention
+of its colours. Any witness for a label supported entirely
+on $J$ is above $x[J]$, hence above $y$. Apply this to a
+realization of $\up r$ to obtain the last assertion.
+\end{proof}
+
+\begin{proposition}\label{prop:constant}
+Suppose $M(K_r)=T$ for every $r\ge q$. If the sets $M(p)$,
+for $p\in K_q\setminus\bigcap_{r\ge q}K_r$, have a common
+colour, then $\up q$ is realized on a finite simplex.
+The condition includes the case of no varying labels.
+\end{proposition}
+\begin{proof}
+Take a fixed vertex of every colour in $T$. Choose a common
+colour $i$, arbitrary if the family is empty, and add one
+vertex of colour $i$ for each $r>q$. Declare a team active
+exactly when all fixed vertices remain and the missing
+indices form a chain. Give it the principal reading at the
+largest missing index, or at $q$ if none is missing.
+This gives \textnormal{(i)}, since one can remove the
+index of any desired strict successor. Equation
+\eqref{eq:palette} holds. For varying $p$ the hypothesis
+of \eqref{eq:local} retains every index still present in
+the starting team, and every active team contains all
+fixed vertices. Thus \eqref{eq:local} follows by inclusion.
+For constant labels it is automatic. Apply
+Proposition~\ref{prop:reserves} and Theorem~\ref{th:sets}.
+\end{proof}
+
+
+\section{When all colours in the intersection can disappear}
+\label{sec:single}
+
+\begin{theorem}\label{th:one}
+Suppose some $r\ge q$ has $M(K_r)\cap I=\varnothing$.
+Then $\up q$ is realized on a finite simplex.
+Every terminal $q$ is realized, and so is every nonterminal
+$q$ with $|I|=1$.
+\end{theorem}
+
+The hypothesis concerns simultaneous disappearance at a
+single successor. The proof uses $I$ as a whole. We do not
+assume a bound on its size or on the height of $Q$.
+
+\begin{proof}
+The terminal case follows from Lemma~\ref{lem:upper}.
+For nonterminal $q$ the singleton assertion follows from
+the first assertion together with Lemma~\ref{lem:fixed}
+and Proposition~\ref{prop:constant}. We now prove the first
+assertion for a nonterminal $q$. Both $I$ and $J$ are
+nonempty. Use $x$ from Lemma~\ref{lem:fixed}.
+
+\paragraph{The common successor.}
+The point $z=x[J]$ is lower since some lower successor
+has just the colours $J$. Every lower point $y\ge x$ has
+$y[J]=z$, hence $y\le z$. Thus $z$ is the greatest
+lower point and the only lower point omitting all of $I$.
+Its reading is $\{t\}$ for a terminal $t\in Q$, by
+\eqref{eq:principal}. In particular $t$ is greatest in
+$\up q$, and
+\[
+                  Y=(\up q)\setminus\{t\}
+\]
+consists exactly of the indices retaining some colour of
+$I$. Write
+\[
+  P_I=\{p\in P:M(p)\subseteq I\},\qquad
+  F_r=K_r\cap P_I,\qquad G_p=(\up p)\cap P_I .
+\]
+Here $F_r$ is nonempty for $r\in Y$ and $F_t$ is empty.
+
+\paragraph{An exact lift for each upper label.}
+For $r\ge q$ we have
+\begin{equation}\label{eq:singlelift}
+      p\in K_r\quad\Longrightarrow\quad
+          \exists r'\ge r\ (p\in K_{r'},\ F_{r'}=G_p).
+\end{equation}
+When $G_p=\varnothing$ the label is supported in $J$
+and we take $r'=t$ by Lemma~\ref{lem:fixed}. Otherwise
+take $y\ge x$ with $L_y=\up r$ and an upper witness
+$w\ge y$ with $P_w=\up p$. The restriction $w[I]$ has
+upper reading $G_p$. This follows by lifting principal
+witnesses as in Lemma~\ref{lem:fixed}.
+
+There exists $v$ with $y\le v\le w$, $v[J]=z$ and
+$v[I]=w[I]$. Indeed use the two-endpoint construction of
+Lemma~\ref{lem:fixed} for $y,w$, without requiring the
+second endpoint to be lower. In the product restrict the
+first coordinate to $J$ while the second stays fixed.
+This preserves the restriction of the starting point to
+$J$ and gives precisely the final restriction on $I$.
+Pass to the limit by the same compactness argument.
+This step keeps $w$ above $v$, which mere simultaneous
+lifting of the two restrictions would not ensure.
+
+Now $v$ is lower since $v\le z$. Its $I$ restriction is
+upper, and $K(L_v)\cap P_I=P_{v[I]}=G_p$, again by
+principal witnesses. As $w\ge v$, choose $r'\in L_v$
+with $p\in K_{r'}$. We have $G_p\subseteq F_{r'}$
+by upward closure and $F_{r'}\subseteq G_p$ by the
+calculation at $v$. This proves \eqref{eq:singlelift}.
+In particular for $p\in F_r$ there is $r'\ge r$ with
+$F_{r'}=\up p$. At each maximal point of $Y$ the set
+$F_r$ is therefore a singleton terminal.
+
+\paragraph{Vertices of colours in $I$.}
+Take one vertex for each member of $Y$. Designate each
+principal upset of $Y$ by its least point, and every
+singleton for $r$ by any maximal point of $Y$ above $r$.
+As in Lemma~\ref{lem:upper}, the labelling $D\mapsto r_D$
+on these designated teams is bounded onto $Y$.
+Give each vertex the terminal colour in the singleton
+$F_{r_D}$ for its singleton team $D$.
+For a subset $B$ of these vertices, including the empty set,
+define
+\[
+          L(B)=\{t\}\cup
+            \bigcup_{D\subseteq B\ {\rm designated}}\up r_D ,
+\]
+where the upsets on the right are in $Q$. This realizes
+each required principal reading on a subset, using the
+empty subset for $t$. In particular $L(D)=\up r_D$.
+Mark a designated $D$ by $p$ when $F_{r_D}=\up p$.
+These marks satisfy \textnormal{(ii)} by
+\eqref{eq:singlelift} and boundedness. They include the
+singletons. The labels so obtained within $B$ are exactly
+$K(L(B))\cap P_I$.
+
+\paragraph{Marks involving $J$.}
+Use a fixed set $C$ of vertices with one of each colour in
+$J$. We will add more fixed vertices, in a set $E$.
+The active teams will be exactly $B\cup C\cup E$ for all
+$B$ as above, with readings $L(B)$. This gives
+\textnormal{(i)}. Mark all fixed singletons by their colours.
+
+For each $B$ and each nonterminal $p\in K(L(B))$ outside
+$P_I$, start a separate finite tree. Its root has label $p$.
+A node $a$ of label $v$ has a child for every nonterminal
+$v'>v$ outside $P_I$, with label $v'$. We choose for every
+node a subset $D_a$ of the available $I$ vertices, starting
+within $B$ and then within the parent's subset, such that
+\[
+            v\in K(L(D_a)),\qquad K(L(D_a))\cap P_I=G_v .
+\]
+Indeed choose an index in the current reading containing
+$v$ in its $K$ set, use \eqref{eq:singlelift}, and take
+a subset with the resulting principal reading. This is
+possible by the construction of $L$. It also works when
+$D_a$ must be empty. Successor labels are available by
+upward closure.
+
+Put into $E$ one new vertex $e_a$ per node, coloured in
+$J\cap M(v)$ for its node label $v$. Mark by $v$ the team
+\[
+       D_a\ \cup\ (C|M(v))\ \cup\
+                   \{e_b:b\text{ lies in the subtree at }a\}.
+\]
+The new vertices enforce the correct inclusions within
+and across trees. A mark wholly on the $I$ vertices inside
+this team has a label in $G_v$, and every label of $G_v$
+is so obtained, by the exact choice of $D_a$. This is why
+we do not use all the available vertices of those colours.
+The fixed singleton marks supply the remaining terminal
+successors, and children supply the other nonterminals.
+Thus \textnormal{(ii)} holds. At an active team with
+variable part $B'$ a tree mark can occur only if
+$D_a\subseteq B'$, so its label belongs to $K(L(B'))$.
+All labels required there occur by the trees started for
+$B'$, the pure $I$ marks and the singletons. This proves
+\textnormal{(iii)}, and Theorem~\ref{th:sets} finishes
+the proof.
+\end{proof}
+
+\section{What remains}
+
+For either map in \eqref{eq:finitechain} to fail injectivity,
+some $q\in Q$ must satisfy all of the following.
+\begin{enumerate}[label=\textnormal{(\alph*)}]
+\item At least two colours occur in every private label,
+with the same two colours throughout.
+\item Each successor retains some colour of $I$. All
+successors retain every colour outside $I$, with the same
+restriction on that complement in a maximal realization.
+\item Each label that ever disappears involves a colour in
+$I$. If the terminal set stays constant, the supports of
+these varying labels have empty total intersection.
+\end{enumerate}
+These claims concern a missed point of the first dual
+embedding, or a point in its image missed by the second.
+Every simplex realization is a finite $H$-realization, so
+the exclusions apply to both. Neither a common surviving
+terminal from Lemma~\ref{lem:common} nor the finiteness of
+the two algebras guarantees the finite sets in
+Theorem~\ref{th:sets}. In particular no effective bound
+on the size of $W$ is asserted. We have not proved
+injectivity in general.
+
+\begin{thebibliography}{9}
+\small\raggedright\setlength{\itemsep}{2pt}
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman
+and its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{ak} R.~N.~Almeida and S.~B.~Knudstorp,
+\emph{Medvedev logic is undecidable},
+\href{https://arxiv.org/abs/2609.13359}{arXiv:2609.13359}.
+\bibitem{diego} G.~Bezhanishvili, N.~Bezhanishvili, L.~Carai,
+D.~Gabelaia, S.~Ghilardi and M.~Jibladze, \emph{Diego's
+theorem for nuclear implicative semilattices},
+\href{https://arxiv.org/abs/2001.11060}{arXiv:2001.11060}.
+\bibitem{shared} Supplied research note,
+\emph{One shared implication for all disjunctions and arrows
+in the Medvedev uniqueness problem}, 13 December 2026,
+\texttt{ml-shared-clause.tex}.
+\bibitem{review} Supplied research note, \emph{Finite frames
+and free algebras in Friedman's Problem 41},
+\texttt{friedman41-followup-review.tex}, especially the
+prescribed order of changes and the product construction.
+\bibitem{res} Companion draft, \emph{Finite residuals and
+independent binary axioms}, 27 December 2026,
+\texttt{finite-residuals.tex}, Section 2.
+\end{thebibliography}
+\end{document}

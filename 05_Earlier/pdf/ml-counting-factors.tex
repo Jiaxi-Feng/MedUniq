@@ -1,0 +1,695 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\sig}{\sigma}
+\newcommand{\nr}{\neg_R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\barN}{\overline{\mathbb N}_0}
+\newcommand{\col}{\mathcal C}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\SX}{\mathcal S}
+\newcommand{\tr}{\mathord{*}}
+\title{Counting factors in a two-letter cone\\of prime theories}
+\author{Research note}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Assume that $H$ is a structurally complete intermediate logic
+with the disjunction property strictly below Medvedev logic.
+We construct a compact ordered submonoid of its binary prime
+theories. Finite products in this monoid are ordered by
+matching sets to distinct supersets. Their closure is determined
+by counts in upward closed families, with infinite counts
+allowed. Each finite threshold on a count is detected by
+omission of a binary Medvedev theorem. The construction works
+inside a prescribed neighbourhood of the Medvedev point and
+uses only the projection of a cone with one dense letter
+and a regular letter below it. It yields independent copies
+of addition on the nonnegative integers with infinity. All
+the nontrivial embeddings are conditional. We do not construct
+a logic satisfying the strict inclusion hypothesis.
+\end{abstract}
+
+\section{Statement}
+
+Let $\ML$ be validity on the finite orders of nonempty subsets
+of a nonempty set under reverse inclusion, called simplices.
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. We use $\mathsf{KP}\subseteq H\subseteq\ML$
+\cite{woj}. We work on its space $X$ of binary prime theories
+with letters $u,v$, ordered by inclusion and topologized by
+membership and omission of formulas. The Medvedev point
+is $T=\ML|_{u,v}$. We use the continuous product $*$ on
+$X$ obtained from products of cones by allowing independent
+advances and deletions and using conjunction on letters.
+Write
+\[
+ \rho z=z*T,\quad \SX=\rho[X],\quad
+ Y=[\neg\neg u\land(\neg\neg v\to u)\land(\neg\neg v\to v)].
+\]
+Thus $Y$ is the cone with $u$ dense and $v$ regular below
+$u$. Write $m$ for its least point and $b=\rho m$. The
+monoid $\SX$ has identity and top $T$. The set
+$\rho[Y]=\up_{\SX} b$ is a compact submonoid.
+
+We recall the product facts used here from
+\cite[Section 1]{cancel}. With an isolated greatest element
+$\one$ for absence,
+\begin{equation}\label{lift}
+ x*y\le x,y,\qquad
+ \up(x*y)=\{x'*y':x'\ge x,\ y'\ge y\}
+                         \quad\text{in }X\cup\{\one\}.
+\end{equation}
+The product is associative, commutative and increasing.
+Equality of types through a fixed implication depth is a
+finite congruence for $*$. The same matching of predecessor-depth
+successor types proves continuity. Every point above $T$
+is approximated by theories of valued simplices, by the
+implication excluding a missing finite pattern. Products
+preserve such theories by disjoint union of vertices. In
+particular $T*T=T$ and $\rho z=T$ exactly for $z\ge T$.
+For $s\in\SX$ above $b$, lift $s$ over $m*T$ and apply
+$\rho$ to obtain $s=\rho y$ for $y\ge m$ or $s=T$. The
+latter is covered by taking a Boolean point in $Y$. Leastness
+of $m$ follows from the retraction
+$u\mapsto\neg\neg v\lor(\neg\neg u\to u)$,
+$v\mapsto\neg\neg v$. Each defining condition of $Y$
+is multiplicative. Indeed an implication with atomic
+consequent is multiplicative by lifting a witness and
+retaining a coordinate omitting its consequent.
+The same holds for negations. Hence $m*m=m$ by leastness.
+
+\paragraph{The ordered monoid of counts.}
+Write $\NN=\{1,2,\ldots\}$, and endow $\barN=\{0,1,\ldots,\infty\}$
+with the topology of the one-point compactification of the
+nonnegative integers. Addition uses $\infty$ as an absorbing
+element. Let $\col$ be the collection of nonempty clopen
+upsets $\UU$ of $2^\NN$ under inclusion which do not contain
+$\varnothing$. Each is determined by finitely many coordinates.
+For a finite list $\mathbf A=(A_1,\ldots,A_l)$ of subsets
+of $\NN$ let
+\[
+         h_\UU(\mathbf A)=\#\{i:A_i\in\UU\},\qquad
+         h(\mathbf A)=(h_\UU(\mathbf A))_{\UU\in\col}.
+\]
+An empty entry has no effect. Let $\mc$ be the closure of
+these vectors in $\barN^{\col}$. Give $\mc$ coordinatewise
+addition and the order
+\[
+      r\le_{\mc} s \quad\Longleftrightarrow\quad
+                   r_\UU\ge s_\UU\quad(\UU\in\col)
+\]
+where the comparison on the right uses the usual order.
+Concatenation adds the vectors, so $\mc$ is a compact ordered
+monoid.
+
+\begin{theorem}\label{main}
+If $H\subsetneq\ML$, every neighbourhood of $T$ in $\SX$
+contains a closed ordered submonoid of $\up_{\SX} b$ isomorphic
+to $\mc$ by a homeomorphism preserving identity. Write
+$\alpha_A$ for the point representing the one-entry list $(A)$.
+Then $\alpha_\varnothing=T$. For finite lists of nonempty sets,
+\begin{equation}\label{match}
+ \prod_{i=1}^{l}\alpha_{A_i}\le\prod_{j=1}^{r}\alpha_{B_j}
+ \quad\Longleftrightarrow\quad
+ \begin{gathered}
+ \text{there is an injection }f:\{1,\ldots,r\}\to\{1,\ldots,l\}\\
+ \text{with } B_j\subseteq A_{f(j)}\text{ for all }j .
+ \end{gathered}
+\end{equation}
+For every $\UU\in\col$ and $q\ge1$ there is a two-letter
+theorem of $\ML$ whose omission at a point of the submonoid
+says precisely that its $\UU$-coordinate is at least $q$.
+\end{theorem}
+
+\section{A reading on the normalized cone}
+
+For the input use letters $h,k$ in place of $u,v$ and put
+\[
+      \Delta_0=\neg\neg h\land(k\to h),\qquad
+      W=\neg\neg k\lor(\neg\neg k\to h),\qquad Z=[\Delta_0].
+\]
+We keep the two alphabets distinct in formulas. Their binary
+spaces are identified by renaming. We construct a continuous
+increasing map $D:Z\to Y$. We need it to preserve the order
+even at points with many different maximal omissions of $W$.
+
+For $z\in Z$ use the product with deletion of its cone and
+four one-point frames $\delta,b_1,b_2,c$. The letter $v$
+holds only at $c$ alone. The first part $l$ consists of
+the old coordinate $y\ge z$ and $\delta$, each optional.
+For $l$ nonempty set
+\[
+ (t(l),w(l))=
+ \begin{cases}
+   (h(y),k(y))& l=y\text{ alone},\\
+   (0,0)&\delta\text{ present}.
+ \end{cases}
+\]
+Use $p_0(l)=W(y)$ when both $y,\delta$ are present, and
+$p_0(l)=1$ otherwise. With $c$ absent set the truth value
+of $u$ according to the table
+\[
+\begin{array}{c|ccc}
+\toprule
+ &\text{neither }b_i&\text{one }b_i&\text{both }b_i\\
+\midrule
+ l\text{ present}&p_0(l)&t(l)&w(l)\\
+ l\text{ absent}&\text{--}&1&1\\
+\bottomrule
+\end{array}
+\]
+With $c$ present, $u$ holds just at $c$ alone and the two
+edges $\{b_i,c\}$. This is persistent and has clopen slices.
+It gives a point of $X$ at the root by the product lemma
+of \cite{context}, and clearly gives $Y$. Define $D(z)$
+to be that point. Passing to a smaller cone gives monotonicity.
+Continuity follows by matching old points through finite
+implication depth, treating $W$ as an extra input test and
+retaining identical external vertices. If $z\ge T$ then
+$D(z)\ge T$ by approximation with simplex theories satisfying
+$\Delta_0$ and using four additional vertices.
+
+For the output formulas let
+\[
+\begin{gathered}
+ C=\neg\neg v,\quad I=\neg v,\quad e=C\lor I,\quad
+ d=I\to u,\quad R=e\lor d,\\
+ n=u\to e,\qquad l_+=n\to e,\qquad N=n\to R,\\
+ G=(d\land l_+)\to(e\lor u),\quad F=G\lor N,\quad E=G\lor l_+,\\
+ P=\neg\neg u\land(C\to u)\land(C\to v)
+              \land(l_+\to R)\land((N\to R)\to(n\lor R)).
+\end{gathered}
+\]
+Here $n$ means that no mixed successor forces $u$. A point
+is mixed if it omits $e$. Let $A^*$ replace $\bot,h,k$ in
+an input formula by $E,E\lor(G\to R),E\lor R$, respectively,
+preserving the three binary connectives. Define
+\[
+                         L(A)=(\neg\neg h\to A)^* .
+\]
+
+\begin{lemma}\label{code}
+For $z\in Z$ the following hold.
+\begin{enumerate}
+\item $D(z)$ forces $P$ and omits $N$ if $z$ omits $W$.
+In fact $P$ always holds.
+\item $L(A)\in D(z)$ if and only if $A\in z$, for every $A$.
+\item If $z$ is a maximal omission of $W$ and $z\not\ge T$,
+then $D(z)\not\ge T$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+On mixed points $n$ holds exactly when neither $b_i$
+is present. Also $l_+$ holds exactly when the first part
+is absent, since any retained first part yields a mixed
+edge omitting $u$ with no positive mixed successor.
+In particular $l_+\to R$ holds everywhere.
+The formula $G$ fails exactly when $b_1,b_2,c$ are all
+present. The formula $N$ fails exactly when $c,\delta,y$
+are present and $W$ fails at $y$. Indeed a mixed witness
+forcing $n$ must have dropped both $b_i$, and failure of
+$d$ there is precisely failure of $p_0(l)$.
+
+If a point omits both $n$ and $R$, it retains a $b_i$
+and $c$. If $N$ holds there, $N\to R$ fails already.
+Otherwise it retains $y,\delta$ with $W$ false at $y$.
+Keep $y,b_i,c$ alone. Here $N$ holds by absence of $\delta$
+and $R$ fails since $h$ fails at $y$. This proves the last
+conjunct of $P$.
+
+The order omitting $E$ retains the two $b_i$, $c$, and a
+nonempty first part. On this order $R$ reads $w(l)$ and
+$G\to R$ reads $t(l)$. To see the latter, drop one $b_i$
+while keeping $c$ and the first part. The resulting $d$-test
+requires $t(l)$, and $t(l)$ suffices for all mixed successors
+with $G$ true, by the table. Thus $A^*$ evaluates $A$ on the
+first part with the indicated letters $t,w$. This follows by
+induction since every translated formula holds off this order.
+By density of $h$, $\neg\neg h$ in that reading holds exactly
+where $\delta$ is absent. The least point there is the old
+root $z$. This proves the second assertion.
+
+If $z$ is maximal omitting $W$, the test $p_0(l)$ fails only
+when $l=(z,\delta)$. Thus the table is precisely the
+four-vertex table of \cite[Theorem 3 and Section 4]{side}.
+Take $A\in\ML\setminus z$ and $B=\Delta_0\to A$. Both
+letters fail at $z$ since $W$ fails. The root of the input
+is isolated in its cone by omission of $W$. All hypotheses
+of that construction are satisfied. It gives $K_B\in\ML$
+omitted at $D(z)$. Explicitly, only the full root omits $F$,
+the reading $B^*$ fails there by deletion of $\delta$, and
+the two witnesses to the alignment clause are obtained by
+retaining $\delta,b_i,c$ and $z,b_i,c$, respectively.
+The proof of Medvedev validity of $K_B$ is the simplex
+extraction in \cite[Section 3]{side}.
+\end{proof}
+
+\begin{lemma}\label{irred}
+No product of two actual points of $X$ forces $P$ and
+omits $N$.
+\end{lemma}
+\begin{proof}
+Suppose a product does so. All its terminal colours are
+$10$ and $11$, and it sees a mixed point forcing $n$ and
+omitting $R$. Such a witness cannot retain both factors.
+Otherwise there are opposite terminal colours in distinct
+factors, and their pair forces $u$ while mixed. This
+contradicts $n$. Thus one factor can advance to a witness $w$
+with $n$ true and $R$ false. Advance the other to a terminal $t$.
+
+If $t$ has colour $11$, take an $I$-successor $y$ of $w$
+omitting $u$, available since $d$ fails. At $y*t$, $R$ fails
+and $l_+$ holds. Indeed every mixed successor must retain
+both entries, and can advance the first to a terminal $10$,
+giving $u$ on a mixed pair. This contradicts $l_+\to R$.
+
+If $t$ has colour $10$, the pair $w*t$ omits $R$ by deletion
+and omits $n$ by pairing $t$ with an $11$ terminal above $w$.
+Yet $N\to R$ holds there. To see this, lift any successor
+omitting $R$. It is mixed and omits $d$. Its first entry
+must be present and omit $d$ since $d$ is multiplicative and
+$t$ forces it. This entry must be mixed, since a pure $I$
+entry could not give a mixed successor with $t$, and a
+pure $C$ entry would force $d$. It still forces $n$ and
+omits $R$, so deletion to it refutes $N$ at the successor.
+This contradicts the last conjunct of $P$.
+\end{proof}
+
+\section{Independent input tests}
+
+From now on assume $H\subsetneq\ML$. We use the following
+specific consequences of \cite[Theorem 1, equations (4)--(5)
+and the multiplicativity lemma]{limit}. There are binary
+Medvedev theorems $G_j$ for $j\ge2$ and points $z_j\in Z$
+such that
+\begin{equation}\label{input}
+ z_j\text{ maximally omits }W,\qquad
+ G_i\notin z_j\ \Longleftrightarrow\ i=j,\qquad
+ z_j\longrightarrow\xi\in Z\cap\up T .
+\end{equation}
+Here $G_j$ are input formulas, distinct in notation from
+the output $G$. Each $G_j$ is multiplicative. To obtain
+\eqref{input}, start with the points forcing $A_j$ and
+omitting $W$ in that construction, where $G_j=A_j\to W$.
+Extend each maximally while omitting $W$. The other $G_i$
+are forced by $A_j$ for $i\ne j$, and the shrinking
+neighbourhood condition there is still satisfied because
+$A_j$ entails the required premise at level $j-1$.
+
+Let $\eta$ be the least point of $Z\cap\up T$. It exists
+by applying the substitution $h\mapsto(\neg\neg h\to h)$,
+$k\mapsto k\land(\neg\neg h\to h)$ to $T$ by inverse image.
+The substitution produces $\Delta_0$, fixes $Z$ and
+preserves Medvedev theorems. The conditions of $Z$ are
+multiplicative, so $\eta^2=\eta$. In particular
+$\eta*z_j\to\eta*\xi=\eta$.
+
+For any set $B$ of input indices define
+\begin{equation}\label{cB}
+            c_B=\lim_{J\subseteq B,\ J\ {\rm finite}}
+                               \eta*\prod_{j\in J} z_j .
+\end{equation}
+The limit uses increasing finite subsets and the empty
+product leaves $\eta$ unchanged. The theories decrease
+to their intersection, which is prime. All $c_B$ belong to
+$Z$ and
+\begin{equation}\label{bits}
+     B\subseteq B'\ \Longrightarrow\ c_{B'}\le c_B,\qquad
+     G_i\notin c_B\ \Longleftrightarrow\ i\in B .
+\end{equation}
+The last assertion uses multiplicativity and $G_i\in\eta$.
+The map $B\mapsto c_B$ is continuous. At each finite depth
+all but finitely many $\eta*z_j$ agree with $\eta$ through
+that depth. Their addition to a product in \eqref{cB} has
+no effect on the type, by idempotence of $\eta$ and the
+congruence property. In particular if all available indices
+are sufficiently large, every $c_B$ is as close to $\eta$
+as prescribed.
+
+For $B\ne\varnothing$ put $x_B=D(c_B)$. The point $x_B$
+forces $P$ and omits $N$ by Lemma~\ref{code}, since
+$c_B\le z_j$ for $j\in B$. It is outside $\up T$ since
+$x_B\le D(z_j)$ and Lemma~\ref{code} applies to $z_j$.
+Moreover
+\begin{equation}\label{read}
+                   L(G_i)\notin x_B\quad\Longleftrightarrow\quad i\in B .
+\end{equation}
+
+Partition a tail of the input indices into pairwise disjoint
+infinite sets $J_1,J_2,\ldots$. For $A\subseteq\NN$ set
+\[
+            B(A)=\bigcup_{i\in A}J_i,\qquad
+            d_A=D(c_{B(A)}),\qquad \alpha_A=\rho d_A .
+\]
+Since $D(\eta)\ge T$, $\alpha_\varnothing=T$. The map
+$A\mapsto\alpha_A$ is continuous and reverses inclusion.
+For every $A$ the point $\alpha_A$ lies in $\up_{\SX} b$.
+By choosing the tail sufficiently far out we can arrange
+that every $\alpha_A$ agrees with $T$ to any one prescribed
+depth. All products and their limits then agree to this
+depth as well.
+
+\section{Testing a finite count}
+
+Let $\UU\in\col$. There is a finite nonempty family $\mathcal L$
+of nonempty finite sets such that
+\[
+              A\in\UU\quad\Longleftrightarrow\quad
+                           (\exists L\in\mathcal L)\ L\subseteq A .
+\]
+Indeed use the minimal positive patterns on the finite set
+of coordinates deciding $\UU$.
+Fix $q\ge1$. For every $i$ in the union of $\mathcal L$
+choose $q$ distinct indices $k(i,1),\ldots,k(i,q)\in J_i$.
+For each $L_0\in\mathcal L$ and $j\in\{1,\ldots,q\}$ put
+\[
+ B_{L_0,j}=\{k(i,j):i\in L_0\},\qquad
+ X_{L_0,j}=x_{B_{L_0,j}} .
+\]
+Choose $H_{L_0,j}\in\ML$ omitted at $X_{L_0,j}$, possible
+by the previous section. One may use the $K_B$ from
+Lemma~\ref{code} for any index in $B_{L_0,j}$, by
+persistence. Define
+\[
+ \theta_j=N\lor
+   \bigwedge_{L_0\in\mathcal L}
+   \left(H_{L_0,j}\lor\bigvee_{i\in L_0} L(G_{k(i,j)})\right).
+\]
+These are Medvedev theorems. By \eqref{read}, $X_{L_0,j}$
+omits $\theta_j$ and forces every $\theta_{j'}$ for
+$j'\ne j$. If $d_A$ omits $\theta_j$, then for some
+$L_0\in\mathcal L$ it omits all the indicated readings.
+The reading \eqref{bits} and Lemma~\ref{code} imply
+$L_0\subseteq A$. This also excludes $A=\varnothing$.
+
+\begin{lemma}\label{threshold}
+With empty conjunction interpreted as truth, put
+\begin{equation}\label{test}
+ D_{\UU,q}=
+ \left(\bigwedge_{1\le j<k\le q}
+                (P\to(\theta_j\lor\theta_k))\right)
+                   \to\bigvee_{j=1}^q(P\to\theta_j).
+\end{equation}
+This formula is in $\ML$. For a finite list $\mathbf A$ put
+$p(\mathbf A)=\prod_i\alpha_{A_i}$, with $p(())=T$.
+Then
+\[
+        D_{\UU,q}\notin p(\mathbf A)
+                         \quad\Longleftrightarrow\quad h_\UU(\mathbf A)\ge q .
+\]
+\end{lemma}
+\begin{proof}
+Validity follows from that of the $\theta_j$. If $q$
+distinct entries $A_{i_j}$ are in $\UU$, choose
+$L_j\subseteq A_{i_j}$ in $\mathcal L$. Then
+$X_{L_j,j}\ge d_{A_{i_j}}$ by \eqref{bits} and monotonicity.
+Consequently the product of the $q$ chosen $X_{L_j,j}$
+is above $p(\mathbf A)$. Each $P\to\theta_j$ fails there.
+At a successor forcing $P$ and omitting any $\theta_j$,
+$N$ fails. Lemma~\ref{irred} requires this successor to
+come from a single coordinate. It therefore cannot omit
+two distinct $\theta_j$, by persistence. This verifies
+the premise of \eqref{test} at the product.
+
+Conversely, lift a witness $w$ against \eqref{test} over
+$p(\mathbf A)=T*\prod_i d_{A_i}$. In this lift each entry
+$a_i$ over $d_{A_i}$, if present, forces $P$. For each
+$j$ choose $w_j\ge w$ forcing $P$ and omitting $\theta_j$.
+It comes from one entry by Lemma~\ref{irred} and cannot
+come from the entry over $T$. Its supplying entry $a_i$
+already omits $\theta_j$, so $A_i\in\UU$. No $a_i$ can
+supply two of these requests, since $a_i\ge w$, $P\in a_i$
+and the premise holds at $w$. Thus at least $q$ positions
+are counted.
+\end{proof}
+
+\section{Matching and completion}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+An injection as in \eqref{match} gives the order by
+monotonicity and deletion. The order implies all count
+inequalities by Lemma~\ref{threshold} and persistence.
+To obtain a matching, join right position $j$ to left
+position $i$ when $B_j\subseteq A_i$. One finite set of
+coordinates suffices to retain all comparisons. Include
+a member of each nonempty $B_j$ and a member of
+$B_j\setminus A_i$ for every failed inclusion.
+For any nonempty group of right positions, the clopen upset
+generated by their restricted sets counts at least the size of
+the group on the right. On the left it counts exactly the
+neighbours. The inequalities thus give Hall's condition,
+proving \eqref{match}.
+
+Let $M$ be the closure of the finite products in $\SX$.
+The thresholds give a continuous map $\chi:M\to\mc$.
+Indeed the initial set $\{0,\ldots,q-1\}$ in coordinate
+$\UU$ is tested by truth of \eqref{test}. These initial
+sets and their complements generate the topology of $\barN$.
+For points of $M$ take any approximating sequence of
+finite products. Its count vectors converge in every test
+by clopenness, hence converge to an element of $\mc$
+determined by the point alone. This defines $\chi$.
+It is surjective by compactness and density. Continuity
+of multiplication and addition gives the homomorphism law,
+and persistence gives order preservation.
+
+Suppose $\chi(x)_\UU\ge\chi(y)_\UU$ for all $\UU\in\col$.
+Fix an implication depth $r$. By compactness and continuity
+of $A\mapsto\alpha_A$, the type of $\alpha_A$ through
+depth $r$ depends only on $A\cap D_0$ for a fixed finite
+$D_0\subseteq\NN$. A factor whose restriction is empty
+has the type of $T$ and may be dropped. For each nonempty
+$C_0\subseteq D_0$ the powers of $\alpha_{C_0}$ descend
+and hence stabilize at depth $r$. Take a common cutoff
+$m_0\ge1$ for their multiplicities.
+
+Approximate $y$ by finite products. Restrict their lists
+to $D_0$, drop empty entries and truncate all multiplicities
+at $m_0$. These operations preserve the product type through
+depth $r$. On a subsequence the resulting multiset is a
+fixed finite list $\mathbf C$, up to permutation. For each
+nonempty upset of $2^{D_0}$ excluding the empty set, use
+its inverse image $\UU$ under restriction to $D_0$. Then
+\[
+              \chi(x)_\UU\ge\chi(y)_\UU\ge h_\UU(\mathbf C).
+\]
+The last bound holds before truncation on the subsequence
+and passes to the limit. There are only finitely many
+such tests and the bounds on the right are finite. Thus
+a sufficiently close approximating product for $x$ meets
+all the bounds and agrees with $x$ through depth $r$.
+Restrict its list to $D_0$ as well. By the finite matching
+argument the resulting product lies below the product for
+$\mathbf C$. Hence the type of $x$ through depth $r$ is
+included in that of $y$. Varying $r$ gives $x\le y$.
+
+This proves order reflection. The map $\chi$ is therefore
+an order isomorphism and a homeomorphism by compactness.
+Choosing a sufficiently late tail of indices as in Section 3
+proves the neighbourhood assertion.
+\end{proof}
+
+\begin{corollary}
+Under strict inclusion every neighbourhood as in the theorem
+contains a copy of $(\barN^\NN,+)$ with reverse coordinatewise
+order. The element with value $1$ in coordinate $i$ and $0$
+elsewhere is represented by $\alpha_{\{i\}}$.
+\end{corollary}
+\begin{proof}
+Take the closure of the vectors for lists of singleton sets.
+For each $\UU\in\col$ only finitely many singletons belong
+to $\UU$, so the coordinate of a vector is the sum of
+the corresponding singleton counts. Each individual count
+is read by the family of sets containing the given integer.
+The correspondence is continuous, order reflecting and
+additive. All vectors arise by approximating with finite lists.
+\end{proof}
+
+The full monoid also distinguishes two ways for a matching
+to fail. A factor labelled $\{1,2\}$ cannot supply two
+separate factors labelled $\{1\}$ and $\{2\}$. Conversely
+neither of the two singletons can supply their union.
+Formula \eqref{test} detects the first failure by counting
+sets meeting $\{1,2\}$, and the second by counting sets
+containing $\{1,2\}$.
+
+\section{The factors left after matching}
+
+The counting test also gives a cancellation result in the
+surrounding space $\SX$. In this section all lists are finite,
+have nonempty entries, and may have length zero.
+
+\begin{theorem}\label{resid}
+Under strict inclusion choose the submonoid in Theorem~\ref{main}
+in any prescribed neighbourhood of $T$. It can be chosen together
+with an idempotent $v_0\ge b$ such that the following hold.
+\begin{enumerate}
+\item The cone $V=\up_{\SX}v_0$ contains another copy of $\mc$
+in the prescribed neighbourhood.
+\item For $s,t\in V$,
+\[
+ \begin{split}
+       p(\mathbf A)*s\le p(\mathbf B)*t
+       \quad\Longleftrightarrow\quad&
+       \text{there is a matching $f$ as in \eqref{match}}\\
+       &\text{with }p(\mathbf A\setminus f)*s\le t .
+ \end{split}
+\]
+Here $\mathbf A\setminus f$ deletes the positions in the image of $f$.
+\item For $p=p(\mathbf A)$ multiplication by $p$ is an
+order isomorphism and a homeomorphism from $V$ onto
+$[p*v_0,p]_{\SX}$. The same multiplication identifies
+$\up_{\SX}s$ with $[p*s,p]_{\SX}$ for every $s\in V$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+In Section 3 reserve a second disjoint infinite set of input
+indices for a second construction, taking both sets sufficiently
+far out. Let $J$ be the union of the first collection of
+buckets $J_i$. For each $j\in J$ choose a Medvedev theorem
+$H_j$ omitted at $D(z_j)$. Set
+\[
+             Q_j=P\to(N\lor H_j\lor L(G_j)),
+ \qquad V=\{s\in\up_{\SX} b:Q_j\in s\text{ for all }j\in J\}.
+\]
+Each $Q_j$ is multiplicative. A witness to its failure over
+a product must come from a single entry by Lemma~\ref{irred}.
+All the $Q_j$ hold at the generators of the second construction
+by \eqref{bits} and Lemma~\ref{code}, since they hold at $T$
+and the second collection uses no indices from $J$. Thus $V$
+is a compact upset closed under multiplication and contains
+the second copy of $\mc$. It has a least element $v_0$.
+In fact any finite list of points of $V$ has a lower
+bound in $V$ given by its product, so use compactness and
+closedness of the order. Leastness gives $v_0*v_0=v_0$.
+If $\varnothing\ne B\subseteq J$, then
+\begin{equation}\label{avoid}
+               t\not\le x_B\qquad(t\in V).
+\end{equation}
+Indeed $x_B$ omits $Q_j$ for every $j\in B$ since
+$x_B\le D(z_j)$ and \eqref{read} applies.
+
+For any right list $\mathbf B=(B_1,\ldots,B_r)$, choose for
+each $j$ a set $C_j$ consisting of one index from each
+$J_i$ with $i\in B_j$, and no other indices. Make the $C_j$
+pairwise disjoint. Put $w_j=x_{C_j}$ and $w=\prod_j w_j$.
+The $w_j$ are incomparable by \eqref{read}. Moreover
+\begin{equation}\label{matchprobe}
+    d_A\le w_j\quad\Longleftrightarrow\quad B_j\subseteq A .
+\end{equation}
+One direction uses \eqref{read} and the other monotonicity.
+These choices can be repeated with every chosen index
+tending uniformly to infinity. Then $\rho w_j\to T$ by
+\eqref{cB} and continuity, and $\rho w\to T$ for $r>0$.
+
+Suppose the inequality in assertion 2 holds and $r>0$.
+Lift $w*t\ge p(\mathbf B)*t$ over
+$\left(\prod_i d_{A_i}\right)*s$. Each $w_j$ above the
+lift must come from one position by Lemma~\ref{irred};
+the entry above $s$ is excluded by \eqref{avoid}.
+A supplying position $q_i$ satisfies
+\[
+                 w*t\le q_i\le w_j,\qquad d_{A_i}\le q_i .
+\]
+It forces $P$ and omits $N$. Lift it over $w*t$. Again
+it must come from one position, which cannot be $t$.
+Incomparability forces $q_i=w_j$. Thus distinct right
+positions use distinct left positions and \eqref{matchprobe}
+gives a matching $f$. The unused positions yield
+\[
+                    w*p(\mathbf A\setminus f)*s\le w*t .
+\]
+Let the chosen indices tend to infinity and take a
+subsequence with $f$ fixed. Since both sides are fixed
+by multiplication by $T$, we may replace $w$ by $\rho w$.
+The limit gives $p(\mathbf A\setminus f)*s\le t$.
+The case $r=0$ is immediate. Conversely the matching and
+this inequality suffice by monotonicity, proving assertion 2.
+
+For assertion 3 the case of the empty list is immediate.
+For nonempty $\mathbf A$, assertion 2 with equal lists
+already gives order reflection. To see surjectivity we
+first prove that
+\begin{equation}\label{noextra}
+       p=\left(\prod_i r_i\right)*v,\qquad
+r_i\in\SX,\quad r_i\ge\alpha_{A_i},\quad v\in V
+             \quad\Longrightarrow\quad v=T .
+\end{equation}
+Apply the preceding probe construction to the list $\mathbf A$.
+Write $r_i=\rho q_i$ with $q_i\ge d_{A_i}$, allowing absence,
+by lifting and applying $\rho$. Lift $w\ge p$ over
+$\left(\prod_i q_i\right)*v$. As above, all positions over
+the $q_i$ are required and advance to the $w_j$ in some
+order. Retain $v$ as well, obtaining $w*v\ge p$.
+Lift this new product over $\left(\prod_i d_{A_i}\right)*T$.
+The same single-position argument, now using \eqref{avoid}
+for $v$ and $T$, gives $w*v\ge w*T$. Taking limits with
+$\rho w\to T$ yields $v=T$.
+
+Finally, for $p*s\le z\le p$ in $\SX$ lift twice to write
+\[
+ z=\left(\prod_i r_i\right)*t,\qquad
+ p=\left(\prod_i r_i'\right)*t',\qquad
+ \alpha_{A_i}\le r_i\le r_i',\quad s\le t\le t',
+\]
+with all entries in $\SX$. Equation \eqref{noextra} gives
+$t'=T$, so $p\le\prod_i r_i\le\prod_i r_i'=p$.
+This proves $z=p*t$. Continuity and compactness give the
+homeomorphism.
+\end{proof}
+
+\begin{corollary}\label{local}
+For each candidate $H$, equality $H=\ML$ is equivalent to
+the existence of a neighbourhood of $T$ in $\up_{\SX}b$
+in which every point has two equal positive powers.
+Under strict inclusion every such neighbourhood contains
+arbitrarily long finite products with no repeated positive
+powers, each admitting the interval description of
+Theorem~\ref{resid}.
+\end{corollary}
+\begin{proof}
+Under equality the space is a singleton. Otherwise use
+the theorem in an ambient neighbourhood inducing the given
+one. The count for the family of sets containing a fixed
+index in a nonempty entry is positive and finite. It grows
+strictly on successive powers of that finite product.
+\end{proof}
+
+This criterion concerns exact equality of theories.
+Eventual equality after fixing any finite implication depth
+holds for every point by the finite congruence argument.
+The order of the quantifiers is therefore essential.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{woj} P. Wojtylak, \emph{On a problem of H.~Friedman
+and its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{cancel} \emph{Cancellation at a fixed binary substitution
+in the Medvedev uniqueness problem}, \texttt{ml-cancellation.tex}.
+\bibitem{context} \emph{Testing a substitution in an arbitrary
+context by two copies of each factor}, \texttt{ml-context.tex}.
+\bibitem{side} \emph{One constant pure side and the four conditions
+in the Medvedev uniqueness problem}, \texttt{ml-one-side.tex}.
+\bibitem{limit} \emph{A single accumulation point for binary separators
+in the Medvedev uniqueness problem}, \texttt{ml-limit-point.tex}.
+\end{thebibliography}
+\end{document}

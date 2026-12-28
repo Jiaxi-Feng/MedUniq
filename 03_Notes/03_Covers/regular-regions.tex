@@ -1,0 +1,526 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={Two regular tests suffice for Medvedev uniqueness},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}Regular tests on two regions}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 26 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Req}{\mathcal J}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\Ter}{\operatorname{Ter}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\nil}{\mathord{\partial}}
+\newcommand{\rr}{\mathbin{\upharpoonright}}
+\newcommand{\st}{\mathbin{\ast}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\rightI}{\mathcal R_I}
+\newcommand{\finit}{\mathcal W}
+\newcommand{\extcl}{\mathcal E_I}
+\newcommand{\univI}{T_I}
+\newcommand{\fml}{\mathcal L}
+\newcommand{\al}{\Sigma}
+\newcommand{\mo}{m_i}
+\newcommand{\kw}{k}
+\newcommand{\oi}{\overline i}
+\newcommand{\RI}{\mathcal R_i}
+\newcommand{\vis}{\mathcal V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cw}{\operatorname{cw}}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\RG}{\mathcal R_G}
+\newcommand{\EG}{\mathcal E_G}
+\newcommand{\TG}{T_G}
+\newcommand{\mg}{m_G}
+\newcommand{\cls}{\mathcal C}
+\newcommand{\fs}{\mathcal S}
+\newcommand{\paral}{\mathrel{\Vert}}
+\newcommand{\ade}{\mathord{+}}
+\newcommand{\terset}{D}
+\newcommand{\full}{K}
+\newcommand{\tc}{\mu}
+\newcommand{\ineq}{\mathrel{\not\le}}
+\newcommand{\ep}{\mathcal E}
+\newcommand{\proj}{\rho}
+\newcommand{\rk}{\lambda}
+\newcommand{\rrf}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\amin}{a_*}
+\newcommand{\bmin}{b_*}
+\newcommand{\ma}{\mathcal M}
+\newcommand{\ca}{\mathcal A}
+\newcommand{\cb}{\mathcal B}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\Min}{\operatorname{Min}}
+\newcommand{\bx}{\mathsf X}
+\newcommand{\by}{\mathsf Y}
+\newcommand{\bp}{\mathsf P}
+\newcommand{\bq}{\mathsf Q}
+\newcommand{\bn}{\mathsf N}
+\newcommand{\bb}{\mathsf B}
+\newcommand{\nr}[1]{\neg_{#1}}
+\newcommand{\na}{\neg_{R_c}}
+\newcommand{\nb}{\neg_{R_w}}
+\newcommand{\negg}{\neg_E}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\MM}{\mathsf M}
+\newcommand{\fr}{\mathcal F}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 26 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries Two regular tests suffice for Medvedev uniqueness\par}
+\vspace{5pt}
+{\large\color{slate}A reduction to three states on each of two mixed regions\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+We sharpen the reduction of the Medvedev uniqueness problem
+to active downsets with two prescribed letters. It suffices to
+consider downsets on which a specified predicate is regular
+on each of the two mixed regions retaining exactly one pure
+colour. This leaves at most three states in each region.
+A single additional implication may be imposed at the points
+retaining both pure colours. Its role is to propagate a choice
+from a minimal active part of one colour across all vertices of
+the other colour. A proof uses the addition of just one vertex.
+We give a construction showing why this restricted case
+still contains the full uniqueness question.
+
+\section{The restricted transfer problem}
+
+Fix an intermediate logic $H$ with disjunction and structural
+completeness for finitary single-conclusion rules. Let $\ML$
+denote validity on every $M_V$, the nonempty subsets of a
+nonempty finite $V$ ordered by reverse inclusion. We have
+$H\subseteq\ML$ \cite{woj}. We use the following terminology
+from \cite{down}.
+
+In a rooted Esakia space validating $H$ under clopen upset
+valuations, colour the terminals (maximal points) with two
+colours by a clopen partition there. Take a nonempty clopen
+downset $L$ disjoint from the terminals. Interpret just two
+letters $c,w$ on $L$. They mean respectively that the ambient
+terminal extensions are all of the first or all of the second
+colour. Evaluate the connectives within $L$. Call this an
+\emph{active model}. In a \emph{team model} the ambient space
+is $M_V$. Thus the active sets of vertices are closed under
+taking supersets and exclude all singletons. The two colours
+are assigned to vertices.
+
+Use the formulas
+\[
+\begin{aligned}
+       a&=\neg c,&d&=\neg w,&e&=c\lor w,\\
+       R_c&=e\lor a,& R_w&=e\lor d,&
+       F&=e\lor a\lor d,\qquad r=\neg(a\land d).
+\end{aligned}
+\]
+At pure points write $\bx,\by$ according to the colour.
+At mixed points the following names specify precisely which
+pure regions are accessible inside $L$:
+\[
+\begin{array}{c|cccc}
+       &\bb&\bp&\bq&\bn\\ \hline
+  \text{Pure regions}&\bx,\by&\bx&\by&\text{none}
+\end{array}
+\]
+In particular $F$ fails exactly on $\bb$ and $r$ means
+that $\bn$ is inaccessible. Write $\nr J C=C\to J$.
+
+On $\bp$ require that $r$ be regular, and similarly on $\bq$.
+The exact conditions are
+\begin{equation}\label{reg}
+ d\to\big(\na\na r\to(R_c\lor r)\big),\qquad
+ a\to\big(\nb\nb r\to(R_w\lor r)\big).
+\end{equation}
+Indeed, at a $\bp$ point the successors outside $R_c$
+are exactly its $\bp$ successors. Similarly for $\bq$.
+With
+\[
+        \LL=d\to\na\na r,\qquad \MM=d\to\na r
+\]
+also require
+\begin{equation}\label{bal}
+                   (\MM\to F)\to(F\lor\LL).
+\end{equation}
+At each $\bb$ point this says that unless $\LL$ holds there,
+some $\bb$ successor forces $\MM$. The consequent is
+automatic outside $\bb$.
+
+\begin{theorem}\label{main}
+$H=\ML$ if and only if every finite list of root formula
+values in $c,w$ on an active model satisfying
+\eqref{reg} and \eqref{bal} can be realized at the root of
+a team model. The team model may be required to satisfy
+the same conditions.
+\end{theorem}
+
+Under \eqref{reg}, the only possible states of $\bp$ are
+\[
+\begin{array}{c|l|l}
+         &\text{Status of }r &\text{Other accessible regions or states}\\
+\midrule
+ P_1 &\text{true}&\bx\\
+ P_2 &\text{inaccessible within }\bp&\bx,\bn\\
+ P_4 &\text{false and accessible within }\bp&\bx,\bn,P_1,P_2 .
+\end{array}
+\]
+Each state sees itself. The last row uses regularity to
+obtain access to $P_2$. The table for $\bq$ interchanges
+$\bx,\by$. These lists and the constant atomic values give
+identical theories within each displayed state. The subscript
+$4$ agrees with the usual one-letter convention, with state
+$3$ (false but cofinally true) excluded.
+
+If $H=\ML$, transfer even without the restrictions follows
+from \cite[Theorem 1]{down}. Briefly, in the ambient space let
+$p$ name the complement of $L$, a dense upset. Let $C,W$ be
+the two colour tests, definable by $\neg\neg q,\neg q$
+using a clopen upset separating the terminal classes.
+Replace bottom by $p$, $c,w$ by $p\lor C,p\lor W$, preserving
+all binary connectives. This gives the original readings in
+$L$ and truth outside. The implication from density and
+the specified truths to the disjunction of omissions and $p$
+fails in $H$, so fails on a simplex. The cone at the failure
+point is itself a simplex. Include the conditions in the list.
+
+\section{The one-vertex argument}
+
+Let $E=w\lor d$, so that the complement of $E$ is
+$\bb\cup\bq$. For a formula $B(b,q)$, let $B_E(U,V)$
+replace bottom by $E$ and the letters by $E\lor U,E\lor V$,
+preserving the binary connectives. This is the reading on
+the complement of $E$, extended by truth on $E$. Set
+\[
+ Q=\neg d,\quad
+ G=(\LL\to F)\lor(\negg Q\to F),\qquad
+         D_B=(B_E(a,Q)\to G)\to G .
+\]
+The test $G$ is from the supplied two-colour construction
+\cite{two}. We change its hypothesis.
+
+\begin{lemma}\label{yes}
+On any team model satisfying \eqref{bal}, the formula
+$D_B$ holds if $B\in\ML$. Neither regularity assumption
+in \eqref{reg} is needed here.
+\end{lemma}
+
+\begin{proof}
+If $D_B$ fails, restrict to a team forcing $B_E(a,Q)\to G$
+and omitting $G$. Its two vertex sets are denoted by $X,Y$.
+Write $X_0,Y_0$ for the nonempty parts active on their own
+and $X_1,Y_1$ for the remaining nonempty parts on each side.
+We write $(x,y)$ for a mixed team. Then
+\[
+  \bb=X_0\times Y_0,\quad
+  \bp=X_0\times Y_1,\quad
+  \bq=X_1\times Y_0.
+\]
+Points of $X_1\times Y_1$ are in $\bn$ if active.
+The two failures constituting failure of $G$ give a point
+of $\bb$ forcing $\LL$ and one forcing $\negg Q$.
+
+Shrink the first part of the first witness to an
+inclusion-minimal $x\in X_0$. Keep its second part $y$.
+At $(x,\{v\})$ for $v\in Y$ the only $\bp$ successor is
+the point itself. Call $v$ positive if $r$ holds there.
+All vertices of $y$ are positive by $\LL$.
+
+Suppose $v\in Y$ is negative. Adjoin just $v$ to $y$.
+At $(x,y\cup\{v\})$ the test $\LL$ fails by the negative
+singleton. By \eqref{bal} a $\bb$ successor forces $\MM$.
+Its first part must still be $x$. Its second part has
+at least two vertices, hence a member of $y$. The
+corresponding positive singleton contradicts $\MM$.
+Thus all of $Y$ is positive. It follows that $\LL$ holds
+at every $(x,y')$ with $y'\in Y_0$: every $\bp$ successor
+can reach a positive singleton within $\bp$.
+
+For the other witness $(x',y')$ shrink $y'$ to a minimal
+$y_0\in Y_0$. Now $(X,y_0)$ omits $G$, using
+$(x,y_0)$ and $(x',y_0)$. Its successors omitting $E$
+are exactly $(s,y_0)$ for nonempty $s\subseteq X$.
+On this simplex $B$ holds under the indicated readings.
+This contradicts $B_E(a,Q)\to G$.
+\end{proof}
+
+\section{A binary test with two markers}
+
+For the converse assume $H\subsetneq\ML$. We use a previous
+reduction and specify exactly the input needed. By
+\cite[Theorem 1]{side} there is a binary formula $A(u,v)$
+in $\ML$ with a countervaluation on a rooted $H$-space $Z$
+where $u$ is dense, $v$ is regular and $v\le u$.
+Indeed take
+\[
+             A=(\neg\neg u\land(\neg\neg v\to u))
+                            \to L_0(u,\neg\neg v)
+\]
+from that reduction. At a witnessing point restrict to
+its cone and read $v$ by its double negation. To arrange
+a least point $z_0$ isolated and a \emph{strict} extension
+also omitting $u$, adjoin two isolated predecessors in
+succession, giving $u$ the value false there. Keep the
+regular reading of $v$. If $v$ held everywhere on the
+old cone, $u$ would too, impossible by constant valuation
+of the Medvedev theorem $A$. Hence $v$ is false at both
+new points. Density persists and failure persists downwards.
+We use the prefix lemma of \cite{prefix}; a short justification
+is given below.
+
+For fresh letters $b,q$ put
+\[
+ \begin{aligned}
+   I&=\neg q,\qquad J=\neg\neg q,\qquad h=I\to b,
+                       &&E'=I\lor h,\quad F'=E'\lor(J\to b),\\
+   K&= I\lor J,\qquad \ell=\nr K\nr K b,
+                       &&U'=(h\land\ell)\to b,\qquad V'=h\to b .
+ \end{aligned}
+\]
+Take the binary formula
+\begin{equation}\label{inner}
+    B=(A_{E'}(U',V')\to F')\to F' .
+\end{equation}
+Here $A_{E'}$ uses the same relative convention as before.
+
+\begin{lemma}\label{innerL}
+$B\in\ML$ and $B$ fails on $X=Z\odot M_{\{n,k\}}$
+for the readings below.
+\end{lemma}
+
+In a product $\odot$ each retained coordinate may advance
+or disappear independently, with at least one coordinate
+retained. For a point of $X$ use $z$ for its $Z$ part,
+possibly absent, and $S\subseteq\{n,k\}$ for its markers.
+Read $b$ by the following table; an absent $z$ uses the
+last column.
+\[
+ \begin{array}{c|cc}
+ \toprule
+ S& z\text{ present}&z\text{ absent}\\
+ \midrule
+ \varnothing & z\ne z_0&\text{---}\\
+ \{n\}&v(z)&1\\
+ \{k\}&u(z)&1\\
+ \{n,k\}&0&0\\
+ \bottomrule
+ \end{array}
+ \qquad q=b\land (S=\varnothing).
+\]
+All entries are clopen, persistent, and $b$ holds at
+every terminal. The terminal sign of $q$ is positive
+on $Z$ and negative at $n,k$.
+
+\begin{proof}
+On a finite simplex at any failure of $F'$ both terminal
+parts determined by $q$ omit $b$. Minimize the negative
+part omitting $b$, leaving the positive part unchanged.
+The new team still omits $F'$. Its successors outside
+$E'$ keep this whole negative part and any nonempty
+positive part. This yields a simplex on which $A$ holds,
+proving \eqref{inner}.
+
+In the displayed table $I$ means that $z$ is absent
+and $J$ that no marker is present. The failures of $E'$
+are exactly the points with $z$ present and both markers
+retained. They form a copy of $Z$, with $F'$ failing just
+at $z_0$. On this copy $V'$ reads $v$, by the two
+single-marker columns, $v\le u$ and the pure $Z$ column.
+We claim $U'$ reads $u$. If $u$ fails, keep just $k$
+with the given $z$. This forces $h$ and omits $b$, while
+$\ell$ holds by density of $u$ on the remaining mixed
+points. If $u$ holds, the only possible failure of $b$
+at an $h$ successor has marker $n$ alone and $v$ false.
+By regularity of $v$ we can advance to a terminal of
+$Z$ where $v$ is false. Together with $n$ this is a
+maximal point outside $K$ omitting $b$. Hence $\ell$
+failed already. This proves the claim. Thus $A_{E'}$
+fails at the unique failure of $F'$, proving the lemma.
+\end{proof}
+
+\section{Realizing the two regular regions}
+
+Take $X$ with the preceding table and take $Y=M_{\{s,t\}}$
+on two further vertices. Use $X\odot Y$ as the ambient
+space, assigning the first colour to $X$ and the second
+to $Y$. Declare a point active if any of the following
+conditions holds.
+\begin{enumerate}
+\item The $X$ part is present and omits $b$.
+\item The $Y$ part is the full pair.
+\item Both parts occur and some marker $n$ or $k$ is present
+in the $X$ part.
+\end{enumerate}
+This is a nonempty clopen downset missing all terminals.
+The prefix and product facts ensure that this is an active
+model for $H$.
+
+The region $\bp$ consists of an $X$ part omitting $b$ and
+one of $s,t$. The region $\bq$ consists of an $X$ part
+forcing $b$ and the whole pair $s,t$. In either region
+\begin{equation}\label{readr}
+                   r\text{ holds exactly when }S=\varnothing.
+\end{equation}
+Indeed a retained marker can be taken alone with one second
+vertex, giving $\bn$. Without a marker the third condition
+cannot apply.
+
+For a $\bq$ point with a marker we can pass to that marker
+alone on the first side. This still gives $\bq$, now with
+$r$ inaccessible in $\bq$. For a $\bp$ point with a marker
+there are two possibilities. If $z$ is absent or different
+from $z_0$, no successor in $\bp$ can drop all markers,
+by the pure column in the table. If $z=z_0$, advance $z$
+to a strict successor omitting $u$, retaining just one of
+the present markers. This gives the preceding case since
+$v\le u$. Thus \eqref{reg} holds.
+
+At $\bb$, points without markers force $\LL$. With markers,
+if $z$ is absent or different from $z_0$ then $\MM$ holds.
+If $z=z_0$, the same strict advance omitting $u$ gives
+a $\bb$ successor forcing $\MM$. This proves \eqref{bal}.
+In fact $\LL$ on $\bb$ holds exactly without markers and
+so requires $z=z_0$.
+
+Finally, outside $E$ the order is exactly $X$ with the
+whole second pair held fixed. The letter readings $a,Q$
+are $b,q$. For $a$ this is the test for absence of access
+to $\bx$. For $Q$ a point of $\bb$ sees $\bx$ and hence
+omits $Q$, while at a point of $\bq$ the reading is $r$,
+as in \eqref{readr}. Thus by Lemma~\ref{innerL}, $B_E(a,Q)$
+fails at the full root.
+
+A $\bb$ point with $\negg Q$ must have $z$ absent, since
+any present $z$ allows passage to a pure $Z$ terminal in
+the first coordinate while retaining the second pair.
+Such a $\bb$ point therefore retains both $n,k$.
+A $\bb$ point with $\LL$ requires $z=z_0$. The full root
+reaches both witnesses and is the unique failure of $G$.
+It follows that $D_B$ fails there. Together with
+Lemma~\ref{yes} this proves Theorem~\ref{main}, since we
+can include \eqref{reg} and \eqref{bal} among the finitely
+many tested formulas.\hfill$\square$
+
+\section{Scope and supporting facts}
+
+The reduction yields a particularly narrow necessary test.
+If $H\ne\ML$, a failure of transfer already occurs with
+two vertices on the second side, two markers on the first,
+and the rest supplied by a single rooted space $Z$.
+One can add the converse balance
+$(\LL\to F)\to(F\lor\MM)$, since a $\bb$ point failing
+$\MM$ retains $z_0$ and can drop all markers.
+This does not bound the number of theories in $\bb$.
+The regularity hypotheses differ from the cofinal
+decisions of \cite{co}. Here a point with both positive and
+negative successors is allowed. The construction gives no
+unconditional transfer for this last case.
+
+\subsection*{Prefix and product}
+
+For clarity, adjoining an isolated least predecessor preserves
+$H$-validity in the situation used here. For a given formula
+match all its subformula truths and omissions at the old
+root on a whole free $H$-space by structural completeness
+and disjunction. Use the prescribed compatible atom values
+at the new predecessor. Induct on subformulas there; an arrow
+uses its truth at the old root and the local condition.
+The algebra of the prefixed whole free space is its free
+algebra with a coatom inserted above all proper elements.
+To see validity take a fresh letter $j$ and a filter maximal
+omitting $j$ while containing $b\to j$ for all old proper
+$b$. Finite consistency follows by setting $j$ to the join
+of the finitely many $b$'s, still proper by disjunction.
+In the quotient every proper element is below $j$, by
+maximality. The old algebra embeds, since every old proper
+element, including a failed comparison, remains proper.
+With infinitely many old letters there is no greatest
+proper element, by adjoining a fresh disjunct. For old proper
+$b$ we have $j\to b=b$, as every proper element is below
+$j$. This gives the required subalgebra. This argument
+follows \cite{prefix}.
+
+For products with vertices one may first match a finite list
+of slices on a free space. More explicitly, for each subformula
+and each retained set of markers record its truth on the
+variable coordinate, including the pure slice. The readings
+are clopen upsets. Implication on a slice uses the conjunction
+of implications at all later slices, plus the constant tests
+from possible pure marker successors. Record the clopen atom
+slices, their persistence comparisons, and the pure-marker
+upper bounds as well. Applying structural completeness to
+the finite slice descriptions at the root preserves all
+comparisons everywhere and matches the original values by
+induction. Products of a free space with vertices validate
+$H$ by the two-guard construction \cite[Section 3]{cover}.
+It uses least restrictions to complementary regular guards,
+which lift independent advances, with one guard supplying a
+vertex and the other the original space. This proves the
+product assertion also for the prefixed space used above.
+
+\subsection*{Finite checks}
+
+The script \texttt{check\_regions.py} imports the family
+enumerator from \texttt{check\_downsets.py}. On at most
+five vertices with both pure regions it checks 2,406
+family and colour choices up to the choice of each colour's
+size. These include 595 instances of the minimal-part
+argument and 49 failures of $G$ at points satisfying
+\eqref{bal}. It also checks the readings of both translations
+on 1,091 inputs with a three- or four-vertex simplex in
+place of $Z$, totalling 212,407 active teams. The scripts
+test the local equations independently of the source theorem.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{woj}P.~Wojtylak, \emph{On a problem of H.~Friedman and its
+solution by T.~Prucnal}, Reports on Mathematical Logic 38
+(2004), 69--86.
+\bibitem{down}\emph{Two colours on a downset of teams},
+companion draft, \texttt{two-colour-downsets.pdf}.
+\bibitem{two}\emph{A single Medvedev theorem and two terminal
+colours}, supplied note, \texttt{ml-two-colour.tex}, Section 2.
+\bibitem{side}\emph{One constant pure side and the four conditions
+in the Medvedev uniqueness problem}, supplied note,
+\texttt{ml-one-side.tex}, Theorem 1.
+\bibitem{prefix}Supplied review, \texttt{friedman41-followup-review.tex},
+lemma on adjoining a predecessor.
+\bibitem{co}\emph{A sharp eight-vertex theorem for two colours},
+companion draft, \texttt{cofinal-decision.pdf}.
+\bibitem{cover}\emph{Successor requests at the root and its covers},
+companion draft, \texttt{cover-transfer.pdf}.
+\end{thebibliography}
+\end{document}

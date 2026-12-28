@@ -1,0 +1,482 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={Competing lifts at a common root},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}Competing lifts}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 26 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Req}{\mathcal J}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\Ter}{\operatorname{Ter}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\nil}{\mathord{\partial}}
+\newcommand{\rr}{\mathbin{\upharpoonright}}
+\newcommand{\st}{\mathbin{\ast}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\rightI}{\mathcal R_I}
+\newcommand{\finit}{\mathcal W}
+\newcommand{\extcl}{\mathcal E_I}
+\newcommand{\univI}{T_I}
+\newcommand{\fml}{\mathcal L}
+\newcommand{\al}{\Sigma}
+\newcommand{\mo}{m_i}
+\newcommand{\kw}{k}
+\newcommand{\oi}{\overline i}
+\newcommand{\RI}{\mathcal R_i}
+\newcommand{\vis}{\mathcal V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cw}{\operatorname{cw}}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\RG}{\mathcal R_G}
+\newcommand{\EG}{\mathcal E_G}
+\newcommand{\TG}{T_G}
+\newcommand{\mg}{m_G}
+\newcommand{\cls}{\mathcal C}
+\newcommand{\fs}{\mathcal S}
+\newcommand{\paral}{\mathrel{\Vert}}
+\newcommand{\ade}{\mathord{+}}
+\newcommand{\terset}{D}
+\newcommand{\full}{K}
+\newcommand{\tc}{\mu}
+\newcommand{\ineq}{\mathrel{\not\le}}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 26 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries Competing lifts at a common root\par}
+\vspace{5pt}
+{\large\color{slate}A partial result on the uniqueness of Medvedev logic\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+Consider a finite rooted frame validating a structurally
+complete intermediate logic with the disjunction property.
+We give a condition under which its points seeing all
+terminals have a bounded presentation on a Cartesian product
+with one factor per terminal. At the root, two incompatible
+advances in a single factor can force that factor to be a
+three-point fork. This excludes an explicit 25-point frame
+that satisfies independent lifting for disjoint colours
+and the cube condition on every interval. We also give a
+sufficient condition for a simplex cover using chains of
+join-irreducibles. These are partial results.
+
+\section{One coordinate per terminal}
+
+Let $H$ be as above, using substitution closure and
+single-conclusion finitary structural completeness. Work with
+a finite rooted frame $F$, least point $r$, terminal set $D$
+and $K$ the order of full points, which see every terminal.
+A bounded map is an increasing map taking each principal
+upset onto the principal upset of its value. A simplex is
+$M_V=(2^V\setminus\{\emp\},\supseteq)$ for a finite nonempty $V$.
+A simplex cover is a bounded surjection from such an order.
+Write $\ML$ for validity on all these orders. We use
+$H\subseteq\ML$ and the structural facts in \cite{full,guard}.
+In particular if $F$ validates $H$, each $x$ has a least
+extension $x\rr A$ seeing only terminals in $A\subseteq D$,
+using a formal greatest point if there are none. Put
+\[
+                    \pi_i(x)=x\rr(D\setminus\{i\}).
+\]
+Restrictions are increasing and compose by intersection.
+On disjoint parts of a partition one may independently
+advance the restrictions. These facts apply also to products
+with deletion of rooted Esakia spaces validating $H$ for
+clopen upset valuations, called $H$-spaces below.
+
+Call an immediate successor of $r$ in $K$ an atom.
+For $a,z\in K$ put
+\begin{equation}\label{test}
+  z\in N_i(a)
+    \quad\Longleftrightarrow\quad
+  \nexists w\in K\ \big(w\ge a,z,\quad\pi_i(w)=\pi_i(z)\big).
+\end{equation}
+If $K$ is a lattice, this means
+$\pi_i(a\vee z)\ne\pi_i(z)$. For a general $K$ we keep
+\eqref{test}. In particular $N_i(a)=\emp$ requires
+$\pi_i(a)=\pi_i(r)$.
+
+\begin{proposition}\label{axis}
+Assume $F$ validates $H$ and
+\begin{equation}\label{one}
+   \big|\{i\in D:N_i(a)=\emp\}\big|\le 1
+                        \qquad\text{for every atom }a .
+\end{equation}
+There are rooted $H$-spaces $Y_i$ with finitely many terminals
+and a continuous bounded surjection
+\[
+              h:\prod_{i\in D}Y_i\longrightarrow K
+\]
+for the ordinary Cartesian product. Varying only coordinate
+$i$ leaves $\pi_i h$ unchanged. Only the joint root maps to $r$.
+If a simplex covers $F$, these conclusions hold without
+\eqref{one}, and each $Y_i$ may be a simplex.
+\end{proposition}
+
+\begin{proof}
+When a simplex covers $F$, group the vertices by terminal
+image and retain the teams meeting all groups. This gives
+the required product and map by the full-point criterion
+\cite[Proposition 6]{full}. Pass to the cone of a maximal
+preimage of $r$.
+
+In the general case use a finite product with deletion
+of rooted $H$-spaces mapping continuously and boundedly onto
+$F$, initially $F$ itself. Minimize the vector counting
+non-vertex factors by the number of colours at their pure
+roots, largest sizes first. Colours of terminals are given
+by the map. It is enough to use factors with finitely many
+terminals. Indeed, on a finite product with a clopen map
+to a finite order one can always pass to such factors.
+On each piece with fixed presence of coordinates the clopens
+are finite unions of clopen rectangles. Take enough clopen
+upsets on each factor to decide these rectangles, and map the
+factor to the cone of its theory in the free $H$-space on
+these finitely many letters. These are continuous bounded
+surjections by compactness and separation by finite truth
+patterns. They have finitely many terminal images. The map
+descends to the resulting product and is bounded there by
+lifting from a representative. A vertex remains a vertex.
+
+Suppose a non-vertex factor has colour set $L$ of size at
+least two. Use the first part of the proof of
+\cite[Theorem 4]{full}, with
+$G$ the upset of points missing at least one colour of $L$.
+It gives an increasing extensive map $m_G:F\to F$ preserving
+supports and all $\pi_i$ for $i\in L$, with $m_G(r)>r$.
+For clarity, transfer that factor's finitely many rows over
+the other factors to a whole free space, including the
+reachable-row lists in the diagram. At the least theory of
+products in which every non-vertex pure row satisfies $G$,
+the value $s$ in the initial column satisfies $s\le m_G(r)$
+by agreement on relative right formulas \cite{guard}.
+Equality $s=r$ would let a product approximating this row
+replace the original factor by ones with strictly smaller
+colour sets. This contradicts minimality. This argument needs
+only the specified large factor, with no assumption on the
+smaller ones.
+
+Take an atom $a\le m_G(r)$. For $z\in K$ the point $m_G(z)$
+is full, above $a,z$, and has projection $\pi_i(z)$ for
+each $i\in L$. Thus $N_i(a)=\emp$ for all these $i$,
+contrary to \eqref{one}. Hence all factors have a single
+colour. Group by colour, using the product with deletion
+within each group. The full part is now the ordinary
+Cartesian product of the groups. All full lifts remain
+there, and the projection property follows by deleting the
+whole group. Restrict to the cone of a maximal preimage of
+$r$, which exists by compactness and closedness of the order.
+\end{proof}
+
+\section{An exclusion test at the root}
+
+Suppose $h$ is as in Proposition~\ref{axis}. Write $o_i$
+for the least point of $Y_i$, and $o$ for the tuple of these
+points. Say $i$ realizes an atom $a$ if advancing only
+coordinate $i$ at $o$ can give $a$. Every atom is realized
+by at least one $i$. In fact choose a lift, retain any one
+changed coordinate, and restore the others. Its label is
+above $r$ strictly and at most $a$.
+
+\begin{theorem}\label{fork}
+Suppose $i$ realizes $a$. Then $\pi_i(a)=\pi_i(r)$.
+If $N_i(a)$ is nonempty, there is a terminal $v$ of $Y_i$
+such that the following hold.
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+\item Every lift of every $z\in N_i(a)$ has $i$-coordinate $v$.
+Thus there is one $d>r$ satisfying $d\le z$ for all these $z$,
+with $\pi_i(d)=\pi_i(r)$.
+\item The least point of $Y_i$ not seeing $v$ covers $o_i$.
+Its value at the other initial coordinates is $a$.
+\item If $N_i(a)$ contains an atom $b$, then $d=b$ and $Y_i$
+is the three-point fork. Its two terminals realize $a,b$.
+For each atom $c$ distinct from both, some $j\ne i$ satisfies
+\begin{align}
+  &\pi_j(c)=\pi_j(r),\label{simple}\\
+  &\text{for }s=a,b\text{ there exists }u_s\ge s,c
+       \text{ with }\pi_j(u_s)=\pi_j(s),\
+                      \pi_i(u_s)=\pi_i(c).\label{cross}
+\end{align}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $k(y)$ for the value with $y$ in coordinate $i$ and
+all other coordinates initial. Take $k(y)=a$. The projection
+identity is immediate. If a lift of $z\in N_i(a)$ has
+$i$-coordinate $p$, then $p,y$ have no common terminal.
+Otherwise advance $p$ to such a terminal. The label stays
+in the same $\pi_i$-fibre and now dominates $a$ as well as
+$z$, contrary to \eqref{test}.
+
+Fix one such $z,p$ and one terminal $v$ above $p$.
+There are at least two terminals. The least point $e$
+of $Y_i$ missing $v$ exists by restriction, since finitely
+many terminals can be distinguished by clopen upsets.
+We have $o_i<e\le y$ and hence $k(e)=a$. The preceding
+argument with $e$ replacing $y$ shows that \emph{any}
+$i$-coordinate of a lift of any element of $N_i(a)$ sees
+only $v$, since $e$ sees every other terminal.
+
+If $o_i<w\le e$, then $k(w)=a$. The argument with $w$
+shows that $w$ cannot see $v$ either, so $w=e$.
+By the removal theorem \cite[Theorem 3]{remove}, the
+region seeing only $v$ is the singleton $\{v\}$.
+This proves (i) and (ii) with $d=k(v)$.
+
+If $b$ is an atom in $N_i(a)$, we have $r<d\le b$,
+so $d=b$. For $o_i<w\le v$ one has $k(w)=b$, hence
+$w=v$ by (i). Apply the same removal theorem, now
+with the inside region the points seeing only $v$.
+The region missing $v$ consists of a single terminal,
+which is $e$. A point seeing both terminals has label
+under $k$ at most both $a$ and $b$, hence $r$, so it
+must be $o_i$. This proves the fork assertion.
+
+A third atom $c$ needs a realizing coordinate $j\ne i$,
+giving \eqref{simple}. Advance $i$ and $j$ together, using
+the two choices for $i$ in turn and the same realization
+of $c$ for $j$. This gives exactly \eqref{cross}.
+\end{proof}
+
+For lattice $K$, use $u_s=s\vee c$ to test \eqref{cross},
+since if any value works, the least one does.
+There is also a useful consequence for a general $K$.
+If $N_i(a)$ contains two distinct atoms, (i) immediately
+rules out colour $i$ for $a$.
+
+\section{A frame passing all individual cube tests}
+
+Let $D=\{1,2,3\}$. Take $K$ to be the Boolean lattice on
+four atoms $a,b,c,t$, using each letter also for its
+membership bit. Write the three proper pair projections as
+\begin{equation}\label{example}
+  \pi_1=b\lor(t\land a),\qquad
+  \pi_2=c\lor(t\land b),\qquad
+  \pi_3=a\lor(t\land c).
+\end{equation}
+For each missing $i$ use its own pair of points $0_i<1_i$
+on support $D\setminus\{i\}$. Put $x\in K$ below a pair
+point if its bit in \eqref{example} is at most that point's
+bit. Both pair points are below their two terminals.
+Complete by transitivity, with no other strict relations.
+Thus $|F|=16+6+3=25$.
+
+The displayed projections give the least restrictions,
+and composing them with smaller restrictions works because
+each singleton support has just one point. Independent
+lifting for partitions holds. For a pair and a singleton
+the only possible nontrivial change while keeping all
+colours is a rise from zero to one on the pair, obtained
+by going to the greatest element of $K$. Deletions and
+partitions into singletons are immediate by restriction.
+
+For each interval $[x,y]$ of full points there exists an
+increasing map $\lambda:2^D\to[x,y]$ with endpoints $x,y$
+such that adding $i$ leaves $\pi_i$ invariant. This is the
+interval condition in \cite{review}. In fact let membership
+of $a,b,c$ increase from its initial to its final bit at the
+addition of $2,3,1$, respectively. If $t$ is fixed, this
+works by inspection. If $t$ changes, look for an $i$ for
+which $\pi_i$ is independent of $t$ throughout $[x,y]$.
+For $i=1$ this holds if $b\in x$ or $a\notin y$, and
+cyclically for the others. Use any such $i$ to turn on $t$.
+The only remaining interval is the entire lattice. There
+turn on $t$ only at $D$. Its three extra terms are then
+redundant, as all the other bits are already on.
+
+\begin{proposition}\label{examplefails}
+The frame \eqref{example} validates no intermediate logic
+having both properties in the question.
+\end{proposition}
+\begin{proof}
+Checking where addition of an atom never changes a bit gives
+\[
+\begin{array}{c|cccc}
+s&a&b&c&t\\ \hline
+\{i:N_i(s)=\emp\}&\{2\}&\{3\}&\{1\}&\emp .
+\end{array}
+\]
+For example, adding $a$ can change bit 1 above $t$, and
+changes bit 3 at the root. Each bit can depend on $t$.
+Thus \eqref{one} holds. If $F$ validated such an $H$, use
+Proposition~\ref{axis}. By cyclic symmetry suppose colour 1
+realizes $t$. Since $a\in N_1(t)$, apply Theorem~\ref{fork}
+to $t,a$ and the third atom $c$. Colour 2 violates
+\eqref{simple}, since $\pi_2(c)=1$. Colour 3 violates
+\eqref{cross}, since $\pi_3(t)=0$ but $\pi_3(t\vee c)=1$.
+There is no remaining choice.
+\end{proof}
+
+In particular this is not a counterexample to uniqueness.
+It shows exactly why the separate interval condition and
+independent lifting are insufficient, even on a Boolean
+lattice of full points.
+
+\section{A sufficient condition using chains}
+
+Suppose $F$ has the restriction and independent lifting
+properties of Section 1, and $K$ is a finite lattice.
+Let $T$ be its nonzero join-irreducibles, taking the root
+as zero. For $d\in T$ denote its unique lower cover by
+$d^-$ and put
+\[
+  C_d=\{i\in D:\ \pi_i(z\vee d)=\pi_i(z)
+                   \text{ for all } z\in K\text{ with }z\ge d^-\}.
+\]
+This only tests addition of $d$ where all its predecessors
+are already present.
+
+\begin{theorem}\label{chain}
+Suppose
+\begin{equation}\label{intersection}
+            \bigcap_{d\in B} C_d\ne\emp
+               \qquad\text{for every nonempty chain }B\subseteq T .
+\end{equation}
+There is a simplex cover of $F$ on at most
+$|D|+\sum_{t\in T}|C_t|$ vertices.
+\end{theorem}
+
+\begin{proof}
+For each $t\in T$ and $A\subseteq C_t$ put
+\[
+ L_t(A)=\{d\le t\text{ in }T:
+  \ \exists\text{ chain }B\subseteq T\text{ from }d\text{ to }t
+                \text{ with }\bigcap_{b\in B}C_b\subseteq A\}.
+\]
+A one-point chain is allowed. This is a downset of $T$,
+since a chain can be extended downwards, shrinking the
+intersection. The map is increasing, starts at $\emp$
+by \eqref{intersection}, and ends at $\dn t\cap T$.
+Adding $i$ to $A$ can add only $d$ with $i\in C_d$,
+by taking a witnessing chain that was not a witness before.
+
+For every $i$ take one spare vertex and one vertex for
+each $t$ with $i\in C_t$. On nonempty teams of that colour
+read the omitted indices, counting all as omitted when
+the spare is absent. This maps the simplex boundedly onto
+the inclusion order of omission sets. For a team using
+all colours let $A_t$ be the colours counting $t$ as
+omitted. Assign the full point
+\[
+                          h=\bigvee_{t\in T}\ \bigvee L_t(A_t).
+\]
+The empty join means the root. When coordinate $i$ advances,
+add the new join-irreducibles in increasing order. For
+each new $d$ all the join-irreducibles below $d$ strictly
+are already included. Thus the join so far is at least
+$d^-$, and since $i\in C_d$, its $\pi_i$ does not change.
+This also proves invariance for incomparable settings of
+coordinate $i$ by comparison with its initial setting.
+
+For $y\ge h$ set $A_t=C_t$ for every $t\le y$, leaving
+all other $A_t$ unchanged. These are independent additions
+of effective omissions, so they can be realized by shrinking
+each colour team. Every new contribution is at most $y$
+and all its join-irreducibles occur. This proves boundedness.
+The initial tuple gives the root. Finally complete any
+partial team arbitrarily, evaluate the full tuple and
+restrict to the actual support. The invariances make the
+result independent of the completion. Independent lifting
+gives boundedness on partial teams as in \cite[Proposition 6]{full}.
+\end{proof}
+
+The hypothesis is exact for the following way of choosing
+the downsets $L_t$. Require increasing membership bits
+from zero to one, with the bit of $d\le t$ allowed to
+depend only on $A\cap C_d$. The construction above has
+these properties, since every witnessing intersection is
+contained in $C_d$. Conversely start with $t$ present at
+$C_t$ and follow any chain downwards from $t$. At each
+next $d$ it is already present by downward closure, and
+one can discard all bits outside $C_d$ without losing it.
+An empty intersection on the chain would force the last
+member present at the empty set. This necessity is only
+for these downsets, not for arbitrary simplex covers.
+
+\begin{corollary}
+Suppose $F$ validates $H$ and $K$ is an atomistic lattice.
+If the atoms all admit at least one $i$ with $N_i(a)=\emp$,
+then $F$ has a simplex cover on $|D|+|T|$ vertices. If \eqref{one} holds, the same conclusion
+follows when for every atom $a$ each $i$ with $N_i(a)\ne\emp$
+is ruled out by Theorem~\ref{fork}.
+\end{corollary}
+\begin{proof}
+In an atomistic finite lattice the join-irreducibles are
+the atoms. Use just one eligible colour for each, as all
+chains of atoms have length one. In the second assertion
+Proposition~\ref{axis} supplies a realizing coordinate, so
+it must be eligible.
+\end{proof}
+
+\subsection*{Comparison with the projection condition}
+
+This argument uses the effective omissions from the supplied
+review \cite{review}. It does not require all projection
+fibres to have greatest elements. For example, use the same three-colour
+construction as in Section 3, now with the Boolean lattice
+on three atoms $a,b,c$ and the projections
+\[
+             \pi_1=b\land c,\qquad\pi_2=a\land c,\qquad
+             \pi_3=a\land b.
+\]
+All three zero fibres have two incomparable maximal
+elements. None of the projections is constant. Yet $a,b,c$
+can use colours $1,2,3$ respectively, giving a six-vertex
+cover. This count is exact. A saturated four-point chain
+of full points lifts to four nested teams. The smallest
+still needs three vertices and each strict step consumes
+at least one more.
+\par Conversely the negative test
+in Section 2 makes no assertion that all nonempty
+$N_i(a)$ can be excluded. General full orders and the
+absence of a finite frame hypothesis in the original
+problem remain substantial limitations.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{full}\emph{Lifting at points seeing every terminal},
+companion draft, 26 December 2026.
+\bibitem{guard}\emph{A transfer theorem for arbitrary guards},
+companion draft.
+\bibitem{remove}\emph{Removing a terminal at the root},
+companion draft.
+\bibitem{review}\emph{Finite frames and free algebras in
+Friedman's Problem 41}, supplied note
+\texttt{friedman41-followup-review.tex}, section on more than
+two terminal points.
+\end{thebibliography}
+\end{document}

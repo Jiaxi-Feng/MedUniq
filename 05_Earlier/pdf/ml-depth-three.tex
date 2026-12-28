@@ -1,0 +1,560 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hmargin=1.04in,vmargin=.97in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\sig}{\sigma}
+\newcommand{\nr}{\neg_R}
+\newcommand{\ga}{\Gamma}
+\newcommand{\dep}{\operatorname{dp}}
+\newcommand{\type}{\operatorname{tp}}
+\newcommand{\Act}{\mathcal A}
+\newcommand{\oms}{\mathcal O}
+\title{Six vertices for depth-three observations\\in the Medvedev uniqueness problem}
+\author{Research note}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. Consider a dense proposition $p$ implied
+by a regular parameter $C$. Counting $p,C,\neg C$ as atoms,
+there are exactly 62 possible theories through implication depth
+three at points of the free model of $H$. Every one occurs on a
+Medvedev simplex with at most six vertices. This bound is sharp.
+Consequently $H$ agrees with Medvedev logic on all conclusions
+of depth at most four under the stated premise. The proof works
+by adjoining a row and a column to a cone and by changing the
+valuation on pairs of vertices. We give all the realizations
+explicitly. Agreement without a depth bound is left open.
+\end{abstract}
+
+\section{Depth and the statement}
+
+Write $\ML$ for validity on the orders
+$M_V=(2^V\setminus\{\eps\},\supseteq)$, where $V$ is finite
+and nonempty. The points are called teams. Throughout, $H$ is a
+structurally complete intermediate logic with the disjunction
+property. We use $\mathsf{KP}\subseteq H\subseteq\ML$ \cite{woj}.
+Put
+\[
+ C=\neg\neg q,\qquad I=\neg q,\qquad
+ \ga=\neg\neg p\land(C\to p).
+\]
+A test $L$ uses the atoms $p,C,I$ and constants $\bot,\top$.
+Its depth is zero on these symbols, the maximum at meets and
+joins, and one plus the maximum at implications. In particular
+the internal negations defining the two guards cost nothing.
+Under the displayed definitions $I$ is equivalent to $\neg C$.
+By \cite[Theorem 1]{one}, agreement on all $\ga\to L$, with
+unbounded depth, is equivalent to $H=\ML$.
+
+We use the prime-filter model $X$ of the countably generated
+free $H$-algebra with its canonical valuation. Allow substitutions
+for $p,q$. A point of $X$ or of a valued simplex is considered
+only when it forces $\ga$. Its $k$-type records the tests of
+depth at most $k$ true there.
+
+\begin{theorem}\label{main}
+The numbers of types at depths $0,1,2,3$ are respectively
+$5,8,14,62$, both on $X$ and on finite simplices.
+Every $3$-type is realized at the root of a simplex on at most
+six vertices. Six is best possible.
+\end{theorem}
+
+\begin{corollary}\label{depth}
+For $\dep L\le4$ we have $\ga\to L\in H$ iff $\ga\to L\in\ML$.
+For $L=P\to Q$ with $\dep P,\dep Q\le3$, validity on at most
+six vertices suffices, and this is sharp.
+\end{corollary}
+\begin{proof}
+Failure of $P\to Q$ is witnessed at a point forcing $P$ and
+omitting $Q$. Apply the theorem there. For a general $L$ of
+depth at most four, write $L$ using only meets and joins of
+atoms, constants and implications of the indicated form.
+At a point of failure in $X$, realize each failing constituent
+on a separate simplex, restricting to a witnessing team for
+each failing implication. Take the disjoint union of the vertex
+sets and retain the old valuations on their teams. On teams
+meeting several blocks let $q$ be false and let $p$ hold
+exactly when every vertex has colour $C$. This is persistent
+and forces $\ga$. Every required omission persists down to the
+root. The other direction follows from $H\subseteq\ML$.
+Sharpness is proved in Section~\ref{count}.
+\end{proof}
+
+\section{Observations on a cone}
+
+Write $\type_0$ for the current atom values. Recursively record
+\[
+ \type_{k+1}(s)=
+ \big(\type_0(s),\{\type_k(t):t\ge s\}\big).
+\]
+This gives exactly the types above. Indeed, each record is
+described by forcing one formula and omitting another, both
+of the indicated depth. To exclude a successor forcing $P$
+and omitting $Q$, use $P\to Q$. To require such a successor,
+omit this implication. Combine all required truths by a meet
+and all omissions by a join. Conversely the record decides
+the formulas by induction. Finiteness at each level follows
+at once. In particular every type realized on a simplex occurs
+in $X$, since the implication excluding it under $\ga$ is
+outside $\ML$, hence outside $H$.
+
+We describe the model facts used in the proof. See
+\cite[Section 2]{upper} for the restriction and product results
+and \cite[Section on the two constant sides]{one} for the
+relative unary calculation. The root of $X$ is the theorem
+filter by disjunction. Any finite list of truths and omissions
+realized together can be realized at this root after substitution.
+Indeed the implication from the meet of the truths to the join
+of the omissions fails in $H$. Structural completeness supplies
+the substitution. We may repeat this step for a new observation
+while keeping theorems from the first step, by applying the
+second substitution to the input letters of the first.
+
+Call a terminal of colour $I$ a row and one of colour $C$ a
+column. Points of one colour alone are pure. A mixed point sees
+both colours. Terminal colours determine the two regular guards.
+Put
+\[
+ e=C\lor I,\qquad d=I\to p,\qquad n=p\to e,\qquad
+ l=n\to e,\qquad j=l\to(e\lor p).
+\]
+A mixed point is \emph{upper} if it forces $d$, and \emph{active}
+otherwise. Each mixed point extends to a maximal mixed point,
+called an edge. In $X$ this follows by maximizing omission of
+$e$. The two least pure restrictions at such a point must be
+terminals, since one can lift separate advances of the
+restrictions. Thus its only strict successors are one row and
+one column. The sign of the edge is positive if it forces $p$
+and negative otherwise. Every edge is upper by density.
+At mixed points $n$ says all signs are negative, and $l$ says
+all are positive.
+
+At upper points use the first true entry of $p,n,l,j,\top$
+to name the five types $1,2,3,4,5$. Their lists of accessible
+upper types, including themselves, are
+\[
+                     1,\quad 2,\quad 13,\quad 124,\quad 12345.
+\]
+In particular a point of type 3 omits $p$ despite all signs
+being positive. Types 4 and 5 see both signs. Type 5 sees a
+type 3 and type 4 does not. The only nondefinitional access
+in the lists is from 5 to 4, by the relative Scott law.
+On a simplex one can change one endpoint at a time between
+opposite edges. Two consecutive edges of opposite signs have
+union of type 4.
+
+There are three pure types, $C$, $I$ with $p$, and $I$ without
+$p$. They remain distinct at all depths. At depth zero there
+are two more atom values, mixed with or without $p$. At depth
+one the upper types split as $1,2,345$. The active points
+see all three pure types and split according to whether they
+see any positive edge. At depth two the upper classes are
+$1,2,3,45$. Here and below juxtaposition of digits denotes a
+single class when used in a partition.
+
+\begin{lemma}\label{labels}
+The active classes at depth two are as follows.
+\[
+\begin{array}{cl}
+ \toprule
+ A&\text{only negative signs}\\
+ B&\text{only positive signs, no access to 3}\\
+ T&\text{only positive signs, access to 3}\\
+ x,y,z,w&\text{both signs, with bits }00,01,10,11\text{ respectively}\\
+ \bottomrule
+\end{array}
+\]
+The first bit says that some upper point of type 3, 4 or 5 is
+accessible. The second says that an active point of class $A$
+is accessible. At depth three an active point is determined
+exactly by its set $\Act$ of accessible active classes and the
+set of accessible upper classes among $1,2,3,45$.
+\end{lemma}
+\begin{proof}
+An edge of either sign gives the corresponding depth-one
+upper class 1 or 2. Access to 345 is exactly the first bit,
+and access to an active point without a positive edge is
+exactly the second. An active point with a positive edge
+already supplies its own depth-one active class. These are
+all the depth-one observations. At the next step all pure
+types are mandatory. The assertion follows from the record
+recursion.
+\end{proof}
+
+\section{Two restrictions on coexistence}\label{restrictions}
+
+For an active observation write $Z$ for access to upper type
+3 and $F$ for access to upper type 5. Record $F$ even though
+it is not needed for depth three. We say that a class occurs
+when it belongs to $\Act$. All these tests and their failures
+are finite observations. For example, exclusion of a class
+is the implication excluding its describing pair.
+
+We give the details of the construction with raw inputs. Use
+structural completeness to move the entire observation to
+the root, including $\ga$. Denote the substitution by $\sigma$.
+Any exclusion true at this root is now a theorem with $\sigma$
+applied. It holds on every simplex for arbitrary values of the
+input letters of $\sigma$, called raw letters. A terminal carries
+a Boolean assignment of these letters. On a pair the set of true
+raw letters (its mask) may be any subset of their intersection.
+On a simplex we can prescribe such masks independently and
+put the empty mask on larger teams. Different vertices may
+have the same terminal assignment.
+
+We also use the following instance of the product lemma
+\cite[Lemma 6]{lift}, \cite[Section 2]{upper}. To a principal
+cone $Y$ in $X$ we may adjoin one or two vertices by the product
+with deletion. A point retains a point of $Y$, a nonempty
+set of new vertices, or both. Successors can advance the
+$Y$-coordinate and delete components or vertices, retaining
+something. The product validates $H$ for persistent inputs
+clopen on each part. Keep all original inputs on $Y$. We
+may prescribe a compatible mask between a new vertex and
+any specified terminal of $Y$, one choice per raw assignment.
+Indeed on the slice with that new vertex take the mask where
+all terminals of the retained cone point have the specified
+assignment on the finitely many relevant letters, intersected
+with the actual input values there. Elsewhere use the empty
+mask. The uniform assignment condition is a regular guard.
+This gives persistent clopen inputs. Separate assignments
+can be treated together, and the slice retaining $Y$ and
+both new vertices can have empty inputs. Edges crossing to
+a new vertex use terminals of $Y$. This follows directly by
+advancing the retained coordinate. For a simplex $Y$ the
+same operation is ordinary adjunction of vertices.
+
+\begin{lemma}\label{small}
+If $x$ or $y$ occurs then $x$ occurs. Under the substitution
+above there is a raw simplex on two rows $a,b$ and one column
+$c$ with opposite signs at $ac,bc$ and $p$ omitted on the pure
+pair $ab$.
+\end{lemma}
+\begin{proof}
+Take a witnessing cone for $x$ or $y$ and specialize again.
+It sees both signs and no upper point with both signs. For
+this composite substitution, a row assignment has the same
+sign against every column with every choice of mask. Two
+opposite choices give a simplex with that one row and two
+columns, using copies if necessary. It is upper with both
+signs, contrary to the new exclusion. The two signs at the
+new root therefore supply two rows giving opposite signs
+against a single column. On this triple the pure pair must
+omit $p$, again by the exclusion. The triple has class $x$,
+since neither singleton row omits $p$. Read the values of
+the second substitution on the triple as raw inputs to the
+first. If $x$ had been excluded at the original root the
+triple would contradict that theorem.
+\end{proof}
+
+\begin{lemma}\label{obstruction}
+Suppose both an upper point with both signs and an upper point
+of type 3 are accessible. If $z$ is absent, then $F$ holds and
+$x$ is absent.
+\end{lemma}
+\begin{proof}
+Take the original substitution as above. In particular
+exclusion of $z$ holds on all the products just described.
+Let $Y$ be the cone of a point of type 3. Every edge of $Y$
+is positive, and every pure row point of $Y$ forces $p$.
+Fix any terminal row $r$ and terminal column $d_0$ of $Y$.
+
+\smallskip
+\noindent\emph{A constraint on pure pairs.}
+If a raw row $t$ admits a negative edge to $d_0$, then the
+pure pair $rt$ forces $p$ for \emph{every} compatible mask.
+To see this, adjoin $t$ to $Y$, prescribing that negative edge
+and any mask on $rt$. A pure omission there makes the root
+active. It sees both signs and type 3. It cannot see $A$.
+Indeed, a mixed successor retaining a row and a column of
+$Y$ sees a positive edge within $Y$. A mixed successor
+retaining no old row has only $t$ on its row side and is
+upper. There is no new column. This would give $z$.
+
+\smallskip
+\noindent\emph{Forcing access to type 5.}
+Suppose $F$ fails. Every row of $Y$ must give a positive
+edge to every new column, for every mask. Adding just such
+a column preserves upperness, and a negative edge together
+with the old type 3 would give type 5. Now take any negative
+raw edge $tc$ available from the original observation, adding
+both its endpoints as new vertices to $Y$. If the root is
+upper it has type 5. If active it has class $z$, since a
+mixed successor retaining any old row sees a positive edge
+to any retained column, and a successor with $t$ alone on
+the row side is upper. Both cases are impossible.
+
+\smallskip
+\noindent\emph{Excluding $x$.}
+Suppose the triple of Lemma~\ref{small} exists, with $ac$
+positive and $bc$ negative. Add a copy of the column $d_0$
+to the triple, choosing any admissible masks to $a,b$.
+If both new signs are positive, $b$ changes sign across
+columns, so an upper point sees both signs. The full team
+is active, and no column is negative on both rows. This
+gives $z$.
+
+If the new signs are opposite, take just the column $d_0$
+with $a,b$ and a copy of $r$. Give $r d_0$ a positive mask
+from $Y$. Such a mask exists by lifting the terminals and
+taking a maximal mixed successor there. By the constraint
+on pure pairs, $r$ and the negative row force $p$ on their
+pair. Together with $d_0$ they give an upper point with both
+signs. The full team is active by $ab$, with just one negative
+row, hence has class $z$.
+
+Finally, if both new signs are negative, both $ra$ and $rb$
+force $p$ for every mask. Use the original triple with $r$
+added, choosing either available sign for $rc$. Pair $r$
+with the opposite row to get an upper point with both signs.
+The negative rows are either $b$ alone or $b,r$ together.
+In both cases their pure team forces $p$. Again we obtain
+$z$, exhausting the cases.
+\end{proof}
+
+\section{Realization with upper points of both signs}\label{real}
+
+Assume the point is active and can reach an upper point with
+both signs. Its upper spectrum is $124$, $1234$ or $12345$.
+We now show that the following conditions on the nine flags
+$A,B,T,x,y,z,w,Z,F$ are exact. Arrows here express ordinary
+conditions on membership.
+\[
+\begin{gathered}
+ w\ \Leftrightarrow\ A,\qquad A\ \text{or}\ z,\qquad
+ y\ \Rightarrow\ A\ \text{and}\ x,\qquad
+ (F\ \text{or}\ T)\ \Rightarrow\ Z,\\
+ Z\ \text{and absence of }z\ \Rightarrow\
+             F\ \text{and absence of }x .
+\end{gathered} \tag{1}
+\]
+Indeed the root itself has class $w$ or $z$ according to
+$A$. The other necessities follow by definition and
+Lemmas~\ref{small} and \ref{obstruction}.
+
+Here is a convention for all the constructions. Use a finite
+row set and one or more columns. Give $q$ precisely to pure
+column teams. Write $ab$ for the set $\{a,b\}$, and similarly
+for larger sets. Specify a family $\oms$ of row sets of size
+at least two. A pure row team omits $p$ exactly when it
+contains a member of $\oms$. Pure column teams force $p$.
+On a mixed team $p$ holds just when
+\begin{enumerate}
+\item its row set contains no member of $\oms$,
+\item all its edges are positive, and
+\item it contains no specified exceptional mixed team.
+\end{enumerate}
+Each exception has all signs positive and satisfies the first
+condition. It has at least three vertices. These instructions
+are persistent and give $\ga$. A mixed team is active exactly
+when its row set contains a member of $\oms$. It sees $A$
+exactly when some retained column is negative on a whole
+member of $\oms$ in that row set. It sees 3 exactly when it
+contains an exception. It sees 5 exactly when it contains an
+exception together with a negative edge whose joint row set
+contains no member of $\oms$. Access to an upper point with
+both signs is equivalent to a change of sign within one row
+or opposite signs in one column on a pair outside $\oms$.
+For the last claim, two arbitrary opposite edges can be linked
+by edges changing one endpoint at a time within the upper
+team. These rules will check the constructions.
+
+\subsection*{When $z$ occurs}
+
+First assume that $B$ and $Z$ do not both hold without $T$.
+Use negative rows $a,b$ and positive rows $r,s,t$ against
+one column. Start $\oms$ with $ars$ and add the following
+sets when the indicated conditions hold:
+\[
+\begin{array}{c|cccccc}
+ \text{condition}&A&x&y&B&T& Z\text{ without }F\\
+ \hline
+ \text{add to }\oms&ab&ar&br&rs&rst&ast,\ bst
+\end{array}
+\]
+For $Z$ use the sole exception $st$ with the column. The
+team with rows $ars$ has class $z$ since $as$ gives access
+to an upper point of both signs. The only possible opposite
+pairs in $\oms$ are $ar,br$. Hence $x$ occurs exactly as
+specified, and $y$ requires both pairs together with $ab$.
+On positive rows the only potential generators of omissions
+are $rs,rst$. If $B$ and $Z$ both hold, their union gives
+$T$ as required in this case. With $T$ alone among $B,T$,
+the triple $rst$ contains the exception, so no $B$ occurs.
+The two last sets in the table block precisely the unwanted
+access to type 5.
+
+Now let $B,Z$ hold and $T$ fail. Use rows $a,b,s,t$ and
+two columns $c_1,c_2$. The positive row sets are $st$ and
+$abst$ respectively. The sole exception is $stc_1c_2$.
+Start $\oms$ with $ast$ and add
+\[
+ \begin{array}{c|cccc}
+ \text{condition}& A & x & y & F\text{ absent}\\
+ \hline
+ \text{add to }\oms& ab & as & bs & bst
+ \end{array}
+\]
+The rows $ast$ with both columns give $z$ by the change at
+$a$, and with $c_2$ alone they give $B$. No all-positive
+active team contains the exception. Only $c_1$ contributes
+to $A,x,y$, and the checks are the same as before. If $F$
+is required and $y$ absent, $bst$ with both columns gives
+type 5. If $F$ is forbidden, the exception cannot be extended
+by either negative row while remaining upper.
+
+This leaves $F$ and $y$ both required in the second construction.
+Then all flags except $T$ are required. Use rows $a,b,s$ and
+three columns with respective positive sets $\eps,s,bs$.
+Take all row pairs in $\oms$ and the exception $sc_2c_3$.
+The single row $s$ on all three columns gives 5. The rows
+$bs$ give $B$ on $c_3$, $x$ on $c_2$, and $z$ on $c_2c_3$.
+All rows on $c_2$ give $y$, and the first column gives $A$.
+Only $s$ is positive on both exception columns, ruling out $T$.
+
+\subsection*{When $z$ is absent}
+
+Here $A,w$ are required. The following constructions cover
+all choices in (1).
+\begin{enumerate}
+\item If $B,T,x$ are absent, use two negative and two
+positive rows with a single column. Take just the negative
+pair in $\oms$. If $Z$ is required take the positive pair
+with the column as exception. Adding one negative row then
+gives 5. Every active team sees $A$.
+\item If $Z$ is absent and at least one of $B,x$ is required,
+use two columns. The second is entirely negative. On the
+first take two positive rows if $B$ is required and one
+otherwise. Take two negative rows if $y$ is required,
+one if $x$ but not $y$ is required, and none otherwise.
+Let $\oms$ consist of all row pairs. There is no exception.
+Only the first column can give $x$ or $y$. Every active
+team retaining the second sees $A$. A positive row changing
+sign gives an upper point with both signs.
+\item If $T$ is required, $x,y$ are absent by (1).
+Use three rows $a,b,s$, one entirely negative column and
+one entirely positive column. Take $abs$ in $\oms$ and
+add $ab$ if $B$ is required. Take $bs$ with the positive
+column as exception. Keeping both columns with these two
+rows gives type 5. All teams of both signs retain the
+negative column, so if active they see $A$.
+\item The remaining case has $B,Z$ present and $T,x,y$
+absent. Use three rows $a,b,s$ with positive sets $s,abs$
+on two columns. Take $\oms=\{ab\}$ and the exception
+$sc_1c_2$. Adding $a$ to this exception gives 5. Every
+active team retains $ab$, giving $B$ on the second column
+alone and access to $A$ whenever the first is present.
+On that first column either negative row paired with $s$
+gives an upper point with both signs.
+\end{enumerate}
+All these constructions use at most six vertices.
+
+\section{The remaining types and the bound}\label{count}
+
+For a cone with no upper point seeing both signs, we may
+first pass to some finite simplex with exactly the observation
+in question, by \cite[Theorem 1, part 1]{upper} excluding
+type 4. Indeed, put the finite list of required truths and
+omissions into a single implication excluding their joint
+occurrence. The theorem applies under $\ga$ and the exclusion
+of 4. This use of the earlier result gives no fixed size
+bound. We now obtain one directly.
+
+If only negative signs occur at an active point, we get
+$\Act=\{A\}$. If only positive signs occur and $Z$ fails,
+we get $\{B\}$. With positive signs and $Z$ we get $\{T\}$
+or $\{B,T\}$. For the first two singleton cases use two
+rows with their pair in $\oms$ and one column. For $T$
+use three positive rows $r,s,t$ with $rst$ in $\oms$ and
+$st$ with the column as exception. Add $rs$ to $\oms$ to
+obtain $B$ as well.
+
+Suppose both signs occur but no upper point sees both.
+Every row has a fixed sign against all columns. Every opposite
+pair of rows omits $p$ on the pair, by adjoining any column.
+In particular $x$ occurs. The following are exact:
+\[
+ y\ \Leftrightarrow\ A,\qquad z\ \Leftrightarrow\ Z,\qquad
+ w\ \Leftrightarrow\ (A\text{ and }Z),\qquad
+ T\ \Rightarrow\ Z,\qquad
+ (B\text{ and }Z)\ \Rightarrow\ T.
+\]
+For $y$ add one positive row to a negative active row set
+with just one column. For $z$ add one negative row to a
+type 3 witness. For $w$ take the union of the $A$ and type 3
+witnesses. For the last implication take the union of the
+two positive witnesses. The reverse restrictions follow
+from the definitions.
+Use one column, two negative and three positive rows $r,s,t$
+(the letters name the positive rows). Include every opposite
+pair in $\oms$, the negative pair for $A$, $rs$ for $B$,
+and $rst$ for $T$. Use $st$ with the column as exception for
+$Z$. This gives all the indicated choices on six vertices.
+
+The three pure types require at most two vertices. The five
+upper types have their full successor lists already given.
+Use a single column with no pure omissions. For 1 and 2 use
+one edge of the required sign. For 3 take two positive rows
+with their mixed union exceptional. For 4 take two opposite
+rows. For 5 add a negative row to the realization of 3.
+These types are distinct at depth three.
+
+\begin{proof}[Count and sharpness in Theorem~\ref{main}]
+For the active points of Section~\ref{real}, when $z$ occurs
+there are five choices for $(A,x,y)$ and six for $(B,T,Z)$.
+When $z$ is absent there are six choices with $Z$ absent
+and four with $Z$ present. This gives 40 depth-three types.
+If $F$ is recorded separately the count becomes 60, since
+in the first case four of the six choices admit either
+value of $F$. The remaining active points give one negative,
+three positive and $2(2+3)=10$ two-sign types by the preceding
+paragraphs. Adding the eight pure and upper types gives
+$40+1+3+10+8=62$. The earlier partitions give $5,8,14$,
+since each of their classes now has a witness.
+
+Require $A$ and $T$ and forbid upper points with both signs.
+At least two negative rows are needed for $A$. For $T$ one
+needs at least two positive rows and a column. With just
+these three vertices on the positive side, a positive active
+team has no upper subteam of type 3, since each smaller mixed
+team is an edge. Thus at least six vertices are needed in
+all. The construction with one column above realizes this
+case. Taking the implication excluding one such complete
+$3$-type gives sharpness also in Corollary~\ref{depth}.
+\end{proof}
+
+The result constrains a potential separator in the normalized
+language only. At the next step one must realize an entire
+prescribed set of the 62 types without introducing a forbidden
+one on any subteam. Merely placing their individual realizations
+on disjoint blocks does not control the types of teams meeting
+several blocks.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{woj} P. Wojtylak, \emph{On a problem of H. Friedman
+and its solution by T. Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{one} \emph{One constant pure side and the four conditions
+in the Medvedev uniqueness problem}, \texttt{ml-one-side.tex}.
+\bibitem{upper} \emph{Which upper types suffice for the uniqueness
+problem for Medvedev logic?}, \texttt{ml-upper-types.tex}.
+\bibitem{lift} \emph{Lifting valuations on finite simplices and the
+uniqueness of Medvedev logic}, \texttt{ml-simplex-lifting.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,604 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hmargin=1.04in,vmargin=.96in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\sig}{\sigma}
+\newcommand{\nr}{\neg_R}
+\newcommand{\De}{\Delta}
+\newcommand{\M}{\mathcal M}
+\newcommand{\EX}{\mathsf X}
+\newcommand{\EY}{\mathsf Y}
+\newcommand{\EA}{\mathsf A}
+\newcommand{\EU}{\mathsf U}
+\newcommand{\ES}{\mathsf S}
+\newcommand{\EV}{\mathsf V}
+\title{Changing columns and exact depth-four types\\in a test for Medvedev uniqueness}
+\author{Research note}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose a dense proposition implied by a regular parameter
+holds at a mixed point exactly when it holds at every accessible
+mixed edge. On this class the free model of any structurally
+complete intermediate logic with disjunction and the finite
+Medvedev simplices have the same 65 depth-four types. Each
+mixed type has a realization with one vertex of the parameter
+colour and at most six other vertices. Seven vertices in total
+are necessary. The proof transfers a constraint on coexistence
+from a fixed column to different columns. The corresponding
+test for theoremhood gives agreement through depth five.
+With no depth restriction the test is equivalent to unrestricted
+uniqueness.
+\end{abstract}
+
+\section{One step in depth}
+
+Write $\ML$ for validity on the simplices $M_V$ of nonempty
+subsets of a finite nonempty set, ordered towards smaller
+subsets. Let $H$ be a structurally complete intermediate
+logic with the disjunction property. We use $H\subseteq\ML$
+and the model facts recalled in \cite[Sections 2--3]{depth}.
+In the notation of that note put
+\[
+\begin{gathered}
+ C=\neg\neg q,\quad I=\neg q,\quad e=C\lor I,\quad d=I\to p,\\
+ n=p\to e,\qquad l=n\to e,\qquad
+ \Gamma=\neg\neg p\land(C\to p),\qquad
+ \De=\Gamma\land(l\to(e\lor p)).
+\end{gathered}
+\]
+Depth counts $p,C,I$ as atoms. A type through depth $k$ records
+the formulas of depth at most $k$ true at a point. A point
+omitting $e$ is mixed. A maximal mixed point is an edge,
+positive if $p$ holds there and negative otherwise. The last
+requirement in $\De$ says that all-positive mixed points force
+$p$. It combines the conditions $D,G$ of \cite{one}, since
+$p$ implies $d$.
+
+\begin{theorem}\label{main}
+Under $\De$, exactly 65 types through depth four occur in
+the free prime-filter model of $H$, allowing substitutions.
+The same types occur on simplices. Every mixed type occurs
+with one $C$-vertex and at most six $I$-vertices. Seven
+vertices are necessary even if the number of $C$-vertices
+is unrestricted. If we also record access to a point of class
+$\EV$ seeing $\ES$ as defined below, the count is 85 with
+the same bound.
+\end{theorem}
+
+\begin{corollary}\label{valid}
+For every test $L$ of depth at most five,
+$\De\to L\in H$ iff $\De\to L\in\ML$. When $L=P\to Q$ with
+$P,Q$ of depth at most four, the sharp bound is seven vertices.
+\end{corollary}
+\begin{proof}
+For a single implication apply Theorem~\ref{main} to a witness.
+For a general test write it as a lattice expression in such
+implications, constants and atoms. For each constituent failing
+at a common point, take a simplex witnessing its failure.
+Join the vertex sets disjointly. Keep the original signs and
+give every new edge negative sign. On pure row teams meeting
+several blocks omit $p$, and on pure column teams force it.
+On mixed teams let $p$ mean all edges are positive. This agrees
+with the old values. Any mixed team meeting several blocks has
+a new edge, so persistence and $\De$ hold. Use $q$ on pure
+column teams. The combined root still omits all the required
+constituents. The converse uses $H\subseteq\ML$. As in
+\cite{depth}, the implication excluding a type requiring
+seven vertices gives sharpness.
+\end{proof}
+
+By \cite[Theorem 1]{one} agreement for all $\De\to L$ with
+no depth bound is equivalent to $H=\ML$.
+
+\section{Reading the mixed order}
+
+Write $\M$ for the induced order of mixed points in a cone
+with mixed root satisfying $\De$. In $\M$ use the three values
+\[
+                     u=d,\qquad v=p,\qquad i=n.
+\tag{1}
+\]
+In this order $u$ is dense, since every edge forces $d$.
+Here $i$ is the negation of $v$, and $v$ is regular by $\De$.
+We also have $v\le u$. Thus (1) satisfies the inner version
+of $\Gamma$, with $u,v,i$ for $p,C,I$. We do not assume that
+the order $\M$ validates $H$. Formulas on $\M$ are read in
+the original cone by replacing bottom by $e$ and each atom by
+its value joined with $e$. All readings are true outside
+$\M$. We call observations on $\M$ \emph{inner}, and those in
+the original model \emph{outer}.
+
+\begin{lemma}\label{shift}
+Two mixed points have the same outer $(k+1)$-type exactly when
+they have the same inner $k$-type, for every $k\ge0$.
+\end{lemma}
+\begin{proof}
+For $k=0$ the three values in (1) are visible at outer depth
+one. Conversely, a mixed point sees both pure truths, and the
+pure $I$-omission just when $d$ fails. Its current $p$ and
+access to a mixed truth of $p$ are given by $p$ and failure
+of $n$. This determines the outer depth-one record. At higher
+depths pure successors have the same three fixed theories
+with availability determined by $d$. The recursion by sets
+of successor types \cite[Section 2]{depth} proves both directions.
+\end{proof}
+
+Every ordinary inner simplex with dense $u$ and regular $v\le u$
+can be used in (1). Regard its vertices as rows, set $p=u$ on
+the pure row teams and adjoin one column with $p$ true. Give
+the mixed copy of the simplex $p=v$. Then $\De$ holds.
+We prove that through inner depth three this construction suffices.
+
+\subsection*{The two lists of classes}
+
+Use sans serif letters for the following outer classes.
+An active point is mixed and omits $d$. Accessibility includes
+the current point.
+\[
+\begin{array}{c|l}
+\EA&\text{active, all negative}\\
+\EU&\text{upper ($d$ true), both signs}\\
+\EX,\EY&\text{active, both signs, not seeing $\EU$,
+                 without or with access to $\EA$}\\
+\ES,\EV&\text{active, both signs, seeing $\EU$, not seeing $\EA$,
+                 without or with access to $\EX$}
+\end{array}
+\]
+The last two lines use the indicated order of alternatives.
+In the remaining outer active case the point sees $\EA$ and
+$\EU$. The inner mixed points are those seeing both outer
+signs. Their inner upper classes $1,2,3,45$ of
+\cite[Lemma 3]{depth} read respectively as
+\[
+                             \EU,\ \EX,\ \ES,\ \EV .
+\tag{2}
+\]
+Indeed, inner upperness means absence of $\EA$, and the
+inner analogue of $n$ means no $\EU$. The inner analogue
+of $l$ means no $\EX$ or $\EY$. Every $\EY$ sees $\EX$ by
+\cite[Lemma 4]{depth}, applied in the outer model with $\De$.
+This implication is an outer formula law in $H$ and holds
+on the products used below.
+
+Thus inner active points are inner mixed points seeing $\EA$.
+With ordinary type letters as in \cite{depth}, their depth-two
+classes are given as follows.
+\[
+\begin{array}{c|l}
+ A & \EY\\
+ B,T & \text{see $\EU$ but not $\EX$, without or with access
+                 to $\ES$}\\
+ x,y,z,w & \text{see $\EU,\EX$ with bits }00,01,10,11
+                 \text{ respectively}
+\end{array}
+\tag{3}
+\]
+The first bit in (3) is access to either $\ES$ or $\EV$, and
+the second is access to $\EY$. We write $Z$ for access to
+$\ES$. In particular $z$ requires access to $\EA,\EU,\EX$
+and to $\ES$ or $\EV$, but forbids access to $\EY$.
+These calculations use only the type recursion. A mixed
+inner point sees both inner pure truths by extending outer
+signs to edges, and the inner pure omission is exactly $\EA$.
+At depth three the inner upper class $45$ divides according
+to absence or presence of $\ES$. Both alternatives have
+ordinary simplex representatives.
+
+\begin{lemma}\label{old}
+If $\EV$ is inaccessible, every finite inner observation
+at the root is realized on an ordinary inner simplex.
+In particular, whenever $y$ occurs, $x$ occurs.
+\end{lemma}
+\begin{proof}
+Absence of $\EV$ is exactly $W'$ in \cite{comp} under $D,G$.
+The proof of the final theorem there, for forbidden selected
+states 3 and 4, constructs a simplex with one column when
+the observation is mixed. The component containing the
+possible positive rows uses one column, and the other
+factor consists entirely of rows. Require mixedness in the
+finite observation and apply (1) on the resulting one-column
+simplex. At a point of class $y$ there is no access to $\EV$,
+so the ordinary inner result \cite[Lemma 4]{depth} applies.
+One may include absence of $x$ as a further test.
+\end{proof}
+
+If $\EV$ is accessible at an inner active root, the necessary
+conditions in \cite[Section 4, (1)]{depth}, ignoring the
+extra flag for type 5, now follow from the definitions and
+Lemma~\ref{old} except for one:
+\[
+                Z\text{ and access to }x
+                     \quad\Longrightarrow\quad\text{access to }z.
+\tag{4}
+\]
+We prove (4) next.
+
+\section{Assigning a column to an omission}
+
+Assume access to $\ES$ and absence of $z$. Transfer a finite
+observation including these requirements to the free root
+by structural completeness, writing $\sigma$ for the resulting
+substitution. Include any further presences or exclusions at
+issue, such as access to $x$ or absence of an $\EV$ seeing
+$\ES$. In particular $\De$ and exclusion of $z$ hold under
+$\sigma$ for all raw inputs on all products below.
+Raw letters are the input letters of $\sigma$. We call a
+pair of rows \emph{good} if $p$ holds on it, \emph{bad}
+otherwise. All mentions of a pair include its mask of true
+raw inputs, chosen within the intersection of the endpoint
+assignments. A bad pair cannot have two positive signs at
+one column by $\De$. A bad opposite pair at a column gives
+$\EX$, a bad negative pair gives $\EA$, and a good opposite
+pair gives $\EU$. A row changing sign also gives $\EU$.
+
+We use pure row models given by a principal free cone, a
+simplex, or their product with deletion. We also allow
+principal cones in these models. These are again of the same
+form. The raw valuations are persistent and clopen on each
+part. Such models and the extensions by finitely many new
+vertices validate $H$ with clopen formula values on each part
+\cite[Section 3]{depth}. We may prescribe the masks of a
+new vertex with specified distinct old terminals independently:
+refine the finite raw assignments by clopen terminal tests
+separating those terminals. In a free cone such tests use
+finitely many additional letters, and the simplex vertices
+can be distinguished individually. On the slice with the
+new vertex, use the chosen mask where the old terminals
+have a single such label, intersected with the actual old
+inputs. The old part of a product can be treated factor by
+factor, putting no true raw inputs on combinations of several
+factors with a new vertex. Thus all prescribed terminal masks
+are available. Retaining an entire old factor preserves its
+valuation on restriction to that factor alone.
+
+A \emph{row cone} $Y$ used for splitting has $p$ false just
+at its root, and is not the three-point order with two terminal
+strict successors. A column $c$ \emph{splits} $Y$ if its
+terminal rows have both signs against $c$ on adjoining $c$.
+Call $c$ \emph{supported} if it splits some such cone. A column
+here is its raw Boolean assignment. Different copies can use
+different masks.
+
+Whenever a column splits $Y$, some strict row advance still
+has both signs. For a principal free cone the signs partition
+the terminals by a clopen set and its complement, hence by
+regular guards. If no strict advance sees both, the root is
+maximal mixed for those guards. Its only strict successors are
+then two terminals, the excluded case. In a product with
+deletion, opposite terminals in one factor can be retained
+by dropping the others. If they belong to different factors,
+keep just the two terminals together. This is a strict advance
+unless the original cone was the excluded order. It follows
+that $(Y,c)$, the two roots together, has class $\ES$.
+Indeed it sees $\EU$ and every strict row advance forces $p$.
+The same reasoning shows that within the $Y$-coordinate,
+any point seeing both signs against a single column sees
+$\EU$, even when the column or the masks are changed.
+
+\begin{lemma}\label{first}
+There is a supported column $d_0$ splitting a cone $Y_0$.
+Moreover one positive and one negative terminal assignment
+there admit a good pair on an ordinary simplex with these
+same signs at $d_0$.
+\end{lemma}
+\begin{proof}
+Specialize once more at a point of class $\ES$. This makes
+exclusion of $\EA,\EX$ global under the composite substitution,
+while a pure row omission is still accessible. Take the cone
+above a maximal pure row omission. Adjoin a column, available
+by the presence of both colours. The resulting mixed root
+is active, so both signs occur by $\De$ and exclusion of $\EA$.
+The cone cannot be the excluded order, for that would give
+$\EX$. Use any two opposite terminal rows with the column
+on an ordinary simplex. Their pure pair must be good since
+a bad pair would give $\EX$. Reading the second substitution
+on these models supplies the original raw valuations. The
+old cone and the simplex have matching terminal assignments
+and signs, as required.
+\end{proof}
+
+\begin{lemma}\label{fixed}
+On a supported column $c$ one cannot realize an inner $x$
+on an ordinary simplex with just that column.
+\end{lemma}
+\begin{proof}
+Combine a splitting cone with the rows of the proposed
+simplex, using the same column for both. Preserve the given
+inputs on each part with that column and use empty masks
+across the parts. The mixed order is a copy of the pure
+row product. On that product $u$ reads the pure $p$,
+and $v$ is the mixed $p$ on the slice retaining $c$.
+These are admissible values, with $v$ regular, $u$ dense
+and $v\le u$. Thus any finite inner observation here is
+realized in the free model of $H$. Indeed one may set
+the inner parameter letter to $v$ and use the implication
+excluding the observation. The mixed root sees both $x$
+and $\ES$. By \cite[Lemma 5 and Section 5]{depth} it sees
+$z$: Lemma 5 applies when an inner upper point sees both
+inner signs, and otherwise the characterization without
+upper type 4 in Section 5 gives the same implication.
+This contradicts the global exclusion.
+\end{proof}
+
+We will use two elementary tests when new rows and columns
+are adjoined. A witness to $\EY$ must have both signs, see
+$\EA$ and have no access to $\EU$. If it retains several
+columns, every retained row must have a constant sign across
+them. Restricting to one column preserves both signs and
+the negative omission, since one can keep the column of
+that omission. It therefore suffices to exclude $\EY$ one
+column at a time. At one column a witness to $\EY$ cannot
+retain a part of a splitting cone having both signs, by the
+strict advance argument above. Nor can it retain an opposite
+pair known to be good. In particular if a single negative
+row is added to a splitting cone there is no $\EY$ on that
+column: with only old positive rows retained on the old
+side, the new negative row alone cannot give $\EA$.
+A single positive row added at a column splitting the cone
+also cannot give $\EY$, since a negative part of the old
+cone is then a strict advance and forces $p$.
+
+\section{Moving the opposite pair}
+
+\begin{lemma}\label{move}
+If a bad pair $tb$ has signs $-,+$ respectively at $c$,
+then $c$ is supported.
+\end{lemma}
+\begin{proof}
+Suppose not. Use $Y_0,d_0$ of Lemma~\ref{first}. All terminal
+rows of $Y_0$ must be negative against $c$. Both signs would
+split it, and all positive would contradict $\De$.
+
+First every pair of $b$ with a terminal row of $Y_0$ is good
+under every compatible mask. Indeed, if a bad pair and a
+good pair are possible at distinct terminals, prescribe them
+and adjoin $b,c,d_0$ to $Y_0$. At $c$ we see $\EA$ from
+$Y_0$, $\EX$ from the bad pair, and no $\EY$. To see the
+last assertion, any negative omission needs all of $Y_0$,
+so the good pair with $b$ is retained. At $d_0$ we still see
+$\ES$, with no $\EY$ by the single-row tests. The combined
+root has class $z$. If both outcomes were possible only by
+changing the mask at one terminal, choose an outcome at a
+second terminal, which exists since $d_0$ splits $Y_0$.
+The opposite outcome can then be used at the first.
+The mask choices at two distinct terminals are independent.
+
+The alternative that all these pairs are bad is impossible
+as well. At $d_0$ the sign of $b$ must then be negative by
+$\De$. Take the good opposite pair $h,i$ of Lemma~\ref{first}
+with $h$ positive. On $b,h,i$ with the column $d_0$, the
+pairs $bi,bh,hi$ give $\EA,\EX,\EU$ respectively. There is
+no $\EY$, since retaining both negative rows and $h$ retains
+the good opposite pair. There is no $\ES$ or $\EV$: an
+active subteam seeing both signs without access to $\EA$
+can use only the bad pair $bh$. Hence this is $x$ on a
+supported column, contradicting Lemma~\ref{fixed}.
+
+We also have
+\[
+ p\text{ holds at }(y,b)\text{ for each strict advance }
+                        y\text{ of the root of }Y_0.
+\tag{5}
+\]
+For otherwise maximize such an omission in the pure product.
+It retains $b$ and an old coordinate, since both parts
+individually force $p$ there. This coordinate is nonterminal
+by the good pairs just proved. The cone of this maximal
+omission therefore has a nonterminal strict successor
+(the old coordinate alone) and it splits at $c$, a contradiction.
+
+Finally adjoin $t,b,c,d_0$ to $Y_0$, retaining the bad pair
+and the stated signs at $c$. We see $\EA,\EX$ at $c$ and
+$\ES$ at $d_0$. At $c$ a witness to $\EY$ must retain $b$
+and an old negative row, since $t$ alone cannot give an
+omission. Their pair is good. At $d_0$ the two new rows
+cannot both be positive. If $b$ is positive, a negative
+omission needs an old negative row as well as $t$, and this
+row makes a good pair with $b$. If both new rows are negative,
+an old positive row is needed, and a negative omission in
+the absence of both old signs requires both new rows. Again
+there is a good opposite pair with $b$. If $t$ is positive
+and $b$ negative, no negative omission is available by (5),
+since old negative parts are strict. These tests include
+restrictions dropping a new row, as in the single-row tests.
+There is no $\EY$, giving the forbidden $z$.
+\end{proof}
+
+\begin{lemma}\label{flip}
+A bad pair $tb$ with signs $-,+$ at $c$ cannot have signs
+$-,-$ at another column $c'$, including a copy of $c$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{move} let $Y$ split at $c$. Give its rows
+any admissible signs at $c'$ by choosing compatible masks.
+We show that $b$ makes a good pair with every terminal $r$
+of $Y$. For $r$ positive at $c$ this follows from $\De$.
+
+Suppose $r$ negative at $c$ can make a bad pair with $b$.
+If $r$ is negative at $c'$ too, use $Y$ with just $b$ added
+and both columns. We see $\ES$ at $c$, $\EX$ from $rb$ at
+$c$ and $\EA$ from $rb$ at $c'$. Neither column can give
+$\EY$ by the single-row tests. This is $z$.
+
+Thus $r$ is positive at $c'$. This column splits $Y$, since
+all positive is impossible. If $rt$ can be good, use the
+simplex on $t,b,r$ at $c'$ with $tb,rb$ bad and $rt$ good.
+As in Lemma~\ref{move} this gives $x$ on a supported column.
+Otherwise use $Y$ with just $t$ added and both columns,
+prescribing a bad pair $rt$. Now $rt$ gives $\EA$ at $c$
+and $\EX$ at $c'$, and $\ES$ is still available. The new
+row is negative on both columns, so no $\EY$ is possible.
+Again we have $z$. This proves the good-pair claim.
+
+Use $Y$ with $t,b$ and both columns. We see $\EA,\EX$ by
+$tb$ and $\ES$ by $Y$. At $c$ a witness to $\EY$ retaining
+$b$ needs an old negative row, giving a good opposite pair.
+Without $b$ just a negative row has been added. At $c'$
+both new rows are negative. If the old part has both signs
+we see $\EU$. Otherwise a witness to $\EY$ needs old positive
+rows and both new negatives, giving a good pair with $b$.
+So the full root has class $z$, as claimed impossible.
+\end{proof}
+
+\section{Extracting the two possible configurations}
+
+\begin{lemma}\label{extract}
+Access to $x$ supplies either a one-column simplex of class
+$x$ under the original substitution or a bad pair as in
+Lemma~\ref{flip}.
+\end{lemma}
+\begin{proof}
+Specialize again at $x$. Under the composite substitution
+$\De$ holds globally and $\EY,\ES,\EV$ are excluded, while
+$\EX,\EU$ occur. We spell out the part of the component
+argument of \cite[Lemmas 1--3]{comp} used here.
+
+Join two distinct raw row assignments if some mask gives
+a good pair. There is a single component $J$ containing
+all assignments admitting a positive sign. In any column
+having a positive entry every negative member of $J$ makes
+a good pair with each positive member under every mask.
+For completeness, fix signs at the column. Positive members
+are joined by $\De$. A negative row cannot make both a good
+and a bad pair to positive rows, using separate copies if
+necessary. That triple with the column would see $\EX,\EU$
+but no $\EA$, giving $\EV$. Likewise a negative row making
+only bad pairs to the positives cannot make a good pair to
+a negative row making only good pairs to them. With one
+positive row the same contradiction results. Thus the
+positives and their good neighbours form a component. Two
+columns selecting different components would give two
+oppositely changing rows with a bad pair. The two columns
+together give $\EV$ again. This proves the assertion, also
+when signs can vary with the masks. If two copies of one
+assignment have opposite signs, their pure pair is good
+by testing two positive copies with that same pure mask.
+
+There is a row $t$ outside $J$. Indeed, an $\EX$ witness
+specialized further supplies a bad opposite pair by the
+outer \cite[Lemma 4]{depth}. Reading that further substitution
+back, the negative endpoint cannot be in $J$. The row $t$
+is always negative and makes bad pairs with all of $J$.
+There is also an assignment in $J$ admitting a negative
+sign. At an $\EU$ witness the pure row restriction forces
+$p$ and sees the rows of a positive and a negative edge.
+It cannot see a row outside $J$. Otherwise a further
+specialization enforcing $I,p$ while seeing the two regular
+groups would give a good pair across the components, by
+evaluating the specialization on the two corresponding
+Boolean assignments on a two-vertex simplex.
+
+Choose a column $c$ with a positive entry $b$. If any $a$
+in $J$ can be negative at $c$, take $t,a,b$ with $c$.
+The pairs $ta,tb$ are bad and $ab$ is good. This is $x$,
+as checked in Lemma~\ref{move}. Otherwise every member of $J$
+is positive at $c$. Choose as $b$ a member negative at some
+$c'$. We obtain the second configuration with $t,b$.
+In both cases evaluate the extra substitution on the small
+simplex to obtain raw inputs for the original substitution.
+\end{proof}
+
+\begin{proof}[Proof of (4)]
+In the first case of Lemma~\ref{extract} the one-column
+witness constructed there includes a bad opposite pair.
+By Lemma~\ref{move} the column is supported, contradicting
+Lemma~\ref{fixed}. Lemma~\ref{flip} excludes the second case.
+\end{proof}
+
+\begin{proposition}\label{extra}
+If $\ES$ and $\EX$ are both accessible but $z$ is absent,
+there is an accessible $\EV$ seeing $\ES$.
+\end{proposition}
+\begin{proof}
+Include the contrary exclusion in the observation. From $\EX$
+obtain a bad opposite pair on a column $c$ by the outer
+\cite[Lemma 4]{depth}, using a further substitution and
+reading it back. By Lemma~\ref{move} this column splits a
+cone $Y$. Use the product of the two rows and $Y$ with the
+same $c$, as in Lemma~\ref{fixed}. The inner order on this
+single column now sees both inner type 2 and inner type 3.
+If the inner root is upper, it already has type 5. If active
+and no upper point sees both inner signs, \cite[Section 5]{depth}
+gives $z$. Otherwise \cite[Lemma 5]{depth} gives access to
+type 5. In the two last applications, as in Lemma~\ref{fixed},
+the finite observation transfers to a free model since the
+row product validates $H$. Type 5 here means exactly $\EV$
+seeing $\ES$, a contradiction.
+\end{proof}
+
+\section{Counting and sharpness}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For an inner active root seeing $\EV$, use (4),
+Lemma~\ref{old}, Proposition~\ref{extra} and the classification
+in \cite[Section 4]{depth}. All conditions there hold even
+with the extra flag $F$ recording access to an $\EV$ seeing
+$\ES$. This realizes the exact inner type with its flag on
+at most six vertices. If $\EV$ is absent use Lemma~\ref{old}
+followed by the six-vertex theorem. Pure and upper inner types
+were dealt with in Section 2. Adjoin one column and apply
+Lemma~\ref{shift}. Conversely every one of the 62 inner types
+gives an outer mixed type this way, and recording $F$ gives
+82 choices, by the last section of \cite{depth}. Each occurs
+in the free model by $H\subseteq\ML$ and the implication
+excluding its record. The three pure outer types bring these
+counts to 65 and 85.
+
+Require inner $A,T$ and forbid $\EV$. These requirements
+are visible at outer depth four. A realization exists by the
+six-vertex example of \cite[Section 5]{depth} with one
+column adjoined. In any realizing outer simplex use the
+component argument in Lemma~\ref{extract} on its actual rows
+and columns. The proof of the component assertion needs only
+absence of $\EV$. The inner $A$ gives an $\EY$ team. Its
+rows have constant signs over its columns, or it would
+see $\EU$. Every negative row there is outside $J$, since
+a negative row in $J$ makes a good pair with any retained
+positive row. At least two such negative rows are needed
+for $\EA$.
+
+An inner $T$ team cannot contain any row outside $J$. Such
+a row with a positive entry would give $\EX$, which $T$
+excludes. This team sees both $\EA$ and $\ES$. An $\ES$
+witness requires at least three rows. With two, a column
+making both negative gives $\EA$, two positives are
+impossible, and opposite signs give $\EX$ on the omitted
+row pair. If the $T$ team had just three rows and one column,
+its $\ES$ witness would use the whole team and would itself
+see $\EA$. Hence it requires at least five vertices,
+disjoint from the two outside rows. This gives the lower
+bound of seven.
+\end{proof}
+
+The proof gives a single-column representation through a
+specified depth. Its only use of the full inner classification
+in changing columns was on a product with one fixed column.
+It leaves open the simultaneous representation of all
+higher-depth observations.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{depth} \emph{Six vertices for depth-three observations
+in the Medvedev uniqueness problem}, \texttt{ml-depth-three.tex}.
+\bibitem{one} \emph{One required sign still suffices for the
+full Medvedev uniqueness problem}, \texttt{ml-one-active-sign.tex}.
+\bibitem{comp} \emph{A component decomposition and a sharp
+six-vertex test at the second level of signs},
+\texttt{ml-sign-components.tex}.
+\end{thebibliography}
+\end{document}

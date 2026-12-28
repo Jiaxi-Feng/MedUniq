@@ -1,0 +1,540 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\sgncell}{\chi}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\topv}{\mathbf 1}
+\newcommand{\botv}{\mathbf 0}
+\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\supp}{\operatorname{supp}}
+\title{Which graph orders can occur in the last mixed fibre?}
+\author{Research note}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. From a graph on at least three vertices form
+the order consisting of a root, the edges above it, and the vertices
+above their incident edges. Adjoin two incomparable maxima and insert
+the resulting order in place of the greatest mixed pair of two pure
+orders. We prove that the resulting frame validates $H$ exactly when
+the graph is connected and has three vertices. In both positive
+cases there is a finite simplex cover. The four-cycle requires
+a separate obstruction. The two independent binary choices on
+each line force four symbols to occur in every row and column.
+A lift on two rows and three columns rules out a transition
+through three distinct symbols, which is incompatible with those
+occurrences. For the three-vertex path we give a construction on
+an eight-by-eight array. A separate recognition criterion
+also handles arbitrary finite rooted orders below a point
+detected by a right formula.
+\end{abstract}
+
+\section{Statement}
+
+A cover of a finite frame is a bounded surjection onto it from
+a simplex $M_V$, the nonempty subsets of a finite nonempty set
+ordered by reverse inclusion. Bounded means that each upper
+cone maps onto the cone of the corresponding image. As usual
+$\ML$ denotes validity on these simplices. Let $H$ be an
+intermediate logic with disjunction and structural completeness
+for single-conclusion rules. We use
+$\mathsf{KP}\subseteq H\subseteq\ML$ \cite{woj}.
+An $H$-frame validates $H$ under all upset valuations.
+
+Let $A,B$ be nontrivial finite rooted orders with greatest
+elements $c,d$. Use the frame $F(A,B;Q)$ of \cite{rect}.
+Its pure parts are disjoint copies of $A,B$. Its mixed part
+is $A\times B$ with $(c,d)$ replaced by the nonempty order $Q$,
+above every earlier pair. Mixed points see on the pure sides
+the cones of their projections, using $c,d$ on $Q$.
+Write $D(K)$ for $K$ with two new incomparable maxima $0,1$
+above all its points.
+
+For a finite simple graph $G$ on $n\ge3$ vertices define
+$K_G$ to have a least point $r$, one point for each edge,
+and one point for each vertex. An edge lies below its two
+endpoints. There are no further strict comparisons except
+those from $r$. The support of $p\in K_G$ is the set of
+graph vertices above it. Thus the supports are the full
+vertex set, the edges, and the singletons. They determine
+the order by reverse inclusion.
+
+\begin{theorem}\label{main}
+For $n\ge3$ the following conditions are equivalent.
+\begin{enumerate}
+\item $F(A,B;D(K_G))$ is an $H$-frame.
+\item $F(A,B;D(K_G))$ has a simplex cover.
+\item $n=3$ and $G$ is connected.
+\end{enumerate}
+\end{theorem}
+
+In particular a cover of $Q$ with two maximal points does not
+in general extend to the outer frame. For the four-cycle
+$K_G$ is the ordinary product $M_2\times M_2$, with $M_j$
+denoting a simplex on $j$ vertices. Thus $Q=D(K_G)$ has
+a four-vertex cover. Split the vertices into two pairs,
+read a mixed team by its two nonempty parts, and map the pure
+teams to $0,1$ respectively. Nevertheless the outer frame
+fails every $H$ as above. Conversely, for the three-vertex
+path even $K_G$ has no simplex cover, since the two ends
+cannot be the exact support of a point. The outer frame
+does have a cover.
+
+\section{Reduction to a finite array}
+
+Write $X_H(U)$ for the space of prime theories of $H$ on
+a finite alphabet $U$, ordered by inclusion, with the topology
+of formula truth and failure. Its root is the theory of $H$
+and its terminals are the Boolean assignments.
+By \cite[Theorem 8]{rect}, if the frame of Theorem~\ref{main}
+validates $H$, there is a continuous bounded map
+\begin{equation}\label{free}
+      f:X_H(U)\times X_H(V)\longrightarrow D(K_G)
+\end{equation}
+with value $r$ whenever either argument is its root.
+Conversely, for a simplex cover it suffices to give a bounded
+map
+\begin{equation}\label{finite}
+      h:M_R\times M_C\longrightarrow D(K_G)
+\end{equation}
+with value $r$ when either team is full. Both products here
+are ordinary products. We show that in this problem one can
+pass directly from \eqref{free} to \eqref{finite}.
+
+\begin{lemma}\label{pass}
+Let $K$ be any finite rooted order for which its root is
+the only point below every maximal point. If \eqref{free}
+exists with $D(K)$ in place of $D(K_G)$ and with the root
+condition, so does \eqref{finite} with the same change.
+\end{lemma}
+\begin{proof}
+Fix a terminal $i$ of the first factor. The map $y\mapsto f(i,y)$
+is bounded onto $D(K)$. For each maximal $v$ of $K$ choose a
+point $y$ maximal in the fibre of $v$ on this slice. Existence
+follows from compactness and closedness of the order, by
+taking upper bounds of chains in the closed fibre. Both
+symbols $0,1$ occur at terminals above $y$ by back.
+Every strict extension of $y$ maps to a symbol.
+
+The two sets of terminals on this slice defined by these
+symbols give complementary regular guards on the second
+alphabet. There is a least pure extension of $y$ for each
+guard, and the two extensions may advance independently
+as the least pure extensions of a successor, by
+\cite[Section 2]{cube}. They must both be terminals.
+Otherwise advance one strictly and keep the other. The new
+point would be strictly above $y$ and would still see both
+symbols, which is impossible. Since every strict successor
+of $y$ sees only one symbol it lies above one of those least
+extensions. Thus the cone of $y$ consists of $y$ and two
+terminals. It is a valued two-vertex simplex on the raw
+alphabet.
+
+Make a separate pair of column vertices for each such
+choice $(i,v)$, with the raw valuations just obtained on
+its two vertices and the team they form. Include a vertex
+for every terminal of the second alphabet if needed. Give
+all unspecified nonsingleton teams false letters. This is
+persistent. Construct the row simplex independently by
+interchanging the two factors, using every original terminal
+of the second alphabet. Both alphabets have only finitely
+many terminals.
+
+The theory maps from the two valued simplices into their
+respective free spaces are bounded. Indeed each theory is
+an $H$-theory, and a missing prime extension of an image
+could be separated from the finite image of the corresponding
+cone by a basic set forcing $P$ and missing $Q$. The cone
+would then force $P\to Q$ at its root, a contradiction.
+Composing the product of the two maps with $f$ gives $h$.
+For each single row, the full column team sees every maximal
+$v$ of $K$ by the designated pairs. Thus its image is the
+root. The same holds for every single column. Monotonicity
+gives both root conditions on larger teams as well.
+\end{proof}
+
+\begin{corollary}\label{unique}
+For any finite $K$ as in Lemma~\ref{pass}, validity of $H$
+on $F(A,B;D(K))$ is equivalent to existence of a cover.
+\end{corollary}
+\begin{proof}
+Apply \cite[Theorem 8]{rect} on both sides of
+Lemma~\ref{pass}. The other implication follows from
+$H\subseteq\ML$.
+\end{proof}
+
+\section{The first restriction from a single row}
+
+Assume \eqref{finite} with both root conditions. Its values
+at singleton pairs form an array of symbols $0,1$. Call a
+subrectangle mixed if both symbols occur. This is exactly
+when its value belongs to $K_G$. A \emph{pair} below will
+mean two cells of opposite symbols in the same row or in
+the same column. Its value is a graph vertex, since no
+proper subrectangle of it is mixed. The support of any
+mixed rectangle is precisely the collection of values on
+its pairs. Indeed any mixed rectangle contains a pair,
+since any two cells can be connected by a horizontal and
+a vertical step. Lift a maximal graph vertex and then
+shrink the resulting mixed rectangle to such a pair.
+
+Fix a row. Form a table $T$ with the columns of symbol zero
+on one axis and those of symbol one on the other. Both sets
+are nonempty. Entries are the graph vertices labelling the
+corresponding pairs. The table contains all $n$ vertices by
+the root condition. The image set of any nonempty subtable
+is the support of the corresponding mixed team in the
+original row. In particular any two distinct entries on
+one line of $T$ are adjacent in $G$, by using just those
+two positions. Thus $G$ is connected.
+
+\begin{lemma}\label{square}
+If $n\ge4$ then $n=4$ and $G$ is the four-cycle. Each such
+table factors, after identifying the cycle with the binary
+square, as two independent binary choices, one on each axis,
+up to exchanging the axes. The same holds for the tables
+of columns.
+\end{lemma}
+\begin{proof}
+A line cannot have three distinct entries, since a subtable
+with just those three would have a prohibited support.
+Take a line with two distinct entries $a,b$, interchanging
+axes so it is a row. There is a third entry $c$ in another
+row. In the column of $c$ the first row has one of $a,b$.
+Use a second column giving the other one. This two-by-two
+subtable already contains three vertices, so its support
+must be full. This forces $n=4$ with four distinct entries.
+The four sides give edges of $G$. Every edge of $G$ must
+lift inside this subtable from its root value, and only the
+four sides can realize a two-element support. Hence the
+four sides are all the edges.
+
+Identify the entries of this subtable with the binary square
+in the displayed order. Every further row has its entries
+in the two displayed columns in their respective disjoint
+two-element sets. The entries must be adjacent, so they
+match one of the two displayed rows. The same applies to
+each further column on the displayed rows. The remaining
+entries are forced by the intersections of these row and
+column sets. This gives the factorization. The proof for
+a fixed original column is identical.
+\end{proof}
+
+\section{The four-cycle cannot occur}
+
+Suppose the four-cycle occurs. Consider two pairs sharing
+a cell, one horizontal and one vertical. Their values cannot
+be opposite vertices of the cycle. Otherwise the two-by-two
+rectangle containing them would have full support. It would
+have to lift every cycle edge, but every proper mixed
+subrectangle of it is just a pair.
+
+At a cell $z$ the values of horizontal pairs through $z$
+make up an edge of the cycle by Lemma~\ref{square}. The
+same is true of the vertical pairs. The two edges must
+coincide, since from two distinct edges one can take
+opposite vertices, one on each. Label $z$ by this common
+edge. The four cell labels form two classes of two opposite
+edges each. In each row one symbol gives the first class
+and the other symbol the second class, possibly interchanged,
+with both labels of each class occurring. The same is true
+in each column. These choices of classes agree globally,
+since any row meets any column and the class there determines
+the choice on both.
+
+We can now identify the cell labels with two possible signed
+values in each of the two coordinates of the square. A pair
+gives precisely the square vertex specified by its two cell
+labels. A label is \emph{exposed} in a subrectangle if it
+occurs on a cell with an opposite-symbol neighbour in the
+same row or column of that subrectangle. In a mixed rectangle
+the two sets of exposed labels, one for each class, are
+the coordinate projections of its support, by the description
+using pairs. Supports are exactly products of nonempty
+subsets of the two binary coordinate sets, since the
+possible supports are vertices, sides and the whole square.
+
+\begin{lemma}\label{path}
+For two fixed rows it is impossible to have two columns
+with labels $(a,b)$ and $(b,c)$ respectively, where $a,b,c$
+are distinct. The first entry is in the first row.
+\end{lemma}
+\begin{proof}
+By reversing the two rows and exchanging the two columns
+if necessary, suppose $b,c$ are in opposite classes.
+Write $d$ for the fourth label. Then $a,d$ are in opposite
+classes too. Since every row has every label we can choose
+a third column as follows.
+\[
+ \begin{array}{ccc}
+      a & b & d\\
+      b & c & x
+ \end{array}
+\]
+Both rows are mixed. Thus all four labels are exposed and
+the image is the root of the square order. Lift the side
+whose coordinate projections retain $a,c,d$ and omit $b$.
+This would require precisely these three exposed labels
+on some subrectangle.
+
+A single row cannot work, since each row contains $b$ and
+it is exposed whenever that row alone is mixed. Keeping
+both rows, the second column is forbidden because $b,c$
+are opposite. Both remaining columns are needed to expose
+three labels. To retain $c$ we must then have $x=c$. But
+the lower row now exposes $b$ next to $c$, a contradiction.
+\end{proof}
+
+Choose a row $i$ with as many occurrences of a fixed label
+$a$ as possible. At a column $j$ with label $b\ne a$ take a
+row $i'$ with $a$ there. Some column changes from $a$ to
+a different label between $i$ and $i'$, by maximality.
+That label must be $b$ by Lemma~\ref{path}. Furthermore
+at any column where $i$ has a third label $c$, the other
+row can have neither $a$ nor $b$, by the two transitions
+just found and Lemma~\ref{path}. It also cannot have the
+fourth label $d$. Otherwise the two columns with transitions
+$b$ to $a$ and $c$ to $d$ give a two-by-two rectangle with
+four distinct labels. In such a rectangle each cell is
+exposed, since each class occurs just twice. Full support
+would again leave no room for the sides of the square.
+Thus $i'$ agrees with $i$ on all labels outside $\{a,b\}$.
+
+At a column $l$ of row $i$ with label $c\notin\{a,b\}$,
+obtain another row $i''$ with label $a$ there. By the same
+argument it agrees with $i$ wherever $i$ has label $b$.
+Between $i'$ and $i''$ the transitions at $l,j$ are
+$c$ to $a$ and $a$ to $b$. This contradicts Lemma~\ref{path}.
+The four-cycle is excluded.
+
+\section{The two positive constructions}
+
+For a triangle, $K_G=M_3$. The diagonal construction of
+\cite[Theorem 2]{rect} applies. For the three-vertex path
+denote its ends by $u,v$ and its middle by $w$.
+Take rows and columns in $\mathbb Z/8\mathbb Z$ and give
+cell $(i,j)$ the symbol $i+j$ modulo two. In the following
+table a marked horizontal pair uses the two cells in a
+fixed row with the indicated residues $j-i$. A marked
+vertical pair uses a fixed column and the two indicated
+residues, still calculated as $j-i$.
+\[
+\begin{array}{c|cc}
+\toprule
+     & u & v\\
+\midrule
+\text{horizontal} & 0,1 & 2,7\\
+\text{vertical}   & 4,5 & 3,6\\
+\bottomrule
+\end{array}
+\]
+Every cell belongs to exactly one marked pair, and each
+marked pair has opposite symbols. The cyclic distance between
+its positions is one for $u$ and three for $v$. Label all
+other opposite-symbol pairs $w$.
+
+Use the corresponding symbol $0$ or $1$ on a monochromatic
+rectangle. On a mixed rectangle collect the labels of the
+pairs present. We show that this collection is a support
+of $K_G$ and that all required smaller supports can be
+reached. The only issue is a rectangle with both $u,v$
+present. Fix a horizontal marked pair of label $u$ in it,
+interchanging the axes if necessary.
+
+If a third column is present, keep just its row and the
+two columns of the pair together with this third column.
+The extra cell forms a pair with one of the two original
+cells, necessarily labelled $w$ since those cells are
+already matched. This realizes exactly $\{u,w\}$.
+If there are only two columns, no horizontal pair of
+label $v$ fits their distance. Thus a vertical $v$ is
+present. Its two rows have opposite parities. Choose
+the one opposite to the row of the fixed $u$ and retain
+these two rows with the two columns. The vertical pairs
+through the fixed cells have label $w$ and no horizontal
+$v$ is possible. Again we have exactly $\{u,w\}$.
+The reasoning after interchanging $u,v$ uses just the
+inequality of the two distances, so also gives $\{v,w\}$.
+
+In particular $\{u,v\}$ alone never occurs. Use the point
+of $K_G$ determined by the collection of labels. Smaller
+rectangles have smaller collections while mixed, so the
+map is increasing. The argument gives the lifts to the
+two edges, and every singleton support lifts by retaining
+a pair of its label. Both upper symbols lift by singleton
+cells. Each full row and column sees both marked labels,
+hence has the root value. This proves \eqref{finite} and
+completes the proof of Theorem~\ref{main}.
+
+\section{A more general test on finite orders}
+
+Here is a recognition criterion which also applies to orders
+other than $D(K)$. Let $Q$ be finite and rooted. Mark its
+points from the top down. For a point $z$ put
+\[
+              T_z=\{t>z:t\text{ is marked}\}.
+\]
+Mark $z$ exactly when no $y>z$ is below every member of
+$T_z$. Thus all maximal points are marked. There is a least
+marked point above every $z$. Indeed if $z$ is unmarked,
+choose $y>z$ below all of $T_z$. By induction the least marked
+point above $y$ is below every member of $T_z$ and belongs
+to $T_z$.
+
+A right formula is built from the constants by conjunction,
+disjunction and implications with arbitrary antecedent and
+right consequent. We recall the short agreement proof.
+Every right formula outside $H$ is outside $\ML$. Induct
+on the right formation, uniformly in substitutions. At a
+disjunction use disjunction in $\ML$, obtained by placing
+simplex refutations on disjoint faces. At $A\to B$ use
+structural completeness to obtain a theorem instance of $A$
+with the corresponding instance of $B$ outside $H$.
+The latter is outside $\ML$ by induction, proving the claim.
+
+\begin{proposition}\label{recognize}
+Under the valuation naming all upsets of $Q$, the possible
+sets of failure of right formulas are exactly the downsets
+whose maximal elements are marked. In particular the root
+can be singled out as the sole failure precisely when it is
+marked.
+\end{proposition}
+\begin{proof}
+Write $p_z$ for the name of $\up z$. For each marked $z$
+define, in descending order,
+\[
+                  R_z=p_z\longrightarrow\bigvee_{t\in T_z}R_t ,
+\]
+using $\bot$ for the empty disjunction. The failure set
+is $\mathord{\downarrow}z$. Indeed a witness must be above
+$z$ and below every $t\in T_z$, so can only be $z$ itself.
+Finite conjunctions give the asserted downsets, including
+the empty set by $\top$.
+
+Conversely these downsets are closed under union. For their
+intersection, let $z$ be maximal in it. Choose a maximal
+element of each downset above $z$. If $z$ is not itself
+marked, both chosen points are strictly above $z$ and a
+strict successor of $z$ below both exists by the marking
+rule. This contradicts maximality in the intersection.
+Finally the failure set of an implication is the downward
+closure of the intersection of an upset with the failure
+set of the consequent. Its maximal elements were maximal
+in the latter set already, by persistence of the antecedent.
+The two constants also satisfy the assertion.
+\end{proof}
+
+\begin{theorem}\label{marked}
+Suppose $Q$ has marked root. Then each of $Q$ and $F(A,B;Q)$
+validates $H$ if and only if that frame has a simplex cover.
+The same conclusion holds with $Q$ replaced by $P\oplus Q$,
+where $P$ is any nonempty finite rooted order, with all its
+points strictly below all of $Q$.
+\end{theorem}
+\begin{proof}
+For $Q$ itself take a continuous bounded surjection
+$h:X_H(U)\to Q$ by structural completeness applied to the
+full diagram as in \cite[Section 7]{rect}. Interpret the
+names by formulas for the inverse images of their upsets.
+The resulting instance of $R_r$ for the root $r$ is a right
+formula failing at the free root. Hence it fails in a finite
+valued simplex. Its theory map followed by $h$ is bounded
+and reaches $r$, so is onto.
+
+For the outer frame take a map as in \eqref{free} with
+target $Q$. For each terminal $i$ of the first factor the
+slice $f(i,-)$ is a continuous bounded map onto $Q$. The
+same right-formula argument gives a finite valued simplex
+whose theory map followed by this slice reaches $r$.
+Use their disjoint union as column vertices, preserving
+the valuations on the chosen faces and using false atoms
+on all teams meeting several faces. Include any missing
+terminal assignments as singletons. Do the same on the
+row side with the other slices. As in Lemma~\ref{pass}
+the two theory maps now give a bounded map as in
+\eqref{finite} with both root conditions.
+
+For the last assertion first collapse $P$ to $r$, fixing
+$Q$. This is bounded and also works on the last fibre
+of the outer frame. We have just obtained a simplex
+cover of $Q$ or a bounded map of rectangles onto $Q$
+with the root conditions. We explain how to reinsert $P$
+in both cases.
+
+Use respectively one or two sides, with original finite
+vertex sets $V_i$. Put $J=(P\setminus\{o_P\})\cup\{*\}$.
+On each side replace $V_i$ by
+$V_i\times J\times\{1,2\}$. At a team call index $j$
+complete on that side when its entire block
+$V_i\times\{j\}\times\{1,2\}$ remains. Let $E\subseteq J$
+consist of the indices complete on no side.
+
+For empty $E$ use $o_P$. For a nonempty chain $E$ in $P$
+use its greatest member. In the other cases, including
+$*\in E$, use the original map on the sets of first
+coordinates present on each side. This is increasing,
+and a full side always gives $o_P$. To lift a strict
+increase inside $P$, add its target index to $E$ by
+breaking the corresponding complete blocks everywhere
+they are still complete. One deletion per block suffices.
+The duplicate copy ensures that the projected label sets
+do not change. To move from $P$ to $r$, do this for $*$.
+At least one side still projects onto its full $V_i$
+because the $*$ block was complete there before this step.
+Thus the old map takes value $r$. From there on, any old
+advance lifts by retaining suitable sets of first coordinates,
+since the condition for using the old map persists.
+This proves both assertions about reinsertion. In each
+case the converse follows from $H\subseteq\ML$.
+\end{proof}
+
+For example, in $D(K)$ the maximal points of $K$ are
+marked immediately after $0,1$. Thus Corollary~\ref{unique}
+is also a consequence of Theorem~\ref{marked}. The direct
+argument in Lemma~\ref{pass} requires only two-vertex
+witnesses for this case.
+
+\begin{corollary}\label{gap}
+If $F(A,B;Q)$ is an $H$-frame without a cover, let $b$
+be the least marked point of $Q$. There is a point of $Q$
+incomparable with $b$. The same assertion holds for a
+finite rooted $H$-frame $Q$ without a cover.
+\end{corollary}
+\begin{proof}
+The marking of $b$ is unchanged in $\up b$. If every
+point were comparable with $b$, the order would be
+$\up b$ or the ordinal sum of its strict predecessors
+and $\up b$. Use Theorem~\ref{marked}.
+\end{proof}
+
+This necessary condition is confined to finite frames.
+Unrestricted uniqueness would also require handling failures
+of formulas when no finite $H$-frame refutation is available.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{rect} \emph{Extending a simplex cover across two pure
+orders in the Medvedev uniqueness problem}, companion note,
+\texttt{ml-rectangle-extension.tex}.
+\bibitem{cube} \emph{Simultaneous witnesses in Medvedev logic
+and orientations of the Boolean cube}, companion note,
+\texttt{ml-witness-cube.tex}.
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman
+and its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,469 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\sig}{\sigma}
+\newcommand{\nr}{\neg_R}
+\title{Four fixed conclusions for Medvedev uniqueness\\and the cones of their maximal failures}
+\author{Research note}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compare four formulas excluding the four active states in a
+two-colour test for Medvedev uniqueness. Two of them admit sharp
+three- and four-vertex tests, even with arbitrary additional
+premises in any alphabet. Every maximal failure in the free model
+under the stated hypotheses has a cone covered by the corresponding
+simplex. For either of the other two conclusions a single additional
+letter in the premise suffices to make the agreement question
+equivalent to unrestricted equality. Without that letter there is
+a five-vertex bound. A maximal failure of either of these latter
+conclusions can have an arbitrary principal cone of the free model
+as a generated suborder.
+\end{abstract}
+
+\section{The two sorts of conclusion}
+
+Fix a structurally complete intermediate logic $H$ with the
+disjunction property. We use $\mathsf{KP}\subseteq H\subseteq\ML$,
+where $\ML$ is validity on all simplices $M_S$ consisting of
+nonempty subsets of a finite nonempty vertex set $S$ in reverse
+inclusion order. The following notation is from \cite{active}.
+\[
+\begin{gathered}
+ C=\neg\neg q,\quad I=\neg q,\quad e=C\lor I,\quad d=I\to p,\quad
+ R=e\lor d,\quad \nr B=B\to R,\\
+ n=p\to e,\qquad l=n\to e,\qquad j=l\to(e\lor p),\\
+ W=(d\land j)\to(e\lor p\lor n),\quad
+ N=n\to R,\quad G=l\to R,\\
+ D=\neg\neg p\land(C\to p)\land((d\land l)\to(e\lor p)).
+\end{gathered}
+\]
+On a mixed team (one with both colours $I,C$) the edges between
+the two colours have sign given by $p$. Such a team is active
+if it omits $R$, that is, if its pure $I$-part omits $p$.
+A mixed team with $d$ true is upper. Under $D$, $W$ means
+there is no upper successor seeing both signs. Under $N,G$
+every active point sees both signs. On the active order
+$\nr$ is intuitionistic negation. The four states in
+\cite[Section 3]{active} of active points forcing $N,G$ are
+given by the first true entry in
+\[
+                         W,\quad\nr W,\quad \nr\nr W,\quad\top.
+\]
+We use the four prohibitions
+\[
+\begin{array}{ll}
+ Z_1=(N\land W)\to R,& Z_2=(N\land\nr W)\to R,\\
+ Z_3=(N\land\nr\nr W)\to(R\lor W),&
+ Z_4=N\to(R\lor\nr W\lor\nr\nr W).
+\end{array}
+\]
+On a cone satisfying $D,G$, a failure of $Z_i$ means that
+some active successor forcing $N$ has state $i$. We study
+\begin{equation}\label{fixed}
+                    (D\land G\land A)\to Z_i .
+\end{equation}
+Unless indicated otherwise $A$ is an arbitrary formula in any
+letters. An additional premise $N$ does not change membership:
+a witness to the failure of $Z_i$ already forces $N$ and
+inherits the other premises.
+
+\begin{theorem}\label{main}
+The following statements hold.
+\begin{enumerate}
+\item For $i=1,3$ validity of \eqref{fixed} in $H$, validity
+in $\ML$ and validity on simplices of at most $k_i$ vertices
+are equivalent, where $k_1=3$ and $k_3=4$. Both bounds are sharp.
+\item For every $i$, restricting $A$ to the language of $p,C$
+gives agreement and a bound of five vertices.
+\item For each $i=2,4$ separately, agreement on \eqref{fixed}
+with $A$ in $p,C$ and one extra letter is equivalent to $H=\ML$.
+\end{enumerate}
+In the first and third parts $p,C$ can be kept as the displayed
+formulas. The second and third parts do not allow additional
+use of the raw marker $q$ outside $C$.
+\end{theorem}
+
+The second part follows directly from the five-vertex test of
+\cite[Theorem 1]{active} by adding $N$ and currying. We prove
+the other parts and the assertions about maximal failures below.
+
+\section{Small witnesses with arbitrary premises}
+
+Suppose \eqref{fixed} fails in $H$. By structural completeness
+there is a substitution making $D,G,N,A$ theorems while leaving
+$Z_i$ unproved. These four premises thus hold after substitution
+on every simplex with arbitrary raw inputs. The free model
+$X$ is the order of prime filters of the countably generated
+free $H$-algebra, with root $H$ and the membership valuation.
+A maximal mixed successor has only two strict successors,
+its two terminal restrictions. Such a point gives an ordinary
+valued edge. We suppress the substitution on the displayed
+formulas.
+
+\begin{lemma}\label{small}
+If $i=1$ there is a raw three-vertex simplex on which $Z_1$
+fails. If $i=3$ there is a raw four-vertex simplex on which
+$Z_3$ fails.
+\end{lemma}
+\begin{proof}
+Either failure supplies an active point forcing $W$, since
+state 3 sees state 1. We recall how to obtain a raw pure
+$I$-edge omitting $p$ with opposite signs to a common
+$C$-assignment \cite[Lemma 2]{active}. Keep a $C$-terminal
+above that point and extend the pure $I$-restriction to a
+maximal omission $x$ of $p$. By independent lifting the two
+choices are the least restrictions of a successor still
+forcing $W$. Against the chosen $C$-terminal there must be
+two terminal assignments above $x$ forced to opposite signs.
+Otherwise choose the same attainable sign at each assignment.
+On the deletion product of $\up x$ with the single terminal
+these choices extend to a clopen valuation by using each mask
+at a uniform assignment intersected with the actual pure
+truths, and the empty mask elsewhere. The root is active
+with only one sign, contradicting the substituted $N,G$ by
+the product lemma \cite[Section 2]{types}.
+
+No strict successor of $x$ sees both assignments: it would
+force $p$ and give an upper witness against $W$ by independent
+lifting with the fixed terminal. Restricting to those two
+assignments must therefore leave $x$ unchanged. Each of the
+two pure restrictions is terminal by independent lifting once
+more. Thus $x$ has just these two strict successors. It gives
+the required ordinary edge. With the $C$-vertex this yields
+state 1 on three vertices.
+
+For state 3 suppose that no raw four-vertex simplex realizes
+state 3. On any raw $I$-edge omitting $p$, the signs to each
+$C$-vertex must be opposite by $N,G$. Neither endpoint can
+change sign with the partner or mask. Otherwise use that pair
+with two $C$-vertices showing the change. Its only proper
+active subteams use one column and force $W$. The full team
+fails $W$ by the change, hence has state 3.
+
+Fix the obtained omitted pair $a,b$ with signs $+,-$ and a
+column $c$. For any additional $I$-assignment $t$ positive
+against $c$ with some mask, every pure edge $tb$ must omit
+$p$. Otherwise use $a,b,t,c$. Its positive pair $at$ forces
+$p$ by $G$, so its only proper active subteam is $abc$ with
+$W$ true. The full team fails $W$ via $tbc$ and has state 3.
+The analogous argument for a negative $t$ uses $a$ in
+place of $b$ and $N$ in place of $G$. Different copies of
+an assignment are permitted. Edge masks on one simplex are
+chosen independently, with all unspecified nonsingleton masks
+empty.
+
+Thus every $I$-assignment is on an omitted edge and has a
+fixed sign. Replacing $b$ by any negative assignment, whose
+pair with $a$ omits $p$, shows that every opposite pair omits
+$p$ for all masks. But the state 3 point in $X$ sees an upper
+point of both signs. Its pure $I$-restriction forces $p$ and
+sees both sign classes. In particular $(I\land p)\to(g_+\lor
+g_-)$ fails in $H$ for the regular guards of the two raw sign
+classes. A further substitution proving the antecedent and
+leaving both guards unproved supplies two Boolean assignments
+of opposite signs, since an unproved regular formula has a
+Boolean refutation. Feeding those assignments to the further
+substitution on an ordinary edge gives a raw opposite pair
+forcing $p$, impossible.
+\end{proof}
+
+The small simplices in the proof retain the four arbitrary
+substituted premises. Reading the substituted letters as the
+new valuation proves the first assertion of Theorem~\ref{main}.
+No active point occurs on fewer than three vertices, and an
+active mixed triple has no proper active successor, so cannot
+have state 3. Both states occur, using signs $+,-$ and the
+omitted pure pair for state 1, and adding one further positive
+vertex with no new minimal pure omission for state 3. In both
+cases give mixed truth to the all-positive teams and pure
+$C$ truth to the $C$-vertex. These examples satisfy $D,G,N$.
+
+\begin{corollary}\label{cone}
+Let $x\in X$ force $D,G$ and be maximal omitting $Z_i$ for
+$i=1$ or $3$. There is a bounded surjection $M_{k_i}\to\up x$,
+where the subscript denotes the number of vertices.
+\end{corollary}
+\begin{proof}
+For each finite list of members of $x$ take their conjunction
+as $A$ in \eqref{fixed}. The preceding argument gives a
+$k_i$-vertex simplex forcing this list at the root and omitting
+$Z_i$ there. The space of valuations of all letters on that
+fixed simplex is a product of finite discrete spaces. Every
+formula truth at the root is a clopen condition, so compactness
+gives one valuation forcing all of $x$ while omitting $Z_i$.
+Every point theory belongs to $X$ since the simplex validates
+$H$. The root theory must equal $x$ by maximality. The theory
+map is bounded: an omitted successor theory can be separated
+from the finite list of images of successors by a conjunction
+of its truths and a disjunction of its omissions. The resulting
+implication would hold at the original point despite failing
+at an extension of its theory. This gives the desired cover.
+\end{proof}
+
+\section{Coding on a single negative part}
+
+Let $B(u,v)$ be any formula. For a fresh $t$ put $D_t(B)$
+equal to its translation with bottom $e$ and inputs
+\[
+                    e\lor(I\to t),\qquad e\lor t .
+\]
+Keep the binary connectives. Thus it reads $B$ on the order
+of mixed points with values $I\to t,t$, and holds everywhere
+else. Put
+\[
+      L_B=n\to D_t(B),\qquad
+      K_i(B)=\big(D\land G\land (L_B\to Z_i)\big)\to Z_i .
+\]
+These use only $p,C,t$. The formula $I$ can be written
+$\neg C$ throughout.
+
+\begin{lemma}\label{column}
+On a simplex satisfying $D,G,N$, if an active team has state
+2 or 4, retaining its whole $I$-part and any one of its
+$C$-vertices preserves that state.
+\end{lemma}
+\begin{proof}
+Consider the inclusion-minimal pure $I$-omissions contained in
+the team. Against \emph{each} retained column every such
+omission sees opposite signs: with that column it is active,
+and $N,G$ apply. A minimal pair therefore witnesses state 1
+with any one column. Conversely an active team forcing $W$
+must contain a minimal pair. Keep one column and any minimal
+pure omission. If the omission has at least three vertices,
+an opposite pair forces $p$ by minimality, contradicting $W$.
+Thus availability of state 1 is exactly the presence of a
+minimal pair.
+
+Likewise availability of state 2 is exactly the presence of a
+minimal omission of size at least three. Such an omission with
+one column is active and contains no minimal pair, so forces
+$\nr W$. Conversely at a state 2 witness every minimal omission
+has size at least three. State 2 is characterized among active
+points by absence of state 1, and state 4 by the availability
+of both 1 and 2. The criteria are independent of the columns.
+\end{proof}
+
+\begin{theorem}\label{translate}
+For $i=2,4$ and $B$ of the form
+\[
+ B=(\neg\neg u\land(v\to u)\land(\neg\neg v\to v))\to B_0(u,v)
+\]
+one has, for $J=H,\ML$,
+\[
+                        K_i(B)\in J\quad\Longleftrightarrow\quad B\in J .
+\]
+For the implication $B\in H\Rightarrow K_i(B)\in H$ we
+give a separate argument below using a product with a fixed
+external vertex.
+\end{theorem}
+
+\subsection*{On a finite simplex}
+
+Suppose $B\in\ML$ and the premise of $K_i(B)$ holds on a
+simplex where $Z_i$ fails. Pass to a witness of state $i$
+forcing $N$, then to a single column by Lemma~\ref{column}.
+The point still omits $Z_i$ and forces $L_B\to Z_i$.
+Yet $L_B$ holds there. Indeed above any mixed successor
+forcing $n$, the mixed successors keep the single column
+and a nonempty subset of its negative rows. Their order is
+a simplex. Therefore $B$ holds there for the displayed
+readings. Pure points force $D_t(B)$ automatically.
+This proves the contradiction, for any $B\in\ML$.
+
+\subsection*{Models with an arbitrary internal cone}
+
+Let $Y$ be a rooted model with a specified Heyting algebra
+of admissible upsets validating $H$. Add a new least point
+$x$ to get $Y^+$, with $Y$ an admissible upset by the prefix
+lemma of \cite{review}. Use the following deletion products:
+\[
+ \mathcal M_2=Y^+\star\{b\}\star\{c\},\qquad
+ \mathcal M_4=Y^+\star\{a\}\star\{b\}\star\{c\}.
+\]
+One can advance or delete any factor, retaining at least one.
+These are $H$-models for valuations with admissible slices over
+$Y^+$ by the finite product lemma of \cite{review}.
+Set $q$ true only on $c$, so all other terminals have colour $I$.
+On the pure $I$-part omit $p$ exactly if $b$ is present and
+either the internal coordinate equals $x$ or $a$ is present
+(the latter possibility applies only in $\mathcal M_4$).
+Set $p$ true at $c$ and on mixed points just at $bc$.
+These are persistent admissible values. All terminals force
+$p$, and $b$ is the sole positive row. Every active point
+retains both signs and $D,G,N$ hold.
+
+In $\mathcal M_2$ the root is the only active point. It
+omits $W$ by advancing the internal factor into $Y$, giving
+an upper point of both signs. Thus it has state 2.
+In $\mathcal M_4$ dropping $a$ gives this same state, and
+dropping the internal factor gives state 1 on $abc$. The
+root has state 4 and no proper successor has state 4.
+Indeed a state 4 point must reach both 1 and 2. On dropping
+$a$ it cannot reach 1. Once the internal coordinate has
+advanced past $x$ or disappeared, every remaining active
+point retains $abc$ and hence can reach 1, precluding 2.
+Dropping $b$ or $c$ leaves no active point.
+Consequently in either construction $Z_i$ fails at the root
+alone for the corresponding $i$.
+
+Now take $B\notin H$. By structural completeness choose $Y$
+to be the free model with admissible values for $u,v$ making
+the premise of $B$ true and $B_0$ false at its root $y_0$.
+It suffices that $v\le u$ and $B$ fails. Set $t=u$ at internal
+points $y$ alone in $Y$, set $t=v$ at $(y,c)$, and set $t$
+true at $c$. Use false at all other points. These values are
+persistent since $v\le u$. The mixed part above $(y_0,c)$
+is a copy of $Y$, with $n$ true. At $(y,c)$ the value of
+$I\to t$ is $u(y)$, and the value of $t$ is $v(y)$.
+Thus $D_t(B)$ fails at $(y_0,c)$ and $L_B$ fails at the
+root. Since only the root omits $Z_i$, this proves
+$L_B\to Z_i$ and refutes $K_i(B)$.
+
+For $B\notin\ML$ instead take a witnessing simplex $Y$ with
+$v\le u$. To keep the construction finite and simplex-based,
+replace $Y^+$ by the simplex obtained from $Y$ by duplicating
+one vertex. Send the entire new team to $x$ and proper teams
+to their projections on $Y$. This map is bounded, since a
+proper team still projects onto the original whole team.
+The product map retaining the external vertices is bounded
+as well. Pulling back the valuation gives a simplex refutation
+of $K_i(B)$.
+
+\subsection*{What is needed for the uniqueness reduction}
+
+The implications proved so far already give
+Theorem~\ref{main}(3): if $H\ne\ML$ take $B\in\ML\setminus H$
+of the specified form by \cite[Theorem 1]{side} and regularization.
+The formula $K_i(B)$ separates the two logics. The converse
+is immediate.
+
+\subsection*{The reverse implication within $H$}
+
+Suppose $K_i(B)\notin H$. As before use structural completeness
+to make $D,G,N,L_B\to Z_i$ theorems while $Z_i$ fails at the
+root of $X$. The latter failure gives a state 2 witness for
+both $i=2,4$ and also a state 1 witness for $i=4$.
+We show that these witnesses can be supplied on a model with
+one common external vertex.
+
+Above the state 2 witness take a pure $I$-point $x$ maximal
+omitting $p$. Its cone cannot consist of $x$ and two terminal
+successors alone. Otherwise its raw values would give a pure
+$I$-edge omitting $p$. Against any fixed $C$-assignment the
+two endpoint signs would be opposite for every choice of
+compatible masks, by $N,G$ on ordinary triples. Since masks
+can be chosen independently, each endpoint sign would be
+fixed against that assignment. Take a $C$-terminal above
+the state 2 witness and lift it with $x$ above that witness.
+The lift is active. Any upper mixed successor has a strict
+pure $I$-advance, so its $I$-restriction is one of the two
+terminals. Its $C$-restriction is the chosen terminal.
+All its maximal mixed extensions have the fixed sign just
+proved. Thus the lift forces $W$, contradicting state 2.
+
+Let $Y_I$ be the entire pure $I$-cone in $X$, with the
+substituted colour understood. Take the product
+$Y_I\star\{c\}$ with any one $C$-terminal as external
+assignment. Keep the raw values on the pure parts, making
+raw letters false on pairs. All four substituted premises
+hold by the product lemma. At $(x,c)$ the only active point
+in the cone is its root. It cannot force $W$. Indeed, the
+two signs there are determined at terminal pairs by the
+internal terminal assignments, since the external input is
+fixed and the mixed mask empty. Both signs occur by $N,G$.
+No strict successor of $x$ could see both if $W$ held,
+since such a successor forces $p$. Restrict $x$ to its two
+nonempty regular sign classes. A strict advance of either
+least restriction could be combined with the other and
+would still see both signs. The two restrictions must
+therefore be terminal, and every strict successor of $x$
+must be one of them. We have just excluded this cone.
+Hence $(x,c)$ has state 2.
+
+For $i=4$ the state 1 witness also gives a pure $I$-edge
+omitting $p$ in $Y_I$, as proved in Lemma~\ref{small}.
+With the external singleton its only proper mixed successors
+come from individual $I$-terminals. Thus it gives state 1.
+Consequently the product root sees both states and has state 4
+in this case. For $i=2$ it suffices that the root sees state 2.
+In either case $Z_i$ fails there, so $L_B$ fails there.
+
+A witness to this last failure has the form $(y,c)$ with
+$n$ true and $D_t(B)$ false. The mixed points above it are a
+copy of $\up y$, with the two readings given by formula slices
+on $Y_I$. These are admissible upsets on the cone by
+\cite[Section 2]{types}. Thus $B\notin H$, completing
+Theorem~\ref{translate}.
+
+\section{Maximal failures with prescribed upper cones}
+
+\begin{theorem}\label{large}
+For $i=2,4$ and any principal cone $Y$ of $X$, there is an
+$x_i\in X$ forcing $D,G,N$ and maximal omitting $Z_i$ such
+that some principal cone above $x_i$ is isomorphic to $Y$.
+\end{theorem}
+\begin{proof}
+Use $\mathcal M_i$ with that $Y$ and its relatively clopen
+upsets. For every admissible upset of the constructed product
+use a separate fresh letter to name it, keeping $p,q$ as
+before. There are at most countably many such upsets: $X$
+has a countable clopen base, its cone is compact, and the
+product has only finitely many slices. They separate points
+in the order sense. To see this, if a coordinate present at
+the second point is missing at the first, test absence of
+that coordinate. If both retain the internal coordinate and
+it does not advance in the prescribed order, use a separating
+upset there, made true on deleting that coordinate. On $Y^+$
+the old domain itself separates the added root from the
+old points.
+
+The map to the theories of all letters thus embeds the product
+as an ordered space in $X$. It is bounded by compactness:
+meets and joins of the clopen upsets are clopen, as are
+formula values by the product lemma. The image of every cone
+is compact. A missing extension could be separated from it
+by finitely many truths and omissions, contradicting the
+truth of the corresponding implication at the point, as in
+Corollary~\ref{cone}. The image of the root is therefore
+maximal omitting $Z_i$, since all strict successors in the
+product force $Z_i$. The pure internal copy of the original
+$Y$ is a principal cone in this product. Its image gives the
+assertion.
+\end{proof}
+
+The difference concerns the size and shape of the cones
+available with additional observations. The formulas $Z_2,Z_4$
+still have small refutations when no information beyond $p,C$
+is requested. The additional letter in Theorem~\ref{translate}
+permits two readings on a previously indistinguishable part of
+the cone. This leaves equality for the expanded family open.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{types} \emph{Which upper types suffice for the uniqueness
+problem for Medvedev logic?}, \texttt{ml-upper-types.tex}.
+\bibitem{active} \emph{Four active states and a sharp five-vertex
+bound in the three-type test for Medvedev logic},
+\texttt{ml-active-signs.tex}.
+\bibitem{side} \emph{One constant pure side and the four conditions
+in the Medvedev uniqueness problem}, \texttt{ml-one-side.tex}.
+\bibitem{review} \emph{Finite frames and free algebras in
+Friedman's Problem 41}, \texttt{friedman41-followup-review.tex}.
+\end{thebibliography}
+\end{document}

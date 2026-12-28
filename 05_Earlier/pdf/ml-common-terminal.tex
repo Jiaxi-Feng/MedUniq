@@ -1,0 +1,1789 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\KP}{\mathsf{KP}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\Req}{\mathcal D}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\mx}{\operatorname{Max}}
+\newcommand{\st}{\mathbin{\ast}}
+\newcommand{\ar}{\alpha}
+\newcommand{\be}{\beta}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\htp}{\operatorname{ht}}
+\title{A common terminal for successor requests\\in the Medvedev uniqueness problem}
+\author{Research note}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a selection lemma for finite labellings of free models.
+Either a simplex realizes the prescribed root, or one terminal
+label bounds a simultaneous choice of proper increases for all
+downset requests at the root. In an ordinary product this gives
+a finite realization theorem when, in each row, strict increases
+between proper columns agree on the requests at their source.
+A greatest row then suffices for both factors. With two terminal rows the general
+transfer statement is equivalent to uniqueness, even with just
+one value off the initial column. For a class of finite frames
+with two maximal points we obtain a simplex cover and an
+explicit finite test. By iterating terminal removal we also obtain a sharp
+bound of $|P|$ vertices for a class of requests on a label order
+$P$ of arbitrary height. For arbitrary lists, a reduction on the size
+of witness trees shows that failure requires two requests
+distinguishing incomparable successors in opposite directions,
+with further requests on both branches. Unrestricted uniqueness remains open.
+\end{abstract}
+
+\section{A choice at one point}
+
+Let $H$ be a structurally complete intermediate logic with
+the disjunction property, using finitary single-conclusion
+rules. We use the bounds $\KP\subseteq H\subseteq\ML$
+\cite{woj}. Here $\ML$ is validity on all
+$M_V=(2^V\setminus\{\emp\},\supseteq)$ for nonempty finite $V$.
+The points of a simplex are teams. A facet is obtained by
+deleting just one vertex from the full team. All uses of
+a product $\times$ require both coordinates to be present.
+
+Let $X$ be the prime-filter space of the free $H$-algebra on
+a countable alphabet. We also use finite alphabets. The order
+is inclusion, and its least point $o$ is the theorem filter.
+A terminal is a maximal point. A cone is a principal upset.
+These spaces are compact with closed order. Every point
+extends to a terminal, the Boolean assignments are exactly
+the terminals, and a clopen upset is the truth set of a
+formula. The last fact follows from order separation and
+compactness. On a closed cone the same argument extends
+a relatively clopen upset to a clopen upset of the whole space.
+
+A labelling is an increasing map $h$ to a finite poset $P$
+with least element $r$. We require clopen fibres on free
+spaces and their cones. It is rooted if it takes the least
+point to $r$. At $p\in P$ we can prescribe finitely many
+subsets $L\subseteq\up p$, called requests. Every occurrence
+of $p$ must see a label in each $L$, allowing the point
+itself. A useful special case is a \emph{strict increase
+within a downset}. Here $J\in\Req(p)$ is a downset of $P$
+containing $p$ and the request is
+\[
+                  L=\{q:p<q,\ q\in J\}.
+\]
+Taking $J=\dn t$ for each $t>p$ makes an increasing
+labelling bounded, meaning that the image of each cone is
+the cone of its image. Indeed one can keep increasing below
+$t$ until $t$ is reached.
+
+\begin{theorem}\label{select}
+Suppose a rooted labelling of a cone of $X$ satisfies the
+requests. At $r$ suppose all requests are strict increases
+within downsets. At other labels the requests may be arbitrary.
+At least one of the following holds.
+\begin{enumerate}
+\item A rooted simplex labelling satisfies all the requests.
+\item There is a label $m$ satisfying every request at $m$
+by itself, and for every $J\in\Req(r)$ there is a label
+\[
+                    r<p_J\le m,\qquad p_J\in J.             \tag{1}
+\]
+All these labels occur in the given labelling.
+\end{enumerate}
+If the first alternative fails, the second holds for the
+range of \emph{each} such labelling. In the proof $m$ is
+a terminal label of a labelling on a free space.
+\end{theorem}
+
+The same $m$ works for all the requests. The theorem makes
+no assertion that the requests at $p_J$ are already met
+below $m$. This qualification will matter in Section~\ref{rect}.
+
+\subsection*{Two facts about the free space}
+We recall the proofs to specify where structural completeness
+enters. First, a rooted labelling on a cone can be replaced
+by one on a whole free space using only its original labels
+\cite{removal}. Restrict $P$ and the requests to the original
+range. Introduce letters $d_p$ for the principal upsets and
+write $e_p=\bigvee_{q>p}d_q$. For every forbidden pattern
+$I\subseteq P$ of true letters impose
+\[
+        \bigwedge_{p\in I}d_p\ \to\ \bigvee_{p\notin I}d_p ,
+\]
+where the allowed patterns are the principal downsets.
+For each request $L$ at $p$ impose
+\[
+           \left(d_p\land\bigwedge_{q\in L}(d_q\to e_q)\right)
+                        \to e_p .
+\]
+Thus an occurrence of $p$ has to see a member of $L$. For
+the conjunction $\Delta$ of the clauses the cone valuation
+gives $\Delta\to e_r\notin H$, since all its values extend
+to formula values on $X$. Structural completeness gives
+a substitution making $\Delta$ a theorem while leaving
+$e_r$ unproved. Its values on a free space give the labelling.
+We use only the finite alphabet of the substitution. If
+$H=\ML$, the same failed implication gives the desired
+labelling on a simplex by restricting to a witnessing team.
+
+Second, there is a continuous associative commutative product
+on the free space with
+\begin{equation}
+ x\st y\le x,y,\qquad
+ \up(x\st y)=\up x\cup\up y\cup
+           \{v\st w:v\ge x,\ w\ge y\}.                       \tag{2}
+\end{equation}
+It is increasing. On a list of factors it permits independent
+advances and deletion, retaining at least one factor.
+The product of finitely many terminals is the theory of a
+valued simplex, with atoms read by unanimity. We use the
+product of \cite[Section 3]{triple}.
+
+For the construction use the strong union law
+\[
+  (((\neg A\to B)\land(\neg B\to A))\to(R\lor S))
+                 \to ((A\to R)\lor(B\to S)).
+\]
+If it failed, structural completeness would make the outer
+premise a theorem under a substitution while leaving both
+disjuncts unproved. Apply structural completeness separately
+to the two substituted disjuncts. This gives two further
+substitutions $\theta_0,\theta_1$ proving the respective
+antecedents while omitting the corresponding consequents.
+Combine them on each letter $p$ by
+$(\neg t\land\theta_0 p)\lor(\neg\neg t\land\theta_1 p)$
+with $t$ fresh. Each guard recovers its own substitution,
+so the two inner implications with negated antecedents hold.
+The premise gives a disjunction of the two pasted consequents.
+Disjunction and specialization of $t$ to a constant contradict
+one of the omissions.
+
+In a free model with one additional letter take the least
+available restrictions to $\neg t$ and $\neg\neg t$ and
+forget $t$ in each. Adjoining a regular guard to a prime
+filter when consistent gives a prime filter by $\KP$.
+The restrictions lift independently. In detail, before
+forgetting $t$ let $v,w$ be prescribed advances of the
+two restrictions of $x$. Seek $z\ge x$ below both, forcing
+$\neg A\to B$ and $\neg B\to A$ for $A\in v$, $B\in w$.
+For finite conditions conjoin the positive tests on each
+side with its guard, and disjoin the required omissions
+on each side as $R,S$. Strong union gives an extension
+forcing the two implications and omitting $R,S$. The
+guard on either side excludes the opposite antecedent
+$B$ or $A$, so it forces its own positive tests there.
+Compactness for these finite conditions gives $z$ with
+the prescribed least restrictions. A single retained
+coordinate is obtained by restricting to its guard.
+Forgetting $t$ lifts extensions by prime-filter separation
+along the inclusion of free algebras. Both pure restrictions
+at the free root forget to the free root by specialization.
+
+This gives a bounded surjection onto the product with
+deletion. Read an atom at a pair by conjunction, which
+pulls back to $(\neg t\to p)\land(\neg\neg t\to p)$.
+The theory at the initial pair defines $x\st y$.
+Truth on pairs is clopen by induction, using finite unions
+of clopen rectangles and downward closure of clopens for
+the implication step. The latter operation preserves
+clopens since the downward closure of $[A]\setminus[B]$
+is the complement of $[A\to B]$. Thus the theory map has
+compact cone images. A missing extension could be separated
+from such an image by a neighbourhood $[A]\setminus[B]$,
+contradicting the clause for $A\to B$. This proves (2).
+Grouping a list gives the same conjunctive valuation by
+boundedness. The same separation argument applies to
+the theory map of a valued finite simplex. In particular
+any labelling of $X$ pulls back along that map with all
+its requests intact.
+
+\begin{proof}[Proof of Theorem~\ref{select}]
+Pass to a labelling $h$ on a whole free space on a finite
+alphabet as above. Let $T$ be its finite nonempty set of
+terminals, and put $d=\mathop{\ast}_{t\in T}t$.
+If $h(d)=r$, pull back along the valued simplex on $T$.
+
+Suppose $h(d)>r$. Choose $x$ maximal with $h(x\st d)=r$.
+The free root qualifies, and the fibre is compact in a
+closed order. Fix a terminal $t\ge x$ and put $m=h(t)$.
+It meets all its requests at itself. For a request $J$ at
+$r$, choose $v\ge x\st d$ with $r<h(v)\in J$. By (2)
+it has one of three forms.
+\begin{enumerate}
+\item If $v$ uses only terminals of the external list then
+$d\le v$ and $d\le t$. Use $p_J=h(d)$.
+\item If it retains $x$ unchanged, with or without external
+terminals, then $v\le x\le t$. Use $p_J=h(v)$.
+\item If it retains a strict advance $z>x$ then
+$z\st d\le v$ and $z\st d\le d\le t$. Use $p_J=h(z\st d)$,
+which is strictly above $r$ by maximality of $x$.
+\end{enumerate}
+In each case $p_J\le h(v)$, so downward closure preserves
+the request. The terminal was fixed before the choice of $J$.
+\end{proof}
+
+\begin{corollary}\label{facet}
+Suppose that for every label $m$ meeting its own requests
+and every $r<p<m$, all requests at $p$ meet $\{p,m\}$.
+Then every labelling in Theorem~\ref{select} has a rooted
+simplex realization.
+\end{corollary}
+\begin{proof}
+In the second alternative use at least three vertices
+and at least one facet per request at $r$. Give the full
+team label $r$, the designated facets labels $p_J$,
+and every other proper team label $m$. Every facet
+has a proper nonempty subteam. This verifies all requests.
+For an empty list at $r$ a singleton labelled $r$ suffices.
+\end{proof}
+
+\section{Counting factors in a smallest obstruction}\label{levels}
+
+Use only strict increases within downsets, without the
+hypothesis of Corollary~\ref{facet}. Call the system an
+obstruction if it has a rooted labelling on $X$ but none on
+a simplex. This version of the problem is equivalent to the
+original equality question \cite[Section 1]{restore}. Indeed,
+given $A\in\ML\setminus H$, label each point by its set of
+true subformulas, ordered by inclusion. For an absent arrow
+$B\to C$ whose antecedent is also absent, require a strict
+increase still omitting the arrow. Repeated increases end
+with $B$ true and the arrow absent, hence $C$ absent. This
+gives the subformula induction in any simplex carrying the
+labels, an impossibility. The reverse direction follows from
+the diagram $\Delta\to e_r$ in Section 1.
+
+Minimize $|P|$ among these obstructions for the given $H$.
+Each occurrence of $r$ sees every label. Otherwise restrict
+to its cone and realized range, intersect the downsets with
+the range and use the diagram again. For the same reason
+each proper label has a rooted simplex realization of its
+own requests and all ensuing requests in its upper cone.
+We will use the following elementary observation. If a subset
+of $P$ contains $r$, has a greatest member and supplies some
+answer to each request at each of its members, it gives a
+simplex realization. Indeed any finite order with a least
+and a greatest element is a bounded image of a simplex.
+For a nonsingleton use one vertex per interior element and
+two extra markers. Read the omitted vertices. A marker or
+two incomparable omissions give the greatest element. For
+an empty set use the least, and for a nonempty chain use
+its greatest member. A prescribed strict advance is made
+by omitting its vertex or one marker. A singleton needs just
+one vertex.
+
+Take a rooted labelling $h$ on a whole finite-alphabet space
+$X$ as above. Write $T$ for the filter of Medvedev theorems
+in this alphabet. It is prime by disjunction in $\ML$, which
+follows by taking simplex counterexamples on disjoint faces
+and making atoms false on teams meeting both faces. The point
+$T$ lies in the closure of the theories of valued simplices.
+For a finite list of omissions use disjunction again to omit
+all of them at one team. Products of simplex theories are
+simplex theories, by disjoint union with conjunction on pairs.
+Continuity, $T\st T\le T$ and closedness of $\up T$ give
+$T\st T=T$. Also $h(T)>r$, by clopenness.
+
+Choose a minimal member $e$ of
+\[
+      \{v\le T:v\st v=v,\quad h(v)>r\}.
+\]
+The set is compact and nonempty, so such a member exists.
+Write $x^i$ for a product of $i$ copies, and omit a factor
+of exponent zero. Put $\delta_i=h(x^i)$ for $i\ge1$ when
+$x$ has been chosen.
+
+\begin{theorem}\label{layer}
+The upset $\up e$ is clopen. For \emph{every} maximal
+$x$ of its complement there is a least $n\ge1$ with
+$h(x^n\st e)=r$. Put $\tau_i=h(x^i\st e)$ for $0\le i\le n$.
+Use
+$I(p)$ for the set of possible numbers of unchanged copies
+of $x$ in a representation of a point labelled $p$ above
+$x^n\st e$ as in (2). Then
+\[
+       r=\tau_n<\tau_{n-1}\le\cdots\le\tau_0=h(e),
+       \qquad I(r)=\{n\}.                                      \tag{3}
+\]
+The following hold.
+\begin{enumerate}
+\item All $I(p)$ are nonempty. If $j\in I(p)$ then
+$\tau_j\le p$, and $p\le\delta_j$ when $j>0$.
+In particular
+\[
+       P=\up h(e)\ \cup\ \dn h(x),\qquad h(e),h(x)>r.            \tag{4}
+\]
+All labels on strict successors of $x$ lie above $h(e)$.
+\item If $i=\min I(p)>0$, each request at $p$ has an
+answer $q$ with $I(q)\cap\{i-1,i\}\ne\emp$.
+\item Fix a terminal $t\ge x$ and put $m=h(t)$. There is
+a sequence of labelled points starting at $x^n\st e$,
+ending outside the labels in $\dn m$, and changing one
+factor at a time. The number of unchanged copies visits
+$n,n-1,\ldots,0$ in order. Every strict change of label
+answers a request whose downset excludes $m$.
+\end{enumerate}
+The union in (4) may overlap. The same label may persist
+while the number of unchanged copies decreases.
+\end{theorem}
+
+\begin{proof}
+The decreasing powers of $v$ converge to the prime theory
+$v^\omega=\bigcap_{j\ge1}v^j$, idempotent by continuity
+on the even subsequence. The product $v^\omega\st e$ is
+idempotent below $e$ and equals $e$ precisely when $v\ge e$.
+This uses $e\st e=e$ and monotonicity. Minimality gives
+\[
+                v\ge e\quad\Longleftrightarrow\quad
+                              h(v^\omega\st e)>r .
+\]
+This test is clopen. For detail, adjoin an isolated identity
+and record the function $z\mapsto h(v\st z)$ for each $v$,
+with a new greatest value for the identity alone.
+There are finitely many such records with clopen fibres:
+each fibre of the product test on the compact square is
+a finite union of clopen rectangles. By associativity the
+record of a product is determined by the two records, and
+the records of powers decrease pointwise. Thus they stabilize
+at a uniform finite exponent. The displayed equivalence also
+gives the existence of $n$. The complement contains $o$.
+
+Every strict advance of $x$ is above $e$. The point
+$x^n\st e$ sees every label. By (2), every point on its
+cone is a product with $j$ unchanged copies of $x$, with
+$0\le j\le n$, and all remaining factors above $e$.
+When there are no remaining factors one must have $j>0$.
+Its label $p$ satisfies
+\[
+                  \tau_j\le p,\qquad
+          j>0\ \Longrightarrow\ p\le\delta_j .
+\]
+For the first inequality use idempotence of $e$, also when
+all the remaining factors have been deleted. This proves
+(3) and the union in (4). If $h(x)=r$, every proper label
+is at least $h(e)$. Thus $h(e)$ is an answer to every
+request at $r$ by downward closure. Take a simplex for
+$h(e)$, duplicate one vertex, and use projection except
+for the new full team labelled $r$. Proper teams lift
+all subteams by projection, and one proper team projects
+to the entire original simplex. This contradicts the
+obstruction.
+
+For part 2 begin with a representation with $i$ unchanged
+copies. Take a witness for the request and move to it one
+factor at a time by (2), keeping a surviving factor throughout.
+Every intermediate label is in the downset. Stop at the first
+strict increase. Before that increase the number of unchanged
+copies could not have dropped below $i$ by minimality of $i$.
+One move decreases the number by at most one. This proves
+the asserted intersection.
+
+For part 3 mark the labels inside $\dn m$ in descending
+order, marking a label when every request at it has a
+strict answer already marked. The procedure marks $m$
+and cannot mark $r$, by the observation about orders with
+a greatest element. At each unmarked label in $\dn m$
+choose a request with no marked answer. Its downset
+excludes $m$. Starting at $x^n\st e$, follow a witness
+one factor at a time as above, stopping at the first strict
+label change. Its new label is still unmarked if it lies
+in $\dn m$. Repeat from the current representation.
+There can be only finitely many strict increases, so the
+process leaves $\dn m$. No unchanged copy can remain at
+that time. This proves the claim.
+\end{proof}
+
+In particular every choice of $x$ in this theorem has a
+common upper label $h(x)$ for \emph{all} labels outside
+$\up h(e)$. If one such $h(x)$ lies outside $\up h(e)$,
+it is the greatest label of that complement. The proof
+would not justify assigning a unique level to each label.
+
+
+\section{Replacing a whole family of columns}\label{rect}
+
+Let $U,V$ be cones of free spaces, with least points $u_0,v_0$.
+Assume $\{v_0\}$ is relatively clopen and $V^+=V\setminus\{v_0\}$
+is nonempty. We work with the ordinary product $U\times V$.
+Suppose a finite order $P$ is partitioned into a downset
+$P_0$ and its complement $P_1$. The requirements on a rooted
+labelling $f$ are
+\[
+ \begin{split}
+ f(u,v)\in P_0&\ \Longleftrightarrow\ v=v_0,\\
+ J\in\Req(f(u,v))&\ \Longrightarrow\
+    (\exists\,u'\ge u,\ v'\ge v)\
+            f(u,v)<f(u',v')\in J .
+ \end{split}\tag{5}
+\]
+All fibres are clopen. A finite realization uses an ordinary
+product of two simplices with the full second team in place
+of $v_0$ and at least two vertices on that side.
+Write $Q(u)=\{f(u,v):v\in V^+\}$. Assume
+\[
+ \begin{gathered}
+ p,q,q'\in Q(u),\quad p<q,\quad p<q',\quad J\in\Req(p)\\
+               \Longrightarrow\quad(q\in J\ \Longleftrightarrow\
+                                                    q'\in J).
+                                                               \tag{6}
+ \end{gathered}
+\]
+In particular (6) holds if each value in $Q(u)$ has at most
+one strictly greater value in $Q(u)$. Comparisons between
+different rows are unrestricted by (6).
+
+\begin{theorem}\label{product}
+Under (5) and (6), there is a simplex $M_W$, $|W|\ge2$,
+and a labelling of $U\times M_W$ satisfying (5) with the
+same initial column $f(-,v_0)$. Each new column is an
+original column. If the original rows, ordered pointwise,
+have a greatest member, there is a finite realization.
+In particular this holds if all terminal points of $U$
+give the same row.
+\end{theorem}
+
+\begin{proof}
+For $v\in V$ put $\lambda_v(u)=f(u,v)$ and let $C$ be the
+set of these columns ordered pointwise. There are finitely
+many columns and their fibres in $V$ are clopen. Indeed the
+fibres of $f$ are finite unions of clopen rectangles by
+compactness. The least column $\lambda_0=\lambda_{v_0}$
+occurs only at $v_0$. For each $\lambda\in C$, $u\in U$
+and $J\in\Req(\lambda(u))$ use the request
+\[
+ \left\{\mu\in C:\mu\ge\lambda,\quad
+        (\exists\,u'\ge u)\ \lambda(u)<\mu(u')\in J\right\}.
+                                                               \tag{7}
+\]
+These are finitely many distinct subsets of $C$. The
+labelling of $V$ by columns satisfies them.
+
+At $\lambda_0$ each request containing $\lambda_0$ is automatic.
+Replace every other request $L$ there by a strict increase
+within $\dn L$. Any strict column below a member $\mu$ of
+$L$ still satisfies (7), since its value at the witnessing
+$u'$ lies in $P_1$, strictly above $\lambda_0(u)\in P_0$.
+Require also a strict increase anywhere from $\lambda_0$.
+
+Apply the free-space diagram of Section 1 to these column
+requests. This step fixes \emph{all} the entries of the
+initial column before any use of products of terminals.
+Apply Theorem~\ref{select}. In the simplex case restrict to
+an inclusion-minimal team labelled $\lambda_0$. The extra
+request forces its size to be at least two. Its proper teams
+carry strict columns and (7) gives (5) on the product with
+$U$.
+
+In the other case let $\theta$ be the selected column meeting
+every request at itself. It is strict by the extra request.
+Take at least three vertices and one facet per nonautomatic
+initial request, including the extra one. Use $\lambda_0$ at
+the full team, the selected columns $\lambda\le\theta$
+on designated facets, and $\theta$ on all remaining teams.
+This is increasing, and the full team has the required
+answers. At a team labelled $\theta$ one can lift all requests
+by advancing the row alone, by (7).
+
+Consider a designated facet with column $\lambda$ and
+$p=\lambda(u)$. For a request $J$ at $p$ take $\mu\ge\lambda$
+and $u'\ge u$ as in (7), with $p<\mu(u')\in J$. If
+$\lambda(u')>p$, stay on the facet and use row $u'$.
+Otherwise $\lambda(u')=p$. If $\theta(u')=p$, use (7)
+at $\theta$, starting with $u'$, on any singleton of
+the facet. In the remaining case
+\[
+                 p<\theta(u'),\qquad p<\mu(u')\in J .
+\]
+All three labels belong to $Q(u')$. Thus (6) places
+$\theta(u')$ in $J$, giving the answer on a singleton.
+This verifies (5) everywhere. Only the last case uses (6).
+
+Finally, the rows on this new finite simplex form a finite
+pointwise order with least row. A greatest original row
+still dominates every row after the selection of columns.
+For each row choose a representative $u$. An answer to
+a request at one of its positions in $U\times M_W$ uses
+some row greater than or equal to it and a subteam of the
+position. This statement depends only on the row.
+Cover the finite row order by a simplex as in
+Section~\ref{levels}. The cover lifts the required row
+increases, so using the row entries gives (5).
+\end{proof}
+
+There is a reason for applying structural completeness before
+the terminal selection. A product with all terminals can
+move a point below a previously chosen cone. In the new
+labelling every column is an original column and every strict
+one is above the \emph{same} initial column. No inequality
+between that product and the old cone root is needed.
+
+\subsection*{The number of terminal rows}
+
+The order on the columns accommodates simultaneous requests
+for arbitrarily many first coordinates. A restriction at the
+other end of the product is essential to the present method.
+
+\begin{theorem}\label{two}
+Equality $H=\ML$ is equivalent to the following assertion.
+Every labelling (5) giving at most two different rows on
+the terminals of $U$ and having $|P_1|=1$ has a finite
+realization. One can require $V$ to be a three-point fork.
+With one terminal row the assertion always holds.
+\end{theorem}
+
+\begin{proof}
+Equality allows replacement of $V$ by a simplex by the
+diagram for the column requests (7), with the extra strict
+request and passage to a minimal team as in
+Theorem~\ref{product}. Apply the same diagram to the
+finite order of the resulting rows. At each position ask for
+a higher or equal row which supplies an answer at a subteam.
+The rows on $U$ satisfy these requests, so equality supplies
+a rooted simplex for them. This proves the forward implication
+without a bound on terminal rows. The one-row assertion
+follows from Theorem~\ref{product}.
+
+For the converse we use only the comparable-letter reduction
+of \cite[Section 1]{side} and \cite{review}. Under strict
+inclusion some
+\[
+               (\neg\neg a\land(b\to a))\to L(a,b)
+                                                     \in\ML\setminus H
+\]
+exists. Take a cone $U$ forcing the premise and omitting
+$L$ at its root. Label it by true subformulas of the
+displayed formula. Use the strict downset requests of
+Section~\ref{levels} for absent implications whose antecedents
+are absent. The label order $P_0$ is the range. All terminals
+force $a$, so the value of $b$ alone determines their labels.
+This gives at most two. A simplex with the prescribed root
+and requests would refute the formula by the subformula
+induction.
+
+Adjoin a single greatest label as $P_1$. Keep the original
+downsets inside $P_0$ and put no requests at the new label.
+Use the old labelling on the initial column and the new
+label in every proper column. One can take for $V$ the
+cone of the theory of a two-vertex simplex whose vertices
+differ on one letter. Its cone is exactly a three-point fork
+by the separation argument for finite models. Any finite
+realization would restrict at the full second team to a
+simplex solving the old requests, since none of their downsets
+contains the new label. This is impossible.
+\end{proof}
+
+The reduction in Theorem~\ref{two} puts the original difficulty
+in the initial column. For a different reduction in which
+the columns are determined by two pure projections see
+\cite[Section 4]{fixed}.
+
+\section{An application to finite frames}\label{frames}
+
+A finite rooted frame $F$ is an $H$-frame when it validates
+all of $H$ under every upset valuation. A cover is a bounded
+surjection onto $F$ from a simplex. Suppose $F$ has exactly
+two terminals $c,d$. Write $A,B$ for the pure parts, where
+just $c$ or just $d$ is accessible, and $K$ for the mixed
+points, where both are accessible. Assume each mixed $x$
+has least pure extensions $\ar x\in A$ and $\be x\in B$.
+Write $K_{av}$ for the fibre of $(\ar,\be)$ at $(a,v)$.
+Let $r$ be the root of $F$, $a_0=\ar r$, and assume
+$B=\{b<d\}$. Put $K_b=\be^{-1}(b)$ and $K_d=\be^{-1}(d)$.
+Consider these conditions:
+\begin{enumerate}
+\item[(i)] $K_{a_0b}=\{r\}$.
+\item[(ii)] $K_{cb}$ has a greatest member $s$, and
+$K_{cd}\cap\up s$ consists of just one element $m$.
+\item[(iii)] For every $a\in A$ each element of $K_{ad}$
+has at most one strictly greater element in $K_{ad}$.
+\end{enumerate}
+Thus $K_{ad}$ may have arbitrarily many incomparable points.
+For $a\ne c$ we impose no internal order condition on
+$K_{ab}$ beyond (i).
+
+\begin{theorem}\label{frame}
+For $F$ satisfying the preceding hypotheses the following
+are equivalent:
+\begin{enumerate}
+\item $F$ validates $H$.
+\item $F$ has a simplex cover.
+\item $F$ validates $\ML$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The last two implications are pullback of valuations and
+$H\subseteq\ML$. Suppose $F$ validates $H$. Using the diagram
+of Section 1 with all upper labels required individually
+gives a continuous bounded surjection $g:X\to F$. Indeed
+the identity valuation on $F$ refutes the implication from
+the diagram to exclusion of the root. Choose $u_0$ with
+$g(u_0)=a_0$ and $v_0$ maximal with $g(v_0)=b$. On
+$U=\up u_0$ and $V=\up v_0$ the two restrictions of $g$
+are bounded surjections onto $A,B$. On $V$ only $v_0$
+maps to $b$, so its singleton is relatively clopen and
+$V^+$ is nonempty.
+
+On the ordinary product use
+\[
+             f(u,v)=g(u\st v).
+\]
+This is a bounded map into $K$, and
+\[
+              \ar f(u,v)=g(u),\qquad \be f(u,v)=g(v).          \tag{8}
+\]
+Indeed an advance to a mixed image must retain both
+coordinates by (2). An advance to a pure image must drop
+the opposite coordinate, which gives the two least pure
+extensions. In particular $f(u_0,v_0)=r$ by (i).
+This argument is the fixed-projection construction of
+\cite{fixed}. One further consequence is
+\[
+      \{\ar l:l\ge k,\ l\in K_b\}=\up_A\ar k
+                           \quad(k\in K_b).                  \tag{9}
+\]
+Choose an occurrence $(u,v_0)$ of $k$ by boundedness and
+lift a pure advance of $g(u)$ in the first coordinate.
+
+At a terminal $u$ of $U$, $f(u,v_0)$ belongs to $K_{cb}$.
+It can have no strict successor in $K_b$ by boundedness
+and maximality of $v_0$ over $b$. It is therefore $s$.
+At every $v>v_0$ the same row gives $m$, by (ii).
+Use the requests for boundedness on $K$ and the partition
+$K_b,K_d$. By (8) and (iii), condition (6) holds.
+Theorem~\ref{product} gives a bounded map on an ordinary
+product of two simplices. Its rows come from $U$ on the
+selected columns. Thus the first projection depends only
+on the first team, and the second is $b$ on the whole
+second team and $d$ otherwise.
+
+Use the resulting map on mixed teams of the disjoint union
+of the two vertex sets. On pure teams use the corresponding
+projections. The second projection is bounded onto $B$, and
+the first is bounded onto $A$ by (9) and lifting inside
+$K_b$. Dropping one side and making a pure advance now gives
+all required pure lifts, by leastness of the projections.
+This proves boundedness on the entire simplex.
+\end{proof}
+
+The condition at $b$ cannot simply be dispensed with in the
+argument. The system of \cite[Section 4]{fixed} has singleton
+fibres on the $d$ side but can encode an arbitrary system
+on the $b$ side. The unrestricted logical question concerns
+labellings as well as finite frames.
+
+\paragraph{An example.}
+Let $A=\{a_0<a_1<c\}$. Take $K_b$ to have exactly the
+two chains $r<x_i<x'_i<s$ for $i=1,2$ joined at their
+endpoints. Take $K_d$ to have the order $z<y_i<h<m$
+for $i=1,2$, with the $y_i$ incomparable. The first
+projections are $a_0$ at $r,z$, $c$ at $s,m$, and $a_1$
+elsewhere. Define a map $\rho:K_b\to K_d$ by
+\[
+ \begin{array}{c|cccc}
+          k&r&x_i&x'_i&s\\ \hline
+          \rho(k)&z&y_i&h&m
+ \end{array}
+\]
+and put $k\le l$ across the layers exactly when
+$\rho(k)\le l$. The pure successors are specified by the
+two projections. The map $\rho$ is bounded, as is the first
+projection on $K_b$. Cover $K_b$ by a simplex, read the
+cover on the initial column of a two-vertex second simplex
+and apply $\rho$ on either singleton. The argument after
+(9) gives a cover of $F$. Here $K_{a_1b}$ has no greatest
+member. Moreover the greatest member $z$ at $(a_0,d)$
+has successors $y_i$ which are not greatest in their fibre.
+Thus both of the corresponding hypotheses of the path
+construction of \cite{paths} can fail.
+
+\section{An explicit finite test for the frames}\label{cut}
+
+We bound the size of the two simplices in Section~\ref{frames}.
+The argument from here on concerns covers of finite orders
+and uses no structural completeness. Keep (i)--(iii) and
+the two pure projections. Put
+\[
+  b_* = |K_b|,\qquad D=|K_d|^2,\qquad
+  T_0=3,\qquad T_{j+1}=D T_j+2,\qquad N=D T_{2b_*}.
+\]
+
+\begin{theorem}\label{bound}
+If $F$ has a cover, it has one with at most $N$ vertices
+on the $B$ side and at most $b_*D^N+1$ on the $A$ side.
+Thus the same finite test decides validity of each $H$
+on this class of frames.
+\end{theorem}
+
+We give the test, including the reason why deleting repeated
+column data does not destroy a later lift. The bounds are
+intended only as upper bounds.
+
+A cover partitions the vertices according to $c,d$.
+A team is mixed exactly when it contains both colours,
+by boundedness. Its pure projections are the images of
+its two colour parts, by the lifting property and leastness.
+Keep the entire first part and a minimal second part
+of image $b$. By (i) the image is still $r$, so this
+restriction is still a cover. Let $n\ge2$ be the number
+of remaining second vertices. Every proper nonempty second
+team now has image $d$. The argument for (9) with teams
+in place of points proves (9) for this cover. Every first
+singleton gives the row with initial value $s$ and all
+other entries $m$ by (ii). By monotonicity and surjectivity
+we can therefore reject orders failing any of
+\[
+       \text{(9)},\qquad k\le s\ (k\in K_b),\qquad
+                                  y\le m\ (y\in K_d).          \tag{10}
+\]
+Assume (10) from now on. When $n=2$ the entire row is
+specified by three entries. The order of distinct rows
+has a least and a greatest member. A cover of this order
+on at most $b_* |K_d|^2+1$ vertices preserves all lifts,
+as in the last paragraph of Theorem~\ref{product}.
+We may test this case directly.
+
+\subsection*{Facets and vertices}
+Suppose $n\ge3$. Use $[n]=\{1,\ldots,n\}$ and
+$F_i=[n]\setminus\{i\}$. Record at each row
+\[
+           R=(k;(w_i,z_i)_{i\in[n]}),
+\]
+the entries at $[n],F_i,\{i\}$ respectively. Order these
+records coordinatewise. For $a=\ar k$ require
+\begin{align}
+ &k\in K_b,\quad w_i,z_i\in K_{ad}\cap\up k,\quad
+                              w_i\le z_j\ \ (i\ne j),\notag\\
+ &y\in K_{ad}\cap\up k\quad\Longrightarrow\quad
+                                (\exists i)\ w_i\le y.          \tag{11}
+\end{align}
+These hold in any cover. For the second line lift $y$
+and take a facet containing the resulting proper second
+team, going back to the original row.
+
+Complete each record to a function on $M_{[n]}$. Keep $k$
+and the $w_i$ at their positions, and on all other teams $S$
+use
+\[
+                         \min_{j\in S} z_j.                    \tag{12}
+\]
+There is a least value since a facet containing $S$
+gives a common lower bound in $K_{ad}$ and (iii) applies.
+In particular the selected value actually occurs at a
+singleton in $S$. The function is increasing, including
+on passage from a facet to its subteams. Increasing the
+record increases (12), by considering a minimizing index
+at the larger record. Write $\val_R(S)$ for this completion.
+
+A record is saturated if all its $z_i$ are maximal in
+$K_{ad}$. Under (iii) any nonmaximal entry has precisely
+one strict increase in its fibre. Put
+\[
+ h(R)=2|\{l\in K_b:l>k\}|+
+            \begin{cases}0&\text{if saturated},\\
+                          1&\text{otherwise}.\end{cases}
+\]
+Call a record satisfying (11) successful when it meets the
+following three tests. In each case a required response is
+a successful record $R'\ge R$ with initial entry $k'$.
+\begin{enumerate}
+\item For each $l>k$ in $K_b$ require a response with $k'=l$.
+\item For each $S=[n],F_i,\{i\}$ and
+$y\in K_d$ above $\val_R(S)$ with $\ar y>a$ require a
+response exhibiting $y$ on a facet or singleton contained
+in $S$.
+\item If $R$ is unsaturated require a saturated response
+with $\ar k'=a$.
+\end{enumerate}
+This is induction on $h(R)$. In the second test $k'>k$
+since the first projection has strictly increased. In the
+third test either $k$ increases or saturation changes the
+last term of the rank.
+
+\begin{lemma}\label{record}
+For $n\ge3$ a cover with a minimal second part of size $n$
+exists exactly when there is a successful record with $k=r$.
+\end{lemma}
+
+\begin{proof}
+Take the records in an actual cover. Test 1 follows by a
+lift retaining the full second team. In test 2 lift $y$ to
+a first subteam and a nonempty proper second subteam $T$
+of the full second set, with $T\subseteq S$. When $S$ is
+a singleton its entry at the new row is $y$. Otherwise
+choose a facet contained in $S$ and containing $T$.
+Its value at the new row is at most $y$ in the same fibre.
+If it is strictly less, (iii) makes $y$ maximal there, so
+every singleton of $T$ has value $y$. This argument uses the
+actual values on teams, without assuming (12) in the cover.
+
+For test 3, keep the second singleton at an unsaturated
+index and lift its unique strict increase in $K_{ad}$.
+Only the first team can change. Its first projection stays
+$a$ and all previously maximal singleton values stay maximal.
+Repeat until saturated. Thus all three tests have responses
+among the actual records, proving success by rank induction.
+
+Conversely use all successful records above a chosen initial
+one. They have a greatest member, the constant proper
+entries $m$ with initial value $s$. This record is successful
+by (ii), (10) and the maximality of $c$. Cover the record
+order by a simplex on the first side. Use the completed
+functions on the second simplex. We check back between
+mixed points.
+
+Test 1 gives all changes within $K_b$. Test 2 gives every
+target in $K_d$ with strictly greater first projection.
+For a team evaluated by (12), first move to a singleton
+with that same value and use its test. It remains to reach
+$y\in K_{ad}$ above the current value. At the initial
+column use (11) to pass to a facet of value at most $y$.
+If a facet has value strictly below $y$, every singleton
+in it has either this value or $y$, by (iii). Thus we
+need only handle a singleton strictly below $y$. Test 3
+moves it to $y$, again by (iii). This includes the case
+of an initial team evaluated by (12), after going to a
+minimizing singleton. Boundedness of the first simplex
+map realizes each record increase. Restore the pure sides
+using (9) as in Theorem~\ref{frame}. The second colour
+class is minimal of image $b$ by construction.
+\end{proof}
+
+\subsection*{Counting repeated pairs}
+
+For a record use the multiplicities of the $D$ possible
+ordered pairs in $K_d^2$. Agreement through $T$ means
+equality of these counts after truncating each at $T$.
+The lengths of the two arrays may differ.
+
+\begin{lemma}\label{counts}
+Two records of lengths at least three with the same initial
+entry, satisfying (11) and agreeing through $T_{h(R)}$,
+are either both successful or both unsuccessful.
+\end{lemma}
+\begin{proof}
+Saturation is determined by the pairs present, so the ranks
+are equal. Already agreement through two preserves (11).
+Indeed only the comparison at distinct indices needs a
+second occurrence of a type.
+
+Induct on the rank $j$. At zero the tests have no demands.
+Suppose one record is successful. For a test on the other
+record match the queried index, if any, to an occurrence of
+the same pair in the successful record. Take its response.
+In test 2 mark also an index at which the witness is
+exhibited. At most two indices are now distinguished.
+Match both, preserving coincidences and distinctions,
+which is possible by the truncated counts. In particular
+a singleton contained in $F_i$ is matched to an index
+different from $i$.
+
+Keep the response's initial entry. At distinguished positions
+copy the new pairs exactly. For each old pair separately
+copy all updates when its count is below $T_j$. Otherwise
+both old counts are at least $D T_{j-1}+2$. Among the
+remaining positions of this old pair, copy each resulting
+pair up to $T_{j-1}$ times, or its exact count if smaller.
+At most $D T_{j-1}$ places are needed. At least one resulting
+pair occurred $T_{j-1}$ or more times away from distinguished
+positions, by the pigeonhole principle. Use it to fill the
+remaining places. Every update is increasing because it was
+made at that very old pair in the original response.
+
+The two responses agree through $T_{j-1}$, since this is
+true even within each group of old pairs. In particular
+(11), saturation and the required witness are preserved.
+The new rank is at most $j-1$. Induction proves success of
+the copied response. This handles all tests in either
+direction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{bound}]
+In a successful initial record truncate each count at
+$T_{2b_*}$. The new length is at least three if the old
+length was, and at most $N$. The rank is below $2b_*$, so
+Lemmas~\ref{counts} and \ref{record} give a cover with this
+second length. There are at most $b_*D^N$ records of this
+length. The first simplex construction uses at most one
+more vertex than the number of records. The case of length
+two was checked separately. Theorem~\ref{frame} gives
+the claim on logical validity.
+\end{proof}
+
+\begin{proposition}\label{example}
+For every $k\ge1$ there is a frame of the class in
+Theorem~\ref{frame} whose minimum second size is
+$\max(3,k)$ and whose minimum total size is $2+\max(3,k)$.
+\end{proposition}
+\begin{proof}
+Take $A=\{a<c\}$, $B=\{b<d\}$, $K_b=\{r<s\}$ with
+first projections $a,c$, and $K_d$ given by
+$p_i<h<m$ for $1\le i\le k$, the $p_i$ incomparable.
+Only $m$ in $K_d$ has first projection $c$. Put $r$ below
+all of $K_d$ and $s$ below just $m$ there. Use the given
+projections for pure successors.
+
+In any cover keep minimal teams of images $a,b$ in their
+respective parts. Their union still maps to $r$ by (i).
+Each $p_i$ must be reached with the first team intact.
+Enlarging its second team to a facet still gives $p_i$
+by minimality in $K_{ad}$. Thus $k$ different facets are
+needed. Two second vertices would leave only singletons
+after a proper shrink, making the strict advance $p_i<h$
+at unchanged first projection impossible.
+
+Conversely use two first vertices and $\max(3,k)$ second
+vertices. On either pure part only the whole team receives
+its lower label. With both first vertices present use $r$
+on the full second team, label the facets by $p_i$
+so each label occurs, and use $h$ on smaller teams. With only one
+first vertex present use $s$ on the full second team and
+$m$ otherwise. Each facet can shrink to $h$, and dropping
+a first vertex gives $m$ at any proper second team.
+Together with pure deletions these are all required lifts.
+\end{proof}
+
+\section{A restriction on the next strict increase}\label{second}
+
+Here we return to an arbitrary rooted labelling $h$ of
+a whole free space, with strict downset requests on a
+finite order $P=h[X]$. Use $Z$ for the labels of terminals.
+For $m\in Z$ consider the condition
+\[
+       r<p<m,\quad J\in\Req(p)\quad\Longrightarrow\quad
+                          m\in J.                               \tag{13}
+\]
+The terminal $m$ has no strict requests of its own.
+A cover of $r$ in $P$ means an immediate successor in the
+order of labels.
+
+\begin{theorem}\label{good}
+Suppose there is no rooted simplex realization. For every
+$m\in Z$ satisfying (13) there is a cover $a$ of $r$ with
+$a\nleq m$. For \emph{each} such $a$ there are $n\in Z$,
+a label $c$ and $J\in\Req(c)$ with
+\[
+                r<a<c<n,\qquad n\notin J .                    \tag{14}
+\]
+No minimality of the system is needed.
+\end{theorem}
+
+\begin{proof}
+If all covers lie below $m$, each root request has a cover
+as an answer by downward closure. Use one facet for each
+chosen answer, the whole team labelled $r$ and all other
+proper teams labelled $m$, with at least three vertices.
+Condition (13) verifies the facet requests. An empty list
+at $r$ is already solved by a singleton.
+
+Fix $a\nleq m$ covering $r$. Take a terminal $v$ labelled
+$m$ and a point $y$ labelled $a$. Then $h(y\st v)=r$
+since no proper label lies below both. Choose $x\ge y$
+maximal with $h(x\st v)=r$. On $\up x$ put
+\[
+            A(z)=h(z),\qquad B(z)=h(z\st v).
+\]
+These give a clopen labelling by pairs in coordinatewise
+order. Its least pair is $(A(x),r)$. For every $z>x$,
+\[
+      B(z)>r,\qquad B(z)\le A(z),m,\qquad A(z)>a .
+\]
+The last inequality follows because $A(z)=a$ would force
+$B(z)=r$.
+
+Prescribe the following requests on the actual set of pairs.
+At the least pair, for each $J\in\Req(r)$ containing neither
+$A(x)$ nor $m$, ask for a strict increase within $B\in J$.
+This is possible by (2): no pure advance can witness the
+request, so some $z>x$ has $B(z)\in J$.
+
+Suppose (14) fails for this $a$. Complete the pair
+requirements as follows.
+\begin{enumerate}
+\item If $A(x)=a$, add at the least pair a strict increase
+within $A\in J$ for each $J\in\Req(a)$. These hold by
+the requests at $x$. If $A(x)>a$ and $A(x)\notin Z$,
+ask instead for just one strict increase anywhere. A terminal
+above $x$ supplies it since its first entry differs.
+\item At every proper pair whose first entry lies outside
+$Z$, ask for a pair with first entry in $Z$. This also
+holds by passage to a terminal. Use no other requests
+at proper pairs.
+\end{enumerate}
+The first group consists of strict increases within downsets.
+Every proper pair meeting all its requests at itself has first
+entry in $Z$ and answers the second group below it. Thus
+Corollary~\ref{facet} gives a simplex with these pairs.
+
+Use first entries on that simplex, and on each nonempty
+team together with one new vertex use the second entry
+of the old team. Give the new singleton label $m$. This
+is increasing by the coordinate inequalities. In the old simplex each
+occurrence with first entry $c>a$ either has no original requests
+or reaches a strictly greater first entry $n\in Z$.
+In the latter case all its requests are met there since
+(14) fails. At a first entry $a$ the first group supplies
+the requests, since all proper pairs have first entry
+strictly above $a$. Each proper second entry meets its
+requests by (13) at the new vertex. The only team of
+second entry $r$ is the whole team, and every request
+there is supplied by the old full team, the new singleton,
+or a proper second entry as prescribed. This contradicts
+the assumed obstruction.
+\end{proof}
+
+\begin{corollary}\label{one}
+If all nonroot labels having requests cover $r$, a single
+$m\in Z$ satisfying (13) suffices for simplex realization.
+If exactly one nonroot label $p$ has requests, failure of
+realization requires that $p$ cover $r$, that $p$ be below
+every terminal label, and that
+\[
+                   Z\cap\bigcap_{J\in\Req(p)}J=\emp .
+\]
+\end{corollary}
+\begin{proof}
+The first claim follows from (14). For the second, if $p$
+does not cover $r$, use Theorem~\ref{select} and replace
+each answer in (1) by a cover below it. All these covers
+are settled. The facet construction with the selected
+terminal works. If $p$ covers $r$, a terminal label not
+above $p$ or one in all its downsets would satisfy (13).
+\end{proof}
+
+The qualification on (13) is substantive. Take the order
+$r<p<m,n$ with $m,n$ incomparable and require every upper
+label individually by strict increases within principal
+downsets. Neither terminal satisfies (13). Nevertheless
+three vertices labelled $m,m,n$ give a cover, with the
+two mixed edges labelled $p$, the remaining edge labelled
+$m$ and the whole team labelled $r$. A common terminal
+for all root increases need not answer the next requests.
+
+
+\section{Iterating terminal removal}\label{iterate}
+
+We now dispense with (13) in a class of unbounded height.
+The number of requests at the root is unrestricted.
+
+\begin{theorem}\label{chain}
+Let a rooted labelling of a free cone by a finite order $P$
+satisfy strict downset requests. Suppose that every nonroot
+label has at most one request. Let $D\subseteq P\setminus\{r\}$
+contain all nonroot labels with requests and be downward closed
+among nonroot labels. Either of the following hypotheses suffices.
+\begin{enumerate}
+\item $D$ is a chain, possibly empty.
+\item $D$ has a least element $p$ and $\dn p\in\Req(r)$.
+There is no restriction on branching above $p$.
+\end{enumerate}
+There is a rooted simplex realization on at most $|P|$ vertices.
+This bound is sharp.
+\end{theorem}
+
+\begin{proof}
+\subsection*{Keeping the original labels in the induction}
+
+A pair of labels records the values before and after adjoining
+a vertex. Repetition can increase the number of such records.
+To retain a decreasing parameter we use an increasing surjection
+$\pi:Q\to P$ of finite orders with least elements $o_Q,r$ and
+$\pi^{-1}(r)=\{o_Q\}$. At $q\in Q$ a request now prescribes
+a downset $J\subseteq P$ containing $\pi(q)$ and asks for
+a successor of value $q'$ with
+\begin{equation}
+                      \pi(q)<\pi(q')\in J.                     \tag{15}
+\end{equation}
+The list can depend on $q$ itself. At $o_Q$ the list is
+arbitrary. At other records there is at most one request,
+and there is none if $\pi(q)\notin D$. For part 2
+the root request $\dn p$ is retained. We prove the theorem
+with a realization by these records and the same bound $|P|$.
+Initially take $\pi$ to be the identity.
+
+Use the diagram of Section 1, treating (15) as an arbitrary
+set of acceptable records, to work on a whole free space.
+Restrict $Q$ to its actual range and $P$ to the resulting
+image, intersecting $D$ and the downsets with this image.
+These operations preserve part 1. They also preserve part 2,
+since the only possible projected answer in $\dn p$ is $p$.
+Write $f$ for the resulting labelling. Use induction on $|P|$.
+With no root requests a single vertex suffices, including
+the case $|P|=1$.
+
+\subsection*{When the terminal records suffice}
+
+Assume first that for each label $U$ of a terminal and each
+cover $c$ of $r$ outside $D$ there is a record $q_c\le U$
+with $\pi(q_c)=c$. If $D$ is nonempty, start at a point
+of projection $\min D$. As long as its record has a request,
+pass to a witnessing successor. The projections increase
+strictly, so this chain ends at a record with no request.
+Choose a terminal above the last point and call its record
+$U$. For empty $D$ choose any terminal. Use the root record,
+the selected chain, the records $q_c$ and $U$.
+All requests are satisfied inside this order. Indeed every
+root request admits a cover by downward closure and the only
+possible cover in $D$ is its least element. The terminal and
+the $q_c$ have no requests.
+
+We may keep the projections distinct. If $U$ has the same
+projection as the last chain record, replace the last record
+by $U$, which preserves the earlier answers by (15). If a
+chain record projects to a cover outside $D$, it can be used
+for that cover. In case $\pi(U)$ is such a cover use $U$
+itself. These are the only possible repetitions. The order
+has least and greatest elements and size at most $|P|$.
+The construction with two markers in Section~\ref{levels}
+therefore gives the bound.
+
+\subsection*{Removing a terminal}
+
+In the remaining case fix a terminal $t$ with record $U$
+and a cover $c\notin D$ of $r$ such that
+\[
+               q\le U\quad\Longrightarrow\quad \pi(q)\ne c.
+                                                               \tag{16}
+\]
+Choose $y$ of projection $c$. Since $f(y\st t)$ lies below
+$f(y)$ and $U$, (16) and the cover property force
+$f(y\st t)=o_Q$. Take $x\ge y$ maximal with this equality.
+On $\up x$ use the pairs
+\[
+       A(z)=f(z),\qquad B(z)=f(z\st t),\qquad
+                   \pi'(A(z),B(z))=\pi(B(z)).
+\]
+The pairs form a finite order in coordinatewise comparison,
+with least pair $(A(x),o_Q)$. Only this pair projects to $r$,
+by maximality. We have
+\[
+  c\le\pi(A(z)),\qquad B(z)\le A(z),U .
+\]
+No first entry has requests, since $D$ is downward closed
+among nonroot labels. By (16) the new projected image
+$P'$ omits $c$. This is the strict decrease.
+
+For a request $J$ at $B(z)$, drop the request at the pair
+if either $A(z)$ or $U$ already answers it in the sense
+of (15). Otherwise require a strict projected increase
+within $J\cap P'$. Indeed $\pi(A(z))>\pi(B(z))$ whenever
+$B(z)$ has a request, since only the lower projection
+belongs to $\{r\}\cup D$. Thus if the first entry does
+not answer, no pure advance of that entry can answer either.
+By (2) an answer must occur at $B(z')$ for some $z'\ge z$.
+This proves that the pair labelling satisfies the new lists.
+
+In part 2 the root request $\dn p$ cannot be supplied by
+$A(x)$, as $c\nleq p$. If it is supplied by $U$, then
+$\pi(U)=p$ and $P'\subseteq\{r,p\}$, so part 1 applies.
+Otherwise the request remains and $p\in P'$. In all cases
+the induction applies with $D\cap P'$. It gives a simplex of
+pairs on at most $|P'|$ vertices. Add one vertex with value
+$U$. On each old nonempty team use its first entry, and on
+its union with the new vertex use its second entry. This is
+increasing and the full team has value $o_Q$. The dropped
+requests are answered by deleting the new vertex or retaining
+it alone. The other requests are answered by the induction.
+We used at most $|P'|+1\le |P|$ vertices.
+
+Finally on an $n$-element chain ask at each nonmaximal
+element for a strict increase within the downset of the
+next element. A realization needs a chain of $n$ nonempty
+teams, hence at least $n$ vertices. Team size gives equality.
+To realize this example on a free space, partition the
+Boolean assignments into $n$ nonempty classes defined by a
+finite set of letters. Map a point to the classes of its
+terminal extensions. The fibres are clopen since absence
+of a class is expressed by negating a formula defining that
+class on Boolean assignments. Each nonempty subset of the
+present classes can be retained exactly by adjoining the
+double negation of its defining formula. The least restriction
+from Section 1 retains all selected terminal extensions and
+excludes the others. Thus the map is bounded onto the
+$n$-vertex simplex. Composition with the team-size labelling
+gives the desired example.
+\end{proof}
+
+\begin{corollary}\label{single}
+If there is at most one request in total away from the root,
+then every rooted free-cone realization gives a rooted
+simplex realization on at most $|P|$ vertices.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{chain} applies unless the unique request is at
+a label that does not cover $r$. In this remaining case
+all covers have empty lists. In the second alternative of
+Theorem~\ref{select} choose a cover below each selected
+answer. The root, the chosen covers and the common terminal
+form an order of size at most $|P|$ as in Section~\ref{levels}.
+
+In the first alternative restrict to an inclusion-minimal
+team of value $r$. If it has more than $|P|$ vertices,
+each root request has a witnessing facet, by minimality
+and downward closure. Choose one cover of $r$ below each
+facet value. For each distinct chosen cover keep one
+representative facet. Some vertex belongs to all the
+representatives since there are at most $|P|-1$ of them.
+Its label has no requests and dominates all chosen covers.
+Use the same construction as above.
+\end{proof}
+
+\paragraph{A four-vertex example.}
+Take $r$ below the three covers $a,b,p$, and impose
+\[
+   a,p<e<m,l,\qquad b,p<f<n,l,\qquad p<q<m,n
+\]
+with no further comparabilities except those forced by
+transitivity. Request each of the three covers separately
+at $r$ and a strict increase within $\dn q$ at $p$.
+No maximal label satisfies (13), and no label dominates
+$a,b,q$ together. Thus no realization can have a greatest
+label in its range.
+
+On vertices $1,2,3,4$ use labels $m,n,l,l$ respectively.
+Give the facets omitting $1,2,3,4$ the labels $b,a,p,p$
+respectively. Use the following edges and label the full
+team $r$:
+\[
+ \begin{array}{c|cccccc}
+       &12&13&14&23&24&34\\ \hline
+       &q&e&e&f&f&l
+ \end{array}
+\]
+Both $p$-facets see the edge $12$. The displayed order
+checks persistence on each incident pair of faces.
+The free-space map in the proof of Theorem~\ref{chain}
+transfers this example to a free model. Four vertices are
+necessary. In a smallest realization the three root requests
+require distinct facets of values $a,b,p$. On three vertices
+the $p$-edge would need an endpoint labelled $q$. Each of
+its endpoints would also have to lie above $a$ or $b$,
+which $q$ does not.
+
+
+\section{Two requests at a single proper label}\label{double}
+
+The case of two requests at one label permits two incompatible
+witnesses. We shall use an edge when the construction with a
+greatest element is unavailable.
+
+\begin{theorem}\label{twoatp}
+Suppose a finite rooted order has arbitrary strict downset
+requests at $r$, at most two at a single proper label $p$,
+and none elsewhere. Every rooted free-cone realization gives
+a rooted simplex realization.
+\end{theorem}
+
+\begin{proof}
+We can suppose that $p$ covers $r$. Otherwise the proof of
+Corollary~\ref{single} using only empty lists at covers
+applies verbatim. Use the records of Section~\ref{iterate}
+with arbitrary projected requests (15) at the root. At a
+record of projection $p$ allow any sublist of two fixed
+downsets $J,K$ of $P$ containing $p$. All other proper
+records have empty lists. Initially use the identity
+projection. Suppose there is a counterexample in this class
+of record systems, and minimize $|P|$. Use the diagram
+argument to obtain a whole-space labelling $f$, restricting
+to its actual records and projections. If $p$ disappears,
+Theorem~\ref{chain} with $D=\emp$ applies.
+
+For every terminal record $U$ and every cover $c\ne p$ of
+$r$ there is a record of projection $c$ below $U$. Otherwise
+use (16) and the pair construction with $D=\{p\}$. The
+first entries are settled, and a second entry with projection
+$p$ retains a sublist of the same two requests, restricted
+to $P'$. No step of that removal uses the bound of one on
+the length of this list. The result would contradict minimality.
+
+For $Y$ of projection $p$, call $W\ge Y$ an answer for
+$J$ at $Y$ if $p<\pi(W)\in J$, and likewise for $K$.
+We have the following two conclusions.
+\begin{enumerate}
+\item Every such $Y$ must carry both requests.
+\item For each $Y$, an answer for $J$ and an answer for $K$
+at $Y$ cannot have a common upper bound in $Q$.
+\end{enumerate}
+Indeed if $Y$ has at most one request, choose a terminal
+above a witnessing point or above an occurrence of $Y$
+when there is no request. In the second case of a common
+upper bound choose a terminal above an occurrence of that
+upper bound. The resulting terminal record dominates $Y$,
+the required answers, and a choice for every other cover.
+The root together with these records and the terminal gives
+a realizing order with a greatest element, a contradiction.
+In particular a terminal never projects to $p$.
+
+\paragraph{Two different sources for the two answers.}
+Let $t$ be any terminal, put $U=f(t)$ and on the free space
+write
+\[
+                     A(z)=f(z),\qquad B(z)=f(z\st t).
+\]
+If $\pi(B(z))=p$ and $\pi(A(z))>p$, then
+\begin{equation}
+   \text{$A(z)$ and $U$ answer the two requests at $B(z)$,
+   one each.}                                                \tag{17}
+\end{equation}
+Indeed any witness other than a pure advance $A(z')$,
+$z'\ge z$, is below $U$ by (2). Both witnesses cannot be
+below $U$ by conclusion 2. A pure advance answering one
+request can be replaced by $A(z)$ by downward closure and
+the strict inequality. Any pure advance or any mixed answer
+$B(w)$ with $w\ge z$ would then give a common upper bound
+for both answers, namely the corresponding first record
+$A(z')$ or $A(w)$. Thus the other answer has to be $U$.
+
+\paragraph{A pair with the root record.}
+Suppose for some terminal $t$ we have $B(y)=o_Q$ at a point
+$y$ with either of the following properties.
+\begin{enumerate}
+\item Its projection is proper and different from $p$.
+\item It is maximal among points of projection $p$.
+\end{enumerate}
+Take $x\ge y$ maximal with $B(x)=o_Q$. Use the pairs
+$(A(z),B(z))$ on $\up x$. At every $z>x$ the first
+projection is proper and different from $p$, since $p$
+covers $r$. Also $B(z)>o_Q$, and if it projects to $p$
+then (17) applies.
+
+Put requests only at the least pair. For each root downset
+$L$ not answered by $A(x)$ or $U$, ask for a strict pair
+increase within $\pi(B)\in L$. This holds by (2) and
+downward closure. If $\pi(A(x))=p$, ask also for strict
+pair increases within $\pi(A)\in J$ and $\pi(A)\in K$.
+These hold by the requests at $x$. Every proper pair
+increases the second projection strictly above $r$, and
+in the latter case also increases the first strictly
+above $p$. Hence Corollary~\ref{facet} realizes these
+pair requirements on a simplex. Add $U$ as one vertex
+as in Section~\ref{iterate}. At every proper pair (17)
+supplies all outstanding requests by deleting or retaining
+just that vertex. At the least pair they hold by construction.
+This contradicts the counterexample.
+
+\paragraph{Producing an edge.}
+We may therefore suppose that no such pair has the root
+record. Choose $y$ maximal of projection $p$ and let $t$ be
+any terminal. Then $\pi(B(y))=p$ since $B(y)\le A(y)$.
+One of the two requests at $B(y)$ has no answer below
+$U$, by conclusion 2. Denote it by $J$, interchanging $J,K$
+if necessary. An actual witness must be a pure $A(z)$
+with $z>y$. We have $\pi(B(z))=p$, since a higher projection
+would supply a $J$-answer below $U$. By (17) we have
+$p<\pi(U)\in K$. In particular, since $t$ was arbitrary,
+every terminal projects into $J\cup K$.
+
+Take a terminal $v\ge z$. Its record $V$ dominates $A(z)$,
+so its projection cannot be in $K$ by conclusion 2 at
+$B(z)$. Hence $\pi(V)\in J$. Now
+\[
+                B(z)\le f(v\st t)\le V,U .
+\]
+A projection strictly above $p$ at $v\st t$ would give a
+$J$-answer below $U$ by downward closure. Consequently
+$\pi(f(v\st t))=p$. The edge with vertices $v,t$ carries
+both answers at its full team.
+
+\paragraph{A triangle suffices in the remaining case.}
+If $p$ is the only cover of $r$, every root request accepts
+$p$. Duplicate a vertex of the edge, using the image of
+each proper team and the root record at the full team.
+Otherwise take $w$ of projection a cover $c\ne p$. Then
+$f(w\st v\st t)=o_Q$ since the projection is below both
+$c$ and $p$. Use the three factors $w,v,t$ as vertices
+and label each nonempty team by $f$ of its product.
+
+The singleton at $w$ has no requests. Neither pair involving
+$w$ can have the root record by the preceding exclusion,
+and either pair of projection $p$ has its answers by (17).
+The edge on $v,t$ was already checked. To check a root
+request take its witness above $w\st v\st t$. By (2) it
+uses a nonempty sublist, possibly advancing $w$. If the
+sublist is proper, the team of unchanged factors already
+gives a proper record below the witness. If all three factors
+were retained, the witness projects to $p$, being proper
+and below the edge on $v,t$. Use that edge. Downward closure
+therefore gives every root request. This final contradiction
+proves the theorem.
+\end{proof}
+
+The proof uses the same two downsets at all records of
+projection $p$ in the edge argument. With three requests,
+two mixed witnesses may have different first entries above
+$A(z)$. A common upper bound for each of them separately
+with one pure answer need not bound all three answers.
+Thus (17) does not follow from the same argument.
+
+
+\section{Arbitrary lists along a chain}\label{many}
+
+We can remove the bound on the number of requests at every
+label on a chain. The argument also gives a restriction on
+possible counterexamples without any assumption on the order
+of the demanding labels.
+
+\begin{theorem}\label{manyatp}
+Let $P$ be a finite poset with least element $r$. At each
+label allow an arbitrary finite list of strict downset
+requests. Suppose the nonroot labels with requests, together
+with all their nonroot predecessors, form a chain. Every
+rooted free-cone realization gives a rooted simplex realization.
+\end{theorem}
+
+\begin{corollary}\label{anyatp}
+If the requests occur only at $r$ and one other label $p$,
+there is no restriction on their number or on the order $P$.
+Every rooted free-cone realization gives a rooted simplex
+realization.
+\end{corollary}
+\begin{proof}
+When $p$ covers $r$ use Theorem~\ref{manyatp}. Otherwise
+all covers have empty lists and the proof of
+Corollary~\ref{single} applies.
+\end{proof}
+
+\subsection*{A finite measure of the requests}
+
+Use the record systems of (15) with arbitrary finite lists
+at every record. A witness tree for a record $Y$ has root
+$Y$ and one child for each request at $Y$, labelled by a
+record $Y'\ge Y$ answering that request. Repeat the rule at
+each child. The same label may be used in different branches.
+There is no requirement of a common upper bound on the tree.
+All records here are realized, so every record admits a
+witness tree. The height is bounded by $|P|$ since projections
+increase strictly. The largest number of nodes of a tree for
+the root record is therefore a finite positive integer $N$.
+
+If every node label of one such root tree lies below a single
+record $W$, the system is realizable on a simplex. In fact
+choose a terminal above an occurrence of $W$. The records
+of the tree, together with this terminal record, are an order
+with a least and a greatest element giving all required
+answers. Apply the construction in Section~\ref{levels}.
+
+Suppose a new record system maps increasingly to the old
+one preserving the root. At each new record retain a sublist
+of the requests at its image, so that answers map to answers
+for the corresponding requests. If all images lie below one
+old record $W$ and the old system has no simplex realization,
+then
+\begin{equation}
+                             N_{\rm new}<N.                   \tag{18}
+\end{equation}
+Indeed map a largest new tree to the old records, keeping
+different nodes distinct. If no request was lost anywhere in
+this tree, it is already a root tree below $W$. Otherwise
+complete every missing branch by an old witness tree, adding
+at least one node. This explains why the \emph{maximum}
+size of a witness tree is useful. Restricting the range in
+the diagram argument cannot increase this maximum. Lists
+can be indexed to keep track of requests that coincide
+after restriction.
+
+Call a proper projection $c$ passive if no record of
+projection at or above $c$ has requests. We use a cover of
+the root which is passive.
+
+\begin{lemma}\label{passive}
+Suppose a record system has a rooted clopen labelling $f$
+on a whole free space realizing all records, and has no
+rooted simplex realization. If $P$ has a passive cover
+$c$ of $r$, there is another such system on a free cone
+with strictly smaller $N$. Its projections form a subset
+of $P$ containing $r$, with the induced order. Every
+projection with requests already had requests before.
+\end{lemma}
+
+\begin{proof}
+Write $g=\pi f$. Take $y$ with $g(y)=c$ and choose $w$
+maximal with $g(y\st w)=r$. The free root qualifies.
+Then choose $x\ge y$ maximal with $g(x\st w)=r$.
+Use $U=\up x$, $V=\up w$ and set
+\[
+                   F(u,v)=f(u\st v).
+\]
+The order of the two choices gives
+\begin{align}
+  \pi F(x,w)&=r,\qquad \pi F(u,w)>r\quad(u>x),\notag\\
+  \pi F(u,v)&\ge c\quad(u\in U,\ v>w).                        \tag{19}
+\end{align}
+Indeed $g(y\st v)$ lies below $c$ and differs from $r$
+for $v>w$, so it equals $c$. In particular the first pure
+side $f(u)$, all proper columns and the second pure values
+$f(v)$ for $v>w$ have passive projections. The pure
+record $f(w)$ may itself have requests.
+
+For each $u$, cross out a request $J$ at $F(u,w)$ if an
+answer occurs at any of
+\begin{equation}
+       f(u),\qquad f(w),\qquad
+                   f(v),\ F(u,v)\quad(v>w).                 \tag{20}
+\end{equation}
+Every remaining request has an answer of the form $F(u',w)$
+with $u'\ge u$. For by (2) a witness is either pure or
+a mixed cell. In the first pure cone an advance can be
+replaced by $f(u)$, and in a proper column an advance of the
+row can be replaced by $F(u,v)$. In both replacements the
+projection remains strictly above $\pi F(u,w)$ since the
+replacing value has passive projection while the source has
+a request. Downward closure preserves membership in $J$.
+The second pure cone is included in (20) in its entirety.
+
+\paragraph{Keeping the crossed-out requests.}
+For $v\in V$ use the column
+\[
+               C_v=(f(v),(F(u,v))_{u\in U})
+\]
+in pointwise order. As in Section~\ref{rect} there are only
+finitely many such columns and their fibres are clopen.
+The initial column occurs only at $w$ by (19). For each
+answer in (20) that uses a proper column ask at $C_w$ for
+a strict column increase within the corresponding downset
+\[
+                \{C_v:g(v)\in J\}\quad\text{or}\quad
+                \{C_v:\pi F(u,v)\in J\}.
+\]
+The first downset is used for a pure answer at $v>w$ and
+the second for a mixed answer. Each selected downset contains
+$C_w$ by monotonicity. Also impose the first type of increase
+for every request at $f(w)$ itself. There are finitely many
+distinct such requests, even for infinite $U$. They are
+satisfied by the original columns. In all cases strict
+column increase suffices, since the tested entry in a proper
+column has passive projection, strictly above the projection
+at which the request was made.
+
+Use no requests at other columns. If $V$ is not a singleton
+require also some strict column increase. Corollary~\ref{facet}
+gives a simplex $M_B$ of these columns. Restrict to a minimal
+team of column $C_w$, so all proper teams use proper columns.
+For singleton $V$ take just one vertex. For each team $T$
+write $v_T$ for a representative of its column, with $v_B=w$.
+
+\paragraph{The remaining requests.}
+On $U$ take the finite clopen row records
+\[
+     R_u=\bigl(f(u),(F(u,v_T))_{T\in M_B}\bigr),\qquad
+                     \pi'(R_u)=\pi F(u,w)
+\]
+in pointwise order. The root projection occurs only at
+the least row by (19). Give a row the requests remaining
+at its initial entry after (20), restricting the downsets
+to the new projected range. This is well defined. Every
+answer in (20) using $v>w$ is still supplied by a proper
+team of $M_B$, and each selected column was originally
+available. The values $f(u),f(w)$ are unchanged. Every
+remaining request has a row witness by the argument after
+(20). The map $R_u\mapsto F(u,w)$ has image bounded above
+by $f(w)$, so (18) gives strict decrease.
+
+If a simplex $M_A$ realized these rows, use disjoint vertex
+sets $A,B$. For an $A$-team of row $R_u$ use $f(u)$, for a
+$B$-team $T$ use $f(v_T)$, and for their union use
+$F(u,v_T)$. The values are independent of representatives
+and increasing in each coordinate. Dropping a coordinate
+is allowed since $F(u,v_T)\le f(u),f(v_T)$. The requests at
+the full pure $B$-team hold by the column construction.
+Other pure teams and proper columns have passive projections.
+At the initial column the crossed-out requests hold by (20).
+The remaining requests hold by shrinking the first team
+with the second intact. The full team has the root record,
+giving the required contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{manyatp}]
+Suppose there is a counterexample, allowing the record
+systems of (15), and minimize $N$. The chain condition is
+imposed on projections. It survives restricting to a range
+and deleting requests. By the diagram argument work on a
+whole free space realizing all records. Lemma~\ref{passive}
+excludes every passive cover. Thus each cover of $r$ is
+at or below a proper projection with requests. The chain
+condition permits only one such cover, say $p$. A singleton
+projected order is already solved.
+
+Choose $x$ maximal of projection $p$. Restrict to its cone,
+with root record $f(x)$, and use the actual projected range
+there. Every proper point has projection strictly above $p$,
+so the new least projection has a unique record. Each old
+root request admits $p$ by downward closure. There is at
+least one such request, since otherwise the singleton root
+would suffice. Any tree for $f(x)$ on this cone can therefore
+be placed below the old root as a child for one request,
+completing the others from the old system. Its size is
+strictly smaller than $N$. By minimality the cone system
+has a simplex realization. Duplicate a vertex and put the
+old root at the new full team, using projection on all
+proper teams. One proper team realizes $f(x)$, as required.
+This contradiction proves the theorem.
+\end{proof}
+
+\begin{corollary}\label{twoarms}
+Starting from any counterexample to simplex realization for
+(15), one obtains a counterexample on an induced suborder of
+the projections, possibly with a new least projection $s$.
+At each record its list is a sublist of the list at some
+original record of the same projection, with downsets
+restricted to the remaining projections. In the reduced system
+\begin{enumerate}
+\item each cover of $s$ is at or below a proper projection
+with requests,
+\item the intersection of the downsets requested at the
+root record is $\{s\}$, and
+\item for each terminal $t$ and each $y$ with passive projection,
+$g(y\st t)>s$ in
+the resulting whole-space labelling.
+\end{enumerate}
+In particular there are at least two covers. These conclusions
+also hold for any counterexample of minimum $N$ with the full
+range realized.
+\end{corollary}
+\begin{proof}
+Use the diagram argument to return to a whole free space
+as needed, always keeping only realized records. If a cover
+is passive use Lemma~\ref{passive}. If a proper projection
+belongs to every downset at the root, restrict to the cone
+of a maximal occurrence of that projection, exactly as in
+the proof of Theorem~\ref{manyatp}. Nothing there requires
+that the accepted projection be the only cover. In both
+cases $N$ decreases and the lists have the asserted origin.
+
+For part 3 suppose $g(y\st t)$ is the least projection.
+Take $x\ge y$ maximal with this property and use the pairs
+$(f(u),f(u\st t))$ for $u\ge x$, projecting by the second
+entry. Every first projection is
+passive and is strictly above the second whenever the
+second has a request. Remove requests answered by $f(u)$
+or $f(t)$ and retain all others on the second projection.
+As in (20), their witnesses use that projection. Adding
+one vertex of value $f(t)$ would recover the old system.
+The second entries are bounded by $f(t)$, so (18) applies.
+The process terminates. Every root request accepts some
+cover, so a single cover could not satisfy part 2.
+\end{proof}
+
+\subsection*{A test using only the original requests}
+
+In an ordinary system, for $a>s$ put
+\[
+ \begin{split}
+ D_s&=\{a>s:\text{ some }d\ge a\text{ has a request}\},\\
+ I_s(a)&=\{J\in\Req(s):a\in J\}.
+ \end{split}
+\]
+The sets $I_s(a)$ describe which requests at $s$ can be
+met by $a$. The following test allows incomparable demanding
+labels.
+
+\begin{theorem}\label{lists}
+Suppose at each $s$ the sets $I_s(a)$ for $a\in D_s$ are
+linearly ordered by inclusion. Every rooted free-cone
+realization gives a rooted simplex realization.
+Equivalently, a counterexample requires in its original
+order a configuration
+\begin{equation}
+ \begin{gathered}
+   s<a\le d,\qquad s<b\le e,\qquad
+       \Req(d),\Req(e)\ne\emp,\\
+   J,K\in\Req(s),\qquad a\in J\setminus K,\qquad
+                                  b\in K\setminus J .
+ \end{gathered}                                                \tag{21}
+\end{equation}
+Here $a,b$ are incomparable, and $d=e$ is allowed.
+\end{theorem}
+\begin{proof}
+Give a counterexample the identity projection and use
+Corollary~\ref{twoarms}. Each remaining cover of $s$ lies
+in the original $D_s$. In the reduced system every root
+request accepts some cover. If the sets $I_s$ of these covers
+were nested, one cover would accept all the retained requests,
+contradicting part 2. Two incomparable sets thus supply (21).
+The comparison uses the original requests, including the
+fact that the retained requests are restrictions of them.
+\end{proof}
+
+For instance, take $r<a,b<m,n$ with $a,b$ incomparable
+and $m,n$ incomparable. At $r$ ask for a strict increase
+within $\dn m$, and at each of $a,b$ ask separately to
+reach $m$ and $n$. The two sets $I_r(a),I_r(b)$ coincide.
+There are no further nonempty $D_s$. Theorem~\ref{lists}
+applies although both incomparable proper labels have two
+requests. It is not necessary to realize every label.
+An edge labelled $a$ with endpoints $m,n$ and one duplicated
+vertex giving $r$ on the new full team suffices.
+
+Condition (21) is only necessary for an obstruction. On
+the same order now require both $a$ and $b$ separately
+at $r$. This gives (21), yet a triangle realizes the
+system. Give its vertices $m,n,n$, its two mixed edges
+$a,b$, its remaining edge $n$ and its full team $r$.
+
+For the subformula system of Section~\ref{levels}, a
+separating formula thus requires two distinct implications
+absent at a label $s$ with their antecedents absent there.
+Above $s$ there must be one label still omitting the first
+implication and accepting the second, and another with the
+opposite pattern. Each must still have a request, since
+absence of an implication and its antecedent at a higher
+label persists downwards. These labels need only cover $s$
+after reduction. They need not be immediate successors
+in the original free space.
+
+\section{What is left}
+
+In (21) the two downsets need not be disjoint, and it is
+possible that $d=e$. The missing step is a simultaneous
+choice on distinct branches when a proper column itself
+carries further requests. The rank argument in (18) applies
+only after those columns have been realized.
+
+For unrestricted uniqueness one has to rule out the finite
+systems of Section~\ref{levels}, or exhibit a strictly weaker
+candidate. The decomposition (4) controls all labels of a
+smallest system but leaves requests at proper labels. In
+Section~\ref{rect} the potentially unsuccessful move is
+specific. At a chosen facet the requested column and the
+terminal column can both give a strict increase at the new
+row, with only the former in the required downset. Condition
+(6) rules this out. Even when that condition is automatic,
+Theorem~\ref{two} retains the original question with two
+terminal rows. The finite test of Section~\ref{cut} neither
+provides a finite model property for $H$ nor applies to
+arbitrary systems of requests.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman
+and its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{removal} \emph{Removing one terminal from a minimal
+obstruction to the uniqueness of Medvedev logic},
+\texttt{ml-terminal-removal.tex}.
+\bibitem{triple} \emph{Three simultaneous witness conditions
+and a sharp four-vertex bound for Medvedev logic},
+\texttt{ml-triple.tex}.
+\bibitem{restore} \emph{Restoring omitted labels on a finite
+simplex in the Medvedev uniqueness problem},
+\texttt{ml-restoring-labels.tex}.
+\bibitem{side} \emph{One constant pure side and the four
+conditions in the Medvedev uniqueness problem},
+\texttt{ml-one-side.tex}.
+\bibitem{review} \emph{Finite frames and free algebras in
+Friedman's Problem 41}, \texttt{friedman41-followup-review.tex}.
+\bibitem{fixed} \emph{Fixing one part of a product in the
+Medvedev uniqueness problem}, \texttt{ml-fixed-projections.tex}.
+\bibitem{paths} \emph{Choosing lifts from finite paths in
+the two-terminal simplex problem}, \texttt{ml-path-lifts.tex}.
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,444 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={Five levels with a short intermediate fibre},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}A short intermediate fibre}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 26 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Req}{\mathcal J}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\Ter}{\operatorname{Ter}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\nil}{\mathord{\partial}}
+\newcommand{\rr}{\mathbin{\upharpoonright}}
+\newcommand{\st}{\mathbin{\ast}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\rightI}{\mathcal R_I}
+\newcommand{\finit}{\mathcal W}
+\newcommand{\extcl}{\mathcal E_I}
+\newcommand{\univI}{T_I}
+\newcommand{\fml}{\mathcal L}
+\newcommand{\al}{\Sigma}
+\newcommand{\mo}{m_i}
+\newcommand{\kw}{k}
+\newcommand{\oi}{\overline i}
+\newcommand{\RI}{\mathcal R_i}
+\newcommand{\vis}{\mathcal V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cw}{\operatorname{cw}}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\RG}{\mathcal R_G}
+\newcommand{\EG}{\mathcal E_G}
+\newcommand{\TG}{T_G}
+\newcommand{\mg}{m_G}
+\newcommand{\cls}{\mathcal C}
+\newcommand{\fs}{\mathcal S}
+\newcommand{\paral}{\mathrel{\Vert}}
+\newcommand{\ade}{\mathord{+}}
+\newcommand{\terset}{D}
+\newcommand{\full}{K}
+\newcommand{\tc}{\mu}
+\newcommand{\ineq}{\mathrel{\not\le}}
+\newcommand{\ep}{\mathcal E}
+\newcommand{\proj}{\rho}
+\newcommand{\rk}{\lambda}
+\newcommand{\rrf}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\amin}{a_*}
+\newcommand{\bmin}{b_*}
+\newcommand{\ma}{\mathcal M}
+\newcommand{\ca}{\mathcal A}
+\newcommand{\cb}{\mathcal B}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\Min}{\operatorname{Min}}
+\newcommand{\bx}{\mathsf X}
+\newcommand{\by}{\mathsf Y}
+\newcommand{\bp}{\mathsf P}
+\newcommand{\bq}{\mathsf Q}
+\newcommand{\bn}{\mathsf N}
+\newcommand{\bb}{\mathsf B}
+\newcommand{\nr}[1]{\neg_{#1}}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 26 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries Five levels with a short intermediate fibre\par}
+\vspace{5pt}
+{\large\color{slate}A simultaneous choice from the rows at terminal points\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+In the four-fibre problem for two terminals we prove a
+simplex cover theorem when the mixed height is at most
+five and either intermediate fibre has at most two points.
+The opposite intermediate fibre has no size bound.
+The case of one point was known from the companion
+construction. For two points we have to meet several
+constraints from different terminal rows at once. The
+proof uses the exact restriction to a set of terminals
+and a counting argument on the facets.
+
+\section{Hypotheses and reduction}
+
+An order cover $x\prec y$ means that $x<y$ with no point
+strictly between them. A simplex $M_V$ consists of all
+nonempty subsets of a finite nonempty set $V$, ordered by
+reverse inclusion. A simplex cover of an order is an
+increasing surjection from a simplex sending each principal
+upset onto the principal upset of its value.
+
+Let $H$ be a substitution-closed intermediate logic with the
+disjunction property and structural completeness for finite
+single-conclusion rules. Let $F$ be a finite rooted frame
+validating $H$, with exactly two terminals. Suppose the
+points seeing just one particular terminal form a two-point
+chain on each side. Take the two least pure extensions of
+each remaining point, assumed to exist. Use the bits zero
+and one in increasing order on each pure chain. In the
+mixed order $K$ assume
+\[
+        K_{00}=\{r\},\qquad K_{10}=A,\quad K_{01}=B,
+                        \qquad K_{11}=R
+\]
+with greatest points $\amin,\bmin,z$ in $A,B,R$, respectively.
+
+\begin{theorem}\label{main}
+If every chain of $K$ has at most five points and
+$\min(|A|,|B|)\le2$, then $F$ has a simplex cover.
+\end{theorem}
+
+\begin{proof}[Reduction]
+Suppose there is no cover. By \cite[Theorem 1]{single}
+both $A_0=A\setminus\{\amin\}$ and
+$B_0=B\setminus\{\bmin\}$ are nonempty. We use the asymmetric
+representation \cite[Theorem 4]{two} and its consequences
+in \cite{facet}. Switch the axes if necessary. There is
+a continuous bounded surjection
+\[
+                  h:X\times M_V\longrightarrow K
+\]
+on the ordinary Cartesian product, with the two bits
+zero exactly at the root $o$ of $X$ and the full team $V$,
+respectively. The first factor is a principal cone in
+a finite-alphabet free $H$-space, with isolated root.
+Every strict point lies above an order cover of $o$. A
+terminal $\tau$ lies above every such cover. The terminals
+of $X$ are finite in number. Below we use the notation
+\[
+\begin{aligned}
+ M(c)&=\Min(R\cap\up c) \quad(c\in A\cup B),&
+ D&=M(\amin),& U&=M(\bmin),\\
+ E_i&=V\setminus\{i\},&
+ d_i&=h(o,E_i),& C_i(\lambda)&=h(\lambda,E_i).
+\end{aligned}
+\]
+Here $\lambda$ is any terminal of $X$ and $E_i$ is a facet.
+We have $n=|V|\ge3$ and $n>|D|$ by \cite[Theorem 1]{facet}.
+Neither $D$ nor $U$ contains $z$, as shown in
+\cite[Section 5]{facet}. Every member of $R$ dominates
+some point of each intermediate fibre, by the representation,
+and $z$ dominates all of $K$.
+
+The height bound now makes $A_0,B_0$ antichains of atoms,
+and $U,D$ sets of coatoms. The order $R$ has height at most
+three. For example $r<a<\amin<\beta<z$ uses all five
+levels for any $a\in A_0,\beta\in D$. The entries of a terminal
+row at $V$ and at singletons are $\amin,z$ respectively,
+and $h(o,\{i\})=\bmin$, by boundedness. Thus
+$C_i(\lambda)\in D\cup\{z\}$.
+
+For any $x>o$ the minima $M(h(x,V))$ all occur on facets
+of row $x$. Lift a minimum, then move back to row $x$ and
+a facet containing the answering team. Minimality leaves
+the value unchanged. In particular every terminal row
+contains each $\beta\in D$ on a facet. If $C_i(\tau)=\beta$
+then $M(d_i)\subseteq\dn\beta$. Indeed each such minimum
+lifts from $(o,E_i)$. Return to $E_i$ and a root cover
+under the answering row. The value is still the minimum,
+and the cover lies below $\tau$.
+
+If $B_0$ is a singleton, select one facet at $\tau$ for
+each $\beta\in D$. There is a spare index by $n>|D|$,
+and its $d_i$ dominates the sole member of $B_0$.
+Neither defect of \cite[Corollary 2]{branch} is possible,
+a contradiction. It remains to treat $A_0=\{a\}$.
+\end{proof}
+
+\section{A common exceptional minimum}
+
+From here on every element of $R$ dominates $a$. In
+particular $M(a)=\Min R$. If $\alpha\in U$ is in $D$,
+take $v$ with $C_v(\tau)=\alpha$. Lift $\alpha$ from
+$(o,\{v\})$ and retreat to a root cover $x_v$ below
+the answering row. By minimality over $\bmin$ the singleton
+value stays $\alpha$. Every facet except $E_v$ contains $v$,
+and the entry on $E_v$ is at most $C_v(\tau)$. Thus
+$M(h(x_v,V))\subseteq\dn\alpha$. The axis entry is $a$
+or $\amin$. In the latter case $D=\{\alpha\}$.
+
+Call $\alpha\in U$ exceptional when $M(a)\nsubseteq\dn\alpha$
+and $D\ne\{\alpha\}$. Hence $\alpha\notin D$.
+For each vertex $j$ take an order cover $o\prec x_j$ by
+lifting $\alpha$ at the singleton $\{j\}$ and retreating as
+above. We have $h(x_j,V)=a$, since $\amin\le\alpha$
+would put $\alpha$ in $D$. By the facet observation
+there is a unique minimum $\delta\in M(a)$ outside
+$\dn\alpha$, and the same one works for every $j$:
+\begin{equation}\label{pattern}
+  h(x_j,E_j)=\delta,\qquad
+  h(x_j,E_i)\le\alpha\quad(i\ne j).
+\end{equation}
+In particular the $x_j$ are distinct. Every member of
+$B_0$ occurs as a $d_i$, by lifting the atom from the root
+and retreating to a facet. Consequently
+\begin{equation}\label{all}
+                  B_0\le\delta\le D
+\end{equation}
+elementwise, the second inequality following from
+$x_j\le\tau$ and the occurrence of every $\beta\in D$ on
+that terminal row.
+
+For this exceptional $\alpha$, call $i$ good if
+\begin{equation}\label{good}
+    \text{for each }t\in D\text{ with }\bmin\nleq t\text{ there is }q\in R
+              \text{ with }d_i\le q\le\alpha,t .
+\end{equation}
+Call $i$ eligible for $\beta$ if $M(d_i)\subseteq\dn\beta$.
+Eligibility does not involve $\alpha$. We will prove that
+for each $\beta$ there is a good eligible index.
+
+\section{Where a terminal can place a coatom}
+
+For each $j$ choose a terminal $\lambda_j$ of $X$ such that
+\begin{equation}\label{deletion}
+   w\ge o,\quad w\nleq\lambda_j
+                    \quad\Longrightarrow\quad x_j\le w .
+\end{equation}
+Here is a derivation. The least restriction $o\rr L$
+is the least point above $o$ seeing only terminals in $L$,
+when $L$ is nonempty. Apply the exact facet theorem
+\cite[Theorem 11]{exact} to the isolated root and its
+selected covers. In that simplex a facet giving $x_j$
+omits a vertex of colour $\lambda_j$. The team retaining
+all colours other than $\lambda_j$ is contained in this
+facet and gives $o\rr\overline{\lambda_j}$, which proves
+\eqref{deletion}. If there is just one terminal the
+implication is vacuous. In particular every other root
+cover sees $\lambda_j$. The terminals $\lambda_j$ need
+not all be distinct.
+
+\begin{lemma}\label{bad}
+If $i$ is not good then $C_i(\lambda_j)=z$ for every $j\ne i$.
+\end{lemma}
+\begin{proof}
+Choose $t\in D$ failing \eqref{good}. We have $\delta\le t$
+by \eqref{all}. Lift $t$ from $(x_i,E_i)$. If the answering
+team omits a further vertex $k$, its bottom entry dominates
+$d_i,d_k$ and lies below $t$. As $\bmin\nleq t$, this
+forces $d_i=d_k$. Then $h(x_i,E_k)$ is above $d_i$ and
+below $\alpha,t$, a contradiction.
+Thus the lift has the form $(y,E_i)$.
+
+For $j\ne i$ the value $h(x_j,E_i)$ is below $\alpha$
+and above $d_i$, so cannot be below $t$. Hence $y$ is
+not above $x_j$ and sees $\lambda_j$ by \eqref{deletion}.
+It follows that $C_i(\lambda_j)$ is $t$ or $z$.
+Take $\ell\notin\{i,j\}$, possible since $n\ge3$.
+Then $x_\ell$ also sees $\lambda_j$, but its value at
+$E_i$ is not below $t$. This proves the assertion.
+\end{proof}
+
+\begin{lemma}\label{distinct}
+When two terminals $\lambda,\mu$ have distinct non-top
+values at facet $E_i$, all strict points of $X$ below
+both have the same value at that facet. In particular,
+if there is $k\ne i$ for which $x_k$ sees both terminals,
+then $x_i$ does not see both.
+\end{lemma}
+\begin{proof}
+Use the right closure $c$ of \cite[Sections 3--4]{facet}.
+It is increasing and extensive, preserves all terminal
+extensions, and $c(o)>o$ under the assumption of no
+simplex cover. For any strict $x$ seeing both terminals,
+$h(c(x),E_i)$ is below two distinct coatoms, hence minimal
+in $R$. Both $h(c(o),E_i)$ and $h(x,E_i)$ are below this
+minimum in $R$, forcing equality. Now use \eqref{pattern}.
+\end{proof}
+
+\begin{lemma}\label{eligible}
+For every $\beta\in D$ some eligible index is good.
+\end{lemma}
+\begin{proof}
+Suppose otherwise for one fixed $\beta$. For each $j\in V$
+choose $f(j)$ with $C_{f(j)}(\lambda_j)=\beta$.
+No index can be chosen twice. On a non-good index this
+follows from Lemma~\ref{bad}. On a good index $i$,
+ineligibility gives a $q\in M(d_i)$ outside $\dn\beta$.
+There is a root cover $y$ with $h(y,E_i)=q$, by lifting
+at the bottom and retreating. If $i=f(j)$, this cover
+misses $\lambda_j$, so $y=x_j$ by \eqref{deletion}.
+It determines $j$, and $j\ne i$ by \eqref{pattern} and
+$\delta\le\beta$.
+
+Thus $f$ is a permutation. Each non-good index is fixed,
+and the good indices are permuted with no fixed point.
+Moreover every index $i$ with $C_i(\tau)\ne z$ is non-good.
+Indeed write $C_i(\tau)=\gamma$. If $i$ were good it
+would be ineligible for $\beta$, so $\gamma\ne\beta$.
+Write $i=f(j)$ with $j\ne i$. Then $x_i$ sees both
+$\tau,\lambda_j$, as does $x_k$ for $k\notin\{i,j\}$.
+This contradicts Lemma~\ref{distinct}.
+
+There is at least one non-good index, and $|D|\ge2$.
+For the latter assertion an index with $C_i(\tau)=\beta$
+has $h(x_k,E_i)\le\alpha,\beta$ for any $k\ne i$, so
+its failure concerns a different coatom. In fact there are
+at least $|D|$ non-good indices by the terminal row at
+$\tau$. Take one, $j$, and take $t\in D$ different from
+$\beta$. The row at $\lambda_j$ uses $\beta$ at $j$ and
+must use $t$ at a good index $i$ by Lemma~\ref{bad}.
+There are at least two good indices because $f$ has no
+fixed point on them. Consequently $n\ge4$.
+
+Write $i=f(\ell)$ with $\ell$ good and $\ell\ne i$.
+At $E_i$ the terminals $\lambda_j,\lambda_\ell$ give
+$t,\beta$, respectively. Both $x_i$ and some $x_k$
+with $k\notin\{i,j,\ell\}$ see both terminals, contradicting
+Lemma~\ref{distinct} again.
+\end{proof}
+
+\section{Making all choices at once}
+
+We now finish Theorem~\ref{main}. The index for each
+$\beta$ must work for all exceptional $\alpha$ at once.
+In fact if some $\alpha$ has a non-good index, every
+exceptional $\alpha'$ has the same exceptional minimum
+$\delta$. Otherwise the minimum $\delta'$ for $\alpha'$
+dominates every $d_i$ by its occurrences at all $E_i$,
+is below every $t\in D$, and lies below $\alpha$ because
+$\delta'\ne\delta$. This would witness \eqref{good} at
+every index for $\alpha$. When the exceptional minimum
+is the same, all witnesses of \eqref{good} still work.
+Indeed $\alpha\ne t$ since $\alpha\notin D$. Each witness
+lies below two distinct coatoms and so belongs to
+$\Min R\setminus\{\delta\}$, all of which lies below
+$\alpha'$.
+
+For each $\beta$ choose an eligible index good for every
+exceptional $\alpha$. This is possible by the preceding
+argument and Lemma~\ref{eligible}, or just by the row of
+$\tau$ if no failure occurs. Use its $d_i$ for $b_\beta$.
+Different choices may have the same bottom value. We
+verify the finite test of \cite[Theorem 1]{branch} in
+detail. Eligibility is its initial condition. The kinds
+are $s\in B_0\sqcup D$, with $b_s=s,C_s=z$ on $B_0$,
+and $b_s=b_\beta,C_s=\beta$ on the kind $\beta$.
+
+\paragraph{An arbitrary $\alpha\in U$.}
+For each $\beta\in D$ there exists $q_\beta\in R$ with
+\[
+                    a,b_\beta\le q_\beta\le\alpha,\beta.
+\]
+Take a minimum over $b_\beta$ below $\alpha$ and use
+eligibility and $a\le R$. This supplies all required
+comparisons with the other prescribed positions in a
+branch of kind $s$.
+
+If $M(a)\subseteq\dn\alpha$, use axis entry $a$ and at
+the distinguished facet use $q_\beta$ for $s=\beta$
+or $\alpha$ for $s\in B_0$. All minima are already below
+$\alpha$, and the distinguished value is as well.
+If $D=\{\alpha\}$, one may instead use axis entry $\amin$
+and value $\alpha$ at every facet. These choices meet
+all conditions of the test.
+
+\paragraph{An exceptional $\alpha$.}
+Use axis entry $a$ and distinguished value $\delta$ for
+every kind. This lies above $b_s$ and below $C_s$ by
+\eqref{pattern} and \eqref{all}. Every other minimum of
+$M(a)$ is below $\alpha$. For $\delta<t<z$, $t\ne C_s$,
+we need either
+\begin{equation}\label{last}
+       a\le q\le\alpha,t,\qquad
+                 (\bmin\le t\text{ or }b_s\le q)
+                         \quad\text{for some }q\in R,
+\end{equation}
+or the alternative $s\in B_0,\ t\in D$.
+
+If $t\in D$ and $s=\beta$, use goodness for $t$ when
+$\bmin\nleq t$. When $\bmin\le t$, take $q=q_t$ as
+in the preceding paragraph. For a kind in $B_0$ and
+$t\in D$ the alternative applies directly.
+
+If $t\notin D$, choose any $v$ with $d_v=b_s$, available
+for both kinds, and lift $t$ from $(x_v,E_v)$. The lift
+cannot keep $E_v$. At such a row $y$ the full-team value
+cannot be $\amin$ since $t<z$ and $t\notin D$. If it is
+$a$, the minimum $\delta$ must occur on a facet in row $y$.
+The facet $E_v$ now has value $t$, and all other facets
+in row $x_v$ already had entries in $R$ below $\alpha$,
+none below $\delta$ by minimality and $\delta\nleq\alpha$.
+This rules out the fixed facet.
+
+Take a second omitted index $k$ in the answering team.
+Then $q=h(x_v,E_k)\le\alpha,t$. If $\bmin\nleq t$,
+the bottom entry at the answering team forces $d_k=d_v$,
+so $q\ge b_s$. This proves \eqref{last}. The finite test
+now supplies the forbidden simplex cover, proving the
+theorem.\hfill$\square$
+
+Thus with these four fibres and at most five mixed levels
+a counterexample would require at least two distinct atoms
+on \emph{each} intermediate axis. In that case different
+singletons can require different axis entries. The common
+exceptional minimum used in \eqref{pattern} need no longer
+follow from the facet observation. No conclusion about
+unrestricted uniqueness follows from this bound alone.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{single}\emph{A five-level case with a singleton axis},
+companion draft, \texttt{singleton-axis.pdf}.
+\bibitem{two}\emph{Two pure chains and a finite test for a cover},
+companion draft, \texttt{two-pure-chains.pdf}.
+\bibitem{facet}\emph{Disagreement on facets and the number
+of vertices}, companion draft, \texttt{facet-disagreement.pdf}.
+\bibitem{branch}\emph{A construction with two branching axes},
+companion draft, \texttt{branching-axes.pdf}.
+\bibitem{exact}\emph{Exact restrictions}, supplied research
+note, \texttt{ml-exact-restrictions.tex}.
+\end{thebibliography}
+\end{document}

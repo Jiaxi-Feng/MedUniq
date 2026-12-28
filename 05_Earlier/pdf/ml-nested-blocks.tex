@@ -1,0 +1,400 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\R}{\mathcal R}
+\newcommand{\E}{\mathcal E}
+\newcommand{\G}{\mathcal G}
+\newcommand{\F}{\mathcal F}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\nf}{\not\Vdash}
+\title{Finite simplices for nested substitution witnesses\\
+in the Medvedev uniqueness problem}
+\author{Research note}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a simultaneous finite realization theorem for structurally
+complete intermediate logics with the disjunction property. Outside
+the right fragment, letters may be used on either side of the first
+layer of implications. These implications can themselves serve as
+premises in a second layer, with arbitrary conjunctions and disjunctions
+at each stage. The proof places substitution witnesses on disjoint
+blocks. A product of prime theories assigns values to teams that meet
+several blocks. To control arbitrary formulas inside right coefficients,
+a second assignment replaces each free root by the filter of Medvedev
+theorems. Finite simplices realize this assignment up to any required
+depth.
+\end{abstract}
+
+\section{The fragment}
+Write $\ML$ for validity on all frames of nonempty subsets of
+finite nonempty sets in reverse inclusion order, under arbitrary
+persistent valuations. Call the frames simplices and the subsets
+teams. Throughout, $H$ is a structurally complete intermediate
+logic with the disjunction property. Thus if $A\to B\notin H$,
+there is a substitution $\theta$ with $\theta A\in H$ and
+$\theta B\notin H$. Use the bounds
+$\mathsf{KP}\subseteq H\subseteq\ML$ of Wojtylak \cite{woj}.
+
+In each of the following grammars a vertical bar separates
+alternatives, $p$ is any letter and $A$ is any formula.
+\[
+\begin{array}{rcl}
+ R &::=& \bot\mid\top\mid R\land R\mid R\lor R\mid A\to R,\\
+ E &::=& p\mid R\mid E\land E\mid E\lor E,\\
+ G &::=& E\mid G\land G\mid G\lor G\mid E\to G,\\
+ F &::=& E\mid F\land F\mid F\lor F\mid G\to F.
+\end{array}
+\]
+Write $\R,\E,\G,\F$ for the resulting classes. The arbitrary
+antecedents inside $\R$ may use all the same letters. We use a
+fixed parse when a formula admits several. Thus $\E\subseteq
+\G\subseteq\F$. The two larger classes admit arbitrarily long
+chains of implications associated to the right.
+
+\begin{theorem}\label{main}
+Let $x$ be any prime theory of the free $H$-algebra. Given
+finite lists $\Gamma\subseteq x\cap\G$ and
+$\Lambda\subseteq\F\setminus x$, a single finite simplex
+with a valuation forces all of $\Gamma$ at the root and omits
+all of $\Lambda$ there.
+\end{theorem}
+
+\begin{corollary}\label{agreement}
+$H$ and $\ML$ agree on $\F$. In particular they agree on every
+formula of implication depth at most two, and on all formulas
+of that depth with arbitrary right coefficients in place of
+any chosen leaves.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{main} to the prime theory $H$ and a single
+omission. The other inclusion follows from the upper bound.
+\end{proof}
+
+For example, suppose a finite set of conditions consists of
+implications between lattice expressions in letters and right
+coefficients. One may take arbitrary lattice combinations of
+these conditions as premises. In a disjunction of several
+conditional conclusions their witnesses need not coincide.
+The construction below arranges all the required witnesses
+without imposing a Horn restriction on the conclusions of
+the conditions.
+
+\section{Prime theories and products}
+Let $X$ be the ordered space of prime filters of the free
+$H$-algebra on a countable alphabet. Identify a filter with
+its formulas and order by inclusion. The canonical valuation
+satisfies the truth lemma by prime-filter separation. Write
+$o=H$ and $T=\ML$. These are points of $X$. For $T$ use the
+disjunction property of $\ML$, obtained by putting refutations
+on disjoint faces of a simplex. The logics agree on $\R$.
+Indeed argue inductively, uniformly under substitution, using
+disjunction in $\ML$ and structural completeness for an
+omitted implication in $H$. In the implication case the
+substituted consequent is again right and is omitted in
+$\ML$ by induction, whereas the substituted antecedent is
+in $H$ and hence in $\ML$.
+
+For $x\in X$ put
+\[
+ c(x)=\{A:\text{every }R\in\R\text{ with } A\to R\in H
+                                           \text{ is in }x\}.
+\]
+This is the greatest extension of $x$ agreeing on $\R$.
+Indeed it contains $x$, agrees on $\R$ and is upward closed.
+If $A,B\in c(x)$ and $A\land B$ entails $R\in\R$ in $H$,
+then $B\to R\in x$ and $(B\to R)\to R\in x$, giving
+$R\in x$. Joining two missed right upper bounds gives
+primality. The construction is increasing in $x$.
+In particular $o\le T\le c(o)$. Write $x\sqsubseteq y$
+when $x\le y\le c(x)$. This relation is preserved by inverse
+images of substitutions since $\R$ is substitution closed.
+
+For finitely many pointed models take their product with
+deletion. Its worlds are tuples retaining a nonempty subset
+of the coordinates. A successor may advance the retained
+coordinates independently and drop any of them, keeping at
+least one. A letter holds at a tuple when it holds in each
+retained coordinate. For points $x_i$ of $X$ denote by
+$\prod_i^* x_i$ the theory at the root of the product of
+their canonical cones.
+
+\begin{lemma}\label{product}
+The product theory belongs to $X$. It is increasing in each
+coordinate, increases on deletion, and preserves $\sqsubseteq$
+when the same list of coordinates is retained. One may use
+any pointed models with the specified root theories to compute
+it. In particular it preserves equality of types of any fixed
+implication depth in a fixed finite alphabet.
+\end{lemma}
+\begin{proof}
+We include the justification of membership, following the
+product construction in \cite{review}. The following strong
+union schema belongs to $H$:
+\[
+ (((\neg a\to b)\land(\neg b\to a))\to(R\lor S))
+                 \to ((a\to R)\lor(b\to S)).
+\]
+Otherwise structural completeness gives a substitution proving
+the antecedent and leaving both disjuncts unproved. For each
+disjunct use structural completeness again to obtain a further
+substitution proving its premise and omitting its conclusion.
+Combine these last two substitutions on each letter $p$ by
+$(\neg t\land\theta_0p)\lor(\neg\neg t\land\theta_1p)$
+for a fresh $t$. The combined images of $a,b$ (after the
+initial substitution) hold on the respective regions.
+Thus each of their negations implies the other image. The
+proved antecedent yields a theorem with outer disjunction.
+Either disjunct would specialize to a forbidden conclusion by
+setting $t$ to the corresponding constant.
+
+For complementary regular guards $g,\neg g$ in a free model
+the least extension forcing an available guard is obtained by
+adjoining it to the filter. Primality follows by $\mathsf{KP}$.
+Two prescribed advances $u,v$ of the respective least extensions
+of a point $w$ can be attained simultaneously as the least
+extensions of a successor of $w$. Indeed require $w\le h\le u,v$
+and $\neg a\to b,\neg b\to a\in h$ for all $a\in u,b\in v$.
+Every finite set of requirements is met by strong union at
+$w$, conjoining the required positive formulas in the two
+filters and disjoining the required omissions in each, including
+the guards among the positives. Compactness of the prime-filter
+space gives $h$. Since $g$ contradicts the other guard,
+$h[g]=u$ and $h[\neg g]=v$.
+
+Consequently in a free model with a fresh tag $t$ the map taking
+available least restrictions to $\neg t,\neg\neg t$ and forgetting
+the tag is bounded onto the product of two free models.
+Forgetting the tag lifts advances by prime-filter separation
+along the free inclusion. In detail, a larger theory in the
+smaller alphabet, adjoined to the current filter, cannot imply
+a disjunction of omissions of that theory. Otherwise an
+implication in the smaller alphabet already in the current
+filter contradicts that theory. The two least guarded points
+above the free root project to the free root by specialization.
+The conjunction valuation pulls back by
+$(\neg t\to p)\land(\neg\neg t\to p)$. Iteration, or repeated
+use of complementary guards for a finite partition, proves the
+claim for a finite product, then restriction to cones gives
+membership in $X$.
+
+Monotonicity follows by passage to a successor in the product.
+For preservation of $\sqsubseteq$ compare a product tuple with
+the tuple obtained by applying $c$ to every coordinate. They
+agree on every right formula. For a failed implication, move
+a witness by $c$ on all surviving coordinates. Its antecedent
+persists and its right consequent remains false by induction.
+The moved witness is above the new tuple by monotonicity of
+$c$. The other direction follows by persistence, and the
+lattice steps are immediate. Every intermediate tuple thus
+has the same right truths.
+
+Finally, on a fixed finite alphabet there are finitely many
+types of depth $d$. At zero use the atomic values. At depth
+$d+1$ use those values and the set of depth-$d$ types of
+successors. Absence of a particular such type is expressed by
+the implication from the conjunction of its true representatives
+to the disjunction of its false representatives. Thus equality
+of bounded-depth theories gives exactly the required agreement
+on successor types. In products, match the retained coordinates
+and their preceding-depth types independently, in both
+directions. Induction proves the last assertions.
+\end{proof}
+\section{A finite tree of substitutions}
+A node $v$ of a finite rooted tree carries a substitution
+$\sigma_v$. Each edge to a child $w$ carries a substitution
+$\gamma_w$, with $\sigma_w=\gamma_w\sigma_v$. Only finitely
+many letters at each stage will matter, and the same countable
+alphabet may be used everywhere.
+
+Fix a finite list of right coefficients $\mathcal C$ in the
+original letters. We construct a finite simplex, a nonempty
+team $B_v$ for each node, and a point $h(Y)\in X$ for every
+team $Y$ of the simplex. We require
+\begin{align}
+ B_{\rm root}&=\text{the entire vertex set},\qquad
+                   B_w\subsetneq B_v\quad(w\text{ a child of }v),
+                                                       \label{nest}\\
+ h(B_v)&=\sigma_v^{-1}o,\qquad
+             Z\subseteq Y\ \Longrightarrow\ h(Y)\subseteq h(Z),
+                                                       \label{points}\\
+ Y\Vdash p&\iff p\in h(Y),\qquad
+ Y\Vdash R\iff R\in h(Y)\quad(R\in\mathcal C).
+                                                       \label{right}
+\end{align}
+The first equivalence of \eqref{right} is a prescription for
+letters. The second is a constraint on the resulting valuation.
+
+\begin{lemma}\label{blocks}
+These requirements can be satisfied for every such tree and
+every finite $\mathcal C$.
+\end{lemma}
+\begin{proof}
+For a right parse set
+\[
+ b(\bot)=b(\top)=1,\quad b(A\to R)=b(R),\quad
+ b(R\land S)=\max\{b(R),b(S)\},\quad b(R\lor S)=b(R)+b(S).
+\]
+On a simplex every failure has a failing subteam of size at
+most this number. For implication take a witness and shrink
+it to a failure of the consequent. For disjunction take the
+union of two witnesses. The other steps are immediate. Thus
+valuations agreeing on teams of size at most $b(R)$ agree on
+$R$ everywhere, since either failure would have a small
+witness with its entire cone unchanged. Fix $N\ge1$ at least
+all these bounds for $\mathcal C$.
+
+Prescribe a finite alphabet $I_v$ and depth $d_v$ at each
+node. At the root take them large enough to include the
+images under $\sigma_{\rm root}$ of the coefficients in
+$\mathcal C$. At a child $w$ include the $\gamma_w$-images
+of representatives of all formulas over $I_v$ of depth at
+most $d_v$, one per equivalence class on Kripke models.
+These choices are finite by Lemma~\ref{product}, and can be
+made from the root down. Consequently matching the required
+type at a child suffices to match the parent's required type
+after taking inverse image by the edge substitution.
+
+At each node take a separate finite valued simplex on $D_v$,
+of size greater than $N$, whose root agrees with $T$ on
+$I_v,d_v$. Indeed for every omitted representative put a
+refuting simplex on its own face. Make letters false across
+faces and add extra vertices as necessary. Each omission
+survives by restriction to its face and every Medvedev theorem
+holds. Let $B_v$ be the disjoint union of $D_v$ with the
+$B_w$ of all children. This gives \eqref{nest}.
+
+For every nonempty $Y\subseteq B_v$ define two input theories
+$t_v(Y),l_v(Y)\in X$, starting at the leaves. At a whole block
+put
+\[
+                       t_v(B_v)=o,\qquad l_v(B_v)=T .
+\]
+At any proper team take the product of the following entries,
+omitting empty parts:
+\begin{itemize}
+\item the actual theory on the face $Y\cap D_v$ in both products,
+\item for each child $w$ the inverse images by $\gamma_w$ of
+$t_w(Y\cap B_w)$ and $l_w(Y\cap B_w)$, respectively.
+\end{itemize}
+The first family is persistent, including passage from a whole
+block to any proper team since $o$ is least. At every team
+$t_v(Y)\sqsubseteq l_v(Y)$ by Lemma~\ref{product}. Put
+\[
+ h(Y)=\sigma_{\rm root}^{-1}t_{\rm root}(Y).
+\]
+For a team in a single child block the product has just that
+entry. Repeating gives \eqref{points}, and more generally
+$h(Y)=\sigma_v^{-1}t_v(Y)$ whenever $Y\subseteq B_v$.
+
+We next realize $l_v$ up to the required finite depth. Give
+$B_v$ an ordinary simplex valuation: use the given valuation
+on $D_v$, and on each $B_w$ interpret letters by $\gamma_w$
+in the ordinary valuation already constructed there. On a
+team meeting several parts take the conjunction of the values
+of each letter on its nonempty parts. This is persistent.
+Denote the resulting theory at $Y$ by $m_v(Y)$. Then
+\[
+                 m_v(Y)\equiv_{I_v,d_v} l_v(Y).
+\]
+At proper teams this follows by induction and the product
+lemma, since the simplex on a disjoint union is the product
+with deletion for this valuation. At the whole block the
+face $D_v$ alone retains every required omission of $T$, and
+every theorem in $T$ is true on the entire simplex.
+
+At the root interpret the original letters by
+$\sigma_{\rm root}$ in this ordinary valuation. Its values
+on all $R\in\mathcal C$ agree on every team with membership
+in $h(Y)$. Indeed the agreement of $m$ with $l$ gives the
+substituted tests and $t\sqsubseteq l$ preserves them since
+they are right. On a team of size at most $N$ we have the
+stronger equality $t_v(Y)=m_v(Y)$ on the whole language
+whenever $Y\subseteq B_v$. No whole block can occur in the
+recursive product for such a team, so this follows from the
+same product calculation without truncation.
+
+Finally change the original letters to membership in $h(Y)$
+on every team. Persistence follows from \eqref{points}.
+The change leaves all teams of size at most $N$ intact. By
+the small witness bound every member of $\mathcal C$ keeps
+its value everywhere, proving \eqref{right}.
+\end{proof}
+
+\section{Truth and omission}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Choose a root substitution $\sigma$ proving every member of
+$\Gamma$ in $H$ and leaving each member of $\Lambda$ unproved.
+Indeed the implication from the conjunction of $\Gamma$ to
+the disjunction of $\Lambda$ is omitted at $x$, and structural
+completeness gives such a substitution. Use top and bottom
+for the respective empty lists.
+
+Start at the root with this substitution and the requests to
+omit the members of $\Lambda$. At any node $v$ each requested
+$F$ satisfies $\sigma_v F\notin H$. For a conjunction retain
+one omitted conjunct, and for a disjunction require both
+omissions. Stop at members of $\E$. For a request $G\to F$
+take a child with substitution $\sigma_w=\gamma_w\sigma_v$
+such that $\sigma_wG\in H$ and $\sigma_w F\notin H$.
+This is possible by structural completeness. Request the
+omission of $F$ at this child. The tree is finite by descent
+in the indicated parses.
+
+Apply Lemma~\ref{blocks} with all right coefficients of the
+given parses. On every team the $\E$ expressions agree exactly
+with membership in $h(Y)$, by primality. Moreover
+\[
+                  G\in h(Y)\ \Longrightarrow\ Y\Vdash G
+                         \qquad(G\in\G)
+\]
+for the relevant subformulas. Indeed if $E\to G'$ belongs
+to $h(Y)$ it belongs to every $h(Z)$ for $Z\subseteq Y$.
+At any such team forcing $E$, its theory contains $E$ and
+hence $G'$. Apply induction. The lattice clauses follow from
+primality and the induction hypothesis.
+
+Every omission request is fulfilled at its block. This follows
+by induction from the leaves. For $\E$ use \eqref{points} and
+the exact agreement. The lattice steps use the chosen requests.
+For $G\to F$ the chosen child forces $G$ by the preceding
+implication and omits $F$ by induction. Its block therefore
+witnesses failure at the parent. All of $\Gamma$ hold at the
+root by the same preservation of $\G$. This proves the theorem.
+\end{proof}
+
+\section{The remaining direction}
+If an implication with antecedent in $\G$ and consequent in
+$\F$ separates the logics, it would contradict the theorem.
+For a general hypothesis $(p\to q)\to r$, the induction would
+require
+\[
+  p\to q\notin h(Y)\quad\Longrightarrow\quad
+      \exists\,\varnothing\ne Z\subseteq Y\quad
+                          p\in h(Z),\quad q\notin h(Z)
+\]
+at the teams at which the last letter is omitted. The finite
+tree supplies such witnesses on its designated blocks when
+requested. It supplies no such assertion at every team meeting
+several partially retained blocks. The small witness bound
+for right coefficients does not apply to $p\to q$. For example,
+on a simplex with $p$ true everywhere and $q$ true exactly
+off the whole team the unique failure of $p\to q$ is the
+whole team. This leaves open the unrestricted uniqueness problem.
+
+\begin{thebibliography}{9}
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman
+and its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{review} \emph{Finite frames and free algebras in
+Friedman's Problem 41}, companion review, section on pasting
+in the canonical frame.
+\end{thebibliography}
+\end{document}

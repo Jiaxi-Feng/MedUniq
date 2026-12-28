@@ -1,0 +1,372 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Pos}{\mathcal P}
+\newcommand{\Neg}{\mathcal N}
+\newcommand{\J}{\mathcal J}
+\newcommand{\forces}{\Vdash}
+\newcommand{\nf}{\not\Vdash}
+\title{Nested marked teams and reverse implications\\
+in the Medvedev uniqueness problem}
+\author{Research note}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We convert a finite tree of implication witnesses to a single
+valuation on a finite simplex. A team reserved for each node
+records its atomic omissions. Small subteams preserve the right
+fragment of the original valuation. This proves agreement with
+Medvedev logic for formulas in which every disjunction outside
+a right coefficient occurs positively. This allows arbitrarily
+nested implications, including hypotheses such as $(p\to q)\to r$.
+The construction gives a computable size bound within the class.
+\end{abstract}
+
+\section{Classes of formulas}
+
+We write $\ML$ for validity on the simplices of nonempty subsets
+of finite nonempty sets, ordered by reverse inclusion. We call
+these subsets teams. A letter is true on a family closed under
+taking nonempty subteams. Let $H$ be a structurally complete
+intermediate logic with the disjunction property. We use
+$H\subseteq\ML$ \cite{woj}.
+
+The right fragment $\R$ is generated from constants by conjunction,
+disjunction, and implication with arbitrary antecedent and right
+consequent. The following are grammars, with $p$ ranging over
+letters and $R$ over $\R$. Each repeated symbol on the right
+can stand for an independently chosen formula of the indicated
+class.
+\[
+\begin{array}{rcl}
+ P&::=&p\mid R\mid P\land P\mid P\lor P\mid J\to P,\\
+ N&::=&p\mid R\mid N\land N\mid P\to N,\\
+ J&::=&N\mid J\land J\mid J\lor J.
+\end{array}
+\]
+Use the calligraphic letters $\Pos,\Neg,\J$ for these classes.
+For example $(p\to q)\to r$ belongs to $\Neg$.
+Disjunctions of finitely many such clauses may stand as
+premises in the first line.
+
+If $J$ in the first line is restricted to $N$, this is the
+usual polarity test with right formulas treated as additional
+letters. Start with positive polarity, reverse it only in the
+antecedent of an implication, and require every disjunction
+outside right coefficients to have positive polarity. Allowing
+$J$ as written above adds convenient syntax. One can distribute
+the outer lattice operations of $J$ to put it in disjunctive
+normal form and use $(A\lor B)\to C$ equivalently as
+$(A\to C)\land(B\to C)$.
+
+\begin{theorem}\label{main}
+For every $F\in\Pos$ one has $F\in H$ if and only if $F\in\ML$.
+There is a computable bound on the size of a refuting simplex
+for any $F\in\Pos$ outside $\ML$.
+\end{theorem}
+
+The proof uses a finite tree with designated positive and negative
+requirements. It must handle every subteam of a simplex, including
+those meeting several branches simultaneously. The distinction
+between $\Neg$ and $\J$ keeps track of the disjunctions for
+which a single choice is available at a designated node.
+
+\section{Right tests}
+
+On $\R$ the logics $H$ and $\ML$ agree. Induct on the right
+construction, uniformly under substitution. The disjunction
+property of $\ML$ follows by placing two refutations on disjoint
+faces of a simplex. For an implication $A\to R$ outside $H$,
+structural completeness gives a substitution making $A$ a theorem
+of $H$ and leaving $R$ unproved. The latter image is outside
+$\ML$ by induction, so the original implication is outside $\ML$.
+
+Define
+\[
+ b(\bot)=b(\top)=1,\quad
+ b(R\land S)=\max(b(R),b(S)),\quad
+ b(R\lor S)=b(R)+b(S),\quad b(A\to R)=b(R).
+\]
+Every failure of $R\in\R$ on a simplex has a witnessing subteam
+of size at most $b(R)$. For a failed disjunction take the union
+of the two witnesses. For a failed conjunction take one witness.
+For an implication shrink a witnessing team to a small witness
+for the consequent, retaining the premise by persistence. In
+particular two valuations agreeing on all teams of size at most
+$b(R)$ agree on $R$ at every team. A failure in either model
+would give a small witness on whose whole cone the valuations
+are identical.
+
+\section{Choosing the witnesses}
+
+Fix a parse of $F\in\Pos$, stopping at the indicated right
+coefficients. Write $\Sigma$ for the finite list of subformulas
+in the parse, including those coefficients, and $\Sigma_R$ for
+the list of coefficients. We may read each occurrence with its
+specified class even when a formula has several parses.
+
+A substitution $\theta$ gives the theory
+$x=\{A:\theta A\in H\}$. Such a theory has the disjunction
+property, is closed under modus ponens and contains $H$.
+If $A\to B\notin x$, structural completeness applied to
+$\theta A\to\theta B$ gives a substitution $\eta$ with
+$\eta\theta A\in H$ and $\eta\theta B\notin H$. The theory
+given by $\eta\theta$ contains $x$ by substitution closure.
+
+Suppose $F\notin H$. Take a tree with root $o$ carrying $H$
+and construct further nodes as follows. We identify a node with
+its theory in expressions of membership, retaining separate nodes
+if the same theory occurs twice. At each node $x$ consider the
+implications $A\to B$ introduced by the rule $J\to P$
+in the parse. For every such implication missing from
+$x$, choose a node $z$ with
+\begin{equation}\label{witness}
+                A\in z,\qquad B\notin z .
+\end{equation}
+If $A\in x$ use $z=x$, since $B\in x$ would imply $A\to B\in x$.
+Otherwise add a child $z$ by the substitution argument above.
+Each proper step preserves all truths and adds an antecedent
+from the fixed list. Thus for $a$ relevant implication occurrences,
+the tree has height at most $a$ in edges and branching at most $a$.
+
+\begin{lemma}\label{base}
+There exist a finite simplex model $M$ and a nonempty team $U_x$
+for each node with $U_o$ the entire simplex vertex set and
+$U_z\subseteq U_x$ for every child $z$ of $x$, such that
+\[
+\begin{aligned}
+ A\in x,\ A\in\Sigma &\quad\Longrightarrow\quad M,U_x\forces A,\\
+ R\in\Sigma_R &\quad\Longrightarrow\quad
+          (M,U_x\forces R\ \Longleftrightarrow\ R\in x).
+\end{aligned}
+\]
+\end{lemma}
+\begin{proof}
+From the leaves upwards define
+\[
+ D_x=
+ \left(\bigwedge_{A\in\Sigma\cap x}A\right)\to
+ \left(\bigvee_{R\in\Sigma_R\setminus x}R
+                  \ \lor\ \bigvee_{z\text{ child of }x}D_z\right).
+\]
+Use one disjunction over the combined list, with bottom when the
+list is empty. These are right formulas. By induction $D_x\notin x$.
+Indeed its premise belongs to $x$ and each child omission
+$D_z\notin z$ gives $D_z\notin x$ by inclusion. Primality
+excludes the whole consequent. Thus $D_o\notin H$, so $D_o$
+has a simplex refutation, on at most $b(D_o)$ vertices. Pass
+to a team witnessing its implication failure and take this
+as the whole model $M$. Every missing child implication supplies
+the required subteam by the same argument.
+\end{proof}
+
+\section{The modified simplex}
+
+Take $s$ at least $1$, the size of $U_o$ and the weights of
+all members of $\Sigma_R$. For every node $x$ make a separate
+set of copies
+\[
+       V_x=U_x\times\{x\}\times\{1,\ldots,s+1\},\qquad
+       T_x=\bigcup_{z\text{ in the subtree of }x}V_z .
+\]
+The marked team $T_x$ includes $V_x$ itself. Our new simplex
+has vertex set $T_o$. Projection $\pi$ to the first coordinate
+maps $T_x$ onto $U_x$. Moreover $T_z\subseteq T_x$ holds
+precisely for $z$ in the subtree of $x$.
+
+For every nonempty $Y\subseteq T_o$ give a letter $p$ occurring
+as a leaf in $\Sigma$ the value
+\begin{equation}\label{value}
+ Y\forces p\quad\Longleftrightarrow\quad
+ M,\pi Y\forces p\quad\text{and}\quad
+      p\in x\text{ for every }x\text{ with }T_x\subseteq Y .
+\end{equation}
+Other letters have their original values on the projection.
+The valuation is persistent, since shrinking a team can only
+remove conditions in the second test. We write $\forces$
+without a model name for this valuation.
+
+\begin{lemma}\label{basic}
+For every team $Y$ and arbitrary formula $B$,
+\[
+             Y\forces B \quad\Longrightarrow\quad
+                             M,\pi Y\forces B .
+\]
+For $B\in\Sigma_R$ this is an equivalence. For every indicated letter
+$p$ or right coefficient $R$ we have
+\[
+ T_x\forces p\quad\Longleftrightarrow\quad p\in x,\qquad
+ T_x\forces R\quad\Longleftrightarrow\quad R\in x .
+\]
+\end{lemma}
+\begin{proof}
+Choose in $Y$ one copy of each vertex of $\pi Y$. This transversal
+has at most $s$ vertices, so no marked team lies inside it.
+Its entire cone is isomorphic as a valued model to the cone of
+$\pi Y$ in $M$. Persistence gives the first assertion.
+On all teams of size at most $s$ the valuation agrees with the
+unmodified pullback from $M$. The pullback preserves every
+formula because the map to the projection lifts every nonempty
+subteam. The small witness bound therefore gives the converse
+for each indicated right coefficient. At $T_x$ this also gives
+agreement with $x$ by Lemma~\ref{base}. For a letter the
+equivalence follows from \eqref{value}, since membership in $x$
+implies membership in every descendant and truth on $U_x$.
+
+\end{proof}
+
+\section{The two directions of transfer}
+
+\begin{lemma}\label{directions}
+The following hold for the indicated occurrences in the parse.
+\begin{enumerate}
+\item If $P\in\Pos$ and $T_x\forces P$, then $P\in x$.
+In particular, $Y\forces P$ implies $P\in x$ for every $T_x\subseteq Y$.
+\item If $N\in\Neg$, $M,\pi Y\forces N$ and $N\in x$ for every
+$T_x\subseteq Y$, then $Y\forces N$.
+\item If $J\in\J$ and $J\in x$, then $T_x\forces J$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We induct simultaneously, following the parse. For the first
+two assertions the letter and right cases follow from
+\eqref{value} and Lemma~\ref{basic}. Conjunction is immediate
+in both assertions. For a disjunction in the first, use the
+disjunct true at $T_x$.
+
+Suppose the first assertion is being proved for $J\to P$.
+If it is missing from $x$, take the node $z$ of
+\eqref{witness}, possibly $x$ itself. Then $J\in z$ and
+$P\notin z$. By the third and first assertions for the two
+constituents, $T_z\forces J$ and $T_z\nf P$. This witnesses
+failure of the implication at $T_x$. The additional statement
+about $Y$ follows by persistence.
+
+For the second assertion take $P\to N$ and suppose it holds at
+$\pi Y$ in $M$ and belongs to every $x$ with $T_x\subseteq Y$.
+Consider any nonempty $Z\subseteq Y$ with $Z\forces P$.
+By Lemma~\ref{basic}, $M,\pi Z\forces P$, hence $M,\pi Z\forces N$.
+By the first assertion $P\in x$ for every $T_x\subseteq Z$.
+All these $x$ contain $P\to N$, so they contain $N$. The second
+assertion for the consequent now yields $Z\forces N$.
+
+Finally, when $J$ is an $N$ in the third assertion, membership
+in $x$ ensures truth on $\pi T_x=U_x$ in $M$ by Lemma~\ref{base}.
+It also ensures membership in every descendant of $x$.
+The second assertion applies. Conjunction and disjunction of
+such formulas follow by induction, using primality of $x$ for
+a disjunction. This completes the induction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The root theory is $H$ and $F\notin H$. The first assertion of
+Lemma~\ref{directions} gives $T_o\nf F$. The reverse inclusion
+is the assumed upper bound on $H$.
+
+For an explicit estimate put
+\[
+    t=(a+1)^{a+1},\qquad
+    b_*=1+\sum_{R\in\Sigma_R}b(R),\qquad s=t b_* .
+\]
+The number of nodes is at most $t$ by the height and branching
+bounds. The recursive disjunction for $D_o$ gives
+$b(D_o)\le t b_*$, counting at most one empty disjunction per
+node. Thus this choice of $s$ suffices, and the number of
+vertices in the constructed simplex is at most $t s(s+1)$.
+This gives the announced bound. Alternatively, for the size
+bound alone one can start with the theory of any refuting
+simplex root. Its successors supply \eqref{witness} directly,
+and the same right test already fails in that simplex.
+\end{proof}
+
+\section{Disjunctions with a right test for overlap}
+
+One can allow selected disjunctions $A\lor B$ in the grammar
+for $N$, where both constituents are themselves of class
+$\Neg$. For each such occurrence assume there is a right formula
+$R$ such that the initial theory contains
+\[
+       (A\land B)\to R,\qquad
+       (R\land(A\lor B))\to(A\land B).
+\]
+For the conclusion of Theorem~\ref{main} the initial theory
+is $H$. In applying this extension, enlarge the bound on the weights to include the added tests. For a local realization, use the prime theory at the
+chosen starting point instead. Add these two implications and
+the right coefficient $R$ to the finite tests in
+Lemma~\ref{base} without adding new witness requests.
+
+To check assertion 2 of Lemma~\ref{directions}, suppose
+$M,\pi Y\forces A\lor B$ and $A\lor B\in x$ for each marked
+team $T_x\subseteq Y$. Assume the base chooses $A$.
+If one of the indicated nodes chooses $B$, then its base
+team $U_x$ forces $B$ and, by persistence from $\pi Y$, also
+$A$. The first implication gives $R$ on $U_x$, hence $R\in x$
+by the matching right tests. The second then gives $A\in x$.
+Thus all contained nodes agree with the chosen disjunct.
+The induction hypothesis gives $Y\forces A$. The other choice
+is symmetric.
+
+There is an equivalent order criterion for the extra hypothesis.
+Write $y\preceq_R z$ if every right formula in $y$ belongs to $z$.
+On the cone above the initial prime theory the required test
+exists exactly when there are no points $y\preceq_R z$ with
+both $A,B$ in $y$ and just one of them in $z$. Indeed any test
+as displayed rules out such a pair. Conversely, in the compact
+space of prime theories of the free algebra, consider the closed
+sets of points above the initial theory satisfying both and just
+one, respectively. For each ordered pair from these sets choose
+a right formula true at the first point and absent at the second.
+For each fixed first point compactness of the second set gives
+a finite conjunction of the chosen formulas excluding the whole
+second set. Compactness of the first set now gives a finite
+disjunction of these conjunctions covering the first set.
+It is the desired right test, by the truth lemma. Empty sets
+are handled by the two constants.
+
+\section{Scope of the construction}
+
+In fact the proof uses only right-fragment agreement and the
+existence of prime theories with the ordinary implication
+witness property. For any intermediate logic agreeing with
+$\ML$ on $\R$, an omitted $F$ has a refuting prime theory in
+its Lindenbaum algebra. Prime-filter separation supplies
+\eqref{witness} in the cone of this theory. The argument above
+then gives a simplex refutation. Thus agreement on $\R$ alone
+implies that every Medvedev theorem in $\Pos$ belongs to that
+logic. With the upper inclusion one gets full agreement on the stated
+class. In particular
+\[
+        \ML\cap\Pos\ \subseteq\ \IPC+(\ML\cap\R).
+\]
+Indeed the logic on the right is itself contained in $\ML$
+and contains all its right theorems.
+
+The second assertion of Lemma~\ref{directions} does not in
+general extend to a disjunction of two letters. For example
+take a base simplex forcing both $p$ and $q$ everywhere and
+two disjoint marked teams, the first keeping only $p$ and
+the second only $q$. Their union in \eqref{value} forces neither
+letter, although each marked team and the base force their
+disjunction. At designated teams in the third assertion a
+single disjunct is available by primality and persists to all
+descendants. The method leaves open the general case in which
+a disjunction in a negative position must be preserved at
+arbitrary teams.
+
+\begin{thebibliography}{9}
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman and
+its solution by T.~Prucnal}, Reports on Mathematical Logic 38
+(2004), 69--86.
+\end{thebibliography}
+\end{document}
+
+

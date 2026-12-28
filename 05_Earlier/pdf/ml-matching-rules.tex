@@ -1,0 +1,447 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hmargin=1.04in,vmargin=.95in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\fail}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\om}{\Omega}
+\newcommand{\pr}{\Pi}
+\title{Nonisolated assignments and disjoint pairs\\in a family of single-premise rules}
+\author{Research note}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose a structurally complete intermediate logic with
+disjunction is strictly weaker than Medvedev logic. For every
+$m\ge2$ we give one rule between Medvedev theorems. On a specified
+set of Boolean assignments, failure of its implication is possible
+exactly when there are at least $m$ nonisolated vertices.
+A counterexample by substitution to the rule requires $m$ disjoint
+edges. Here two assignments are adjacent when they have a common
+true letter. Both tests are sharp on every set of assignments.
+The proof uses a formula that holds the other colours fixed.
+One shared raw letter can transmit the two required values
+even when one of the assignments is a singleton.
+\end{abstract}
+
+\section{Two tests on the same set}
+
+Let $H$ be as in the abstract. Write $\ML$ for validity
+on all simplices $M_V$, the nonempty subsets of a finite
+nonempty set $V$ ordered by reverse inclusion. We use
+$\mathsf{KP}\subseteq H\subseteq\ML$ \cite{woj}.
+By \cite[Theorem 1]{side}, fix
+\[
+             L(u,w)=(\neg\neg u\land(\neg\neg w\to u))
+                              \to B(u,\neg\neg w)
+                              \quad\in\ML\setminus H.             \tag{1}
+\]
+On a cone witnessing (1) we can take $u$ dense and $w$ regular
+below $u$. Then $w$ fails at the root since otherwise both
+letters are true everywhere.
+
+Use a finite partition of the Boolean assignments of fresh
+marker bits into $m$ nonempty colours $\om=\{1,\dots,m\}$.
+These can be the fibres of any surjective map. Write $g_D$
+for the double negation of a Boolean description of membership
+in $D\subseteq\om$, and put $[D]A=g_D\to A$. For a singleton
+or pair write $[i]$ or $[ij]$. The bracket reads $A$ on the
+whole indicated part of a team with truth on an empty part.
+
+Use ordinary letters $h_i,U_i,V_i$, independent of each other
+and the markers. Let $L_E(U,V)$ replace bottom in $L$ by $E$
+and the letters by $E\lor U,E\lor V$, preserving the binary
+connectives. It holds where $E$ holds and reads $L$ on the
+induced order omitting $E$, by induction on implications. Put
+\[
+ \begin{aligned}
+ Z&=\bigvee_{j\in\om}[j]h_j,&
+ E_i&=g_{\om\setminus\{i\}}\lor\bigvee_{j\ne i}[j]h_j,\\
+ \pr&=\bigwedge_{i\in\om}\big(L_{E_i}(U_i,V_i)\to Z\big),&
+ K&=\pr\to Z,\qquad Q=\pr\lor K .
+ \end{aligned}                                                    \tag{2}
+\]
+Both $K,Q$ belong to $\ML$. In a simplex refutation of $K$,
+take a team forcing $\pr$ and omitting $Z$. Fix $i$ and shrink
+each other colour $j$ to a minimal nonempty subteam omitting
+$h_j$. The new team still omits $Z$. Its extensions omitting
+$E_i$ retain each of the other chosen parts without change.
+This is a simplex on the $i$-part, so $L_{E_i}$ holds, contrary
+to $\pr$. Also $Q\to K$ and $K$ are intuitionistically equivalent.
+
+Fix a nonempty set $S$ of assignments on a finite alphabet
+of raw letters. Identify each assignment with the set of its
+true letters. Use $g_S$ also for the regular test of membership
+in $S$, and write $\vdash_S A$ for $g_S\to A\in H$.
+A substitution below replaces all displayed letters, including
+the markers, by formulas on the raw alphabet. Let $G_S$ be
+the graph with vertices $S$ and edges the distinct pairs
+$a,b$ with $a\cap b\ne\emp$. Denote the number of nonisolated
+vertices by $b(S)$ and the maximum matching size by $\nu(S)$.
+
+\begin{theorem}\label{main}
+For every $m\ge2$, with the same $L$ at all sizes,
+\[
+\begin{aligned}
+  (\exists\sigma)\ \not\vdash_S\sigma(Q\to K)
+                    &\quad\Longleftrightarrow\quad b(S)\ge m,\\
+  (\exists\sigma)\ (\vdash_S\sigma Q\ \text{and}\
+                   \not\vdash_S\sigma K)
+                    &\quad\Longleftrightarrow\quad \nu(S)\ge m.
+\end{aligned}                                                     \tag{3}
+\]
+\end{theorem}
+
+Thus a star on $m$ vertices suffices for the first test and
+fails the second, independently of its size. The difference is
+that in the first line the premise $\pr$ may first hold at
+a proper extension of the point at which the guard is tested.
+
+\section{Model facts and necessity}
+
+We give the details of the two freezing arguments. In the
+prime-filter space of the free $H$-algebra the least point
+forcing $g_S$ is denoted by $x_S$. Its theory is
+$\{A:\vdash_S A\}$. This follows from disjunction and
+Kreisel--Putnam. Its terminal assignments on the raw alphabet
+are exactly $S$. At any point $x$ the least restriction $x[D]$
+to a set of colours exists when that part is nonempty, by the
+same argument adjoining a regular guard. Restrictions intersect,
+and $[D]A$ reads $A$ at the restriction. For the second line of
+(3), at $x_S$ forcing $Q$ and omitting $K$ is equivalent to
+forcing $\pr$ and omitting $Z$. Indeed forcing $\pr$ and $Z$
+would force $K$. For the first line it suffices to find such
+a point above $x_S$.
+
+Use the deletion product $Y\star W$ of rooted models. A point
+may retain one or both entries. Extensions can advance or drop
+entries independently, keeping at least one. Least restrictions
+to complementary groups give a bounded surjection of a free
+cone onto the product of its two least pure cones, when both
+are present \cite[Section 5]{iter}. Here bounded means mapping
+each upper cone onto the upper cone of the image. In particular
+all formula values are preserved when the letters are pulled
+back. The same assertion for a finite partition follows by
+iteration. We also use the product lemma of
+\cite[Section 2]{context}. Finite deletion products of such
+cones, simplices and the prefixed spaces below validate $H$
+with persistent valuations clopen on each retained set.
+
+We recall two useful consequences.
+\begin{enumerate}
+\item On a free cone whose raw terminal assignments are pairwise
+disjoint, any finite list of raw observations is realizable
+on a simplex \cite[Lemma 2]{assign}. Indeed in the projection
+to the product of the assignment classes all mixed raw letters
+are false. Within each pure class all terminals agree, so a
+finite filtration for the desired depth has a greatest point.
+Such a rooted finite order is a bounded image of a simplex.
+The product of those simplices gives the required depth by
+matching advances and deletions.
+\item If mixed raw letters are all false, the value of any
+raw formula at $(y,t)$ for fixed $t$ is given by a raw formula
+on $y$ alone. At implications include the pure checks on each
+side and the implications for mixed slices at all $t'\ge t$.
+Only finitely many different pairs of slices for the two
+arguments occur by induction. This proves the assertion even
+for an infinite second factor. Equivalently one can use the
+clopen slice calculation in \cite{context}.
+\end{enumerate}
+
+\begin{lemma}\label{fix}
+Suppose the pure factors of a product as above have respectively
+colour $i$ and colours other than $i$, and its raw mixed letters
+are false. If its root forces the substituted $\pr$ but omits the
+substituted $Z$, the first factor must have an adjacent pair
+of raw terminal assignments, provided it is a free cone with
+its canonical valuation.
+\end{lemma}
+\begin{proof}
+Suppress the substitution. In the second factor take $t$ maximal
+among points still omitting all $[j]h_j$ for $j\ne i$.
+The original second root is such a point. Existence follows
+from compactness of this clopen set and closedness of the order.
+At the pair of the first root with $t$, $Z$ is still false,
+and $\pr$ holds. The order above it omitting $E_i$ consists
+exactly of $(y,t)$ with $y$ in the first factor. Here $m\ge2$
+ensures that losing the second factor restores $E_i$.
+The two slices of $U_i,V_i$ give a failure of $L$ on the first
+factor, impossible for pairwise disjoint assignments by the
+preceding observations.
+\end{proof}
+
+Suppose the first line of (3) has a witness, and take
+$x\ge x_S$ forcing $\pr$ and omitting $Z$ after substitution.
+Every colour occurs. If all assignments of one colour $i$ at
+$x$ are isolated in $G_S$, no raw letter can hold at a point
+seeing both $i$ and another colour. The bounded projection
+to these two parts therefore preserves the raw valuation with
+all mixed letters false. Lemma~\ref{fix} contradicts isolation.
+Each colour supplies at least one nonisolated vertex.
+
+For the second line work at $x_S$ itself. Partition $S$ into
+the nonempty colour classes $S_i$ given by the substituted
+markers at terminals. Form the product of the cones of
+$x_{S_i}$ and $x_{S\setminus S_i}$, choosing all mixed raw
+letters false. The substituted $\pr$ holds there since it
+is proved under $g_S$, and $Z$ still fails by the unchanged
+pure tests. Lemma~\ref{fix} gives an edge inside $S_i$. The
+edges for different $i$ form a matching. The freedom to
+choose all mixed letters false here explains the stronger
+conclusion.
+
+\section{Using a matching}
+
+For each of $m$ disjoint edges choose a colour and distribute
+the remaining assignments arbitrarily among these colours.
+Use Boolean marker substitutions giving this partition.
+In colour $i$ write $\alpha_i$ for a shared true letter of
+its edge and $\beta_i$ for a distinguishing letter. Put
+\[
+ a_i=\neg\neg\beta_i\lor(\neg\neg\alpha_i\to\alpha_i),\qquad
+ b_i=\neg\neg\beta_i,\qquad C_i=L(a_i,b_i).
+\]
+Then $x_{S_i}\fail C_i$. To see this, take a witnessing
+cone for (1), with $w$ regular below a dense $u$. Give
+$\alpha_i$ the value $u$ and $\beta_i$ the value $w$.
+At terminals reproduce the chosen two assignments according
+to $w$, using constants, $w$ or $\neg w$ for the other bits.
+The guard holds, $a_i,b_i$ read $u,w$ and $C_i$ fails.
+
+Substitute $C_i,[i]a_i,[i]b_i$ for $h_i,U_i,V_i$ respectively,
+using the already chosen marker formulas in these brackets.
+Now $x_S$ omits $Z$. At every point above it omitting $E_i$,
+the projection of the order still omitting $E_i$ onto its
+$i$-restriction is bounded onto that restriction's cone.
+One can advance the $i$-part alone with all complementary
+restrictions unchanged. Thus $L_{E_i}$ here reads $C_i$ on
+the $i$-part. Outside this order $E_i$ implies $Z$.
+This proves $\pr$ at $x_S$, establishing sufficiency for
+the second line of (3).
+
+\section{Using shared neighbours}
+
+We prove the first line. The main case is a set of $m$ distinct
+assignments with no isolated vertex in its induced graph. We
+give a construction on a product with one factor per assignment,
+and then explain the small adjustment when a further assignment
+is needed. We adapt the edge construction of \cite{graph}. The reason to distinguish singleton assignments is
+that on their pure part only one raw letter can vary.
+
+\subsection*{The two kinds of factors}
+
+Choose a rooted witnessing cone for (1), as in Section 1.
+Adjoin a duplicate least point $o$, calling the resulting
+space $X$. The old space is a clopen upset $h$. Use the prefix
+lemma of \cite{review}. Both letters are false at the two roots.
+Indeed $w$ is false at the old root. If $u$ were true there,
+only a regular parameter would remain. Every Medvedev theorem
+in a regular parameter holds by bounded projection onto the
+nonempty subsets of its terminal colours. Equivalently, one
+can first prefix a root with both letters false, preserving
+failure by persistence, and then duplicate it. We thus have
+\[
+            L(u,w)\text{ false at }o,\qquad
+       w\le u\le h,\qquad u\text{ dense}.                         \tag{4}
+\]
+There is a point different from $o$ omitting $u$, and a
+terminal omitting $w$. Values on $X$ are extended by truth
+on its absence in a product.
+
+For a singleton assignment use $X$, with sole positive raw
+letter given by $h$. Write $H_a=h$, $u_a=u$, $w_a=w$ for the
+three values at its coordinate. The latter two are at present
+only specified values, to be recovered by formulas.
+
+For a nonsingleton $a$ use $X\star Y$, where $Y$ is a
+two-vertex simplex. Let $k$ denote failure to retain the
+whole $Y$-team, including absence of $Y$. Split the positive
+letters into two nonempty groups and give the two groups the
+values
+\[
+             P_a=u,\qquad T_a=h\land k .
+\]
+Use the following three values:
+\[
+ H_a=(P_a\to T_a)\lor((P_a\to T_a)\to T_a),\qquad
+ u_a=P_a,\qquad w_a=w\land k .                                    \tag{5}
+\]
+Here the implications are calculated on this pure factor.
+In fact $P_a\to T_a=k$. If $k$ holds this follows from
+$u\le h$. If $k$ fails, discard $X$ and retain the whole of
+$Y$. Also $k\to T_a=h$, by discarding $Y$ when $h$ fails.
+Consequently $H_a=h\lor k$.
+
+In either kind of factor $H_a$ is false only at the root,
+$w_a$ implies every positive raw letter, and $L(u_a,w_a)$
+fails at the root. For (5) the unchanged pure $X$ still
+witnesses failure. All positive letters hold at every terminal.
+Letters outside the assignment are always false there.
+For later use, in (5) there are points with each of the
+following triples:
+\[
+ \begin{array}{c|ccc}
+   &P_a&T_a&w_a\\ \hline
+  \text{whole $Y$ alone} &1&0&0\\
+  \text{old root of $X$ alone} &0&1&0\\
+  \text{negative terminal of $X$ alone} &1&1&0
+ \end{array}                                                       \tag{6}
+\]
+The individual positive letters of a nonsingleton thus give
+access to two distinguishable kinds of points even when there
+are just two such letters.
+
+\subsection*{Reading across one edge}
+
+Use a deletion product of the factors just given. Write $p^a$
+for the pure value of a letter $p$ on factor $a$. On each
+adjacent pair $a,b$ choose $p\in a\cap b$ and give just that
+letter a possibly nonzero mixed value. For two nonsingletons
+put
+\[
+                 p^a\land p^b\land(w_a\lor w_b).                 \tag{7}
+\]
+For a singleton $a$ and a nonsingleton $b$ put
+\[
+       H_a\land p^b\land
+         \big(w_b\lor(u_a\land(w_a\lor(P_b\land T_b)))\big),
+                                                                    \tag{8}
+\]
+where $H_a$ reads the singleton letter. All letters on nonedges and on larger tuples
+are false. This is persistent since the mixed values imply
+both pure ones. All slices are clopen. There is no edge
+between distinct singletons.
+
+Give the colours the corresponding terminal assignments by
+Boolean marker formulas, extending arbitrarily off the set
+being used. In writing input formulas we now index the colours
+by their assignments. Put
+\[
+        D_{a|b}(J)=[ab]\big([b]J\to
+                        (g_{\{a\}}\lor g_{\{b\}}\lor p)\big).
+                                                                    \tag{9}
+\]
+The symbol $p$ here is the shared letter chosen on the pair.
+For $P_b,T_b$ inside a bracket use any raw letter from the
+respective group.
+
+\begin{lemma}\label{reading}
+When $b$ is fixed at its root and $a$ varies, $D_{a|b}(p)$
+reads $w_a$. For a singleton $a$, $D_{a|b}(P_b\land T_b)$
+also reads $u_a$.
+\end{lemma}
+\begin{proof}
+In (9) the pure extensions automatically pass. When $w_a$
+holds, the mixed value is true whenever $p^b$ is true,
+in (7) and in either direction of (8).
+For the converse keep $a$ fixed with $w_a$ false.
+
+For (7) choose a terminal of $b$ omitting $w_b$. For (8)
+with $a$ the singleton, choose in (6) the first or second
+row according as $p^b=P_b$ or $p^b=T_b$. In both cases
+$p^b$ is true and the last disjunctive test of (8) fails.
+In the reverse direction of (8) the fixed singleton neighbour
+can advance to the old root of $X$, where its sole positive
+letter holds and its $u$ is false. These choices refute
+(9) in all three cases.
+
+Finally, with $a$ the singleton, $u_a$ suffices in (8)
+whenever $P_b\land T_b$ holds, since $u_a\le H_a$.
+If $u_a$ fails, use the last row of (6) at $b$.
+\end{proof}
+
+Choose one neighbour $b$ for each $a$. Substitute the pure
+formula for $H_a$ into $h_i$ for that colour. It is used only
+under its own bracket. Into $V_i$ put $D_{a|b}(p)$. Into
+$U_i$ put $[a]P_a$ for a nonsingleton, or
+$D_{a|b}(P_b\land T_b)$ for a singleton. Now $Z$ fails only
+at the tuple of roots. Above that tuple, the order omitting
+$E_i$ fixes all other factors at their roots and allows the
+entire factor $a$ to vary. By Lemma~\ref{reading} its two
+readings are $u_a,w_a$. Therefore every $L_{E_i}$ fails at
+the tuple of roots, and $\pr$ holds there. This gives the
+local counterexample to $K$ in a model validating $H$.
+
+\subsection*{Choosing the colours}
+
+Take components of size at least two in $G_S$ until their
+total size reaches $m$. If only $d\ge2$ vertices are needed
+from the last one, take a connected induced subset of that
+size, available by successively adding neighbours. This
+includes the case of using the whole last component.
+
+If only one vertex is needed, use two adjacent assignments
+of that component together as one colour. On this one factor
+use a cone of the free model on the pair with $C_i$ false,
+as constructed in Section 3, choosing its root maximal still
+omitting $C_i$. The set of omissions in the guarded cone
+is clopen there and the order is closed, so this is possible.
+Both assignments must still occur by the disjoint assignment
+lemma. Put $H_a=C_i$, and use the formulas $a_i,b_i$ of
+Section 3 for the two pure readings, each under its bracket.
+Thus the coatom and root failure requirements still hold.
+All mixed raw values involving this factor are zero. No other
+colour needs it as a neighbour. The preceding verification
+applies unchanged. In either construction the support is
+contained in $S$, which suffices for $\not\vdash_S\sigma K$.
+This completes the proof of Theorem~\ref{main}.
+
+\section{Arity}
+
+\begin{corollary}
+On the entire Boolean cube the least numbers of input letters
+for the two lines of (3) are respectively
+\[
+                    \lceil\log_2(m+1)\rceil,\qquad
+                    \lceil\log_2(2m+1)\rceil.
+\]
+They differ by one for every $m\ge2$.
+\end{corollary}
+\begin{proof}
+For $d\ge2$ just the empty assignment is isolated. Pair every
+nonempty subset of the first $d-1$ letters with its union with
+the last letter. These $2^{d-1}-1$ edges form a maximum matching
+by the count of nonisolated vertices. One input letter gives
+no edges. The assertions follow, since for integral $m$ the
+least $d$ with $2^d\ge 2m+1$ is one more than the least $d$
+with $2^d\ge m+1$.
+\end{proof}
+
+For $m=3$ the three nonempty assignments on two letters form a
+path. The central assignment supplies both readings to each
+of its singleton neighbours through (8). The rule itself
+needs three input letters. For arbitrary $m$, increasing the
+alphabet supplies the requisite matching. The finite thresholds
+are therefore compatible with ordinary structural completeness.
+The argument depends on (1) and does not settle the existence
+of a strict candidate.
+
+\begin{thebibliography}{9}
+\raggedright\small\setlength{\itemsep}{1pt}
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman
+and its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{side} \emph{One constant pure side and the four conditions
+in the Medvedev uniqueness problem}, \texttt{ml-one-side.tex}.
+\bibitem{iter} \emph{Iterating a single substitution with regular
+parameters in the Medvedev uniqueness problem},
+\texttt{ml-iteration.tex}.
+\bibitem{context} \emph{Testing a substitution in an arbitrary
+context by two copies of each factor}, \texttt{ml-context.tex}.
+\bibitem{assign} \emph{Two edges and two disjoint edges in
+the Medvedev uniqueness problem}, \texttt{ml-assignment.tex}.
+\bibitem{review} \emph{Finite frames and free algebras in
+Friedman's Problem 41}, companion review, prefix lemma.
+\bibitem{graph} \emph{Terminal assignments and vertex covers in
+the Medvedev uniqueness problem}, \texttt{ml-graph-rank.tex}.
+\end{thebibliography}
+\end{document}

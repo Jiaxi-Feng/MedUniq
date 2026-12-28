@@ -1,0 +1,1080 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\sig}{\sigma}
+\newcommand{\nr}{\neg_R}
+\newcommand{\test}{\mathcal T}
+\newcommand{\HH}{H_0}
+\newcommand{\TT}{\mathsf{T}}
+\newcommand{\FFa}{\mathsf{F}}
+\newcommand{\MM}{\mathsf{M}}
+\title{Five upper types at the fourth state\\in a test for Medvedev uniqueness}
+\author{Research note}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A single extra letter in a fixed-conclusion test gives five
+types on the upper points of both signs. Forbidding any one
+of the first four yields agreement with Medvedev logic.
+Forbidding only the fifth still permits a translation of the
+full problem. When the second type is forbidden, seven
+records suffice for all formulas in the premise. When the
+fourth is forbidden, either the colours of the minimal
+witnesses agree or the product has a cover on at most five
+vertices. Both arguments give a sharp six-vertex bound.
+Forbidding just the third type gives a sharp bound of eight
+vertices by a colouring of opposite pairs on a star.
+In the two remaining families there is no uniform bound.
+The strengthened translation increases the minimum size
+of a simplex refutation by exactly three whenever the
+source is valid on simplices on at most three vertices.
+\end{abstract}
+
+\section{The test}
+
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. We use $H\subseteq\ML$, where $\ML$
+is validity on all simplices $M_V$ of nonempty subsets of a
+nonempty finite set $V$ in reverse inclusion. We follow
+\cite{single} and put $\neg_J A=A\to J$ and
+\[
+\begin{gathered}
+ C=\neg\neg q,\quad I=\neg q,\quad e=C\lor I,\quad
+ d=I\to p,\quad R=e\lor d,\qquad n=p\to e,\quad l=n\to e,\\
+ j=l\to(e\lor p),\quad W=(d\land j)\to(e\lor p\lor n),\\
+ N=n\to R,\quad G=l\to R,\quad
+ D=\neg\neg p\land(C\to p)\land((d\land l)\to(e\lor p)),\\
+ Z_4=N\to(R\lor\nr W\lor\nr\nr W),\\
+ h=e\lor n\lor l,\quad m=t\to h,\quad r=m\to h,\quad
+ s=r\to(h\lor t).
+\end{gathered}
+\]
+Points of colours $I,C$ are pure. Call their terminals rows
+and columns respectively. Elsewhere we speak of mixed points.
+The sign of a mixed edge is positive when it forces $p$,
+negative otherwise. Then $n$ and $l$ on the mixed part mean
+that all signs are negative and all are positive respectively.
+A mixed point is upper if $d$ holds and active otherwise.
+An active point is exactly a point omitting $R$.
+
+Under $D,G,N$ every active point sees both signs, and $p$
+at a mixed point is equivalent to $d\land l$. The formula
+$W$ excludes access to an upper point of both signs.
+Classify active points by the first true entry of
+\[
+                         W,\quad\nr W,\quad\nr\nr W,\quad\top .
+\]
+Their states are numbered 1 through 4. State 1 means $W$,
+state 2 means no access to 1, state 3 sees 1 but omits $W$
+and cannot see 2, and state 4 sees both 1 and 2.
+By \cite[Lemma 2]{active}, state 4 also sees state 3.
+Under these premises $Z_4$ excludes access to state 4.
+
+Consider upper points of both signs, i.e.\ points forcing
+$d$ and omitting $h$. Their \emph{types} for $t$ are numbered
+by the first true entry of
+\[
+                        t,\qquad m,\qquad r,\qquad s,\qquad\top .
+\]
+The following formulas exclude the indicated type:
+\[
+\begin{array}{lll}
+ F_1=(d\land t)\to h,& F_2=(d\land m)\to h,&
+ F_3=(d\land r)\to(h\lor t),\\
+ F_4=(d\land s)\to(h\lor m\lor r),&
+ F_5=d\to(h\lor r\lor s).
+\end{array}
+\]
+For $S\subseteq\{1,\ldots,5\}$ and an arbitrary formula
+$A(p,C,t)$ with no other inputs let
+\[
+ \test_S(A)=
+ \left(D\land G\land N\land(h\to t)\land(t\to R)
+             \land\bigwedge_{i\in S}F_i\land A(p,C,t)\right)\to Z_4 .
+\]
+In particular $t$ is true on pure and unanimous mixed points,
+and false at active points.
+
+\begin{theorem}\label{main}
+If $S$ meets $\{1,2,3,4\}$ then
+\[
+                 \test_S(A)\in H\quad\Longleftrightarrow\quad
+                 \test_S(A)\in\ML
+\]
+for every $A$. If $S\subseteq\{5\}$, agreement for every
+$A$ is equivalent to $H=\ML$.
+
+If $S$ contains 2 or 4 then six vertices suffice for
+refutations. This bound is sharp whenever 1 and 3 are
+both allowed. If $S$ contains 1, or contains 3 together
+with 2 or 4, five vertices suffice. Five are necessary
+in these last cases unless 1 and 2 are both forbidden,
+when all the tests are theorems. For $S=\{3\}$ or $\{3,5\}$
+the sharp bound is eight vertices.
+\end{theorem}
+
+\section{Reductions}
+
+For $S\subseteq\{5\}$ use the translation of
+\cite[Theorem 2]{single}. There $J=F_5$, so the same test
+can be imposed in $A$ when $S$ is empty. Adding $N$ to
+the premises does not affect this conclusion since a
+witness to failure of $Z_4$ already forces $N$.
+
+If $1\in S$, then $t$ is equivalent to $h$ on the cone
+of the premises. Indeed $t$ implies $R$, and $d\land t$
+implies $h$. If $2,3\in S$, then $t$ is equivalent to $R$.
+At an upper point of both signs, exclusion of 2 forces
+$r$ and exclusion of 3 gives $t$. The other points are
+settled by the premises. In each case substitute the
+specified value of $t$ throughout. This gives an equivalent
+membership test for either logic, by substitution in one
+direction and replacement under the premises in the other.
+The five-vertex bound follows from \cite[Theorem 1]{active}.
+If both 1 and 2 are forbidden no upper point of both signs
+can occur, since each such point sees type 1 or 2.
+This excludes state 4.
+
+Suppose $3\in S$. On the cone of the premises
+\[
+                            t\ \longleftrightarrow\ R\land r .
+\]
+Indeed $t$ implies $r$, and the converse on the upper
+region follows from $F_3$ together with $h\to t$. Also
+$e$ implies $t$. Replace $t$ throughout the test by
+\[
+                      R\land ((w\to h)\to h)
+\]
+with a fresh letter $w$. Membership is preserved by
+substitution. In the reverse direction substitute $t$
+back for $w$ and use the displayed equivalence under
+the original premises. The new parameter $((w\to h)\to h)$
+is right, since $h$ is right. Here right formulas are
+built from constants by conjunction, disjunction and
+implication with arbitrary antecedent. Thus
+\cite[Theorem 1]{cone} gives agreement. It also yields
+a bound depending on the test, since a refutation after
+substitution yields one on the same frame before substitution.
+
+\subsection*{The product used in the remaining cases}
+
+Given a failure in $H$, use \cite[Lemma 5]{cone} with
+all additional premises. We recall the precise properties
+needed. The internal factor $K=\up y$ is a principal
+cone in the prime-filter model of the countably generated
+free $H$-algebra. Its terminals are rows. Adjoin one or
+two external rows $a,b$ and one column $o$. One can advance
+the internal coordinate or delete it, and delete any
+external vertices, retaining at least one coordinate.
+The root has state 4, no strict successor has state 4,
+and the premises hold everywhere. Formula values on the
+internal slices are clopen formula upsets. The edge sign
+of an internal terminal against $o$ is a Boolean test
+of its assignment.
+
+A mixed point consists of a row part together with $o$.
+It is active if and only if the row part omits $p$.
+On $K$ alone $p$ holds except possibly at $y$, and
+$K$ with $o$ has no state 1. When present, the pure
+pair $ab$ omits $p$, its signs are opposite, and $abo$
+has state 1. Call a terminal of $K$ bad for $a$ when
+its pure pair with $a$ omits $p$. Badness is a Boolean
+terminal test and requires sign opposite to $a$.
+At $(u,a,o)$ state 1 is accessible exactly when $u$
+sees a bad terminal for $a$. For $u>y$ the pure value
+at $(u,a)$ is true exactly when all terminals above $u$
+are good for $a$. This also holds at $y$ when $a$ is
+the sole external row. The same assertions apply to $b$.
+
+Every state 2 point retains $y$ and drops at least one
+external row. Indeed with two rows a strict internal
+advance seeing state 2 would, on restoring both rows,
+still see state 1 at $abo$. With only one row any
+active point keeping it can see state 1. If there are
+two distinct state 2 points, both rows are present
+and neither has a bad terminal, by \cite[Corollary 6]{cone}.
+
+We also recall the lifting property of $K$
+\cite[Section 2]{upper}. For any partition of the
+terminals by a Boolean test a point has a least restriction
+to each part it sees. One can prescribe advances of these two
+restrictions independently and lift them to a successor with
+those least restrictions. In particular a point maximal
+among those seeing both parts has just two strict successors,
+a terminal of each part. Indeed neither least restriction can
+advance, and every strict successor lies above one of them.
+We call such a cone a fork. Maximal points with both parts
+exist above any point seeing both by compactness and the
+clopen tests. Conversely two specified terminals of opposite
+parts lift to a point seeing just those terminals. This
+lift can be chosen strictly above $y$ unless $K$ is a fork.
+If the lift is $y$, its least restrictions are the given
+terminals, so any strict point still seeing both is itself
+a suitable lift.
+
+\section{When type 2 is forbidden}
+
+Only types 1 and 3 can now occur on the upper points of
+both signs. Each such point sees type 1, and it has type 3
+exactly when it omits $t$. Write
+\[
+                          \HH=d\to t.
+\]
+At an active point failure of $\HH$ means access to upper
+type 3. In this section, a number on its own referring
+to an active point always denotes its state.
+
+\begin{lemma}\label{third}
+Every state 3 point of the product sees a state 3 point
+forcing $\HH$.
+\end{lemma}
+\begin{proof}
+First suppose both external rows remain. At most one
+of them can have a bad terminal in $K$. Indeed the
+product root sees state 2. If that witness retains a row,
+the row has no bad terminal. If it drops both, restoring
+just one row cannot give state 4, so neither has a bad
+terminal. Take $a$ to be the only possible exception.
+
+Some internal terminal visible at the given point is good
+for both rows. Otherwise all internal terminals there would
+be bad for $a$ and would have the sign of $b$. Any upper
+point of both signs would have to retain $a$ with either
+$b$ or a bad terminal, impossible. This would give $W$.
+Keep just one good terminal together with $a,b,o$.
+There is access to state 1 at $abo$ and to an upper
+point of both signs using the terminal and the row opposite
+to it. Every upper point of both signs still visible uses
+just two rows and $o$, so is maximal among points of both
+signs and must force $t$. This is the required state 3
+point since state 2 was inaccessible.
+
+Now suppose just $a$ remains. The internal coordinate sees
+a bad terminal for $a$, and also a good one since otherwise
+$W$ would hold. Advance this coordinate to a point maximal
+seeing both classes. Its cone is a fork. The pure internal
+point of this fork forces $p$, since an omission there
+would give state 2 with $o$ and without $a$. Keeping $a,o$
+gives access to state 1 via the bad terminal. If the good
+terminal is opposite to $a$, its pair with $a$ gives an
+upper point of both signs with $o$. If it has the sign
+of $a$, the internal fork gives such a point. All upper
+points of both signs still available are maximal among
+points of both signs, so $\HH$ holds. A state 3 point
+cannot drop all external rows, since it must see state 1.
+\end{proof}
+
+Call a state 3 point $3^+$ or $3^-$ according as $\HH$
+holds or fails. Divide state 2 points into three classes:
+\[
+ \begin{array}{c|l}
+ \TT&\HH\text{ holds}\\
+ \FFa&\HH\text{ fails and no state 2 point forcing }\HH
+                      \text{ is accessible}\\
+ \MM&\HH\text{ fails and a state 2 point forcing }\HH
+                      \text{ is accessible}.
+ \end{array}
+\]
+Record the set $P$ of these classes seen at the root,
+a bit $z$ for access to upper type 3 and a bit $w$ for
+access to $3^-$. We write the members of $P$ in a string.
+
+\begin{lemma}\label{records}
+The possible records $(P,z,w)$ are
+\[
+ \TT00,\quad\TT10,\quad\TT11,\quad
+ \FFa10,\quad\FFa11,\quad\FFa\TT11,\quad\MM\TT11.
+\]
+The record determines the truth of every formula in
+$p,C,t$ at the root.
+\end{lemma}
+\begin{proof}
+With one external row there is just one state 2 point.
+With two, the only possible state 2 points are
+\[
+                        (y,o),\quad (y,a,o),\quad (y,b,o).
+\]
+If the first is present both others are present as well,
+since restoring one row gives activity and cannot give
+state 4. Otherwise those present are incomparable.
+The only possible strict step within state 2 drops a row
+and ends at $(y,o)$. Thus $P$ is one of
+$\TT,\FFa,\FFa\TT,\MM\TT$. In particular an $\MM$
+point sees only classes $\MM,\TT$ among state 2 points.
+Clearly $z=1$ if $w=1$ or if $P$ contains $\FFa$ or $\MM$.
+
+Suppose both truth values of $\HH$ occur in state 2.
+Choose a state 2 point omitting $\HH$ and one forcing it.
+The former must keep a row, say $a$. An upper type 3
+witness from it must keep $a$, since dropping $a$ would
+put the witness above the point forcing $\HH$. It has
+an internal coordinate $u>y$, since $(y,a,o)$ is active
+and $ao$ is unanimous. At $(u,a,b,o)$ there is access
+to state 1 via $abo$ and to this upper type 3 witness.
+There is no access to state 2, since the point is strictly
+above the root and state 4 is excluded there. This proves
+$w=1$ for the two records with two classes.
+
+For determination, the pure labels are the column, a row
+truth and a row omission of $p$. A row omission sees
+a row truth. All these labels force $t$. Unanimous mixed
+points force $t$, read their sign for $p$, and see both
+pure truths. Upper points of both signs see both unanimous
+labels and both pure truths. Among upper points of both
+signs, type 1 sees only 1 and type 3 sees 1 and 3.
+Here $p,C$ fail and $t$ holds just for type 1.
+
+Every active point omits $p,C,t$ and sees all pure labels
+and both unanimous labels. State 1 sees no upper point of
+both signs, and sees only state 1 among active points.
+Other active points see upper type 1, and see upper type 3
+exactly on failure of $\HH$. The active successor lists
+at $\TT,\FFa,\MM$ are respectively $\TT,\FFa,\MM\TT$.
+At $3^+$ they are $1,3^+$, and at $3^-$ they are
+$1,3^+,3^-$ by Lemma~\ref{third}. The root sees state 1
+and $3^+$, and the record supplies all its remaining
+successor labels besides itself. These lists include
+the current label at every point. Induction on formulas
+now gives the assertion.
+\end{proof}
+
+\subsection*{Seven realizations}
+
+Use rows $a,b,c,d$ for the first two lines of the table
+and $a,b,c,d,e$ for the remaining lines. In this table
+letters denote vertices, strings denote sets, and $o$
+is the sole column. Give $q$ to $o$ alone. In the row
+part omit $p$ on sets containing $ab$ or any set in the
+third column. Give $p$ to $o$ and to mixed teams all of
+whose rows are positive. Give $t$ to every pure point
+and to every upper mixed point except those whose rows
+contain the set in the last column. A dash means no
+such exception. Omit $t$ at all active points.
+\[
+\begin{array}{cclc}
+ \toprule
+ (P,z,w)&\text{positive rows}&\text{other minimal omissions}
+                           &\text{exception}\\
+ \midrule
+ \TT00       &bcd &acd      &-\\
+ \TT10       &bd  &acd      &bcd\\
+ \MM\TT11    &bde &cde      &ade\\
+ \FFa10      &bde &acde     &cde\\
+ \FFa11      &bcde&acde     &ade\\
+ \FFa\TT11   &bde &acde,bcde&ade\\
+ \TT11       &bde &acde     &bce\\
+ \bottomrule
+\end{array}
+\]
+Each minimal omission contains opposite signs, and
+every exception contains both signs and has size three.
+Thus all premises other than $A$ for $S=\{2\}$ hold,
+since every upper point of both signs sees a true
+opposite pair with $o$ where $t$ holds. The full team
+alone has state 4. To verify the entries, state 2 row
+sets contain an omission from the third column and
+avoid containing $ab$. The state 3 sets contain $ab$
+and at least one further row and are proper. On either
+list $\HH$ fails exactly on sets containing the exception,
+since the exception itself is upper with $o$. For instance
+on the third line $cde,acde,bcde$ have state 2, and only
+$acde$ omits $\HH$. It reaches $cde$, giving class $\MM$.
+On the sixth line only $acde,bcde$ have state 2, and
+$acde$ now has class $\FFa$. These tests give all seven
+records and the same successor lists used in
+Lemma~\ref{records}.
+
+A record from a failure therefore preserves $A$ and
+all further type exclusions, since they too use only
+$p,C,t$. This proves agreement and the six-vertex
+bound if type 2 is excluded.
+
+\section{When type 4 is forbidden}
+
+On the order of row parts put $g$ for unanimity of the
+positive sign and $t_0$ for the value of $t$ with $o$
+attached. The first is a regular guard and the second
+is an admissible upset. Indeed the terminal signs are
+Boolean tests, and slicing with $o$ gives clopen formula
+values on the internal pieces, with fixed values at
+external-only points. This row order validates $H$ for
+these valuations by the product lemma of \cite{upper}.
+With $o$ attached, omission of $h$ amounts to omission
+of $h_0=g\lor\neg g$ on the row order. All points obtained
+by dropping $o$ or all rows force $h$, so the relative
+tests $m,r,s$ are computed on this row order with
+$t_0,h_0$ in place of $t,h$.
+
+\begin{lemma}\label{uniform}
+If type 4 is forbidden, then above any upper point of both
+signs the maximal points of both signs all agree on $t$.
+\end{lemma}
+\begin{proof}
+We recall the relative law of \cite[Section 2]{single}.
+With $m_0,r_0,s_0$ the corresponding row formulas, put
+$Q_0=h_0\lor m_0\lor r_0$. Then
+\[
+                        (s_0\to Q_0)\to Q_0
+\]
+holds on the row order. In fact this is a right formula
+on writing $g$ as a double negation. On a simplex, failure
+of $Q_0$ gives opposite-sign pairs of different $t_0$
+values. Change one endpoint at a time from one pair to
+the other. Two consecutive pairs of different values
+have a union of size three. Its only proper subsets
+seeing both signs are those two pairs, so this union
+forces $s_0$ and omits $Q_0$. This proves simplex
+validity and hence the law by right agreement.
+
+At an upper point of both signs $F_4$ gives the antecedent
+of this law. Consequently $m$ or $r$ holds there.
+In the first case all maximal points of both signs omit
+$t$. In the second they all force it, since a maximal
+omission there would force $m$.
+\end{proof}
+
+A maximal point of both signs in the upper region either
+comes from a maximal internal point of both signs with
+$o$ attached, or consists of an external row, an opposite
+good internal terminal and $o$. This follows by advancing
+to an opposite terminal when an external row is present.
+The omitted pair $ab$ cannot occur in the upper region.
+Call the truth value of $t$ at any of these maximal points
+its colour.
+
+\begin{lemma}\label{cover}
+Suppose type 4 is forbidden. If two colours occur, there
+is a bounded surjection from a simplex on at most five
+vertices onto the product.
+\end{lemma}
+\begin{proof}
+A fork $K$ already gives the claim, so suppose $K$ is
+not a fork. We use the strict lifts described in Section 2.
+
+If all internal terminals have the same sign, at most
+one external row $a$ can supply maximal points of both
+signs. Two different colours would give two good internal
+terminals with different truth values of $t$ against
+$a,o$. This test on terminals is Boolean by slicing.
+Use it to lift the two terminals to $u>y$ seeing just
+these terminals. Then $(u,a)$ forces $p$ by goodness.
+The upper point $(u,a,o)$ sees both colours, contrary
+to Lemma~\ref{uniform}.
+
+Now let both signs occur internally. For every good
+terminal $i$ opposite to an external row $a$, take any
+terminal $j$ of the sign of $a$. It is automatically good
+for $a$. Lift the two terminals by the sign partition
+to a strict point, and maximize among points still seeing
+both signs. The resulting point $v>y$ sees exactly $i,j$.
+Thus $(v,a,o)$ is upper and Lemma~\ref{uniform} gives
+\[
+                       t(i,a,o)=t(v,o).
+\tag{1}
+\]
+Here we write $t$ with arguments for its truth value.
+This works for either external row. If $y$ forces $p$,
+all internal maximal colours agree by applying
+Lemma~\ref{uniform} at $(y,o)$, and (1) gives agreement
+everywhere.
+
+It remains that $y$ omits $p$. If both external rows
+are present, $(y,o)$ has state 2. Both rows are then
+good at every terminal, since restoring either one
+cannot give state 4. Every internal maximal point of
+both signs is strict and has a fork above it, including
+itself. Its two terminal successors therefore give
+(1) for both rows at this very point. Every positive
+terminal can be paired with every negative terminal
+by lifting. Thus each triple using $a$ has the same colour
+as every triple using $b$, and each internal maximal
+point of both signs has this colour as well.
+This again excludes two colours.
+
+There is now just one external row. By (1) different
+colours must occur internally. Restrict $g,t_0,h_0,m_0,r_0$
+to $K$ alone. At $y$ the right formula
+\[
+                              m_0\lor r_0
+\]
+fails by the two maximal colours. At every strict point
+it holds, since either the signs are unanimous or the
+point with $o$ is upper and the relative law applies.
+Thus $y$ is a maximal omission in the free model, using
+formula representatives on the cone for the sign guard
+and the slice of $t$.
+
+The argument of \cite[Lemma 2]{cone} gives a cover of $K$
+on at most three vertices in this case. To see the
+improved bound, for any finite conjunction $L$ from $y$
+use right agreement on $L\to(m_0\lor r_0)$. In a simplex
+failure of this implication select a witnessing team.
+The change of endpoints in the proof of
+Lemma~\ref{uniform} gives a subteam on three vertices
+still omitting $m_0\lor r_0$ and forcing $L$. Take
+representatives with $g$ a double negation, so the
+argument applies to every valuation. Compactness on
+the fixed three-vertex simplex realizes all of $y$
+with this omission. Maximality gives the exact root
+theory, and the theory map is bounded as in the cited
+lemma. Taking the product with the external row and
+column gives the required cover.
+\end{proof}
+
+If both colours occur, pull back the valuation to the
+cover. Otherwise every upper point of both signs sees
+a maximal one of the same fixed colour, by compactness.
+For the false colour $t$ equals $h$ throughout the product.
+For the true colour type 2 is absent and Section 3 applies.
+If type 3 is also forbidden the true colour gives $t=R$.
+In either substitution case, the product refutes the
+test after replacement and validates $H$, so the
+five-vertex bound of Section 2 applies.
+
+\section{An eight-vertex bound when type 3 is forbidden}
+
+Assume $S=\{3\}$ or $\{3,5\}$. Section 2 already gives
+agreement, so we can begin with a simplex refutation.
+The following argument deals with a minimal state 4
+team inside such a refutation. Restricting to it keeps
+every premise.
+
+\subsection*{A star and three lists of colours}
+
+The team has one column $o$ by \cite[Lemma 4]{four}.
+Write $V$ for its row set. Use $\mathcal D$ for the
+minimal pure omissions of $p$ of size two, and $\mathcal B$
+for those of size at least three. They all see opposite
+signs by $N,G$. A team with the column reaches state 1
+exactly when it contains a pair of $\mathcal D$, and
+reaches state 2 exactly when it contains a member of
+$\mathcal B$, by the same lemma. Both families are nonempty,
+and for each $B\in\mathcal B$,
+\[
+           \eps\ne V\setminus B\subseteq\bigcap\mathcal D .
+\]
+Indeed the union of $B$ with any pair of $\mathcal D$
+already gives state 4 with the column. Thus the pairs
+are the edges of a star with centre $a$ and nonempty
+leaf set $L$. The centre and the leaves have opposite
+signs. Write $X$ for the nonleaves other than $a$ of
+the sign of the leaves, and $Y=V\setminus(\{a\}\cup L\cup X)$.
+All members of $\mathcal B$ contain $X\cup Y$.
+With at least two leaves the only member is
+$V\setminus\{a\}$. With a single leaf $b$ abbreviate
+\[
+       B_a=V\setminus\{a\},\quad B_b=V\setminus\{b\},
+       \quad B_{ab}=V\setminus\{a,b\}.
+\]
+The possibilities for $\mathcal B$ are the singleton
+families on these sets and the family $\{B_a,B_b\}$,
+subject to the size and sign requirements.
+
+To a pure true opposite pair assign colour 1 if it
+forces $t$ on adjoining $o$, and colour 0 otherwise.
+The lists of colours are precisely
+\[
+       \lambda_x\ (a,x),\quad \mu_{by}\ (b,y),\quad
+       \nu_{xy}\ (x,y),\qquad x\in X,\ y\in Y,\ b\in L.
+\]
+At any upper point of both signs, $t$ holds exactly
+when all its opposite pairs have colour 1. In fact
+$m$ means all these pairs have colour 0, and $r$ means
+they all have colour 1. Use $F_3$ for the last step.
+Consequently the types at an upper point of both
+signs are 1 for all ones, 2 for all zeros, and 4 for
+both colours. Type 5 is impossible. These three labels
+have fixed lists of successors, since a point of type 4
+can see pairs of both colours.
+
+\subsection*{The labels inside state 3}
+
+A state 3 team keeps $a$, at least one leaf, at least
+one row in $X\cup Y$, and the column, and is proper.
+Conversely these conditions suffice. Indeed it sees
+state 1 and an upper opposite pair, and cannot contain
+a member of $\mathcal B$ by minimality. In a given team
+use only its retained rows in the following two sets:
+\[
+\begin{aligned}
+ I_* &=\{\lambda_x:x\in X\}\cup
+                 \{\mu_{by}:b\in L,\ y\in Y\},\\
+ J_* &=\{i:\exists b,x,y\quad
+                 \lambda_x=\mu_{by}=i,\ \nu_{xy}=1-i\}.
+\end{aligned}
+\]
+We use this notation also at the full team.
+In state 3 the first set is nonempty. Call the possible
+labels
+\[
+ \begin{array}{c|c|c}
+            & I_* & J_*\\
+ \hline
+ P_i & \{i\}&\eps\\
+ D_i & \{i\}&\{i\}\\
+ M_J & \{0,1\}&J .
+ \end{array}
+\]
+The labels distinguish two ways to see both colours.
+At $D_i$ only one colour occurs on the first two lists
+and the third supplies the other. At $M_J$ both are
+on the first two lists together.
+
+\begin{lemma}\label{eight}
+Within state 3, a team sees exactly the labels
+\[
+ P_i\ (i\in I_*),\qquad D_i\ (i\in J_*),\qquad
+ M_{J'}\ (I_*=\{0,1\},\ J'\subseteq J_*).
+\]
+It sees the upper type for each colour present among
+all three lists. It sees upper type 4 exactly when both
+colours occur on those lists together.
+\end{lemma}
+\begin{proof}
+The required inclusions follow by restriction. Realize
+$P_i$ using just the centre, a leaf and one further
+row supplying the colour. Realize $D_i$ using the centre
+and the three rows witnessing $i\in J_*$. For
+$M_\eps$ retain two different colours among the first
+two lists. If both are in the same list, omit the other
+list by dropping $Y$ or $X$ and keep a leaf. Otherwise
+one entry from each suffices, since they disagree.
+For $M_{\{i\}}$ start with the witness to $D_i$ and
+retain also an entry of colour $1-i$ on the first or
+second list. One of these two lists is still constant
+$i$, so $1-i$ cannot enter $J_*$. For $M_{\{0,1\}}$
+take the union of the two witnesses. These choices
+use only subteams of the given team.
+
+For the last assertion the graph of the listed pairs,
+ignoring isolated vertices, is connected. If both $X,Y$
+occur, the complete set of $X,Y$ pairs connects the
+first and second lists. If only one occurs this is
+a star or a complete bipartite graph. Thus two colours
+give two differently coloured pairs with a common
+endpoint. Their three rows contain no omitted pair
+since the two other endpoints have the same sign, and
+no larger minimal omission is available in state 3.
+With $o$ these rows give upper type 4.
+\end{proof}
+
+The lemma also gives the lists of state 3 labels
+accessible from the full team if $|V|\ge8$. Indeed
+each construction uses at most seven rows including
+the centre, so is proper. The same assertion holds on
+seven rows with just one leaf, since the union of two
+witnesses uses at most six rows then.
+
+\subsection*{The state 2 data and the compression}
+
+We compare teams on at least eight rows with examples
+on seven rows and a single leaf. In both, all minimal
+omissions in $\mathcal B$ have size at least five.
+At the root, access to upper types is again determined
+by the colours on all three lists, by the connectedness
+argument of Lemma~\ref{eight}. The three rows witnessing
+type 4 are too few to contain a member of $\mathcal B$.
+
+At any state 2 point record $i$ if the true opposite
+pairs have just colour $i$ and $*$ if both colours occur.
+These pairs form a nonempty complete bipartite graph
+between the two signs there, since no omitted pair is
+present. Again $*$ gives access to upper type 4.
+The state 2 points are just the members of $\mathcal B$
+with $o$ attached, except that $B_{ab}$ as a member
+also gives the two supersets $B_a,B_b$ with $o$.
+In that case each of the latter two sees $B_{ab}$
+with $o$, and this describes all strict comparisons.
+
+If all labels at state 2 coincide write just $i$ or $*$.
+If the point of value $*$ sees a point of value $i$,
+write $i\prec *$ for the record, with $\prec$ denoting
+the smaller row set first. If the two values occur
+incomparably write $i\mid *$. To justify exhaustiveness,
+when more than one state 2 point occurs both $X$ and
+$Y$ must be present by the signs required on $B_a,B_b$.
+Their common list $\nu$ is therefore nonempty. If it has
+both colours all state 2 points have $*$. If its colour
+is $i$ only $i,*$ are possible. In the comparable case
+$B_{ab}$ has value $i$ and any $*$ point sees it.
+These records determine the state 2 successor labels,
+including when two points with identical lists are
+represented by just one label.
+
+At the root, $I_*,J_*$ together with the state 2 record
+now determine all formula truths. In fact the upper
+colours are $I_*$ together with $1-i$ for $i\in J_*$.
+This is immediate if $I_*$ has both colours, and if
+$I_*=\{i\}$ any contrary entry of $\nu$ witnesses
+$i\in J_*$. Lemma~\ref{eight} supplies the state 3
+lists. Every active point sees the pure labels and the
+two unanimous mixed labels, with $p,C,t$ all false at
+the active point itself. State 1 sees only itself among
+active labels, state 3 also sees state 1, and the only
+point of state 4 is the root. These successor and atomic
+data give the claim by induction.
+
+Here are all the data needed for the compression. Write
+$j=1-i$ and use $01$ for the two-element set. The last
+three columns prescribe new lists on one leaf, three
+rows in $X$ and two in $Y$. Write $01$ in a list column
+to prescribe both values in any order, using both.
+\[
+\begin{array}{cclccc}
+\toprule
+ I_* & J_* & \text{state 2 record}&\lambda&\mu&\nu\\
+\midrule
+ \{i\}&\eps&i&i&i&i\\
+ \{i\}&\{i\}& {*} \text{ or } j\prec *&i&i&j\\
+ 01&\eps&i,\ {*},\ i\mid *,\ i\prec *&j&i&i\\
+ 01&\{i\}& {*} \text{ or } j\prec *&01&i&j\\
+ 01&01& {*}&01&01&1-\lambda_x\\
+\bottomrule
+\end{array}
+\]
+For exhaustiveness, whenever $i\in J_*$, the lists
+$\lambda,\mu$ each contain $i$ and $\nu$ contains $j$.
+Hence every state 2 point obtained by dropping the centre
+or the single leaf has both colours. Only $B_{ab}$ can
+then give a different value and it can only be $j$.
+If both indices belong to $J_*$ the list $\nu$ itself
+has both colours. With $J_*=\eps$ the only further
+constraint needed is that a singleton $I_*$ implies
+just its own colour everywhere.
+
+For the first, second, fourth and fifth lines take
+$\mathcal B=\{B_a\}$ for a single record value, and
+$\mathcal B=\{B_{ab}\}$ for $j\prec *$. On the third
+line take respectively
+\[
+         \{B_a\},\qquad\{B_b\},\qquad\{B_a,B_b\},
+                              \qquad\{B_{ab}\}.
+\]
+These choices give exactly the specified records by
+the list descriptions. For the actual valuation use
+$a$ negative and the leaf $b$ positive. Omit $p$ on
+pure rows precisely on supersets of the chosen minimal
+omissions, including $ab$. Give it to $o$ and to mixed
+teams with only positive rows. Give $q$ to $o$ alone.
+Make $t$ true at all pure points and at upper mixed
+points all of whose opposite pairs have colour 1.
+This includes unanimous points. All active points
+omit $t$. These prescriptions are persistent, every
+minimal omission sees both signs and the only state 4
+team is the whole team. They realize the tests on
+seven rows plus $o$, proving the bound.
+
+\subsection*{Why eight vertices are needed}
+
+All the following tests can be expressed using $p,C,t$.
+For a Boolean combination of truth and failure tests,
+absence of a successor satisfying the combination is
+a formula. Write the combination in disjunctive normal
+form and use, for each clause, the implication from the
+conjunction of its truths to the disjunction of its
+failures. Conjoin these implications. Existence can
+then be tested by failure of the resulting formula.
+
+On state 3 points, $P_i$ means that only the upper
+type of colour $i$ is accessible among points of both
+signs. By Lemma~\ref{eight}, $D_i$ means that both
+colours are accessible, $P_i$ is accessible and
+$P_{1-i}$ is inaccessible. These tests work for any
+number of rows. Let $L_0$ express absence of a state 3
+successor seeing both $D_0$ and $D_1$. Set
+\[
+                              A=L_0\to Z_4 .
+\]
+At a minimal state 4 witness the test $L_0$ must fail.
+The indicated proper state 3 team contains $a$ and
+witnesses $b_i,x_i,y_i$ for each $i=0,1$ with
+\[
+                       \lambda_{x_i}=\mu_{b_i y_i}=i,
+                    \qquad \nu_{x_i y_i}=1-i.
+\]
+The two $x_i$ are distinct, and the two ordered pairs
+$(b_i,y_i)$ are distinct. Since $L,X,Y$ as row classes
+are disjoint, the witnesses require at least five
+rows besides $a$. Properness costs one more row and
+the column gives eight vertices. The last line of the
+table has a proper state 3 witness using the leaf, two
+$x_i$, the two $y_i$ and the centre. It realizes the
+failure since only the full team omits $Z_4$.
+
+\section{The five- and six-vertex lower bounds}
+
+In any simplex failure pass to a minimal state 4 team
+forcing all the premises. It has just one column by
+\cite[Lemma 4]{four}. Among its rows there is both a
+minimal pure omission of $p$ of size two and one of
+size at least three. The first supplies state 1 and
+the second supplies state 2. Neither contains the other,
+so there are at least four rows. The first line of the
+table has just these four rows. Use $t=R$ there if
+type 1 is allowed, or $t=h$ if type 2 is allowed.
+Taking $A=\top$ proves the five-vertex lower bound
+whenever at least one of them is allowed.
+
+If types 1 and 3 are allowed, put $P_2=N\land\nr W$
+and choose
+\[
+               A=F_2\land\big((P_2\to(R\lor\HH))\to Z_4\big).
+\]
+The minimal team must see a state 2 point omitting
+$\HH$. If there are only four rows, a state 2 point
+has at most three of them, since it cannot contain
+the omitted pair. Its upper successors of both signs
+must use a proper subset of its rows, hence just two.
+With the single column each is maximal among points
+of both signs, so $F_2$ forces $t$ there. This gives
+$\HH$, a contradiction. The line $\FFa10$ realizes
+the failure on six vertices, since only the full team
+omits $Z_4$ and it sees the required state 2 point.
+This completes the proof of Theorem~\ref{main}.
+
+\section{The two remaining tests}
+
+We now measure the cost of encoding a formula in the two
+families that retain the full question. Use
+\[
+ B=(\neg\neg u\land(v\to u)\land(\neg\neg v\to v))\to B_0(u,v).
+\]
+For any formula $F$ let $\kappa(F)$ be the least number of
+vertices of a simplex refuting it, with value $\infty$ for
+$F\in\ML$. Recall the strengthened premise of \cite{bip}.
+\[
+\begin{gathered}
+ E=R\lor W\lor\nr W,\qquad P_2=N\land\nr W,\qquad Z_2=P_2\to R,\\
+ U=F_3,\quad K=F_2,\quad V=K\to E,\qquad S_2=P_2\to(R\lor U\lor K),\\
+ L_3=((P_2\land U\land K)\to R)\lor
+     ((P_2\land K)\to(R\lor U))\lor
+     ((P_2\land U)\to(R\lor K)),\\
+ A_B=S_2\land(L_3\to Z_4)\land
+                  ((E\lor Z_2)\leftrightarrow B^E(U,V)),\\
+ T_B=\test_{\{5\}}(A_B).
+\end{gathered}
+\]
+Here $B^E$ replaces $\bot,u,v$ by $E,E\lor U,E\lor V$
+and commutes with the binary connectives. It evaluates
+$B$ on the order omitting $E$ and holds off that order.
+The same $T_B$ belongs to the family with no exclusions
+by putting $F_5$ into $A_B$.
+
+\begin{theorem}\label{cost}
+For $\kappa(B)\ge4$, including $\infty$, one has
+\[
+               T_B\in H\quad\Longleftrightarrow\quad B\in H,
+        \qquad \kappa(T_B)=\kappa(B)+3 ,
+\]
+with $\infty+3=\infty$. Neither remaining family has
+a uniform finite vertex bound.
+\end{theorem}
+
+\subsection*{Extracting a countermodel}
+
+At a state 4 witness the failure of $L_3$ requires
+three state 2 points having respective values
+$(1,1),(0,1),(1,0)$ for $(U,K)$. On a simplex take
+a minimal state 4 team. By the star description in
+Section 5, three state 2 points require a single omitted
+pair $ab$ and $\mathcal B=\{B_{ab}\}$. With $o$ the only
+column, the points omitting $E$ are precisely those
+retaining $a,b,o$ and at least one other row. Indeed
+state 1 is accessible exactly with $a,b,o$, and an extra
+row then gives a true opposite pair with one of $a,b$,
+so $W$ fails. The order omitting $E$ is a simplex on the
+remaining rows. At the root both $E,Z_2$ fail and hence
+$B^E(U,V)$ fails. This proves the lower bound.
+
+For a failure in $H$ use the product of Section 2.
+The three witnesses give two different state 2 points,
+so \cite[Corollary 6]{cone} identifies the order
+omitting $E$ with a principal cone by retaining the
+three external vertices. The inputs $U,V$ are formula
+slices there. The same argument refutes $B$ in $H$.
+
+\subsection*{Three small tests}
+
+Conversely take a witnessing team for $B$ on a smallest
+simplex if $\kappa(B)<\infty$. For $B\notin H$ one may
+instead take the free model with a substitution proving
+the antecedent and leaving $B_0$ unproved, by structural
+completeness. Denote the chosen rooted model by $Y$.
+There $v$ is regular, $u$ dense, $v\le u$, and
+$P=B(u,v)$ fails at the root. We claim that on $Y$
+\[
+ u\lor\neg v\ \le P,\qquad (P\to u)=u,\qquad
+               (P\to(v\lor\neg v))=v\lor\neg v.
+\tag{2}
+\]
+These are the identities in \cite[Section 6]{bip}.
+We give the argument with the weaker hypothesis of
+validity on at most three vertices.
+
+Where $u$ holds only the regular $v$ varies. Its terminal
+support gives a bounded map onto the simplex on the
+available Boolean values. Where $\neg v$ holds only the
+dense $u$ varies, with its two possible states. These
+readings have realizations on at most two vertices.
+This proves the inequality. At a maximal omission of
+$u$, all strict points force $u$. Record the set of
+Boolean $v$-values on terminals and whether a strict
+successor has that whole set. Every proper nonempty
+subset is available strictly, by passage to a terminal.
+On the strict part the terminal support determines all
+successor records. Take a vertex per value, duplicating
+one if the full set occurs strictly. With $u$ true just
+off the root and $v$ read by unanimity, this simplex
+matches every formula at the omission by induction.
+It has at most three vertices. Thus $P$ holds there.
+Every omission of $u$ has such a maximal extension,
+which proves the second identity. Finally a maximal
+point seeing both $v$-values is a fork by Section 2,
+or just a two-vertex team on a simplex. It forces $P$,
+giving the last identity by the same argument.
+
+\subsection*{Adjoining three vertices}
+
+Form $Y\star M_{\{a,b,o\}}$ by independent advances
+and deletion. Give $q$ truth only at $o$. Use $a$
+negative, $b$ positive, and internal terminals negative
+where $v$ holds, positive otherwise. On pure rows give
+$p$ truth exactly when the two external rows are not
+both present and any internal coordinate forces $P$.
+Give $p$ to $o$ and to mixed points with all signs
+positive. A row omission from $P$ sees both signs by (2),
+so these values are persistent and $D,G,N$ hold.
+
+Give $t$ to pure points and to no active point.
+On upper mixed points without an internal coordinate
+let $t$ hold. With an internal coordinate $y$ at such
+a point use the table
+\[
+ \begin{array}{c|ccc}
+ \text{external rows}&\eps&a&b\\
+ \hline
+ t&\top&u(y)&(\neg v)(y).
+ \end{array}
+\]
+These values are persistent and give $h\to t$ by
+$v\le u$. All slices are admissible. On the upper
+$a$ face there is no type 2, since retaining a positive
+terminal gives truth of $u$ and dropping $a$ gives
+truth of $t$. On the upper $b$ face any omission of
+$t$ sees a negative terminal, which with $b,o$ has
+type 2. Hence that face has no type 3. This gives
+$F_5$ throughout.
+
+Without both external rows an active point has an
+internal omission of $P$. By the last identity of (2)
+it can advance to a truth of $P$ still seeing both signs,
+dropping the external rows. Every active successor
+still has such an advance. Thus these points are of
+state 2. With $a,b,o$ retained one sees state 1 at
+$abo$ and omits $W$ exactly when the internal coordinate
+is present. In fact each internal terminal gives a
+true pair with the external row opposite in sign.
+Consequently the order omitting $E$ is the copy of $Y$
+retaining all three vertices. On this copy $Z_2$ reads
+$P$, and state 4 means failure of $P$.
+
+For any $y$ omitting $P$ the three state 2 positions
+with $o$ and respectively no external row, $a$ alone
+and $b$ alone have profiles $(1,1),(0,1),(1,0)$.
+For $a$ use the second identity of (2) to find an
+advance forcing $P$ but omitting $u$. It sees a positive
+terminal, so gives upper type 3 with $a,o$. For $b$ use
+the negative terminal guaranteed by (2). Hence $S_2$
+and $L_3\to Z_4$ hold.
+
+On the copy of $Y$ we have $U=u$ and $K=\neg v$.
+Indeed the same type 3 witness exists at any omission
+of $u$ by (2), while a truth of $u$ precludes one.
+Type 2 is accessible exactly with access to a negative
+terminal. Thus $V$ reads $\neg\neg v=v$ there. This
+verifies the last equivalence in $A_B$, since it is
+automatic where $E$ holds. The root has state 4.
+For $Y$ a simplex we have used exactly three extra
+vertices. For the free model the product lemma yields
+the required failure in $H$.
+
+\subsection*{Unbounded examples}
+
+To make the growth explicit, work in the two source
+letters. Put $e'=v\lor\neg v$, $d'=\neg v\to u$,
+$R'=e'\lor d'$, and
+\[
+          l'=(u\to e')\to e',\qquad
+          g=(d'\land l')\to(e'\lor u).
+\]
+Take the unary formulas $\phi_1=\neg z,\ \psi_1=z$
+and
+\[
+                \phi_{k+1}=\phi_k\to\psi_k,\qquad
+                \psi_{k+1}=\phi_k\lor\psi_k .
+\]
+For $n\ge1$ use $B_n$ of the source form with $B_0(u,v)$
+in that form replaced by the reading of $\psi_{2n}$
+with bottom $R'$ and letter $R'\lor g$. Then
+\[
+                   n+3\le\kappa(B_n)\le 2n+3 .
+\]
+Indeed a failure of $\psi_2$ has a strict successor.
+A failure of $\psi_{k+2}$ reaches a strict successor
+forcing $\phi_k$ and omitting $\psi_k$, since $\psi_{k+1}$
+fails at the starting point. Thus a failure of $\psi_{2n}$
+requires at least $n$ strict steps within the order
+omitting $R'$. On a simplex the last team still needs
+one $v$-vertex and at least two other vertices by
+density of $u$ and failure of $d'$.
+
+For the upper bound take the cone of $2n+1$ in the
+order where $i$ has strict successors $1,\ldots,i-2$.
+Give $z$ truth just at 1. Induction gives $\psi_k$ at
+the indices up to $k$ and $\phi_k$ at those up to $k-1$
+and at $k+1$. Thus $\psi_{2n}$ fails at the root.
+This cone has $2n$ points. By \cite[Lemma 3]{upper}
+it is a bounded image of the order omitting $R'$ on a
+simplex of $2n+3$ vertices with $v$ regular, $v\le u$,
+$u$ dense and $g$ the pullback of $z$. This gives the
+claimed failure. The exact cost formula now gives
+\[
+                     n+6\le\kappa(T_{B_n})\le 2n+6 .
+\]
+This proves Theorem~\ref{cost}. Unbounded sizes of
+finite refutations do not distinguish $H$ from $\ML$.
+The question of equality in these two cases remains open.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{bip} \emph{Three witnesses force a complete bipartite
+graph in a test for Medvedev uniqueness}, \texttt{ml-bipartite.tex}.
+\bibitem{single} \emph{A six-vertex test and an exact translation
+with one additional letter}, \texttt{ml-single-sign-test.tex}.
+\bibitem{active} \emph{Four active states and a sharp five-vertex
+bound in the three-type test for Medvedev logic},
+\texttt{ml-active-signs.tex}.
+\bibitem{cone} \emph{Right parameters and a single exceptional
+point in two tests for Medvedev logic}, \texttt{ml-root-right.tex}.
+\bibitem{upper} \emph{Which upper types suffice for the uniqueness
+problem for Medvedev logic?}, \texttt{ml-upper-types.tex}.
+\bibitem{four} \emph{Four fixed conclusions for Medvedev
+uniqueness and the cones of their maximal failures},
+\texttt{ml-four-conclusions.tex}.
+\end{thebibliography}
+\end{document}

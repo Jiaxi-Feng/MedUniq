@@ -1,0 +1,630 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hmargin=1.02in,vmargin=.94in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\fail}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\om}{\Omega}
+\newcommand{\pr}{\Pi}
+\newcommand{\zz}{\mathbf z}
+\newcommand{\capx}{\mathop{\rm cap}}
+\title{Structural incompleteness at every finite stage\\of a descending sequence of logics}
+\author{Research note}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose that $H$ is a structurally complete intermediate logic
+with disjunction strictly below Medvedev logic. For $t\ge1$
+let $M_t$ extend $H$ by disjunctions of $t$ Medvedev theorems
+restricted to disjoint sets of terminal assignments. These logics
+decrease strictly from Medvedev logic to $H$. Every $M_t$
+with $t\ge2$ is structurally incomplete. We give a fixed
+four-letter language and one sequence of rules $\pr_n/Z$.
+For $t\ge2$ the rule is admissible in $M_t$ exactly when
+$t\le 7^n$, and it is never derivable there. The same
+threshold holds for a rule between two Medvedev theorems.
+All implication
+failures are realized on a single set of seven terminal
+assignments whose intersection graph is a star.
+\end{abstract}
+
+\section{Disjoint restrictions}
+
+Write $\ML$ for validity on all finite simplices, the orders
+of nonempty subsets of a nonempty finite set towards smaller
+subsets. Work under the assumption in the abstract. In
+particular $\mathsf{KP}\subseteq H\subseteq\ML$ \cite{woj}.
+A Boolean region is given by a finite Boolean condition on
+the letters. Denote its double negation by $g_D$, and set
+$[D]A=g_D\to A$. For $t\ge1$ let $M_t$ be the intermediate
+logic generated over $H$ by
+\[
+                 \bigvee_{i=1}^t [D_i]A_i,\qquad A_i\in\ML,
+                      \quad D_i\text{ pairwise disjoint}.         \tag{1}
+\]
+Empty regions are allowed. This family is substitution closed
+up to intuitionistic equivalence since double negated Boolean
+conditions are determined by their truth tables. One can
+equivalently require the regions to form a partition by
+enlarging one of them, which can only strengthen (1).
+The logic $M_1$ equals $\ML$, and $M_{t+1}\subseteq M_t$.
+
+Use the free prime-filter model $X$ of $H$ on any given finite
+alphabet. A point forces $g_D$ if all its terminal assignments
+are in $D$. When any such assignments occur there is a least
+restriction $x[D]$, obtained by adjoining $g_D$ to its theory
+by Kreisel--Putnam. Its terminal set is the intersection with
+$D$. Brackets read the formula at this restriction, with truth
+on absence. For nonempty $S$ let $x_S$ be the least point
+forcing $g_S$. This exists because $H$ has disjunction.
+
+Call $x$ bad if some Medvedev theorem in the alphabet fails
+at $x$. Define $\capx(x)$ to be the maximum number of disjoint
+regions with present bad restrictions at $x$. Its value is
+zero if there is no such restriction. It is finite and does
+not increase on passing to an extension. Moreover, for disjoint
+regions with present restrictions,
+\[
+              \sum_i\capx(x[D_i])\le\capx(x),                    \tag{2}
+\]
+by intersection of successive restrictions.
+
+\begin{lemma}\label{criterion}
+The free $M_t$-model on the given alphabet is the upset
+$\{x\in X:\capx(x)<t\}$ with the same valuation.
+If assignments are identified with their true letters and
+$\nu(S)$ denotes the maximum matching size of the intersection
+graph on $S$, then
+\[
+                   \capx(x_S)=\nu(S),\qquad
+                  \capx(x)\le\nu(S)\quad(x\Vdash g_S).            \tag{3}
+\]
+\end{lemma}
+\begin{proof}
+A point violates a generator (1) exactly when it witnesses
+$t$ disjoint bad restrictions. Every derivation with conclusion
+on the alphabet can first have all extra letters replaced by
+constants. Thus the indicated points are just the prime
+$H$-theories containing $M_t$ on this alphabet. This gives
+the claimed upset.
+
+An edge is necessary for a bad restriction by the disjoint
+assignment lemma \cite[Lemma 2]{assign}. Conversely every pair
+of distinct assignments sharing a true letter gives a bad
+least restriction. Here and below we use a fixed formula
+from \cite[Theorem 1]{side},
+\[
+ L(u,w)=(\neg\neg u\land(\neg\neg w\to u))
+                         \to B(u,\neg\neg w)\in\ML\setminus H .   \tag{4}
+\]
+Choose a shared letter $\alpha$ and a distinguishing one
+$\beta$. At a witnessing cone for (4) take $w$ regular below
+a dense $u$, and assign $\alpha,\beta$ these two values.
+Reproduce the chosen pair at terminals on all other letters
+using Boolean functions of $w$. Then the pair guard holds
+and $L(\alpha,\beta)$ fails. This proves (3) since the least
+restriction to a pair in $S$ is the least point of that pair.
+\end{proof}
+
+\begin{corollary}\label{descending}
+All inclusions $M_{t+1}\subset M_t$ are strict and
+$\bigcap_t M_t=H$. The first stage agreeing with $H$ on
+$k\ge1$ letters is $2^{k-1}$. No $M_t$ with $t\ge2$
+has the disjunction property.
+\end{corollary}
+\begin{proof}
+The maximum matching on the full cube has size $2^{k-1}-1$.
+Indeed the empty assignment is isolated. Pair each nonempty
+subset of the first $k-1$ letters with its union with the last
+letter. Taking just $t$ of these pairs gives a set with
+matching number $t$ and hence a point distinguishing $M_t$
+from $M_{t+1}$ for $t<2^{k-1}$. The upper bound in (3) proves
+the remaining agreement assertions. Disjunction would give
+every $A\in\ML$ by using it in all the disjuncts of (1) with
+fresh markers and specializing the selected guard to truth.
+\end{proof}
+
+\section{Products that preserve the bound}
+
+We record why one can replace parts of a model independently.
+In a product with deletion a point retains any nonempty
+selection of coordinates. Extensions can advance and drop
+coordinates independently, retaining at least one. Use the
+pure valuations on pure points. Unless otherwise specified,
+make every raw letter false when two or more coordinates
+remain. This valuation validates $H$ on products of free
+cones by \cite[Section 2]{context}. Each Boolean restriction
+of the tuple of roots is the product of the corresponding
+available restrictions.
+
+\begin{lemma}\label{prod}
+At the root of a product of cones of $y_1,\ldots,y_l\in X$
+with all mixed raw letters false, the theory determines
+a point $y\in X$ satisfying
+\[
+                          \capx(y)\le\sum_j\capx(y_j).            \tag{5}
+\]
+In particular the following replacements of a point $x$
+of capacity less than $t$ still force $M_t$. Partition
+its terminal assignments into nonempty parts, take arbitrary
+extensions of the corresponding restrictions, and form the
+product of their cones as above. One may discard any proper
+subcollection of the parts.
+\end{lemma}
+\begin{proof}
+A product of good points is good. For clarity, a good point
+has a valued finite simplex agreeing on any prescribed finite
+list of truths and failures. Otherwise the implication from
+the conjunction of its listed truths to the disjunction of
+its listed failures would be a missing Medvedev theorem.
+
+A finite list of observations on the product requires only
+finitely many observations on each factor. For two factors
+a formula on pairs is a finite union of rectangles of formula
+upsets. For letters and bottom use the empty union, and use
+ordinary lattice operations for meets and joins. At an
+implication include the two pure implication checks. A mixed
+violation requires one rectangle for the antecedent, and
+failure of a chosen side of every rectangle for the consequent.
+For each of the finitely many choices these two independent
+requirements can each be excluded by an ordinary implication
+in its factor. The absence of a mixed violation takes the
+disjunction of the exclusions for the two factors for each
+choice, then the meet over choices. This proves the assertion
+and also shows that fixing one entry gives a formula in the
+remaining factor, uniformly over that factor. Iterate for
+more coordinates. Products of simplices are simplices on
+disjoint unions. Applying the finite observations argument
+proves the claim about good points.
+
+For disjoint regions witnessing capacity at $y$, each restricted
+product must therefore have a bad retained factor. Assign the
+region to one such factor. For each factor the number assigned
+to it is at most its capacity, proving (5). The last assertion
+follows from (2), monotonicity and Lemma~\ref{criterion}.
+\end{proof}
+
+\subsection*{Common predecessors}
+
+For a point $x$ write $\mathcal B(x)$ for the family of
+Boolean regions with present bad restriction at $x$.
+For the product in Lemma~\ref{prod} one has the stronger
+identity
+\[
+                \mathcal B(y)=\bigcup_j\mathcal B(y_j).
+\]
+The inclusion from left to right was proved there. Conversely,
+each retained restriction of a factor is accessible from
+the corresponding restricted product, so an omission on
+the former persists down to the latter. No disjointness of
+the terminal sets of the factors is needed.
+
+If $y$ is the theory of any replacement of $x$, we have
+$\mathcal B(y)\subseteq\mathcal B(x)$ by restriction and
+persistence. In particular the product of the cones of
+$x,y$ with the same mixed zero valuation gives a point
+$z\le x,y$ with $\mathcal B(z)=\mathcal B(x)$. Hence, if
+$x$ forces $M_t$, then $z$ does too.
+
+In fact on every finite alphabet the free $M_t$-model has
+only finitely many minimal points. For any family $\mathcal D$
+of regions, the points with $\mathcal B(x)\subseteq\mathcal D$
+form a closed upset. For each excluded region require all
+bracketed Medvedev theorems for that region. If nonempty
+this upset has a least point by the product identity and
+compactness, using the finite intersection property for the
+closed lower cones within the upset. There are only finitely
+many different families of regions modulo Boolean equivalence.
+Taking the families with no $t$ disjoint members proves
+the assertion by Lemma~\ref{criterion}.
+
+\section{One family of rules}
+
+We use a modification of \cite{branch}. On the four letters
+$\zz=(q_1,q_2,q_3,p)$ classify terminal assignments by their
+three $q$-bits. The seven nonzero masks form the colours
+$\om$, and the zero mask goes to the first colour $c$ as
+well. Use $[i]$ for the corresponding singleton bracket and
+$[R]$ for a set of colours. Put
+\[
+ h=q_1\lor q_2\lor q_3,\qquad
+ Z=\bigvee_{i\in\om}[i]h,\qquad
+ E_i=g_{\om\setminus\{i\}}\lor\bigvee_{j\ne i}[j]h .
+\]
+For each $i$ fix six distinct four-element subsets $R_{iv}$
+of $\om$ containing both $i$ and $c$, with $1\le v\le6$.
+For $i\ne c$ there are ten choices, and for $c$ there
+are twenty. Write
+\[
+             s_{iv}=[R_{iv}]p,\qquad
+             \mathbf s_i=(s_{i1},s_{i2},s_{i3},s_{i4}).
+\]
+The use of four-element sets in place of pairs will allow
+all communication to pass through $c$.
+
+For any formula $A$ write $A_E(\mathbf a)$ for replacement
+of bottom by $E$ and of the letters by $E\lor a_v$, keeping
+the three binary connectives. This includes translation of
+all guards in the formula. Induction gives the reading of
+$A$ on the order omitting $E$, with automatic truth off
+that order. Set
+\[
+\begin{aligned}
+ \pr_1&=\bigwedge_{z\in\zz}(z\to Z)
+   \land \bigwedge_{i\in\om}(L_{E_i}(s_{i5},s_{i6})\to Z),\\
+ \pr_{n+1}&=\pr_1\land
+  \bigwedge_{i\in\om}\left((\pr_n)_{E_i}(\mathbf s_i)
+                   \land (Z_{E_i}(\mathbf s_i)\to Z)\right).
+\end{aligned}                                                     \tag{6}
+\]
+Every $\pr_n\to Z$ is in $\ML$. At a team forcing $\pr_1$
+and omitting $Z$, keep the $i$-part and minimize every other
+part independently subject to its omission of $h$. This
+keeps $Z$ false. The order of extensions omitting $E_i$ is
+now a simplex on the $i$-part. Thus $L_{E_i}$ holds,
+a contradiction.
+
+\begin{theorem}\label{stage}
+For all $t\ge2$ and $n\ge1$, the rule $\pr_n/Z$ is admissible
+in $M_t$ if and only if $t\le7^n$. For all these $t,n$
+we have $\pr_n\to Z\notin M_t$.
+Both assertions hold also for the rule $D_n/K$, where
+\[
+                   K=\pr_1\to Z,\qquad D_n=\pr_n\lor K .
+\]
+Here $D_n,K\in\ML$, the conclusion is fixed, and
+$\IPC\vdash D_{n+1}\to D_n$.
+\end{theorem}
+
+Indeed the premises decrease by induction since relative
+translation preserves intuitionistic entailment. Also
+$D_n\to K$ is intuitionistically equivalent to $\pr_n\to Z$
+because $\pr_n$ entails $\pr_1$.
+
+\section{Admissibility}
+
+Call the models in the last assertion of Lemma~\ref{prod}
+the replacements of $x$, allowing also the trivial partition
+and the original cone. We use the following implication
+without imposing a bound on $\capx(x)$.
+
+\begin{lemma}\label{extract}
+Suppose a substitution $\sigma$ in the raw alphabet satisfies
+\[
+   x\fail\sigma Z,\qquad
+   \sigma\pr_n\ \text{holds at the root of every replacement
+   of $x$}.
+\]
+Then $\capx(x)\ge7^n$.
+\end{lemma}
+\begin{proof}
+Partition the raw terminal assignments at $x$ by their
+substituted colours. Each part is present, and at the
+$i$-restriction $x_i$ the substituted $h$ fails. Fix $i$.
+In the complementary cone choose a point $v$ maximal still
+omitting each substituted $[j]h$ for $j\ne i$. This is
+possible by clopenness, compactness and the closed order.
+Consider the product of $\up x_i$ and $\up v$. At its
+root $\sigma Z$ fails. The induced order omitting $\sigma E_i$
+above the root is exactly
+\[
+                           (y,v),\qquad y\ge x_i .                 \tag{7}
+\]
+Indeed any strict advance of $v$ restores at least one of
+the omitted brackets. Losing either part also restores
+$\sigma E_i$.
+
+For $n=1$, by (6) and (7) the last two readings refute
+$L$ at $x_i$. They are raw formulas by the two-factor
+calculation in Lemma~\ref{prod}. Thus $x_i$ is bad.
+For $n>1$, that same calculation on the first four readings
+gives a substitution $\delta$ with $x_i\fail\delta Z$.
+It is important that $\delta\pr_{n-1}$ holds on \emph{every}
+replacement of $x_i$. To see this, use any such replacement
+as first factor, leaving $v$ fixed. The resulting product
+is a replacement of $x$, since the refined partition
+can be joined with the one complementary part. Grouping
+coordinates does not change the mixed zero valuation.
+The first factor still has only colour $i$, and (7) again
+holds with that factor in place of $\up x_i$. The same
+$\delta$ applies, because the slice computation uses
+only the fixed second factor. The translated premise in
+(6) therefore gives the required truth. This argument
+does not require the new first factor to omit $h$.
+
+By induction each $x_i$ now has capacity at least $7^{n-1}$,
+including the base bound of one. Use (2) to sum over $i$.
+\end{proof}
+
+If $t\le7^n$, $\sigma\pr_n\in M_t$ and $\sigma Z\notin M_t$,
+choose an $x$ of capacity less than $t$ omitting $\sigma Z$
+in the alphabet of the images. Lemma~\ref{prod} gives the
+hypothesis of Lemma~\ref{extract}. This is a contradiction.
+
+For the rule $D_n/K$, suppose $\sigma D_n\in M_t$ and
+choose $x$ of capacity less than $t$ omitting $\sigma K$.
+It omits $\sigma Z$ as well. For each replacement $y$
+take its common predecessor $z$ with $x$ from Section 2.
+This point forces $M_t$ and omits $\sigma K$ by persistence
+to $x$. It therefore forces $\sigma\pr_n$ by the disjunction
+$\sigma D_n$. Consequently every replacement satisfies
+$\sigma\pr_n$, so Lemma~\ref{extract} gives the same
+contradiction. This step uses primality at $z$, without
+assuming disjunction for $M_t$.
+
+\section{Substitutions and a model on seven colours}
+
+For the other direction we give details of the construction.
+Use a raw set $S$ consisting of $7^n$ disjoint edges of
+the assignment graph, with no other vertices. Additional
+edges among these vertices cause no problem. The construction
+uses $x_S$ and produces
+\[
+          x_S\Vdash\sigma\pr_n,\qquad x_S\fail\sigma Z .          \tag{8}
+\]
+It also produces two raw values $u^*,w^*$ with
+$u^*,w^*,L(u^*,w^*)\le\sigma Z$ on this cone.
+
+Divide $S$ into seven groups $S_i$ of $7^{n-1}$ chosen edges.
+On each factor $\up x_{S_i}$ take a value $b_i$ true at
+terminals and false at its root, and six formula values
+$a_{iv}\le b_i$ such that
+\[
+ L(a_{i5},a_{i6})\le b_i,\qquad
+ \pr_{n-1}(\mathbf a_i)=1,\quad Z(\mathbf a_i)=b_i
+                                  \quad\text{if }n>1 .            \tag{9}
+\]
+Here $\mathbf a_i$ uses the first four values and the first
+inequality is required also at $n=1$. At the base on a single
+edge use the shared letter $\alpha$ and distinguishing letter
+$\beta$ of Lemma~\ref{criterion}. Put
+\[
+ a_{i5}=\neg\neg\beta\lor(\neg\neg\alpha\to\alpha),\qquad
+ a_{i6}=\neg\neg\beta,\qquad b_i=L(a_{i5},a_{i6}).
+\]
+Give the other four values zero. The witness for (4) in the
+proof of that lemma is unchanged by this normalization.
+Both inputs imply $b_i$ since under the first the only
+remaining parameter is regular, and all Medvedev theorems
+in a regular parameter hold by projection to the nonempty
+sets of available colours. For the induction step use (8)
+on each group with the auxiliary values just after (8)
+as the last two inputs. Its $Z$ holds at terminals because
+some colour is absent there.
+
+On the product of the seven factors give $q_1,q_2,q_3$
+the indicated mask on pure $i$ when $b_i$ holds, with
+all three false otherwise, including on mixed tuples.
+Give $p$ truth on fewer than four factors, falsity on
+more than four, and on a retained set $R$ of size four put
+\[
+                         p=\bigvee_{i,v:\ R_{iv}=R} a_{iv}(x_i).
+                                                                    \tag{10}
+\]
+Empty joins are false. This is persistent. On the order
+omitting $E_i$ all other $b_j$ are false and all coordinates
+are retained. Hence $s_{iv}$ reads exactly $a_{iv}(x_i)$
+by distinctness of the six sets at $i$. The projection of
+this order onto the $i$-factor is bounded, since that factor
+can advance with the others fixed. On it $Z$ reads $b_i$.
+Consequently (9) proves (6) everywhere. At the tuple of roots
+$Z$ is false.
+
+The least-restriction map from $\up x_S$ onto this product
+is bounded by complementary pasting \cite[Section 5]{iter}.
+To pull the valuation back explicitly write $f_R$ for the
+regular test of $\bigcup_{i\in R}S_i$. Use
+\[
+ q_\ell\mapsto\bigvee_{i:\,i_\ell=1}(f_{\{i\}}\land b_i),
+ \qquad
+ p\mapsto
+      \bigvee_{|R|<4}f_R\ \lor\
+      \bigvee_{i,v}\big(f_{R_{iv}}\land(f_{\{i\}}\to a_{iv})\big).
+                                                                    \tag{11}
+\]
+This proves (8). For the auxiliary values choose any one
+$i$ and use $f_{\{i\}}\to a_{i5}$ and $f_{\{i\}}\to a_{i6}$.
+At every omission of $\sigma Z$ its $i$-restriction omits
+$b_i$. There both values and their $L$ fail by (9),
+so they fail at the original point by persistence.
+This closes the induction.
+
+To remove $g_S$ choose a raw substitution $\rho$ projecting
+onto this guard. Fix one assignment in $S$. For each of its bits use
+$g_S\to p$ for bit one and $g_S\land p$ for bit zero
+as the replacement of the corresponding raw $p$. Then
+$\rho g_S$ holds intuitionistically by double negation of
+a classical tautology. Under $g_S$ each image agrees with
+the letter itself. Thus $\rho\sigma\pr_n\in H$ and $x_S$
+omits $\rho\sigma Z$. Since $\capx(x_S)=7^n$, this refutes
+admissibility in every $M_t$ with $t>7^n$.
+The same substitution proves $D_n$ and fails $K$, since
+the substituted $\pr_n$ implies the substituted $\pr_1$.
+
+\section{Failure of derivability already in \texorpdfstring{$M_2$}{M2}}
+
+We retain the seven factors of the previous section but
+change the raw alphabet. The expressions (9) now serve
+only as clopen upset values on their respective factors.
+We encode the valuation (10) by formulas of a new alphabet
+with seven terminal assignments forming a star.
+
+Take a private letter $d_i$ for each colour $i$, true just
+on the pure part of that colour when $b_i$ holds.
+For each $i,v$ choose an edge $e_{iv}=\{c,j\}\subseteq R_{iv}$
+containing $i$ as well. For $i\ne c$ use $j=i$.
+For $i=c$ any other member of $R_{iv}$ will do.
+Introduce a letter $r_{iv}$ true on both entire pure parts
+of its edge. On tuples retaining exactly the two members
+of $e_{iv}$ make $r_{iv}$ read $a_{iv}(x_i)$. Set it false
+elsewhere. These valuations are persistent, clopen on each
+retained set, and allowed by the product lemma. At terminals
+the private letters distinguish the seven colours and each
+other positive bit belongs to one star edge. The seven
+assignments form precisely the claimed star, say $T$.
+
+Write $f_R$ now for the regular test of the colours in $R$
+given by the new assignments. In the test for $\pr_n\to Z$
+use the following substitution:
+\[
+ q_\ell\mapsto\bigvee_{i:\,i_\ell=1}d_i,\qquad
+ p\mapsto
+       \bigvee_{|R|<4}f_R\ \lor\
+       \bigvee_{i,v}\big(f_{R_{iv}}\land(f_{e_{iv}}\to r_{iv})\big).
+                                                                    \tag{12}
+\]
+At a tuple on four colours a disjunct of the last join can
+contribute only if the retained set is $R_{iv}$. Restriction
+to the selected edge then reads $a_{iv}(x_i)$. Thus (12)
+reproduces exactly the valuation (10), including on smaller
+and larger supports. The tuple of roots satisfies the
+substituted premise and omits the substituted conclusion.
+
+Its theory on the new raw alphabet is a point of the free
+$H$-model forcing $g_T$, hence has capacity at most one by
+(3). This point therefore forces $M_2$. Substitution closure
+gives $\pr_n\to Z\notin M_2$, hence nonmembership in all
+$M_t$ for $t\ge2$. The alphabet, the seven terminal assignments
+and the substitution (12) are independent of $n$.
+This completes the proof of Theorem~\ref{stage}.
+
+\begin{corollary}
+Every $M_t$ for $t\ge2$ is structurally incomplete. For a
+fixed $n$ the rule is admissible at precisely the first
+$7^n$ stages, including $M_1=\ML$, and is inadmissible at
+all later stages and at the intersection.
+\end{corollary}
+\begin{proof}
+For $t\ge2$ choose $n$ with $7^n\ge t$ and apply
+Theorem~\ref{stage}. At $t=1$ the implication is in $\ML$.
+The construction (8) after removal of the guard works for
+$H$ itself.
+\end{proof}
+
+\section{Minimal points under a common true letter}
+
+The finite family of minimal points from Section 2 has
+a simple description under a common true letter. Let $S$
+be a nonempty set of assignments all containing a fixed
+letter $p$. For $x$ forcing $g_S$, restrict $\mathcal B(x)$
+to subsets of $S$. This loses no information, as every
+restriction can first be intersected with $S$.
+
+\begin{proposition}\label{families}
+Every upward closed family $\mathcal D$ of subsets of $S$,
+each member having size at least two, is $\mathcal B(x)$
+on $S$ for some $x$ with terminal assignments exactly $S$.
+The minimal points of the free $M_t$-model under $g_S$
+correspond bijectively to the maximal such families having
+no $t$ pairwise disjoint members.
+\end{proposition}
+\begin{proof}
+We first realize the family generated by a single $U\subseteq S$
+of size at least two. Choose $a\in U$ containing a second
+letter $q\ne p$, possible since the assignments are distinct.
+Take a cone witnessing (4) with $w$ regular below the dense
+$u$. Prepend a duplicate least point $o$ with the same
+values. By the prefix lemma of \cite{review} this gives
+an $H$-model $Y$ with the old cone as an additional clopen
+upset $d$. The map identifying the roots is bounded, so
+$L$ still fails at $o$.
+
+Take $Y$ as the factor of colour $a$, with $p=u$, $q=d$
+and the other letters constant according to $a$. Use a
+single vertex for each remaining assignment of $U$. Give
+every raw letter the conjunction of its retained pure values,
+with one modification. On tuples retaining all of $U$ give
+$p$ the value of $w$ on $Y$. This is persistent since
+$w\le u$ and all other assignments contain $p$. All
+terminal assignments are as prescribed.
+
+Every nonempty proper restriction is good. On $Y$ alone
+all terminals agree on the raw alphabet, so the disjoint
+assignment lemma applies to its theory. The other factors
+are singletons. The finite observations argument of
+Lemma~\ref{prod} works for the conjunction valuation too,
+since each mixed atomic value is one rectangle.
+
+To see that the full tuple is bad, use the palette $U$
+extending its labels arbitrarily outside $U$, and set
+\[
+     e=\bigvee_{i\in U}g_{U\setminus\{i\}},\qquad
+     F=e\lor[a]q .
+\]
+The formula
+\[
+                 \big(L_e([a]p,p)\to F\big)\to F                 \tag{13}
+\]
+belongs to $\ML$. If $F$ fails on a simplex, keep the
+entire $a$-part and just one vertex of each other colour.
+The extensions still omitting $e$ form a simplex on the
+$a$-part, so $L_e$ holds and $F$ still fails. In the
+constructed model the order omitting $e$ is a copy of $Y$
+and the two inputs read $u,w$. Only the full tuple of roots
+omits $F$, and there $L_e$ fails. Thus (13) fails there.
+
+Take the mixed zero product of these pointed models for
+all minimal members of $\mathcal D$, adding one terminal
+for each assignment in $S$. The product identity of
+Section 2 gives exactly $\mathcal D$ on $S$. The same
+construction with just the terminals handles the empty
+family. All models used here have clopen valuations on the
+indicated pieces, or one can take the product of their
+theories in $X$.
+
+For each permitted family $\mathcal D$ take the least point
+under $g_S$ with $\mathcal B(x)\subseteq\mathcal D$.
+It exists by the closedness and common predecessor
+argument in Section 2, which preserves $g_S$. Its family
+is exactly $\mathcal D$ by the realization just proved
+and persistence. Its support is $S$. Enlarging the family
+strictly lowers this least point. Conversely every point
+under $g_S$ in the free $M_t$-model is above such a point
+for a maximal permitted family. The maximal families are
+incomparable, proving the bijection.
+\end{proof}
+
+For example, if $|S|=4$ and $t=2$ there are exactly eight
+minimal points under the guard. All triples and the full
+set can be included. Of each of the three complementary
+pairs of two-element sets, exactly one member must be
+chosen. Every combination works.
+
+\paragraph{Scope.}
+Every individual rule eventually has a counterexample by
+substitution as $t$ increases. Thus this sequence gives no
+single admissible but underivable rule at its intersection.
+Both the sequence of strict inclusions and the constructed
+failures use (4). We have not proved that a strict candidate
+exists or that it is impossible.
+
+\begin{thebibliography}{9}
+\raggedright\small\setlength{\itemsep}{1pt}
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman
+and its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{side} \emph{One constant pure side and the four conditions
+in the Medvedev uniqueness problem}, \texttt{ml-one-side.tex}.
+\bibitem{assign} \emph{Two edges and two disjoint edges in
+the Medvedev uniqueness problem}, \texttt{ml-assignment.tex}.
+\bibitem{context} \emph{Testing a substitution in an arbitrary
+context by two copies of each factor}, \texttt{ml-context.tex}.
+\bibitem{branch} \emph{An exponential matching requirement for
+a decreasing sequence of four-letter premises},
+\texttt{ml-branching-rule.tex}.
+\bibitem{iter} \emph{Iterating a single substitution with regular
+parameters in the Medvedev uniqueness problem},
+\texttt{ml-iteration.tex}.
+\bibitem{review} \emph{Finite frames and free algebras in
+Friedman's Problem 41}, companion review, prefix lemma.
+\end{thebibliography}
+\end{document}

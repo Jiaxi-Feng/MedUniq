@@ -1,0 +1,391 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\sig}{\sigma}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\id}{\operatorname{Id}}
+\newcommand{\FFm}{\mathsf F}
+\title{Independent failures under squaring\\in the Medvedev uniqueness problem}
+\author{Research note}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose a structurally complete intermediate logic with the
+disjunction property is strictly contained in Medvedev logic.
+For each $n$ there is a rule with a single hypothesis
+$(P\to Q)\to Q$ in addition to lattice conditions and restrictions
+by regular guards. For every substitution witnessing the failure
+of this rule and every continuous product of prime theories
+with the extension property, a single fibre of the idempotent
+projection contains a Boolean cube of dimension $2n$. The two
+images of $P,Q$, tested against $n$ fixed maximal points, read
+all $4^n$ rows. Every one of these entries is false after
+squaring. Allowing deletion gives a quotient onto the $2n$-th
+power of a three-element monoid. The rule varies with $n$.
+No strict sublogic is constructed.
+\end{abstract}
+
+\section{The setting}
+
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. Thus $\mathsf{KP}\subseteq H\subseteq
+\ML$ \cite{woj}. A simplex $M_V$ consists of the nonempty
+subsets of a finite nonempty set $V$, ordered by reverse inclusion.
+Medvedev logic is validity on these simplices.
+Write $X$ for the space of prime filters of the countably
+generated free $H$-algebra, ordered by inclusion. We identify
+points with their theories. Its least point $o$ is $H$.
+Clopen upsets are formula truth sets, and maximal points are
+Boolean assignments.
+
+A product on $X$ is continuous, associative, commutative,
+increasing in both arguments, and satisfies
+\begin{equation}\label{prod}
+ x*y\le x,y,\qquad
+ \up(x*y)=\up x\cup\up y\cup\{u*v:u\ge x,\ v\ge y\}.
+\end{equation}
+For example take the product with deletion of the two cones,
+using the original atoms on the pure parts and their conjunction
+on pairs. The theory of the initial pair defines such a product
+\cite[equation (43)]{review}. A product with deletion has
+a nonempty set of retained coordinates, which may advance
+independently or be deleted as long as one remains.
+
+Here are the product facts used below \cite[Lemmas 1--2 and
+Theorem 3]{idem}. For $D=\id(X,*)$ put
+\[
+                 \pi x=\bigcap_{k\ge1}x^k\in D .
+\]
+This is a continuous increasing retraction, $\pi x\le x$,
+and $\pi(x*y)=\pi x*\pi y$. If $M(x)$ is the set of maximal
+extensions, then
+\[
+               M(x*y)=M(x)\cup M(y),\qquad M(\pi x)=M(x).
+\]
+The logic of $D$ on clopen upsets is exactly $\ML$.
+In particular a formula of $\ML$ is valid on any clopen
+upward subspace of $D$ with its clopen upsets. Such upsets
+are also clopen upsets of $D$.
+
+A guard is the double negation of a Boolean description in
+marker bits. It is true when all maximal extensions have
+the indicated description. We use lattice expressions in
+ordinary letters, guards and constants with $\land,\lor$.
+Marker bits occur only through guards. Let $\Phi$ be a finite
+conjunction of implications between lattice expressions and
+clauses
+\[
+                          (G\to L)\to L
+\]
+where $L$ is a lattice expression and $G$ is a guard or a
+finite disjunction of guards. A witness for a rule $\Psi/Z$
+is a substitution $\sigma$ with $\sigma\Psi\in H$ and
+$\sigma Z\notin H$. We start with
+\begin{equation}\label{source}
+         F=(\Phi\land((p\to q)\to q))\to W
+                                        \in\ML\setminus H
+\end{equation}
+where $p,q$ are ordinary letters and $W$ is a lattice expression.
+If $H\ne\ML$ there is such a formula by Theorem 8 of \cite{joint}.
+In particular the clause with the conjunction of $H_i\to q$
+in that translation has the required form with $G=\bigvee_i H_i$.
+Structural completeness supplies a witness for the rule in
+\eqref{source}.
+
+\section{A local loss on a single square}
+
+\begin{lemma}\label{loss}
+Let $g$ be a regular guard. In the clopen upset $[g]$ of
+$X$ suppose the premise of \eqref{source} holds throughout
+under a substitution, and $W$ fails somewhere. Suppress this
+substitution in the notation. For every product there exists
+$z\in[g]$ with
+\begin{equation}\label{square}
+ z\Vdash p,\qquad z^2\nf p,\qquad z\nf q.
+\end{equation}
+One may require that $\pi z$ is maximal among omissions
+of $q$ in $D\cap[g]$.
+\end{lemma}
+\begin{proof}
+The space $D_g=D\cap[g]$ contains the projection of each
+point of $[g]$. Read ordinary letters on $D_g$ by membership
+of their substituted images. Give marker bits their
+regularized substituted values. This gives each guard its
+membership reading. Indeed the maximal points above $d$
+in $D_g$ are exactly $\pi m$ for $m\in M(d)$. Every point
+above $d$ extends in $D_g$ to such a projection. A point
+of $D$ above $\pi m$ still has just $m$ as maximal extension
+in $X$, so it is below $\pi m$ by maximality of the
+idempotent below $m$. This proves the assertion about guards.
+
+Lattice clauses transfer pointwise. If $L$ fails at $d$,
+the clause $(G\to L)\to L$ gives $y\ge d$ forcing $G$
+and omitting $L$. Then $\pi y\ge d$ still forces $G$
+and omits $L$. Thus all of $\Phi$ holds on $D_g$.
+The omission of $W$ projects downwards to $D_g$.
+If every maximal omission of $q$ there contained $p$,
+the remaining hypothesis would hold there too. Indeed every
+omission extends to a maximal one by compactness and closedness
+of the order and of the omission set. This contradicts
+\eqref{source} by the validity of $\ML$ on $D_g$.
+
+Choose such a maximal omission $d$ with $p$ absent.
+In $X$ extend it to $y$ with $p$ present and $q$ absent,
+using the last hypothesis. Its projection is $d$ by maximality.
+Since $p\notin\pi y$, the decreasing sequence $y^{2^k}$
+eventually omits $p$. Take $z$ immediately before its first
+omission. Its maximal extensions are those of $y$, so it
+still belongs to $[g]$. This proves \eqref{square}.
+\end{proof}
+
+\section{A single additional hypothesis for all the tests}
+
+\begin{theorem}\label{main}
+Assume \eqref{source}. For every $n\ge1$ there is a formula
+\[
+            F_n=(\Phi_n\land((P\to Q)\to Q))\to W_n
+                                      \in\ML\setminus H
+\]
+of the same form. For every witness $\sigma$ for its rule
+and every product \eqref{prod}, one can choose maximal points
+$m_1,\ldots,m_n$ and a family $x_b$ indexed by
+$b\in\{0,1\}^{2n}$ such that
+\begin{enumerate}
+\item $b\mapsto x_b$ is an order embedding for coordinatewise
+order. All $x_b$ have the same projection $\pi x_b$, and
+hence the same maximal extensions.
+\item For $R_i(x)$ the ordered pair of truth values of
+$\sigma P,\sigma Q$ at $x*m_i$, one has
+\begin{equation}\label{read}
+       R_i(x_b)=(b_{2i-1},b_{2i}),\qquad
+       R_i(x_b*x_{b'})=(0,0)
+\end{equation}
+for every $i,b,b'$. Both values also vanish at
+$(x_b*m_i)^2$.
+\end{enumerate}
+The $m_i$ can be chosen before the product is specified.
+\end{theorem}
+
+Use new marker bits partitioning the Boolean assignments
+surjectively into the colours
+\[
+              X_0,X_1,\dots,X_{2n},\qquad a_0,a_1,\dots,a_n .
+\]
+Use $g_j$ for the guard of $X_j$, $C$ for the guard of the
+union of all $X_j$, and $E$ for the disjunction of the guards
+omitting a single colour, over all colours. Thus $E$ fails
+exactly when every colour is available. Whereas $X$ denotes
+the prime-filter space, the symbols $X_j$ denote colours.
+
+Write $[j]L$ for a new letter for $g_j\to L$ with $j>0$.
+Require
+\begin{equation}\label{lift}
+       g_j\to([j]L\leftrightarrow L),\qquad
+                   (g_j\to[j]L)\to[j]L .
+\end{equation}
+These clauses give the specified equivalence to $g_j\to L$.
+Use a common name for repeated entries. Require $\Phi$
+throughout $g_j$ for each $j>0$. For a lattice clause add
+$g_j$ to its premise. To impose $(G\to L)\to L$ there use
+\[
+               ((g_j\land G)\to[j]L)\to[j]L .
+\]
+This has exactly the required meaning by \eqref{lift}.
+Distribute the conjunction in $g_j\land G$, since the meet
+of two regular guards is again a guard.
+
+Set $b_j=[j]p$, $d_j=[j]q$. The letters $P,Q$ are new.
+Require $(C\lor\neg C)\to(P\land Q)$. The rest of $\Phi_n$
+consists of the following links. A row with guard $J$ and
+entries $u,v$ imposes
+\begin{align*}
+ J\land u&\to P,&J\land P&\to C\lor u,\\
+ J\land v&\to Q,&J\land Q&\to C\lor v.
+\end{align*}
+If $J_S$ is the guard allowing only the colours in $S$ and
+$\mathcal X=\{X_0,\ldots,X_{2n}\}$, use the rows
+\begin{equation}\label{rows}
+\begin{array}{lcc}
+\toprule
+ J&u&v\\
+\midrule
+ J_{\{X_j,a_0\}}\quad(1\le j\le 2n)& b_j&d_j\\
+ J_{\mathcal X\cup\{a_i\}}\quad(1\le i\le n)& b_{2i-1}& b_{2i}\\
+\bottomrule
+\end{array}
+\end{equation}
+Finally set $W_n=E\lor\bigvee_{j=1}^{2n}[j]W$.
+The sole remaining hypothesis is $(P\to Q)\to Q$.
+
+\section{Verification of the rule}
+
+\begin{lemma}\label{row}
+$F_n\in\ML\setminus H$. For every witness for its rule,
+each $g_j$ with $j>0$ satisfies the hypotheses of
+Lemma~\ref{loss} under that witness.
+\end{lemma}
+\begin{proof}
+First consider an attempted simplex refutation, passing to a
+team forcing the premise and omitting $W_n$. Every colour is
+present. At any pure $X_j$-team $x$ with $j>0$, adjoin a
+fixed vertex of colour $a_0$. On this pair the first row of
+\eqref{rows} reads $p(x),q(x)$, and similarly for every
+nonempty subteam of $x$ paired with that vertex. Both $P,Q$
+hold on the pure parts. In particular if $q(x)$ fails, $Q$
+fails at the pair, so the last hypothesis supplies a mixed
+subteam with $P$ true and $Q$ false. Its pure $X_j$-part
+forces $p$ and omits $q$. Thus $(p\to q)\to q$ holds
+throughout the $X_j$-simplex. It already satisfies $\Phi$
+and its root omits $W$ by the failure of $[j]W$. This
+contradicts \eqref{source}.
+
+Next take any witness $\sigma$ for the new rule in $H$.
+Suppress $\sigma$ on the output expressions. Every colour
+occurs among maximal points since the root omits $E$.
+Use any product satisfying \eqref{prod}. For $x$ in $[g_j]$
+and a maximal point $m_0$ of colour $a_0$ use $x*m_0$.
+By \eqref{prod} its pure $X_j$ extensions are exactly the
+extensions of $x$, and its mixed extensions have the form
+$y*m_0$ with $y\ge x$. Thus the first row again gives
+$(p\to q)\to q$ throughout $[g_j]$. Failure of $[j]W$
+supplies an omission of $W$ there. This proves the local
+assertion.
+
+Finally we construct an $H$-refutation. For $j=1,\dots,2n$
+take a separate copy of $X$ with the source witness for
+\eqref{source}, of colour $X_j$. Add one singleton for $X_0$
+and one for each $a_i$, and take their product with deletion.
+The clopen valuations on this product validate $H$ by
+\cite[Lemma 3]{context}. Give the new marker bits the prescribed
+terminal signs. Keep the old valuation on the pure source
+copies and give the old letters value false elsewhere.
+Use the actual guarded implications for the names in
+\eqref{lift}. At any point retaining a coordinate of colour
+$X_j$, the test $[j]L$ reads $L$ at that pure coordinate.
+Without that coordinate it holds automatically.
+
+For $a_0$ use the pair of entries
+$(\bigwedge_{j>0} b_j,\bigwedge_{j>0} d_j)$.
+For $a_i$ with $i>0$ use $(b_{2i-1},b_{2i})$.
+At each tuple let $P,Q$ be the coordinatewise conjunction
+of the entries for the retained auxiliary vertices.
+An empty conjunction is true. These values are persistent
+and clopen on each retained set, and the links hold.
+
+If $Q$ fails, retain just one failing auxiliary vertex
+among the auxiliary vertices. For $a_0$ keep also one
+failing source coordinate, dropping the other core parts.
+The source hypothesis supplies an advance of that coordinate
+forcing $p$ and omitting $q$, giving $P$ without $Q$.
+For $a_i$ with $i>0$ keep just the core coordinate of colour
+$X_{2i}$, where $p$ fails. The absence of $X_{2i-1}$ makes
+$P$ true and $Q$ is still false. This proves the last
+hypothesis. The full root omits $W_n$ since every source
+root omits $W$. This proves the lemma.
+\end{proof}
+
+\section{Independent choices and deletion}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Fix a witness $\sigma$ and suppress it as above. For each
+$i>0$ choose any maximal point $m_i$ of colour $a_i$.
+Choose a maximal point of colour $X_0$ and write $e_0$
+for its projection. For each $1\le j\le 2n$ take
+$z_j$ from Lemmas~\ref{loss} and \ref{row} in $[g_j]$.
+Put $e_j=\pi z_j$ and
+\[
+ x_b=e_0*\prod_{j=1}^{2n}w_j,\qquad
+ w_j=\begin{cases} z_j&b_j^{\rm bit}=1,\\
+                    e_j&b_j^{\rm bit}=0 .
+        \end{cases}
+\]
+Here $b_j^{\rm bit}$ denotes entry $j$ of the binary vector
+$b$, to distinguish it from the formula $b_j=[j]p$.
+
+All these products project to $\prod_{j=0}^{2n}e_j$, and
+they increase with the vector. At $x_b*m_i$ the pure
+$X_j$-extensions are just the extensions of $w_j$, by
+\eqref{prod} and disjointness of the colours.
+Hence the formula $b_j$ reads its designated bit, since
+$e_j\le z_j^2$ omits $p$. This proves the first identity
+of \eqref{read} by the second row of \eqref{rows} and shows
+that the map reflects order. In a product of two such
+points the $j$-th core factor is at most $z_j^2$, which omits
+$p$. This gives the second identity. Squaring $x_b*m_i$
+also squares $m_i$. Its colour does not change, so the
+calculation is the same.
+\end{proof}
+
+Write $T=\{0,a,1\}$, ordered by $0<a<1$, with $1$ an
+identity, $0$ absorbing and $a^2=0$.
+\begin{corollary}\label{monoid}
+For every witness and product in Theorem~\ref{main} there
+is a submonoid of $X$ with identity $e_0$ admitting an
+increasing surjective homomorphism onto $T^{2n}$. The
+quotient can be read from the values of $R_i(x),R_i(x^2)$.
+For a fixed product the number of different rows
+$z\mapsto(\sigma P,\sigma Q)(x*z)$ as $x$ varies is at
+least $9^n$. For either image alone it is at least $3^n$.
+\end{corollary}
+\begin{proof}
+Use the elements
+\[
+             x=e_0*\prod_{j:\,k_j>0} z_j^{k_j},
+                       \qquad k_j\in\mathbb N_0 .
+\]
+Absence, exponent one and larger exponent give respectively
+the codes $1,a,0$. The corresponding pairs of bits at $x,x^2$
+against $m_i$ are $11,10,00$ in the designated output.
+These readings prove independence of the presentation and
+monotonicity. Adding exponents realizes exactly the specified
+multiplication. Every code occurs.
+
+To see the row count, two different codes at a position $j$
+can be distinguished there already against $m_i$ if exactly
+one is zero. To distinguish $1$ from $a$ use $z_j*m_i$,
+which adds one occurrence of $z_j$. These columns work
+independently of the other positions. Use the odd or even
+positions separately for the last assertion.
+\end{proof}
+
+The rank bound counts a row only once even if there are many
+representatives. Finiteness for any two given images and a
+given continuous product follows from compactness, since each
+truth test is clopen on the square and hence is a finite union
+of clopen rectangles. For the usual product this is also
+the table construction of \cite{tables}. The result does not
+yet contradict finiteness. Both the rule and its witnessing
+substitution can vary with $n$.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{woj} P. Wojtylak, \emph{On a problem of H. Friedman
+and its solution by T. Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{review} \emph{Finite frames and free algebras in
+Friedman's Problem 41}, \texttt{friedman41-followup-review.tex}.
+\bibitem{joint} \emph{Two valuations on one simplex and a dependency
+test for the Medvedev uniqueness problem}, \texttt{ml-joint-transfer.tex}.
+\bibitem{idem} \emph{Idempotent prime theories and a single
+witness condition for Medvedev logic}, \texttt{ml-idempotent-logic.tex}.
+\bibitem{context} \emph{Testing a substitution in an arbitrary
+context by two copies of each factor}, \texttt{ml-context.tex}.
+\bibitem{tables} \emph{Finite products and simultaneous witnesses
+in the Medvedev uniqueness problem}, \texttt{ml-contextual-products.tex}.
+\end{thebibliography}
+\end{document}

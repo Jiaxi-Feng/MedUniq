@@ -1,0 +1,74 @@
+% !TeX root = ../main.tex
+We identify a propositional logic with its set of theorems.
+An \textit{intermediate logic} contains all intuitionistic theorems and only classical tautologies.
+It must be closed under modus ponens and uniform substitution.
+Both intuitionistic and classical propositional logic count as intermediate logics.
+
+Fix an intermediate logic.
+A \textit{uniform substitution} $\sigma$ assigns a formula to each propositional letter.
+Write $\sigma P$ for the result of making these replacements throughout $P$.
+If $P\to Q$ is a theorem, so is $\sigma P\to\sigma Q$.
+Whenever $\sigma P$ is also a theorem, modus ponens gives $\sigma Q$.
+
+Conversely, suppose that every substitution making $P$ a theorem also makes $Q$ a theorem.
+We then call the rule from $P$ to $Q$ \textit{admissible}.
+Must $P\to Q$ itself be a theorem?
+The logic is \textit{structurally complete} if the answer is yes for every such rule.
+
+A logic has the \textit{disjunction property} if, whenever $P\vee Q$ is a theorem, at least one disjunct is a theorem.
+Classical logic lacks this property, since it proves $p\vee\neg p$ without proving either $p$ or $\neg p$.
+
+One intermediate logic with both properties is \textit{Medvedev logic}.
+In the models we describe in Section~\ref{sec:prelim}, a state of information is a finite nonempty set of possibilities.
+As we gain information, we may pass to any nonempty subset.
+
+Prucnal proved that every structurally complete intermediate logic with the disjunction property is contained in Medvedev logic \parencite[Corollary~4 and Theorem~2]{Prucnal}.
+Can the inclusion be strict?
+This is the \textit{Friedman uniqueness problem} \parencite[Problem~6.5]{AlmeidaKnudstorp}.
+We answer it by constructing a strictly weaker intermediate logic with both properties.
+
+The restriction to intermediate logics matters here.
+In Problem~41, Friedman prescribed four conditions on a set of propositional formulas \parencite[p.~118]{Friedman}.
+For intermediate logics they reduce to the two conditions above \parencite[pp.~69--70]{Wojtylak}.
+
+In earlier work we could prescribe which propositional letters belonged to a solution of Problem~41 \parencite[Theorem~3.1]{FengZhang}.
+Any nonempty set of letters would do.
+An intermediate logic cannot contain even one letter $p$.
+Otherwise we could substitute the always false formula $\bot$ for $p$ and obtain $\bot$ as a theorem.
+
+In fact, Wojtylak proved that any two intermediate logics with the required properties agree on every formula containing at most one propositional letter \parencite[p.~77]{Wojtylak}.
+To distinguish two such logics we must therefore use at least two letters.
+
+\Needspace{5\baselineskip}
+The definition of structural completeness suggests a construction.
+We start with an intermediate logic strictly below Medvedev logic that has the disjunction property.
+In one step we add $P\to Q$ as an axiom for every admissible rule from $P$ to $Q$.
+The enlarged logic may have new admissible rules, so we repeat the procedure.
+Once a step adds nothing, the logic is structurally complete.
+
+\Needspace{5\baselineskip}
+There are two difficulties.
+First, adding axioms might make a disjunction provable without making either disjunct provable.
+Suppose neither $P$ nor $Q$ is provable in the enlarged logic.
+We combine a model refuting $P$ and a model refuting $Q$ into one refuting $P\vee Q$.
+The combined model must still satisfy all the new axioms.
+To verify this, we use the \textit{strong union axiom} studied by Chen \parencite{Chen} to combine substitutions from the two models.
+
+Second, the construction might eventually give all of Medvedev logic.
+A theorem left out at one stage may enter at the next.
+Even if each stage leaves out some theorem, the union of the stages could contain them all.
+We construct a \textit{single} theorem of Medvedev logic that is absent at the outset and remains absent at every step.
+It is then absent from the union as well.
+
+\Needspace{6\baselineskip}
+The construction gives two results.
+First, we obtain a structurally complete intermediate logic with the disjunction property strictly between intuitionistic logic and Medvedev logic (Theorem~\ref{thm:main}).
+Second, we may start with any intermediate logic strictly below Medvedev logic that has the disjunction property and contains the strong union axiom (Theorem~\ref{thm:extension}).
+
+The proof separates the preservation of the disjunction property from the construction of the omitted formula.
+Section~\ref{sec:prelim} gives the preliminaries, and Section~\ref{sec:main} reduces the two theorems to three assertions.
+Section~\ref{sec:start} supplies a starting logic.
+Sections~\ref{sec:represent} and~\ref{sec:plus} show that the disjunction property survives each step.
+Section~\ref{sec:reflection} relates the theorems of two successive stages.
+Sections~\ref{sec:describe}--\ref{sec:diagonal} use this relation to construct the formula omitted at every stage.
+Section~\ref{sec:consequences} treats recovery from extensions, finite tests and finite countermodels.

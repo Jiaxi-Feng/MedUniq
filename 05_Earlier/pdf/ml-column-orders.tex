@@ -1,0 +1,1208 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\Tpl}{\mathcal T}
+\newcommand{\kk}{\mathcal K}
+\title{A three-point fork and a three-point chain\\in the uniqueness problem for Medvedev logic}
+\author{Research note}
+\date{Revised 21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a fixed substitution on two letters which is the
+coordinatewise meet of maps to a three-point fork and a
+three-point chain. Each map separately sends all binary
+Medvedev theorems into any structurally complete intermediate
+logic with disjunction. The same holds for every iterate of
+the meet starting at the second. For the meet itself this
+assertion is equivalent to equality of the two logics. With
+one auxiliary letter a second construction fixes the first
+output. Under strict inclusion
+a single binary Medvedev theorem tests membership of any formula
+by varying just the chain map. All the resulting meets have the
+same pairwise composition. Even agreement of the two component
+maps on every valued finite simplex would then be insufficient
+for replacing one pair by the other. For the fixed meet, a
+failure requires all eight possible combinations of values
+in the two orders. Five vertices realize the eight combinations
+without a failure. The main combinatorial
+step permits arbitrary finite orders in the column coordinate
+of a product. The argument leaves the unrestricted closure
+question open.
+\end{abstract}
+
+\section{Two finite orders}
+
+Let $H$ be a structurally complete intermediate logic with
+the disjunction property. We use
+$\mathsf{KP}\subseteq H\subseteq\ML$ \cite{woj}.
+Here $\ML$ is validity on every simplex $M_X$, the order
+of nonempty subsets of a finite nonempty set $X$ under reverse
+inclusion. We call the subsets teams. All rules below have one
+conclusion. A substitution $(a,b)$ is specified by its images
+of $p,q$ respectively and fixes the remaining letters. Call it
+simultaneous if $L(a,b)\in H$ for every binary $L\in\ML$.
+Meets of substitutions in this note are taken separately in
+the two displayed coordinates.
+
+Here is the shortest test. Set
+\[
+ f=q\lor\neg q,\qquad
+ z=(\neg\neg p\to p)\land\big(q\to(\neg p\lor\neg\neg p)\big).
+\]
+By Theorem~\ref{short} below, $H=\ML$ if and only if the
+following substitution is simultaneous:
+\[
+             \delta=(\neg p\land f,\ z\lor(z\to f)).
+\]
+Its third iterate is equivalent in $H$ to $(\neg p,\top)$.
+The second still depends on $q$.
+We first give a version with an input formula, since this
+explains the two different ways of reaching the middle
+point of the chain.
+
+Write $[U]V=U\to V$. Use distinct letters $p,q,x$ and let $A$
+be an arbitrary formula on other letters. Define
+\begin{align}
+ D&=\neg\neg p,\qquad Z=\neg p,\qquad e=D\lor Z,\qquad s=[D]p,
+ \notag\\
+ f&=q\lor\neg q,\qquad j=x\lor(x\to f),\qquad h=[Z]j,
+ \notag\\
+ a&=s\land[Z]f,\qquad
+ v_A=s\lor[D]q\lor[D]A\lor(q\to e),\qquad b_A=h\land v_A .
+ \label{terms}
+\end{align}
+Our two substitutions and their meet are
+\begin{equation}\label{pair}
+ \lambda=(D,\top),\qquad \gamma_A=(a,b_A),\qquad
+ \sigma_A=\lambda\land\gamma_A=(p,b_A).
+\end{equation}
+Indeed $p$ entails $[Z]f$, and $D\land s$ is equivalent to $p$.
+All these identities already hold in $\IPC$.
+
+\begin{theorem}\label{main}
+For every $H$ as above the following statements hold.
+\begin{enumerate}
+\item $\lambda$ and $\gamma_A$ are simultaneous, for every $A$.
+Their values factor through one fixed three-point fork and one
+fixed three-point chain, respectively.
+\item $\sigma_\top$ is simultaneous. All the $\sigma_A$ agree
+on both pure regions $D,Z$ and on every simplex with at most
+two vertices. For all $A,B$,
+\[
+                  \sigma_B\sigma_A\equiv_{\IPC}(p,\top).
+\]
+\item If $H\ne\ML$, there is a single binary $\Tpl\in\ML$
+such that, for every $A$,
+\[
+ \sigma_A\Tpl\in H\quad\Longleftrightarrow\quad
+ \sigma_A\text{ is simultaneous}\quad\Longleftrightarrow\quad
+ A\in H .
+\]
+\item In particular the following is an unconditional equivalence:
+\[
+ H=\ML\quad\Longleftrightarrow\quad
+              \lambda\land\gamma_\bot\text{ is simultaneous}.
+\]
+This last pair of substitutions is fixed independently of $H$.
+\end{enumerate}
+\end{theorem}
+
+In the strict case it is even possible to take $A\in\ML\setminus H$
+on a disjoint alphabet. Then $\gamma_A$ and $\gamma_\top$
+agree on every valued finite simplex. Their meets with the
+same $\lambda$ still differ on the test $\Tpl$ in $H$.
+The qualification about strict inclusion is essential.
+
+\section{The individual valuations}
+
+A bounded map here is order preserving and maps each upper cone
+onto the upper cone of its image. Pulling a valuation back along
+it preserves and reflects forcing, by induction on the formula.
+We work on the prime-filter model of the countably generated free
+$H$-algebra with its canonical valuation. Its least point is the
+theorem filter by disjunction. Every point extends to a maximal
+point, called a terminal, and the terminals give Boolean valuations.
+Truth in the whole model is equivalent to theoremhood in $H$.
+
+For $\lambda$, label a point by the nonempty subset of $\{0,1\}$
+of terminal values of $p$ above it. This is a bounded map to
+$M_{\{0,1\}}$, with the first output true just at $\{1\}$ and
+the second output true everywhere.
+
+For $\gamma_A$, the formula $a$ is dense, meaning true at
+every terminal, and $a$ implies $b_A$ since $f$ implies $j$.
+There are just three possible pairs in increasing order,
+\[
+                         00 < 01 < 11 .
+\]
+A point omitting $b_A$ always has an extension of type $01$.
+If $h$ fails, go first to a $Z$-point omitting $j$, then
+to a point forcing $x$ and omitting $f$. There $a$ fails
+and $j$ holds. So $h$ holds, and $v_A$ holds since $e$ does.
+If $v_A$ fails, then $s$ fails. Some $D$-point omits $p$.
+It omits $a$ and forces $h,v_A$. Density supplies a point
+of type $11$ above every point. These are all the back
+conditions for the three-point chain. That chain is a bounded
+image of a three-vertex simplex by team size. Thus both
+substitutions are simultaneous. All three chain values occur
+already with $p$ constantly false. On three vertices take
+$q$ true just on singletons and $x$ true on proper teams.
+
+For use below, recall two facts about the canonical model
+\cite[Lemma 2]{binary}, \cite[Lemma 3]{context}.
+For a point seeing both regions of a complementary regular
+partition, each region has a least accessible point. The
+map taking the available least restrictions is bounded onto
+the product with deletion of the two pure cones. In this
+product $Y\star W$ a point retains one or both coordinates.
+An extension can independently advance or drop coordinates,
+retaining a nonempty result. A missing coordinate gives truth
+for the corresponding bracket. When present, the bracket reads
+its argument at the least restriction. The facts follow from
+Kreisel--Putnam and the strong union law. Products with deletion
+of closed cones of prime-filter models of countably generated
+$H$-algebras validate $H$ on persistent valuations clopen on
+each part with a fixed set of retained coordinates. Finite
+simplex factors are allowed. Here and below clopen means both
+open and closed in the topology generated by formula truths and
+their complements. Formula values on these products are again
+clopen on each part.
+
+For $\sigma_\top=(p,h)$, on the $D$-part we need only the dense
+value of $p$, and on the $Z$-part only the dense value of $j$.
+Each gives a bounded map to a chain of at most two points.
+On a mixed point the first output is false and the second
+reads $j$ on the $Z$-restriction. Thus the pair factors through
+a product with deletion of the two short chains, or just one
+chain if only one region occurs. Each chain is covered by
+a simplex on at most two vertices. Combining the covers on
+disjoint vertex sets gives a cover of the product, by taking
+the images of the nonempty parts of a team separately.
+This proves simultaneity of $\sigma_\top$.
+
+On pure points $q\to e$ holds. On a mixed two-vertex team
+the $D$-part is a single terminal forcing $p$, so $s$ holds.
+Thus $v_A$ holds in all these cases. Finally, under $\sigma_B$,
+the disjunct $[D]q$ becomes a theorem since $D$ implies $b_B$.
+Under $Z$, the new $q$ is $j$, hence follows from $x$, so
+$x\to(q\lor\neg q)$ becomes true under $Z$. This proves the
+composition identity in $\IPC$, without any restriction on
+the truth of the inputs. It also follows from \eqref{terms}
+that $A\in H$ implies $\sigma_A\equiv_H\sigma_\top$.
+
+\section{A test on a simplex times an arbitrary finite order}
+
+This section proves the combinatorial assertion needed for the
+converse. We use the formula of \cite[Section 2]{one}. In that
+argument both factors were simplices. Here a column at which
+we can observe an output may itself be a minimal failure of a
+formula on an entire team. The collection of available columns
+need not be a simplex.
+
+Write $L_U(t_1,\dots,t_m)$ for the formula obtained by sending
+bottom to $U$, the letters of $L$ to $U\lor t_i$, and preserving
+the three binary connectives. It is true on $U$ and evaluates
+$L$ on the induced order omitting $U$, with the indicated
+readings. This follows by induction, since a witness to failure
+of an implication must omit its translated consequent.
+
+Use local names in this section to avoid dependence on the
+terms in \eqref{terms}. For a letter $h_0$,
+a colour $C$ and a binary formula $B$, put
+\begin{align*}
+ I&=\neg C,& e_0&=C\lor I,& a_0&=C\to h_0,& d&=I\to h_0,\\
+ A_0&=e_0\lor a_0,& R&=e_0\lor d,&
+ N&=d\to(e_0\lor h_0),& V&=a_0\to(e_0\lor h_0).
+\end{align*}
+Set
+\begin{align*}
+ G&=N\to R,& Z_0&=G\to R,&
+ \Phi&=(Z_0\to(R\lor N))\to(R\lor G\lor Z_0),\\
+ b&=V\to A_0,& w&=b\to A_0,&
+ \Xi&=(w\to(A_0\lor G))\to(A_0\lor G),\\
+ J&=b\to(A_0\lor d),& F&=G\lor J,& E&=b\lor J .
+\end{align*}
+Finally put
+\begin{align}
+ \Theta&=\neg\neg h_0\land\Phi\land(N\to A_0)\land\Xi,\notag\\
+ B^*&=B_E\big(w\to(A_0\lor V),\,J\to(A_0\lor d)\big),\notag\\
+ \kk_B(h_0,C)&=\big(\Theta\land(B^*\to F)\big)\to F .
+ \label{big}
+\end{align}
+
+\begin{proposition}\label{columns}
+Let $B\in\ML$ and let $Y$ be any nonempty finite poset.
+On the ordinary Cartesian product $M_X\times Y$, take $h_0$
+to be the pullback of any upset of $M_X$. For any regular
+upset $C$ of the product, $\kk_B(h_0,C)$ holds everywhere.
+\end{proposition}
+
+We prove the proposition by restricting to the cone of a
+point forcing $\Theta$. Thus we can assume $Y$ rooted at $y_0$,
+and the row set at the root is $X$. A column is a maximal
+element of $Y$. Write $D(y)$ for the columns above $y$.
+Regularity means that $C$ holds at $(U,y)$ precisely when all
+entries of $U\times D(y)$ are one in the binary matrix given
+by $C$ at the terminals. Likewise $I$ means all zero. A point
+omitting $e_0$ is mixed.
+
+Call $S\subseteq X$ minimal if $h_0$ fails at $S$ but holds
+on every nonempty proper subset. Density makes every minimal
+set have at least two elements. Write $S+c$ for $S\cup\{c\}$.
+At a mixed point, $R$ fails exactly when there is an accessible
+column containing an all-zero minimal subset of the current
+rows. For $A_0$ use ones instead. Also $N$ requires that
+every accessible mixed omission of $h_0$ have an all-zero
+omission of $h_0$ above it.
+
+Call $(S,c,j)$ a witness if $S$ is minimal and all zero at
+column $j$, $c$ is one there and $(S+c,j)$ forces $N$.
+For $S$ zero at $j$ and $c$ positive there, this last
+condition is equivalent to
+\begin{equation}\label{good}
+      \text{the only omissions of $h_0$ inside $S+c$ are
+                    $S$ and $S+c$.}
+\end{equation}
+Indeed, an omission involving $c$ needs a second row by
+density, so is mixed and must contain $S$ by $N$. The
+converse follows by keeping $S$.
+
+\begin{lemma}\label{seed}
+$G$ fails precisely at points with an accessible witness.
+For fixed $S,j$, if one positive row yields a witness, so
+does every positive row in that column.
+\end{lemma}
+\begin{proof}
+A witness forces $N$ and omits $R$. Conversely, take a point
+forcing $N$ and omitting $R$. If every accessible column were
+monochromatic on its rows, both constant signs would occur.
+Since $h_0$ fails on these rows, a positive column would then
+give failure of $A_0$ at the point, contrary to $N\to A_0$.
+In a mixed column with the same rows, $N$ holds and $h_0$
+fails, so $d$ fails. Take a minimal all-zero omission and a
+positive row there.
+
+If two positive rows $c,c'$ disagree about being a witness,
+consider $(S+c+c',j)$. The only points in its cone omitting
+$R$ are this point and the two obtained by deleting one of
+$c,c'$. Of these last two, one forces $N$ and the other forces
+$G$. Thus $R,G,Z_0$ all fail at the initial point. No point
+in its cone forces $Z_0$ and omits $R,N$, contradicting $\Phi$.
+\end{proof}
+
+\begin{lemma}\label{zeros}
+If $(S,c,j)$ is a witness then $S$ is all zero in every column.
+\end{lemma}
+\begin{proof}
+Say that $y$ splits $S$ if $D(y)$ contains both a column
+all zero on $S$ and a column with at least one positive entry
+on $S$. Above any such $y$, take a maximal splitting point $z$.
+At $(S,z)$, $R$ fails and all strict successors force $R$.
+Indeed deleting a row gives $h_0$. At a strictly larger column
+coordinate either all entries are zero or no column is entirely
+zero on $S$. In the latter case minimality gives $d$.
+
+Moreover $N$ fails at $(S,z)$. If there is a mixed column
+on $S$, it witnesses this directly, since there $d$ holds
+and $h_0$ fails. Otherwise a positive column gives failure
+of $A_0$ at $(S,z)$, so use $N\to A_0$. We have proved
+\[
+               (S,z)\Vdash G,\qquad (S,z)\nf R.
+\]
+If $S$ is not everywhere zero, $y_0$ splits it. The witness
+and the preceding display give failure of $R,G,Z_0$ at
+$(S+c,y_0)$. By $\Phi$ some successor $(U,y)$ forces $Z_0$
+and omits $R,N$. Failure of $R$ and \eqref{good} require
+$S\subseteq U$ and some column above $y$ zero on $S$.
+If $y$ splits $S$, the same maximal splitting argument above
+$y$ refutes $Z_0$. Otherwise $S$ is zero at every column
+above $y$, and \eqref{good} implies $N$. Both are impossible.
+\end{proof}
+
+\begin{lemma}\label{move}
+If $(S,c,j)$ is a witness and $t$ is positive at some column
+$k$, then $(S,t,k)$ is a witness.
+\end{lemma}
+\begin{proof}
+Suppose \eqref{good} fails for $t$ in place of $c$.
+Then $t$ is zero wherever $c$ is positive, by
+Lemmas~\ref{seed} and \ref{zeros} and \eqref{good}.
+There is a minimal omission $U\subseteq S+t$ containing $t$
+and missing part of $S$. It has at least two rows.
+
+At every column $i$ positive on $c$, $U$ is all zero.
+The point $(U+c,i)$ cannot force $N$. Otherwise a witness
+on $U$ would make $t$ zero at $k$ by Lemma~\ref{zeros}.
+This point is the only omission of $R$ in its cone, so it
+forces $G$. Consequently $R,G,Z_0$ all fail at
+$(S+c+t,y_0)$, using also the original witness.
+Apply $\Phi$ to obtain a successor forcing $Z_0$ and omitting
+$R,N$. It omits $G$, so contains a witness. Its minimal
+zero set is zero globally and can contain neither $t$ nor
+$c$. It must be $S$ by minimality. Its positive row must be
+$c$, since \eqref{good} fails for $t$. At the column $i$ of
+this witness, $(U+c,i)$ would refute $Z_0$ if $t$ remained.
+Thus only $S+c$ remains. Now \eqref{good} and the global
+zeros imply $N$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{columns}]
+Assume also $B^*\to F$ at the root, but suppose $F$ fails.
+Take a witness $(S,c,j)$ by failure of $G$.
+
+Every point forcing $b$ and omitting $A_0$ avoids the rows
+of $S$. To see this, take any minimal omission $W$ all one
+in a column $k$. Then $(S\cup W,k)$ omits $A_0,G$, by
+Lemma~\ref{move}. No strict successor omits both. Failure of
+$A_0$ needs all of $W$, and failure of $G$ requires failure
+of $R$, hence all of $S$. Thus $\Xi$ forces $w$ at
+$(S\cup W,k)$. For each $s'\in S$, $(W+s',k)$ omits $A_0$
+and therefore omits $b$. Any point omitting $A_0$ has
+such a $W,k$ available, proving the assertion.
+
+By failure of $J$, choose a maximal point $(T,z)$ forcing
+$b$ and omitting $A_0,d$. Then $S\cap T=\eps$. At
+$(S\cup T,z)$, $G$ fails by Lemma~\ref{move} using any
+positive entry available in $(T,z)$, and $J$ fails as well.
+In this cone, failure of $J$ is equivalent to retaining all
+of $T$ and keeping the column coordinate exactly $z$. Indeed
+a witness to failure must avoid $S$, so maximality applies.
+Among these points $b$ fails just when some row of $S$ remains,
+since $A_0$ still fails. The order omitting $E$ is therefore
+\[
+             \{(T\cup S',z):\eps\ne S'\subseteq S\}\cong M_S .
+\]
+The readings in \eqref{big} are persistent. Thus $B\in\ML$
+gives $B^*$ at $(S\cup T,z)$, contradicting $B^*\to F$.
+\end{proof}
+
+\section{One binary theorem}
+
+Resume the notation of \eqref{terms}. Put
+\begin{equation}\label{test}
+ U=e\lor s,\qquad Q=(q\to U)\to U,\qquad
+       \Tpl_B=(\kk_B)_U([Z]q,Q).
+\end{equation}
+The two indicated arguments replace $h_0,C$ in that order.
+The translation is applied to the formula in the placeholders
+before inserting their readings.
+
+\begin{corollary}\label{valid}
+If $B\in\ML$, then $\Tpl_B\in\ML$.
+\end{corollary}
+\begin{proof}
+Split the vertices by the value of $p$. Write $X$ for the
+negative vertices and $W$ for the positive ones. If there are
+omissions of $U$, their order is precisely
+\[
+ M_X\times Y,\qquad Y=\{T\in M_W:T\nf p\}.
+\]
+The second coordinate is required to be nonempty, and the
+formula $s$ reads $p$ on that coordinate. On this product
+$[Z]q$ depends only on the row set. Relative double negation
+makes $Q$ regular in the product. Proposition~\ref{columns}
+applies.
+\end{proof}
+
+We record exactly which part of the earlier construction is
+used to refute \eqref{test}. The additional upset $f_0$ below
+ensures that the second substitution in \eqref{pair} has a
+three-point chain as its target.
+
+\begin{lemma}\label{core}
+If $H\ne\ML$, there are a binary $B\in\ML$ and a rooted model
+$\mathcal R$ validating $H$ on its clopen upsets with clopen
+upsets $f_0,h_0,C$ such that
+\begin{enumerate}
+\item $C$ is regular and $f_0$ is dense, with $f_0\subseteq h_0$;
+\item every omission of $h_0$ has an extension in $h_0\setminus f_0$;
+\item $\kk_B(h_0,C)$ fails at the root.
+\end{enumerate}
+This model is available as a factor of the products with
+deletion used in Section 2.
+\end{lemma}
+\begin{proof}
+Use the comparable-letter reduction \cite[Section 1]{side}
+to take $B=(\neg\neg u\land(v\to u))\to B_0(u,v)$ in
+$\ML\setminus H$. Use \cite[Lemma 8]{one} with exactly two
+marker indices. The model there is a product with deletion
+of a prefixed free model and finite simplices. The product
+and prefix facts are recalled in \cite[Section 2]{context}.
+The colour $C$ is the pure last factor and $h_0$ says that
+at least one marker is missing. Formula \eqref{big} is exactly
+the formula refuted in that lemma.
+
+Take $f_0$ to mean that both markers are missing. It is clopen
+by the same conditions on the coordinates as $h_0$. At a
+terminal no pair of marker vertices remains intact, so $f_0$
+is dense. When both markers are present, break each intact
+pair for the first index by deleting just one member of the
+pair. The two indices use disjoint pairs and these deletions
+do not change whether either auxiliary vertex set is empty.
+Thus the second marker remains present and the first disappears.
+This gives the required extension.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Take $B,\mathcal R$ as in Lemma~\ref{core} and set
+$\Tpl=\Tpl_B$. Suppose $A\notin H$. Choose a maximal omission
+of a fresh letter $p$ together with a failure of $A$ as follows.
+Start with the free model of $H$ on the letters of $A$ and
+additional fresh letters. Adjoin a new isolated least point
+$y_0$ below the free root, with all letters of $A$ false there.
+The prefix lemma \cite[Section 22]{review} gives an admissible
+model $Y$ with clopen valuations. The old root omits $A$, so
+$y_0$ omits $A$. Assign $p$ exactly to the old points.
+Thus $p$ fails just at $y_0$ and is dense on $Y$.
+
+Take $\mathcal R\star Y$. On $\mathcal R$ alone make $p$
+false everywhere, give $x$ the value $h_0$ and give $q$ the
+value $f_0$. On $Y$ alone keep the letters of $A$ and $p$
+as above, and let $q$ have the same value as $p$. Make $x$
+false there and the letters of $A$ false on $\mathcal R$.
+On a mixed point $(r,y)$ make all raw letters false except
+for the following prescription:
+\begin{equation}\label{cross}
+    (r,y)\Vdash q\quad\Longleftrightarrow\quad
+          r\in f_0,\quad r\Vdash\neg C,\quad y\Vdash p.
+\end{equation}
+This is persistent even on deleting a coordinate. The
+valuations are clopen on each part, so the product validates
+$H$ by the product lemma.
+
+$Z$ is precisely pure $\mathcal R$ and $D$ precisely pure $Y$.
+On $\mathcal R$ the formula $f$ reads $f_0$ by density.
+There $j$ reads $h_0$. It holds wherever $x$ holds, and at
+an omission of $x$ Lemma~\ref{core}(2) refutes $x\to f$.
+Also $v_A$ holds there. Thus the pure $\mathcal R$ reading
+of $b_A$ is $h_0$.
+
+The substitution fixes $p$. The entire order omitting $U$
+in \eqref{test} is therefore
+\[
+                         \mathcal R\times\{y_0\}.
+\]
+On it $[Z]b_A$ reads $h_0$. At a terminal $(t,y_0)$ of this
+order, $h$ holds, but $s,[D]q,[D]A$ all fail. If $t$ has
+colour $C$, no mixed successor forces $q$ by \eqref{cross},
+so $q\to e$ holds. Otherwise keep $t$ and advance $y_0$
+to a point forcing $p$. This gives a mixed truth of $q$,
+so $q\to e$ fails. We conclude that $b_A$ at $(t,y_0)$ has
+exactly the sign of $C$ at $t$. Relative double negation
+gives this regular colour on the whole copy of $\mathcal R$.
+Lemma~\ref{core}(3) now refutes $\sigma_A\Tpl$ at the root.
+This proves part 3. With $A=\bot$ it gives the nontrivial
+direction of part 4. Under equality all substitutions are
+simultaneous by closure under substitution.
+\end{proof}
+
+\begin{corollary}\label{premise}
+Suppose $H\ne\ML$. For any formulas $L,A$ avoiding $p,q,x$,
+even when they share letters,
+\[
+        (L\to\sigma_A\Tpl)\in H
+                 \quad\Longleftrightarrow\quad (L\to A)\in H .
+\]
+Thus $A$ is the weakest sufficient premise for $\sigma_A\Tpl$
+among all formulas in the remaining letters, modulo $H$.
+\end{corollary}
+\begin{proof}
+Under $A$, $b_A$ coincides with $h$ throughout the cone.
+Use $\sigma_\top\Tpl\in H$ for one direction. If $L\to A$
+is missing, structural completeness gives a substitution
+$\theta$ proving $L$ and leaving $A$ unproved. Rename its
+finitely many relevant input letters away from $p,q,x$ and
+fix these three letters. Then
+$\theta(\sigma_A\Tpl)=\sigma_{\theta A}\Tpl$ is unproved
+by Theorem~\ref{main}. This excludes $L\to\sigma_A\Tpl$.
+\end{proof}
+
+\section{A fixed meet on two letters}
+
+\begin{theorem}\label{short}
+In the notation of Section 1, both
+\[
+       \lambda_0=(\neg p,\top),\qquad
+       \gamma_0=(f,z\lor(z\to f))
+\]
+are simultaneous. So is every iterate of
+$\delta=\lambda_0\land\gamma_0$ of exponent at least two.
+But
+\[
+       H=\ML \quad\Longleftrightarrow\quad
+                       \delta\text{ is simultaneous}.
+\]
+Under strict inclusion the theorem $\Tpl$ of
+Theorem~\ref{main} witnesses failure for $\delta$ as well.
+\end{theorem}
+\begin{proof}
+For $\lambda_0$ use the two signs of $p$ as in Section 2.
+For $\gamma_0$ write $b=z\lor(z\to f)$. We have $f\le b$
+and $f$ is dense. Every omission of $b$ sees a point forcing
+$z$ and omitting $f$, hence forcing $b$ and omitting $f$.
+This gives the bounded map to the chain $00<01<11$.
+All three types occur, for instance on three vertices with
+$p$ true on all proper teams and $q$ true only on singletons.
+
+For the iterates the precise computation is
+\begin{equation}\label{correctsquare}
+ \delta^2\equiv_H\big(D\land b,\ e\lor(D\to b)\big),
+ \qquad \delta^3\equiv_H(Z,\top).
+\end{equation}
+Indeed $\delta$ exchanges $D,Z$ and fixes $e$, since $f$ is
+dense. Density of $b$ gives $\delta f\equiv_{\IPC} b$.
+In the free model every mixed point reaches a maximal mixed
+point by taking unions of chains of prime filters omitting $e$.
+There both pure restrictions are terminal by independent
+lifting. Thus $D\to p$ holds there, and either $q$ holds,
+giving $f$, or $q\to e$ holds, giving $z$. In either case
+$b$ holds. This proves $(b\to e)\equiv_H e$. Hence
+\[
+  \delta z\equiv_H (Z\to f)\land e
+                 \equiv_{\IPC}D\lor(Z\land f).
+\]
+Since $Z$ implies $z$ and hence $b$, the implication
+$\delta z\to b$ is equivalent in $H$ to $D\to b$.
+This yields the displayed square and, by one more application,
+the cube. Subsequent iterates alternate between $(Z,\top)$
+and $(D,\top)$.
+
+For the square, on $D$ the outputs are $(b,\top)$ and on
+$Z$ they are $(\bot,\top)$. On mixed points they are
+$(\bot,[D]b)$. This factors through the product with deletion
+of a chain of at most two points on $D$ and a singleton on
+$Z$, as in Section 2. This proves simultaneity. In general
+the square cannot be replaced by $(D,\top)$. On three vertices
+let $p$ hold on proper teams and $q$ on singletons only.
+At the full team $D$ holds but $b$ fails, since $z$ fails
+there and a two-vertex team forces $z$ and omits $f$.
+
+Suppose $H\ne\ML$. Use the model $\mathcal R$ of
+Lemma~\ref{core} and a two-element chain $Y$ with root $y_0$.
+On $\mathcal R$ alone put $p=h_0$, $q=f_0$. On $Y$ alone
+put $p$ false and let $q$ hold just at its greatest point.
+On mixed points of $\mathcal R\star Y$ put $p$ false and set
+\[
+ (r,y)\Vdash q\quad\Longleftrightarrow\quad
+       r\in f_0,\qquad r\Vdash\neg C,\qquad y>y_0 .
+\]
+The valuation is persistent and clopen on each part.
+Now $\neg\neg p$ singles out $\mathcal R$ and $\neg p$
+singles out $Y$. On pure $\mathcal R$, $z$ reads $h_0$
+and $f$ reads $f_0$. Thus $b$ reads $h_0$ there by the
+second condition of Lemma~\ref{core}.
+
+Write $P=\neg p\land f$. Then $\neg\neg P$ is $\neg p$,
+and $\neg P$ is $\neg\neg p$. On $Y$ the sole omission of
+$P$ is $y_0$. Thus the order omitting $\delta U$ in
+\eqref{test} is $\mathcal R\times\{y_0\}$, and the reading
+of $[Z]q$ under $\delta$ is $h_0$ there.
+
+At a terminal $(t,y_0)$ of this copy, the first conjunct
+of $z$ holds, since the only pure $\mathcal R$-successor
+is $t$ and $p$ holds there. Its second conjunct holds exactly
+when $t$ has colour $C$, by the prescription for mixed $q$.
+The pure successor $y_0$ forces $z$ and omits $f$,
+so $z\to f$ fails at $(t,y_0)$. Consequently $b$ has
+exactly the prescribed sign. Relative double negation
+recovers $C$ on the copy. Lemma~\ref{core} refutes
+$\delta\Tpl$. This proves the nontrivial implication,
+and substitution closure gives the other one.
+\end{proof}
+
+\subsection*{Eight necessary combinations}
+
+There is a restriction on the joint values of these two maps
+that holds locally, even after replacing their inputs by
+arbitrary formulas. Use the raw regions $D=\neg\neg p$ and
+$Z=\neg p$. The three fork positions are $D,Z$ and mixed.
+The chain records the two bits $f,b$, where $b=z\lor(z\to f)$.
+Call a mixed point an edge if maximal among the mixed points
+of the cone. Every mixed point reaches an edge by maximizing
+an omission of $e$. At an edge the two pure restrictions are
+terminals by independent lifting. In particular, $b$ holds
+at every edge. Indeed if $q$ holds then $f$ holds. Otherwise
+$q\to e$ holds there, and $D\to p$ holds by terminality.
+
+\begin{theorem}\label{eight}
+Take a cone of the free model with any formula values of the
+raw letters. At its root observe formulas on the two outputs
+$P=\neg p\land f$ and $b$ of $\delta$. If some finite list
+of these observations has no simultaneous realization at the
+root of a valued finite simplex, all eight indicated positions
+must occur in the cone:
+\[
+\begin{array}{c|ccc}
+     &00&01&11\\ \hline
+ D & + &+&+\\
+ Z & \text{impossible} &+&+\\
+ \text{mixed} &+&+\ \text{at an edge}&+\ \text{at an edge}
+\end{array}
+\]
+For realizations the two output letters are valued directly.
+Occurrence of the eight positions alone is possible on a
+simplex, and the minimum size for this is five vertices.
+\end{theorem}
+
+\begin{proof}
+We give some details of the finite realization argument.
+On any rooted order, a finite list of persistent predicates
+that are jointly cofinal permits finite realization of any
+finite list of formulas in them. Here jointly cofinal means
+that every point reaches a point forcing all the predicates.
+Filter by the recorded subformulas and the predicates, ordering
+records by inclusion. An implication in a record remains in
+a larger one and satisfies modus ponens there. A missing
+implication has an original witness. This proves preservation
+of the list. There is a greatest record, because wherever
+all predicates hold their values stay constantly true.
+A finite rooted order with a greatest element is covered by
+a simplex. For a nonsingleton use one vertex for each
+nonextremal point and two spares. The full team denotes the
+root. If the omitted vertices are a nonempty chain of interior
+points, use its greatest member. Otherwise use the greatest
+point of the order. One can extend any chain by a higher
+interior point or drop a spare to reach the top.
+
+The same filtration works for a product with deletion with
+jointly cofinal predicates on each side separately, when
+the output bits on pairs are functions of the recorded
+predicates at the two coordinates, increasing in those bits.
+For clarity, close the observation list under subformulas.
+A formula on the mixed part is a finite union of rectangles
+of formula upsets on the two factors, with truth constants
+allowed. For an implication, a mixed violation is a finite
+union of rectangles whose sides are differences of formula
+upsets. Excluding the downward closure of such a rectangle
+amounts to a disjunction of the corresponding side implications.
+Violations on a pure part are excluded by the pure implication
+on that side. This gives the claim by induction. Filter both
+sides by the resulting finite lists including their subformulas.
+Persistence towards the pure parts is preserved since every
+record has an original representative. The product of the
+covers on disjoint sets now gives the required simplex.
+
+We can assume both signs of $p$ occur. On pure $D$ we have
+$P$ false and $b=p\lor(p\to f)$ dense. On pure $Z$ we have
+$P=f$ dense and $b$ true. Each pure side alone is thus easy.
+The only possible missing positions we must exclude are $00$
+on $D$, $01$ on $Z$, and each of the two edge types.
+Indeed $D$ with $00$ sees $01$ there by the chain property.
+Both pure sides reach $11$, and the root has $00$ if it
+sees a $D$-point of that type.
+
+On the mixed cone write $u=[Z]f$ and $v=[D]b$. Here we mean
+the induced order of mixed points above the root, including
+the root. A mixed point sees, on pure $Z$, the true state
+of $f$ and also the false state just when $u$ fails. On
+pure $D$ it sees the true state of $b$ and also the false
+state just when $v$ fails. Each individual pure state
+determines its whole theory in the output alphabet.
+On the mixed order the three predicates $u,v,b$ are jointly
+cofinal by the edge observation.
+
+Suppose $00$ on $D$ is absent. Then $v$ is constantly true.
+Filter the mixed order for $u,b$ and the requested formulas.
+In detail, translate an implication to the implication of
+the two mixed translations conjoined with tests excluding
+violations at accessible pure states. These additional tests
+are constants or $u$, by the preceding description. Mixed
+atoms read $P$ false and $b$ unchanged. Use the simplex
+realization above, with an extra vertex of sign $D$. The
+original vertices have sign $Z$. On their nonempty teams set
+$P=u,b=\top$. On the extra vertex put $P=\bot,b=\top$.
+On mixed teams set $P=\bot$ and take $b$ from the original
+team. Every team of original vertices reaches one with $u$
+true, so the pure states are exactly the prescribed ones.
+This realizes all translations.
+
+If $01$ on $Z$ is absent, $u$ is constantly true. Use the
+same argument on the mixed predicates $v,b$ with one extra
+$Z$-vertex forcing both letters. On the $D$-teams use
+$P=\bot,b=v$ and on the mixed teams $P=\bot$ and the
+recorded $b$. Persistence holds since $b$ implies $v$.
+Here the auxiliary pure tests in the translation are constants
+or $v$. This disposes of both pure exceptions.
+
+If there is no edge of type $11$, no mixed point forces $f$.
+In particular no mixed point forces $q$, so on mixed points
+$z=[D]p$. Every such point sees an edge forcing $z$ and
+omitting $f$. Thus $b=z=[D]p$ on mixed points.
+All mixed readings now depend only on the two least
+restrictions. Use the product with deletion with predicates
+$p,b$ on $D$ and $f$ on $Z$. They are jointly cofinal on
+their respective sides. The product argument applies by
+the bounded map of Section 2.
+
+Finally suppose there is no edge of type $01$. All edges
+force $f$. Every opposite pair of terminals can occur as
+the restrictions of an edge. First lift the two terminals
+independently, then maximize while mixed. Their values of
+$q$ must agree since the edge forces $q\lor\neg q$. Hence
+all terminals agree. Some terminal forces $q$ because $f$
+fails somewhere on $Z$. Therefore all edges force $q$ and
+$z$ fails everywhere mixed. On mixed points $b=z\to f$
+now reads exactly
+\[
+                         [D](p\to f)\land [Z]f .
+\]
+Use $p\to f,b$ on $D$ and $f$ on $Z$, again jointly cofinal
+on each side. The same product argument finishes the proof
+of necessity.
+
+For the size assertion, the $D$-part needs three vertices
+to realize the three strictly increasing chain values. The
+$Z$-part needs two. For equality use three $D$-vertices and
+two $Z$-vertices. Let $p$ hold just on the nonempty proper
+subsets of the three $D$-vertices, and $q$ just on singletons
+and one chosen mixed pair. On pure $D$ the chain has values
+$00,01,11$ on the full triple, the pairs and the singletons,
+respectively. The pure $Z$-pair has type $01$. The chosen
+edge has type $11$ and all other edges have type $01$.
+The full team has type $00$ by persistence.
+\end{proof}
+
+\begin{corollary}\label{dense}
+For the test in Theorem~\ref{short} one can additionally
+require $\neg\neg q$ on the raw inputs. More precisely,
+$H=\ML$ if and only if $\neg\neg q\to\delta L$ belongs to
+$H$ for every binary $L\in\ML$. If equality fails, a witness
+exists with both raw terminal masks $01,11$ and all eight
+combinations of Theorem~\ref{eight}.
+\end{corollary}
+\begin{proof}
+The refutation of $\delta\Tpl$ in Theorem~\ref{short}
+forces $\neg\neg q$. Its theory gives a point in the free
+model with the same failure, to which Theorem~\ref{eight}
+applies. Under equality use substitution and weakening.
+\end{proof}
+
+\paragraph{The remaining mixed values.}
+In the dense case one can read all mixed values without
+knowing the raw truth of $q$ at any nonmaximal mixed point.
+On the mixed part write
+\[
+        n=q\to e,\qquad \ell=n\to e,\qquad
+        t=[D]p,\qquad v=[D](p\to q),\qquad d=[Z]q .
+\]
+Here $n$ says that every accessible edge omits $q$, and
+$\ell$ that every accessible edge forces $q$. In fact, any
+mixed truth of $q$ reaches an edge with that truth. An
+edge omitting $q$ forces $n$. At every mixed point
+\[
+                  b=(t\land n)\lor(v\land d\land\ell)
+\]
+as a truth value. Indeed $f=q$ by density and $z=t\land n$.
+The pure tests for $z\to q$ are $v,d$. An edge omitting
+$q$ violates $z\to q$ since it forces $t,n$. If no such
+edge is accessible, $z$ fails at all mixed successors.
+This proves the identity.
+
+The example needed under strict inclusion is more specific
+still. In the product used in Theorem~\ref{short}, all edge
+signs depend only on the $\mathcal R$-terminal. On pure
+$\mathcal R$ the second output is $h_0$, on pure $Y$ it
+is true, and the two mixed sections in increasing order of
+the $Y$-coordinate are
+\[
+       h_0\land C,\qquad
+            (h_0\land C)\lor(f_0\land\neg C).
+\]
+For this calculation $h_0\to f_0$ has value $f_0$ by
+Lemma~\ref{core}(2) and $f_0\le h_0$. Thus it would suffice
+to realize every finite list of observations of these two
+outputs on a simplex for such products. Theorem~\ref{eight}
+does not give that realization when both signs and both
+pure changes are present.
+
+\paragraph{A variant whose square forgets the second letter.}
+It is possible to force a constant second output after two
+steps by changing the first step. Keep $z$ but put
+\[
+ g=[D]f\land[Z](\neg q\lor\neg\neg q),\quad
+ c=z\lor(z\to g),\qquad
+ \widehat\delta=(Z\land g,c).
+\]
+Then $\widehat\delta^2\equiv_{\IPC}(D,\top)$, and
+$\widehat\delta$ is simultaneous if and only if $H=\ML$.
+Indeed $g$ is dense, $g\le c$, and every omission of $c$
+sees a truth of $z$ omitting $g$. This again gives a meet
+of the fork map with a chain map. The substitution exchanges
+$D,Z$. It sends $g$ to
+\[
+             [Z](c\lor\neg c)\land[D](\neg c\lor\neg\neg c),
+\]
+which is provable in $\IPC$ because $Z$ implies $z$ and $c$
+is dense. This proves the square identity.
+
+For strict inclusion use the same $\mathcal R$ and replace
+the chain $Y$ in Theorem~\ref{short} by a two-vertex simplex
+with $p$ false and $q$ true just at one vertex. On pairs
+keep $p$ false and set $q$ true exactly when $r\in f_0$,
+$r\Vdash\neg C$ and $y\Vdash q$. On $\mathcal R$ the value
+of $g$ is $f_0$, so $c$ reads $h_0$. On $Y$ the sole omission
+of $g$ is its root $y_0$. Thus the order omitting
+$\widehat\delta U$ is again $\mathcal R\times\{y_0\}$.
+At each terminal of this copy the accessible pure point $y_0$
+forces $z$ and omits $g$, while a mixed truth of $q$ is
+accessible exactly for the negative sign of $C$.
+This gives the same refutation of $\widehat\delta\Tpl$.
+This version uses both signs of $q$ on $Z$, unlike
+Corollary~\ref{dense}.
+
+\section{When the input uses the same letters}
+
+The following test keeps the input formula at a specified
+pure restriction. The brackets on $L$ are outside the
+substitution. Neither $L$ nor $A$ is subject to a freshness
+condition. In particular, a letter in $A$ retains its raw
+meaning inside the substitution image in \eqref{terms}.
+
+\begin{theorem}\label{parameter}
+Suppose $H\ne\ML$, with $\Tpl$ as in Theorem~\ref{main}.
+For arbitrary $L,A$ the following are equivalent:
+\begin{align}
+      &([D]L\to\sigma_A\Tpl)\in H, \label{over}\\
+      &\big((D\land L)\to (((A\lor q\lor\neg q)\to p)\to p)\big)
+                                                              \in H .
+       \label{maxp}
+\end{align}
+In particular, if $p$ does not occur in $L,A$, these conditions
+are equivalent to $(L\to(A\lor q\lor\neg q))\in H$.
+\end{theorem}
+\begin{proof}
+In the free model \eqref{maxp} says that at every maximal
+omission of $p$ forcing $D,L$, at least one of $A,q,\neg q$
+holds. Indeed at a maximal omission the relative double negation
+with bottom $p$ simply reads its argument. Conversely, any
+failure of the relative double negation reaches such a maximal
+omission with its argument false, by maximizing after witnessing
+failure of the outer arrow.
+
+Assume \eqref{maxp}. Work above a point forcing $[D]L$.
+At any maximal omission $w$ of $U=e\lor s$, the $D$-restriction
+is a maximal omission of $p$ and the $Z$-restriction is terminal.
+Indeed an advance in either region keeping $p$ false on the
+$D$-part would lift with the other restriction unchanged.
+It would give a strict advance of $w$ still omitting $U$.
+Thus $h$ holds at $w$. At its $D$-restriction the formula
+$L$ holds and we have $A,q$ or $\neg q$. The first two
+possibilities directly give $v_A$ at $w$. In the third,
+no mixed successor can force $q$, by passing to its nonempty
+$D$-part. This gives $q\to e$, hence again $v_A$.
+It follows that $b_A$ holds at every such $w$.
+
+Every omission of $U$ extends to a maximal one by unions of
+chains. Consequently $(b_A\to U)\to U$ holds throughout this
+cone. The regular argument $C$ of \eqref{big} is constantly true
+on the $U$-omitting order, so $e_0,R,G,F$ are true there.
+This proves \eqref{over}.
+
+If \eqref{maxp} fails, let $Y$ be the cone of the resulting
+maximal omission $y_0$ of $p$, with $D,L$ true and $A,q,\neg q$
+false there. Repeat the proof of Theorem~\ref{main} on
+$\mathcal R\star Y$, retaining all given values on pure $Y$.
+On pure $\mathcal R$ use $p$ false, $x=h_0$, $q=f_0$ and set
+other letters false. In \eqref{cross} replace $y\Vdash p$
+by $y\Vdash q$. This is persistent. There is a $q$-truth
+above $y_0$ since $\neg q$ fails. Thus the negative sign
+still has its mixed witness. The same calculation refutes
+$\sigma_A\Tpl$ while $[D]L$ holds. Only the pure $Y$-values
+of $A,L$ were needed.
+
+When $p$ is absent from $L,A$, the last assertion follows
+by adding a new least point below any witness to failure of
+$L\to(A\lor q\lor\neg q)$. Copy the old root values of
+all letters except $p$, and let $p$ hold precisely off the
+new root. The reverse direction uses that any formula
+entails its relative double negation.
+\end{proof}
+
+There is a useful strengthening if we change one disjunct in
+\eqref{terms}. Define
+\[
+ r_A=((A\lor q\lor\neg q)\to p)\to p,\qquad
+ b'_A=h\land(v_\bot\lor[D]r_A),\qquad \sigma'_A=(p,b'_A).
+\]
+The three-point chain argument still works for $(a,b'_A)$.
+The composition identity is unchanged. Indeed $[D]q$ is
+still a disjunct of the second factor and the $Z$-reading
+is unchanged.
+
+\begin{corollary}\label{sharp}
+Assume $H\ne\ML$. With arbitrary $L,A$, the following conditions
+are equivalent.
+\begin{enumerate}
+\item $([D]L\to\sigma'_A\Tpl)\in H$.
+\item $([D]L\to\sigma'_A W)\in H$ for every binary $W\in\ML$.
+\item $([D]L\to(b'_A\leftrightarrow h))\in H$.
+\item $((D\land L)\to r_A)\in H$.
+\end{enumerate}
+When $L,A$ use only $p,q$, condition 4 is decided by simplices
+on at most four vertices. Four is sharp. In particular, if
+$A(p,q)\in\ML$, then $\sigma'_A$ is simultaneous for every
+candidate $H$. In contrast, for inputs $A(q,x)$ the assertion
+that $\sigma'_A$ is simultaneous for all such $A\in\ML$ is
+equivalent to $H=\ML$.
+\end{corollary}
+\begin{proof}
+From 4 one gets $[D]L\to[D]r_A$ and hence 3. Now use
+simultaneity of $(p,h)$ to obtain 2, which gives 1.
+If 4 fails, at the maximal omission $y_0$ used in
+Theorem~\ref{parameter} the formula $r_A$ is false as well.
+Thus its addition in place of $A$ does not change either sign
+in the refutation, excluding 1.
+
+Condition 4 is equivalent to the formula
+\[
+       \big(D\land L\land((A\lor q\lor\neg q)\to p)\big)\to p .
+\]
+In two letters apply the atomic conclusion theorem of
+\cite[Section 22]{review}. Its proof uses the five unary
+types in the strict cone above a maximal omission of $p$.
+For sharpness let $L=\top$ and put
+\[
+    \rho(q)=\neg\neg q\lor(\neg\neg q\to q),\qquad
+                   A=p\to\rho(q).
+\]
+Every team of size at most two forces $\rho(q)$. At a
+maximal omission of $p$ on at most three vertices, $A$
+therefore holds. On four vertices let $p$ hold on all
+proper teams only, and $q$ on just two singletons.
+A triple containing both of these vertices omits $\rho(q)$.
+It has a negative vertex and its two positive vertices
+together omit $q$ but force $\neg\neg q$. Hence the full
+team omits $A,q,\neg q$ and refutes condition 4.
+
+For binary $A(p,q)\in\ML$, condition 4 with $L=\top$ now
+holds in $H$, whether or not inclusion is strict. For
+$A(q,x)$ use the last assertion of Theorem~\ref{parameter}
+with $L=\top$ and the disjunction property. Neither $q$
+nor $\neg q$ is a theorem. Thus under strict inclusion
+simultaneity is equivalent to $A\in H$ on this second
+alphabet. A missing binary Medvedev theorem exists by
+the comparable-letter reduction, and can be renamed to
+$q,x$. Under equality every substitution is simultaneous.
+\end{proof}
+
+\section{What the chain maps remember}
+
+The chain targets are finite even though varying the valuation
+of one of them preserves an entire lattice of formulas.
+Write $\mu(L)$ for the minimum number of vertices in a simplex
+refuting $L$, with value $\infty$ when $L\in\ML$.
+
+\begin{theorem}\label{lattice}
+Let $A,B$ use any common alphabet disjoint from $p,q,x$.
+For $J=H,\ML$ separately one has
+\begin{align}
+       (b_A\to b_B)\in J
+             &\quad\Longleftrightarrow\quad (A\to B)\in J,
+                  \label{order}\\
+       b_{A\land B}&\equiv_J b_A\land b_B,\qquad
+       b_{A\lor B}\equiv_J b_A\lor b_B.             \label{latticeeq}
+\end{align}
+In particular $A\mapsto b_A$ embeds the bounded distributive
+lattice of formulas modulo $J$ into the interval
+$[b_\bot,h]$ modulo $J$, preserving the endpoints.
+The exact finite cost is
+\[
+         \mu(b_A\to b_B)=1+\max\{2,\mu(A\to B)\}.
+\]
+\end{theorem}
+\begin{proof}
+For meets use preservation by $[D]$ and distributivity.
+For joins use Kreisel--Putnam for the negative antecedent
+$D=\neg\neg p$. Monotonicity gives the implication from
+right to left in \eqref{order}.
+
+Suppose $A\to B\notin H$. Choose a cone forcing $A$ at its
+root and omitting $B$ there. Add a least point with the same
+values of the letters of $A,B$ as the old root. Collapsing
+the new point to the old root is bounded, so it preserves
+those readings. The prefix lemma ensures validity of $H$
+for the clopen valuations on this enlarged cone $Y$.
+Put $p=q=Y\setminus\{\min Y\}$ on it.
+
+Take the product with deletion of $Y$ and one vertex on which
+$p$ is false and $q$ true. On a mixed pair set $p$ false
+and give $q$ the value of $p$ on its $Y$-coordinate. Keep
+the original letters of $A,B$ false off $Y$ and let $x$
+be false. At the mixed root $h$ holds, $s,[D]q,q\to e$
+all fail and $[D]A,[D]B$ have precisely the truth values of
+$A,B$ at the root of $Y$. Hence $b_A$ holds and $b_B$ fails.
+
+On a simplex realizing a least refutation of $A\to B$, make
+the same construction, omitting the prefix. If necessary
+duplicate a vertex to have at least two, pulling back the
+old valuation by the projection. Choose $p=q$ on this side
+to hold just on proper teams. The same argument works with
+one new vertex. Conversely, at any simplex point forcing
+$b_A$ and omitting $b_B$, $h$ holds and $s,[D]q,q\to e$
+all fail. It must be mixed since $e$ implies $q\to e$.
+The $D$-part forces $A$ and omits $B$. It has at least two
+vertices since it omits $p$. At least one further vertex is
+needed for the other part. This proves the size formula
+and finishes the proof for $\ML$.
+\end{proof}
+
+For instance with $A=\top,B=\bot$ the first possible
+disagreement has three vertices. The valuation just used has
+two vertices with mask $pq$ and one with mask $q$. The only
+proper two-vertex teams with $q$ true are the two meeting
+both parts. Thus a check confined to edges would miss even
+this first disagreement.
+
+\section{Coding an arbitrary input formula on two letters}
+
+One can retain the composition identity while eliminating
+$x$ and all source letters from the resulting substitution.
+We give the details because this change affects the sizes
+of the individual orders and the first output. Continue to
+use $D,Z,e$ on the raw letters $p,q$.
+Define
+\begin{align*}
+ I_1&=\neg q,\qquad C_1=\neg\neg q,\qquad f_1=p\land q,\\
+ d_1&=(p\to f_1)\lor\big(((p\lor q)\to f_1)\to f_1\big),\\
+ T&=I_1\lor C_1\lor[C_1]d_1\lor[I_1]p .
+\end{align*}
+We use \cite[Theorem 1]{binary} in the following precise form.
+For each formula $A$ there is an effectively given binary formula
+$R_A=((L_A\to T)\to T)$ such that, for $J=H,\ML$,
+\begin{equation}\label{binarysource}
+               A\in J \quad\Longleftrightarrow\quad
+                              (D\to R_A)\in J.
+\end{equation}
+Here the implication to the right follows from $R_A\in J$
+in that result. In the converse direction the countermodel
+there has exactly the terminal assignments $10,11$, so
+$D$ holds. We can take $R_\top=\top$.
+
+Put
+\begin{align*}
+ P&=D\land T,\qquad H_0=[Z](q\lor\neg q),\qquad
+ U_1=e\lor[D]T,\\
+ V_A&=[D]R_A\lor(q\to e),\qquad
+ \eta_A=(P,H_0\land V_A).
+\end{align*}
+The tag $\neg\neg P$ is equivalent to $D$ already in $\IPC$
+because $T$ is dense. The guard $U$ in \eqref{test} thus
+becomes $U_1$ under $\eta_A$.
+
+\begin{theorem}\label{binary}
+The binary substitutions $\eta_A$ satisfy
+\[
+             \eta_B\eta_A\equiv_{\IPC}(D,H_0)
+                      \qquad\text{for all } A,B.
+\]
+They agree on both pure regions and on all two-vertex teams.
+Each is the meet of the two simultaneous substitutions
+\[
+            ([D]T,H_0),\qquad (D,V_A),
+\]
+each of which factors through an order of at most four points.
+If $H\ne\ML$, the very same theorem $\Tpl$ of
+Theorem~\ref{main} satisfies
+\[
+                  \eta_A\Tpl\in H\quad\Longleftrightarrow\quad
+                            A\in H .
+\]
+\end{theorem}
+\begin{proof}
+The first pair records two independent dense values, one per
+pure region. Take the two bits of their actual truth values,
+with the product order on $\{0,1\}^2$. Every increase of either
+bit can be made while keeping the other by independent advances
+of the two least restrictions. A missing region has its bit
+already true. This proves boundedness. The diamond has a
+simplex cover since it has a least and a greatest point
+\cite[Section 4]{review}.
+
+In the second pair every pure point forces $V_A$. A mixed
+point forcing $V_A$ sees both pure types. A mixed point
+omitting $V_A$ also sees a mixed point forcing it. Indeed
+advance the $D$-restriction to a terminal while keeping the
+other restriction. This gives $[D]T$, hence $[D]R_A$.
+Thus the two mixed types are ordered below the two
+incomparable pure types, the omission below the truth.
+This gives a bounded map to a four-point order covered by
+a three-vertex simplex. Take two vertices of one sign and
+one of the other. Send pure teams to their signs, mixed
+pairs to the higher mixed point and the whole team to the
+lower one. Both component maps are therefore simultaneous.
+
+The formula $H_0\land V_A$ is dense and equals $H_0$ on
+pure regions. Substitution by $\eta_B$ thus makes $C_1$
+true, so $T$ and $R_A$ become true. Also $Z$ is unchanged.
+The transformed second output is $[Z](H_0\land V_B)$,
+equivalent to $H_0$ by the pure reading. This proves the
+composition identity. On mixed edges $[D]T$ holds, proving
+the other agreement assertion.
+
+If $A\in H$, the second output reduces to $H_0$.
+Then $(P,H_0)$ factors through the product with deletion
+of two short chains, as for $(p,h)$ in Section 2. Suppose
+instead $A\notin H$. By \eqref{binarysource} there is
+a $D$-point forcing $L_A\to T$ and omitting $T$. Extend
+to a maximal omission of $T$, using unions of chains of
+prime theories. On the resulting cone $Y$ with root $y_0$,
+both $T,R_A$ fail at $y_0$ and $T$ holds everywhere else.
+Since $I_1$ fails at $y_0$, some successor forces $q$.
+
+Use $\mathcal R\star Y$ as before, keeping the original
+valuation on $Y$. On $\mathcal R$ alone set $p$ false and
+give $q$ the value $h_0$. Set $p$ false on pairs and put
+\[
+     (r,y)\Vdash q\quad\Longleftrightarrow\quad
+                   r\in h_0,\quad r\Vdash\neg C,\quad y\Vdash q .
+\]
+The $U_1$-omitting order is $\mathcal R\times\{y_0\}$.
+The pure $Z$-reading of the second output is $h_0$ by
+density. At each terminal of this copy, $[D]R_A$ fails.
+The disjunct $q\to e$ gives the prescribed sign exactly,
+using the accessible $q$-truth in $Y$ for the negative
+sign. Relative double negation and Lemma~\ref{core} refute
+$\eta_A\Tpl$ as claimed.
+\end{proof}
+
+\paragraph{What remains.}
+The equivalence in Theorem~\ref{main}(4) asks about the
+joint evaluation of two fixed maps. Separate boundedness
+does not give a bounded map to their ordinary product.
+For example at a point of the $D$-region the chain cannot
+have value $00$. At the free root the fork has its least
+value and the chain has value $00$, so the pair cannot lift
+the advance to the $D$ terminal with chain value unchanged.
+This observation applies even in $\ML$. Proving simultaneity
+of the fixed meet, or constructing a strictly weaker $H$
+where it fails, remains necessary for a solution by this route.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{woj} P. Wojtylak, \emph{On a problem of H. Friedman
+and its solution by T. Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{review} \emph{Finite frames and free algebras in
+Friedman's Problem 41}, \texttt{friedman41-followup-review.tex}.
+\bibitem{side} \emph{One constant pure side and the four conditions
+in the Medvedev uniqueness problem}, \texttt{ml-one-side.tex}.
+\bibitem{one} \emph{One varying edge and an entire Boolean class
+in Medvedev unification}, \texttt{ml-one-column.tex}.
+\bibitem{context} \emph{Testing a substitution in an arbitrary
+context by two copies of each factor}, \texttt{ml-context.tex}.
+\bibitem{binary} \emph{Detecting proper extensions by admissible
+rules with a fixed two-letter conclusion}, \texttt{ml-binary-extension.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,410 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\R}{\mathcal R}
+\newcommand{\forces}{\Vdash}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\Fm}{\mathrm{Fm}}
+\title{Simultaneous substitution requirements and\\
+a finite test for agreement with Medvedev logic}
+\author{Research note}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The theoremhood equations for structural completeness with the
+disjunction property form a game on signed formulas. A closed
+family of possible theories gives a solution if witnesses to each
+implication requirement are dense in it. We describe the associated
+elimination by countable ordinals. We then prove an unconditional
+agreement result. On finite simplices a modification of atomic
+values on large teams reduces a class of formulas to the right
+fragment. The method also handles a finite system of Horn clauses
+with right formulas as additional premises, including recursive
+dependencies. A finite test locates an obstruction to this
+reduction for every possible separator.
+\end{abstract}
+
+\section{The equations}
+
+Use a countable propositional language with bottom, conjunction,
+disjunction and implication. Write $\ML$ for validity on all
+simplices of nonempty subsets of finite nonempty sets in reverse
+inclusion order. An intermediate logic $H$ has the disjunction
+property when $A\lor B\in H$ entails $A\in H$ or $B\in H$.
+It is structurally complete when, for every implication outside
+$H$, there is a substitution $\sigma$ with $\sigma A\in H$
+and $\sigma B\notin H$, where $A,B$ are its premise and
+conclusion. Combining premises by conjunction yields the usual
+formulation for finite rules. We use the upper bound
+$H\subseteq\ML$ for such logics \cite{woj}.
+
+For a function $v:\Fm\to\{0,1\}$ consider the equations
+\begin{align}
+ v(p)=v(\bot)&=0,\notag\\
+ v(A\land B)&=\min(v(A),v(B)),\notag\\
+ v(A\lor B)&=\max(v(A),v(B)),\notag\\
+ v(A\to B)=1&\quad\Longleftrightarrow\quad
+    (\forall\sigma)\ v(\sigma A)\le v(\sigma B).
+ \label{eq:game}
+\end{align}
+Here $p$ ranges over letters. Finite-support substitutions suffice.
+
+\begin{lemma}
+The solutions of \eqref{eq:game} are exactly the characteristic
+functions of structurally complete intermediate logics with the
+disjunction property.
+\end{lemma}
+\begin{proof}
+The forward implication in the last equation follows for any
+logic by substitution and modus ponens, and the reverse is
+structural completeness. The other equations follow at once.
+
+Conversely $v(F)=1$ implies $v(\theta F)=1$ for every substitution
+$\theta$, by induction. For implication use the composite
+$\sigma\theta$ in the equation for $F$. On the preorder of
+substitutions with successors of $\theta$ the composites
+$\sigma\theta$, give $p$ truth at $\theta$ when $v(\theta p)=1$.
+This is persistent. Induction on $F$ now gives
+$\theta\forces F$ if and only if $v(\theta F)=1$. Thus the
+theory at the identity contains $\IPC$. Modus ponens follows
+by taking the identity substitution, and specialization to
+constants gives classical soundness. The remaining requirements
+are exactly the disjunction and implication equations.
+\end{proof}
+
+For completeness, $\ML$ is a solution. Its disjunction property
+follows by placing two countermodels on disjoint faces of a
+larger simplex and taking the union of the two atomic valuations.
+Given a countermodel to $A\to B$, restrict to a team $V$ forcing
+$A$ and omitting $B$. Label Boolean assignments of fresh markers
+surjectively by $V$. For $U\subseteq V$ the double negation $g_U$
+of the description of labels in $U$ tests whether all vertices
+of a team have labels in $U$. Replace each letter $p$ by the
+disjunction of $g_U$ for nonempty $U$ forcing $p$ in the model.
+On any simplex the map from a team to its set of labels lifts
+every nonempty subset by taking a subteam. Induction on formulas
+therefore gives the original truth on the label set. This makes
+$A$ valid, while one vertex of each label refutes the image of $B$.
+
+\section{A game and a closed-set criterion}
+
+Write $+F,-F$ for the two possible demands on $v(F)$.
+Start with $+(p\to p)$ and $-L$, with $L\in\ML$. The challenger
+selects a previously added demand. A positive conjunction or
+a negative disjunction adds both signed constituents. A negative
+conjunction or a positive disjunction adds one constituent of
+the same sign, chosen by the respondent. At $+(A\to B)$ the
+challenger chooses a substitution $\sigma$ and the respondent
+adds either $-\sigma A$ or $+\sigma B$. At $-(A\to B)$ the
+respondent chooses a substitution and adds both $+\sigma A$
+and $-\sigma B$. Demands persist and may be challenged again.
+The respondent loses upon opposite demands on one formula or
+a positive demand on a letter or bottom. Terminal negative
+demands require no further action.
+
+\begin{theorem}\label{game}
+The respondent can play forever against all challenges if and
+only if some solution of \eqref{eq:game} omits $L$.
+\end{theorem}
+\begin{proof}
+A solution supplies all choices. Conversely follow a surviving
+strategy against a schedule revisiting each demand and every
+substitution challenge to a positive implication. Such a schedule
+exists by countability, using finite-support substitutions.
+Challenging the initial positive demand with $\sigma p=F$
+requires a decision of $F$ for every $F$. No decisions clash,
+and the rules applied to all resulting demands give both
+directions of every equation.
+\end{proof}
+
+Thus following just the omitted consequents of failed implications
+misses a requirement. Every premise used for a witness must also
+be sustained against all later challenges, including substitutions
+on its own subformulas.
+
+For a second formulation, let $K_0$ be the compact set of intermediate
+logics with the disjunction property contained in $\ML$, in the
+membership topology on $\{0,1\}^{\Fm}$. The defining conditions
+are closed since each violation has a finite witness. One may
+also impose any fixed list of theorems known to hold in all
+solutions. Write $[F]$ for membership of $F$, and put
+\[
+ O_{A,B}=[A\to B]\ \cup\
+      \bigcup_\sigma\bigl([\sigma A]\setminus[\sigma B]\bigr).
+\]
+This is open. Define closed sets by
+\[
+ K_{\alpha+1}=\bigcap_{A,B}\overline{K_\alpha\cap O_{A,B}},
+       \qquad K_\lambda=\bigcap_{\alpha<\lambda}K_\alpha
+                         \quad(\lambda\text{ a limit}).
+\]
+
+\begin{theorem}\label{baire}
+The sequence stabilizes at a countable ordinal. Its stable value
+is the closure of all solutions of \eqref{eq:game}. A second
+solution exists if and only if for some $L\in\ML$ there is a
+nonempty closed $K\subseteq K_0\setminus[L]$ in which every
+$O_{A,B}$ is relatively dense.
+\end{theorem}
+\begin{proof}
+The sets decrease. At every strict successor step a basic open
+set meets the earlier closed set and misses the later one.
+Distinct steps require distinct basic open sets, so some countable
+step is stationary. Every solution survives by induction.
+In the stationary compact metrizable space each $O_{A,B}$ is
+relatively open and dense, so their intersection is dense by
+the Baire theorem. This intersection consists exactly of the
+surviving solutions. The same argument works in any $K$ in the
+last assertion, and conversely a single solution omitting $L$
+gives such a closed set.
+\end{proof}
+
+\section{Right formulas and large teams}
+
+Fix any solution $H$. The right fragment $\R$ is generated by
+constants, conjunction, disjunction, and implication with
+arbitrary antecedent and right consequent. In particular it
+contains every negation and is substitution closed. On $\R$
+the logics $H$ and $\ML$ agree. Indeed induct on the right
+construction, uniformly in substitutions. Use the disjunction
+property of $\ML$ for a disjunction. If $A\to R$ is outside
+$H$, a witness substitution makes $A$ a theorem of $H$ while
+leaving $R$ unproved. The substituted consequent is outside
+$\ML$ by induction, excluding the original implication from
+$\ML$.
+
+A team in a simplex is a nonempty set of vertices. Truth passes
+to nonempty subteams. Set $b(\bot)=b(\top)=1$ and recursively
+\[
+  b(R\land S)=\max(b(R),b(S)),\qquad
+  b(R\lor S)=b(R)+b(S),\qquad b(A\to R)=b(R).
+\]
+\begin{lemma}\label{bound}
+Every failure of $R\in\R$ on a simplex has a witnessing subteam
+of size at most $b(R)$. Thus two valuations agreeing on teams
+of size at most $b(R)$ agree on $R$ everywhere.
+\end{lemma}
+\begin{proof}
+For a conjunction choose a failed conjunct. For a disjunction
+take the union of the two small witnesses. Both failures persist
+under enlargement. For a failed implication take a subteam
+forcing the premise and omitting its consequent, then a small
+witness to the latter failure. The premise persists to this
+subteam. On a small team the entire generated model agrees for
+the two valuations. If either valuation made $R$ false, the
+small witness would give a failure for the other as well.
+\end{proof}
+
+Consider formulas $F$ built with the following indicated parse:
+right formulas as coefficients, exposed letters, conjunction,
+disjunction, and implications $A\to B$ where $A$ is left intact
+and $B$ is built by the same rules. Thus no restriction on $A$
+is needed to form the parse. For a finite set $D$ of letters
+containing all exposed letters and right formulas $T_p$ for
+$p\in D$, define $F_T$ by replacing just the exposed occurrences
+of $p$ by $T_p$. Leave the coefficients and all the antecedents
+$A$ unchanged. Then $F_T\in\R$ whatever those antecedents are.
+
+Given a simplex model $M$ and an integer $N\ge1$, replace each
+vertex by $N+1$ copies and write $\pi$ for the projection to
+the original vertices. Initially pull back all letters along
+the team map $Y\mapsto\pi Y$. This map is bounded since every
+nonempty subset of the image lifts to a subteam. Consequently
+all formulas initially have exactly their original values on
+the projected team. Now keep all small-team values, and on
+teams $Y$ with $|Y|>N$ change the values of letters in $D$ to
+\begin{equation}\label{cut}
+             Y\forces p\quad\Longleftrightarrow\quad
+             M,\pi Y\forces p\land T_p .
+\end{equation}
+Other letters are left unchanged. Call the result $M_{N,T}$.
+The prescription is persistent, including when one passes to
+a small team. By Lemma~\ref{bound} any specified right formula
+$R$ with $b(R)\le N$ still agrees on every team with its value
+on the projection. In particular no new failure of such a formula
+is possible, even if its antecedents contain changed letters.
+
+\begin{lemma}\label{transfer}
+Suppose $M,U\nf F_T$. Assume $N$ bounds the weights $b(R)$ of
+all indicated right coefficients in $F$. Suppose, for each
+antecedent $A$ of the indicated implications and each nonempty
+$V\subseteq U$, that
+\[
+      M,V\forces A\quad\Longrightarrow\quad
+                     M_{N,T},\pi^{-1}V\forces A.
+      \tag{*}
+\]
+Then $M_{N,T},\pi^{-1}U\nf F$.
+\end{lemma}
+\begin{proof}
+Induct on the parse. Coefficients retain their values. At
+an exposed letter the complete inverse image is large, so
+failure of $T_p$ forces failure of $p$ by \eqref{cut}. The
+lattice clauses are immediate. If an implication fails, take
+a witnessing subteam $V$ in the original model. Its complete
+inverse image retains the premise by $(*)$ and fails the
+consequent by induction.
+\end{proof}
+
+\section{Two agreement results}
+
+First put $T_p=\bot$ for every $p\in D$ and write $F_0$ for
+the resulting formula. Call an antecedent stable for this change
+if for each finite simplex model $(*)$ holds on every nonempty
+team once $N$ is large enough for that model.
+
+\begin{theorem}\label{erase}
+If all the indicated antecedents are stable then
+\[
+               F\in H\quad\Longleftrightarrow\quad F\in\ML
+                    \quad\Longleftrightarrow\quad F_0\in\ML .
+\]
+In particular one can use any of the following antecedents,
+or their conjunctions and disjunctions:
+\begin{enumerate}
+\item Formulas whose failures on simplices always have a
+subteam witness of uniformly bounded size, including all
+formulas equivalent modulo $\ML$ to right formulas.
+\item Formulas in which the letters of $D$ occur only negatively.
+\item Formulas $(p\land B)\to C$ for $p\in D$ and arbitrary
+$B,C$, including $p\to C$ up to equivalence.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+If $F_0\notin\ML$, take a countermodel and choose $N$ large
+enough for the finitely many antecedents and coefficients.
+Lemma~\ref{transfer} refutes $F$ on a simplex. Conversely
+$F_0\in\ML$ gives $F_0\in H$ by right agreement, and
+$F_0\to F$ is intuitionistically provable by the indicated parse.
+
+The first class is stable by the same two-valuation argument as
+Lemma~\ref{bound}. In the second, negative polarity means the
+usual reversal in the antecedent of an implication.
+Shrinking the truth sets of letters in $D$ preserves truth
+by the simultaneous induction for positive and negative
+polarity. In the third, at every large team the antecedent of
+the displayed implication is false. On smaller teams the entire
+generated model is unchanged. Hence an initially true implication
+stays true. Stability is preserved by finite conjunctions and
+disjunctions.
+\end{proof}
+
+For example, $p\to q$ can have arbitrarily large minimal failures,
+by making $p$ true everywhere and $q$ false only at the whole
+team. It is nevertheless stable when $p\in D$. The premise
+$\neg\neg p\to p$ need not be stable. Start with $p$ everywhere
+true and then erase it on the large teams. The next result
+allows this premise as part of a common hypothesis.
+
+Let $\Gamma$ be a finite conjunction of clauses
+\begin{equation}\label{horn}
+          \left(R_i\land\bigwedge_{q\in L_i}q\right)\to p_i,
+          \qquad R_i\in\R,\quad L_i\subseteq D,\quad p_i\in D.
+\end{equation}
+The coefficients $R_i$ may themselves involve any letters.
+Define right formulas, with empty joins and meets interpreted
+as bottom and top, by
+\[
+    T_p^0=\bot,\qquad
+    T_p^{s+1}=T_p^s\lor
+          \bigvee_{i:p_i=p}\left(R_i\land
+                          \bigwedge_{q\in L_i}T_q^s\right),
+                  \qquad T_p=T_p^{|D|}.
+\]
+At a point the letters $p$ with $T_p$ true form the least set
+closed under the rules $L_i\Rightarrow p_i$ for which $R_i$
+is true at that point. Indeed each nonstationary step adds a
+letter. The values of the coefficients are read in the given
+model and remain fixed during this computation.
+
+\begin{theorem}\label{hornresult}
+Suppose each indicated inner antecedent of $F$ satisfies $(*)$
+for \eqref{cut} with these $T_p$ on every finite simplex model
+for all sufficiently large $N$. In particular one may use
+antecedents of the first two classes of Theorem~\ref{erase}.
+Then
+\[
+   \Gamma\to F\in H
+     \quad\Longleftrightarrow\quad \Gamma\to F\in\ML
+     \quad\Longleftrightarrow\quad \Gamma\to F_T\in\ML .
+\]
+\end{theorem}
+\begin{proof}
+By induction on $s$, intuitionistic logic proves
+$\Gamma\land T_p^s\to p$ for every $p\in D$. Consequently
+$\Gamma\to F_T$ entails $\Gamma\to F$ intuitionistically.
+Since $\Gamma\to F_T$ is right, this proves the implication
+from the last condition to the first.
+
+Suppose $\Gamma\to F_T$ fails. Restrict to a team forcing
+$\Gamma$ and omitting $F_T$. Choose $N$ as in
+Lemma~\ref{transfer}, also large enough for all $b(R_i)$.
+The lemma gives failure of $F$ on the full inverse image.
+We check $\Gamma$ on that image. All small subteams preserve
+the original valuation and hence satisfy the clauses. At any
+large subteam $Y$, let the premise of a clause hold. Then
+$R_i$ holds at $\pi Y$ by Lemma~\ref{bound}, and each
+$q\in L_i$ and its $T_q$ hold there by \eqref{cut}.
+The original clause gives $p_i$ at $\pi Y$, and closure
+gives $T_{p_i}$ there. Thus $p_i$ holds at $Y$, as required.
+This proves failure of $\Gamma\to F$ on a simplex.
+\end{proof}
+
+For instance this result handles a common hypothesis containing
+$\neg\neg p\to p$, $p\to q$ and $q\to p$. Here $T_p$ and $T_q$
+both reduce to $\neg\neg p$. Multiple entries and cycles among
+the head letters cause no change in the construction.
+
+\section{A finite obstruction for every proposed separator}
+
+\begin{corollary}\label{obstruction}
+Suppose $\Gamma\to F\in\ML\setminus H$, allowing an empty
+$\Gamma$ and using the parse and right formulas above.
+Put $b=b(\Gamma\to F_T)$ and let $N$ be the maximum of $1$,
+all $b(R_i)$ in \eqref{horn} and the weights of all indicated
+right coefficients of $F$. There is a valued simplex on at most
+$b$ vertices forcing $\Gamma$ and omitting $F_T$ at its root.
+For every such countermodel, some indicated antecedent of $F$
+is true at some team and fails at its complete inverse image
+in $M_{N,T}$. This holds also for each larger choice of $N$.
+\end{corollary}
+\begin{proof}
+If $\Gamma\to F_T$ belonged to $\ML$, right agreement and
+the intuitionistic entailment in Theorem~\ref{hornresult}
+would put $\Gamma\to F$ in $H$. Find a small witness to its
+failure by Lemma~\ref{bound}, then pass to a witnessing
+subteam. If all antecedents were preserved, the same
+construction as in Theorem~\ref{hornresult} would contradict
+$\Gamma\to F\in\ML$.
+\end{proof}
+
+Thus one can check a proposed reduction by a finite enumeration,
+using only the letters involved and at most $b(N+1)$ vertices
+after duplication. In the fragments of Theorems~\ref{erase}
+and~\ref{hornresult} it suffices to test the right projection
+on at most $b$ vertices. Outside those fragments the loss of
+an antecedent is only a necessary condition on a separator.
+For example erasing the exposed consequent of $p\to p$ yields
+$\neg p$ and the antecedent may be lost, although $p\to p$
+is intuitionistically valid.
+
+The game criterion would require a consistent response to every
+later challenge in addition to such a finite obstruction. These
+results do not establish whether any solution differs from $\ML$.
+
+\begin{thebibliography}{9}
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman and
+its solution by T.~Prucnal}, Reports on Mathematical Logic 38
+(2004), 69--86.
+\end{thebibliography}
+\end{document}
+
+

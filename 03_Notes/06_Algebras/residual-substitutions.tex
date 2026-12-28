@@ -1,0 +1,757 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={Iteration in the finite residual},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}Residual substitutions}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 27 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\pro}{\mathbin{\odot}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\Jfin}{H_{\rm fin}}
+\newcommand{\ct}{2^{\aleph_0}}
+\newcommand{\negR}{\mathord{\sim}}
+\newcommand{\rhoF}{\rho_{\mathrm{fin}}}
+\newcommand{\rg}{\mathcal G}
+\newcommand{\sub}{\mathcal M}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\imp}{\Rightarrow}
+\newcommand{\D}{\mathcal D}
+\newcommand{\BS}{\mathcal B}
+\newcommand{\nil}{\varnothing}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\ssr}{\mathord{\mathsf{s}}}
+\newcommand{\rad}{\mathcal R}
+\newcommand{\rb}[1]{[#1]}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 27 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries Iteration in the finite residual\par}
+\vspace{5pt}
+{\large\color{slate}A single substitution, an exact variable count and a direct limit of free algebras\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+Let $H$ be a structurally complete intermediate logic with disjunction.
+Write $J$ for its finite-model logic or for Medvedev logic.
+Assume $H\ne J$. In the countably generated free algebra of $H$
+one fixed substitution sends each letter to a regular element or to
+a member of the kernel filter for $J$. A single formula in the
+filter stays strictly below top through every iterate. Its $n$th
+iterate needs exactly $n+2$ input letters to remain below top under
+a further substitution. The direct limit along this endomorphism
+has a nontrivial finite residual, and every homomorphism from it
+to a free $H$-algebra factors through its finite-residual quotient.
+We characterize the theory of a larger class of such algebras
+and recover $H$ from it. The results are conditional and do not
+decide uniqueness.
+
+\section{The question and the construction}
+
+Throughout, $H$ is substitution closed and intermediate. Its
+disjunction property means that if $P\lor Q\in H$, then $P\in H$
+or $Q\in H$. We use structural completeness in the form
+\[
+ P\to Q\notin H \quad\Longrightarrow\quad
+   (\exists\tau)\,(\tau P\in H,\ \tau Q\notin H).
+\]
+Let $\ML$ be the logic of the finite simplices, the nonempty subsets
+of a finite nonempty set ordered towards smaller sets. Let $\Jfin$
+be the logic of all finite Heyting algebras validating $H$.
+We have $H\subseteq\Jfin\subseteq\ML$ \cite{woj,res}.
+For $J\in\{\Jfin,\ML\}$ write
+\[
+ B=F_H(\omega),\qquad
+ R_J=\{b\in B:b\mapsto 1\text{ under }B\to F_J(\omega)\}.
+\]
+For $\Jfin$ this is the $1$-class of the finite residual of $B$.
+An element is regular when it equals its double negation.
+
+\begin{theorem}\label{main}
+If $H\ne J$, there are a formula $T\in J$, an endomorphism
+$\sigma$ of $B$ and a fixed finite list of letter positions
+repeated in blocks $0,1,\ldots$ such that
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+\item Each marker goes to its double negation. Each other
+letter $p$ goes to $p\lor T'$ where $T'$ is the copy of $T$
+in the next block.
+\item For every $n\ge0$, $\sigma^nT\in J\setminus H$. Moreover
+\[
+  \min\{k:(\exists \lambda:B\to F_H(k))\
+                          \lambda(\sigma^nT)\ne1\}=n+2 .
+\]
+\end{enumerate}
+\end{theorem}
+The substitution has infinite support. Each of its images is a
+finite formula and only $n+1$ blocks occur at step $n$.
+The distinction from iterating a substitution on a fixed finite
+alphabet \cite{scalar,graph} is measurable in the exact minimum.
+
+\section{A translation and a specialization}\label{trans}
+
+We recall the facts on which the argument depends. The dual space
+of a Heyting algebra is ordered by inclusion of prime filters.
+Clopen upsets are its truth values. We use cones in these spaces
+and call a space an $H$-space when it validates $H$ for these
+valuations. Any clopen upset of a closed upset extends to one
+of the ambient space by compactness and order separation.
+In the free case disjunction gives a least point and maximal
+points are Boolean assignments. We call them terminals.
+A regular guard tests the values at all accessible terminals.
+
+We use the following standard consequences in this problem,
+with the structural-completeness and prime-filter proofs in
+\cite[Section 2]{res}. A possible regular guard $G$ gives a
+least successor $x[G]$ satisfying it. This uses Kreisel--Putnam.
+When possible, $G\to P$ reads $P$ at $x[G]$. The pair of
+restrictions to complementary regular guards is a bounded map
+onto the product with deletion of the two pure cones. This uses
+the strong union scheme. In that product an extension can
+advance or delete either coordinate, keeping at least one.
+An impossible restriction is a deleted coordinate. A bounded map
+is increasing and sends each cone onto the corresponding cone.
+Products with deletion of rooted $H$-spaces are $H$-spaces.
+Their pieces for fixed retained coordinates are clopen, and
+clopen valuations restrict to clopen valuations on fixed slices.
+
+Take $A$ in $m$ letters. In a fresh block
+$(q,d,h,z_1,\ldots,z_m)$ put
+\[
+ \begin{gathered}
+ C=\neg\neg q,\qquad I=\neg q,\qquad e=C\lor I,\qquad
+ [C]b=C\to b,\qquad [I]b=I\to b,\\
+ E=e\lor[C]d,\qquad Z=E\lor[I]h,\qquad
+ \mathcal T(A)=(A^E(\mathbf z)\to Z)\to Z .
+ \end{gathered}
+\]
+Here $A^E$ replaces bottom by $E$ and each letter by $E\lor z_i$,
+preserving the three binary operations. It holds on $E$ and reads
+$A$ on the induced order omitting $E$, by induction. This is
+the guard translation of \cite{two}. The following calculation
+will allow its iteration.
+
+\begin{lemma}\label{transfer}
+For $K=H,\Jfin,\ML$ one has $A\in K$ if and only if
+$\mathcal T(A)\in K$. Also $A\in L$ implies admissibility in $L$
+of the rule $(A^E(\mathbf z)\to Z)/Z$ for every intermediate
+extension $L$ of $H$.
+\end{lemma}
+\begin{proof}
+For admissibility suppose the substituted premise holds in $L$
+and the substituted $Z$ fails at a prime theory of the free $L$-algebra. Keep the notation
+for the substituted formulas. Take the least $I$-restriction $s$
+and a maximal omission $t$ of $d$ above the least $C$-restriction.
+They exist by failure of $Z$, compactness and closed order.
+On $(\up s)\pro(\up t)$ retain the raw values on the pure parts
+and make raw letters false on mixed pairs. This specific valuation
+validates $L$. Indeed it pulls back under the two restrictions
+on the original cone, followed by passage to a preimage of the
+chosen pair. A raw letter $b$ pulls back to
+$(I\land b)\lor(C\land b)$. The guards are still correct, since
+all terminal values are unchanged. The product root omits $Z$ and
+the order omitting $E$ consists of $(x,t)$ for $x\ge s$.
+There the readings are clopen on $\up s$. Thus $A\in L$ contradicts
+the substituted premise at that root. Structural completeness
+gives $\mathcal T(A)\in H$ when $A\in H$.
+
+Suppose $A\in\Jfin$ and the translation fails on a finite
+$H$-frame. Keep the premise $A^E\to Z$ and maximize an omission
+of $Z$. In that cone the order omitting $E$ validates $H$.
+Otherwise use a failing $H$-theorem $P$, its valuation extended
+by truth on $E$, and the same guards. Then $P^E\to Z$ holds
+since only the root omits $Z$, contradicting $\mathcal T(P)\in H$.
+This finite order therefore validates $A$, a contradiction.
+On a simplex at such a maximal omission the entire $C$-part is
+a minimal omission of $d$. The teams omitting $E$ are exactly
+that part with any nonempty subteam of the $I$-part. This proves
+the forward implication for $\ML$.
+
+For the converse use the specialization in Lemma~\ref{special}
+with $r=\bot$. Take a rooted countermodel of $A$ for the respective
+logic and add
+one $C$-vertex by product with deletion. Mark the original
+factor $I$ and keep its input values there, using arbitrary
+persistent extensions elsewhere. Both guards occur and
+$[I]A$ fails at the joint root. This contradicts the specialization.
+The product of a simplex and a vertex with deletion is a simplex.
+\end{proof}
+
+\begin{lemma}\label{special}
+Add the same disjunct $r$ to $d,h,z_1,\ldots,z_m$.
+Specialize the undisjoined variables by
+\[
+              d=\bot,\qquad h=A(\mathbf p),\qquad z_j=[I]p_j .
+\]
+Here $r,\mathbf p$ and the marker are held fixed. The result is
+equivalent over $H$ to
+\begin{equation}\label{collapse}
+                 [C]r\ \lor\ [I](r\lor A(\mathbf p)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $E'=e\lor[C]r$. On its omission region $r$ fails,
+so the new readings are just $[I]p_j$. The projection
+$x\mapsto x[I]$ there is bounded. To advance the $I$-restriction,
+hold the $C$-restriction fixed, which keeps $[C]r$ false.
+Consequently the translated inner formula reads $E'\lor[I]A$.
+It entails the new $Z$. The outer implication therefore reads
+$Z$, which is \eqref{collapse} since each pure guard entails
+one of the displayed disjuncts.
+\end{proof}
+
+\section{An infinite orbit of a single substitution}\label{orbit}
+
+Use copies $T_i=\mathcal T(A)$ on pairwise disjoint blocks
+indexed by $i\ge0$. Write $\sigma$ for the simultaneous substitution
+\[
+ \sigma q_i=\neg\neg q_i,\qquad
+ \sigma x=x\lor T_{i+1}
+    \quad(x\in\{d_i,h_i,z_{i,1},\ldots,z_{i,m}\}).
+\]
+The sequence $T_i$ has a fixed template, and all $T_i$ use raw
+letters only from their own block. By induction
+\begin{equation}\label{acc}
+ \sigma^n x=x\lor R_{i,n},\qquad
+ R_{i,n}=\bigvee_{0\le j<n}\sigma^jT_{i+1}.
+\end{equation}
+The empty join is bottom. The guard of block $i$ does not change,
+and $R_{i,n}$ uses no letters of this block.
+
+\begin{proposition}\label{path}
+If $A\notin H$, all $\sigma^nT_i$ lie outside $H$.
+One may replace the source of the first block by any other
+$P\notin H$, keeping the tail unchanged.
+\end{proposition}
+\begin{proof}
+By induction and disjunction $R_{i,n}\notin H$. Specialize only
+block $i$ as in Lemma~\ref{special} with fresh $\mathbf p$.
+Neither disjunct of \eqref{collapse} is in $H$. Setting $q_i$
+to top in the first would give $R_{i,n}$, and setting it to
+bottom in the second would give $R_{i,n}\lor A$. Disjunction
+proves the assertion. This also handles $n=0$. The argument at
+the first block uses only the nonmembership of its own source
+and of the tail disjunction, so the source may be changed there.
+\end{proof}
+
+If $A\in J\setminus H$, Lemma~\ref{transfer} shows that the whole
+orbit belongs to $J$. In particular for $J=\Jfin$ all nonmarker
+images are $1$ in every finite image of $B$.
+
+\section{Counting the input variables}\label{count}
+
+On an order whose points have maximal extensions, the support of
+a point is the set of terminals above it. On the dual of a
+$k$-generated algebra these are distinct Boolean assignments to
+the generators, so their number is at most $2^k$.
+
+\begin{lemma}\label{split}
+In any $H$-space a failure of $\sigma^nT_i$ requires at least
+$2^{n+1}$ distinct terminals. At the end of $n$ splittings
+there are $2^n$ points with pairwise disjoint supports, each
+omitting $T_{i+n}$ and each seeing both signs of its marker.
+\end{lemma}
+\begin{proof}
+Move from a failure to a witness omitting the corresponding $Z$.
+Its $C$-restriction omits $\sigma^n d_i$ and its $I$-restriction
+omits $\sigma^n h_i$. Both exist and have disjoint supports.
+For $n>0$ both therefore omit $\sigma^{n-1}T_{i+1}$ by
+\eqref{acc}. Repeating proves the assertion. For $n=0$ the
+initial failure already sees both signs.
+\end{proof}
+
+\begin{lemma}[Two disjoint assignments, cf.\ \cite{step}]\label{empty}
+At a point of the free $k$-generator space with exactly two terminal
+assignments which share no true letter, every member of $\ML$
+in the raw alphabet holds.
+\end{lemma}
+\begin{proof}
+Use the two separate assignments as guards. Projection onto
+the product with deletion of their pure cones is bounded.
+On mixed pairs every letter is necessarily false. Thus the
+projection preserves the valuation with the mixed-false rule.
+In either pure cone all terminal assignments coincide.
+For any finite list of subformulas the records of their truths,
+ordered by inclusion, form a finite rooted order with a greatest
+element, the common terminal record. Filtration preserves the list
+by persistence and by actual witnesses for failed implications.
+Such a finite order is covered by a simplex. For distinct endpoints
+take two markers and one vertex for each interior point. Output
+the greatest point if a marker or two incomparable interior
+points are missing. Otherwise output the largest missing point,
+using the least point for no omissions. This is bounded by
+deleting a desired higher point or a marker.
+
+For clarity, matching each factor through the implication depth
+of a given formula suffices for its product. At depth zero this
+uses the mixed-false rule. Equality of types through depth $d+1$
+matches every accessible depth-$d$ type in both directions,
+since the absence of a type is expressed by an implication
+from all its true representatives to the disjunction of its
+false ones. There are finitely many representatives at each
+depth in a fixed finite alphabet, by the lattice normal form.
+Match retained coordinates independently to get the induction
+for products. Taking the two covering simplices gives a simplex
+with the required observation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Choose a binary $A(p,s)\in J\setminus H$ with
+$\neg\neg p\to A\notin H$. This is the only use of the binary
+coding lemma of \cite[section on the binary encoding]{res}.
+Indeed the coded formula belongs to $J$, and the forward
+construction from a refutation has its first input dense.
+Without binary coding the preceding orbit construction still
+applies to any separator.
+
+If $k<n+1$, Lemma~\ref{split} rules out a failure after
+substitution into $F_H(k)$. For $k=n+1$ equality in the count
+forces the $2^n$ final supports to partition the whole cube
+into pairs. One pair contains the all-false assignment.
+The instance of $T_{i+n}$ on that pair belongs to $\ML$,
+contradicting Lemma~\ref{empty}. This proves the lower bound.
+
+For the upper bound use the letters $p,s$ and $n$ independent
+markers. Apply Lemma~\ref{special} in each block from $0$
+through $n$ using the same $p,s$. Keep the first $n$ markers
+and send the last one to $\neg p$. At the last block the
+uniterated test gives
+\[
+               \neg\neg p\ \lor\ (\neg\neg p\to A(p,s)).
+\]
+This is outside $H$ by disjunction. In each earlier block the
+specialized $R_{i,j}$ is a disjunction of already treated
+failures, for $0\le j\le n-i$, and omits that block's marker.
+The two constant specializations from Proposition~\ref{path}
+still apply since this marker is fresh for $A(p,s)$.
+Backward induction proves the upper bound.
+\end{proof}
+
+\section{The direct limit and its finite residual}\label{limit}
+
+Write $\rg(D)$ for the subalgebra of a Heyting algebra $D$
+generated by its regular elements. Write $\rad_J(D)$ for the
+deductive filter generated by the values in $D$ of theorems of
+$J$. It is the kernel filter of the least congruence with
+quotient validating $J$. Write $\rhoF(D)$ for the intersection
+of the kernel filters of homomorphisms to finite algebras,
+using kernels to mean their $1$-classes. For an $H$-algebra $D$
+we have $\rad_{\Jfin}(D)\subseteq\rhoF(D)$.
+
+For the endomorphism $\sigma$ of Theorem~\ref{main} form
+\[
+ D=\varinjlim\bigl(B\xrightarrow{\sigma}B
+                    \xrightarrow{\sigma}B\xrightarrow{\sigma}\cdots\bigr),
+       \qquad j_l:B\longrightarrow D .
+\]
+Thus $j_l(x)=j_{l+1}(\sigma x)$. Equality in the limit means
+equality of the representatives at some common finite stage.
+
+\begin{theorem}\label{limitth}
+The countable algebra $D$ validates $H$, is well-connected
+($u\lor v=1$ implies $u=1$ or $v=1$), and satisfies every
+quasi-identity of $B$. It fails the $J$-theorem $T_0$ under
+the valuation $j_0$. There is a retraction $\pi:D\to\rg(D)$
+such that
+\[
+             \ker\pi=\rhoF(D)=\rad_J(D)=\rad_{\ML}(D).
+\]
+Every homomorphism to an $H$-algebra with finitely many
+maximal filters, or to a free $H$-algebra of any rank,
+factors through $\pi$.
+\end{theorem}
+\begin{proof}
+A finite list of equations holding on a tuple in $D$ holds at
+a common stage. This proves preservation of quasi-identities,
+and the same argument gives well-connectedness by disjunction
+in $B$. Proposition~\ref{path} gives $j_0(T_0)<1$.
+
+Send all nonmarkers to $1$ and keep the regularized markers.
+At every stage this gives the same assignment into the
+subalgebra of $B$ generated by the $\neg\neg q_i$. It commutes
+with the transition because each nonmarker receives a disjunction
+with itself. The resulting map splits by sending the
+regularized markers back to $j_0(\neg\neg q_i)$. Its image in
+$D$ is exactly $\rg(D)$. Indeed every nonmarker at every
+stage is dense, by its image at the next stage and classical
+validity of $T_{i+1}$. The double negation of a term is its
+Boolean evaluation on regularized inputs using regularized join.
+
+The kernel is generated by the nonmarkers $j_l(x)$. Each is
+above $j_{l+1}(T_{i+1})$ for $x$ in block $i$, so the
+kernel lies in $\rad_J(D)$. Conversely $\rg(D)$
+validates $\ML$ and is residually finite. For validity, evaluate
+terms in finitely many regular elements by the set of Boolean
+colours above a point. Least restrictions give every nonempty
+subcollection of the available colours. This realizes the
+evaluation on a simplex. For residual finiteness retain finitely
+many markers and send the others to constants in $B$. Finitely
+many regular elements generate a finite algebra by this same
+support calculation, and these specializations separate.
+
+Let $f:D\to L$ with $L$ having finitely many maximal filters
+and validating $H$. For all $i,l$,
+\[
+ f j_l(T_i)=f j_{l+n}(\sigma^nT_i).
+\]
+If the element were proper, a prime filter would omit it
+and Lemma~\ref{split} would require $2^{n+1}$ maximal
+filters for every $n$. Hence $f$ sends every such test to top,
+and so also every nonmarker. The same holds for free targets
+by postcomposing with retractions to finitely generated free
+algebras, which separate their elements. For finite targets
+outside the variety use the image of $f$. This proves the
+factorization and the kernel equalities.
+\end{proof}
+
+Every finite portion of the diagram of $D$ is consistent with
+$j_0(T_0)\ne1$ in $B$, by taking a common stage. No simultaneous
+assignment of the diagram in $B$ can keep $j_0(T_0)\ne1$.
+This concerns countably many equations. Structural completeness
+provides only the finite-premise implication.
+
+\section{Algebras generated by regular elements and kernel values}
+
+We give an intrinsic version. For an $H$-algebra $D$ put
+\[
+          P_J(D)=\langle\rg(D)\cup\rad_J(D)\rangle_D .
+\]
+This construction is natural under homomorphisms. The following
+description will also be useful for free algebras.
+
+\begin{lemma}\label{form}
+Let $\eta:D\to D/\rad_J(D)$ be the quotient. Then
+\[
+ P_J(D)=\eta^{-1}\rg(D/\rad_J(D))
+        =\{g\land r:g\in\rg(D),\ r\in\rad_J(D)\}.
+\]
+The restriction of $\eta$ to $\rg(D)$ is an isomorphism
+onto the regular-generated subalgebra of the quotient.
+\end{lemma}
+\begin{proof}
+A right formula is built from constants by meets, joins and
+implications with arbitrary antecedent and right consequent.
+Every such theorem of $\ML$ belongs to $H$. For disjunction
+use disjunction in $\ML$ by placing two refutations on disjoint
+faces. For an implication outside $H$, structural completeness
+makes the antecedent a theorem and leaves the consequent
+unproved. Induction, uniform under substitutions, gives a failure
+of that consequent in $\ML$. This proves the claim.
+
+Every regular-generated term has a right presentation. Hence
+for $g\in\rg(D)$ and $r\in\rad_J(D)$ one has $r\to g=g$.
+Indeed take a finite conjunction of $J$-values below $r$ and
+use the right theorem $((L\to G)\to G)$ for that conjunction
+$L$ of $J$-formulas and that right expression $G$. This shows
+injectivity on $\rg(D)$ by applying the result to implications.
+Regular elements lift by double negation, proving surjectivity
+onto the stated subalgebra. If $\eta x=\eta g$, then
+$x\to g\in\rad_J(D)$ gives $x\le g$ by the same identity.
+Thus $x=g\land(g\to x)$ with $g\to x\in\rad_J(D)$.
+Both reverse inclusions follow at once.
+\end{proof}
+
+\begin{proposition}\label{stationary}
+Suppose $P_J(D)=D$. Then $D/\rad_J(D)\cong\rg(D)$ by the
+preceding lemma. All homomorphisms from $D$ to $H$-algebras
+with finitely many maximal filters or to free $H$-algebras factor
+through this quotient. In particular
+\[
+            \rad_J(D)=\rad_{\ML}(D)=\rhoF(D).
+\]
+If $D$ is finitely generated over $\rg(D)$, then $D=\rg(D)$.
+\end{proposition}
+\begin{proof}
+First let $D$ have finitely many maximal filters. We show that
+every $r\in\rad_J(D)$ is top. Otherwise choose a point $x$
+of smallest support size omitting some such value. By prime-filter
+semantics some $J$-theorem fails there with inputs of the form
+$g_i\land r_i$. At every point above $x$ with strictly smaller
+support, all $r_i$ hold. On the full-support part all \(g_i\)
+have fixed values determined by that support. Moreover, every
+full point has a full successor satisfying every $r_i$.
+Indeed the test $e$ for loss of a terminal of the initial
+support is a finite join of regular elements, since the finite
+terminal set can be separated by Boolean tests. Apply
+$(\bigwedge_i r_i)\to e=e$ as in Lemma~\ref{form}.
+
+Here are details of the finite realization on this cone, a
+special case of \cite{common}. On a proper support all formulas
+in the inputs have values depending only on the support, by
+least restrictions. At each full point every proper support
+is available. Filter the full part by the subformulas of the
+failed theorem as read in the whole cone, including the bits
+for $r_i$. Order records by inclusion. There is a greatest
+record since all points where every $r_i$ holds have the same
+theory and are cofinal. Cover this finite order by a simplex
+as in Lemma~\ref{empty}. Give that simplex one terminal colour
+and adjoin one vertex per other colour. On full teams use its
+records, and on proper supports use the previously computed
+values for the inputs. Persistence follows from persistence in
+the original cone. A true implication at a full team persists
+along increases of records and holds on every accessible proper
+support. An omitted implication has its actual witness on a
+proper support or at a higher or equal record, lifted by the
+cover. Induction gives a simplex refutation, impossible.
+
+A homomorphic image of an algebra with $P_J(D)=D$ again has
+this property by naturality. An image inside an algebra with
+finitely many maximal filters still has finitely many, since
+maximal filters lift through inclusions. Thus such maps kill
+$\rad_J(D)$, as do maps to free algebras by finite-variable
+retractions. For residual finiteness of $\rg(D)$, start with a
+point distinguishing two terms. Among its accessible terminals,
+select one for each distinct pattern in the finite list of
+regular generators used by those terms. To see that the evaluation extends to all regular
+parameters, assign each of them the set of chosen terminals
+where it holds, viewed as a regular upset on the simplex of
+these terminals. Every equality between regular terms valid
+in $D$ holds on this simplex. Indeed any finite pattern of
+the selected terminals is realized as the exact set of
+patterns by a regular restriction at the original point.
+This separates the two terms and proves the kernel equalities.
+
+Finally write finitely many relative generators as $g_i\land r_i$.
+Choose finite witnesses to $r_i\in\rad_J(D)$, namely finite
+conjunctions of $J$-values below $r_i$. Express all witness
+inputs using the relative generators and finitely many regular
+elements. Include also the regular parameters used in the $g_i$.
+In the subalgebra generated by this finite list and the
+relative generators, the generators are again of the form in
+Lemma~\ref{form}, using $g_i\to(g_i\land r_i)$ in place of $r_i$.
+This finitely generated subalgebra equals its own $P_J$ and
+has only finitely many maximal filters. By the first part the
+relative generators already lie in $\rg(D)$.
+\end{proof}
+
+\begin{theorem}\label{scatter}
+Let $P_J(D)=D$. Call a point ordinary if its prime filter contains
+$\rad_J(D)$. If $x$ is not ordinary and $K$ is any compact
+scattered set of terminals, some nonordinary $y\ge x$ sees no
+member of $K$. Thus the support of $x$ contains a nonempty
+perfect set. For countable $D$ it has cardinality $\ct$.
+There is no maximal nonordinary point, and a nontrivial
+$\rad_J(D)$ is never a finitely generated filter.
+\end{theorem}
+\begin{proof}
+We first exclude one terminal $t$ above $x$. Take a $J$-theorem
+failing at $x$, with inputs $g_i\land r_i$ as in Lemma~\ref{form}.
+Colour the terminals by the finitely many regular elements used
+in the $g_i$. If every point above $x$ omitting any $r_i$ sees
+$t$, all such points see its colour $c$. We give the common
+colour argument of \cite{common} for this situation.
+
+Let $S$ be the full set of colours at $x$. On its full-colour
+successors $z$ use predicates $P_{i,U}$ for $r_i$ at $z[U]$
+for $\varnothing\ne U\subseteq S$. At restriction $U$, translate
+regular inputs by their constant readings, $r_i$ by $P_{i,U}$,
+and meets and joins literally. For implication put
+\[
+ (A\to B)_U=\bigwedge_{\varnothing\ne V\subseteq U}
+                         (A_V\to B_V).
+\]
+This reads truth at $z[U]$. Indeed every successor of $z[U]$
+of colour set $V$ is $z'[V]$ for some full $z'\ge z$, by
+lifting it together with the unchanged complementary restriction.
+The converse uses nested restrictions.
+
+Filter the full part by these finitely many translated subformulas
+and predicates. The records have a greatest member since the
+$r_i$ can be made true together retaining all colours, by
+Lemma~\ref{form} applied to the test for loss of a colour.
+Cover this finite order by a simplex as in Lemma~\ref{empty},
+give it colour $c$, and add one vertex per other colour.
+On a team of colours $U$ containing $c$ read $r_i$ by $P_{i,U}$
+at the image of the $c$-part. Elsewhere set all $r_i$ true.
+These values persist by inclusion of records and restriction
+to smaller $U$. The translation applies to this simplex as well,
+since deleted colours can be restored to obtain full teams.
+Its full teams project boundedly onto the filtered records,
+so we obtain a simplex refutation, impossible. Some successor
+therefore omits an $r_i$ and misses $t$.
+
+Terminal supports are compact. In the prime space, maximality
+amounts to deciding each element or its negation, a closed
+condition. Suppose every nonordinary successor sees a member
+of $K$. For each intersect its support with $K$. Among these
+nonempty compact scattered intersections minimize the ordinal of
+the last nonempty Cantor--Bendixson derivative and then its finite
+size. Such a last derivative exists by compactness, and is finite
+because it is discrete and compact. Excluding one of its points
+by the preceding argument strictly decreases this pair, since
+derivatives respect inclusion. This contradiction proves the claim.
+
+A nonscattered compact support has a nonempty perfect kernel.
+For countable $D$ the terminal space is metrizable, giving the
+cardinality assertion. Finally a principal nontrivial filter
+would give a maximal nonordinary point by maximizing omission of
+its generator. A finite set of filter generators reduces to its
+meet.
+\end{proof}
+
+\section{An increasing sequence of logics and its fixed point}
+
+In $B$ let $\sub$ consist of all substitutions with values in
+$P_J(B)$. It is a two-sided ideal in the endomorphism monoid.
+For a set of formulas $L$ put
+\[
+        W(L)=\{P:\ (\forall\tau\in\sub)\ \tau P\in L\}.
+\]
+Form $L_0=H$, $L_{\alpha+1}=W(L_\alpha)$, taking unions at
+limit ordinals. Write $L_*$ for the eventual value.
+
+\begin{theorem}\label{stable}
+Every stage is an intermediate logic with disjunction in
+$[H,\ML]$. Stabilization occurs at a countable ordinal. One has
+\[
+       L_*=\Log\{D:D\models H,\ P_J(D)=D\}.
+\]
+For a formula outside $L_*$ a countable direct limit of copies
+of $B$ along maps in $\sub$ suffices as a refuting algebra.
+If $H\ne J$, then
+\begin{equation}\label{recover}
+            \mathcal T(P)\in L_*\quad\Longleftrightarrow\quad P\in H
+                 \qquad\text{for every }P.
+\end{equation}
+In particular $L_*\subsetneq\ML$, and $L_*$ is structurally
+complete if and only if $L_*=H$.
+\end{theorem}
+\begin{proof}
+For an intermediate logic $L$ the set $W(L)$ is the theory
+of the subalgebra obtained by projecting $P_J(B)$ into $F_L(\omega)$,
+when $H\subseteq L$. Hence it is a logic containing $L$.
+Suppose that $L$ has disjunction. Given $\tau,\nu\in\sub$ with
+$\tau A,\nu B\notin L$, choose $q$ fresh for their relevant
+images and use $\mu x=(\neg q\land\tau x)\lor
+(\neg\neg q\land\nu x)$. This is in $\sub$. Setting $q$ to
+bottom or top shows that $\mu A,\mu B\notin L$. Thus
+$\mu(A\lor B)\notin L$, proving disjunction for $W(L)$.
+If $L\subseteq\ML$, then $W(L)$ is contained in
+$\ML$. Indeed any refutation on a finite simplex is encoded
+by partitioning the Boolean assignments of fresh marker bits
+onto its vertices and using finite joins of regular guards
+for the valuations. A simplex with one vertex of each label
+witnesses failure after this substitution. Increasing unions
+preserve these properties. Since the set of formulas is countable,
+there cannot be strict growth at every countable successor step.
+
+If $P_J(D)=D$, every finite tuple in $D$ consists of values of
+terms in $P_J(B)$ under a common valuation in $D$. Explicitly,
+for $g\land r$ take a finite conjunction $L$ of $J$-values below
+$r$. Realize $r$ by the term $L\lor y$, using the given value
+$r$ for the new letter $y$, and lift $g$ by a regular expression.
+Use separate inputs for each entry. Thus if $D\models L_\alpha$,
+then $D\models W(L_\alpha)$, proving one inclusion by induction.
+
+Conversely, for $P\notin L_*$ choose $\tau_0\in\sub$ with
+$\tau_0 P\notin L_*$, then $\tau_1\in\sub$ with
+$\tau_1\tau_0P\notin L_*$, and continue by the fixed point
+property. In the direct limit of these maps $P$ is still
+proper at its initial valuation. Every element is represented
+at the following stage by a term in $P_J(B)$, so naturality
+gives $P_J(D)=D$. This proves the equality.
+
+Suppose now $H\ne J$. If $P\notin H$, use the first block
+for $P$ and the remaining blocks for $A\in J\setminus H$
+as in Proposition~\ref{path}. This one substitution belongs
+to $\sub$, including on the first block. The direct limit
+therefore refutes $\mathcal T(P)$ while satisfying $P_J(D)=D$.
+For $P\in H$ use Lemma~\ref{transfer}. Taking $P=A$ proves
+strictness below $\ML$. If $P\in L_*\setminus H$, the rule
+in Lemma~\ref{transfer} is admissible in $L_*$ but its
+implication is missing by \eqref{recover}. The converse follows
+from structural completeness of $H$.
+\end{proof}
+
+\section{What this leaves open}
+
+The following consequence puts the distinction between two kinds
+of generation in purely algebraic terms. Under $H\ne J$ there is a
+countable direct limit $D$ of free algebras for which
+\[
+            P_J(D)=D,\qquad D\ne\rg(D).
+\]
+It has no finite set of generators over its regular elements.
+The assumption $H=J$ makes any $H$-algebra with $P_J(D)=D$
+equal to $\rg(D)$, since then every generating value of the
+filter is $1$. For $J=\ML$ this is an equivalent criterion for
+the original uniqueness question, and for $J=\Jfin$ it is an
+equivalent criterion for the finite model property of $H$.
+
+The gap in applying this observation is specific. The finite
+residual of the limit has been calculated, whereas the original
+question asks about the free algebra itself. Finite generation
+over regular elements would exclude the displayed example.
+It does not follow from having a direct system of free algebras.
+In particular the orbit in Theorem~\ref{main} is consistent with
+termination after any restriction to a fixed number of input letters.
+A bound independent of the number of input letters cannot be
+inferred from the splitting argument.
+
+\paragraph{Dependencies.}
+The proof uses the guard translation in \cite{two} and the
+disjoint-assignment argument of \cite{step}. The binary coding
+lemma of \cite{res} is needed for the upper bound $n+2$.
+The direct limit, kernel computation and fixed point construction
+work with an arbitrary separating formula of finite arity.
+The fixed point construction uses inverse images of theories
+under substitutions, which differs from taking the logic
+generated by their direct images in \cite{descent}.
+
+\begin{thebibliography}{9}
+\small\raggedright\setlength{\itemsep}{2pt}
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman
+and its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\href{https://rml.tcs.uj.edu.pl/rml-38/wojtylak.pdf}{Article}.
+\bibitem{res} \emph{Finite residuals and independent binary
+axioms}, companion draft, \texttt{finite-residuals.tex}.
+\bibitem{two} \emph{A two-point extension and the number of
+variables in the Medvedev uniqueness problem}, supplied note,
+\texttt{ml-two-point.tex}, Lemma 1.
+\bibitem{step} \emph{One additional assignment at a time
+in the Medvedev uniqueness problem}, supplied note,
+\texttt{ml-one-step.tex}.
+\bibitem{common} \emph{A common terminal colour and finite
+simplex realization}, supplied note, \texttt{ml-common-colour.tex}.
+\bibitem{scalar} \emph{The exact iteration bound for one letter
+with regular parameters}, supplied note, \texttt{ml-scalar-exact.tex}.
+\bibitem{graph} \emph{Terminal assignments and vertex covers
+in the Medvedev uniqueness problem}, supplied note,
+\texttt{ml-graph-rank.tex}.
+\bibitem{descent} \emph{Decreasing intermediate logics with the same
+extensions having the disjunction property}, supplied note,
+\texttt{ml-descent.tex}, Section 1.
+\end{thebibliography}
+\end{document}

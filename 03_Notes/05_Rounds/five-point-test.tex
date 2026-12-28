@@ -1,0 +1,760 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={A five-point test for recovering a substitution},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}Five-point test}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 27 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Req}{\mathcal J}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\Ter}{\operatorname{Ter}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\nil}{\mathord{\partial}}
+\newcommand{\rr}{\mathbin{\upharpoonright}}
+\newcommand{\st}{\mathbin{\ast}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\rightI}{\mathcal R_I}
+\newcommand{\finit}{\mathcal W}
+\newcommand{\extcl}{\mathcal E_I}
+\newcommand{\univI}{T_I}
+\newcommand{\fml}{\mathcal L}
+\newcommand{\al}{\Sigma}
+\newcommand{\mo}{m_i}
+\newcommand{\kw}{k}
+\newcommand{\oi}{\overline i}
+\newcommand{\RI}{\mathcal R_i}
+\newcommand{\vis}{\mathcal V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cw}{\operatorname{cw}}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\RG}{\mathcal R_G}
+\newcommand{\EG}{\mathcal E_G}
+\newcommand{\TG}{T_G}
+\newcommand{\mg}{m_G}
+\newcommand{\cls}{\mathcal C}
+\newcommand{\fs}{\mathcal S}
+\newcommand{\paral}{\mathrel{\Vert}}
+\newcommand{\ade}{\mathord{+}}
+\newcommand{\terset}{D}
+\newcommand{\full}{K}
+\newcommand{\tc}{\mu}
+\newcommand{\ineq}{\mathrel{\not\le}}
+\newcommand{\ep}{\mathcal E}
+\newcommand{\proj}{\rho}
+\newcommand{\rk}{\lambda}
+\newcommand{\rrf}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\amin}{a_*}
+\newcommand{\bmin}{b_*}
+\newcommand{\ma}{\mathcal M}
+\newcommand{\ca}{\mathcal A}
+\newcommand{\cb}{\mathcal B}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\Min}{\operatorname{Min}}
+\newcommand{\bx}{\mathsf X}
+\newcommand{\by}{\mathsf Y}
+\newcommand{\bp}{\mathsf P}
+\newcommand{\bq}{\mathsf Q}
+\newcommand{\bn}{\mathsf N}
+\newcommand{\bb}{\mathsf B}
+\newcommand{\nr}[1]{\neg_{#1}}
+\newcommand{\HG}{H_0}
+\newcommand{\pro}{\mathbin{\odot}}
+\newcommand{\ii}{\mathsf I}
+\newcommand{\jj}{\mathsf J}
+\newcommand{\mone}{m}
+\newcommand{\fail}{\not\Vdash}
+\newcommand{\fla}{\mathsf T}
+\newcommand{\Sb}{\mathcal S}
+\newcommand{\pen}{\mathcal P}
+\newcommand{\htest}{\mathsf H}
+\newcommand{\br}[1]{[#1]}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ax}{\mathsf A}
+\newcommand{\tp}{\mathrm{tp}}
+\newcommand{\NW}{\mathsf W}
+\newcommand{\halt}{\mathbf 0'}
+\newcommand{\data}{\mathsf D}
+\newcommand{\slot}{\mathsf S}
+\newcommand{\aux}{\mathsf L}
+\newcommand{\HH}{\mathsf{H}}
+\newcommand{\VV}{\mathsf{V}}
+\newcommand{\TT}{\mathsf{T}}
+\newcommand{\FR}{\mathsf{F}}
+\newcommand{\CPC}{\mathsf{CPC}}
+\newcommand{\FP}{\mathsf{A}^{\flat}}
+\newcommand{\leg}{\mathsf{Leg}}
+\newcommand{\gen}{\mathcal{W}}
+\newcommand{\dd}{\delta}
+\newcommand{\cst}{\operatorname{cost}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\KP}{\mathsf{KP}}
+\newcommand{\om}{\mathrel{\not\Vdash}}
+\newcommand{\ham}{\mathbin{\#}}
+\newcommand{\gd}{G}
+\newcommand{\SU}{\mathsf{SU}}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\Km}{K}
+\newcommand{\Rol}{\mathcal R}
+\newcommand{\Ax}{\mathcal D}
+\newcommand{\CI}{\mathcal C}
+\newcommand{\Fm}{\mathrm{Fm}}
+\newcommand{\ups}{\operatorname{Up}}
+\newcommand{\Cl}{\operatorname{cl}}
+\newcommand{\Om}{\Omega}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathcal B}
+\newcommand{\cp}{\mathsf c}
+\newcommand{\ip}{\mathsf i}
+\newcommand{\ppos}{\mathord{+}}
+\newcommand{\pneg}{\mathord{-}}
+\newcommand{\de}{\mathord{*}}
+\newcommand{\Pos}{\mathcal P}
+\newcommand{\Neg}{\mathcal N}
+\newcommand{\Delay}{\mathcal A}
+\newcommand{\lo}{\mathbin{\odot}}
+\newcommand{\upset}{\operatorname{Up}}
+\newcommand{\fails}{\not\Vdash}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\done}{\mathsf d}
+\newcommand{\tw}{\mathsf t}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 27 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries A five-point test for recovering a substitution\par}
+\vspace{5pt}
+{\large\color{slate}A sharp obstruction to combining local inverses below Medvedev logic\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+For a dense letter and a regular parameter satisfying one extra
+equation, recovery of both inputs is equivalent to one finite
+lifting problem. It asks for a two-point chain and two forks
+whose input valuations coincide at their shared endpoints.
+We construct a binary substitution lifting every proper upward
+closed part of this five-point order, yet having no inverse
+on the full order. It sends every Medvedev theorem in the two
+inputs to a theorem of every logic at the third derivative or
+later. Four Boolean assignments are necessary and sufficient
+for this obstruction. We also verify that the reduction to the
+specified equation works at these derivatives without assuming
+structural completeness. This rules out a local approach to
+the limit conjecture and leaves the conjecture open.
+
+\section{The boundary of a one-sided valuation}
+
+Write $\ML$ for validity on finite simplices $M_V$, the
+nonempty subsets of a nonempty finite set $V$ ordered towards
+smaller subsets. All Kripke orders below point towards more
+information. For most of the argument $L$ can be any
+intermediate logic contained in $\ML$.
+
+In independent letters $p,q$ use the following definitions,
+as in \cite{types}:
+\[
+ C=\neg\neg q,\quad I=\neg q,\quad e=I\lor C,\quad
+ d=I\to p,\quad n=p\to e,\quad l=n\to e ,
+\]
+\begin{equation}\label{prem}
+             D=\neg\neg p\land(C\to p)
+                          \land\big((d\land l)\to(e\lor p)\big).
+\end{equation}
+Call a point pure when it forces $e$, and mixed otherwise.
+A valuation of $p,C$ on the following five-point order
+$\FF$ will be fixed throughout. The table gives \emph{all}
+strict successors. The symbols $\ppos,\pneg,\de$ are point
+names.
+\[
+\begin{array}{c c c c l}
+ \toprule
+ x& p&C&\text{strict successors of }x&\text{meaning}\\
+ \midrule
+ \ip &1&0&\emp&\text{terminal of colour } I\\
+ \cp &1&1&\emp&\text{terminal of colour } C\\
+ \ppos&1&0&\ip,\cp&\text{positive mixed edge}\\
+ \pneg&0&0&\ip,\cp&\text{negative mixed edge}\\
+ \de&0&0&\ip&\text{pure delay}\\
+ \bottomrule
+\end{array}
+\]
+Use $q=C$ to realize this table. The order has no least
+point. Its principal cones are points, forks or a two-point
+chain. Each is a bounded image of a simplex on at most two
+vertices. For the chain identify the two terminals of a fork.
+Thus $\FF$ validates $\ML$ and $D$ holds everywhere under the
+displayed valuation.
+
+Consider any pair of raw formulas $P,R$ in a common finite
+alphabet, with $R$ regular, say $R=\neg\neg Q$ up to
+intuitionistic equivalence. To \emph{lift} part of the table
+means to give one persistent valuation of the raw letters on
+that upward closed part, making $P,R$ read the displayed
+$p,C$. A \emph{recovery} means a substitution $\theta$ with
+\begin{equation}\label{rec}
+ L\vdash D\to\big((\theta P\leftrightarrow p)
+                  \land(\theta R\leftrightarrow C)\big).
+\end{equation}
+
+\begin{theorem}\label{main}
+For every $\IPC\subseteq L\subseteq\ML$, recovery is
+equivalent to lifting $\FF$. If possible, recovery already
+works in $\IPC$, with each raw letter sent to a disjunction
+from the fixed list
+\begin{equation}\label{prin}
+              I\land p,\qquad C,\qquad p,\qquad
+                       d\land n,\qquad I .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Given \eqref{rec}, read the substitution on the displayed
+valuation, giving any extra letters constant values. Validity
+of $L$ on $\FF$ yields a lift.
+
+Conversely the formulas of \eqref{prin} define on $\FF$ the
+principal upsets in the displayed order. For each raw letter
+take the disjunction of the formulas for all points where
+it is true in the lift, using bottom if necessary. This gives
+a substitution $\theta$ realizing the lift.
+
+Use the prime-filter model of $\IPC$ and restrict to any cone
+where $D$ holds. Every point has a maximal extension, which
+is a Boolean valuation. The colours occurring above a point
+are therefore exactly $I$ alone, $C$ alone, or both, as
+detected by $I,C$ and failure of $e$. The regular test
+$\theta R$ agrees with $C$ at all maximal points by the
+two terminal rows. Hence it agrees everywhere.
+
+At any point forcing $p$ the entire cone forces $p$.
+Mapping each point to its set of colours is a bounded map
+onto the corresponding cone among $\ip,\cp,\ppos$.
+Indeed both singleton sets are attained above a mixed point.
+The values of $p,C$ are preserved. Thus $\theta P$ holds
+throughout this cone.
+
+Given any omission of $p$, advance to a maximal omission.
+Such a point exists by taking unions of chains of prime
+filters avoiding $p$. It cannot be terminal by density,
+and it cannot be pure $C$. If pure $I$, all its strict
+successors force $I,p$. Collapsing them to $\ip$ gives the
+chain of $\de$. If mixed, it forces $d$, since every
+$I$-successor is strict. By \eqref{prem} it omits $l$.
+There is a mixed successor forcing $n$. It omits $p$ and
+must therefore be the point itself. Now $n$ excludes all
+strict mixed successors, since they would force $p$.
+The two pure colours both occur. This gives the fork of
+$\pneg$. In either case the described map is bounded and
+preserves $p,C$. The formula $\theta P$ fails there by the
+lift, and so fails at the original point. This proves
+\eqref{rec} by the intuitionistic truth lemma.
+\end{proof}
+
+\paragraph{An algorithm on chains and edges.}
+An input mask is a set of raw letters. Use masks $\alpha$
+with Boolean output $(P,R)=(1,0)$ and $\beta$ with output
+$(1,1)$. Let $\Delay$ consist of the $\alpha$ for which $P$
+can fail at the bottom of a chain with top mask $\alpha$,
+by some bottom mask contained in $\alpha$. Let $\Pos$ and
+$\Neg$ be the pairs $(\alpha,\beta)$ on which $P$ can be
+true and false, respectively, at the bottom of a fork, using
+a mask contained in $\alpha\cap\beta$. The two bottom masks
+may differ. Regularity fixes $R$ at these points. The test is
+\begin{equation}\label{test}
+                \exists\alpha\in\Delay\ \exists\beta\quad
+                       (\alpha,\beta)\in\Pos\cap\Neg .
+\end{equation}
+Only the endpoint masks have to be shared. With $m$ letters,
+one can tabulate all chain and labelled fork valuations in
+$3^m$ and $5^m$ entries, respectively, then perform
+\eqref{test}. There is no search through the logic $L$.
+
+\section{A sharp failure of simultaneous lifting}
+
+Use raw letters $x,y$. Put
+\begin{equation}\label{example}
+ \begin{gathered}
+   R=\neg y,\qquad I'=\neg\neg y,\qquad E=R\lor I',
+       \qquad J=\neg\neg x,\qquad K=\neg x,\\
+   V=(x\to E)\to E,\qquad W=I'\to y,\qquad
+   P=R\lor(J\land V)\lor(K\land W).
+ \end{gathered}
+\end{equation}
+The marker $R$ is of the required form since
+$\neg\neg\neg y\leftrightarrow\neg y$ is intuitionistic.
+
+\begin{theorem}\label{sharp}
+The pair \eqref{example} lifts every proper upward closed
+part of $\FF$ and has no recovery. Any such failure of
+combination requires at least four distinct endpoint masks
+across the local lifts, even if the alphabet is unrestricted.
+In particular two input letters are optimal.
+\end{theorem}
+\begin{proof}
+In mask order $xy$, the possible $I$-endpoints are $11,01$,
+and the possible $C$-endpoints are $10,00$. The exact tables
+are
+\[
+ \begin{array}{c c cc}
+ \toprule
+ \alpha &\alpha\in\Delay &\beta=10 &\beta=00\\
+ \midrule
+ 11&\text{no}& +,- & -\\
+ 01&\text{yes}& - & +\\
+ \bottomrule
+ \end{array}
+\]
+Indeed a pure $I$-chain with top $11$ forces $J,E,V$.
+With top $01$ it reads $y$, which can fail at the bottom.
+On a mixed fork with both endpoints forcing $x$, $V$ reads
+the value of $x$ at the bottom. With neither endpoint forcing
+$x$, $W$ holds since the only $I'$-point forces $y$.
+With opposite $x$ values neither tag holds at the bottom.
+Thus \eqref{test} fails.
+
+Omitting $\de$, use $11,10$ for the endpoints and use the
+two different edge signs. Omitting $\pneg$, use $01,00$.
+Omitting $\ppos$, use $01,10$. In both latter cases choose
+the delay. These are lifts of the three maximal proper upward
+closed subsets. Restriction covers all the others.
+
+For the lower bound the first lift requires an $\alpha$
+with both signs at some $\beta$. Such an $\alpha$ cannot
+admit a delay if the full lift is impossible. Each of the
+two remaining lifts needs a delayed endpoint, once with a
+positive edge and once with a negative edge. If at most
+three endpoint masks suffice in total, there are just two
+$I$ masks and one $C$ mask. The two delayed pairs must use
+the very same endpoints, giving \eqref{test}, a contradiction.
+\end{proof}
+
+In fact with two letters there must be two masks of each
+colour. Three $I$ masks would require two distinct delayed
+masks and one admitting both signs. They are all nonempty.
+The one remaining $C$ mask would be empty, making opposite
+signs on one pair impossible. With two masks of each colour
+the variable pair must share a true bit. Hence it uses $11$
+and a singleton, while the delayed mask is the other singleton.
+
+\section{The same substitution unifies all Medvedev theorems}
+
+We use Kreisel--Putnam ($\KP$) and strong union ($\SU$),
+in the forms
+\[
+\begin{aligned}
+ &(\neg a\to(b\lor c))\to((\neg a\to b)\lor(\neg a\to c)),\\
+ &(((\neg a\to b)\land(\neg b\to a))\to(u\lor v))
+                           \to ((a\to u)\lor(b\to v)).
+\end{aligned}
+\]
+If $Y,Z$ are orders, their product $Y\lo Z$ permits either
+coordinate to be absent, excluding joint absence. One may
+independently advance or delete each coordinate. Thus
+$M_V\lo M_T$ is a simplex on the disjoint union.
+
+We recall a useful consequence of the laws, as in
+\cite{binary,profiles}. At a point of the free prime-filter
+model of $L$ containing these laws, take the least restrictions
+to two complementary regular guards, using absence if
+inconsistent. They exist since adjoining a consistent regular
+guard generates a prime filter by $\KP$. On the cone, taking
+the two restrictions is bounded onto the product with deletion
+of the pure cones, ignoring any absent factor.
+
+Here are details for the lifting assertion. From a point $s$
+with both guards possible, prescribe advances $u,v$ of the two
+restrictions for guards $G,H$. Generate a filter from $s$ and
+the formulas $G\to A$ for $A\in u$ and $H\to B$ for $B\in v$.
+Require it to avoid the ideal generated by formulas outside
+$u$ or outside $v$. A conflict would give
+\[
+ ((G\to A)\land(H\to B))\to(R_0\lor S_0)\in s,
+       \qquad R_0\notin u,\ S_0\notin v .
+\]
+Conjoin the finitely many assumptions on each side, using
+the top if empty, and use primality on the finite disjunctions.
+Apply $\SU$ with $G\land A,H\land B$ in its first two places.
+Its inner pair of implications entails both guarded assumptions.
+Primality at $s$ contradicts the prescriptions at $u$ or $v$.
+Prime separation now gives an extension whose restrictions
+are exactly $u,v$. For deletion just pass to the prescribed
+point on the retained side.
+
+\begin{theorem}\label{all}
+Suppose $\KP,\SU\subseteq L\subseteq\ML$. For the pair
+\eqref{example}, at any point of the free $L$-model the
+entire theory of $P,R$ is realized at the root of a simplex
+on at most six vertices. Also $D(P,R)\in L$, writing
+$D(P,R)$ for the substitution on the two inputs $p,C$.
+In particular
+\[
+                  B(p,C)\in\ML\quad\Longrightarrow\quad
+                                  B(P,R)\in L .
+\]
+\end{theorem}
+\begin{proof}
+Split first by $J,K$. On the $J$-cone, $P=V$ since $E$
+implies $V$. On pure points of either colour for $R,I'$,
+$P$ holds. Among mixed points $V$ is the relative double
+negation of $x$, using $E$ for bottom. A mixed point can
+therefore be positive ($V$), negative ($x\to E$), or neither.
+The last case has both other kinds as mixed successors by
+the implication clause. A decided sign persists at every
+mixed successor. All mixed points see both pure colours.
+These five states give a bounded map to the cone of the
+initial state in the order
+\[
+     \text{undecided}\;<\;
+      \{\text{positive},\text{negative}\}\;<\;\{\ip,\cp\}.
+\]
+The valuation reads $P$ at both pure states and the positive
+one, and $R$ at $\cp$ alone. The whole order has a simplex
+cover on three vertices, two of colour $I'$ and one of
+colour $R$. Give the two cross edges different signs, the
+monochromatic teams their colours, and the whole team the
+undecided state. Subcones have covers by restriction.
+
+On the $K$-cone, $P=W$. Split by $I',R$. On the first
+part $P=y$ is dense. Its truth bit maps boundedly to a chain
+of at most two points, covered by a simplex on at most two
+vertices. Indeed a false point can advance to truth.
+Collapse the $R$-part to one point. On the product $W$ is
+the bit of the first coordinate, with truth on its absence.
+The $R$ bit just says the first coordinate is absent.
+This product has a simplex cover on at most three vertices.
+
+Combine the two finite images by the same product with
+deletion. When both tags are present $R$ is true exactly if
+true on both coordinates. At such a point $P=R$ by
+\eqref{example}. Thus both bits factor through the finite
+image. All maps used are bounded, since one lifts advances
+and deletions independently. The product of the two simplex
+covers gives the bound of six, proving the theory assertion.
+The bit for $R$ in this simplex is regular, so it can also
+be read as $\neg\neg q$ by giving $q$ that same bit.
+
+To check $D$, the terminal values make $P$ dense and $R$
+implies $P$. On the $J$ side relative double negation is
+idempotent, giving the last clause of \eqref{prem}. On the
+$K$ side $I'\to P$ is $P$. At a mixed point with both tags
+present, choose two terminals of opposite tags and opposite
+colours. Such a pair exists since both projections to a
+two-element set are onto. In the covering simplex the pair
+has $P$ false and forces $P\to E$, so the point omits
+$(P\to E)\to E$. This proves the last clause also there.
+By the truth lemma this is enough.
+\end{proof}
+
+\paragraph{All finite simplex prescriptions as well.}
+The obstruction persists if, besides every proper part of
+$\FF$, one prescribes any finite list of valued simplices
+to be lifted, with arbitrary persistent first bit and regular
+second bit. In this assertion we require unification of the
+$\ML$ theorems in $p,C$, and do not require $D$ if it
+conflicts with a prescription.
+
+\begin{proposition}\label{finite}
+For any such list there is a pair of formulas lifting the
+list and every proper upward closed part of $\FF$, with no
+recovery, which unifies every $B(p,C)\in\ML$ in every
+$L$ as in Theorem~\ref{all}.
+\end{proposition}
+\begin{proof}
+Assign one fresh regular tag to each prescription, and
+one to \eqref{example}, using a Boolean partition by fresh
+bits. For each prescription take formulas on further fresh
+bits that read it by the set of vertex labels present.
+Specifically map the Boolean masks onto the vertices and
+for each true team use the regular guard for containment
+in that team. Take the join of these guards for the first
+bit, and the single guard for the permitted vertices for the
+second. This works on a free cone by the least restriction
+property. It lifts the named simplex by assigning to each
+vertex any mask above its label.
+
+With tags $G_i$ and component pairs $P_i,R_i$ put
+\[
+       P'=\bigvee_i(G_i\land P_i),\qquad
+       R'=\bigwedge_i(G_i\to R_i).
+\]
+The second formula is regular, since each consequent is
+regular. The tag restrictions map boundedly to the product
+of the component cones, on which we can take the finite
+images just described and those in Theorem~\ref{all}.
+With more than one tag present the first bit is zero and
+the second is the conjunction of the component bits.
+Thus a product of simplex covers gives the same unification
+conclusion. Use constant tags for each required lift.
+In a lift of $\FF$, the point $\ppos$ would force one tag.
+Both terminals then force it, so by regularity it holds
+throughout $\FF$. The example tag is impossible by
+Theorem~\ref{sharp}. No prescription tag permits a delay
+on a chain with only one terminal mask, since its first
+bit is a join of regular guards. This proves the proposition.
+If all prescriptions satisfy $D$ everywhere, one may also
+include $R'$ as a disjunct of $P'$. The lift argument is
+unchanged and the last paragraph of Theorem~\ref{all} proves
+$D$ at points with several tags.
+\end{proof}
+
+\section{Which logics are covered by the reduction?}
+
+Let $\mathcal C$ consist of the intermediate logics $L$
+with disjunction property satisfying
+$\KP,\SU\subseteq L\subseteq\ML$. We record explicitly why
+one can use the supplied binary translations at this level.
+We need only preservation of $\ML$ validity and propagation
+of failure in $L$.
+
+\begin{lemma}\label{product}
+For $L\in\mathcal C$ one can prefix the countably generated
+free prime-filter model with an isolated new root, and
+form products with deletion of this space and finite
+simplex-covered frames. They validate $L$ for clopen upset
+valuations.
+\end{lemma}
+\begin{proof}
+Here are the details of the free-root argument from
+\cite{binary}. Let $A$ be the countably generated free
+algebra of $L$, and take a new generator $c$. In the larger
+free algebra generate a filter by $b\to c$ for all proper
+$b\in A$. This filter misses $c$ since in a finite proof we
+can substitute for $c$ the finite join of the corresponding
+$b$'s, which is proper by disjunction (the empty join is
+bottom). Enlarge the filter maximally while missing $c$ and
+take its quotient. Old proper elements remain proper since
+their images are below $c$. Hence the old algebra embeds by
+testing the two implications for equality. Every proper
+element of the quotient is below $c$ by maximality.
+
+For an old proper $b$ choose a proper $b'>b$ in $A$ by
+joining a fresh letter, using disjunction and substitution.
+In the quotient $c\to b$ cannot be top, and
+$(c\to b)\land c\le b$. Since every proper element lies
+below $c$, this gives $c\to b=b$. The old algebra together
+with $c$ therefore realizes precisely the coatom extension,
+which is the clopen algebra of the prefixed free model.
+
+For the product argument each of the countable clopen
+algebras is a quotient of a countably generated free algebra.
+Their prime spaces embed as closed upsets, by inverse image
+of filters. For a rooted space the image is a cone. Apply
+the two-guard map of Section~3 with a fresh bit in a common
+free space. On each side forget that bit and keep the chosen
+old free alphabet. This is bounded by prime separation:
+a prescribed larger old theory can be added while excluding
+the old formulas outside it, since a finite conflict would
+already be an old implication in the starting theory.
+The maps are onto by giving the tag either constant value.
+Restrict to a preimage of the chosen roots. Pullback of a
+clopen upset is a clopen upset of a free cone, hence extends
+to a formula value by separation and compactness. This proves
+the product assertion and it iterates.
+\end{proof}
+
+\begin{theorem}\label{reduce}
+For $L\in\mathcal C$ the following are equivalent:
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+\item $L=\ML$.
+\item Every formula $D\to B(p,C)$ in $\ML$ is in $L$.
+\item For each such formula there are $P,R$ with $R$ regular
+satisfying the five-point test \eqref{test} and
+\[
+                      D(P,R)\to B(P,R)\in L .
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The identity gives (iii) from (i). From (iii) apply the
+substitution in Theorem~\ref{main} under $D$. This gives
+(ii). For the remaining implication take $A\in\ML\setminus L$.
+The next steps propagate this difference. We indicate exactly
+the input used from each of the three supplied constructions,
+since a reverse direction over $L$ requiring structural
+completeness would be circular here.
+
+\paragraph{From arbitrary inputs to two letters.}
+Use $B_A$ of \cite[Theorem 1]{binary}. It is in $\ML$ by
+the result there for $\ML$. The failure construction in
+equation (6) of that note works in $L$: start at the free
+root omitting $A$, prefix it and use the finite frame $Y_N$.
+This frame has a greatest point and is simplex-covered.
+Indeed give each interior point a vertex and add two more.
+If either extra vertex is missing, or the missing interior
+points are incomparable in some pair, output the greatest
+point. Otherwise output the greatest missing interior point,
+or the root if none is missing. This is a bounded cover by
+deleting a desired larger point or a marker. The one-point
+case is immediate.
+
+The two-letter valuation of \cite[equation (6)]{binary}
+has only terminal masks $10,11$. The relative reading on
+the points omitting its $E$ is the prefixed first order
+with its new point collapsed onto the old root. Only the
+joint root omits $Z$. Hence $B_A=(\widehat A\to Z)\to Z$
+fails there. All slices used are clopen, so
+Lemma~\ref{product} suffices. In particular, writing
+$B_A=B_0(a,b)$ and $s(a)=\neg\neg a\to a$, we have
+$B_0(s(a),b)\notin L$ because $a$ is dense in that model.
+Thus at the free root we can use a dense input $a_0=s(a)$
+and $b_0=b$ refuting $B_0$.
+
+\paragraph{Making the letters comparable.}
+With new inputs $u,v$ put
+\[
+ H=\neg\neg v,\ E'=H\lor\neg v,\quad a'=H\to u,\quad
+ Z'=E'\lor a',\qquad
+ U=a'\to(H\to v),\qquad V'=a'\to u .
+\]
+Let $T$ translate $B_0$ by replacing bottom and its two
+inputs by $E',E'\lor U,E'\lor V'$, keeping all binary
+connectives. Consider
+\[
+     B_1=(\neg\neg u\land(v\to u))\to((T\to Z')\to Z').
+\]
+On a simplex with $Z'$ false retain every $H$-vertex and
+one opposite vertex. The value of $a'$ stays false because
+only the $H$ part matters. The subteams omitting $E'$ are
+a simplex on that part. The translation therefore forces
+$T$ at the reduced team since $B_0\in\ML$. Here and below
+the relative translation reads ordinary implication on
+the order omitting its replacement for bottom, by induction.
+This proves $B_1\in\ML$.
+
+Prefix the free model as in Lemma~\ref{product}, using $c$
+for the coatom true on the old space. Form the product with
+one extra vertex. On the old factor including the prefix set
+$u=c,\ v=c\land a_0$, on the extra vertex set $u=1,v=0$,
+and on mixed pairs set $u=c\land b_0,\ v=0$. These are
+clopen persistent values. The first factor alone is selected
+by $H$. Both conditions $\neg\neg u$ and $v\to u$ hold.
+On the mixed order $a'$ reads $c$, and $U,V'$ read $a_0,b_0$
+with the new root collapsed to the original root. Indeed at
+the new root the implications test all old points, including
+the old root, with no violation on pure extensions. Consequently
+$T$ fails at the joint root, which is the only omission of
+$Z'$. Thus $B_1\notin L$.
+
+\paragraph{The two remaining tables.}
+Use the transformation $B\mapsto K_B$ in
+\cite[sections on keeping two witnesses and the encoding
+product]{side} on $B_1$. It preserves $\ML$ validity by the
+simplex extraction there. To propagate failure in $L$ its
+only input requirement is a rooted valuation with dense
+$u$, $v\le u$ and the consequent of $B_1$ false.
+On the free root take $u=s(x)$ and $v=s(x)\land y$.
+This works since these replacements agree with $x,y$
+under the premise of $B_1(x,y)$, and $s(x)$ is dense.
+Prefix with both letters false at the new point. The table
+with vertices $\delta,b_1,b_2,c$ in \cite{side} now gives
+the failure of $K_{B_1}$ by Lemma~\ref{product}. It uses
+the old failure above the prefix. By currying, the resulting
+formula has the form
+\[
+             (\neg\neg p\land(C\to p))\to L_0(p,C).
+\]
+No witness to an arbitrary admissible rule has been used.
+
+Finally apply the transformation of \cite[section on types
+1, 2 and 4]{types}. Its input can equivalently use a regular
+$v$ under the additional premise $\neg\neg v\to v$. The
+free-root values $p=C\lor s(x)$ and $v=C$ supply the required
+failure by the same replacement argument. Prefix by duplicating
+the old root values, which preserves regularity and the failure.
+The six-vertex table of \cite{types} again uses only
+Lemma~\ref{product}. On simplices the extraction in that note
+preserves $\ML$ validity. Its output has $D$ as part of its
+premise, with the marker used only through $C$ and its
+negation. Curry the remaining hypotheses into the consequent.
+This gives the required member of $\ML\setminus L$ of form
+(ii), completing the proof.
+\end{proof}
+
+\paragraph{Relation to the finite-round limit.}
+For the derivatives $K_j$ of \cite{rounds}, all $K_j$ from
+$K_3$ onwards, including $K_\omega$, lie in $\mathcal C$
+by the first-round and strong union results there. Thus
+the five-point recovery criterion applies separately to
+every surviving logic. In particular, if $K_\omega$ has a
+second member, some fixed Medvedev theorem of the stated
+form in that member's gap has the following property.
+Every unifier in that logic makes the edge sign unique at
+every pair with a delayed $I$-endpoint. This follows from
+\eqref{test} and substitution under $D$. The converse
+local strategy of obtaining separate lifts, even with
+arbitrarily many preassigned finite simplex tests, is ruled
+out by Proposition~\ref{finite}. It does not follow that
+every possible unifier behaves like the example. Neither
+the existence of a second member nor uniqueness is proved.
+
+\section{Finite verification and a scope check}
+The companion \texttt{check\_five\_point.py} works directly
+with the upset algebras of the suborders. It computes an arrow
+from $U$ to $V$ at $s$ by testing whether the cone of $s$
+misses $U\setminus V$. There are twelve upsets including
+the empty one. For \eqref{example} the numbers of lifts on
+the three four-point upsets obtained by removing
+$\de,\ppos,\pneg$ are respectively $1,1,1$. Among the $144$
+valuations of $x,y$ on the whole order none is a lift.
+The script also checks the entries of the chain and fork
+tables, the abstract lower bound and the $63$ nonempty teams
+in the six-vertex product. The proof of the statements about
+all substitutions and infinite free models is mathematical.
+
+The quantifier over substitutions matters. The criterion
+for $L=\ML$ asks for \emph{some} unifier passing the joint
+test for each eligible formula. Our example supplies another
+unifier failing it even when $L=\ML$. It disproves the
+inference for a given unifier, including unifiers meeting
+finite extra prescriptions. It cannot refute existence
+of a different unifier passing the joint test.
+
+\begin{thebibliography}{9}
+\small\raggedright\setlength{\itemsep}{2pt}
+\bibitem{binary} Supplied note, \emph{Detecting proper extensions
+by admissible rules with a fixed two-letter conclusion},
+\texttt{ml-binary-extension.tex}.
+\bibitem{side} Supplied note, \emph{One constant pure side and
+the four conditions in the Medvedev uniqueness problem},
+\texttt{ml-one-side.tex}.
+\bibitem{types} Supplied note, \emph{Which upper types suffice for the
+uniqueness problem for Medvedev logic?}, \texttt{ml-upper-types.tex}.
+\bibitem{profiles} Companion draft, \texttt{profile-towers.tex},
+section on products of prime theories.
+\bibitem{rounds} Companion draft, \emph{The first rounds of
+elimination below Medvedev logic}, \texttt{first-rounds.tex}.
+\end{thebibliography}
+\end{document}

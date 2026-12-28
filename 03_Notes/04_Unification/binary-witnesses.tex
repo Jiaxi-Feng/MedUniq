@@ -1,0 +1,989 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={No computable witness list on two letters},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}Two-letter witnesses}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 27 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Req}{\mathcal J}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\Ter}{\operatorname{Ter}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\nil}{\mathord{\partial}}
+\newcommand{\rr}{\mathbin{\upharpoonright}}
+\newcommand{\st}{\mathbin{\ast}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\rightI}{\mathcal R_I}
+\newcommand{\finit}{\mathcal W}
+\newcommand{\extcl}{\mathcal E_I}
+\newcommand{\univI}{T_I}
+\newcommand{\fml}{\mathcal L}
+\newcommand{\al}{\Sigma}
+\newcommand{\mo}{m_i}
+\newcommand{\kw}{k}
+\newcommand{\oi}{\overline i}
+\newcommand{\RI}{\mathcal R_i}
+\newcommand{\vis}{\mathcal V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cw}{\operatorname{cw}}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\RG}{\mathcal R_G}
+\newcommand{\EG}{\mathcal E_G}
+\newcommand{\TG}{T_G}
+\newcommand{\mg}{m_G}
+\newcommand{\cls}{\mathcal C}
+\newcommand{\fs}{\mathcal S}
+\newcommand{\paral}{\mathrel{\Vert}}
+\newcommand{\ade}{\mathord{+}}
+\newcommand{\terset}{D}
+\newcommand{\full}{K}
+\newcommand{\tc}{\mu}
+\newcommand{\ineq}{\mathrel{\not\le}}
+\newcommand{\ep}{\mathcal E}
+\newcommand{\proj}{\rho}
+\newcommand{\rk}{\lambda}
+\newcommand{\rrf}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\amin}{a_*}
+\newcommand{\bmin}{b_*}
+\newcommand{\ma}{\mathcal M}
+\newcommand{\ca}{\mathcal A}
+\newcommand{\cb}{\mathcal B}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\Min}{\operatorname{Min}}
+\newcommand{\bx}{\mathsf X}
+\newcommand{\by}{\mathsf Y}
+\newcommand{\bp}{\mathsf P}
+\newcommand{\bq}{\mathsf Q}
+\newcommand{\bn}{\mathsf N}
+\newcommand{\bb}{\mathsf B}
+\newcommand{\nr}[1]{\neg_{#1}}
+\newcommand{\HG}{H_0}
+\newcommand{\pro}{\mathbin{\odot}}
+\newcommand{\ii}{\mathsf I}
+\newcommand{\jj}{\mathsf J}
+\newcommand{\mone}{m}
+\newcommand{\fail}{\not\Vdash}
+\newcommand{\fla}{\mathsf T}
+\newcommand{\Sb}{\mathcal S}
+\newcommand{\pen}{\mathcal P}
+\newcommand{\htest}{\mathsf H}
+\newcommand{\br}[1]{[#1]}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ax}{\mathsf A}
+\newcommand{\tp}{\mathrm{tp}}
+\newcommand{\NW}{\mathsf W}
+\newcommand{\halt}{\mathbf 0'}
+\newcommand{\data}{\mathsf D}
+\newcommand{\slot}{\mathsf S}
+\newcommand{\aux}{\mathsf L}
+\newcommand{\HH}{\mathsf{H}}
+\newcommand{\VV}{\mathsf{V}}
+\newcommand{\TT}{\mathsf{T}}
+\newcommand{\FR}{\mathsf{F}}
+\newcommand{\CPC}{\mathsf{CPC}}
+\newcommand{\FP}{\mathsf{A}^{\flat}}
+\newcommand{\leg}{\mathsf{Leg}}
+\newcommand{\gen}{\mathcal{W}}
+\newcommand{\dd}{\delta}
+\newcommand{\cst}{\operatorname{cost}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\KP}{\mathsf{KP}}
+\newcommand{\om}{\mathrel{\not\Vdash}}
+\newcommand{\ham}{\mathbin{\#}}
+\newcommand{\gd}{G}
+\newcommand{\dataG}{\langle D\rangle}
+\newcommand{\markG}{\langle M\rangle}
+\newcommand{\Inv}{\mathsf{Inv}}
+\newcommand{\rol}{r}
+\newcommand{\role}{\ell}
+\newcommand{\Wb}{W_0}
+\newcommand{\step}{\leadsto}
+\newcommand{\refute}{\nVdash}
+\newcommand{\tors}{\mathrm{per}}
+\newcommand{\sh}{\mathsf{sh}}
+\newcommand{\RT}{\mathcal R}
+\newcommand{\LG}{\mathcal B}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 27 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries No computable witness list on two letters\par}
+\vspace{5pt}
+{\large\color{slate}A fixed symmetric premise and a bound from periodic tiling\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+Let $H$ be a structurally complete intermediate logic with
+the disjunction property. We give a single symmetric formula
+$A(p,q)$ such that computing a finite list of candidate
+substitutions for failures of $A\to B(p,q)$ requires an oracle
+computing the halting problem. Even a bound on the number of
+variables in the smaller image of a successful substitution has
+this lower bound. The construction uses two marks on each data
+vertex. A test on six vertices makes the sign of an edge depend
+on the inputs of one image alone. Pairing two orientations of
+the test charges both images. The positive and negative directions
+apply uniformly to every such $H$ without assuming a finite model
+property. This result concerns effective witnesses. It does not
+decide the uniqueness of Medvedev logic.
+
+\section{The statement}
+
+Let $M_V$ be the simplex of nonempty subsets of a nonempty finite
+set $V$, ordered towards smaller sets. Its points are called teams.
+Use persistent valuations. Medvedev logic $\ML$ is validity on all
+these simplices. Throughout, $H$ is a substitution-closed intermediate
+logic with disjunction and structural completeness for finitary
+single-conclusion rules. In particular we use
+\[
+ H\subseteq\ML,\qquad
+ A\to B\notin H\quad\Longrightarrow\quad
+        \sigma A\in H,\quad\sigma B\notin H
+                        \quad\text{for some substitution }\sigma .
+\]
+The inclusion is due to Wojtylak \cite{woj}. We call such a
+substitution a witness. The finite list condition asks for an
+algorithm returning finitely many candidates on every input,
+one of which must work if the implication fails. It need not
+identify a successful candidate.
+
+\begin{theorem}\label{main}
+For the fixed premise $A$ in \eqref{A} one can compute from a
+finite Wang tile set $W$ a formula $B_W(p,q)$ with
+\[
+       A\to B_W\notin H
+          \quad\Longleftrightarrow\quad
+                     W\text{ admits a periodic tiling}.
+\]
+If $\sigma$ is any witness, $W$ admits a tiling of a nonempty
+torus with both side lengths at most
+\begin{equation}\label{bound}
+                4\cdot 2^k,\qquad
+          k=\min\{|\Var(\sigma p)|,|\Var(\sigma q)|\}.
+\end{equation}
+The formulas and both assertions are uniform in $H$.
+\end{theorem}
+
+\begin{corollary}\label{degree}
+For each fixed $H$, any total function bounding the number
+$k$ for some witness at every failure of $A\to B(p,q)$ computes
+$\halt$. In particular the finite list condition fails already
+for this one binary premise with conclusions on the same letters.
+For $\ML$ the least oracle degree sufficient for a finite list
+is precisely $\halt$.
+\end{corollary}
+\begin{proof}
+Use a proposed bound in \eqref{bound} and exhaust the indicated
+finite tori. Periodic tiling is recursively enumerable complete
+\cite[Theorem 2.24]{ak}. A finite list supplies such a bound
+by taking the maximum of the smaller input counts, with zero
+for the empty list. Conversely an oracle for $\halt$ decides
+membership in $\ML$ by finite countermodel enumeration. It
+can then return the empty list on a theorem and search for a
+witness otherwise. For structural completeness of $\ML$, label
+fresh Boolean assignments onto the vertices of a refuting
+team forcing the premise. Replace each letter by the join of
+the regular containment guards of the teams forcing it. The
+map to the sets of visible labels is bounded onto the simplex
+on the available labels. This proves the premise under the
+substitution and preserves the omission on a simplex using
+all labels. Disjunction follows by taking disjoint faces for
+two refutations.
+\end{proof}
+
+\paragraph{Relation to earlier arguments.}
+We use periodic tiling as in the undecidability results
+\cite{ak,pp}, the input-count idea in \cite{review}, and the
+separation of a finite list of blocks in \cite{rows,fixed}.
+The fixed premise in \cite{fixed} needed a third letter in
+its conclusion. For that earlier premise, a uniform finite
+list actually exists on two letters. Our new premise allows
+a different use of the two outputs. One encodes a sign, the
+other detects a full group and records tile incidences.
+We first isolate the sign test, then give the diagram with
+temporary names, and finally eliminate every temporary name.
+
+\section{A fixed six-vertex test}
+
+Classify terminal assignments to $p,q$ by their two values in
+that order:
+\[
+                   X=11,\quad S=10,\quad T=01,\quad O=00 .
+\]
+For a set $J$ of these classes write $g_J$ for the double
+negation of its Boolean description. Write $[J]F=g_J\to F$,
+denote unions by juxtaposition and take complements in the four
+classes. Thus $g_J$ requires every terminal above the point
+to be in $J$. On a simplex $[J]F$ tests $F$ on the entire
+$J$-part of a team, with truth on absence. Define
+\[
+ \begin{aligned}
+ e_S&=g_X\lor g_S,& e_T&=g_X\lor g_T,\\
+ d_0&=[XS](p\to e_S),&
+ r_0&=[XT](q\to e_T),\\
+ d_1&=[XS]((p\to e_S)\to e_S),&
+ r_1&=[XT]((q\to e_T)\to e_T),\\
+ E&=g_{\bar X}\lor g_{\bar S}\lor g_{\bar T},&
+ R&=E\lor r_0\lor r_1,\qquad Q=E\lor[X]q .
+ \end{aligned}
+\]
+A team omitting $E$ is active. On it $d_b$ says that every
+$X,S$ edge has $p$-value $b$, and $r_b$ says that every $X,T$
+edge has $q$-value $b$. This follows by shrinking a mixed
+team to a mixed edge. These statements about each mark apply
+also as soon as its two classes occur.
+
+For any expression $F$ let $F^{\rm op}$ interchange $p,q$
+simultaneously after expanding definitions. In particular $S,T$
+are interchanged. Set
+\begin{equation}\label{A}
+ \boxed{
+ \begin{aligned}
+   A_q&=\big(d_1\land(R\to Q)\big)\to\big(Q\lor(Q\to R)\big),\\
+   A_p&=A_q^{\rm op},\qquad A=A_q\land A_p .
+ \end{aligned}}
+\end{equation}
+When every $X$-vertex $x$ has constant marks $d(x),r(x)$
+towards the anchors in $S,T$, respectively, $R$ at an
+active team means that all $X$-vertices have the same
+$r$-mark. On active teams with $d_1$, the condition $R\to Q$
+asks that $q$ hold on each nonempty pure $r$-part of the
+$X$-team. Then $A_q$ requires $q$ on the whole $X$-team or
+no mixed-$r$ truth of $q$ on an $X$-subteam. In this description
+a subteam of the $X$-team can be combined with the retained anchors
+in order to test a relative implication.
+
+\begin{lemma}\label{six}
+Let $\sigma A_q\in\ML$. Use raw letters for the inputs of
+$\sigma$, and evaluate $p,q$ by $\sigma$. Fix two raw
+terminal assignments $s,t$ of output classes $S,T$.
+Suppose four distinct vertices $x_0,y_0,x_1,y_1$ have class
+$X$, and the following raw edge valuations are available:
+\begin{enumerate}
+\item to $s$ from all four vertices, giving $p$ true,
+\item to $t$ from $x_0,x_1$ giving one common $q$-bit, and
+from $y_0,y_1$ giving its opposite,
+\item on $x_0y_0,x_1y_1$.
+\end{enumerate}
+The valuations must agree at any shared vertex. If $x_0,x_1$
+agree on $\Var(\sigma q)$, and $y_0,y_1$ do too, the last
+two edges have the same $q$-bit.
+\end{lemma}
+\begin{proof}
+Take the six vertices with the indicated edges. On $x_0x_1$
+make every letter of $\Var(\sigma q)$ constantly its common
+endpoint value, and do the same on $y_0y_1$. This forces $q$
+on both pairs since it holds at their endpoints. Other
+unspecified raw values on nonsingletons are false. This is
+persistent. The whole team has $d_1$ and forces $R\to Q$,
+since on every active homogeneous subteam the $X$-part lies
+within one of these two pure pairs. A negative comparison edge
+excludes $Q$ by persistence. A positive comparison edge
+together with $s,t$ gives $Q$ without $R$. Opposite signs
+would therefore contradict $A_q$.
+\end{proof}
+
+Only the assignments on $\Var(\sigma q)$ have to match between
+the two rows and between the two columns in this test. The
+letters in $\sigma p$ outside this set are used solely on the
+specified vertices and anchor edges.
+
+\section{A diagram with temporary colours}
+
+A periodic tiling has matching east and west labels at consecutive
+horizontal positions, and matching north and south labels at
+consecutive vertical positions, including the wraparound edges.
+Use nonempty $W$, taking $B_\emp=\top$ separately.
+Work modulo four on the indices of a temporary palette
+\[
+       \HH_i,\quad\VV_j,\quad \TT_{iju}
+          \quad (i,j\in\mathbb Z/4\mathbb Z,\ u\in W).
+\]
+The groups are each of the eight individual axis colours and
+the sixteen sets $\TT_{ij}=\{\TT_{iju}:u\in W\}$. Take one
+temporary bit $b_i$ for each colour in a fixed enumeration
+of this palette. Assign the word whose unique zero is in
+position $i$ to that colour and all unused words to the first
+colour. In this section only, $g_J,[J]$ refer to this palette.
+They are defined by the same double negations and implications
+as before. Set $m_a=g_{\bar a}$ and $h_{ab}=g_a\lor g_b$.
+In addition to $p,q$ use one temporary letter $\role$.
+
+Let
+\[
+             Z=\bigvee_{J\text{ a group}}[J]p,\qquad
+             B^\natural_W=\Gamma\to Z .
+\]
+The conjunction $\Gamma$ has the following clauses.
+
+\paragraph{Parity and steps.}
+Include $\neg\neg(p\land q)$.
+For each axis colour $a$ of index $i$, include $g_a\to\neg\neg\role$
+if $i$ is odd and $g_a\to\neg\role$ otherwise.
+For consecutive colours $a,b$ on the same axis, in the direction
+$i\mapsto i+1$, include
+\begin{equation}\label{out}
+              \big(g_{a,b}\land(q\to h_{ab})\big)
+                        \to\big(g_b\lor[b]p\big).
+\end{equation}
+When $Z$ fails, retaining one $a$-vertex and the entire $b$-group
+in a simplex forces an outgoing edge carrying $q$ from the first
+vertex. The guard for $b$ in the consequent deals with the case of
+no $a$-vertex.
+
+\paragraph{Tile incidence.}
+For $a=\HH_i$, $b=\VV_j$ and $c=\TT_{iju}$ put
+$L_{iju}=[a,c]p\land[b,c]p$. Include for each $i,j$
+\begin{equation}\label{tiles}
+ \left(\bigwedge_{u\in W}
+             (L_{iju}\to(m_{\HH_i}\lor m_{\VV_j}\lor m_{\TT_{iju}}))
+ \right)\to
+            \big(m_{\HH_i}\lor m_{\VV_j}\lor[\TT_{ij}]p\big).
+\end{equation}
+For a prescribed pair of axis vertices, retaining the entire
+$\TT_{ij}$ group forces a tile with incidences to both.
+
+\paragraph{Compatibility.}
+For a tile $u$ and an incompatible eastern neighbour $v$,
+use $a=\HH_i$, $a'=\HH_{i+1}$, $b=\VV_j$,
+$c=\TT_{iju}$ and $c'=\TT_{i+1,j,v}$. Include
+\begin{equation}\label{match}
+ \big([a,a']q\land[a,c]p\land[b,c]p\land[a',c']p\land[b,c']p\big)
+    \to(m_a\lor m_{a'}\lor m_b\lor m_c\lor m_{c'}).
+\end{equation}
+Include also the vertical version with $b'=\VV_{j+1}$ and
+$c'=\TT_{i,j+1,v}$, using $[b,b']q$ for the step and
+incidences to $a,b$ and $a,b'$, for each incompatible northern
+neighbour $v$.
+
+\begin{lemma}\label{board}
+A periodic tiling supplies a finite simplex with $\Gamma$ true
+and $Z$ false at its root. Its terminals all have $p=q=1$.
+Only singletons force $p\land q$. Two vertices with the same
+$\role$-bit never form an edge forcing $q$.
+\end{lemma}
+\begin{proof}
+Repeat the periods until each is divisible by four and at
+least eight. Take one vertex per horizontal position, one per
+vertical position and one per tile position on the torus.
+Use the indices modulo four and the actual tile types, with
+the indicated one-zero words. Every group has at least two
+vertices. The bit $\role$ has the indicated parity on axis
+vertices and value zero at the tile vertices. Use false
+values on larger teams for this and the temporary bits.
+
+Give $p$ truth on nonempty proper subteams of each whole
+group, and on each pair consisting of a tile vertex and one
+of its two positions. Give $q$ truth on singletons and on
+the consecutive position pairs along each axis, including
+wraparound. Use no further truths for $p,q$. This is persistent
+and has the three additional properties. Each whole group
+omits $p$, so $Z$ fails. If the consequent of \eqref{out}
+fails with $g_{a,b}$ true, an $a$-vertex and all $b$-vertices
+remain, supplying a step. If the consequent of \eqref{tiles}
+fails, both axes are represented with the indicated indices
+and their actual tile is still available. A failure of
+\eqref{match} could be shrunk to a choice of one vertex for
+each of the five colours. The step and the four incidences
+would then give two incompatible neighbouring tiles in the
+given tiling. The vertical argument is identical.
+\end{proof}
+
+\section{A two-letter code for the temporary colours}
+
+The idea is to read one bit per auxiliary vertex. At each stage
+we keep the already named auxiliary groups present and still
+have a formula which reads the whole remaining part by itself.
+This is essential because it is the remaining part, with the
+auxiliary groups removed, on which the next edges are tested.
+
+\subsection{Initial groups}
+Return to the four classes of Section~2. Set
+\[
+ E_0=E,\qquad L_0(F)=[X]F,\qquad
+ U_0=L_0(p\land q)\to\big(E_0\lor
+                  ((d_0\lor d_1)\land(r_0\lor r_1))\big).
+\]
+The intended division of $X$ uses the following three pure tests:
+\[
+ G^0_D=d_1,\qquad G^0_{J_1}=d_0\land r_1,\qquad
+ G^0_{M_1}=d_0\land r_0.
+\]
+Here $D$ is data, $J_1$ is the first auxiliary group, and $M_1$
+contains the rest. A superscript $i$ indicates that the first $i$
+auxiliary groups have been removed from the part under test.
+A pure test $G^i_Y$ will require that the nonempty remaining
+part be contained in $Y$. Consequently $G^i_Y\to E_i$ will say
+that $Y$ is absent, whenever $E_i$ fails.
+
+\subsection{One step of the recursion}
+Let $N$ be the number of temporary colour bits.
+At the entrance to step $i$ ($1\le i\le N$), we have the three
+pure tests for $D,J_i,M_i$ at stage $i-1$. Write
+\begin{align*}
+ A_i^-&=G^{i-1}_{J_i}\to E_{i-1},&
+ E_i&=E_{i-1}\lor G^{i-1}_{J_i}\lor A_i^-,\\
+ L_i(F)&=A_i^-\to(E_{i-1}\lor L_{i-1}(F)),&
+ N_i&=L_{i-1}(q)\to E_i,\qquad P_i=N_i\to E_i,\\
+ U_i&=L_i(p\land q)\to(E_i\lor N_i\lor P_i).&&
+\end{align*}
+Thus $E_i$ fails when all earlier requirements still hold and
+both $J_i$ and something else in the remaining part are present.
+$N_i$ tests that no $q$-edge from the new remaining part to
+$J_i$ is positive. $P_i$ tests the opposite uniform sign.
+Use
+\[
+ \begin{array}{ll}
+  G^i_D=G^{i-1}_{M_i}\to E_{i-1},&
+  C_i=G^{i-1}_D\to E_{i-1},\\[2pt]
+  G^i_{J_{i+1}}=C_i\land N_i,&
+  G^i_{M_{i+1}}=C_i\land P_i .
+ \end{array}
+\]
+In other words we divide $M_i$ by its new bit. The last such
+division need not be used. Set the final bottom to
+\[
+                          E_*=E_N\lor C_N .
+\]
+Use the following readings for the atoms of the diagram:
+\begin{align*}
+  p^\# &= d_1\to(E\lor [X]p),&
+  q^\# &= d_1\to(E\lor [X]q),\\
+  \role^\# &=d_1\to(E\lor r_1),&
+  b_i^\# &= G^i_D\to(E_i\lor P_i).
+\end{align*}
+In particular the reading of a bit takes place at the stage
+when its auxiliary group was named. At that stage all later
+groups can be removed.
+
+\subsection{The actual conclusion}
+Expand the temporary guards before translating. Put
+$\bot^*=E_*$, $\top^*=\top$ and $a^*=E_*\lor a^\#$ on atoms,
+and commute with $\land,\lor,\to$. Define
+\begin{align}
+ B_q(W)&=\left(g_{XST}\land
+       \bigwedge_{i=0}^{N}U_i\land\Gamma^*\right)\to Z^*,
+                                                       \label{bqw}\\
+ B_W&= B_q(W)\lor B_q(W)^{\rm op}.                     \label{both}
+\end{align}
+Every letter here is $p$ or $q$. The two disjuncts will be
+refuted on different faces of one simplex. In the converse,
+failure of both disjuncts will allow us to charge either
+substitution image.
+
+For later reference, at every point forcing $E_*$ all
+translations are true. On the order of points omitting $E_*$
+the translation simply evaluates the original formula with the
+indicated readings. This is induction on formulas, since successors
+forcing $E_*$ cannot witness failure of a translated implication.
+
+\section{Free models and the decoding argument}
+\subsection{Why separate parts can be retained}
+We recall enough of the free-model facts to specify exactly where
+structural completeness is used. A failure $D\to F\notin H$ gives
+some $\sigma$ with $\sigma D\in H$ and $\sigma F\notin H$.
+The free space $\mathcal F$ on the finite alphabet of any proposed
+substitution consists of prime filters, identified with their
+theories and ordered by inclusion. The axiom of disjunction for
+theorems gives a least point $o=H$ on this alphabet.
+Membership sets $[D]$ are clopen upsets, and membership agrees with
+forcing by prime-filter separation. The space is compact with closed
+order. Every clopen upset is a formula value by separation with
+membership sets and compactness. Terminal theories are the ordinary
+Boolean assignments.
+
+Here and below we use the elementary restriction facts of
+\cite{woj,review}. For clarity we give their derivation. The
+following two schemes belong to $H$:
+\begin{align}
+ (\neg a\to(b\lor c))&\to
+                 ((\neg a\to b)\lor(\neg a\to c)),\label{kp}\\
+ (((\neg a\to b)\land(\neg b\to a))\to(u\lor v))
+          &\to((a\to u)\lor(b\to v)).\label{su}
+\end{align}
+Otherwise structural completeness makes a premise a theorem with
+both conclusion disjuncts unproved. Apply structural completeness
+again to each of these two implications after substitution. Paste
+the resulting substitutions $\rho_0,\rho_1$ on letters $z$ by
+\[
+              (\neg t\land\rho_0 z)\lor
+                         (\neg\neg t\land\rho_1 z)
+\]
+with $t$ fresh. Each guard recovers its own formulas. For
+\eqref{kp} both guards imply the pasted negative premise, so it holds
+outright by density. For \eqref{su} the guards imply respectively
+the two pasted antecedents. Each one's negation then forces the
+other antecedent. The theorem premise gives a disjunction, and a
+theorem disjunct specialized at the corresponding constant for $t$
+contradicts one of the chosen omissions.
+
+A regular guard $g_D$ is the double negation of a Boolean description
+of a set $D$ of assignments. It holds at $x$ just when all terminal
+extensions of $x$ lie in $D$. When some such extension lies in $D$,
+the filter generated by $x$ and $g_D$ is prime by \eqref{kp}.
+This gives the least extension $x[D]$ satisfying $g_D$. Its terminals
+are exactly those retained by $D$. The restriction is increasing on
+its domain, successive restrictions intersect the sets, and
+$g_D\to F$ reads $F$ at this restriction, with truth on absence.
+
+For a finite partition of the assignments, the map to the available
+least restrictions takes any cone boundedly onto the product with
+deletion of its restricted cones. A point of the product retains
+a nonempty set of entries. A successor advances or deletes entries,
+keeping at least one. Boundedness means that every successor lifts.
+For two complementary guards prescribe advances $v,w$. Seek $z$
+above the old point and below $v,w$, containing $\neg a\to b$ and
+$\neg b\to a$ for all $a\in v$, $b\in w$. For finite requirements
+conjoin the positives on each side with their guards to form $a_0,b_0$,
+and disjoin the required omissions on the two sides as $u_0,v_0$.
+Both $a_0\to u_0$ and $b_0\to v_0$ fail. Use \eqref{su} and the
+truth lemma to obtain a witness for those finite requirements.
+Compactness gives $z$. The restrictions there are $v,w$, since
+each guard contradicts the opposite guarded antecedent.
+Deletion uses the pure restriction directly. Iterate this argument
+for a finite partition.
+
+
+An edge between two disjoint terminal classes is a maximal
+point seeing both classes and no others in its cone. From
+any point seeing the two classes we can reach such an edge
+with any prescribed endpoints available there. First restrict
+to the two classes, lift the two terminals as restrictions and
+then maximize among points seeing both. The last step uses
+compactness, closed order and the clopen tests for seeing both.
+The only strict successors are the two prescribed terminals,
+so the edge is itself an ordinary valued two-vertex simplex.
+The same argument starting from an arbitrary mixed point in
+the two-class part shows that each maximal mixed point has
+terminal restrictions. Otherwise a strict advance of one of
+its two parts could be lifted.
+
+These restriction and edge facts hold also on a finite simplex,
+where restrictions just keep prescribed vertices and the lift
+is union of retained parts. In the next proofs write $x[Y]$ for
+either kind of restriction. In a simplex the classes are sets
+of vertices, in the free model they are sets of assignments.
+The notation does not require a name for $Y$ in the two-letter
+language.
+
+\subsection{How the successive marks are read}
+Suppose first that the $X$-vertices have constant signs to all
+$S$-vertices for $p$ and all $T$-vertices for $q$. Here and in
+the recursion, constancy means that for one vertex all indicated
+edges have one sign, even as the other endpoint varies. The sign
+may depend on the first vertex. Write $d(x),r(x)$ for these
+signs. In the free model the vertices in this terminology are
+terminal assignments. Put
+\[
+ D=\{d=1\},\quad J_1=\{d=0,r=1\},\quad M_1=\{d=0,r=0\},
+                          \qquad R_0=X.
+\]
+All sets in this display are within $X$. Recursively let
+\[
+ R_i=R_{i-1}\setminus J_i=D\sqcup M_i .
+\]
+Assume also that for $x\in R_i$ the $q$-edges to $J_i$ have
+constant sign $s_i(x)$. Put $J_{i+1}=\{x\in M_i:s_i(x)=0\}$,
+$M_{i+1}=M_i\setminus J_{i+1}$. We use each step only when the
+required $J_i$ is present in the ambient model.
+
+\begin{lemma}\label{read}
+Assuming these signs through stage $i$, on a simplex or in the
+free model, the following descriptions hold.
+\begin{enumerate}
+\item $E_i$ fails exactly when the point sees $S,T,J_1,\ldots,J_i$
+and $R_i$. At such points $L_i(F)$ reads $F$ at the restriction
+to $R_i$. Each $G^i_Y$ says that the visible $R_i$-part lies
+in $Y$. For $i\ge1$, $C_i$ says there is no data vertex.
+\item For $i\ge1$, at points omitting $E_i$, $N_i$ and $P_i$
+say respectively that all visible $R_i$-vertices have $s_i$
+equal to $0$ and to $1$.
+\item With all $N$ steps available, $E_*$ fails exactly when
+$S,T,J_1,\ldots,J_N,D$ are seen. There the readings of $p,q$
+give their values on the restriction to $D$. The other readings
+say all visible data vertices have $r=1$, respectively $s_i=1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For the initial stage, a mixed truth of $p$ on the $XS$-part
+gives a positive edge by maximization. A negative edge already
+forces $p\to e_S$ without $e_S$, since its only strict successors
+are pure. Conversely a mixed truth of $p\to e_S$ yields such an
+edge. This proves the assertions about $d_0,d_1$ and the same
+argument gives those about $r_0,r_1$. The other assertions at
+stage zero follow by restriction.
+
+Whenever $E_j$ fails and $G^j_Y$ has its stated meaning,
+$G^j_Y\to E_j$ is exactly absence of $Y$ in $R_j$. Indeed any
+visible $Y$-vertex can be retained with all earlier groups
+by lifting. Moreover
+\[
+             G^j_Y\to(E_j\lor L_j(F))
+\]
+reads $F$ on the $Y$-part, with truth on absence. A successor
+testing the implication has a remaining part which is an advance
+of the original $Y$-restriction. Conversely the whole restriction
+can be used unchanged, retaining all the earlier groups. The
+same applies whenever the pure test is available for a union.
+
+Thus $A_i^-$ tests absence of $J_i$ and $E_i$ has the claimed
+description. Taking the union $R_i$ for the last observation
+proves the assertion about $L_i$. Absence of $M_i$ and of $D$ at
+stage $i-1$ gives the two new tests $G^i_D,C_i$ on the new
+domain.
+
+A failure of $N_i$ is a successor still seeing both $J_i,R_i$
+where the $R_{i-1}$ restriction forces $q$. This gives a positive
+edge on that restriction. Conversely any such edge above the
+original $R_{i-1}$ restriction can be lifted while retaining all
+earlier required groups. A negative edge lifts the same way and
+there witnesses failure of $P_i$, since an advance of that edge
+seeing both endpoints must be the same edge. Conversely a failure
+of $P_i$ gives a mixed part with no positive edge, hence a
+negative edge. Every prescribed pair of visible endpoints is
+available. This proves the two sign tests and the remaining
+pure tests at stage $i$.
+
+Finally use the stage-zero pure data test to read $p,q,r_1$,
+and the stage-$i$ pure data test for $P_i$. A data vertex with
+the wrong sign can always be kept with the groups required at
+the stage of the test. This proves the last assertion.
+\end{proof}
+
+\begin{corollary}\label{decode}
+At a point omitting $E_*$, $F^*$ reads $F$ at its data
+restriction, where the temporary letters are regular containment
+guards on $D$ for the bits $r,s_1,\ldots,s_N$. The letters $p,q$
+retain their actual values on the pure data cone.
+\end{corollary}
+\begin{proof}
+The map $x\mapsto x[D]$ on the cone of $E_*$ omissions
+is bounded onto the data cone. Retain the other required
+groups when lifting any data advance. Lemma~\ref{read} gives
+atomic truth, and boundedness handles implication.
+\end{proof}
+
+\subsection{Why constancy follows from the formulas}
+The constancy assumptions of Lemma~\ref{read} need not hold for
+an arbitrary valuation. They will follow from the $U_i$ for a
+substitution at the free root. We need the stronger fact that the
+same signs are obtained on \emph{all} raw valued edges, even when
+two assignments are repeated on different vertices.
+
+\begin{lemma}\label{uniform}
+Let $\rho$ be a substitution on $p,q$ with $\rho U_i\in H$
+for $0\le i\le N$ and $\rho E_*\notin H$. On the Boolean
+assignments of a finite alphabet containing the inputs of $\rho$,
+the above groups and signs are defined, with $S,T,D,J_1,\ldots,J_N$
+nonempty. Every raw edge between the indicated classes, evaluated
+by $\rho$, has its prescribed sign. In particular
+Lemmas~\ref{read} and Corollary~\ref{decode} apply at the free
+root.
+\end{lemma}
+\begin{proof}
+In this proof read all letters through $\rho$. All $E_i$ fail
+at the root, as they are included in $E_*$. Thus $X,S,T$
+are nonempty. For one $X$ assignment and any two proposed
+edges to $S$, use a simplex on this vertex, two copies of
+the proposed $S$ endpoints and one $T$ vertex. Keep the two
+proposed edge inputs and all vertex inputs, making unspecified
+raw values false on nonsingletons. The single $X$-vertex forces
+$p\land q$, so $U_0$ forces the two signs to agree. It holds on
+this simplex because $H\subseteq\ML$. Interchanging $S,T$ and
+the output used gives the assertion for $r$. Every edge of the
+free model on two distinct classes is a valued simplex. Hence
+stage zero applies there as well.
+
+Inductively the previous pure tests have the stated meanings
+at the free root. The definition of $E_i$ and its failure
+therefore give nonempty $J_i,R_i$ before any assumption on
+the new bit. For $x\in R_i$ compare two edges from $x$ to
+$J_i$, possibly towards copies of the same assignment. Include
+one assignment of each of $S,T,J_1,\ldots,J_{i-1}$, and use
+the indicated raw edges with all other nonsingleton inputs
+false. Earlier marks on this simplex are correct by the induction
+hypothesis on all raw edges. Thus $E_i$ fails, and $L_i(p\land q)$
+holds since the $R_i$-part is the one vertex $x$. These facts
+use only the earlier marks, as shown in Lemma~\ref{read}.
+If the signs disagree, retaining either proposed edge together
+with the earlier groups shows respectively failure of $N_i$
+and failure of $P_i$. This contradicts $U_i$. The resulting
+signs thus work on every edge, so the induction continues.
+Finally $C_N$ fails at the root, giving nonempty $D$.
+\end{proof}
+
+\section{From a torus to one refuting simplex}
+Take the data board of Lemma~\ref{board}. Add a single vertex of
+each class $S,T$ and one $X$-vertex $j_i$ for each $1\le i\le N$.
+Give the data vertices class $X$, mark $d=1$ and mark $r$ equal
+to their $\role$-bit. The $j_i$ all have $d=0$, and only $j_1$
+among them has $r=1$. Realize the marks by $p$ on the edges to
+$S$ and $q$ on those to $T$. On each data edge to $j_i$ set $q$
+to the $i$th colour bit of its data endpoint. For $k>i$, put
+\[
+                  q(j_i j_k)=0 \text{ if } k=i+1,\qquad
+                  q(j_i j_k)=1 \text{ if } k>i+1 .
+\]
+Use no other truths outside the original data simplex except
+those specified on vertices. These choices are persistent.
+They give $J_i=\{j_i\}$ successively, and the required data bits.
+
+On this face each $U_i$ holds. At stage zero the $X$-part
+can force $p\land q$ only at a singleton. At later stages
+the same is true on $R_i$. A singleton has uniform signs to the
+relevant single-vertex groups. By Corollary~\ref{decode} the
+root forces $\Gamma^*$ without $Z^*$. The use of regular bits
+instead of the original temporary bits makes no difference:
+all occurrences of these bits in the diagram are inside tests
+on terminal values. Hence $B_q(W)$ fails on this face.
+
+On the same face $A_q$ holds. In an active team with $d_1$
+all $X$-vertices are data. If $R\to Q$ holds, each of the two
+$r$-parts of the data has size at most one by Lemma~\ref{board}.
+A pure such team forces $Q$. With both parts present, either
+their edge forces $q$ or there is no mixed positive subteam.
+This gives $Q\lor(Q\to R)$. For $A_p$ the team in question has
+$r=1$ on its $X$-part. If both $d$-values occur there, every
+edge across them has $p$ false, since no edge from a data vertex
+to a $j_i$ has $p$ true. Hence $Q^{\rm op}\to R^{\rm op}$ holds
+in all cases.
+
+Take also a disjoint copy with $p,q$ interchanged. Use both
+faces in a single simplex. For $X$-vertices keep the original
+$d,r$ of their own face in the new orientation, thus exchanging
+the two marks for the copied face. On edges across the faces
+to $S,T$, give the appropriate $p,q$ marks accordingly. On
+all other crossing teams give both letters value false.
+
+We verify $A_q$ on the union. In any active team with $d_1$
+and $R\to Q$, each $r$-part of the $X$-vertices must be
+contained in a single face because every crossing $XX$ edge
+has $q$ false. If all $X$-vertices lie in one face, the
+condition and conclusion are those there, using its own anchors
+instead. Indeed both are determined by the marks and the values
+of $q$ on the $X$-subteams alone. If both faces are used, the
+two $r$-parts must lie on different faces, so no mixed positive
+subteam exists. This proves $A_q$, and symmetry gives $A_p$.
+Both disjuncts of \eqref{both} fail at the full team by their
+respective faces. Thus $A\to B_W\notin\ML$, and it fails in
+$H$ as well.
+
+\section{Extracting a bounded torus from an arbitrary witness}
+
+Suppose $\sigma A\in H$ and $\sigma B_W\notin H$. First
+use the failure of $\sigma B_q(W)$. Structural completeness
+applied to \eqref{bqw} gives a further substitution $\lambda$.
+Write $\rho=\lambda\sigma$. Then
+\begin{equation}\label{normal}
+       \rho g_{XST},\quad \rho U_0,\ldots,\rho U_N,\quad
+             \rho\Gamma^*\in H,\qquad \rho Z^*\notin H .
+\end{equation}
+In particular $\rho E_*\notin H$. No bound on the inputs of
+$\lambda$ is assumed. Use the free model on a finite alphabet
+containing the inputs in these expressions, including all the
+$\lambda v$ for $v\in\Var(\sigma p)\cup\Var(\sigma q)$.
+
+\paragraph{Data and colours.}
+Use Lemma~\ref{uniform} on this free model. Its data restriction
+$o[D]$ forces $\Gamma$ without $Z$ by Corollary~\ref{decode},
+using $\rho p,\rho q$ and the regular guards for the bits on $D$.
+Write $\theta$ for this assignment of formulas to the temporary
+language. For the guard $g_D^{\rm in}$ on the \emph{input}
+assignments in $D$, we have
+\begin{equation}\label{allboards}
+              g_D^{\rm in}\to\theta\Gamma\in H\subseteq\ML.
+\end{equation}
+Indeed $o[D]$ is the least point with this guard. Thus
+$\theta\Gamma$ holds on \emph{every} simplex with input vertex
+assignments from $D$, for every persistent choice of inputs
+on larger teams. On these vertices $\theta$ assigns colours
+by the above words. Every group has representatives, since
+the restriction of $o[D]$ to each group omits $\rho p$ by
+the failure of $Z$.
+
+\paragraph{Steps.}
+Take an assignment $x$ of any axis colour $a$ and let $b$
+be the next colour along the axis. Restrict $o[D]$ to $x$
+and all assignments of colour $b$ together. The consequent
+of \eqref{out} fails because the entire $b$ restriction
+is retained and $x$ is present. Thus a successor with both
+colours forces $\rho q$. Advancing to an edge gives an
+ordinary valued edge from $x$ to an assignment of colour $b$
+with $\rho q$ true.
+
+Group assignments on each axis by the pair consisting of
+their colour and the Boolean values of the formulas $\lambda v$
+for $v\in\Var(\sigma q)$. We claim that for any two consecutive
+colours the $\rho q$-sign on a valued edge depends only on the
+two resulting classes. Indeed take two proposed edges and fix
+any one input assignment from each of $S,T$. All four data
+endpoints have $d=1$ and the $r$-values at the two colours
+are opposite by the parity clauses and \eqref{allboards}.
+By Lemma~\ref{uniform}, arbitrary input edges to these anchors
+therefore have the required signs. Apply $\lambda$ on the
+vertices and on each proposed edge and anchor edge. It gives
+consistent inputs for $\sigma$ at shared vertices. Use separate
+copies of the four endpoints if needed. Lemma~\ref{six} now
+applies since $\sigma A_q\in H\subseteq\ML$. This proves
+the claim.
+
+On either axis we therefore have a nonempty finite directed
+graph of classes with at least one outgoing step at each vertex.
+A simple directed cycle has length at most
+$4\cdot 2^{|\Var(\sigma q)|}$. Choose one such cycle on each
+axis and one representative assignment for each of its vertices.
+Between consecutive representatives \emph{any} persistent edge
+inputs now give the required step, including at wraparound.
+
+\paragraph{Tiles.}
+For each pair of chosen assignments on opposite axes, of
+colours $\HH_i,\VV_j$, restrict $o[D]$ to the two assignments
+and the entire group $\TT_{ij}$. As before the consequent
+of \eqref{tiles} fails. We obtain a successor forcing some
+$\theta L_{iju}$ and seeing all three required colours.
+Choose one terminal of colour $\TT_{iju}$ above that successor.
+For each indicated incidence, advance to an edge on the
+chosen two endpoints. The corresponding guard in $L_{iju}$
+gives $\rho p$ there. Record this tile and the two ordinary
+input edges. No realization of a whole triangle in the free
+model is required.
+
+For two neighbours and a position on the opposite axis, take
+the five selected assignments, with the four recorded incidence
+edges. Put false input values on all unspecified nonsingletons.
+This gives a persistent assignment on a five-vertex simplex,
+as the two incidences at the shared position agree on its input
+assignment. The remaining step edge has $\rho q$ true by class
+independence. The five colours are distinct and each occurs
+once, so \eqref{allboards} and \eqref{match} exclude an
+incompatible pair. The same reasoning works vertically.
+This constructs a periodic tiling with both lengths bounded
+using $\sigma q$.
+
+Using the other disjunct of \eqref{both}, apply exactly this
+argument with the substitution interchanging the two images.
+The premise is symmetric, so the same bound is obtained with
+$\sigma p$. The two tori may differ. Take the construction for
+the smaller count. This proves \eqref{bound}, and structural
+completeness supplies a witness for every failure. Together with
+the construction of Section~6 this proves Theorem~\ref{main}.
+
+\section{The boundary of the result}
+
+
+\begin{proposition}
+On the common alphabet of just one letter a computable single
+witness suffices uniformly in $H$. Its image uses at most one
+input variable. Thus two letters in Theorem~\ref{main} are
+optimal for this obstruction.
+\end{proposition}
+\begin{proof}
+Use the monadic calculation of \cite{woj,review}. At any point
+in the free model classify by the first true formula in
+\[
+           p,\qquad \neg p,\qquad \neg\neg p,\qquad
+                   j=(\neg\neg p\to p),\qquad \top .
+\]
+The sets of reachable classes, including the current one, are
+\[
+      \{1\},\quad\{2\},\quad\{1,3\},\quad
+              \{1,2,4\},\quad\{1,2,3,4,5\}.
+\]
+Indeed the last class sees class 3 by failure of $j$ and
+class 4 by taking a maximal mixed edge between the opposite
+$p$ terminals. The other rows follow immediately by persistence
+and the implication clause. Evaluate unary formulas on this
+fixed order with $p$ true only in class 1. If $C\to F$ fails,
+there is a class forcing $C$ without $F$. At the free root
+use respectively the following images of $p$ to realize the
+five classes, where $t$ is fresh:
+\[
+          \top,\qquad\bot,\qquad t\lor\neg t,\qquad
+                     \neg\neg t,\qquad t .
+\]
+For the last image, $j$ fails on a simplex with both singletons
+forcing $t$ and their pair omitting it. For the third image use
+density and the failure of excluded middle. The fourth is regular
+with both terminal values. The calculation of reachable classes
+works unchanged for formula values in place of $p$. Hence the
+table selects a witness when needed.
+\end{proof}
+
+Even on this two-letter family, all the candidate logics agree
+on every instance. Consequently the lower bound precludes a
+computable finite witness list, while giving no separation
+between $\ML$ and any hypothetical proper sublogic satisfying the
+two hypotheses. The transfer of arbitrary omissions of formulas
+outside this family is the remaining issue.
+
+\paragraph{Reproduction.}
+The standard-library Python file \texttt{binary\_witnesses.py}
+compiles finite tile sets into a directed acyclic graph for
+$A,B_W,A\to B_W$. The supplied two-tile example has $5\,372$
+nodes in the shared graph, with only $p,q$ as variable names.
+The option \texttt{--self-test} evaluates the formulas on 64
+six-vertex assignments, then on all $4\,095$ teams of a
+twelve-vertex coding model. This model includes a repeated
+auxiliary vertex type, a spare marker and 90 active teams.
+An alteration of one edge spoils uniformity as required.
+Two complete tests of the union construction each use $4\,095$
+teams. The final diagnostics use $3\,529$ designated teams
+per $8\times 8$ board, including two valid boards and a
+mismatch. These last tests use suborders, not full simplices.
+None of the proofs relies on these finite tests.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{ak} R. N. Almeida and S. B. Knudstorp,
+\emph{Medvedev logic is undecidable}, 2026.
+\href{https://arxiv.org/abs/2609.13359}{arXiv:2609.13359}.
+\bibitem{pp} P. Pawlowski,
+\emph{Medvedev Logic is Not Decidable. It is $\Pi^0_1$-complete.
+Who Would Have Guessed?}, 2026.
+\href{https://arxiv.org/abs/2609.11576}{arXiv:2609.11576}.
+\bibitem{woj} P. Wojtylak,
+\emph{On a problem of H. Friedman and its solution by T. Prucnal},
+Reports on Mathematical Logic 38 (2004), 69--86.
+\bibitem{review} \emph{Finite frames and free algebras in Friedman's
+Problem 41}, supplied research manuscript
+\texttt{friedman41-followup-review.tex}, especially Sections 8--9.
+\bibitem{rows}\emph{One computable witness and no maximal unifier}, companion draft
+\texttt{row-unifiers.pdf}.
+\bibitem{fixed}\emph{Substitution witnesses for a fixed binary premise},
+companion draft \texttt{fixed-premise.pdf}.
+\end{thebibliography}
+\end{document}

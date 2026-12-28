@@ -1,0 +1,424 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\KP}{\mathsf{KP}}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Up}{\operatorname{Up}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\tp}{\operatorname{tp}}
+\newcommand{\gen}{\boldsymbol{x}}
+\setlength{\emergencystretch}{1em}
+\title{Bridge frames and finite simplex covers in Friedman's Problem 41}
+\author{Research note}
+\date{November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every finite rooted frame validating a structurally complete intermediate logic with the disjunction property validates Medvedev logic if its height is at most one greater than its number of maximal points. For the ten-point bridge \(X_{10}^{v}\) we prove exclusion from every such logic. Its analogues with \(n\geq3\) maximal points have smallest simplex covers on \(n+3\) vertices. We also settle a family of frames with several branches and an infinite two-maximal-point case. Finally we identify an explicit subdirectly irreducible algebra in which a failure of unrestricted uniqueness would force a nonprincipal filter.
+\end{abstract}
+
+\section{Diagrams and two-vertex models}
+Friedman's Problem~41 asks for sets of propositional formulas satisfying his substitution clauses. In intermediate logic the question becomes whether there is a structurally complete logic with the disjunction property and whether it is unique. A logic has the disjunction property if a theorem \(A\vee B\) has at least one disjunct as a theorem. Structural completeness says that a rule preserving theoremhood under every substitution is derivable. Prucnal established existence by showing that Medvedev's logic of finite problems has both properties \cite{Woj}. The uniqueness question is still listed as open in \cite[Problem~6.5]{AK}.
+
+The upper bound \(H\subseteq\ML\) below fixes the direction of the problem. To prove uniqueness one must show that every theorem of \(\ML\) belongs to \(H\). A frame validating \(H\) while refuting an \(\ML\)-theorem would witness strictness. We work with a specific candidate construction from \cite{Case}: start with a rooted upper frame \(Y\), attach a point \(z\) under some of its points, then place a new root below \(z\) and \(Y\). The branch through \(z\) can see all maximal points even when it misses part of \(Y\). Section~2 treats the first outstanding example in the supplied notes. Sections~5 and~6 distinguish the bridge from the endpoint attachments in higher dimensions. Section~7 dispenses with finiteness of \(Y\) under a local hypothesis.
+
+Let \(H\) be an intermediate logic with the disjunction property and structural completeness. We use Wojtylak's bounds \(\KP\subseteq H\subseteq\ML\) and his agreement theorem \(H\cap\R=\ML\cap\R\) \cite[§3]{Woj}. Here \(\R\) contains the constants, is closed under meets and joins, and contains \(A\to R\) whenever \(R\in\R\), for arbitrary \(A\). In particular it contains every negation and is closed under substitutions. Write \(M_I\) for the nonempty subsets of a finite nonempty set \(I\), ordered by reverse inclusion. A valuation assigns an upset to each variable. We call a point of \(M_I\) a team and a two-element team an edge.
+
+The logic \(\ML\) consists of the formulas valid on every \(M_I\). We write \(M_n\) when \(I\) has \(n\) elements. A bounded morphism \(f\) satisfies \(f[\up x]=\up f(x)\) for every \(x\). A \emph{simplex cover} of \(P\) is such a map from some \(M_n\) onto \(P\). Height at a point means the largest number of points in a chain starting there.
+
+For a finite rooted frame \(P\), introduce a variable \(X_U\) for every upset \(U\subseteq P\). The finite diagram \(\Delta_P\) gives the constants and full Heyting operation table in these variables. Write \(p_a=X_{\up a}\). If \(P\models H\), structural completeness gives a substitution \(\sigma\) such that \(\sigma\Delta_P\) holds in \(H\) and \(\sigma X_{P\setminus\{r\}}\notin H\), where \(r\) is the root. This follows by applying structural completeness to the rule with premise \(\Delta_P\) and conclusion \(X_{P\setminus\{r\}}\), refuted by the identity valuation. The diagram gives an embedding of \(\Up(P)\) into the finitely generated free \(H\)-algebra on the variables \(\gen=(x_1,\ldots,x_k)\) occurring in its images. Indeed, every proper quotient of \(\Up(P)\) sends its greatest proper element to \(1\).
+
+By Esakia duality the embedding gives an onto bounded morphism \(f\) from the prime-filter space of this free algebra to \(P\). This source is rooted by the disjunction property. We use its clopen valuations. On any valued finite simplex the same substituted diagram gives a bounded morphism into \(P\), whose image is the cone over the root image. We also use realizations of such valued simplices in the free space: evaluation induces the dual bounded morphism into that space, preserving the truths of all formulas in \(\gen\). If \(P\) fails \(\ML\), no simplex can map its root to \(r\). Conversely, a finite rooted \(P\) validating \(\ML\) is covered by a finite simplex, by the characteristic formula theorem and the fact that every principal cone in a simplex is a simplex.
+
+The \emph{type} of a maximal point is its Boolean vector in \(\gen\). Its label in \(P\) depends only on this vector, since the substituted names are formulas in \(\gen\). For any set \(J\subseteq\{0,1\}^k\), write
+\[
+ g_J=\neg\neg\bigvee_{\lambda\in J}
+ \left(\bigwedge_{\lambda_i=1}x_i\ \land\
+       \bigwedge_{\lambda_i=0}\neg x_i\right).
+\]
+Its truth means that every maximal successor has type in \(J\). Every nonempty regular clopen upset in a rooted \(\KP\)-space has a least point. Indeed, if two clopen upsets cover it, the Kreisel--Putnam law and rootedness imply that one covers it. Its clopen-upset algebra thus has join-prime top, so its dual has a root. This argument also applies in any principal cone, using relative clopen upsets. In particular, if two maximal successors of a world have types \(\lambda,\mu\), there is a successor seeing both on which \(g_{\{\lambda,\mu\}}\) holds.
+
+Suppose \(P\) has two maximal points \(m_1,m_2\). A world is \emph{mixed} if it sees both. Call \(e\) a fork if \(\up e=\{e,m_1,m_2\}\). Put \(d=\sigma p_{m_1}\) and \(D=\neg d\vee\neg\neg d\). Under the substituted diagram \(D\) holds exactly at worlds whose image sees only one maximal point. The following observation transfers local information even when \(H\) has no assumed finite model property.
+
+\begin{lemma}\label{lem:edge}
+If a free-space world forces \(g_J\) and \(\sigma X_U\) and has mixed image, there is a valued edge with vertex types in \(J\) and mixed image in \(U\). Consequently, if \(x\) maps to \(z\) and \(B_i\) is the set of types over \(m_i\) among the maximal successors of \(x\), each pair in \(B_1\times B_2\) admits an edge with image in \(\up z\).
+\end{lemma}
+\begin{proof}
+The implication \((g_J\land\sigma X_U)\to D\) fails in \(H\). Its consequent lies in \(\R\), so it fails in \(\ML\). Restrict to a simplex witnessing failure and choose one vertex of each label. The resulting edge has mixed image and still forces \(\sigma X_U\). For the last assertion use the least point of the relative \(g_{\{\lambda,\mu\}}\)-upset above \(x\) and take \(U=\up z\).
+\end{proof}
+
+\section{The ten-point bridge}
+In \(P=X_{10}^v\), the two maximal points lie above each of \(u,v,w\). The points \(s_1,s_2\) lie below \(u,v\) and \(v,w\), respectively, and \(s_0\) lies below both \(s_i\). Finally \(z<v\) and \(r<z,s_0\), with no further comparisons except those forced by transitivity. The common lower bounds of \(u,w\) have chains of at least four points above them, counting the lower bound itself. The only common lower bound of \(z,u\) is \(r\).
+
+\begin{theorem}\label{thm:bridge}
+The frame \(X_{10}^v\) fails every structurally complete intermediate logic with the disjunction property.
+\end{theorem}
+\begin{proof}
+Suppose it validates \(H\) and take the substituted diagram above. Call a pair of opposite-label types \(e\)-possible if a valued edge with those endpoint vectors maps to \(e\). No \(u\)-possible pair and \(w\)-possible pair can share even one type. Otherwise glue their edges along the shared vertex, setting all atoms false on the unspecified mixed teams. The resulting \(M_3\)-model preserves both edges. The diagram maps its root below \(u,w\), which is impossible by the chain length and the back condition.
+
+Fix a preimage \(x\) of \(z\) and its type sets \(B_1,B_2\). By Lemma~\ref{lem:edge} each pair in \(B_1\times B_2\) admits label \(v\), the only mixed edge image in \(\up z\). Likewise there is a \(u\)-possible pair \((\lambda_*,\mu_*)\). Let \(J=B_1\cup B_2\cup\{\lambda_*,\mu_*\}\). Every \(w\)-possible pair in \(J\) has both endpoints in \(B_1\cup B_2\), by the shared-vertex argument. For each such pair \((\lambda,\mu)\), choose a root bit vector \(S_{\lambda\mu}\) giving label \(v\). Its ones are contained in the intersection of the two endpoint vectors.
+
+Set \(Q=\sigma p_z\). We make a simultaneous substitution \(\tau\) on the input variables, leaving the formulas on the right evaluated in the original valuation:
+\[
+ \tau(x_j)=(Q\land x_j)\vee\bigl((Q\to x_j)\land D_j\bigr).
+ \tag{1}
+\]
+On an opposite-label edge of types \((\lambda,\mu)\) in \(J\), prescribe \(D_j\) to be the \(j\)-th bit of \(S_{\lambda\mu}\) for the selected pairs and \(x_j\) for the other pairs. These prescriptions are formulas. Take the disjunction of the guards \(g_{\{\lambda,\mu\}}\) for the selected pairs with bit one and of \(g_{\{\lambda,\mu\}}\land x_j\) for the other, unselected pairs. Exactly one guard in this list of opposite-label pairs applies at any given edge in \(J\), before omission of the bit-zero contributions.
+
+On a \(Q\)-world, (1) agrees with \(x_j\) throughout its cone. In particular all maximal worlds keep their types and \(x\) still maps to \(z\). At an old edge where \(Q\) is false, \(Q\) holds at both vertices. There \(Q\to x_j\) tests whether both vertices have bit \(j\). Thus (1) realizes exactly the prescribed feasible root vector. An old mixed edge where \(Q\) is true already maps to \(v\). It follows that the new diagram \(\tau\sigma\Delta_P\) has no \(w\)-edge in \(J\). The designated \(u\)-edge is unchanged.
+
+In the free space the regular upset for \(g_J\) contains the retained \(z\)-witness and a realization of the retained \(u\)-edge. Its least point maps under the new diagram to \(r\), so it has a successor mapping to \(w\). Applying Lemma~\ref{lem:edge} to the new diagram and the same guard produces the forbidden \(w\)-edge. The guard here is the original formula in the free generators; the substituted diagram is the part to which \(\tau\) was applied.
+\end{proof}
+
+\section{A finite class of attachments}
+For a finite rooted frame \(C\), say its root is \emph{distinguished by \(\R\)} if \(C\setminus\{\operatorname{root}(C)\}\) is the value of an \(\R\)-formula with parameters in \(\Up(C)\). In the notation of the accompanying notes this is equivalent to \(T_{\Up(C)}=\{1\}\). Indeed the coatom has no proper upper bound other than itself. A fork has this property by weak excluded middle evaluated with one of the two tips as parameter.
+
+\begin{theorem}\label{thm:att}
+Let \(Y\) be finite rooted with root \(s\) and two maximal points. Form \(P=Y\cup\{z,r\}\), where \(r\) is a new root, \(z\) is incomparable with \(s\), and \((\up z)\setminus\{z\}=\up a\) for a mixed \(a\in Y\). Suppose the roots of \(Y\) and of \(\up a\) are distinguished by \(\R\), and \(Y\) contains a fork \(w\notin\up a\). If \(P\models H\), then \(P\) is a bounded-morphic image of a finite simplex.
+\end{theorem}
+\begin{proof}
+Suppose \(P\models H\) but it has no simplex cover. Use its substituted diagram as in Section~1. We will use the following test repeatedly. If a world of the free space maps to \(t\in\{s,a\}\) and forces \(g_J\), then some finite simplex on types in \(J\) maps its root to \(t\). Take a distinguishing right-fragment formula for the cone \(\up t\), replacing its parameters by diagram names of upsets whose restrictions give the required values. Call the resulting formula \(\rho_t\). Within the cone, its only failure is at \(t\). The right-fragment formula
+\[
+ (g_J\land \sigma p_t)\to\sigma\rho_t
+\]
+fails in \(H\) and hence in \(\ML\), as required. The test works for every subsequent substitution satisfying the diagram.
+
+The original diagram thus has an ordinary finite simplex witness for \(s\), with vertex set \(E\). Fix a free-space point \(x\) over \(z\) and its endpoint types \(B=B_1\cup B_2\). Each opposite-label pair in \(B\) admits an edge with image in \(\up z\) by Lemma~\ref{lem:edge}. Use (1) with \(Q=\sigma p_z\), prescribing such a root vector for every opposite-label pair in \(B\). Denote the resulting input formulas by \(\mu_j\). They agree with \(x_j\) on \(\up x\). On every \(B\)-edge with opposite labels the modified diagram lands in \(\up z\): an already protected edge stays there, and at every other edge (1) performs the prescription.
+
+Use a fresh tag \(t\) and fresh Boolean type markers which partition vertices into the \(|E|\) named types. For each old input \(x_j\) there is a formula \(A_j\) of the markers reproducing its valuation in the \(s\)-witness under the projection to \(M_E\). Explicitly, for every team \(S\) of that witness satisfying \(x_j\), take the guard saying all vertex types are in \(S\), and disjoin these guards. Projecting a team to its nonempty set of types is a bounded morphism onto the corresponding cone.
+Make the following substitution on the original inputs:
+\[
+ x_j\ \longmapsto\
+       (\neg\neg t\land\mu_j)\vee(\neg t\land A_j).
+ \tag{2}
+\]
+Call the resulting diagram the new diagram. In a simplex, call vertices with \(t\) true internal and the others external. On an internal-only team (2) evaluates to \(\mu_j\), on an external-only team it evaluates to \(A_j\), and on a team meeting both parts it is false for every \(j\).
+
+The new diagram still realizes \(z\) in the free space: take the image of the old witness under the dual of the substitution setting \(t=\top\) and the fresh markers to fixed constants. On its cone all the old inputs are preserved. Enlarge the types \(B\) with these fixed values. The external-only copy still realizes \(s\). No ordinary simplex for the new diagram can realize \(z\): paste such a witness and the external \(s\)-witness on disjoint faces of a simplex, making the atomic valuations false on teams meeting both faces. Its root would map to \(r\). By the same no-cover assumption no ordinary simplex realizes \(r\). Thus all ordinary images belong to \(Y\).
+
+Choose external types, one for each member of \(E\), with distinct marker codes, \(t\) false, and fixed old-generator bits. Identify this list with \(E\). For each \(K\subseteq E\), consider all finite simplices with vertex types in \(B\cup K\). If one reaches any point of \(Y\setminus\up a\), the free-space guard for \(B\cup K\) contains a realization of that point and the preserved witness for \(z\). Its least point must map to \(r\); a successor then maps to \(s\). The distinguishing test provides an ordinary simplex with types in \(B\cup K\) mapping onto \(Y\).
+
+For \(K=\varnothing\) the latter possibility is impossible. Any simplex mapping onto \(Y\) must reach \(w\), and then some mixed edge maps to \(w\), since \(w\) is a fork. Every mixed internal \(B\)-edge has image in \(\up z\), which omits \(w\). Hence \emph{every} ordinary team on internal types in \(B\) has image in \(\up a\). There is also such a team mapping precisely to \(a\). Apply the distinguishing test at a successor of the preserved \(z\)-witness mapping to \(a\).
+
+For each \(K\) for which an \(s\)-witness was obtained, retain one such witness. Multiple external vertices of the same type may be identified in it. Indeed, (2) on external-only teams depends only on marker types, vanishes on mixed-tag teams, and on internal-only teams is unaffected. The projection that merges those external vertices is bounded and preserves all effective inputs (2), hence preserves the new diagram. We now assemble one finite simplex. Take separate internal vertex blocks for all retained witnesses and for the all-internal \(a\)-witness. Reuse the same single external vertex of each type wherever required. On each internal block copy the original valuations. On a team spanning distinct internal blocks assign all original atoms false, with their prescribed values at vertices. The choices extend to a persistent valuation: one can simply take unions of the copied within-block valuations and the singleton external assignments. Effective inputs match every retained witness on its face, because (2) vanishes on mixed-tag teams and is fixed by the marker codes on external-only teams.
+
+Let \(I\) be the set of all internal vertices, and \(h\) the map of this simplex to \(Y\) under the new diagram. The internal \(a\)-witness and the all-internal restriction proved above give \(h(I)=a\). For every \(K\subseteq E\),
+\[
+                       h(I\cup K)\in\{a,s\}.
+\]
+Indeed, if its image is in \(\up a\), it is also at most \(h(I)=a\). Otherwise an \(s\)-witness was retained for \(K\), and its entire face is contained in \(I\cup K\). Also \(h(I\cup E)=s\), as the all-external \(s\)-witness is present.
+
+Duplicate every internal vertex and denote the set of all its copies by \(I'\). On teams missing a member of \(I'\) use \(h\) after projection. On a team containing \(I'\) replace the ordinary image \(a\) by \(z\) and \(s\) by \(r\). At an unchanged team all subteams are unchanged. At a changed team one may drop a duplicate without affecting its projection, so every ordinary successor remains available. At a \(z\)-team the subteams containing \(I'\) have ordinary image \(a\), and the other subteams yield exactly \(\up a\). At an \(r\)-team the subteam \(I'\) supplies \(z\), and dropping a duplicate supplies every point of \(Y\) through the back condition of \(h\). This is the required bounded morphism onto \(P\), a contradiction.
+\end{proof}
+
+\begin{corollary}
+In the finite two-maximal-point Case~3 configuration, suppose every nonmaximal point sees both maximal points and \(z\) is attached immediately below a single fork. Then \(P\models H\) implies \(P\models\ML\).
+\end{corollary}
+\begin{proof}
+The Case~3 quotient \(Y\) has \(T_{\Up(Y)}=\{1\}\). If there is a second fork, apply Theorem~\ref{thm:att}. Otherwise every nonmaximal point lies below the unique fork. The frame is a finite rooted prefix below \(M_2\), which has a simplex cover by the ordinal-sum result recorded by Vio \cite[Lemma~6.28]{Vio}.
+\end{proof}
+
+\begin{lemma}\label{lem:criterion}
+For any finite principal attachment of the form in Theorem~\ref{thm:att}, a simplex covers \(P\) if and only if there are a bounded morphism \(h:M_V\twoheadrightarrow Y\) and a team \(I\) such that
+\[
+ h(I)=a,\qquad I\subseteq S\subseteq V\ \Longrightarrow\ h(S)\in\{a,s\}.
+\]
+This equivalence requires no logical or branching assumptions on \(Y\).
+\end{lemma}
+\begin{proof}
+Given a cover of \(P\), compose with the bounded morphism \(P\to Y\) sending \(z\) to \(a\), \(r\) to \(s\), and fixing \(Y\). Take any team \(I\) over \(z\). Its supersets mapped into \(\{r,z\}\) before composition. Conversely, duplicate the vertices of \(I\) and use the last paragraph of the proof of Theorem~\ref{thm:att}.
+\end{proof}
+
+\begin{theorem}\label{thm:stem}
+The conclusion of Theorem~\ref{thm:att} also holds under the following assumptions. The finite frame \(Y\) may have any number of maximal points. The point \(a\) sees them all, and \(\up a\) starts with a chain
+\[
+ a=a_0<\cdots<a_\ell=d,\qquad
+ \up a_i=\{a_i\}\cup\up a_{i+1}\quad (i<\ell).
+\]
+The roots of \(Y\) and \(\up d\) are distinguished by \(\R\). There is a point \(w\notin\up a\) whose strict successors are exactly two maximal points \(m_1,m_2\).
+\end{theorem}
+\begin{proof}
+Apply the two-type test of Lemma~\ref{lem:edge} only to pairs of types above \(x\) labelled \(m_1,m_2\). The relative guard for such a pair has a least point seeing exactly these two labels. On that guard weak excluded middle for \(\sigma p_{m_1}\) distinguishes worlds seeing both labels. Formula (1) therefore sends every internal edge of the specified pair of labels into \(\up z\), while preserving the old inputs on the cone of \(x\). At every vertex \(Q\) holds since \(z\) sees every maximal point. Any ordinary team mapping to \(w\) has a subedge mapping to \(w\), by selecting one vertex of each label. Thus the argument with (2) again proves that every ordinary internal team on \(B\) maps into \(\up a\).
+
+In the assembly step use a distinguished witness for \(d\) in place of the witness for \(a\). The resulting map \(h\) satisfies \(h(I)\in[a,d]\), \(h(I\cup E)=s\), and \(h(I\cup K)\in[a,d]\cup\{s\}\) for each \(K\subseteq E\). Indeed an image in \(\up a\) is at most \(h(I)\leq d\), and every other image has a retained \(s\)-witness.
+
+Give each internal vertex \(N=\ell+3\) copies. For a team \(S\) let \(q(S)\) be the minimum, over original internal vertices, of the number of copies present. Write \(p=h(\pi S)\) for the ordinary image after projection. When \(q\leq1\) keep \(p\). For \(2\leq q<N\), keep \(s\) and replace \(p=a_j\) by \(a_{\min(j,\ell+2-q)}\). For \(q=N\) replace a chain image by \(z\) and \(s\) by \(r\). Whenever \(q\ge2\), the projection contains \(I\), so these cases are exhaustive.
+
+On taking a subteam, \(q\) decreases and the ordinary image increases, giving order preservation in every case. At an intermediate team the back condition for an assigned chain point follows by deleting copies while keeping the projection fixed. Each level from the assigned point to \(p\) is reached as \(q\) decreases to one. One-copy representatives then supply every successor of \(p\) by boundedness of \(h\). The assumption on the chain lists all successors below \(p\) that must also be supplied. The same representatives supply \(Y\) at an intermediate \(s\)-team. At a \(z\)-team a deletion to \(q=N-1\) reaches \(a_0\). At an \(r\)-team the subteam comprising all internal copies reaches \(z\), and one-copy representatives reach all of \(Y\). The full team maps to \(r\).
+\end{proof}
+
+\begin{corollary}\label{cor:allY}
+Let \(Y=Y_{8b}\) be the eight-point frame of Section~2 above \(s_0\). Attach \(z\) with strict upper cone any proper upset \(D\subset Y\) containing both maximal points, and attach a root below \(s_0,z\). For every such \(P_D\),
+\[
+                        P_D\models H\quad\Longleftrightarrow\quad P_D\models\ML .
+\]
+\end{corollary}
+\begin{proof}
+In a finite frame \(F\) in which every nonmaximal point has at least two immediate successors, the upset \(F\setminus\downarrow x\) is the value of a right-fragment formula, for every \(x\). For maximal \(x\) it is represented by \(\neg X_{\up x}\). For nonmaximal \(x\) choose two distinct immediate successors \(y,y'\). By downward induction the union \(R\) of the complements of their downsets is representable. Within \(\up x\) it fails exactly at \(x\), so \(X_{\up x}\to R\) represents \(F\setminus\downarrow x\). In particular the root is distinguished. If such a rooted \(F\) validates \(H\), its substituted diagram and the distinguishing test of Theorem~\ref{thm:att} yield a simplex cover of \(F\).
+
+If \(D\) has at least two minimal points, every nonmaximal point of \(P_D\) has at least two immediate successors, so the preceding argument applies. Otherwise \(D=\up a\) with \(a\in\{s_1,s_2,u,v,w\}\). The roots of \(Y\) and \(\up a\) are distinguished by the same induction, and at least one of the three forks is outside \(\up a\). Apply Theorem~\ref{thm:att}. The converse follows from \(H\subseteq\ML\).
+\end{proof}
+
+\begin{theorem}\label{thm:common}
+Let \(Y\) be a finite frame with distinguished root \(s\). Attach \(z\) with strict upper cone a proper upset \(D\subset Y\) containing every maximal point, and attach \(r\) below \(s,z\). Suppose \(Y\setminus D\) contains a point \(w\) whose only strict successors are two maximal points. If the resulting frame \(P\) validates \(H\), some maximal point lies above \emph{every} member of \(Y\setminus D\).
+\end{theorem}
+\begin{proof}
+If a simplex covers \(P\), take an inclusion-minimal team \(S\) mapping to \(r\), and a subteam \(T\subsetneq S\) mapping to \(z\). Choose \(i\in S\setminus T\). For each \(y\in Y\setminus D\), take a subteam \(U\subseteq S\) mapping to \(y\). Then \(T\cup U\) must map to \(r\), the only common lower bound of \(z,y\). Minimality gives \(T\cup U=S\), so \(i\in U\). Its maximal label therefore lies above every such \(y\).
+
+In the absence of a cover, normalize the internal edges on the two colours above \(w\) as in Theorem~\ref{thm:stem}, and apply (2) with an external \(s\)-witness. This construction uses only \(D\cup\{z\}=\up z\). Every ordinary image lies in \(Y\). For each external type set \(K\subseteq E\), an ordinary witness on \(B\cup K\) reaching outside \(D\) forces an ordinary \(s\)-witness on the same type set, by the regular guard minimum and distinguishability of \(s\). This is impossible for \(K=\varnothing\), since a witness for \(s\) must contain a \(w\)-edge. It holds for \(K=E\). Fix an inclusion-minimal qualifying \(K\) and any \(i\in K\). The \(s\)-witness on \(B\cup K\) reaches each \(y\in Y\setminus D\). Every subteam reaching any such \(y\) must contain a vertex of type \(i\), by minimality. The maximal label of that type is common to all these points.
+\end{proof}
+
+For example, two binary forks outside \(D\) with disjoint endpoint sets exclude \(P\) from every \(H\) in question, even when \(D\) has several minimal points.
+
+\begin{theorem}\label{thm:local}
+Let \(P\) be any finite rooted frame validating \(H\). Choose \(z,w_1,\ldots,w_t\) in \(P\) such that each \(w_j\) is distinguished in its own cone. Assume \(w_1\notin\up z\) has just two strict successors, both maximal. If every common lower bound of \(z,w_j\), for each \(j\), is also a lower bound of all the \(w_i\), then all the \(w_i\) have a common maximal successor.
+\end{theorem}
+\begin{proof}
+Use the substituted diagram of \(P\) and let \(B\) be the maximal types of a witness over \(z\). If both labels of the fork \(w_1\) occur in \(B\), use the relative two-type transfer and (1) to send every such internal \(B\)-edge into \(\up z\). The endpoints of these edges already force the protective formula, since their maximal types occur above the witness. If one label is absent no change is necessary. In both cases no internal team on \(B\) can map to \(w_1\).
+
+Take a finite ordinary witness for \(w_1\) from the original diagram, by distinguishability, and use it for the external copy in (2). Call an external type set \(K\) active if an ordinary team on \(B\cup K\) maps to some \(w_j\). For any active \(K\), the regular guard minimum in the free space lies below a \(z\)-witness and a \(w_j\)-witness. By hypothesis its image lies below every \(w_i\). The distinguishing test supplies an ordinary witness for each \(w_i\) on \(B\cup K\). Consequently \(\varnothing\) is inactive, while \(E\) is active. Choose an inclusion-minimal active \(K\) and fix \(i\in K\). Every one of these witnesses contains a vertex of type \(i\), so the common maximal label of that type lies above all \(w_j\).
+\end{proof}
+
+\begin{corollary}\label{cor:star}
+In Theorem~\ref{thm:local}, suppose all \(w_j\) are binary forks and the other endpoints, after choosing the common maximal successor, are pairwise distinct. The frame then contains a generated cone isomorphic to \(M_{t+1}\), with the given forks on the \(t\) edges incident to the common vertex.
+\end{corollary}
+\begin{proof}
+The minimality proof produced one common Boolean type in an ordinary witness for each \(w_j\). Choose a vertex of that type and a vertex of the other maximal label in each witness. The resulting edge must map to \(w_j\). Identify the vertices of the common type in these \(t\) valued edges and take the simplex on all \(t+1\) vertices. The edge valuations agree at the shared vertex and extend by giving atoms no extra true teams off these edges. The same substituted diagram therefore gives a bounded morphism from this simplex onto a cone of \(P\). The image of each team remembers exactly the maximal labels of its vertices. The \(t+1\) labels are distinct, so the map is injective.
+\end{proof}
+
+\section{Shared faces in higher dimensions}
+Theorem 5.1(2) of the Case~3 notes \cite{Case} uses Boolean vectors at \(n-1\) shared vertices to paste two models on \(M_n\) into a model on \(M_{n+1}\). The correct sufficient condition is agreement of the atomic valuations on \emph{every nonempty subteam of the shared face}. With this condition one pastes the two upsets for each atom and assigns false off the two faces. For \(n=2\) the shared face is a vertex. For every \(n\ge3\) the vertex-only assertion has a counterexample on the very upper-frame pattern used in the notes.
+
+\begin{example}
+Use \(n\) maximal colours. The upper part of the target contains the nonempty proper subsets of \([n]\) ordered by reverse inclusion. Immediately below that part place three incomparable full-support points \(u,v,w\), each below all the proper supports. Below them place \(s_1\) under \(u,v\), \(s_2\) under \(v,w\), and \(s_0\) under \(s_1,s_2\). Thus the only common lower bound of \(u,w\) is \(s_0\), of depth \(n+2\).
+
+Partition input vertices into the \(n\) colours by Boolean markers. An extra propositional variable \(p\) marks a cross-colour edge precisely when it is true on that two-vertex team. Call a team with one vertex of each colour a transversal. Label it \(u\) when all its edges are marked, \(w\) when none are marked, and \(v\) otherwise. Map a team missing a colour to its support. Map a full-support team according to the set of labels on its transversals. The singleton sets give \(u,v,w\), the sets \(\{u,v\},\{v,w\}\) give \(s_1,s_2\), and the full set gives \(s_0\).
+
+This is a bounded morphism into the target. The graph of transversals in a team, adjacent by changing one vertex, is connected. Adjacent transversals share an edge when \(n\ge3\), so \(u,w\) cannot be adjacent. Whenever both occur, \(v\) occurs and there are adjacent pairs of labels \(u,v\) and \(v,w\). The union of either adjacent pair has exactly those two transversals, supplying the requisite preimage of \(s_1\) or \(s_2\). Individual transversals supply the single labels and subteams give all proper supports. This also proves order preservation.
+
+For completeness this construction comes from \emph{one substitution} of the finite diagram, valid on every simplex. Write \(R_J\) for the guard saying that all vertex colours lie in \(J\), \(R_i=R_{\{i\}}\), and \(D=\bigvee_{i=1}^n R_{[n]\setminus\{i\}}\). Put
+\begin{align*}
+ L_u&=\bigwedge_{i<j}\bigl(R_{\{i,j\}}\to(p\vee R_i\vee R_j)\bigr),\\
+ L_w&=\bigwedge_{i<j}\bigl(R_{\{i,j\}}\to(p\to(R_i\vee R_j))\bigr),\\
+ L_v&=(L_u\vee L_w)\to D.
+\end{align*}
+On a transversal exactly its label formula holds. For each allowed set of labels \(C\), the formula
+\[
+ \left(\left(\bigvee_{\ell\in C}L_\ell\right)\to D\right)\to D
+\]
+asserts that all transversals have labels in \(C\). To see this, the minimal teams meeting every colour are exactly the transversals. These formulas define the preimages of the principal upsets of full-support target points. The guards \(R_J\) give the others, and finite disjunctions give every upset. Boundedness therefore makes their diagram true in \(\ML\).
+
+Take \(H=\ML\) and a single \(M_{2n}\) with two vertices of each colour, in two copies of \([n]\). Give corresponding vertices exactly the same input vector, with \(p\) true on all singletons. Mark all edges within the first copy and none within the second, putting \(p\) false on all larger teams. The two copies are maximal preimages of \(u\) and \(w\): every strict successor omits a colour. Their Boolean vectors agree in every colour, even though their common lower bounds in the target have depth at least \(n+2\).
+\end{example}
+
+The counterexample invalidates that step of the proof of Theorem~5.2 in the notes for \(n\ge3\). The next two results settle several of the associated frames by other means.
+
+\section{Classifying the principal attachments of the higher-dimensional frame}
+Let \(Y_n\) denote the preceding upper frame, with root \(s_0\). For \(a\in\{u,v,w,s_1,s_2\}\), let \(P_n(a)\) be its extension by \(r,z\) with \(z\) immediately below \(a\) as in Theorem~\ref{thm:att}. Thus \(P_2(v)=X_{10}^v\). A transversal in a coloured simplex is a team containing exactly one vertex of each of the \(n\) colours.
+
+\begin{theorem}\label{thm:class}
+For \(n\ge2\), the simplex-cover status of \(P_n(a)\) is as follows.
+\[
+\begin{array}{c|ccc}
+ &a=u\ \text{or}\ w&a=v&a=s_1\ \text{or}\ s_2\\ \hline
+ n=2 &\text{no cover}&\text{no cover}&M_{n+3}\\
+ n\ge3&\text{no cover}&M_{n+3}&M_{n+3}
+\end{array}
+\]
+In each positive entry \(n+3\) is the least possible number of vertices.
+\end{theorem}
+\begin{proof}
+First consider \(a=v\) and \(n\ge3\). Use two vertices, labelled \(0,1\), in each of colours 1 and 2. In colour 3 use one internal vertex and one extra vertex \(c\), and in each other colour use one vertex. Let \(V\) be this vertex set and \(I=V\setminus\{c\}\). Assign label \(v\) to every transversal contained in \(I\). On a transversal containing \(c\), use the bits from the first two colours:
+\[
+                   00\mapsto u,\qquad 11\mapsto w,\qquad
+                   01,10\mapsto v.
+\]
+Give a team missing a colour its support as image. Give each full-support team the point of \(Y_n\) corresponding to the set of its transversal labels, exactly as in Section~4. The proof there applies also to this assignment: adjacent transversals cannot have labels \(u,w\), since those labels require disagreement in two coordinates. This defines a bounded morphism \(h\) onto \(Y_n\). Now change the image of \(I\) to \(z\) and that of \(V\) to \(r\). The only strict superteam of \(I\) is \(V\). A proper transversal of \(I\) still maps to \(v\) and supplies all of \(\up v\). Removing the internal colour-3 vertex from \(V\) leaves all three labels among the transversals through \(c\), so the resulting proper team maps to \(s_0\) and supplies all of \(Y_n\). These facts check order and back at the two changed teams. Every other team retains its entire labelled cone.
+
+For \(a=s_1\), take three vertices \(0',0'',1\) in colour 1, two vertices \(0,1\) in colour 2 and single vertices in the other colours. Use the same two-bit table, with both copies of \(0\) counting as the bit zero. The resulting map onto \(Y_n\) again satisfies back by the connectedness argument (also for \(n=2\), since \(u,w\) require two bit changes). Let \(I\) omit just the colour-2 vertex \(1\). Its set of labels is \(\{u,v\}\), so it maps to \(s_1\). Change \(I,V\) to \(z,r\). Removing \(0'\) from \(I\) or from \(V\) retains the respective ordinary images \(s_1,s_0\), giving back. Symmetry gives \(s_2\). Every \(P_n(a)\) has a chain of \(n+3\) points through \(r,s_0,s_1,u\) and the successive proper supports, so a simplex cover requires at least \(n+3\) vertices.
+
+For \(a=u\), suppose there is a cover. Colour each vertex by its maximal image. Every transversal maps to \(u,v\), or \(w\): its image has full support and its height is at most \(n\). Two adjacent transversals cannot map to \(u,w\), since their union has height \(n+1\), whereas every common lower bound of \(u,w\) has height at least \(n+2\). Choose \(T\) mapping to \(z\). Every transversal of \(T\) maps to \(u\). Choose an inclusion-minimal set \(K\) of vertices outside \(T\) for which \(T\cup K\) contains a transversal with image other than \(u\). This exists as \(w\) is reached and every \(w\)-team contains a \(w\)-transversal. The team \(T\cup K\) must map to \(r\), so it contains a \(w\)-transversal \(L\). Minimality gives \(\varnothing\ne K\subseteq L\). Replace any member of \(K\) in \(L\) by a vertex of \(T\) of the same colour. The resulting adjacent transversal is contained in \(T\cup(K\setminus\{k\})\), where \(k\) is the replaced vertex. Its image is \(u\), a contradiction. The case \(a=w\) follows by symmetry. For \(P_2(v)\) the conclusion follows from Theorem~\ref{thm:bridge}, taking \(H=\ML\).
+\end{proof}
+
+In particular, if \(X^{(4),v}\) in Example~6.2 of the accompanying notes denotes this replacement of the two tips by the proper supports of four colours, its asserted failure of \(\ML\) is contradicted by the explicit cover \(M_7\twoheadrightarrow P_4(v)\).
+
+\section{A three-colour exclusion using complete edge data}
+\begin{theorem}\label{thm:three}
+Neither \(P_3(u)\) nor \(P_3(w)\) validates a structurally complete intermediate logic with the disjunction property.
+\end{theorem}
+\begin{proof}
+Use symmetry to take \(a=u\). Suppose there is such an \(H\)-model and take its substituted diagram \(\sigma\), a preimage \(x\) of \(z\), and its three sets of maximal types \(B_1,B_2,B_3\) as before. Write \(B=\bigcup_iB_i\), \(\nu_i=\neg\sigma p_{m_i}\), \(D_{12}=\nu_1\vee\nu_2\), and \(D_{123}=D_{12}\vee\nu_3\). These last two right-fragment formulas say that a specified colour is missing from the respective list.
+
+For \(\lambda\in B_1,\mu\in B_2\), a possible valuation of an edge has data \(\beta=(\lambda,\mu,S)\), where \(S\) is the set of input atoms true at its root and is compatible with both endpoints. Define
+\[
+ L_\beta=g_{\{\lambda,\mu\}}\ \land\
+       \bigwedge_{j\in S}x_j\ \land\
+       \bigwedge_{j\notin S}(x_j\to D_{12}),\qquad
+ J_\beta=L_\beta\to D_{12}.
+\]
+Failure of \(J_\beta\) in a valued simplex supplies an actual edge with those data: take a successor forcing \(L_\beta\) and seeing both colours, then one vertex of each colour. Persistence preserves the positive bits. For every other bit \(L_\beta\) forces its implication to \(D_{12}\), which fails on the edge.
+
+Call \(\beta\) good if \(x\) refutes \(J_\beta\). Each pair \((\lambda,\mu)\) supports a good \(\beta\). Take the relative guard minimum above \(x\) for those two types. Among its successors seeing both colours choose one with a maximal set \(S\) of true input atoms. Every successor at which an additional atom becomes true must lose a colour. Hence this world forces \(L_\beta\) and refutes \(D_{12}\). Put
+\[
+ Q^*=\sigma p_z\land\bigwedge_{\beta\ {\rm not\ good}}J_\beta .
+\]
+It holds at \(x\) and at all maximal points. For every good \(\beta\) the formula
+\[
+             (Q^*\land g_B)\to(D_{123}\vee J_\beta)
+\]
+fails at \(x\). Its consequent belongs to \(\R\), so it fails on a finite simplex. There is therefore a full-support team forcing \(Q^*\) and containing an edge with exactly the data \(\beta\). Add a vertex of colour 3 in that team. The resulting transversal maps to \(u\): it is above \(z\) in the target, sees all three colours, and has height three. Thus every good valued edge is a face of an ordinary \(u\)-transversal for \(\sigma\).
+
+Use formula (1) with \(Q^*\) as protection and choose one good root vector for each pair in \(B_1\times B_2\). A protected edge already has good data, since otherwise it would refute a conjunct of \(Q^*\). An unprotected edge receives the prescribed good vector. Its vertices retain their types. Consequently every internal three-colour transversal on \(B\), evaluated with these modified inputs, has a good edge of colours 1 and 2. It cannot map to \(w\). If it did, its entire valued edge would agree with a face of an ordinary \(u\)-transversal from the preceding paragraph. Here both evaluations use the same diagram \(\sigma\), taking the modified inputs as an ordinary atomic valuation on the first transversal. Glue the two along that common face to obtain an \(M_4\)-model. Its root would map below \(u,w\), which requires height at least five.
+
+This is exactly the omission needed in the proof of Theorem~\ref{thm:att}. To spell out the use of that proof, the cones of \(s_0,u\) have distinguished roots by the induction in Corollary~\ref{cor:allY}. The substitution preserves \(x\) and omits \(w\) on ordinary \(B\)-only teams, since every \(w\)-team contains a \(w\)-transversal. Apply the tagged substitution (2) with an ordinary \(s_0\)-witness. If any \(B\)-only team reaches outside \(\up u\), the regular \(B\)-guard then supplies an ordinary \(s_0\)-witness on \(B\), which would reach \(w\). With all internal images in \(\up u\), the assembly in Theorem~\ref{thm:att} gives a cover by Lemma~\ref{lem:criterion}. This contradicts Theorem~\ref{thm:class}.
+\end{proof}
+
+For four colours, single-edge compatibility does not provide the next induction step. In each colour take two vertices with hidden indices 0 and 1, assigning both the same atomic type within their colour. Make an atom true on all vertices and on a cross-edge precisely when the two indices agree, and false on all larger teams. Every colour pair admits a false edge. Yet no three-colour transversal has three false edges: this would require three pairwise different binary indices. Thus even six individually available false-edge assignments on four colours need not supply a single triangular face from this model. A higher-dimensional normalization would have to enforce compatibility on entire faces.
+
+\section{An infinite two-maximal-point case}
+For a compact Esakia space \(F\) write \(A_F\) for its algebra of clopen upsets and \(E_F\) for the values of \(\R\) with parameters from \(A_F\). Write \(T_F=\{1\}\) when every proper clopen upset is contained in a proper member of \(E_F\). Validity on an Esakia space in this section uses clopen valuations.
+
+\begin{theorem}\label{thm:infinite}
+Let \(X=Y\cup\{r,z\}\) be a rooted Esakia space with \(r<z\), where \(Y\) is clopen with least point \(s\) incomparable with \(z\). Suppose \(X\) has exactly two maximal points, both above \(z\). Put \(Z=Y\cap\up z\) and assume \(T_Y=T_Z=\{1\}\). Suppose there is a clopen upset \(W\) containing a point seeing both maxima such that no point of \(W\cap\up z\) sees both. If \(X\models H\), then \(X\models\ML\). Neither \(Y\) nor \(Z\) is required to be finite.
+\end{theorem}
+\begin{proof}
+Suppose \(\theta\in\ML\) fails under a clopen valuation at \(r\). Choose a clopen parameter \(d\) separating the maximal points and put \(D=\neg d\vee\neg\neg d\), true exactly where a single maximal point is seen. Use fresh parameters for \(C=Y,W,d\). We build a finite set of formulas \(\Gamma\) true everywhere under this valuation. All right-fragment values chosen below are represented by right-fragment formulas with fresh parameters on \(X\). This is possible because the restriction of clopen upsets to a closed upset is onto, by Priestley separation and compactness, and preserves Heyting operations.
+
+For each implicational subformula \(\chi\) of \(\theta\) failing somewhere in \(Z\), choose a proper value \(\rho_\chi\in E_Z\) above \(\chi|_Z\), and lift its representing formula to \(X\). Choose a clopen upset \(Q\) containing \(z\) and omitting \(s,r\). It can be chosen to satisfy all the following bounds, which we record in \(\Gamma\):
+\begin{itemize}
+\item \(Q\land W\to D\), and \(C\land Q\to p\) for each atom of \(\theta\) true at \(z\).
+\item \(C\land Q\to\chi\) for each implicational subformula true throughout \(Z\).
+\item \(C\land Q\to(\chi\to\rho_\chi)\) and \(Q\land(C\to\rho_\chi)\to C\) for every remaining implicational subformula.
+\end{itemize}
+Indeed each bound on the cone inside \(C\) holds on \(Z\). Intersect the initial \(Q\) with the clopen truth sets of \(W\to D\) and of the corresponding \(C\)-guarded constraints, all of which contain \(z\). The final bound in the third item holds because \(z\) is the only point of \(Q\) outside \(C\), and \(\rho_\chi\) fails somewhere in \(Z\).
+
+In \(Y\) the values of \(Q\), \(W\to D\), and each implicational subformula \(\chi\) failing somewhere in \(Y\) are proper. In fact \(Q\) omits \(s\), and the mixed witness in \(W\) lies in \(Y\): an upset containing \(r\) or \(z\) would contain \(z\). By \(T_Y=\{1\}\) bound each of these values by a proper right-fragment value. Their finite join \(\rho\) is still proper because \(Y\) has a least point. Record \(C\to(\eta\to\rho)\) for each of these \(\eta\), together with \(C\to\chi\) when \(\chi\) is true throughout \(Y\), and \(C\to p\) for atoms true at \(r\). Finally record
+\[
+ \neg\neg Q,\quad D\to C,\quad \theta\to(C\vee Q),\quad
+ (Q\to C)\to(C\vee Q),\quad(C\to\rho)\to(C\vee Q).
+\]
+The last three need checking only at \(r\), where \(\theta\) fails, \(z\) witnesses failure of \(Q\to C\), and a point of \(Y\) witnesses failure of \(C\to\rho\).
+
+The rule \(\Gamma/(C\vee Q)\) fails on \(X\), so structural completeness gives a substitution making \(\Gamma\) theorems of \(H\) while \(C\vee Q\) still fails in the free space. In what follows we suppress this substitution on formula names. Above a point refuting \(C\vee Q\) there is a witness \(x\) forcing \(Q\) and refuting \(C\), and a witness forcing \(C\) and refuting \(\rho\). Because \(C\to\rho\) is in the right fragment, the latter witness transfers to an ordinary finite simplex. At its root \(Q\) fails by its recorded bound. Since \(\theta\) is an \(\ML\)-theorem under every substitution, \(C\vee Q\) is now an \(\ML\)-theorem, and the disjunction property of \(\ML\) gives \(C\in\ML\). Thus \(C\) holds on every ordinary simplex, also after subsequent substitutions.
+
+Let \(B\) be the set of maximal Boolean types above \(x\). Both \(d\)-colours occur because \(D\to C\) holds. For each pair of types of opposite colours use the relative guard minimum above \(x\) and transfer \((g_{\{\lambda,\mu\}}\land Q)\to D\) as in Lemma~\ref{lem:edge}. This supplies an edge of those types forcing \(Q\). Apply (1) protecting \(Q\) and using such a root vector on each pair. The condition \(\neg\neg Q\) ensures \(Q\) at every maximal point. This preserves \(x\) and makes every mixed \(B\)-edge force \(Q\). Apply the tagged substitution (2), taking the ordinary \(C\)-witness refuting \(\rho\) as external model \(E\). As in Theorem~\ref{thm:att}, there is still a free-space witness \(x\) forcing \(Q\) and refuting \(C\) on the internal types \(B\). The external model refutes \(\rho\) and \(Q\).
+
+For \(K\subseteq E\), if any ordinary team on \(B\cup K\) refutes \(Q\), the free-space guard minimum sees that team and \(x\), hence refutes \(C\vee Q\). By the last premise of \(\Gamma\) it sees a \(C\)-witness refuting \(\rho\). Transfer \((g_{B\cup K}\land C)\to\rho\) to obtain an ordinary such witness on those types. Retain one for every such \(K\). This cannot happen for \(K=\varnothing\): every such witness refutes \(W\to D\), hence contains a mixed \(W\)-edge. Every mixed \(B\)-edge forces \(Q\), inconsistent with \(Q\land W\to D\). Thus all ordinary teams on internal types \(B\) force \(Q\).
+
+For each \(\chi\) failing on \(Z\), the world \(x\) sees a \(C\)-successor refuting \(\rho_\chi\), by the third item of \(\Gamma\). Transfer \((g_B\land C\land Q)\to\rho_\chi\) to obtain an internal witness on which \(\chi\) fails. Assemble these and the retained \(K\)-witnesses with the external copy exactly as in Theorem~\ref{thm:att}. Include an internal vertex if necessary to keep the internal set \(I\) nonempty. All effective input valuations on the retained faces survive. In particular the whole team refutes \(Q\), the team \(I\) forces \(Q\), and whenever \(I\cup K\) refutes \(Q\) it contains a retained witness refuting \(\rho\).
+
+Duplicate the internal vertices. Call a team saturated if it contains every internal copy. An unsaturated team uses the ordinary valuation of the atoms of \(\theta\) after projection (that is, the values of their substituted formulas). At a saturated team use the original atomic values at \(z\) if its projection forces \(Q\), and at \(r\) otherwise. These are persistent assignments. Below a saturated \(Q\)-team in the subset order, each ordinary subteam forces \(C\land Q\), and all saturated subteams still force \(Q\) on projection. At a saturated team assigned \(r\), each atom true at \(r\) is true at \(z\) and throughout the ordinary part by \(C\to p\).
+
+We claim that every subformula has its original truth at the assigned point \(z\) or \(r\) of each saturated team. Unsaturated teams already have their ordinary truth throughout their cones. Proceed by induction. Only \(\chi=\alpha\to\beta\) requires argument. At a team assigned \(z\), the recorded \(C\land Q\to\chi\) handles ordinary successors when \(\chi\) holds at \(z\), and the inductive hypothesis handles saturated successors. When \(\chi\) fails, either \(z\) itself forces \(\alpha\) and refutes \(\beta\), or \(\chi\) fails somewhere in \(Z\). In the latter event the designated internal witness has an unsaturated lift by choosing just one copy of each of its vertices, and there is a successor witnessing this failed implication. At a team assigned \(r\), true implications hold on ordinary successors by \(C\to\chi\) and on saturated ones by induction. A failure at \(r\) itself is handled by induction, a failure at \(z\) is realized by the saturated internal base assigned \(z\), and a failure somewhere in \(Y\) is realized in a one-copy lift of the retained \(\rho\)-refuting witness, using \(C\to(\chi\to\rho)\). This proves the claim. The full team is assigned \(r\), giving a finite simplex refuting \(\theta\), a contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:infinitefork}
+In the two-maximal-point Case~3 configuration of the accompanying notes, if \(Z\) consists of a single point \(a\) immediately below the two maximal points, together with those two points, then \(X\models H\) implies \(X\models\ML\), even for infinite \(Y\).
+\end{corollary}
+\begin{proof}
+Here \(T_Y=\{1\}\) is part of the Case~3 reduction and \(T_Z=\{1\}\) follows from weak excluded middle on the fork. We show that the required \(W\) exists. Otherwise every mixed \(y\in Y\) lies below \(a\): a mixed \(y\not\le a\) has a clopen upset neighbourhood omitting \(a\), and its intersection with \(Y\) is a suitable \(W\). Under this alternative define \(b:Y\to Z\) by sending mixed points to \(a\) and points seeing just one maximal point to that maximal point. This is order preserving and \(y\le b(y)\). Every right-fragment value is constant on each fibre. For the implication step, if \(P\to R\) fails at \(y\) via \(t\ge y\), then \(b(t)\ge b(y)\) forces \(P\) by persistence and refutes \(R\) by induction. The converse follows from \(y\le b(y)\). The other operations are immediate. Every such value containing \(a\) therefore contains all of \(Y\). A clopen upset containing \(a\) and omitting \(s\) is proper, contradicting \(T_Y=\{1\}\). Apply Theorem~\ref{thm:infinite}.
+\end{proof}
+
+\section{A height bound for every finite counterframe}
+For a point \(x\) of a finite frame let \(\operatorname{supp}(x)\) denote its set of maximal successors. The following argument applies to frames with any number of points outside a distinguished cone.
+
+\begin{lemma}\label{lem:external}
+Suppose a finite rooted frame \(P\) validates \(H\). Let \(s\ne r\) be distinguished in its cone. Let \(W\) be a nonempty set of points such that the only common lower bound of \(s,w\) is \(r\), for every \(w\in W\). Suppose also \(W\cap\up s=\varnothing\). Then
+\[
+                  \bigcap_{w\in W}\operatorname{supp}(w)\ne\varnothing .
+\]
+\end{lemma}
+\begin{proof}
+Use the full diagram of \(P\) and choose an ordinary \(s\)-witness with vertex set \(E\). Apply (2) with the identity as the internal substitution and this witness as the external model. All of the original free-space chart remains available on the internal part by setting the fresh tag to true. Fix the extended endpoint types \(B\) of an internal preimage of some member of \(W\), and choose one external type for each vertex of \(E\) as in Section~3.
+
+There is an additional property of (2) on the free space. At any world all of whose maximal successors have the chosen external types, the tag is false throughout its cone in the sense of \(\neg t\). The effective inputs on the cone there are \(A_j\). Sending a point to the set of external marker types it sees is a bounded morphism to a simplex on its support. Indeed, given a nonempty subset of that support, the relative regular guard has a least point which sees exactly the types of the subset. By construction \(A_j\) is the pullback of the corresponding valuation on the external simplex. Thus \emph{every} world on those types has image in \(\up s\), including worlds in the free space.
+
+Choose an inclusion-minimal \(K\subseteq B\) such that some free-space world on types \(K\cup E\) maps to a member of \(W\). Such a \(K\) exists by the preserved internal witness. The preceding paragraph gives \(K\ne\varnothing\). The least point of the regular guard of \(K\cup E\) sees that world and the external \(s\)-witness, so it maps to \(r\). For each \(w\in W\) boundedness gives a preimage above that least point. Every such preimage sees every internal type in \(K\), by minimality. Fixing any one of these types yields a maximal label above all \(w\).
+\end{proof}
+
+\begin{theorem}\label{thm:height}
+Let \(P\) be any finite rooted frame with \(n\) maximal points and height at most \(n+1\). Then, for every structurally complete intermediate logic \(H\) with the disjunction property,
+\[
+                          P\models H\quad\Longleftrightarrow\quad P\models\ML .
+\]
+\end{theorem}
+\begin{proof}
+Assume \(P\models H\). Identify its maximal points with \([n]\). For each nonempty \(S\subseteq[n]\) let \(b_S\) be the least point whose maximal successors all lie in \(S\), by the regular-guard property of \(\KP\). It sees all of \(S\), and \(b_S\leq x\) exactly when \(\operatorname{supp}(x)\subseteq S\). This construction also works relative to a cone.
+
+A point of support \(S\) has height at least \(|S|\), by the relative construction along a chain of subsets of \(S\). If \(x\ne b_S\) has support \(S\), a chain of \(n-|S|+1\) canonical points from \(r=b_{[n]}\) to \(b_S\), followed by \(x\), leaves room for at most \(|S|\) points in the cone chain starting at \(x\). Hence \(\up x\) has height exactly \(|S|\). A rooted \(\KP\)-frame of height equal to its number of maxima is a simplex: the presence of any extra point over a support would give one more level by this same counting argument. Consequently \(\up x\) is a simplex whenever \(x\ne b_S\).
+
+For each such \(x\), \(P\setminus\downarrow x\) is represented in \(\R\). Lift a distinguishing formula \(\rho_x\) for the root of the simplex \(\up x\) and take \(p_x\to\rho_x\). Consider also the right-fragment upset of all points with proper support, represented by \(\bigvee_i\neg p_{m_i}\). If the root \(r\) is the only point of full support, this upset distinguishes \(r\), so the diagram transfers to a simplex cover. If there are two or more nonroot points of full support, they are pairwise incomparable because each has a simplex cone. The union of the proper-support upset and the complements of the downsets of these points distinguishes \(r\) as well. Finally, if \(e\) is the unique nonroot full-support point and a point \(x\ne b_{\operatorname{supp}(x)}\) lies outside \(\up e\), then \(e\not\le x\), so adjoining \(P\setminus\downarrow x\) to the proper-support upset again distinguishes \(r\).
+
+It remains to consider a frame with one such \(e\) and all extra points in \(\up e\cong M_n\). Write \(e_S\) for its unique point of support \(S\), and \(\mathcal D=\{S:b_S\ne e_S\}\). Every point is either \(e_S\) or \(b_S\). The latter is strictly below \(e_S\) for \(S\in\mathcal D\). The family \(\mathcal D\) is upward closed among nonempty supports: if \(S\in\mathcal D\) and \(T\supseteq S\) were undoubled, then \(e\le e_T=b_T\le b_S\), impossible in the simplex cone. The order among the \(e_S\) is reverse inclusion, and the cone of \(b_S\) comprises all points with support contained in \(S\).
+
+Apply the tagged construction of Lemma~\ref{lem:external} with \(e\) as the external witness and \(W=\{b_S:S\in\mathcal D\}\). In this setting the only common lower bound of \(e\) and any \(b_S\) is \(r\): a lower bound of \(e\) has full support, and \(e\not\le b_S\). Thus some colour \(i\) belongs to every doubled support.
+
+Now duplicate just the vertex of colour \(i\) in an \(n\)-vertex simplex. Send a team of support \(S\) to \(b_S\) if \(S\in\mathcal D\) and both copies are present, and to \(e_S\) otherwise. Upward closure of \(\mathcal D\) gives order preservation. From a team labelled \(b_S\), any \(b_T\) above it is reached by keeping both copies and restricting to \(T\), since \(i\in T\). Every \(e_T\) above it is obtained using at most one copy. From a team labelled \(e_S\), restricting to any nonempty \(T\subseteq S\) using at most one copy gives \(e_T\). This proves boundedness and surjectivity. The converse follows from \(H\subseteq\ML\).
+\end{proof}
+
+In particular, a finite rooted frame separating \(H\) from \(\ML\) would have to have height at least two greater than its number of maximal points. This bound assumes neither a particular arrangement of outer points nor the finite model property for \(H\).
+
+\section{Several arms over two maxima}
+Let \(P_{a,b}\) have two maximal points over two incomparable forks \(u,v\). A point \(s\) is immediately below \(u,v\). Alongside \(s\) put \(a\) points each immediately below \(u\) and \(b\) points each immediately below \(v\). The distinct points on this level are incomparable and \(r\) is a new root below them all.
+
+\begin{theorem}\label{thm:arms}
+For any \(a,b\ge0\), the following are equivalent: \(P_{a,b}\models H\), \(P_{a,b}\models\ML\), and \(a+b\le2\).
+\end{theorem}
+\begin{proof}
+When \(a+b\le 2\) it suffices by symmetry to cover \(P_{2,0}\) and \(P_{1,1}\). Use two vertices \(A_0,A_1\) of the first maximal colour and two \(B_0,B_1\) of the second. Monochromatic teams map to their maximal point and the full team maps to \(r\). For \(P_{2,0}\) give all cross-edges label \(u\) except \(A_0B_0\), which has label \(v\). The triples omitting \(A_0\) and omitting \(B_0\) map to the two different points below \(u\); the other triples map to \(s\). For \(P_{1,1}\) give edges incident with \(A_0\) label \(u\) and edges incident with \(A_1\) label \(v\). A triple seeing only one fork maps to its extra point, and the remaining triples map to \(s\). In both cases the images of the nonempty subteams of each team are precisely the required cone. Merging the two arms of \(P_{2,0}\), or mapping both to \(u\), gives the smaller covered cases.
+
+Suppose the frame validates \(H\). First take three arms \(z_1,z_2,z_3\) below \(u\), if available. In the full diagram choose an inclusion-minimal set \(J\) of maximal Boolean types on which a free-space world can map to \(r\). Choose witnesses over each \(z_i\) above that world and write \(B_i\subseteq J\) for their maximal types. For \(i\ne j\) the regular guard minimum for \(B_i\cup B_j\) maps below both \(z_i,z_j\), hence to \(r\). Thus \(B_i\cup B_j=J\), and their three complements in \(J\) are pairwise disjoint. Every pair of types in \(J\) lies in at least one \(B_i\). For each opposite-colour pair in that \(B_i\), Lemma~\ref{lem:edge} supplies an ordinary \(u\)-edge. Protect \(Q=\bigvee_i\sigma p_{z_i}\) in (1) and prescribe one such \(u\)-edge for each pair. Already protected opposite-colour edges have label \(u\), and all three witnesses are preserved. The \(J\)-guard still reaches \(r\), hence \(v\), so the new diagram must have a \(v\)-edge on \(J\), a contradiction.
+
+It remains to treat two arms \(z_1,z_2\) below \(u\) and a third \(z_3\) below \(v\), up to symmetry. First apply (2) with the old diagram on the internal part and a fixed ordinary \(s\)-witness on the external part \(E\). Such a witness exists since the cone of \(s\) has distinguished root. Denote by \(B\) the internal types of a preserved root preimage. Choose an inclusion-minimal \(K\subseteq B\) on which \(r\) can be reached using types in \(K\cup E\). Here \(K\ne\varnothing\) by the external factorization in Lemma~\ref{lem:external}. Every preimage of any of the three arms on \(K\cup E\) sees all types of \(K\): otherwise the regular guard of its internal types together with \(E\) would see both that arm and \(s\), giving a smaller root witness.
+
+Within \(K\cup E\) choose an inclusion-minimal total type set \(J\) reaching \(r\). Above a root preimage on \(J\), choose witnesses for \(z_1,z_2\) with profiles \(B_1,B_2\). Then \(B_1\cup B_2=J\) and \(K\subseteq B_1\cap B_2\). This time protect just the two \(u\)-arms by \(Q=p_{z_1}\vee p_{z_2}\) evaluated under the tagged diagram. Apply (1) to its raw generators (including the tag and markers), making every opposite-colour edge on either \(B_i\) a \(u\)-edge. This preserves both witnesses and all Boolean types on \(J\). Any surviving \(v\)-edge on \(J\) must have one endpoint in each of the two disjoint sets \(J\setminus B_1,J\setminus B_2\). Both are disjoint from \(K\); hence both endpoints are external.
+
+The \(J\)-guard in the new chart still sees the two preserved arms, hence maps to \(r\) and has a successor over \(z_3\). Every opposite-colour pair above this successor admits a \(v\)-edge by Lemma~\ref{lem:edge}. Both colours occur, so all its maximal types are external. On its cone the recoded tag has false value at every maximal point. The external marker guards evaluate exactly as before since (1) preserved every endpoint vector. The entire chart on this cone therefore factors through the ordinary external \(s\)-witness, as in Lemma~\ref{lem:external}. Its image must belong to \(\up s\), which excludes \(z_3\). This contradiction completes the proof, including frames with surplus arms.
+\end{proof}
+
+\begin{corollary}\label{cor:uniformfour}
+Let \(P\) be a finite rooted frame of height at most four with two maximal points. If every nonmaximal point sees both maxima, then \(P\models H\) implies \(P\models\ML\).
+\end{corollary}
+\begin{proof}
+We may assume height four by Theorem~\ref{thm:height}. The maximal nonmaximal points are forks. With just one fork the frame is a rooted prefix below \(M_2\), so it is covered \cite[Lemma~6.28]{Vio}. Assume there are at least two. Any nonroot point strictly below a fork is a middle point whose mixed strict successors are all forks, by the height bound. Let \(L\) consist of all forks and all middle points lying below at least two forks. For each \(x\in L\) its cone is everywhere branching, so \(P\setminus\downarrow x\) is represented in \(\R\), as in the proof of Theorem~\ref{thm:height}. If the root is the only common lower bound of \(L\), the union of these complements distinguishes the root and gives a simplex cover.
+
+Otherwise some \(s>r\) is below \(L\), so it is a middle point below all forks. Since distinct middle points are incomparable, \(s\) is the only one below two or more forks. Its distinguished cone has a simplex cover. This cone can have at most two forks: in such a cover colour each cross-edge by its fork image. A pair of cross-edges sharing a vertex and having different labels forces its three-vertex union to map to \(s\). That union contains just two cross-edges, so it cannot reach three distinct forks. If no such adjacent pair has different labels, all cross-edges have the same label by connectedness of the complete bipartite graph of maximal colours. Every fork must occur on a cross-edge, ruling out three or more also in this case. Hence there are exactly two forks, and all other middle points lie immediately below just one of them. Thus \(P=P_{a,b}\), covered whenever it validates \(H\) by Theorem~\ref{thm:arms}.
+\end{proof}
+
+\section{What a failure of unrestricted uniqueness would imply}
+Let \(F=F_H(\omega)\) be the countably generated free \(H\)-algebra. For an algebra \(A\) write \(T_A\) for the elements with no proper right-fragment value above them. The following reduction concerns a particular infinite algebra canonically determined by \(H\).
+
+\begin{theorem}\label{thm:canonical}
+Adjoin one element \(c\) to \(F\), above every proper element of \(F\) and below \(1\). The resulting ordered set carries a Heyting algebra \(B\) extending \(F\), is subdirectly irreducible, and validates \(H\). Moreover
+\[
+ T_F=\{[\phi]_H:\phi\in\ML\},\qquad T_B=T_F\cup\{c\},\qquad B/T_B\cong F_{\ML}(\omega).
+\]
+Thus \(H=\ML\) if and only if \(T_B\) is principal. Under strict inclusion there is a fixed \(\theta\in\ML\setminus H\) for which the set of prime filters of \(B\) omitting one evaluation of \(\theta\) contains a closed order-isomorphic copy of \((2^{\mathbb N},\subseteq)\).
+\end{theorem}
+\begin{proof}
+Take a fresh variable \(c\) and, in the free algebra on the enlarged set of generators, form the filter generated by the formulas \(b\to c\) for all old \(b\notin H\). It omits \(c\): for any finite list specialize \(c\) to the disjunction of the listed formulas (or to \(\bot\) for the empty list), which is proper by the disjunction property. Extend to a maximal filter omitting \(c\). In its quotient \(c\) is the greatest proper element, since adjoining any nontheorem of the quotient to the filter forces \(c\). The old algebra embeds: all proper old terms remain below \(c\) and inequalities are tested by implications. Also \(F\) has no greatest proper element, since \(b<b\vee p<1\) for any proper \(b\) and a fresh \(p\). Thus the embedded old proper elements are strictly below \(c\). Their union with \(c,1\) is a subalgebra: for old \(b<1\), \(c\to b=b\), as every proper element of the ambient quotient is below \(c\). This constructs the asserted \(B\). Sending \(c\) to \(1\) and fixing \(F\) is a surjective Heyting homomorphism.
+
+If \(\phi\in\ML\), then \((\phi\to R)\to R\) belongs to \(\ML\cap\R\) for every right-fragment formula \(R\), hence belongs to \(H\). This puts \([\phi]_H\) in \(T_F\), also for parameter values. Conversely, for \(\phi\notin\ML\), choose a valued simplex at whose root \(\phi\) fails. Represent its root coatom by a right-fragment formula \(R\) in fresh parameters with a suitable valuation, as in Corollary~\ref{cor:allY}. The formula \((\phi\to R)\to R\) is above \(\phi\) intuitionistically and fails at that root. Its value in \(F\) is thus a proper right-fragment upper bound. In \(B\) the right-fragment values remain precisely the old ones, by induction since \(c\to b=b\) for old proper \(b\). This proves both displayed descriptions. Their quotient identity follows by factoring the map \(B\to F\to F_{\ML}(\omega)\).
+
+Suppose \(H\subsetneq\ML\). A least member of \(T_B\) would have to be old, since an old proper element belongs to \(T_F\). Let it be represented by \(\tau\in\ML\). Choose a copy of \(\theta\in\ML\setminus H\) on disjoint variables. The claimed least-element inequality would give \(\tau\to\theta\in H\). Setting the variables of the classically valid \(\tau\) to Boolean constants yields \(\theta\in H\), a contradiction. If \(H=\ML\), the description instead gives \(T_B=\{c,1\}\).
+
+Finally take disjoint variable blocks for copies \(\theta_i\) (\(i\in\mathbb N\)) and one further copy \(\theta_*\). For \(S\subseteq\mathbb N\), specialize the variables of the blocks in \(S\) to fixed Boolean constants and leave all other variables free. The preimage of the prime filter \(\{1\}\subset F\) under this substitution is a prime filter \(x_S\). It contains \(\theta_i\) precisely for \(i\in S\), and always omits \(\theta_*\). Further specialization gives \(x_S\subseteq x_T\) for \(S\subseteq T\), and the \(\theta_i\) give the converse. The map \(S\mapsto x_S\) is continuous in the product and Priestley topologies, since membership of any one term depends on only finitely many blocks. Its image is closed by compactness and Hausdorffness. Pull the filters back along \(B\twoheadrightarrow F\) to obtain the asserted copy in a single clopen failure set. Since the value of \(\theta_*\) belongs to \(T_B\), this set is disjoint from the closed upset determined by \(T_B\).
+\end{proof}
+
+The principal-filter equivalence here is specific to \(B\). Its use for unrestricted uniqueness would require proving that \(T_B\) has a least element for every candidate \(H\). The finite height bound and the local results above do not establish this assertion. For the explicit higher-dimensional endpoint family the exclusion from all such \(H\) is still unresolved here for \(n\ge4\).
+
+\begin{thebibliography}{9}
+\bibitem{AK} R. N. Almeida and S. B. Knudstorp, \emph{Medvedev logic is undecidable}, \href{https://arxiv.org/abs/2609.13359}{arXiv:2609.13359}, 2026.
+\bibitem{Case} \emph{Friedman's Problem 41: Three-Element \(T_A\) (Case 3)}, research notes supplied by the user, November 2026, §§5--6.
+\bibitem{Vio} N. Vio, \emph{Unification and structural completeness in intermediate logics}, doctoral thesis, Scuola Normale Superiore, Chapter~6. \href{https://ricerca.sns.it/bitstream/11384/131303/5/Vio_thesis.pdf}{Institutional repository}.
+\bibitem{Woj} P. Wojtylak, \emph{On a problem of H. Friedman and its solution by T. Prucnal}, Reports on Mathematical Logic 38 (2004), 69--86. \href{https://rml.tcs.uj.edu.pl/rml-38/wojtylak.pdf}{Journal text}.
+\end{thebibliography}
+\end{document}

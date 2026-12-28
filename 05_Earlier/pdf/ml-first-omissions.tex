@@ -1,0 +1,648 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,lmodern,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\emp}{\varnothing}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\title{The size of a first omission and the cost\\of eliminating columns in Medvedev logic}
+\author{Research note}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study a representation by a single column in the
+uniqueness problem for Medvedev logic. If each minimal row
+omission has size at least $d\ge3$, arbitrarily many rows and
+columns are allowed and one column suffices without increasing
+the total size. The nonconstant part has a sequence of theories
+indexed by $j\ge0$. The exact minimum number of vertices,
+including the column, is $d+1+\ceil{j/2}$. In the other direction,
+when all minimal omissions are pairs, we characterize the graphs
+for which five rows and one column always suffice. The forbidden
+induced graphs are a triangle and two disjoint edges. The proofs
+include an agreement theorem for an unrestricted class of
+Kripke models and a reduction for a factor of a free model.
+The general uniqueness question remains open.
+\end{abstract}
+
+\section{The comparison}
+
+An intermediate logic $H$ is assumed to have disjunction
+and to be structurally complete for single-conclusion rules.
+Write $M_R$ for the nonempty subsets of a nonempty finite set
+$R$ ordered by reverse inclusion. Its points are called teams.
+Medvedev logic $\ML$ is validity on these simplices. We use
+$H\subseteq\ML$ \cite{woj}. The issue is the reverse inclusion.
+
+Consider an upset $U$ of $M_R$ containing every singleton.
+Call the inclusion-minimal sets outside $U$ the \emph{minimal
+omissions}. For a nonempty set of columns $K$, also finite,
+choose $B_j\in U\cup\{\emp\}$ for each $j\in K$. On
+$M_R\times M_K$ put
+\begin{equation}\label{two}
+ (S,J)\Vdash u\ \Longleftrightarrow\ S\in U,\qquad
+ (S,J)\Vdash v\ \Longleftrightarrow\ S\subseteq\bigcap_{j\in J} B_j.
+\end{equation}
+Rows in $B_j$ are positive at $j$. The cost of a rectangle
+is $|S|+|J|$. We can always restrict to the rows and columns
+present. With one column we have precisely a simplex satisfying
+\[
+ \Gamma=\neg\neg u\land(\neg\neg v\to v)\land(v\to u).
+\]
+To see this, on a finite simplex a regular letter holds exactly
+on the teams whose vertices all force it. Density of $u$ gives
+the singleton condition. We keep the cost convention that a
+simplex on $n$ rows used with one column costs $n+1$.
+
+The link to uniqueness is the test of \cite[Theorem 1]{one}.
+Write
+\[
+ C=\neg\neg q,\quad I=\neg q,\quad e=I\lor C,\quad
+ d_0=I\to p,\quad n=p\to e,\quad l=n\to e,
+\]
+\[
+ \Delta=\neg\neg p\land(C\to p)\land(l\to(e\lor p)).
+\]
+Agreement on all $\Delta\to F(p,C,I)$ is equivalent to
+$H=\ML$. In a simplex satisfying $\Delta$, the teams seeing
+both $I$- and $C$-vertices form exactly the rectangle
+\eqref{two}, with $I$-vertices for rows, $C$-vertices for
+columns, $u=d_0$ and $v=p$. Indeed $p$ on a mixed team holds
+just when it holds on every row-column pair. Conversely read
+$p$ as $U$ on pure rows, as true on pure columns and as $v$
+on mixed teams. This is persistent and satisfies $\Delta$ for
+$q$ true just on pure columns.
+
+Put $i=\neg v$ and count $u,v,i$ as atoms for inner depth.
+On the original simplex count $p,C,I$ as atoms. Depth takes
+the maximum at lattice operations and adds one to the maximum
+at implication. The inner depth-$k$ record at a mixed point
+is equivalent to its outer depth-$(k+1)$ record. This also holds
+in a free model of $H$ \cite[Lemma 3]{columns}. In brief, the
+mixed value of $p$ and access to a mixed truth of $p$ give $v$
+and the omission of $i$, respectively. The pure row failure is
+available just when $u$ fails. Both successful pure states are
+always available. This determines the depth-one record. Induct
+using the current atoms and the set of accessible records at
+the preceding depth. Such sets characterize depth by finiteness
+of the list of records. An implication can exclude a successor
+with specified truths and omissions.
+
+The comparison fails in general with four rows and two columns
+\cite[Theorem 1]{rows}. We give two results independent of any
+bound on either dimension. The first also applies to certain
+infinite models. Our second result concerns the five-row bound
+itself. Failure of this bound need not rule out a larger
+one-column representation.
+
+\section{A unary order and its exact cost}
+
+Use the inner formulas
+\[
+          m=v\lor i,\qquad w=u\to m,\qquad b=w\to m .
+\]
+A point is two-sign if it omits $m$. Thus $b$ says that every
+two-sign successor has a two-sign successor forcing $u$.
+Throughout this section all models, including realizations of
+finite-depth records, are required to satisfy $\Gamma\land b$. In
+\eqref{two}, $b$ holds throughout if and only if every omitted
+row pair is negative at both ends in every column. Indeed
+a split omitted pair with one column refutes $b$. Conversely,
+two opposite signs are witnessed either on one row in two columns,
+in one column on two rows, or by two entries differing in both
+coordinates. In the last case an intermediate entry provides
+one of the first two alternatives. The witnessing row set
+then forces $u$. In particular $b$ holds when all pairs force $u$.
+
+\begin{theorem}\label{unary}
+In any intuitionistic Kripke model satisfying $\Gamma\land b$,
+the points omitting both $m$ and $u$ have exactly the possible
+theories $A_0,A_1,\ldots,A_\infty$ described below. At depth
+$k$ the indices are truncated to $\min(j,k)$, with $\infty$
+truncated to $k$.
+\begin{enumerate}
+\item Each finite $A_j$ has a one-column realization. Its
+minimum cost, allowing any number of columns in \eqref{two},
+is $4+\floor{j/2}$.
+\item If every minimal omission is required to have size at
+least $d\ge3$, the exact cost is
+\[
+                         d+1+\ceil{j/2}.
+\]
+One column and a single positive row suffice in both cases.
+The same minima hold for a depth-$k$ record upon replacing
+$j$ by $\min(j,k)$.
+\end{enumerate}
+\end{theorem}
+
+The reduction to one varying proposition is related to
+\cite[Section 7]{components}. We give the record calculation
+and optimize the size directly.
+
+\begin{proof}
+The points outside the stated region have four fixed descriptions.
+We keep the indices of \cite[Section 6]{rows}.
+\[
+\begin{array}{cll}
+\toprule
+\text{index}&\text{description}&\text{accessible indices, including itself}\\
+\midrule
+0&i,\ u&0\\
+1&v&1\\
+2&i,\ \text{omission of }u&0,2\\
+4&\text{two-sign},\ u&0,1,4\\
+\bottomrule
+\end{array}
+\]
+Regularity gives a successor forcing $i$ when $v$ fails,
+and a successor forcing $v$ exists when $i$ fails. Density
+gives the advance from 2 to 0. Every remaining point sees
+$0,1,4$ by $b$.
+
+Call the remaining region $D$. Give its points a unary atom
+$a$ meaning no access to 2, equivalently $i\to u$. Index
+a point by 0 if $a$ holds. Otherwise use $j\ge1$ if $j-1$
+is the first index missing from its successors in $D$. This
+defines the classes recursively, testing for an absent index
+only after its class has been defined. Use $\infty$ if none
+is missing. We denote the resulting theories in $D$ by $A_j$.
+Successors in $D$ have precisely the indices
+\begin{equation}\label{ladder}
+    \{j\}\cup\{0,\ldots,j-2\}\qquad (j<\infty).
+\end{equation}
+For 0 this follows by persistence of $a$. Otherwise a larger
+index would see the missing index, or itself be that index.
+The point itself supplies $j$. An infinite index sees all
+indices. The lists in $D$ and the four outside descriptions
+determine all formulas by induction. Conversely $A_0$ first
+separates from the rest at depth one by access to 2. If the
+indices below $k$ are distinguished at depth $k$ and the tail
+is one record, then index $k$ first separates from the rest
+of the tail by missing $k-1$. Every member of the tail still
+sees the tail record by reflexivity. At depth zero all of $D$
+has the same bits. This proves the depth assertion.
+
+\paragraph{Lower bounds.}
+In a finite rectangle $A_\infty$ is impossible by
+\eqref{ladder}. Each strict step decreases cost by at least
+one. At $A_0$ and $A_1$ the cost is at least four, since
+there is a strict step to 4 followed by one to 0, and cost
+is always at least two. With the threshold $d$, any point of
+$D$ needs $d$ rows, and $A_1$ has a strict advance to 2,
+which also needs $d$ rows. Taking steps $j,j-2,j-4,\ldots$
+proves both lower bounds. They are nondecreasing in $j$,
+which gives the same bounds for the records.
+
+\paragraph{An operation on one atom.}
+Take two families $Z\subseteq Y$ of nonempty subsets of a
+finite set $V$, closed under enlargement. Regard $Y$ in
+reverse inclusion as a model with $a$ false exactly on $Z$.
+Assume $Y\ne\emp$. The indices of its points are defined by
+the same unary recursion as in $D$. Add a fresh $x$. At a
+subset with old part $S$ put
+\begin{align}
+ Y'&:\quad x\text{ present or }S\in Z,\notag\\
+ Z'&:\quad (x\text{ present and }S\in Y)\text{ or }S\in Z.
+ \label{shift}
+\end{align}
+These are again families of the required kind. A point with
+$x$ absent is in the new order just when $S\in Z$ and then
+has index 1. A point with $x$ present and $S\notin Y$ has
+index 0. At the other points the index increases by exactly
+two from the old index at $S$. Indeed each such point sees
+0 by keeping just $x$, and sees 1 just when $S\in Z$. Its
+successors still retaining $x$ and having old part in $Y$
+correspond to the old successors. Shifting their indices by
+two gives precisely \eqref{ladder}, including the cases of
+old indices 0 and 1. To verify the proposed labels formally,
+their atom bits and lists imply the defining recursion, by
+induction on the index being tested.
+
+For index 0 start with one element, $Y$ consisting of the
+full set, and $Z=\emp$. For index 1 start with a full set of
+size $h$ and $Y=Z$ consisting of that set alone. Use $h=1$
+for the first assertion and $h=2$ for the threshold assertion.
+Repeat \eqref{shift}. For index $2s$ the number of elements
+is $s+1$, and for index $2s+1$ it is $s+h$. When $h=2$ the
+family $Z$ never contains a singleton, by \eqref{shift}.
+
+\paragraph{A simplex implementing the last step.}
+For target index $j\ge2$ take the preceding construction at
+$j-2$. Add two negative rows $r,s$ and one positive row $t$,
+taking all of $V$ negative. For a row set with old part
+$S\subseteq V$ make $u$ false exactly under the following
+condition, with a row letter in the display meaning presence:
+\begin{equation}\label{finish}
+       rst\qquad\text{or}\qquad rs\ \text{ and }\ S\in Y
+                    \qquad\text{or}\qquad r\ \text{ and }\ S\in Z .
+\end{equation}
+This gives $\Gamma\land b$, since no opposite pair is
+omitted. If $h=2$ all pairs force $u$. A point of $D$ must
+retain $r,t$. If $s$ is absent it must have $S\in Z$, and
+has index 1. With $s$ present and $S\notin Y$ it has index
+0. With $s$ present and $S\in Y$ it has $a$ false, sees
+index 0 by keeping $rst$ and sees index 1 exactly for $S\in Z$.
+The same shift calculation proves that its index is the old
+one plus two. In particular the full team has index $j$.
+
+For $A_0$ take the single minimal omission $rst$. For $A_1$
+take two negative rows forming an omitted pair and one positive
+row, using just the pair as minimal omission. In the threshold
+case use three negative rows forming the sole minimal omission
+and one positive row for $A_1$. The counts above attain the
+bounds for the first assertion and for $d=3$ in the second.
+For larger $d$ add $d-3$ new negative rows and require all
+of them in every minimal omission. At any point retaining
+all the new rows and some old negative row, forgetting the
+new rows preserves the relevant description whenever $u$
+fails. Indeed deleting any new row restores $u$. From a point
+of $D$ this can give only $0,1,4$, already available there,
+and from 2 only 0. While $u$ still fails, the old negative
+rows needed for an omission are present and the signs are
+unchanged. This proves preservation by the same successor lists.
+
+Finally an infinite index occurs in a Kripke model: take
+all finite indices with the successor lists \eqref{ladder},
+include the four outside states with their prescribed lists,
+and add a least point in $D$ seeing the entire order.
+Assign the displayed bits. The lists are transitive and give
+$\Gamma\land b$. This completes the proof.
+\end{proof}
+
+\begin{corollary}\label{agree}
+In the notation of Section 1 let $b^*$ be the outer reading
+of $b$ on the mixed order, replacing $\bot,u,v,i$ by
+$e,e\lor d_0,e\lor p,e\lor n$ respectively and keeping the
+binary connectives. For every $F$,
+\[
+ (\Delta\land b^*)\to F(p,C,I)\in H
+ \quad\Longleftrightarrow\quad
+ (\Delta\land b^*)\to F(p,C,I)\in\ML .
+\]
+For an observation at outer depth $k+1$ on a mixed cone
+the sharp size bound for matching the whole record is
+$4+\floor{k/2}$. If the realizing row model must have all
+minimal omissions of size at least $d\ge3$, the corresponding
+sharp bound is $d+1+\ceil{k/2}$.
+\end{corollary}
+\begin{proof}
+Use any witness in the free prime-filter model. On its mixed
+order the readings satisfy $\Gamma$. For density note that
+each mixed point has a maximal mixed extension by compactness,
+whose two pure restrictions are terminals by complementary
+lifting \cite[Section 2]{context}. Regularity is the last
+clause of $\Delta$ and $v\le u$ follows by persistence.
+The reading of $b$ holds by hypothesis. Theorem~\ref{unary}
+and the depth correspondence apply. The four outside states
+need at most the stated sizes, using $d$ negative rows for
+2 if necessary. A pure point requires only the fixed pure
+states. The reverse implication now follows by contraposition,
+and the forward one from inclusion. For sharpness take $A_k$,
+which is already realized on a simplex with one column.
+\end{proof}
+
+In particular when the original rectangle has no omitted
+pairs, one can replace it by a single column at no greater
+cost, matching the entire theory. No restriction on intersections
+among its larger omissions is required.
+
+\section{When all minimal omissions are pairs}
+
+Let $G$ be a finite simple graph on $R$. Take $U$ to be its
+nonempty independent sets. Each positive set $B_j$ must be
+independent. We write $2K_2$ for the graph of two disjoint
+edges on four vertices, with no additional edges.
+
+\begin{theorem}\label{graph}
+The following conditions are equivalent.
+\begin{enumerate}
+\item For every allowed column family and every point of
+\eqref{two}, its entire inner theory is realized on a simplex
+satisfying $\Gamma$ on at most five rows.
+\item $G$ has neither an induced triangle nor an induced $2K_2$.
+\end{enumerate}
+Under condition 2 the realizing simplex can itself use a
+graph satisfying condition 2. Five rows are sometimes necessary.
+\end{theorem}
+
+Here the graph on a rectangle means the graph induced on
+the retained rows. Say an edge is split at a column if just
+one endpoint is positive, and dark if neither is positive.
+These are the only two possibilities. At a rectangle let
+$D$ and $E$ indicate the existence of a dark and a split
+edge, respectively, allowing different columns.
+
+\begin{proof}[Proof of sufficiency]
+We compute the accessible theories. A point forcing $u$
+has one of $0,1,4$, and an all-negative point omitting $u$
+has type 2, as before. For a two-sign point omitting $u$
+there are three cases.
+\begin{enumerate}
+\item With $E$ alone there is no access to 2. Access to 4
+distinguishes two types, 3 when absent and 7 when present.
+Indeed a single split edge at its column supplies 3.
+\item With $D$ alone there is no split edge. A positive
+entry at any column belongs to a row isolated in the retained
+graph, since any incident edge would split there. Thus 4 is
+accessible. The point has type 8.
+\item When both occur call the point a conflict. It sees
+$2,3$ and also 4. Otherwise no row could change sign, and
+every opposite pair would be an edge. A positive row with
+the two endpoints of a dark edge would form a triangle.
+\end{enumerate}
+These tests distinguish the three cases. In the last one
+we will prove the following additional assertions:
+\begin{enumerate}
+\item[(i)] Every conflict sees one seeing neither 7 nor 8.
+Call the latter type 6.
+\item[(ii)] A conflict seeing 8 sees a conflict seeing both
+7 and 8 but no conflict of type 12, where 12 means seeing
+7 and missing 8.
+\end{enumerate}
+Type 6 in (i) can have only conflicts of that same description
+above it. The same applies to 12 apart from access to 6.
+Thus these names already have fixed successor lists.
+
+\paragraph{Proof of (i).}
+If an edge is split at one column and dark at another, take
+that edge with the two columns. It has neither 7 nor 8.
+Otherwise every edge has a constant status. Any two disjoint
+edges have an edge between them, by the exclusion of an
+induced $2K_2$. Thus the edges belong to one connected
+component. Somewhere a dark edge and a split edge have a
+common endpoint. Take their three rows and any one column.
+The common endpoint is negative. The two others are
+nonadjacent by the triangle condition. Only the whole triple
+has both kinds of edge, and neither 7 nor 8 is available.
+
+\paragraph{Proof of (ii).}
+Access to 8 supplies one column $j$ with a dark edge $ab$
+and a positive row $y$ adjacent to neither endpoint. This
+follows by choosing a positive entry in the witnessing
+subrectangle and retaining an edge there. If $y$ has a
+neighbour $c$ in the current graph, then $c$ is negative at
+$j$. It must be adjacent to exactly one endpoint of $ab$ by
+the two forbidden subgraphs. Take the resulting four-vertex
+path at $j$, with $y$ the sole positive vertex.
+
+Now suppose $y$ is isolated. If some dark edge at $j$ splits
+at $k$, take that edge, $y$, and $j,k$. Otherwise some edge
+must already split at $j$, since a split occurs somewhere.
+By connectedness of the edge component there are adjacent
+dark and split edges at $j$. Take this three-vertex path
+together with $y$ at $j$.
+
+Each of the three choices gives the required conflict.
+Here is a check. In the four-vertex path, write it as
+$b,a,c,y$. The triples $bcy$ and $bay$ give 7 and 8.
+In the two-column example the three rows with just the
+split column give 7, and with just the dark column give 8.
+In the path with isolated $y$, write the path $a,b,c$
+with $c$ positive. The triples $bcy$ and $aby$ give 7 and
+8. No proper subrectangle in any of these choices can be
+a conflict seeing 7. In the paths a proper conflict must
+use three rows, with adjacent dark and split edges, hence
+has type 6. In the two-column case a proper conflict retains
+just the edge and both columns, again of type 6.
+
+\paragraph{The resulting list.}
+Denote the conflict in (ii) by 13 and any conflict seeing
+both 8 and 12 by 17. A conflict missing 7 must miss 8 by
+(ii). The following table now follows. In the last two
+columns a representative uses rows $1,\ldots,n$ and row
+1 alone is positive, except for 0 and 2 where all are
+negative. Concatenation denotes an edge.
+\[
+\begin{array}{clcl}
+\toprule
+ \text{index}&\text{other accessible indices}&n&\text{edges}\\
+\midrule
+0&\emp&1&-\\
+1&\emp&1&-\\
+2&0&2&12\\
+3&0,1&2&12\\
+4&0,1&2&-\\
+6&0,1,2,3,4&3&12,23\\
+7&0,1,3,4&3&12\\
+8&0,1,2,4&3&23\\
+12&0,1,2,3,4,6,7&4&12,13,24\\
+13&0,1,2,3,4,6,7,8&4&12,23,34\\
+17&0,1,2,3,4,6,7,8,12,13&5&12,13,24,35,45\\
+\bottomrule
+\end{array}
+\]
+For example, removing row 5 in the last line gives 12 and
+removing row 3 gives 13. The lists specify bounded maps to
+the indicated orders, with the bits $(u,v,i)$ as above and
+all three false on $3,6,7,8,12,13,17$. The indices are distinct
+as theories by the successive tests of access. All
+representatives satisfy the graph conditions. The chain
+$17,12,6,4,0$ requires five rows on any simplex. Indeed a
+finite model realizing a theory sees the same set of successor
+theories as any other finite realization, by taking a depth
+distinguishing their finitely many theories. This proves
+sufficiency and sharpness.
+\end{proof}
+
+\begin{proof}[Proof of necessity]
+We may restrict to any induced subgraph, extending positive
+sets by no further rows. For a triangle use the four columns
+given by the empty set and the three singletons. The chain
+of six different theories $18,15,11,6,4,0$ is verified in
+\cite[Proposition 7]{rows}.
+
+For $2K_2$ use edges $12,34$ and three columns with positive
+sets $\emp,\{1\},\{3\}$. Denote the columns by $0,1,3$.
+Let $L$ be the full rectangle, $B$ its restriction to columns
+$0,1$ and $N$ the restriction to column 1 only, always
+retaining all four rows. At $N$ the two edges are necessary
+for a conflict. It sees 7 and 8, but no 6. Indeed, the only
+conflict in its cone is itself. Thus $N$ differs from every
+entry in the table.
+
+At $B$ one sees $N$ as well as 6 on the first edge with
+both columns. The first three rows with both columns have
+type 12, by the tests in the table. There is no 13 above
+$B$. A conflict seeing 8 must retain the first edge with
+column 1 to split an edge, and the second edge to witness
+8 with row 1 positive. It therefore sees $N$, which excludes
+13. At $L$, by contrast, the first three rows with columns
+$1,3$ give 13 by the two-column example of (ii). Thus the
+chain $L,B,12,6,4,0$ has six distinct theories. This proves
+necessity.
+\end{proof}
+
+\section{Removing a varying part of a free model}
+
+The last result allows an arbitrary number of additional
+rows, even a part of the free model with no known finite
+realization. We state the precise independence assumptions to
+make clear what an application to uniqueness would require.
+
+Use the prime-filter space of the countably generated free
+$H$-algebra with formula values. Let a mixed point satisfy
+$\Delta$. Divide the available row terminals into two nonempty
+parts $Y,T$ by complementary regular tests within the rows.
+Use $Y$ also for the principal cone of the least restriction
+to the first part. On restriction to the union of $T$ and
+the columns, write $\mathcal M_T$ for the induced mixed
+order. Assume the following.
+\begin{enumerate}
+\item On the pure row part, $p$ holds exactly when it holds
+on the least restrictions to both retained parts. A missing
+part contributes truth.
+\item At a maximal mixed point whose row belongs to $Y$,
+the value of $p$ is a regular test $v_0$ of that row terminal.
+In particular it does not depend on the column or on values
+at the mixed point itself.
+\end{enumerate}
+
+\begin{corollary}\label{factor}
+Suppose, in addition, that either of the following conditions holds.
+\begin{enumerate}
+\item[(a)] The inner formula $b$ holds throughout $\mathcal M_T$.
+\item[(b)] On the pure $T$-part, $p$ holds exactly when the
+available terminal classes form an independent set of a fixed
+finite graph with neither forbidden subgraph of Theorem~\ref{graph}.
+The classes are given by regular tests. The signs of the mixed
+edges need not be constant on pairs of classes.
+\end{enumerate}
+For every $k$ the inner depth-$k$ record is that of a product
+with deletion of $(Y,p,v_0)$ and an ordinary simplex satisfying
+$\Gamma$. The simplex needs at most $3+\floor{k/2}$ rows in
+(a), and five in (b). Thus every $B$ with $\Gamma\to B\in H$
+holds on the inner order. If the depth-$k$ record on $Y$
+admits a simplex realization under $\Gamma$, the outer
+depth-$(k+1)$ record has a one-column realization.
+\end{corollary}
+
+\begin{proof}
+First replace the depth-$k$ record on $\mathcal M_T$. In (a)
+apply Theorem~\ref{unary} and the four outside states.
+For (b) we explain why even an arbitrary choice of the edge
+values causes no problem at this step. For each class $h$
+write $g_h$ for its regular guard extended by false on the
+other terminal classes, including the columns. Set
+\[
+             D_G=\bigwedge_{hs\in E(G)}(\neg g_h\lor\neg g_s).
+\]
+On the restricted cone $p$ is equivalent to $D_G\land l$.
+Indeed $D_G$ reads $d_0$ there by least restriction to the
+rows. On a mixed point this gives the equivalence by $\Delta$,
+and on the two pure parts $l$ holds automatically.
+
+A right formula is built from constants by meets, joins and
+implications with arbitrary antecedent and right consequent.
+Right formulas agree in $H$ and $\ML$ \cite[Section 2]{right}.
+In particular a finite list of their truths and omissions at
+a point of the free model can be matched on a simplex: the
+implication excluding that list is itself right. All the
+expressions $D_G,l,e,C,I$ and the class guards are right.
+Replace $p$ in the desired outer observations by
+$D_G\land l$, leaving the original $p$ inside $l$. Keep
+also mixedness, the partition of the terminals and the
+premise $\Delta$ for this replacement. The partition condition
+can be written as the double negation of the Boolean
+partition test. All these observations are right, so there is
+a simplex matching them. At the pure rows there the new value
+is $D_G$. Its graph is obtained by replacing classes by
+independent sets and joining two classes completely when
+adjacent. A triangle or induced $2K_2$ in this graph would
+project to one in the original graph: in either configuration
+the indicated vertices must belong to distinct classes.
+Theorem~\ref{graph} applies. This proves the replacement
+claim without any hypothesis on masks within the classes.
+
+Next project the entire mixed order onto $Y\star\mathcal M_T$.
+The symbol $\star$ denotes the product in which one may
+advance or delete either coordinate, retaining at least one.
+Keep the least restriction to $Y$ when present. Keep the
+least restriction to $T$ together with the columns as a
+\emph{single mixed point} of $\mathcal M_T$ when $T$ is
+present. More precisely, this last restriction is to the
+union of the two colours. If $T$ is absent discard the
+columns from the image. This projection is bounded. The
+complementary-guard lifting lemma lets the two restrictions
+advance independently \cite[Section 2]{context}. Dropping the
+second coordinate requires keeping just its pure column
+restriction on that side, so the original point remains mixed.
+If it was already absent from the image, the same pure column
+restriction can be kept throughout.
+
+Use the conjunction of the respective readings on the retained
+coordinates. For $u$ this is the first assumption and
+composition of least restrictions. For $v$ use the fact that
+on the original cone $p$ at a mixed point is equivalent to
+positivity at all maximal mixed extensions, by $\Delta$.
+Every available row terminal in $Y$ occurs in such an extension
+by lifting the row and a column terminal and then maximizing
+a mixed point. All maximal mixed extensions of the second
+restriction are already extensions of the original point.
+This proves the claim about $v$. It also gives $v_0\le p$
+on $Y$: combine a positive-only row restriction there with
+a pure column terminal and use $\Delta$ and persistence.
+Consequently both factors satisfy $\Gamma$.
+
+Matching depth-$k$ records in a factor preserves them in this
+product. Induct on depth using independent advances and
+deletions. At depth zero $i$ holds just when it holds in each
+retained coordinate, since each can be retained alone.
+The new product satisfies $\Gamma$ and validates $H$ with
+these clopen values by the product lemma
+\cite[Lemma 3]{context}. Take $k$ at least the depth of the
+given $B$. Finally, if the first factor too can be replaced,
+the product with deletion of the two simplices is the simplex
+on their disjoint union. The depth correspondence proves the
+last assertion.
+\end{proof}
+
+For finite rectangles there is a direct version. Join rows
+that occur together in any minimal omission, and let $T$ be
+the union of the connected components meeting a row that
+changes sign. Rows outside $T$ have fixed signs and no minimal
+omission crosses the partition, so the two assumptions hold.
+If $T$ is empty simply forget the columns. Otherwise the
+theorems apply to the subrectangle on $T$ whenever their
+hypotheses hold there, even if the rest has arbitrary
+omissions. In case (a) a finite rectangle has a finite index,
+so the replacement works for the entire theory. If $T$ is
+the whole set no product is needed.
+
+\paragraph{What remains.}
+A row pair whose omission is split in some column cannot be
+ignored in the unary analysis. Higher omissions can also meet
+such pairs. The results above give no decomposition for general
+overlapping families. In particular the example of
+\cite[Section 4]{rows} has a triangle and a changing isolated
+row. Its failure of one-column representation takes place
+within simplex semantics and gives no strict candidate.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{woj}
+P. Wojtylak, \emph{On a problem of H. Friedman and its solution
+by T. Prucnal}, Reports on Mathematical Logic 38 (2004), 69--86.
+\bibitem{one}\emph{One required sign still suffices for the full
+Medvedev uniqueness problem}, \texttt{ml-one-active-sign.tex}.
+\bibitem{columns}\emph{Changing columns and exact depth-four types
+in a test for Medvedev uniqueness}, \texttt{ml-changing-columns.tex}.
+\bibitem{rows}\emph{When two columns cannot be replaced by one
+in a test for Medvedev uniqueness}, \texttt{ml-changing-rows.tex}.
+\bibitem{components}\emph{A component decomposition and a sharp six-vertex
+test at the second level of signs}, \texttt{ml-sign-components.tex}.
+\bibitem{right}\emph{Right parameters and a single exceptional point
+in two tests for Medvedev logic},
+\texttt{ml-root-right.tex}.
+\bibitem{context}\emph{Testing a substitution in an arbitrary
+context by two copies of each factor}, \texttt{ml-context.tex}.
+\end{thebibliography}
+\end{document}

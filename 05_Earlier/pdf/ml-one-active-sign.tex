@@ -1,0 +1,353 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\sig}{\sigma}
+\newcommand{\nr}{\neg_R}
+\newcommand{\ns}{\neg_{R'}}
+\title{One required sign still suffices\\for the full Medvedev uniqueness problem}
+\author{Research note}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the three-type reduction for Medvedev uniqueness, requiring both
+signs at each active point gives a sharp five-vertex test. We show
+that each requirement on its own still allows a translation of the
+full equality problem. We may also forbid active points at which
+both signs occur, no monochromatic active successor is available
+and every mixed-sign successor can reach an upper point of both
+signs. The proof uses a second sign relation on pairs of vertices
+on the same pure side. An alignment argument makes the first signs
+independent of the partner on the other side.
+\end{abstract}
+
+\section{Statement}
+
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. Write $\ML$ for validity on the orders
+$M_X$ of nonempty subsets of finite nonempty sets $X$ under
+reverse inclusion. We use $H\subseteq\ML$. Keep the notation of
+\cite{types,active}:
+\[
+\begin{gathered}
+ C=\neg\neg q,\quad I=\neg q,\quad e=C\lor I,\quad
+ d=I\to p,\quad R=e\lor d,\\
+ n=p\to e,\qquad l=n\to e,\qquad j=l\to(e\lor p),\\
+ W=(d\land j)\to(e\lor p\lor n),\quad
+ N=n\to R,\qquad G=l\to R,\\
+ D=\neg\neg p\land(C\to p)\land((d\land l)\to(e\lor p)).
+\end{gathered}
+\]
+A team containing both colours $C,I$ is mixed. Its edges between
+these colours have sign given by $p$. On mixed teams $n$ means
+all negative and $l$ all positive. An active point omits $R$,
+so it is mixed and its pure $I$-part omits $p$. Other mixed points
+are upper. Under $D$ the upper points have types 1, 2 and 4,
+according as they see only positive edges, only negative edges
+or both signs. The formula $W$ excludes access to type 4.
+
+Put
+\[
+   T=n\lor l,\qquad n'=T\lor W,\qquad l'=n'\to T,\qquad
+   Q=(N\land l')\to R .
+\]
+The points omitting $T$ see both signs. At such a point $l'$
+says that no successor seeing both signs forces $W$.
+
+\begin{theorem}\label{main}
+For each of the three choices
+\[
+             J=D\land G\land Q,\qquad D\land G,\qquad D\land N,
+\]
+agreement of $H$ and $\ML$ on all $J\to L(p,C)$ is equivalent
+to $H=\ML$.
+\end{theorem}
+
+Here $G$ requires at least one negative edge at every active
+point and $N$ requires at least one positive edge. In contrast,
+$D\land N\land G$ gives unconditional agreement, with five
+vertices sufficient and necessary \cite[Theorem 1]{active}.
+
+\section{The second interpretation}
+
+Work on the order omitting $T$. Use
+\[
+\begin{gathered}
+ R'=T\lor N,\qquad \ns A=A\to R',\qquad
+ W'=N\to(T\lor n'\lor l'),\\
+ A'_1=\ns n'\land W',\qquad A'_2=\ns n'\land\ns W',\\
+ \Phi'=\big((A'_1\to R')\lor(A'_2\to R')\big)
+                 \to(R'\lor n'\lor\ns n'),\\
+ N'=n'\to R',\quad G'=l'\to R',\quad F'=N'\lor G',
+ \quad E'=G'\lor l',\\
+ U'=(G'\land\ns W')\to R',\qquad V'=G'\to R'.
+\end{gathered}
+\]
+Call a point omitting $R'$ active at the second level. This
+means it has both signs and has an all-negative active successor.
+If such a point omits $W$ and has a second-level active successor
+forcing $W$, the condition $\Phi'$ requires two incompatible
+second-level active successors, one forcing $A'_1$ and one
+forcing $A'_2$. Neither may see any second-level active point
+forcing $W$.
+
+For
+\[
+ B=(\neg\neg u\land(v\to u)\land(\neg\neg v\to v))\to L(u,v)
+\]
+let $B'$ have bottom $E'$ and letters $E'\lor U',E'\lor V'$,
+retaining the binary connectives. Put
+\begin{equation}\label{test}
+ J_B=\big(D\land G\land Q\land\Phi'\land(B'\to F')\big)\to F'.
+\end{equation}
+Our two claims are
+\[
+             B\in\ML\ \Longrightarrow\ J_B\in\ML,\qquad
+             B\notin H\ \Longrightarrow\ J_B\notin H .
+\]
+They suffice by the one-sided reduction \cite[Theorem 1]{side}
+and regularization of $v$. The two implications here concern
+different logics.
+
+\section{Alignment on a finite simplex}
+
+Assume $D,G,Q,\Phi'$ throughout a simplex. At a team with both
+signs, $W$ holds exactly when no $I$-vertex changes sign across
+the retained $C$-vertices and every pair of $I$-vertices of
+opposite sign omits $p$ on that pure pair. A changing vertex
+gives an upper point of type 4 with just that $I$-vertex.
+An opposite pair forcing $p$ likewise gives type 4. Conversely
+an upper witness must contain one of these configurations.
+This uses only density, $D$, and persistence.
+
+A failure of $N'$ supplies a team with both signs forcing
+$W$ and having an all-negative active successor. In this
+team take an inclusion-minimal pure $I$-omission $X$ among
+the negative vertices. Take one positive $I$-vertex $b$ and
+one $C$-vertex $c$. Then
+\begin{equation}\label{star}
+ X\text{ is negative against }c,\quad b\text{ is positive
+ against }c,\quad
+              \{i,b\}\nf p\quad(i\in X).
+\end{equation}
+Here $|X|\ge2$ and $X\cup\{b,c\}$ is active at the second
+level and forces $W$. In team notation we write $Xbc$ for
+this union and similarly for other sets.
+
+\begin{lemma}\label{move}
+For every configuration \eqref{star} each vertex of $X$
+is negative and $b$ is positive against every $C$-vertex.
+Moreover every $I$-vertex $b'$ positive against $c$ satisfies
+$\{i,b'\}\nf p$ for all $i\in X$.
+\end{lemma}
+\begin{proof}
+For the last assertion add $b'$ to $Xbc$. If a pair
+$\{i,b'\}$ forces $p$, the enlarged team omits $W$.
+At this team and its successors, second-level activity needs
+all of $X$, since only these vertices have negative sign
+and $X$ is a minimal omission. At least one of $b,b'$ must
+also remain, as must $c$. Thus only the two restrictions to
+one positive vertex can give the two required successors
+of $\Phi'$. The one with $b$ forces $W$, so cannot contribute.
+This proves the last assertion.
+
+Take a second $C$-vertex $c'$. If only $b$ changes sign
+in $Xbc'$, then $Xbcc'$ omits $W$ and sees $Xbc$, forcing
+the two demands of $\Phi'$. But $W'$ holds throughout this
+cone. To verify this, a failure would require a subteam
+with both signs forcing $N$ and omitting both $W$ and $l'$.
+With just one $C$-vertex, both signs imply $W$ by the omitted
+pairs. With both $C$-vertices the subteam must retain $b$.
+Retaining also any $i\in X$ makes $N$ false by the all-negative
+omission $ibc'$. With $b$ alone on the $I$-side, no subteam
+with both signs forces $W$, so $l'$ holds. This excludes
+$A'_2$ on the second-level active order, a contradiction.
+
+It remains to rule out a change at a member of $X$. Against
+$c'$ the signs on $X$ cannot all be positive since $G$ holds.
+If both signs occur there and $|X|\ge3$, the active team $Xc'$
+forces $N$ by minimality. Every opposite pair in $X$ forces
+$p$, again by minimality. Thus every subteam with both signs
+omits $W$ and $Xc'$ forces $l'$, contradicting $Q$.
+
+In the remaining case write $X=\{i,j\}$ with $i$ changing
+and $j$ staying negative. The edge $ib$ omits $p$, so $b$
+must be negative against $c'$ by $G$. The full matrix is
+\[
+\begin{array}{c|cc}
+    &c&c'\\ \midrule
+ i&-&+\\
+ j&-&-\\
+ b&+&-
+\end{array}
+\]
+and all three pure pairs omit $p$. The team $ijbcc'$ omits
+$W$ and sees $ijbc$ forcing $W$ at the second level.
+We show that $A'_2$ is unavailable there.
+With only one column every team of both signs forces $W$.
+Both columns and all three rows retain $ijbc$, so $\ns n'$
+fails. A single row cannot be active. The rows $i,b$ alone
+give $N$, since they are opposite in each column. For rows
+$i,j$ or $j,b$ with both columns, $W'$ holds. Indeed at the
+two-row team $N$ fails by the monochromatic negative column.
+On removing a column any remaining two-sign team forces $W$,
+and on retaining only a changing row one has $l'$. This
+exhausts the possibilities and contradicts $\Phi'$.
+\end{proof}
+
+\begin{corollary}\label{aligned}
+If $N'$ fails, every $I$-vertex has a fixed sign against the
+entire $C$-side. Every positive $I$-vertex makes a pure omission
+with each member of the selected $X$.
+\end{corollary}
+\begin{proof}
+Keep the original $b$. For any column $c'$ the same $X,b$
+satisfy \eqref{star} there by Lemma~\ref{move}. Any row
+positive there therefore makes an omitted pair with every
+member of $X$. Apply the first assertion of the lemma with
+that row as the positive vertex. It stays positive against
+all columns.
+\end{proof}
+
+\section{Extracting the source simplex}
+
+Suppose the premise of \eqref{test} holds and $F'$ fails.
+Keep the $X$ of \eqref{star}. Failure of $G'$ gives a
+second-level active team forcing $l'$. By
+Corollary~\ref{aligned} its rows have fixed signs. Among
+its negative $I$-vertices take a minimal pure omission $M$,
+which exists since $N$ fails. Take one of its positive
+$I$-vertices $a$ and one of its $C$-vertices $d_0$.
+Every pair $ia$ with $i\in M$ forces $p$. Otherwise $iad_0$
+would have both signs and force $W$, contrary to $l'$.
+In particular $M\cap X=\eps$.
+
+At the team $XMad_0$ both $N',G'$ fail by the witnesses
+$Xad_0,Mad_0$, respectively. Its subteams with both signs
+must retain $a,d_0$ and a nonempty part of $X\cup M$.
+There $l'$ holds exactly when no element of $X$ remains.
+In fact any such element gives a pair omitting $p$ against
+$a$, while any element of $M$ makes a pair forcing $p$.
+Among teams with $l'$ and both signs, second-level activity
+therefore requires all of $M$, by minimality, and suffices
+when all of $M$ is present. Thus $G'$ fails exactly when
+$M,a,d_0$ are retained. The order omitting $E'$ consists of
+those positions retaining also a nonempty part of $X$.
+This is $M_X$. Since $B'\to F'$ holds and $F'$ fails at the
+union, $B$ fails on $M_X$. This proves the first claim.
+
+\section{Encoding on a product}
+
+Suppose $B\notin H$. Use the countermodel construction of
+\cite[Theorem 4, encoding of the two readings]{types}. We
+recall precisely the input needed. There is a rooted ordered
+model $Y$ with an algebra of admissible upsets validating
+$H$, carrying a dense predicate $f$ and a regular guard $h$.
+After adding one external singleton, the old model has
+the following form:
+\begin{enumerate}
+\item On the pure internal side the old proposition is $f$.
+The singleton is its own colour and forces that proposition.
+\item A mixed point has internal coordinate $y$. There the
+old $d$ reads $f$, the old $l$ reads $h$, and the old $n$
+reads $\neg h$. Mixed truth of the old proposition is
+$f\land h$.
+\item The old $\Phi$ and $B^*\to F$ hold and $F$ fails at
+the root, in the notation of \cite{types}.
+\end{enumerate}
+Indeed $Y$ is the pure $I$-part of that construction, with
+its two vertices $b_1,b_2$ included. The guard $h$ says that
+only these vertices are retained. Its complement among
+terminal assignments consists of the terminals in $D_0$
+of that construction. The pure $I$ table gives $f$, and
+exactly the two positive edges give mixed truth.
+The product valuation is admissible by the prefix and product
+lemmas used there.
+
+Now use $Y\star\{b\}\star\{c\}$ with two fresh vertices
+$b,c$. Set $q$ true only on $c$. On the pure $I$-part put
+\[
+      p(y)=f(y),\qquad p(b)=1,\qquad
+                   p(y,b)=f(y)\land h(y).
+\]
+Set $p$ true at $c$, and on mixed points only at $bc$.
+This is persistent with admissible slices. All internal
+terminals have negative edges to $c$, and $b$ has a positive
+edge to $c$. Hence $D,G$ hold and the points omitting $T$
+are exactly $(y,b,c)$. On this copy of $Y$ we have
+\[
+            N=f,\qquad W=\neg h,\qquad l'=h .
+\]
+For $N$, an all-negative active successor must drop $b$,
+and exists exactly when $f(y)$ fails. For $W$, an upper point
+with both signs requires a successor with $f\land h$.
+Such a successor exists exactly when $h$ is accessible since
+$f$ is dense. Regularity gives the calculation of $l'$.
+In particular $Q$ holds, since $N\land l'$ there entails
+$f\land h$, making the point upper. Off this copy an active
+point must be all negative and thus refutes $N$.
+
+On this copy the old $R,n,l$ at the corresponding mixed point
+therefore read as $R',n',l'$. The old $W$ says that no
+mixed successor with $f$ true sees both old signs. This is
+precisely $W'$ by the calculation just made. The tests
+for $N',G',\Phi',U',V'$ use implications into $R'$ or formulas
+containing it as a disjunct. Their checks outside the copy
+are automatic, just as checks at old pure points into $R$
+were automatic. Thus these five expressions read the old
+$N,G,\Phi,U,V$ on the copy. Also $E',F'$ are true outside
+the copy since $G'$ is. The relative evaluation of $B'$
+therefore gives the old $B^*$ on the copy. This verifies
+$\Phi'$ and $B'\to F'$ everywhere and failure of $F'$ at
+the root. It proves $J_B\notin H$.
+
+\section{Interchanging the signs}
+
+Currying gives the theorem for $D\land G\land Q$ and for
+$D\land G$. To treat $D\land N$ use
+\[
+                     p^\circ=(e\land p)\lor(d\land n).
+\]
+On a simplex satisfying $D$ this substitution preserves the
+pure values, hence $d$, and interchanges the signs on edges.
+On mixed points the new truth is exactly $d\land n$. Thus
+$D$ is preserved, $N,G$ are interchanged and applying the
+operation twice recovers $p$.
+
+More explicitly, curry \eqref{test} as $(D\land G)\to L_0(p,C)$.
+For $B\in\ML\setminus H$ the formula
+\[
+                   (D\land N)\to L_0(p^\circ,C)
+\]
+is valid on simplices by the preceding calculation. In the
+product refuting \eqref{test} replace $p$ by $p^\circ$.
+Its maximal mixed points are the edges from the terminals
+of $Y$ or from $b$ to $c$, so the same calculation holds
+there. The displayed formula fails in this product and
+hence is outside $H$. This finishes Theorem~\ref{main}.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{types} \emph{Which upper types suffice for the uniqueness
+problem for Medvedev logic?}, \texttt{ml-upper-types.tex}.
+\bibitem{active} \emph{Four active states and a sharp five-vertex
+bound in the three-type test for Medvedev logic},
+\texttt{ml-active-signs.tex}.
+\bibitem{side} \emph{One constant pure side and the four conditions
+in the Medvedev uniqueness problem}, \texttt{ml-one-side.tex}.
+\end{thebibliography}
+\end{document}

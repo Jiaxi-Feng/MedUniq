@@ -1,0 +1,448 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={Joins on the full part of a finite frame},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}Joins and simplex covers}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 26 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Req}{\mathcal J}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\Ter}{\operatorname{Ter}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\nil}{\mathord{\partial}}
+\newcommand{\rr}{\mathbin{\upharpoonright}}
+\newcommand{\st}{\mathbin{\ast}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\rightI}{\mathcal R_I}
+\newcommand{\finit}{\mathcal W}
+\newcommand{\extcl}{\mathcal E_I}
+\newcommand{\univI}{T_I}
+\newcommand{\fml}{\mathcal L}
+\newcommand{\al}{\Sigma}
+\newcommand{\mo}{m_i}
+\newcommand{\kw}{k}
+\newcommand{\oi}{\overline i}
+\newcommand{\RI}{\mathcal R_i}
+\newcommand{\vis}{\mathcal V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cw}{\operatorname{cw}}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\RG}{\mathcal R_G}
+\newcommand{\EG}{\mathcal E_G}
+\newcommand{\TG}{T_G}
+\newcommand{\mg}{m_G}
+\newcommand{\cls}{\mathcal C}
+\newcommand{\fs}{\mathcal S}
+\newcommand{\paral}{\mathrel{\Vert}}
+\newcommand{\ade}{\mathord{+}}
+\newcommand{\terset}{D}
+\newcommand{\full}{K}
+\newcommand{\tc}{\mu}
+\newcommand{\ineq}{\mathrel{\not\le}}
+\newcommand{\ep}{\mathcal E}
+\newcommand{\proj}{\rho}
+\newcommand{\rk}{\lambda}
+\newcommand{\rrf}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\amin}{a_*}
+\newcommand{\bmin}{b_*}
+\newcommand{\ma}{\mathcal M}
+\newcommand{\ca}{\mathcal A}
+\newcommand{\cb}{\mathcal B}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\Min}{\operatorname{Min}}
+\newcommand{\bx}{\mathsf X}
+\newcommand{\by}{\mathsf Y}
+\newcommand{\bp}{\mathsf P}
+\newcommand{\bq}{\mathsf Q}
+\newcommand{\bn}{\mathsf N}
+\newcommand{\bb}{\mathsf B}
+\newcommand{\nr}[1]{\neg_{#1}}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 26 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries Joins on the full part of a finite frame\par}
+\vspace{5pt}
+{\large\color{slate}An explicit simplex cover with no height bound\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+Let $H$ be a structurally complete intermediate logic with
+the disjunction property. Suppose a finite rooted frame validates
+$H$ and any two points seeing all terminals have a least upper
+bound in the entire frame. Then a finite simplex covers the frame.
+This includes every finite rooted meet-semilattice validating $H$.
+The construction uses one block per join-irreducible full point and
+one extra vertex per terminal. It combines interpolation cubes
+independently. No bound on the number of terminals, height or
+branching is assumed.
+
+\section{The statement}
+
+Order Kripke frames towards increasing information. A bounded map
+is an increasing map taking every principal upset onto the principal
+upset of its image. A cover is a surjective bounded map. Write
+$M_V$ for the nonempty subsets of $V$ under reverse inclusion,
+$0<|V|<\infty$. Medvedev logic $\ML$ is validity on all such
+simplices. Thus a frame covered by a finite simplex validates
+$\ML$, by pulling valuations back.
+
+Let $H$ be substitution closed, intermediate, and have disjunction
+and structural completeness for finitary single-conclusion rules.
+Equivalently for the latter property, if $A\to B\notin H$ then
+there is a substitution $\sigma$ with $\sigma A\in H$ and
+$\sigma B\notin H$. We use the standard inclusion
+$H\subseteq\ML$ \cite{woj}. For a finite frame $F$ with root $r$,
+let $D$ be the set of its terminals, $S(a)=D\cap\up a$ and
+$K=\{a:S(a)=D\}$. Call the points in $K$ full.
+
+\begin{theorem}\label{joins}
+Suppose $F$ validates $H$. Assume that each pair of full points
+has a least upper bound in $F$. Then $F$ is covered by a simplex
+with at most
+\[
+                   |D|\big(1+|\mathcal I|\big)
+\]
+vertices, where $\mathcal I$ is the set of nonzero
+join-irreducibles of $K$ with bottom $r$.
+\end{theorem}
+
+Every terminal is a common upper bound of two full points, so
+their join in $F$ is again full. As $K$ is finite and has a
+bottom it is then a lattice. The hypothesis involves comparison
+with upper bounds outside $K$ as well. The distinction matters
+in the proof.
+
+\begin{corollary}\label{meet}
+If a finite rooted meet-semilattice validates $H$, it validates
+$\ML$. The two logics have the same validating frames in this class.
+\end{corollary}
+\begin{proof}
+For two full points take the meet of their nonempty set of common
+upper bounds. It is their join. Apply Theorem~\ref{joins} and
+the inclusion $H\subseteq\ML$.
+\end{proof}
+
+\newpage
+\section{Three facts about the frame}
+
+Use $a\rr U$ for the least successor of $a$ supported in
+$U\subseteq D$, with a formal greatest point $\nil$ when
+$U\cap S(a)=\emp$. Write $\pi_i(a)=a\rr(D\setminus\{i\})$.
+The following properties do not use the hypothesis on joins.
+
+\begin{lemma}\label{properties}
+For every finite rooted frame validating $H$ the following hold.
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+\item The restrictions exist. They are increasing, have support
+$S(a)\cap U$, and successive restrictions act by intersection.
+\item For $a\in K$, $\emp\ne U\subseteq D$, and
+$b\ge a\rr U$ with $S(b)=U$, there is $t\in K$ above $a$
+such that $t\rr U=b$.
+\item For each $t\in K$ there is an increasing family of full points
+$(c_t(A))_{A\subseteq D}$ ordered by inclusion of $A$, such that
+\begin{equation}\label{cube}
+ c_t(\emp)=r,\qquad c_t(D)=t,\qquad
+ \pi_i(c_t(A))=\pi_i(c_t(A\cup\{i\})).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+These are the restriction, independent advance and interpolation
+properties of \cite{er,full}. We give a derivation in
+Section~\ref{foundations}. We first use them to prove the theorem.
+
+\begin{lemma}\label{joinrule}
+Assume the hypotheses of Theorem~\ref{joins}. For a nonempty finite
+family of full points $a_j$ and any $\emp\ne U\subseteq D$,
+\[
+           \left(\bigvee_j a_j\right)\rr U
+                  = \bigvee_j (a_j\rr U).
+\]
+The join on the right exists in $F$.
+\end{lemma}
+\begin{proof}
+The left side bounds the restricted entries. Any common
+upper bound $b$ of those entries has support in $U$ and
+is above every $a_j$. It therefore lies above their join
+in $F$, hence above its restriction to $U$.
+\end{proof}
+
+\paragraph{A single coordinate.}
+In particular, if one changes each $a_j$ without changing its
+$\pi_i$ value, the join also keeps that value. When $|D|=1$
+the projection is constantly $\nil$. This is the only place where
+the ambient comparison of upper bounds is needed. All joins
+used for assigning full labels will be joins of full points.
+
+\newpage
+\section{One independent block per generator}
+
+\begin{proof}[Proof of Theorem~\ref{joins}]
+Choose cubes \eqref{cube} for $t\in\mathcal I$.
+For each $i\in D$ make a colour class $V_i$ consisting of
+a marker $m_i$ and one vertex $v_{i,t}$ for each $t\in\mathcal I$.
+Take their disjoint union $V$. A team $B$ is full if it meets
+every $V_i$. For such teams set
+\[
+ A_t(B)=\{i\in D:m_i\notin B\ \text{or}\ v_{i,t}\notin B\},
+ \qquad
+ f(B)=r\vee\bigvee_{t\in\mathcal I} c_t(A_t(B)).
+\]
+Use $r$ alone for an empty generating set. The first formula
+makes every generator active at a colour whose marker is missing.
+This allows a specific generator to be activated later while
+retaining the colour.
+
+The map $f$ takes $V$ to $r$ and increases on shrinking a full team.
+Changing only colour $i$ leaves $\pi_i f$ unchanged, by
+\eqref{cube} and Lemma~\ref{joinrule}. Thus $f(B)\rr U$
+depends only on the parts of $B$ in the colours of $U$.
+Indeed change the remaining parts one at a time, using
+composition of restrictions.
+
+\paragraph{Lifting a full target.}
+Let $b\in K$ satisfy $b\ge f(B)$. Delete from $B$ all
+$v_{i,t}$ for which $m_i\in B$ and $t\le b$. The resulting
+$B'$ is still full, because deletions are made only in the
+presence of a retained marker. For $t\le b$ we have
+$A_t(B')=D$, while for $t\nleq b$ nothing has changed
+in its block. Consequently
+\[
+              f(B')=f(B)\vee\bigvee_{t\in\mathcal I,\ t\le b}t=b .
+\]
+Here a finite lattice element is the join of the
+join-irreducibles below it, by induction from the bottom.
+
+\paragraph{Teams of arbitrary support.}
+For a nonempty team $B$ of support $U$ complete it to a full
+team $\widehat B$ by adding all vertices of each missing colour.
+Set $g(B)=f(\widehat B)\rr U$. Any completion by nonempty
+parts of the missing colours gives the same result.
+If $C\subseteq B$ is nonempty, complete $B$ and then complete
+$C$ inside that completion. Monotonicity of $f$ and restriction
+gives $g(B)\le g(C)$. In particular $g$ agrees with $f$
+on full teams.
+
+For $b\ge g(B)$ put $W=S(b)\subseteq U$. Then
+$b\ge f(\widehat B)\rr W$. By Lemma~\ref{properties}(ii)
+take a full $t\ge f(\widehat B)$ with $t\rr W=b$.
+Lift $t$ to a full subteam of $\widehat B$. Its restriction
+to the colours in $W$ lies in $B$ and has label $b$.
+This is boundedness. Since $g(V)=r$, the map is onto.
+\end{proof}
+
+\newpage
+\section{Where structural completeness enters}\label{foundations}
+
+Here are details for Lemma~\ref{properties}, including the
+logical tools needed for the interpolation. The argument
+follows the finite-diagram construction of \cite{er,cover}.
+
+\paragraph{Regular guards and two disjoint parts.}
+The Kreisel--Putnam principle and the following formula belong to $H$:
+\begin{align*}
+ (\neg A\to(B\lor C))&\to((\neg A\to B)\lor(\neg A\to C)),\\
+ (((\neg A\to B)\land(\neg B\to A))\to(R\lor Q))
+                         &\to ((A\to R)\lor(B\to Q)).
+\end{align*}
+For the first, if the implication fails, use structural completeness
+to make the antecedent a theorem and leave both disjuncts unproved.
+Two further substitutions then prove $\neg A$ and respectively
+leave $B,C$ unproved. Paste their values of each letter $p$ by
+\[
+             (\neg s\land\sigma p)\lor(\neg\neg s\land\tau p)
+\]
+for fresh $s$, with the names now denoting the last two substitutions.
+The pasted $\neg A$ holds under both guards and hence outright,
+by density of their disjunction. Disjunction for $H$ and
+specialization of $s$ to bottom or top give a contradiction.
+For the second principle start the same way, obtaining
+$\sigma A,\tau B$ proved and $\sigma R,\tau Q$ unproved.
+The paste makes $A$ true under $\neg s$ and $B$ under $\neg\neg s$.
+Thus $\neg A$ implies $\neg\neg s$ and $\neg B$ implies $\neg s$,
+giving both inner implications. The same contradiction follows.
+
+On $F$ membership of the support in $U$ is a negation, by naming
+the upset of terminals outside $U$. In the cone above $a$ the
+nonempty truth set of that guard has a least point. Otherwise it is
+a union of two proper upsets, contradicting the first principle.
+All terminals of $a$ in $U$ are above this least point.
+This proves (i), including the composition rule by leastness.
+
+For (ii) the case $U=D$ is immediate. Otherwise put
+$d=a\rr(D\setminus U)$. Use $\up b,\up d$ as $A,B$,
+and the complements of $\dn b,\dn d$ as $R,Q$ in the second
+principle. Its conclusion fails at $a$, so there is a
+$y\ge a$ below $b,d$ forcing the two inner implications.
+It is full. At its $U$ restriction $\neg B$ holds, hence $A$.
+The restriction is also below $b$ and so equals $b$.
+
+\paragraph{A map from the free space.}
+The prime filters of a finite-alphabet free $H$-algebra are
+ordered by inclusion and have the theorem filter $o$ as root
+by disjunction. Use the standard prime-filter semantics,
+so truth means membership. Name the principal upsets of $F$
+by letters $p_a$ and put $e_a=\bigvee_{b>a}p_b$.
+A finite premise rules out each pattern $I$ of true names
+which is not a principal downset by the implication
+$\bigwedge_{a\in I}p_a\to\bigvee_{a\notin I}p_a$.
+To require every $a$-point to see $b\ge a$ add
+\[
+               (p_a\land (p_b\to e_b))\to e_a .
+\]
+The premise holds on $F$ with $e_r$ false at $r$.
+Structural completeness therefore gives a substitution proving
+the premise but omitting $e_r$. On the free space $X$ of its
+input letters these substituted names give a bounded surjection
+$h:X\to F$ with $h(o)=r$.
+
+\newpage
+\paragraph{The product used in interpolation.}
+On $X$ any colouring of the finitely many Boolean terminals
+has regular guards for support containment. A consistent guard
+adjoined to a prime filter generates a prime filter by the first
+principle, giving least restrictions. With terminals coloured
+by $h$, boundedness gives exact supports and commutation of
+$h$ with restrictions. In fact the least restricted target
+lifts, and the image of the least restricted source lies
+both below and above that target.
+
+For clarity we recall the binary product argument of
+\cite[Section 3]{cover}. Adjoin an isolated greatest point
+$\nil$ for absence. On $X\times X$ allowing either entry
+to be absent but not both, read a letter by conjunction on
+the present entries. The theory of $(x,y)$ is denoted by
+$x\st y$, with $\nil$ the identity. To justify that these
+theories belong to $X$, take the free space with one extra
+letter $s$ and map to the two restrictions for
+$\neg s,\neg\neg s$, forgetting $s$ in each.
+
+This map is bounded and onto. Before forgetting, let $v,w$
+be any prescribed advances of the two restrictions of a
+point $u$. Seek $z\ge u$ below both $v,w$, containing
+$\neg A\to B$ and $\neg B\to A$ for every $A\in v,B\in w$.
+For finite conditions conjoin the selected members on each side
+with its guard to get $A_0,B_0$, and take $R,Q$ to be the
+disjunctions of the respective finite lists of omissions.
+The second principle above gives a witness above $u$
+for the two inner implications omitting $R,Q$, since $v,w$
+refute the two disjuncts on its right. Compactness gives $z$.
+Under the first guard $\neg B_0$ holds and under the second
+$\neg A_0$ holds, so the restrictions are exactly $v,w$.
+For a single retained side take its prescribed point directly.
+Forgetting $s$ lifts extensions by prime-filter separation:
+otherwise a finite conjunction of required members implies a
+finite disjunction of required omissions at the initial point,
+contradicting the intended extension. At the root each restriction
+forgets to the old root by specializing $s$. This proves the claim.
+
+The product valuation now pulls back by
+$p\mapsto(\neg s\to p)\land(\neg\neg s\to p)$.
+The theory map from the product is itself bounded onto its image
+in the strong sense that every extension in $X$ lifts.
+Otherwise a basic open set $[A]\setminus[B]$ of a missing
+extension misses the compact image of the cone, contradicting
+the truth clause for $A\to B$. Here $[A]$ denotes membership.
+Continuity follows by induction: each clopen in the product
+is a finite union of clopen rectangles, whose downclosures
+are clopen by the implication clause on each factor.
+
+\newpage
+The product is below each factor by deletion. Its terminal
+colours are the union of the colours of its factors. Least
+restriction acts coordinatewise on the product and commutes
+with the bounded theory map, using absence for empty parts.
+For $t\in K$ choose $y\in X$ with $h(y)=t$. Put
+\[
+                c_t(A)=h\big(y\st(o\rr(D\setminus A))\big).
+\]
+The points are full because $y$ is full. The endpoints are
+$r$ and $t$ since a product with $o$ lies below $o$ and
+absence is the identity. Enlarging $A$ increases the argument.
+After restricting away from $i$, adjoining $i$ to $A$ makes
+no difference to either coordinate. This proves \eqref{cube}
+and completes Lemma~\ref{properties}.\hfill$\square$
+
+\section{Consequences and limits}
+
+\paragraph{A finite criterion.}
+For a given $F$ with the ambient joins and properties
+(i)--(ii) of Lemma~\ref{properties}, the existence of
+interpolation cubes for $\mathcal I$ is necessary and sufficient
+for a simplex cover. For necessity take a covering simplex
+with vertices coloured by their terminal images. Given a full
+team mapping to $t$, start with the whole simplex and replace
+the parts of the colours in $A$ by their parts in that team.
+The labels give \eqref{cube} by commutation with restrictions.
+For sufficiency use the proof of Theorem~\ref{joins} directly.
+
+\paragraph{What remains open.}
+The existence of a greatest full point alone does not imply
+the ambient join assumption. Also a general finite set of
+observations on a free space need not give a bounded finite
+quotient. Thus Theorem~\ref{joins} does not require a finite
+model property and does not establish one. Any finite rooted
+frame validating $H$ and refuting a Medvedev theorem must have
+two full points for which the common upper bounds in the frame
+have at least two minimal members.
+
+\paragraph{Finite checks.}
+The accompanying script \texttt{check\_joins.py} computes
+interpolation cubes by a finite search and checks the map on
+every nonempty team, including back for targets of smaller
+support. Of 5,232 rooted orders on at most seven numbered
+points with the numbering a linear extension, 464 passed the
+three frame tests and the ambient join test. The program
+checked all 27,274 teams of the resulting covers. Omitting
+the markers without changing the rest of the rule failed
+in 270 cases with a nonempty generating set. Three larger examples
+with two to four terminals added 102,397 teams.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{woj}P.~Wojtylak, \emph{On a problem of H.~Friedman and its
+solution by T.~Prucnal}, Reports on Mathematical Logic 38
+(2004), 69--86.
+\bibitem{er}Supplied note \texttt{ml-exact-restrictions.tex},
+interpolation theorem for restrictions.
+\bibitem{cover}\emph{Successor requests at the root and its covers},
+companion draft, \texttt{cover-transfer.pdf}.
+\bibitem{full}\emph{Lifting at points seeing every terminal},
+companion draft, \texttt{full-support.pdf}, Lemma 2.
+\end{thebibliography}
+\end{document}

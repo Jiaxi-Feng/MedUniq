@@ -1,0 +1,580 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\eps}{\varnothing}
+\newcommand{\om}{\Omega}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\nr}{\neg_R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\title{Four and five truth patterns on three colours\\in the Medvedev uniqueness problem}
+\author{Research note}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+At a point with three terminal colours, record the truth of one
+proposition on each pair of colours and on the whole point.
+Assume the proposition interprets a Medvedev theorem and holds
+on each single colour. If each pair can fail and at most four
+patterns occur, every finite list of observations transfers to
+a simplex on five vertices. The pair readings then have one of
+three forms. For each form, allowing just one more pattern makes
+the transfer question equivalent to unrestricted uniqueness.
+The extra pattern has all three pair readings true and the
+proposition false. This is a conditional threshold result.
+\end{abstract}
+
+\section{What is counted}
+
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. We use $\mathsf{KP}\subseteq H\subseteq\ML$
+\cite{woj}, with $\ML$ validity on the finite simplices
+$M_V=(2^V\setminus\{\eps\},\supseteq)$. A point of a simplex
+is called a team. For $\om=\{a,b,c\}$ take a Boolean partition
+of the terminal assignments using finitely many letters. Write
+$g_T$ for the double negation of the Boolean test of membership
+in $T\subseteq\om$, and $[T]p=g_T\to p$. Write $ab$ for
+$\{a,b\}$, and similarly for other subscripts and brackets.
+Support is the set of colours of accessible terminals.
+An observation is an intuitionistic formula in $p$ and the
+guards $g_T$. A full point is one of support $\om$.
+
+Fix a point $x$ of the free prime-filter model of $H$, with
+full support, and interpret $p$ by $u\in\ML$. Assume
+$x\Vdash[i]u$ for each $i\in\om$. At full points $y\ge x$ count
+the distinct vectors of truth values
+\[
+             (A,B,C,p)=([ac]p,[bc]p,[ab]p,p).
+\tag{1}
+\]
+Thus $p\le A\land B\land C$. We count simultaneous values,
+without multiplicities or information about higher implications.
+Suppose each of the first three entries can fail. By persistence
+all three fail at $x$. If some pair never fails, all failures
+have a common colour and finite transfer is already known
+\cite[Theorem 1]{common}.
+
+\begin{theorem}\label{main}
+Under these assumptions the following hold.
+\begin{enumerate}
+\item At least four different triples $(A,B,C)$ occur. If
+there are just four, then up to permuting colours the triple
+has one of the following forms, with both bits $U,V$ ranging
+independently over $0,1$:
+\[
+\begin{array}{c|ccc}
+ &A&B&C\\ \midrule
+ \mathrm{I}&U&V&U\land V\\
+ \mathrm{II}&U&V&U\lor V\\
+ \mathrm{III}&U&V&U .
+\end{array}
+\tag{2}
+\]
+\item If there are only four vectors in (1), the values at $x$
+of any finite list of observations are reproduced at the root
+of a five-vertex simplex, with arbitrary persistent interpretation
+of $p$ there. The same four vectors occur. Five vertices are
+necessary to display four full vectors.
+\item Fix \emph{any one} of the three rows of (2). If $H\ne\ML$,
+there are $x,u$ as above giving exactly that row and exactly
+five vectors, and an observation in $\ML$ false at $x$ under
+$p=u$. The fifth vector is $(1,1,1,0)$. One may require
+$g_i\to u\in\IPC$ for each $i$.
+\end{enumerate}
+In particular, for any one row, agreement on all Medvedev
+observations in the five-vector case is equivalent to $H=\ML$.
+\end{theorem}
+
+\section{Products and the four possibilities}
+
+We give details on the use of a product. For a fixed finite list
+of observations one can pass to a model on the nonempty clopen
+subsets of Cantor space, ordered by reverse inclusion, retaining
+the list values, the single-colour conditions and \emph{exactly}
+the set of vectors. Indeed the occurrence of a specified vector
+is the failure of one implication. Its antecedent is the meet
+of the entries required true and its consequent is
+\[
+             m\lor\bigvee\{\text{entries required false}\},
+       \qquad m=g_{ab}\lor g_{ac}\lor g_{bc}.
+\]
+Include these tests and the observations among the truths and
+omissions to match. The implication from all the truths to the
+disjunction of the omissions fails in $H$. In the clopen
+representation of \cite[Theorem 1]{cantor} the whole space has
+theory $H$, so some clopen realizes this finite specification.
+Regular guards in that construction are clopen colour tests.
+Indeed at the stage of their introduction they are Boolean
+regions, and each later split pulls those regions back along
+the Boolean map. The theory at a clopen contains the guard
+exactly when the clopen is contained in the region, by the
+guard implication test of \cite[Section 4]{cantor}.
+
+Inside the chosen clopen the full points therefore form
+\[
+                       \cA\times\cB\times\cC,
+\]
+where each factor consists of the nonempty clopens in its
+colour. At $(X,Y,Z)$ the entries $A,B,C$ depend only on
+$(X,Z),(Y,Z),(X,Y)$, respectively. This follows by keeping
+all the indicated colours, which gives the least restriction.
+The argument works on a finite simplex with the corresponding
+three factors of nonempty subsets.
+
+Above every full point there is a full point with $p$ true.
+Indeed $(u\to m)\to m$ is a right formula in $\ML$, hence in $H$
+\cite[Lemma 6]{bands}. It holds throughout this representation.
+The same cofinality holds on each nonempty support using its
+own missing-colour test.
+
+\begin{lemma}\label{cube}
+On a product as above, assume the three pair readings are
+all false at its least point and simultaneously true somewhere.
+At least four triples occur. If exactly four occur then (2)
+holds after permuting colours. In rows I and II the readings
+$U,V$ depend on $X,Y$ respectively. In row III they depend on
+$X$ and $(Y,Z)$ respectively.
+\end{lemma}
+\begin{proof}
+In each coordinate keep two choices, the initial one and that
+of a point at which all three readings are true. A repeated
+choice is harmless. Each reading, viewed as an increasing
+Boolean function of the two choices it sees, is a projection,
+a conjunction or a disjunction, since its endpoint values
+are $0,1$.
+
+For clarity we verify the small classification. Index the
+readings by the coordinate they ignore, temporarily, and
+let $S_i$ be the set of readings true when just coordinate $i$
+is changed, $T_i$ the set true when all but $i$ are changed.
+Then
+\[
+       i\notin S_i,\qquad i\in T_i,\qquad
+                    S_i\subseteq T_j\quad(i\ne j).
+\]
+If the range were a chain, number the readings so that
+the first implies the second and the second implies the
+third, renumbering the coordinates with them. At $T_1$
+all three are true. Restore coordinate $2$. Reading $2$
+does not change, so reading $3$ must hold at $S_3$, a
+contradiction. Thus two incomparable intermediate sets
+occur. With just four sets in all, they are two singletons,
+two doubletons, or a singleton and its complement. These
+give the three rows in the original notation.
+
+The identities now hold throughout the product. In row I,
+choose $X_*,Y_*$ with $C(X_*,Y_*)=1$. Both $A(X_*,Z)$ and
+$B(Y_*,Z)$ hold for every $Z$. Thus $A(X,Z)=C(X,Y_*)$
+and $B(Y,Z)=C(X_*,Y)$. For row II use $C(X_*,Y_*)=0$
+instead, with the same resulting equalities. In row III
+$A(X,Z)=C(X,Y)$ gives independence of both $Y$ and $Z$
+for their common value.
+\end{proof}
+
+This proves part 1, since the set of vectors was preserved.
+With four vectors in all, cofinality gives $(1,1,1,1)$, so
+$p$ is exactly $U\land V$ on full points. The two independent
+predicates are each cofinally true in their own factors.
+Consequently their pair is a bounded surjection onto the
+four-element square ordered coordinatewise. Indeed any false
+bit can be made true with the other group of coordinates
+fixed. Here bounded means that each upper cone maps onto
+the upper cone of its image.
+
+To check unrestricted implication, record the value of
+$p$ at the restriction to each nonempty $T\subseteq\om$
+by a letter $p_T$ on the full product. These values are
+determined by the two bits. They are true for singletons,
+as in (2) for pairs, and their conjunction for the whole.
+Define $D_T$ from an observation $D$ by using $p_T$,
+reading $g_J$ as the constant truth value of $T\subseteq J$,
+preserving bottom, meet and join, and putting
+\[
+              (D\to E)_T=
+              \bigwedge_{\eps\ne J\subseteq T}(D_J\to E_J).
+\]
+This reads $D$ at the $T$-restriction. Every witness there
+can be completed to full support by restoring all omitted
+colours, proving the implication step. Thus the four-element
+square suffices for all these readings by boundedness.
+
+Use two vertices of each of $a,b$ and one of $c$. Let $U$
+mean that just one $a$ remains and $V$ that just one $b$
+remains on full teams. Assign $p$ according to the same
+table on the different supports. Each pair uses only its
+available coordinates, and the valuation is persistent.
+The same square and the same translation apply. With four
+or fewer vertices and three colours present there are at most
+three full teams. This proves part 2 of Theorem~\ref{main}.
+
+\section{A binary test on a product}
+
+For part 3 we recall a test from \cite[Sections 2--4]{two}.
+We use it entirely on the full product. In particular all
+implications in this section range over that product alone.
+Write $\neg_J D=D\to J$. For a binary formula $K$ write
+$K_J(U,Q)$ for its translation with bottom $J$ and inputs
+$J\lor U,J\lor Q$, preserving the binary connectives. This
+reads $K$ on the induced order of points omitting $J$, and
+holds everywhere else.
+
+Use two independent increasing readings $U,V$ and an
+increasing $p\le U\land V$. Put
+\[
+\begin{aligned}
+ R&=U,& F&=U\lor V,& D&=(U\land V)\to p,\\
+ Q&=U\land(V\to p),&
+ j&=\nr\nr D\to(R\lor D),\\
+ L&=V\to\nr\nr D,& M&=V\to\nr D,\\
+ G&=(L\to F)\lor(\neg_V Q\to F),\\
+ \Phi&=(V\to(j\to(D\lor\nr D)))\land
+                          \neg_F\neg_F(L\lor M).
+\end{aligned}
+\]
+Consider the test
+\[
+              \bigl(\Phi\land(K_V(U,Q)\to G)\bigr)\to G.
+\tag{3}
+\]
+
+\begin{lemma}\label{finite}
+Let the product be $M_X\times Y$, with $Y=M_Z$ or
+$Y=M_{Z_1}\times M_{Z_2}$. Suppose $U$ depends only on
+the first factor, $V$ only on $Y$, and $V$ holds at every
+maximal point of $Y$. If $K\in\ML$, then (3) holds.
+\end{lemma}
+\begin{proof}
+Suppose the premise holds and $G$ fails. Pass to the product
+cone there. For $i=0,1$ use $X_i,Y_i$ for the points having
+the respective bit $i$ in the two factors. The failures of
+$F$ are $X_0\times Y_0$.
+
+Fix a maximal $x\in X_0$. We show that $D(x,y)$ has a
+constant value on the maximal points $y$ of $Y$. These are
+vertices, or pairs of vertices. They are connected by steps
+changing just one vertex. Two adjacent points $y,y'$ have
+a common predecessor $z$ with exactly $y,y'$ as its strict
+successors, by retaining both choices in the changed coordinate.
+Suppose $D$ differs on this step. If $z\in Y_1$, then at
+$(x,z)$ both $D$ and $\nr D$ fail. The only strict successors
+still omitting $R$ are the two endpoints. Thus $j$ holds,
+since $\nr\nr D$ fails at $(x,z)$ and can hold at an endpoint
+only where $D$ holds. This contradicts $\Phi$. If $z\in Y_0$
+then $(x,z)$ is a maximal omission of $F$. Hence $L\lor M$
+holds there by $\Phi$. The two endpoints force $V$, are
+maximal among omissions of $R$ above this point, and disagree
+on $D$, ruling out both disjuncts.
+
+Choose a witness to failure of $L\to F$ and advance its first
+coordinate to such an $x$. At each maximal successor of the
+second coordinate, $D$ holds paired with $x$, by $L$.
+By the preceding argument this holds at all maximal points
+of $Y$. Thus $L(x,y)$ holds for every $y\in Y_0$.
+
+Take a witness $(x',y')$ to failure of $\neg_V Q\to F$
+and advance $y'$ to a maximal $y_0\in Y_0$.
+The point with first coordinate the whole $X$ and second
+coordinate $y_0$ still omits $G$, by the witnesses $(x,y_0)$
+and $(x',y_0)$. Its cone omitting $V$ is exactly $M_X$
+with $y_0$ fixed. This gives $K_V(U,Q)$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{source}
+If $H\ne\ML$, some $K\in\ML$ and some $s\in\ML$ have the
+following property. In an $H$-model given by a product with
+deletion of two groups of canonical cones, the mixed part
+refutes (3) at its root. There $U,V$ read $s$ on the respective
+pure restrictions and $p$ reads $s$ on the mixed point.
+\end{lemma}
+\begin{proof}
+Use the countervaluation in \cite[Sections 3--4]{two}, taking
+its binary formula $B$ for $K$ and its single input $s$.
+We verify the change of domain explicitly. In that note the
+two groups have guards $C_0,W_0$ and the notation is
+\[
+ a_0=C_0\to s,\quad d_0=W_0\to s,\quad e=C_0\lor W_0,
+ \quad E_0=W_0\lor d_0,\quad F_0=E_0\lor a_0,\quad R_0=e\lor a_0 .
+\]
+These last three formulas hold on both pure sides and read
+$V,F,R$ on mixed points. The old $D$ is
+$(a_0\land d_0)\to(e\lor s)$, so it agrees there with $D$.
+The old $Q$ is $d_0\to s$. On pure points of the second
+side $d_0$ agrees with $s$. On the first pure side it is
+vacuously true and the arrow requires exactly $U$ at the
+first restriction. The mixed witnesses give $V\to p$.
+Thus the old $Q$ reads precisely $Q$ above. Every remaining
+relative negation has a base true on pure points, as do
+the translations of $K$. The formulas $j,L,M,G$ therefore
+read the displayed formulas and hold on the pure sides.
+The additional density condition of \cite{two} holds in
+that countervaluation. Its root forces the old premise and
+omits the old $G$, giving the asserted failure.
+\end{proof}
+
+\section{Encoding each of the three rows}
+
+Here we turn the product test into an observation. To read a
+formula on full points only, replace bottom by $m$ and each
+input $T$ by $m\lor T$, keeping binary connectives. Denote
+this by a superscript $*$. Its value off full support is true.
+Use $U=A,V=B$ and the original letter $p$ for the three
+inputs of (3). For the chosen row let $Z$ denote, respectively,
+$A\land B$, $A\lor B$, or $A$. Take the observation
+\[
+ \left(
+     \bigwedge_{i\in\om}[i]p
+   \ \land\ (C\leftrightarrow Z)^*
+   \ \land\ (\neg\neg p)^*
+ \right)
+ \quad\longrightarrow\quad
+ \left(\bigl(\Phi\land(K_V(U,Q)\to G)\bigr)\to G\right)^* .
+\tag{4}
+\]
+Here $A,B,C$ in (1) are treated as inputs before relativizing.
+In particular their internal brackets are evaluated on the
+original order.
+
+Suppose $K\in\ML$ and (4) fails on a simplex. Pass to a full
+team where the left side holds and the premise in (3) holds
+while $G$ fails. This last failure supplies a failure of $F$
+and therefore both $U,V$ are false at the chosen team.
+The relativized density supplies a full team forcing $p$.
+For rows I and II the independence proof at the end of
+Lemma~\ref{cube} uses only the row equation and these endpoint
+values. The three factors are the $a,b,c$ simplices, and $U,V$
+depend just on $a,b$ respectively. Fixing the $c$ coordinate
+prematurely could change the value of $p$. Instead take
+$Y$ to be the product of the $b,c$ simplices. For row III
+independence follows directly from $A=C$, with the same $Y$.
+In all cases $V$ holds at every maximal point of $Y$ by
+density of $p$ on the full product and $p\le V$.
+Lemma~\ref{finite} now contradicts the failure. This proves
+that (4) belongs to $\ML$.
+
+Conversely suppose $H\ne\ML$ and take $s,K$ as in
+Lemma~\ref{source}. Give the two groups there colours $a,b$
+and adjoin a singleton of colour $c$ by product with deletion.
+Use fresh colour bits. On the old product keep the old
+interpretation of all letters of $s$. The extended valuation
+is available in an $H$-model by the product lemma
+\cite[Section 3]{labels}. More explicitly the original letters
+can be read at the restriction to the old group when present,
+with value true in its absence. Those values pull back to
+formulas by the same tagged product construction. The new
+colour tests are read by the retained factors. On full points
+the $c$ coordinate is fixed, so this order is the old mixed
+order.
+
+Write $m_T$ for the disjunction of the guards for absence of
+each individual colour of $T$. Put
+\[
+  U_0=[a]s,\qquad V_0=[b]s,\qquad
+  Z_0=U_0\land V_0,\quad U_0\lor V_0,\quad
+                     \text{or }U_0
+\]
+according to the row. Define
+\[
+\begin{split}
+ u={}&(m_{ac}\lor U_0)\land(m_{bc}\lor V_0)\\
+     &{}\land(m_{ab}\lor Z_0)\land(m\lor[ab]s).
+\end{split}
+\tag{5}
+\]
+This is a Medvedev theorem since $s$ is one. Each
+$g_i\to u$ is intuitionistically valid by the absence tests.
+At full points the three pair restrictions read $U_0,V_0,Z_0$
+and $u$ itself reads $[ab]s$ by persistence. These are exactly
+the two independent inputs of Lemma~\ref{source}, their
+prescribed combination and the old mixed value. The density
+condition follows from $(u\to m)\to m\in H$ as before.
+Consequently (4) fails at the root under $p=u$.
+
+For precision about the canonical point, the theory at the
+product root belongs to the free prime-filter space since
+the valuation pulls back to formulas on a canonical cone.
+All observation truths and failures, including the sixteen
+occurrence tests, transfer to this point by definition.
+Both independent bits start false and can become true
+independently by cofinality. Hence all four triples occur.
+The only possible fifth vector is $(1,1,1,0)$, and it must
+occur by part 2, since (4) is valid on every simplex. This
+proves part 3 of Theorem~\ref{main}.
+
+
+\section{When the extra pattern can be handled}
+
+Here is an additional transfer test in the five-vector case.
+It concerns a product presentation of the full order. For a
+row of (2) use full coordinates $X\times Y$, with $U$ on
+$X$ and $V$ on $Y$. In a three-colour clopen model, $X$ is
+the $a$-factor and $Y$ the product of the other two. In a
+model built by products with deletion we may also take the
+$c$-factor to be a singleton. In either case the translation
+$D_T$ of Section 2 applies, since restrictions to any support
+lift to full successors.
+
+Write $P\subseteq X\times Y$ for the upset where $p$ holds.
+A section is obtained by fixing one coordinate. A subset of
+an order is cofinal if every point has a successor in the
+subset, with equality allowed.
+
+\begin{proposition}\label{sections}
+Suppose $X,Y$ are rooted, $P$ is cofinal, and $P$ has only
+finitely many distinct sections in either direction. If each
+nonempty section is cofinal in its respective factor, every
+finite list of observations at the root transfers to a
+finite simplex. In particular this holds for a single
+rectangle $P=P_X\times P_Y$.
+\end{proposition}
+\begin{proof}
+Name on $X$ the nonempty sections $P(-,y)$ and $U$. On $Y$
+name the nonempty sections $P(x,-)$ and $V$. The two
+individual lists of bits determine membership in $P$. Indeed
+changing $x$ while keeping its list fixes the value against
+every $y$, and similarly for $y$. Both $U,V$ are cofinal
+since $p\le U\land V$. On each factor the entire list is
+simultaneously true cofinally, by successive advances.
+
+For any finite list of full-product formulas in the bits
+and $p$ we can compute their values by finitely many
+intuitionistic formulas on each factor separately. Here are
+details to ensure the computation survives the transfer.
+Start with the two lists as finite Boolean records of true
+and false values. For an implication, first take the two
+factor lists sufficient for its arguments, joining lists when
+necessary. For each possible record $s$ on one factor add
+the test
+\[
+           \left(\bigwedge_{D\in s}D\right)
+               \to\left(\bigvee_{D\text{ in the list},\ D\notin s}D\right)
+\]
+to that factor. Its failure is exactly accessibility of $s$.
+A witness to failure of the product implication exists if and
+only if two accessible records give the required argument
+values. They can be reached independently. Lattice operations
+need only the joint lists. Apply this procedure to the
+translations of the desired observations.
+
+Close the resulting lists under subformulas on each factor.
+Filter each factor by its true formulas, ordered by inclusion.
+Each has a least record and a greatest one. The latter is the
+record at a point where all original bits hold, since the
+entire future then has constant inputs and every point can
+reach such a point. Filtration preserves each listed truth:
+a present implication persists to larger records and a missing
+one has a witnessing larger or equal record. By
+\cite[Corollary 3]{bands} each finite order has a simplex
+cover. The factor formulas therefore keep their root values
+and their sets of accessible records at every representative.
+The computation just given applies unchanged.
+
+For persistence of $P$ on the new product, choose old
+representatives of the two records. Increasing the first
+record retains every true section bit, so keeps membership
+against the old second representative. Now increase the
+second record and use the opposite sections. Use the two
+simplices for colours $a,b$ and a singleton for $c$. Assign
+the pairs by (2), the full value by this $P$, and all
+single-colour values true. These assignments are persistent
+and the translation gives the desired root truths. Finally
+a cofinal rectangle has cofinal projections, proving the
+last assertion.
+\end{proof}
+
+\begin{corollary}\label{tworect}
+For each row, the question of agreement already retains
+unrestricted uniqueness when the full part is a product
+with $P$ a union of two rectangles. One can require exactly
+three distinct sections in each direction, counting the
+empty section. On one factor all nonempty sections are
+cofinal. On the other exactly one nonempty section is not
+cofinal.
+\end{corollary}
+\begin{proof}
+We make explicit the structure of the valuation in
+Lemma~\ref{source}. In the notation of \cite[Sections 3--4]{two},
+on the first group put
+\[
+              R_1=U\land T_N,\qquad Q_1=Q_0 ,
+\]
+and on the second put $V_1=V\land T_{H_0}$. Then
+$Q_1\le R_1\le U$ and $V_1\le V$. The mixed value is
+\[
+            P=(R_1\times V_1)\ \cup\ (Q_1\times V).
+\tag{6}
+\]
+Here we identify a predicate with its truth set. This follows
+by distributing the last conjunct of the displayed definition
+of $s$ in \cite[Section 4]{two} on mixed points.
+The extra singleton in (5) leaves (6) unchanged.
+
+For detail, the first group contains a distinguished factor
+$P_0$ (called $P$ in \cite{two}), a second factor $N$, and
+two singleton factors. $Q_1$ requires the pure $P_0$ part
+alone and the dense source letter there. It is nonempty
+but unreachable above a pure point of $N$.
+$R_1$ contains every terminal of the first group, including
+terminals of $N$, since $U$ and $T_N$ hold there. It fails
+at the first root. Thus all three row cases occur.
+The second group consists of $H_0$ and a singleton $l$.
+The predicate $T_{H_0}$ fails just when $H_0$ is retained
+at its original root, and $V=T_{H_0}\lor m_l$, with $m_l$
+expressing absence of $l$. Thus $V_1=T_{H_0}$, both predicates
+are cofinal, and all three column cases occur. The sections
+are precisely $\eps,Q_1,R_1$ on the first group and
+$\eps,V_1,V$ on the second. This gives the assertion by
+Theorem~\ref{main}, part 3. With only two sections in
+one direction, one of them empty, the truth set is a
+rectangle, covered by Proposition~\ref{sections}.
+\end{proof}
+
+In fact the second group in this construction can be
+replaced for all full-product observations by a fixed
+three-element chain. Map it to $0,1,2$ according as it
+omits $V$, forces $V$ alone, or forces both predicates.
+The only point of value $0$ can reach value $1$ by dropping
+$l$, and every point can reach value $2$. This is a bounded
+surjection, preserving the product observations by (6).
+The three sections in order are $\eps,Q_1,R_1$.
+
+\paragraph{What remains.}
+Even the fifth vector occurs on ordinary simplices. For example,
+use the five vertices from part 2 and add one more $c$-vertex.
+Keep the pair readings unchanged. On full teams require in
+addition that just one $c$ remain for $p$ to hold. This is
+persistent and realizes the five vectors for any row.
+The unsolved question is whether every finite list of
+observations in such a configuration arising from $H$ can
+be realized on a finite simplex. The theorem reduces
+unrestricted uniqueness to this question for each row
+separately.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{common} \emph{A common terminal colour and finite simplex realization},
+companion note, \texttt{ml-common-colour.tex}.
+\bibitem{cantor} \emph{Substitution by homeomorphisms onto clopen sets},
+companion note, \texttt{ml-cantor-maps.tex}.
+\bibitem{bands} \emph{Size bounds for simultaneous lifts on finite
+simplices}, companion note, \texttt{ml-size-bands.tex}.
+\bibitem{two} \emph{A single Medvedev theorem and two terminal
+colours}, companion note, \texttt{ml-two-colour.tex}.
+\bibitem{labels} \emph{Restoring omitted labels on a finite simplex in the Medvedev uniqueness problem},
+companion note, \texttt{ml-restoring-labels.tex}.
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman and
+its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\end{thebibliography}
+\end{document}
+

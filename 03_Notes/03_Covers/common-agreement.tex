@@ -1,0 +1,441 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={Agreement at a common terminal},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}Agreement on facets}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 27 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Req}{\mathcal J}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\Ter}{\operatorname{Ter}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\nil}{\mathord{\partial}}
+\newcommand{\rr}{\mathbin{\upharpoonright}}
+\newcommand{\st}{\mathbin{\ast}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\rightI}{\mathcal R_I}
+\newcommand{\finit}{\mathcal W}
+\newcommand{\extcl}{\mathcal E_I}
+\newcommand{\univI}{T_I}
+\newcommand{\fml}{\mathcal L}
+\newcommand{\al}{\Sigma}
+\newcommand{\mo}{m_i}
+\newcommand{\kw}{k}
+\newcommand{\oi}{\overline i}
+\newcommand{\RI}{\mathcal R_i}
+\newcommand{\vis}{\mathcal V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cw}{\operatorname{cw}}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\RG}{\mathcal R_G}
+\newcommand{\EG}{\mathcal E_G}
+\newcommand{\TG}{T_G}
+\newcommand{\mg}{m_G}
+\newcommand{\cls}{\mathcal C}
+\newcommand{\fs}{\mathcal S}
+\newcommand{\paral}{\mathrel{\Vert}}
+\newcommand{\ade}{\mathord{+}}
+\newcommand{\terset}{D}
+\newcommand{\full}{K}
+\newcommand{\tc}{\mu}
+\newcommand{\ineq}{\mathrel{\not\le}}
+\newcommand{\ep}{\mathcal E}
+\newcommand{\proj}{\rho}
+\newcommand{\rk}{\lambda}
+\newcommand{\rrf}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\amin}{a_*}
+\newcommand{\bmin}{b_*}
+\newcommand{\ma}{\mathcal M}
+\newcommand{\ca}{\mathcal A}
+\newcommand{\cb}{\mathcal B}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\Min}{\operatorname{Min}}
+\newcommand{\bx}{\mathsf X}
+\newcommand{\by}{\mathsf Y}
+\newcommand{\bp}{\mathsf P}
+\newcommand{\bq}{\mathsf Q}
+\newcommand{\bn}{\mathsf N}
+\newcommand{\bb}{\mathsf B}
+\newcommand{\nr}[1]{\neg_{#1}}
+\newcommand{\Aa}{a_*}
+\newcommand{\Bb}{b_*}
+\newcommand{\cov}{\operatorname{Cov}}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 27 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries Agreement at a common terminal\par}
+\vspace{5pt}
+{\large\color{slate}A restriction on the five-level case with two branching axes\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+In the two-terminal problem with short pure chains, one
+nontrivial situation involves a product $X\times M_V$. If
+no simplex cover exists, a terminal of $X$ lies above every
+immediate successor of its root. We prove that at any facet
+of $M_V$ where this terminal gives a nontop value, every
+terminal value is either the same or the top. The earlier
+facet bound allowed a single exceptional terminal. The proof
+removes that terminal, obtains a second common terminal,
+and uses it to make simultaneous choices on the two axes.
+
+\section{Definitions and statement}
+
+A cover of an order is a bounded surjection. A bounded map
+is increasing and maps every upper cone onto the cone of
+its image. Write $x\prec y$ for an order cover. The simplex
+$M_V$ consists of the nonempty subsets of the finite nonempty
+set $V$, towards smaller subsets.
+
+Fix a structurally complete intermediate logic $H$ with the
+disjunction property, using finitary single-conclusion rules.
+Let $F$ be a finite rooted $H$-frame with two terminals.
+Assume that the points seeing just the first terminal form
+a two-point chain, and likewise on the second side. The
+remaining, mixed points form $K$. Their least pure extensions
+give two bits, increasing along each pure chain. Assume
+\[
+  K_{00}=\{r\},\qquad K_{10}=A,\quad K_{01}=B,\quad K_{11}=R
+\]
+and that $A,B,R$ have respective greatest points $\amin,\bmin,z$.
+Assume chains in $K$ have at most five points. Put
+\[
+  M(c)=\Min(R\cap\up c),\quad
+  D=M(\amin),\quad U=M(\bmin),\quad
+  A_0=A\setminus\{\amin\},\quad B_0=B\setminus\{\bmin\}.
+\]
+
+Suppose $F$ has no simplex cover. By \cite[Theorem 4]{two},
+\cite[Theorem 1]{facet} and \cite[Theorem 1]{short},
+both $A_0$ and $B_0$ have at least two elements. After a
+possible exchange of axes, we have a continuous cover
+\[
+                      h:X\times M_V\to K
+\]
+on the Cartesian product. Here $X$ is a principal cone of a
+finite-alphabet free $H$-space with isolated root $o$.
+The two bits are zero exactly at $o$ and $V$ respectively.
+Some terminal $\tau$ of $X$ is above every order cover of
+$o$. We call such a terminal common. Write
+\[
+     E_i=V\setminus\{i\},\quad d_i=h(o,E_i),\quad
+     C_i(\nu)=h(\nu,E_i) \quad(\nu\text{ a terminal of }X).
+\]
+
+\begin{theorem}\label{main}
+In any such representation and for every common terminal
+$\tau$, if $C_i(\tau)=\beta\ne z$ then
+$C_i(\nu)\in\{\beta,z\}$ at every terminal $\nu$.
+\end{theorem}
+
+The preliminary results cited above give $n=|V|\ge3$,
+$n>|D|$ and $z\notin D\cup U$. We recall the order facts
+used below. The sets $A_0,B_0$ are antichains of atoms and
+$D,U$ are sets of coatoms. Every point of $R$ dominates an
+atom on each axis by the product representation. Thus a
+member of $R$ below two different coatoms is minimal in $R$.
+These follow by counting along chains such as
+$r<a<\amin<\beta<z$. In particular
+$R\cap\up\amin=D\cup\{z\}$.
+
+Every terminal row has value $\amin$ at $V$ and $z$ at
+singletons. The root row gives $\bmin$ at singletons.
+For $x>o$ each member of $M(h(x,V))$ occurs on a facet in
+row $x$. Indeed lift it using boundedness, then return to row
+$x$ and to a facet containing the answering team. Minimality
+preserves the value. Thus every terminal row contains all
+of $D$ on the facets. The same retreat gives each
+$m\in M(d_i)$ on $E_i$ at a root cover, and gives every
+$a\in A_0$ at $V$ at a root cover. We use that every strict
+point lies above a root cover by compactness of the strict
+part. Each $b\in B_0$ occurs as some $d_i$ by the same
+argument on the other axis.
+
+\section{A second common terminal}
+
+We recall two structural facts. In an $H$-space, a rooted
+Esakia space validating $H$ for clopen upset valuations,
+the least restriction to an available set of terminal colours
+exists for clopen colourings. It keeps exactly those available
+colours. Restrictions to disjoint sets can be advanced
+independently \cite[Sections 2--3]{base}.
+
+An isolated root in such a space with finitely many terminals
+has a common terminal above its covers, or the space is a
+simplex. To recall the proof, if there is no such terminal,
+choose for each terminal a cover missing it. Use the exact
+facet lemma of \cite[Theorem 11]{exact} with these covers,
+and include any additional specified cover. This lemma
+applies to a compact $H$-space since its proof transfers
+finite clopen observations to a whole free space by structural
+completeness, then uses compactness in the original cone.
+Each designated missing colour occurs on just one vertex,
+since a facet lacks it. There is thus exactly one vertex of
+each colour and no additional cover is possible. Every
+strict point lies above a cover and therefore loses a
+terminal. There is no strict full point. Each support then
+has just its least restriction, since a further advance on
+that support would lift to a strict full advance by independence.
+This proves the alternative.
+
+\begin{lemma}\label{remove}
+Suppose a root cover $p$ in $X$ misses a terminal $\lambda$.
+There is a point $w$ above every other root cover, having
+exactly two terminals $\lambda,\mu$ above it. The terminal
+$\mu$ is common.
+\end{lemma}
+\begin{proof}
+The cover $p$ is the least restriction omitting $\lambda$,
+so loses just $\lambda$. No other root cover can lose it.
+Use the removal theorem \cite[Section 3]{remove} with
+$\lambda$ as the removed terminal. The induced order $N$ of
+points seeing both $\lambda$ and some other terminal is a
+rooted clopen $H$-space, and the product with deletion of $N$
+and one vertex covers $X$. If $N$ had a simplex cover then
+so would $X$, hence so would $F$ by the two-axis representation.
+Thus $N$ has no simplex cover.
+
+The root of $N$ is isolated. Its terminals are finite in
+number. Indeed a maximal point in $N$ sees just $\lambda$
+and one other terminal by least restrictions. Its two pure
+restrictions are terminals by independent advancement,
+so its cone in $X$ has exactly three points. Only finitely
+many valuations of the finite free alphabet are possible on
+these cones, and a point of $X$ is determined by its theory.
+Consequently $N$ has a common terminal $w$ above all its
+root covers. In $X$ every root cover except $p$ sees
+$\lambda$, and sees the original common terminal, which
+differs from $\lambda$. These covers belong to $N$ and are
+root covers there. The other terminal $\mu$ above $w$ in
+$X$ lies above them and also above $p$, proving the claim.
+\end{proof}
+
+\section{Consequences of a disagreement}
+
+Suppose now that
+\[
+         C_i(\tau)=\beta,\qquad C_i(\lambda)=\gamma,\qquad
+                    \beta,\gamma\in D,\quad \beta\ne\gamma .
+\]
+By \cite[Theorem 1 and Section 4]{facet}, only $\lambda$
+has a nontop value distinct from $\beta$ there. The point
+$p=o\rr\overline{\lambda}$ is a root cover, where a bar
+denotes exclusion of the indicated terminal. At any
+$x>o$ seeing both $\tau,\lambda$, the value $h(x,E_i)$
+is one and the same minimum $q$ in $R$.
+
+We will also use the following refinement of that argument.
+Write $c(x)$ for the greatest extension agreeing with $x$
+on the right formulas with clopen parameters. We use only
+the properties proved in \cite[Sections 3--4]{facet} that
+$c$ is increasing, preserves all terminals, and $c(o)>o$.
+If $x>o$ sees both $\tau,\lambda$, then $h(c(x),E_i)$
+is below $\beta,\gamma$ and cannot be above $\amin$.
+Hence $h(c(x),V)$ belongs to the antichain $A_0$, and
+dominates both $h(x,V)$ and $h(c(o),V)$. Thus
+\begin{equation}\label{same}
+       h(x,V)=a,\qquad h(x,E_i)=q
+       \quad\text{whenever }x>o\text{ sees }\tau,\lambda ,
+\end{equation}
+for a fixed $a\in A_0$. Every root cover except $p$ sees
+both. Since all atoms of $A_0$ occur on covers and
+$|A_0|\ge2$, there are exactly two such atoms and
+$h(p,V)=a'\ne a$.
+
+Call $\alpha\in U$ easy if some root cover has every
+facet entry at most $\alpha$. There is at least one
+$\alpha$ that is not easy. Otherwise the simultaneous
+two-axis test of \cite[Theorem 1]{two} passes, using the
+axis entries of those covers and for each member of $D$
+the bottom entry at a facet where $\tau$ displays it.
+The required comparisons are the entries of the covers at
+those same facets.
+
+For any $\alpha$ that is not easy, lift it from
+$(o,\{v\})$ for every $v\in V$, retreating to a root
+cover $x_v$. Then
+\begin{equation}\label{mark}
+        h(x_v,\{v\})=\alpha,\qquad
+        h(x_v,E_j)\le\alpha \quad\Longleftrightarrow\quad j\ne v.
+\end{equation}
+The first equality follows by minimality over $\bmin$,
+the second by inclusion of the singleton and the choice
+of $\alpha$. Thus the covers are distinct. At least one
+of them other than $x_i$ differs from $p$, so $q\le\alpha$
+by \eqref{same}. It follows that $x_i=p$.
+
+Apply Lemma~\ref{remove} at $p$. We claim that
+\begin{equation}\label{mu}
+       h(w,V)=\amin,\qquad C_i(\mu)=z,\qquad \mu\ne\tau .
+\end{equation}
+To see this, first choose an $\alpha$ not easy such that
+$M(a)\nsubseteq\dn\alpha$. If there is none, the simultaneous
+test just used still passes. Indeed for each noneasy $\alpha$
+use $a$. At any selected facet $E_j$ for a coatom in $D$,
+use the row of $x_v$ for $v\notin\{i,j\}$, available since
+$n\ge3$. Its entry lies above $a,d_j$ and below $\alpha$
+and the coatom, as required.
+
+For the chosen $\alpha$ there is just one
+$\delta\in M(a)\setminus\dn\alpha$, and it occurs at
+$E_v$ on each $x_v$ for $v\ne i$, by the facet observation.
+On any advance of such an $x_v$ keeping $a$ at $V$,
+$\delta$ must still occur at $E_v$. Indeed every other
+facet was in $R$ above $a$ and below $\alpha$, so cannot
+be below $\delta$ by minimality. In particular no point
+above two of these $x_v$ can keep $a$, since the entry
+at the first distinguished facet in the second row cannot
+be below $\delta$. The point $w$ lies above at least two of
+the indicated covers, giving $h(w,V)=\amin$. Then
+$h(w,E_i)=\gamma$ since $w\le\lambda$. Thus
+$C_i(\mu)\in\{\gamma,z\}$, and only $\lambda$ can give
+$\gamma$. This proves \eqref{mu}.
+
+\section{Uniform choices at all prescribed facets}
+
+For every $\eta\in D$ choose a facet index $j_\eta$
+where $C_{j_\eta}(\mu)=\eta$. All are different from $i$.
+Put $b_\eta=d_{j_\eta}$. Then $M(b_\eta)\subseteq\dn\eta$
+by retreating each minimum to a root cover and using that
+$\mu$ is common.
+
+Fix any noneasy $\alpha$ with $M(a)\nsubseteq\dn\alpha$,
+using its own $x_v$ and $\delta$. We claim
+\begin{equation}\label{twomin}
+     M(a)=\{q,\delta\},\qquad
+     d_v\le\delta\ (v\ne i),\qquad
+     b_\eta\le q\le\alpha,\eta,\quad \delta\le\eta
+                                      \quad(\eta\in D).
+\end{equation}
+First $\delta$ occurs on every $x_v$ at $E_v$ for
+$v\ne i$, giving the second assertion and
+$\delta\le\eta$ by the common terminal $\mu$.
+In particular $\alpha\notin D$.
+
+Now $u=o\rr\overline{\mu}$ is strict and still sees
+$\tau,\lambda$. For each $v\ne i$, the restriction
+$x_v\rr\overline{\mu}$ also sees both and dominates $u$.
+Both have axis entry $a$ by \eqref{same}. By persistence
+of the distinguished occurrence, the latter restriction
+of $x_v$ has value $\delta$ at $E_v$. Thus
+$h(u,E_v)=\delta$ by minimality over $a$.
+At $E_i$ the value of $u$ is $q$. This proves the first
+assertion since every minimum occurs on a facet and $q$
+is minimal in $R$ and below $\alpha$.
+For each $\eta$ choose $v\notin\{i,j_\eta\}$. Then
+$h(x_v,E_{j_\eta})$ lies above $a,b_\eta$ and below
+$\alpha,\eta$. The two coatoms are distinct, so this
+entry is minimal in $R$. It must be $q$, proving
+\eqref{twomin}.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+We verify the sufficient test of \cite[Theorem 1]{branch}.
+Its positions have kinds $s\in B_0\sqcup D$, with
+$(b_s,C_s)=(s,z)$ for $s\in B_0$ and $(b_s,C_s)=(b_s,s)$
+for $s\in D$ using the choices above. For each $\alpha\in U$
+and kind $s$ we must find $a_s\in A$ and $q_s\in R$ with
+\[
+ a_s,b_s\le q_s\le C_s,\qquad a_s\le\alpha,\qquad
+ M(a_s)\subseteq\dn\alpha\cup\{q_s\}.
+\]
+At each other prescribed kind $\eta\in D$, we must supply
+a value in $R$ above $a_s,b_\eta$ and below $\alpha,\eta$.
+If $q_s\nleq\alpha$, for each $q_s<t<z$ in $R$ with
+$t\ne C_s$ one must additionally give a point $q'$ in $R$
+with
+\[
+       a_s\le q'\le\alpha,t,\qquad
+                   \bmin\le t\ \text{ or }\ b_s\le q',
+\]
+unless $s\in B_0$ and $t\in D$.
+
+For easy $\alpha$, take the row of its covering witness.
+Use its axis entry and the entries at all chosen facets.
+For a free kind $s\in B_0$ take $q_s=\alpha$.
+For noneasy $\alpha$ with $M(a)\subseteq\dn\alpha$ use
+$a$ and the values at $E_{j_\eta}$ in rows $x_v$ with
+$v\notin\{i,j_\eta\}$, using $\alpha$ at a free kind.
+There is no additional condition in either case.
+
+In the remaining case use \eqref{twomin}. For a prescribed
+kind $s$ set $v=j_s$. For a free kind choose any $v$ with
+$d_v=b_s$, possible by the atom observation. Take
+\[
+                   a_s=h(x_v,V),\qquad q_s=h(x_v,E_v).
+\]
+All other prescribed positions can use their entries in
+the same row by \eqref{mark} and commonness of $\mu$.
+The bounds on $M(a_s)$ follow from the facet observation.
+For a prescribed kind, $a_s=a$ and $q_s=\delta$, so the
+extra condition for $t\in D$ follows from \eqref{twomin}
+with $q'=q$. For free kinds it is waived there.
+
+Finally let $q_s<t<z$ with $t\notin D$. Lift $t$ from
+$(x_v,E_v)$. A lift keeping the facet would have to keep
+the axis entry $a_s$, since $t$ is not above $\amin$.
+But $q_s$ is minimal in $R$ and outside $\dn\alpha$,
+so its occurrence at $E_v$ must persist as before.
+Thus the answering team omits some further $k\ne v$.
+Put $q'=h(x_v,E_k)\le\alpha,t$. If $\bmin\nleq t$ the
+bottom entry at the answering team dominates $d_v,d_k$
+and is at most $t$, forcing $d_v=d_k$. This gives
+$q'\ge b_s$. All required choices now hold, so the test
+produces a simplex cover, a contradiction.
+\end{proof}
+
+The result still allows a terminal to give $z$ where a
+common terminal gives a coatom. It does not complete the
+general five-level case or the unrestricted uniqueness problem.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{base}\emph{Successor requests at the root and its covers},
+companion draft, \texttt{cover-transfer.pdf}.
+\bibitem{exact}\emph{Exact restrictions}, supplied research note,
+\texttt{ml-exact-restrictions.tex}.
+\bibitem{two}\emph{Two pure chains and a finite test for a cover},
+companion draft, \texttt{two-pure-chains.pdf}.
+\bibitem{remove}\emph{Removing a terminal}, companion draft,
+\texttt{removing-a-terminal.pdf}.
+\bibitem{facet}\emph{Disagreement on facets and the number of vertices},
+companion draft, \texttt{facet-disagreement.pdf}.
+\bibitem{branch}\emph{A construction with two branching axes},
+companion draft, \texttt{branching-axes.pdf}.
+\bibitem{short}\emph{A short intermediate fibre},
+companion draft, \texttt{short-fibre.pdf}.
+\end{thebibliography}
+\end{document}

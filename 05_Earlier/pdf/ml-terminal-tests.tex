@@ -1,0 +1,501 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\sig}{\sigma}
+\newcommand{\nr}{\neg_R}
+\newcommand{\ka}{\kappa}
+\newcommand{\mx}{\operatorname{Max}}
+\newcommand{\rl}{\mathsf N}
+\newcommand{\tc}{\mathbf c}
+\newcommand{\ta}{\mathbf a}
+\newcommand{\tb}{\mathbf b}
+\newcommand{\tz}{\mathbf 0}
+\title{A sharp change from five vertices to the full\\
+uniqueness problem for Medvedev logic}
+\author{Research note}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In two letters let $S$ be stability of their conjunction. Add
+to $S$ a disjunct saying that no terminal has values $10$.
+With this fixed conclusion every binary premise gives agreement
+between Medvedev logic and every structurally complete intermediate
+logic with disjunction. Five vertices suffice and are necessary.
+Adding one more disjunct excluding $01$ makes agreement equivalent
+to unrestricted uniqueness, even for relative double negations.
+We determine the effect of excluding $00$ as well. The proof
+gives an exact description of the valuations required for each
+conclusion. The passage from one arbitrary upset to two on the
+same internal order is the step left open.
+\end{abstract}
+
+\section{The family of conclusions}
+
+Write $M_V=(2^V\setminus\{\eps\},\supseteq)$ for the simplex
+on a finite nonempty vertex set. Write $\ML$ for validity on
+all these simplices and $\ka(A)$ for the least number of vertices
+in a simplex refuting $A$, with value $\infty$ if none exists.
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. We use $H\subseteq\ML$ and the model
+facts recalled in \cite[Section 2]{fixed}.
+
+Use letters $p,q$ and abbreviate the terminal assignments
+$11,10,01,00$ by $\tc,\ta,\tb,\tz$ respectively. Write
+$N_i$ for absence of colour $i$. Explicitly, put
+\[
+ N_{\tc}=\neg(p\land q),\quad
+ N_{\ta}=\neg q\to\neg p,\quad
+ N_{\tb}=\neg p\to\neg q,\quad
+ N_{\tz}=\neg\neg(p\lor q).
+\]
+For $W\subseteq\{\ta,\tb,\tz\}$ define
+\[
+ S=\neg\neg(p\land q)\to(p\land q),\quad
+ B_W=S\lor\bigvee_{i\in W}N_i,\quad
+ E_W=N_{\tc}\lor\bigvee_{i\in W}N_i .
+\]
+In particular $E_W$ implies $B_W$. The formula $B_W$ differs
+from $B$ in \cite{fixed}. Here the condition on $11$ treats
+both letters symmetrically. Put
+$\rl_W(D)=(D\to B_W)\to B_W$.
+
+\begin{theorem}\label{main}
+Let $j=|W\cap\{\ta,\tb\}|$. If $j\le1$, then for every
+$A(p,q)$ the following are equivalent:
+\[
+ A\to B_W\in H,\qquad A\to B_W\in\ML,\qquad
+ A\to B_W\text{ holds on all simplices of size }\le k_W ,
+\]
+where
+\[
+                    k_W=|W|+\begin{cases}
+                       2&j=0,\\
+                       4&j=1 .
+                     \end{cases}
+\]
+Both bounds are sharp even for $\rl_W(D)$.
+If $j=2$ the following are equivalent:
+\begin{enumerate}
+\item $H=\ML$.
+\item There is agreement on all $A(p,q)\to B_W$.
+\item There is agreement on all $\rl_W(D(p,q))$.
+\end{enumerate}
+\end{theorem}
+
+The third condition for $j=2$ will use only a specified subfamily.
+Removing the stability disjunct instead gives a right conclusion
+for any $W$. In that case agreement for every premise follows
+by right-fragment agreement, with a bound of
+$\max\{1,|W|\}$ by retaining one vertex of each required colour.
+
+\section{The form of a witness}
+
+Let $X$ be the prime-filter space of the free countably generated
+$H$-algebra. It has a least point $o$ by disjunction. On $X$ use
+formula valuations. On any principal cone use relatively clopen
+upsets. These are restrictions of formula valuations, by order
+separation and compactness. A strict cone means the cone
+with its least point removed.
+
+Consider an internal rooted order $Y$ with root $x$ and at least
+one strict successor. Adjoin the vertices $W$ by the product
+with deletion $Y\star M_W$, simply using $Y$ for $W=\eps$.
+A successor advances the internal point or drops it and can
+retain any subset of the external vertices, keeping at least
+one coordinate. The following is a table of ordered pairs of
+truth values. At $x$ choose $\epsilon=(i,j')\ne(1,1)$.
+Use persistent bits $u,v$ on $Y$, subject to $u(x)\le i$
+and $v(x)\le j'$. The bit $u$ is used only if $\ta\in W$,
+and $v$ only if $\tb\in W$.
+\begin{equation}\label{table}
+\begin{array}{c|c}
+\toprule
+\text{position}&(p,q)\\ \midrule
+x&\epsilon\\
+t>x\text{ pure internal}&(1,1)\\
+\text{external singleton}&\text{its colour}\\
+(t,\{\ta\})&(u(t),0)\\
+(t,\{\tb\})&(0,v(t))\\
+\text{all remaining positions}&(0,0)\\ \bottomrule
+\end{array}
+\end{equation}
+Every such table is persistent. Its only omission of $B_W$ is
+the root. In fact omitting $S$ requires access to $x$, and
+omitting all the $N_i$ for $i\in W$ requires retaining $W$.
+
+\begin{lemma}\label{normal}
+The formula $A\to B_W$ fails in $H$ exactly when $A$ holds at
+the root of a table \eqref{table} on a principal cone $Y$ of
+$X$ with relatively clopen strict cone and relatively clopen
+bits. It fails in $\ML$ exactly when there is such a table
+on some simplex $Y$ with $A$ true at the root. In the latter
+case its minimum vertex count is $|W|$ plus the least possible
+internal size. For $\rl_W(D)$ the requirement is just that
+$D$ be false at the table root.
+\end{lemma}
+\begin{proof}
+Given failure in $H$, structural completeness gives a formula
+valuation on $X$ making $A$ true everywhere and $B_W$ false
+at $o$. Put $C=\neg\neg(p\land q)$ under this valuation.
+Choose $x$ maximal among the points forcing $C$ but omitting
+$p\land q$, by compactness of this clopen set and closedness
+of the order. This is possible since $S$ fails. The point
+$x$ has a strict successor since its terminals all have
+colour $\tc$. In $Y=\up x$ the strict cone is the truth set
+of $p\land q$.
+
+Fix one terminal of each colour in $W$. Send the product to
+$X$ by multiplying the retained points using the canonical
+operation $*$ of \cite[Section 2]{fixed}, leaving a single
+retained point unchanged. This is a bounded map into $X$,
+since the extensions of a product are exactly the products
+obtained by independent advances and deletions. It is continuous
+on each internal slice. The valuations pulled back from $X$
+have form \eqref{table}. Indeed each coordinate still present
+is an extension, so any zero there forces a zero in the same
+position of the pair of truth values. Two different external
+colours have no common $1$. Only the indicated bits can vary.
+The formula $A$ still holds by boundedness.
+
+Conversely the clopen product construction validates $H$.
+More explicitly one can use $X\star M_W$ and restrict to
+the cone based at $(x,W)$, extending the valuation from that
+cone. For each letter first extend its pure internal upset to
+$X$. Extend each used mixed bit by a clopen upset of $X$ and
+intersect it with the corresponding pure extension. Set the
+remaining entries as in \eqref{table}. These valuations are
+persistent with clopen internal slices, as required. For
+$W=\eps$ just extend the pure upsets. This proves the
+assertion for $H$.
+
+For a simplex pass first to a witnessing team. Take a minimal
+nonempty team of $\tc$ vertices omitting $p\land q$, and adjoin
+one vertex per colour in $W$. Persistence preserves $A$ and
+the resulting simplex has exactly the displayed form. Conversely
+a table on a simplex gives the failure directly. These operations
+give the size assertion. Finally $D\to B_W$ holds at the root
+exactly when $D$ fails there, by the unique omission.
+\end{proof}
+
+\section{One varying bit}
+
+We include the unary argument, since a usual realization of
+the root theory would not by itself preserve what is seen
+\emph{strictly} above the root.
+
+\begin{lemma}\label{boundary}
+Let $Y=\up x$ be a principal cone of $X$ with a strict
+successor, carrying a relatively clopen bit $u$. There is a
+simplex on at most four and at least two vertices with the same
+root value of $u$ and the same set of unary theories on its
+nonempty proper teams as on $Y\setminus\{x\}$. With the root
+marked by a letter true exactly off the root, the two rooted
+models admit bounded maps onto a common finite valued order
+preserving the mark and $u$.
+\end{lemma}
+\begin{proof}
+For the unary model use the following types, with $\neg$
+interpreted in $Y$. Say a point is mixed here if it sees both
+terminal values of $u$.
+\[
+\begin{array}{c|l|l}
+\toprule
+\text{type}&\text{condition}&\text{types seen, including itself}\\
+\midrule
+1&u&1\\
+2&\neg u&2\\
+3&\neg\neg u\text{ but not }u&1,3\\
+4&\text{mixed, sees no type }3&1,2,4\\
+5&\text{mixed, sees type }3&1,2,3,4,5\\
+\bottomrule
+\end{array}
+\]
+The only entry needing a construction is access to $4$ in the
+last row. From a mixed point take a terminal of each kind.
+The regular guards $\neg\neg u,\neg u$ admit independent
+lifts of their least restrictions by the strong union property
+of the canonical model \cite[Section 2]{colours}. Apply it
+to these two terminals as the prescribed advances. The resulting
+point has both kinds and its least $\neg\neg u$-successor
+already forces $u$, so no type $3$ is accessible.
+On a simplex the edge on two opposite vertices gives the same
+argument. The table therefore defines a bounded map onto its
+range, ordered by the last column. In particular type alone
+determines every unary truth.
+
+Let $T$ be the set of types strictly above $x$. It is nonempty
+and closed under the last column. The potential set $\{1,2,3\}$
+is impossible. Its root would have type $5$ and would therefore
+see type $4$ strictly. The remaining possibilities are exhausted
+by the following table. A sign on a vertex is its $u$-value.
+All proper teams not listed as true are false.
+\[
+\begin{array}{c|c|l}
+\toprule
+T&\text{vertices}&\text{true proper teams}\\ \midrule
+\{1\}&++&\text{both vertices}\\
+\{2\}&--&\text{none}\\
+\{1,2\}&+-&\text{positive vertex}\\
+\{1,3\}&+++&\text{all vertices only}\\
+\{1,2,4\}&++-&\text{positive vertices and their edge}\\
+\{1,2,3,4\}&++-&\text{positive vertices only}\\
+\{1,2,3,4,5\}&++--&\text{positive vertices only}\\
+\bottomrule
+\end{array}
+\]
+For instance either triple with two positive vertices in the
+last row sees the positive edge of type $3$ and a negative
+terminal, giving type $5$. Copy the original root bit at the
+full team. This is persistent since a true root requires
+$T=\{1\}$. Put a fresh root below the type order on $T$,
+using that bit there. Each model maps to the new order by
+sending only its root to the fresh root and using the types
+elsewhere. The full strict range gives back at the root and
+the first table gives back above it. This also proves the
+claim with the mark.
+\end{proof}
+
+For $j=1$ apply Lemma~\ref{boundary} to the bit of
+Lemma~\ref{normal}. The two bounded maps preserving the
+mark and this bit extend to bounded maps of the products
+by keeping the external positions fixed. Use the same
+$\epsilon$ at the fresh root. Then the entire table
+\eqref{table} is pulled back in both cases. In particular
+the simplex preserves the arbitrary premise $A$. For $j=0$
+only the mark matters and the two-vertex simplex suffices:
+collapse all strict points onto one point. This proves the
+upper bounds of Theorem~\ref{main}.
+
+\subsection*{Sharpness}
+
+For $j=0$ take $D=\bot$, so $\rl_W(D)$ is equivalent to $B_W$.
+A pure $\tc$ omission of $p\land q$ needs at least two vertices.
+For $j=1$ take $\ta\in W$, interchanging $p,q$ for the other
+case. Put
+\[
+ U=E_W\lor(\neg\neg p\to p),\qquad
+ \nu R=R\to E_W,\qquad
+ D=B_W\to\bigl(E_W\lor\nu\nu U\lor(\nu\nu U\to U)\bigr).
+\]
+In \eqref{table} the order omitting $E_W$ is precisely the
+copy of $Y$ retaining the entire external set. On it $U$ reads
+$u$, since the least $\neg\neg p$ extension retains the internal
+point and just $\ta$. Within this copy the last disjunction
+of $D$ fails exactly at type $5$. Indeed failure of
+$\neg\neg u$ supplies a negative terminal, and failure of
+$\neg\neg u\to u$ supplies type $3$.
+
+Thus $D$ fails at the table root precisely when some strict
+internal point has type $5$. A team of type $5$ needs at least
+two positive vertices for a type $3$ subteam and also a negative
+vertex. As a proper team it requires at least four internal
+vertices in total. The last row of Lemma~\ref{boundary} attains
+the bound with root bit false and $\epsilon=(0,0)$.
+Lemma~\ref{normal} now gives the exact bound for $\rl_W(D)$.
+
+\section{Two varying bits}
+
+For $j=2$ take any classically valid $L(u,v)$ and put
+\[
+       D_L=L^{[E_W]},\qquad
+       R_u=\neg\neg p\to p,\qquad R_v=\neg\neg q\to q.
+\]
+Here $L^{[E_W]}$ replaces bottom by $E_W$, $u,v$ by
+$E_W\lor R_u,E_W\lor R_v$, and preserves the binary
+connectives and top. The translation is true off the indicated
+copy of $Y$ and evaluates $L$ on the copy, by induction.
+The two readings there are exactly $u,v$, since only the
+$10$ vertex can be retained externally in the least extension
+forcing $\neg\neg p$, and likewise $01$ for $\neg\neg q$.
+
+\begin{theorem}\label{shift}
+For $K=H,\ML$ and every classically valid $L(u,v)$,
+\[
+ L\in K\quad\Longleftrightarrow\quad\rl_W(D_L)\in K,
+ \qquad
+ \ka(\rl_W(D_L))=\ka(L)+|W|.
+\]
+\end{theorem}
+\begin{proof}
+Lemma~\ref{normal} and the readings give a refutation of $L$
+from one of the test. This removes $|W|$ vertices on simplices.
+Conversely in $H$ start at a point $x$ maximal among the
+omissions of $L$ in $X$, with letters interpreted by themselves.
+Such a point exists by compactness. It is nonterminal by
+classical validity, and its strict cone within $\up x$ is
+the clopen truth set of $L$ there. Take $\epsilon$ equal to
+the values of $u,v$ at $x$. They cannot both be true since
+then every successor would have the same Boolean valuation
+and $L$ would hold. Table \eqref{table} therefore applies to
+the original values throughout $\up x$. This makes $D_L$
+false at the root and proves the claim by Lemma~\ref{normal}.
+On a minimum refuting simplex the same construction applies,
+with all proper teams satisfying $L$. It adds $|W|$ vertices.
+\end{proof}
+
+If $H\ne\ML$, Theorem~1 of \cite{fixed} gives a binary formula
+$L\in\ML\setminus H$. It is classically valid, so
+Theorem~\ref{shift} supplies the separating relative double
+negation. This proves the remaining implications of
+Theorem~\ref{main}.
+
+\section{Restrictions on the pair of bits}
+
+Keep $j=2$. A further distinction is possible using only
+pointwise conditions on the readings. For a set
+$R\subseteq\{00,10,01,11\}$ let $I_R$ forbid all patterns
+outside $R$ everywhere above the point. Explicitly, for each
+forbidden pattern include the implication from the conjunction
+of the letters assigned one to the disjunction of the letters
+assigned zero, using top and bottom for empty operations.
+Use the readings of Theorem~\ref{shift} and consider
+\begin{equation}\label{restricted}
+             (I_R^{[E_W]}\land A(p,q))\to B_W .
+\end{equation}
+
+\begin{theorem}\label{patterns}
+If $R$ contains a three-element chain in the bitwise order,
+agreement on \eqref{restricted} for all $A$ is equivalent to
+$H=\ML$. Otherwise agreement holds for all $A$, with a
+uniform bound of $|W|+6$ vertices. This bound is sharp for
+$R=\{00,10,01\}$. For all other sets containing no such
+chain, $|W|+4$ suffices.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{normal} the extra condition says exactly that
+$(u,v)$ takes values in $R$ throughout $Y$.
+
+Suppose $R$ contains $00,10,11$. If $H\ne\ML$, the
+one-sided reduction \cite[Theorem 1]{side} gives a formula
+$L(u,v)$ such that
+\[
+       (\neg\neg u\land(v\to u)\land(\neg\neg v\to v))\to L
+                        \quad\text{belongs to }\ML\setminus H .
+\]
+Here a regular letter $v$ replaces the regular parameter of
+that theorem. Indeed substitute $v=\neg\neg q$ in one direction
+and $q=v$ under regularity in the other. Use the left side of
+this implication, denoted $G$, and take
+\[
+                 A=G^{[E_W]}\land(L^{[E_W]}\to B_W).
+\]
+On a refuting simplex in normal form this would give $G$
+and failure of $L$ on the internal simplex. In $X$ take a
+witness forcing $G$ and omitting $L$ and extend it to a maximal
+omission of $L$. This point is nonterminal and cannot force
+both $u,v$, since the displayed implication holds classically.
+The strict cone is relatively clopen. Use these bits in
+\eqref{table} and their root values for $\epsilon$. This
+refutes \eqref{restricted} in $H$. The other chain is obtained
+by interchanging the roles of $u,v$.
+
+If $00$ is absent then at least one bit is true at the root,
+hence constant. If the two bits must agree, one bit again
+suffices. In these cases Lemma~\ref{boundary} applies with
+the other bit copied or held constant, retaining all pointwise
+restrictions. The remaining sets without a three-element
+chain are contained in $\{00,10,01\}$. For a proper subset
+one bit is constant or both are constant, so the same argument
+applies. We treat the full set of three in detail.
+
+\subsection*{Two disjoint upsets}
+
+Assume $u\land v$ is false everywhere on $Y$. Partition the
+internal terminals by their assignments to $u,v$. The possible
+colours are $10,01,00$. For each colour $i$ present there is
+a least pure extension $x_i$ of $x$. More generally at any $t$
+record the least pure extension $t_i$ for each colour still
+present. The regular restriction and strong union argument
+of \cite[Lemma 3]{colours} makes these coordinates independently
+advanceable, allowing deletion of any proper subset. For more
+than two colours combine disjoint groups successively, using
+composition of least restrictions. Equivalently, the desired
+pure points may be pasted two at a time above $t$ with exactly
+the prescribed restrictions to each group.
+
+On the pure $10$ side record just the value of $u(t_i)$, and on
+the pure $01$ side that of $v(t_i)$. Each of the pure orders
+maps boundedly onto a singleton or a two-point chain, since
+the recorded truth holds at every terminal on that side.
+Use a singleton on the pure $00$ side. Thus the tuple of
+recorded values on present colours gives a bounded surjection
+onto the deletion product $Q$ of these chains and singletons.
+It preserves both bits: each can hold only on its own pure
+side, since it must hold at all accessible terminals.
+The target has a least point $r$.
+
+Let $n$ be the sum of the sizes of these factors. Replace each
+singleton by one vertex and each two-point chain by a pair,
+mapping the pair to the lower value and its vertices to the
+upper. This gives a bounded surjection $M_n\to Q$ by grouping
+the vertices according to the factors. Only the full team
+maps to $r$, and $n\le 2+2+1=5$.
+
+If $x$ is the only preimage of $r$ on $Y$, this map already
+matches the mark of the root. In this case $n\ge2$, since
+$Y$ has a strict point. Otherwise some strict point maps to
+$r$ and the strict cone maps onto $Q$. Duplicate one vertex
+of $M_n$, pulling back along projection. A proper team still
+projects onto the whole original simplex. Adjoin a fresh root
+below $Q$, sending just the two model roots to that new point
+and keeping the old maps elsewhere. Both maps are bounded and
+preserve the bits and the root mark. By taking products with
+the external vertices, \eqref{table} now preserves every binary
+premise. At most six internal vertices were used.
+
+\subsection*{Sharpness for disjoint upsets}
+
+Take
+\[
+ K=\neg\neg(u\lor v)\lor(\neg\neg u\to u)\lor
+                         (\neg\neg v\to v),\qquad
+ A=(B_W\to K^{[E_W]})\to B_W .
+\]
+Failure of \eqref{restricted} in normal form requires a strict
+internal point omitting $K$. A simplex team omitting $K$
+has a vertex of colour $00$. It also has an all-$u$ subteam
+at the level of terminal values on which $u$ itself fails.
+This needs two $10$ vertices. Likewise it needs two $01$
+vertices, disjoint from the first two. Thus a proper internal
+team needs at least five vertices. Six suffice: use two
+vertices of each colour, make $u$ true just on the two
+$10$ singletons and $v$ just on the two $01$ singletons.
+Omit one $00$ vertex for the required strict team, and take
+$\epsilon=(0,0)$. This proves sharpness.
+\end{proof}
+
+The unrestricted case still requires a common simplex
+preserving two varying upsets. The proof for disjoint upsets
+uses that every truth is determined on a single pure side.
+Already on a three-element chain one of the bits can be true
+at points seeing more than one terminal assignment. The
+factorization in the last proof need not hold there.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{fixed} \emph{A fixed binary test for Medvedev uniqueness
+by restricting to two external vertices},
+\texttt{ml-fixed-binary-test.tex}.
+\bibitem{colours} \emph{Simultaneous realization of labels on
+finite simplices by separating the terminal colours},
+\texttt{ml-terminal-colours.tex}.
+\bibitem{side} \emph{One constant pure side and the four conditions
+in the Medvedev uniqueness problem}, \texttt{ml-one-side.tex}.
+\end{thebibliography}
+\end{document}

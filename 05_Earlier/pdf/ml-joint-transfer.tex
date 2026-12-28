@@ -1,0 +1,881 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\R}{\mathcal R}
+\newcommand{\nf}{\not\Vdash}
+\title{Two valuations on one simplex and a dependency test\\
+for the Medvedev uniqueness problem}
+\author{Research note}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each finite list of observations in a structurally complete
+intermediate logic with the disjunction property, we construct two
+ordered valuations on a single finite simplex. They agree on
+arbitrarily large prescribed initial sizes of teams and on all
+designated witness teams. Choosing between the two valuations
+separately for each letter preserves the required observations
+when a finite dependency test succeeds. We apply the test to
+simultaneous hypotheses containing both disjunctive conclusions
+and implications in antecedents. The test isolates a necessary
+directed path for any failure of uniqueness. A refinement for
+regular guards reduces the outstanding problem to adjoining one
+fixed hypothesis $(p\to q)\to q$ to the transfer theorem.
+An alternative uses one unrestricted letter and a regular
+parameter, with a condition on deleting one vertex.
+\end{abstract}
+\section{Two kinds of agreement}
+Fix a structurally complete intermediate logic $H$ with the
+disjunction property. By Wojtylak \cite{woj} we have
+$H\subseteq\ML$, where $\ML$ is validity on the frames of
+nonempty subsets of finite nonempty sets, ordered by reverse
+inclusion. Call these frames simplices and their worlds teams.
+A right formula is built from constants by conjunction,
+disjunction and implication with arbitrary antecedent and
+right consequent. Write $\R$ for the class of right formulas.
+
+We combine the constructions of \cite{blocks} and \cite{marked}.
+We recall the precise form of \cite[Lemma~4]{blocks} needed
+here. A finite rooted tree has at each node $v$ a substitution
+$\sigma_v$ and theory $x_v=\sigma_v^{-1}H$. Each child $w$ has
+$\sigma_w=\gamma_w\sigma_v$ for some substitution $\gamma_w$.
+Fix a finite list of right formulas and a number $n\ge1$.
+There is a finite simplex with a team $B_v$ at each node, the
+whole simplex at the root and a proper subteam for each child.
+Each nonempty team $Y$ is assigned a prime $H$-theory $h(Y)$
+such that
+\[
+ h(B_v)=x_v,\qquad Z\subseteq Y\ \Longrightarrow\ h(Y)\subseteq h(Z).
+\]
+Let $l$ be the valuation making $p$ true at $Y$ iff $p\in h(Y)$.
+The listed right formulas agree throughout with membership
+in $h(Y)$. The lemma gives two additional properties:
+\begin{enumerate}
+\item Each $B_v$ has more than $n$ vertices. One can increase
+$n$ past all the small witness bounds for the listed right
+formulas before carrying out the construction.
+\item If $Y$ contains no $B_v$, then for \emph{every} formula
+$A$ one has $Y\Vdash_l A$ iff $A\in h(Y)$.
+\end{enumerate}
+For the second assertion, the recursive computation in
+\cite[Lemma~4]{blocks} never uses a whole-block replacement
+on $Y$ or any of its subteams. It consists solely of ordinary
+simplex valuations, substitution and products on disjoint
+parts. Thus the ordinary comparator in that proof has the same
+theories as $h$ on this entire cone, with no bound on depth.
+Call such a team ordinary, and call each $B_v$ a marked team.
+
+Define a second valuation $u$ by
+\[
+ Y\Vdash_u p\quad\Longleftrightarrow\quad
+   \text{for every ordinary or marked }Z\subseteq Y,\quad p\in h(Z).
+\]
+Both valuations are persistent and $l\le u$ on every letter.
+They agree at all marked and ordinary teams. For any partition
+of the letters into sets $D,U$ use $l$ on $D$ and $u$ on $U$.
+Write $\Vdash$ for this combined valuation.
+
+\begin{lemma}\label{basic}
+All formulas at ordinary teams, all letters at marked teams,
+and the specified right formulas at every team agree with
+membership in $h$. These conclusions hold for every choice
+of $D,U$ on the same simplex.
+\end{lemma}
+\begin{proof}
+Ordinary teams have only ordinary successors. At marked teams
+the team itself is included in the defining test for $u$, and
+all smaller teams have larger theories. Finally the failure of
+a right formula on a simplex always has a subteam witness of
+bounded size. Give the constants weight one, take the maximum
+at conjunction, the sum at disjunction and the weight of the
+consequent at implication. For a failed implication shrink a
+witness to a failure of the consequent, retaining its premise.
+For a failed disjunction take the union of two witnesses.
+Thus valuations agreeing up to a given size agree everywhere
+on all right formulas up to that weight, in both directions.
+All teams up to the prescribed bound are ordinary, so the
+calibration for $l$ passes to the combined valuation.
+\end{proof}
+
+\section{A simultaneous induction}
+
+Here is one class of formulas for which choosing the letters
+separately is useful. In the grammar $p$ is arbitrary, $d\in D$,
+$u_0\in U$, and $R\in\R$. Repeated symbols in alternatives
+may represent different formulas.
+\[
+\begin{array}{rcl}
+ B&::=&d\mid R\mid B\land B\mid B\lor B,\\
+ K&::=&u_0\mid R\mid K\land K\mid P\to K,\\
+ G&::=&p\mid R\mid K\mid G\land G\mid G\lor G\mid B\to G,\\
+ P&::=&p\mid R\mid P\land P\mid P\lor P\mid G\to P .
+\end{array}
+\]
+We use the least classes generated by these mutual rules.
+Putting every letter in $D$ includes the fragment of
+\cite{blocks}. Putting every letter in $U$ includes the
+positive-disjunction fragment of \cite{marked}.
+
+\begin{theorem}\label{joint}
+For any fixed partition and any formula $P$ of the last
+class one has $P\in H$ iff $P\in\ML$.
+More generally, at any prime $H$-theory, finitely many
+members of class $G$ and finitely many omissions of class
+$P$ are simultaneously realized at a finite simplex root.
+\end{theorem}
+\begin{proof}
+Take the conjunction of the requested truths and the
+disjunction of the requested omissions, using constants for
+empty lists. The implication between them is missing from
+$H$. Structural completeness gives a root substitution
+making all requested truths theorems and leaving each
+omission unproved.
+
+Fix the finite parses of the requests. At each node $v$
+process every occurrence $G\to P$ in the last rule which
+is missing from $x_v$. If $G\in x_v$, use this same node
+as witness, since $P\notin x_v$. Otherwise structural
+completeness applied after $\sigma_v$ gives a child $w$
+with $G\in x_w$ and $P\notin x_w$. Every proper move adds
+an antecedent from a fixed finite list, losing no truths.
+This yields a finite tree. Use Section~1 with these nodes
+and all right coefficients in the parses.
+
+Induct simultaneously on the indicated occurrences. For a
+nonempty team $Y$ the assertions are
+\begin{align*}
+ Y\Vdash B&\ \Longrightarrow\ B\in h(Y),\\
+ \bigl(\forall Z\subseteq Y\text{ ordinary or marked},\
+                K\in h(Z)\bigr)&\ \Longrightarrow\ Y\Vdash K,\\
+ G\in h(Y)&\ \Longrightarrow\ Y\Vdash G,\\
+ B_v\Vdash P&\ \Longrightarrow\ P\in x_v .
+\end{align*}
+The letter and right cases follow from the definitions and
+Lemma~\ref{basic}. The lattice cases follow by primality and
+the forcing clauses. In the second assertion only conjunction
+is needed. When $G$ is introduced from $K$, persistence of
+$h$ gives the hypothesis of the second assertion.
+
+For $P\to K$ suppose every test team in $Y$ contains that
+implication in its theory. If $Y'\subseteq Y$ forces $P$,
+so does every test team in $Y'$. An ordinary one has $P$
+in its theory by Lemma~\ref{basic}, and a marked one does
+by the fourth induction assertion. Thus each contains $K$.
+The second assertion for $K$ gives $Y'\Vdash K$.
+
+For $B\to G$, membership in $h(Y)$ passes to $h(Y')$ on
+every subteam. Truth of $B$ at $Y'$ implies membership by
+the first assertion. Modus ponens and the third assertion
+for the consequent finish this step.
+
+Finally, if $G\to P$ is absent at $x_v$, a witness node
+$w$, possibly $v$ itself, contains $G$ and omits $P$.
+The third and fourth assertions for the constituents give
+$B_w\Vdash G$ and $B_w\nf P$. This refutes the implication
+at $B_v$ and proves the fourth assertion. Application at the
+root gives the simultaneous realization statement. Use a
+single omission at $H$ to obtain the agreement result.
+\end{proof}
+
+\section{Lifting regular restrictions inside every team}
+
+There is a useful strengthening of Theorem~\ref{joint}.
+Call a formula $g$ a guard if it is a double negation,
+including formulas equivalent in intuitionistic logic to such
+a formula. The following construction also works for finitely
+many guards $g$ equivalent to their double negations in $H$,
+provided their required guard tests are treated by their right
+representatives throughout.
+
+\begin{lemma}\label{guard}
+For any finite list of guards the witness tree can be enlarged
+in the construction so that for every team $Y$ and every
+listed guard consistent with $h(Y)$ there is a nonempty
+$Z\subseteq Y$ with
+\[
+                          h(Z)=h(Y)[g],
+\]
+where the right side is the least extension forcing $g$.
+\end{lemma}
+\begin{proof}
+At each node $v$ require the restriction for every available
+guard not yet true there. In the input language put
+$G=\sigma_v g$. Choose a Boolean assignment satisfying $G$,
+which exists since $G$ is consistent and regular. For a letter
+of $G$ set $\delta a=G\to a$ if its bit is one, and
+$\delta a=G\land a$ otherwise. Fix all other letters.
+Under $G$ the substitution is the identity. The Boolean
+assignment produced by $\delta$ satisfies $G$ on every
+input, since an input failing $G$ is replaced by the chosen
+assignment. Hence $\delta G$ is a theorem by regularity
+and the intuitionistic validity of the double negation of
+a classical tautology. It follows that for every formula $F$
+\[
+                  \delta F\in H\quad\Longleftrightarrow\quad
+                                      G\to F\in H .
+\]
+Use $\delta$ for the edge to the new child. The child theory
+is precisely $x_v[g]$, by adjoining $g$ and using
+$\mathsf{KP}$. This step adds $g$ to the truths of the
+node. Together with the old witness requests the tree is
+still finite, by strict growth in one fixed finite list.
+A guard already true needs no new child.
+
+The key issue is that a team need not be a node. Use the
+input theories $t_v$ of \cite[Lemma~4]{blocks}. For every
+team $Y\subseteq B_v$ we claim that its least restriction
+for $\sigma_vg$ is realized by some subteam, in this input
+language. We recall two commutation facts. For the inverse
+image map $f$ of a substitution $\gamma$ one has
+$f(x[\gamma D])=f(x)[D]$ for every available guard $D$,
+since membership on both sides is tested at $x$ by
+$\gamma D\to\gamma F$. In a product with deletion, the
+least restriction to $D$ keeps precisely the coordinates
+where $D$ is available and takes their least restrictions.
+Indeed at a tuple $D$ holds just when it holds at each
+retained coordinate, by testing its maximal successors.
+The least tuple satisfying it therefore has the stated
+form. Its theory is the least restriction of the product
+theory, by testing the implications $D\to F$.
+
+Now induct upwards through the finite tree. At a whole block
+the new child gives exactly the input restriction, since
+the child's own input is the free root and its edge is
+$\delta$. At a proper team decompose the product as in
+\cite{blocks}. On the ordinary extra face take all vertices
+satisfying the guard, omitting this part if none do.
+For a child use the induction hypothesis on the available
+guard $\gamma_w\sigma_v g=\sigma_w g$, omitting unavailable
+parts. Their union is a nonempty subteam. It is still proper
+in $B_v$, so its product is computed without a whole-block
+replacement at $v$. The two commutation facts give exactly
+the required theory. At the root take the inverse image
+under the initial substitution to obtain the assertion for
+$h$.
+\end{proof}
+
+\begin{corollary}\label{extended}
+In Theorem~\ref{joint} add the rule $B::=g\to B$ for
+regular guards. The formulas of class $B$ agree with $h$
+at every team in both directions.
+\end{corollary}
+\begin{proof}
+Include the guards as right tests. The other rules for
+$B$ already give equality. If $g\to B$ belongs to $h(Y)$,
+test all subteams by persistence and induction. If it is
+absent, its least $g$-extension omits $B$. Lemma~\ref{guard}
+realizes this very theory on a subteam, giving the converse.
+The rest of the simultaneous induction uses only the
+original direction for $B$.
+\end{proof}
+
+In particular the lifting implications $(C\to z)\to z$
+in \cite{shared} require no upper letters when $C$ is a
+regular guard. They are instances of the $B\to G$ rule.
+This addresses all lifting implications at once, regardless
+of how many names occur.
+
+\section{A directed path required for separation}
+
+Consider an implication $\Gamma\to W$, with $W$ a lattice
+expression in letters and right formulas. Suppose $\Gamma$
+is a conjunction of clauses of these three kinds:
+\[
+\begin{array}{ll}
+\text{(i)} & (a\to b)\to t,\\
+\text{(ii)} & (R\land x_1\land\cdots\land x_j)
+                       \to(y_1\lor\cdots\lor y_k),\qquad k\ge2,\\
+\text{(iii)} & (R\land x_1\land\cdots\land x_j)\to y .
+\end{array}
+\]
+Here the lower-case symbols are letters, $j$ may be zero,
+and $R$ is any right formula, possibly top. A right formula
+may also be included among the $y_i$ of a disjunction.
+Right clauses can be added independently to $\Gamma$.
+Make a directed graph on the letters. Mark each $t$ of (i)
+as a source and each $x_i$ of (ii) as a target. For every
+clause of (iii) draw the edges $x_i\to y$.
+
+\begin{corollary}\label{path}
+If no source reaches any target, including by a path of length
+zero, $H$ and $\ML$ agree on $\Gamma\to W$.
+\end{corollary}
+\begin{proof}
+Take $U$ to be the letters reachable from the sources and $D$
+the remaining letters. Clause (i) is a $K$, since $a\to b$
+is a $P$ regardless of the colours of the two letters.
+Clause (ii) is a $G$ by the absence of a path to its premise
+letters. Clause (iii) is a $K$ for a head in $U$, and
+otherwise all its premise letters lie in $D$, making it a $G$.
+Use Theorem~\ref{joint}.
+\end{proof}
+
+For example, the simultaneous conditions $(a\to b)\to t$,
+$z\to(a\lor b)$ and $a\to t$ are admitted. Adding $t\to z$
+produces a path. The path says only that the displayed proof
+does not apply under this test.
+
+
+\subsection*{An exception to the source rule}
+One may use the following refinement in a particular partition.
+A clause $(a\to b)\to t$ of type (i) need not require $t\in U$
+if $a\in U$, $b\in D$ and
+\[
+                     H\vdash\Gamma\to(t\lor(t\to a)).
+\]
+Here $\vdash$ denotes membership, and the additional test may
+be justified directly from the hypotheses, for example when
+$t\to a$ is a hypothesis. To verify the refinement, keep the
+initial substitution proving the entire $\Gamma$ and request
+witness nodes for the missing $a\to b$ as before. Consider
+any team $Y$ omitting $t$. If an ordinary or marked subteam
+omits $t$ in its assigned theory, it omits $a\to b$ there.
+Ordinary truth or the designated child then witnesses the
+failure of $a\to b$ above $Y$. Otherwise every test subteam
+contains $t$ and $t$ must have been assigned the lower
+valuation. Thus $t\notin h(Y)$ and $t\to a\in h(Y)$.
+All test subteams contain $a$, so $Y$ forces $a$ by its
+upper valuation. But $b\notin h(Y)$ since $b$ would imply
+$a\to b$ and then $t$. Its lower valuation therefore makes
+$Y$ itself the required witness. This proves the clause at
+the root. Other clauses still use the original transfer rules.
+
+\subsection*{A polarity-sensitive version for any input}
+Start with any formula $A$ and a chosen parse, treating
+selected right subformulas as leaves. Give the root occurrence
+positive sign and reverse signs only in implication antecedents.
+Give each occurrence $v$ a distinct name $z_v$.
+Build clauses as follows:
+\begin{itemize}
+\item At a positive compound occurrence require its operation
+on the child names to imply its name. At a negative occurrence
+require its name to imply the operation on the child names.
+\item At each right leaf require $R\to z_v$ for positive sign
+and $z_v\to R$ for negative sign. At ordinary letter leaves,
+for every negative occurrence $v$ and positive occurrence $w$
+of the same letter require $z_v\to z_w$.
+\end{itemize}
+Write $\Theta$ for the conjunction of these clauses and
+$z_o$ for the root name. Conjunctions in heads split into
+two implications and disjunctions in premises do likewise.
+Use $x\to(y\to z)$ equivalently as $x\land y\to z$.
+
+\begin{lemma}\label{sign}
+For either logic, membership of $A$ is equivalent to membership
+of $\Theta\to z_o$, provided right leaves do not share any
+original letters with ordinary leaves. If they share letters,
+retain those ordinary letters as additional vertices instead,
+using $z_v\to p$ and $p\to z_w$ at negative and positive
+occurrences respectively. With this convention the equivalence
+always holds.
+\end{lemma}
+\begin{proof}
+One direction substitutes the actual subformulas for all names.
+For the other, take any canonical cone satisfying $\Theta$.
+In the version with distinct vocabularies interpret each
+ordinary letter by the disjunction of the names of its negative
+occurrences, using bottom for an empty list. Leave all right
+leaves unchanged. In the version retaining the ordinary letters
+use the original valuation. At each positive occurrence, truth
+of the actual formula implies truth of its name. At each
+negative occurrence truth of its name implies truth of the
+actual formula. These assertions follow by induction, reversing
+the first comparison at the antecedent of an implication.
+The leaf clauses give the initial comparisons. The root
+comparison proves the claim by substitution and the truth lemma.
+\end{proof}
+
+Consequently a separator must admit a path in this graph for
+\emph{each} indicated parse. A source is the name of a positive
+implication, a target the name of a negative disjunction.
+The edges move up positive lattice operations, down negative
+conjunctions, from negative implications or their antecedents
+to their consequents, and from negative occurrences of a
+letter to positive ones through the appropriate links. In
+particular a path must cross from the positive antecedent
+of a negative implication to its negative consequent.
+Right leaves contribute no further edges.
+The criterion is necessary. For example
+\[
+                   ((a\to b)\to(c\lor d))\to
+                   ((a\to b)\to(c\lor d))
+\]
+already has such a path with its literal parse and is
+intuitionistically valid.
+
+\section{What the two valuations do simultaneously}
+
+Use the full table of names $\Gamma_{\{U,V\}}$ in
+\cite[Section~7]{shared}, where $U,V$ there denote the two
+shared clauses. In this paragraph write $\Gamma$ for that
+table. Thus $z_B$ names each subformula, the conjunction and
+bottom conditions are exact, and every arrow or join is
+specified in both directions. Let $\Gamma_0$ leave out all
+reverse arrow clauses $(z_B\to z_D)\to z_{B\to D}$.
+Let $\Gamma_1$ instead leave out the reverse join clauses
+$z_{B\lor D}\to(z_B\lor z_D)$, keeping the reverse arrows.
+
+\begin{theorem}\label{pair}
+If $A\notin H$, then for every $n$ there is a single finite
+simplex with ordered valuations $l\le u$ for the names such that
+\begin{enumerate}
+\item $l$ forces $\Gamma_0$ at the root and $u$ forces
+$\Gamma_1$ there. Both omit $z_A$ at the root.
+\item The two valuations agree on every letter at the root,
+on every team of size at most $n$, and at all marked teams
+of the same witness tree.
+\item On every ordinary team both valuations agree on all
+formulas and satisfy the full table. At a marked team, the
+values of the names satisfy all pointwise lattice conditions.
+Moreover evaluation of $z_B\to z_D$ at that team in either
+valuation agrees with its name $z_{B\to D}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Use the same initial substitution proving all of $\Gamma$ with
+$z_A$ omitted. This exists by structural completeness since
+substituting the actual subformulas proves that
+$\Gamma\to z_A\notin H$. Request witnesses for every missing
+$z_B\to z_D$ of the table at every node, as in
+Theorem~\ref{joint}. Construct $h,l,u$ just once. Every $h(Y)$
+contains the table since the root does. The forward implications
+and lattice equalities therefore hold pointwise under $l$,
+so $l$ forces $\Gamma_0$. Taking every letter in $U$, the
+second and third induction assertions give $\Gamma_1$ for
+$u$, since all its assumptions are of class $K$ or right.
+The root and marked agreements follow from Lemma~\ref{basic}.
+At a marked team a missing arrow name has a witness node
+forcing the premise name and omitting the conclusion name.
+Both valuations agree there. A present arrow name gives the
+implication by the forward clause under both valuations.
+This proves the final assertion.
+\end{proof}
+
+Thus any obstruction in this construction occurs at a team
+containing at least one entire marked block but not itself
+marked. In particular agreement on arbitrarily large fixed
+sizes cannot simply be substituted for agreement on every
+team. We have no argument providing a single valuation
+satisfying the entire table while preserving the root omission.
+By \cite{shared} that step for every such input would prove
+uniqueness.
+
+
+\section{A conflict on the union of two marked teams}
+
+The following conditional example indicates why a change of
+names need not remove a dependency. For $t=B\to D_0$ one
+can set $p=B\lor t$, obtaining $t\to p$ and
+$(p\to t)\to t$ intuitionistically. Indeed under $p\to t$,
+$B$ implies $t$ and hence $D_0$. To apply the previous
+exception while keeping $t$ lower, one would like $p$
+upper. The additional requirement $p\to(B\lor t)$ can then
+fail even on just two sibling blocks.
+
+Suppose $H\subsetneq\ML$. Take two disjoint renamings $L_1,L_2$
+of a separator in $\ML\setminus H$, a fresh letter $B$,
+and $D_0=L_1\lor L_2$. Regard $B,D_0,t,p$ as formulas in a
+raw alphabet. Use named outputs for these four expressions,
+by a root substitution taking the names to their defining
+formulas. At two children take the following further
+substitutions. In the first specialize the letters of $L_2$
+to Boolean constants, leaving $L_1,B$ free. In the second
+specialize the letters of $L_1$ to Boolean constants and set
+$B$ to top, leaving $L_2$ free. Both constant instances are
+provable by classical validity and evaluation on constants.
+One may add further witness nodes without changing these two
+child theories.
+
+Let $Y$ be the union of the two child blocks, omitting the
+root's own additional vertices. In the input language of the
+root its assigned point is the product of the two specialized
+theories. The first omits $B$ and $L_1$, the second omits
+$L_2$. In the first coordinate pass to the theory of the
+additional specialization setting $B$ to top. It still omits
+$L_1$. Paired with the unchanged second coordinate this
+gives $B$ true and $D_0$ false, since projection to the pure
+coordinates keeps the two respective omissions. Thus the
+lower value of the name of $t$ is false at $Y$.
+
+On every marked subteam of $Y$ the name of $t$ is true
+since one of the two specialized theorems persists.
+On every ordinary subteam its name is also true: in the
+root input language that team has an actual simplex valuation,
+and $t\in\ML$. Thus the name of $p$ has upper value true.
+Even the upper value of the name of $B$ is false, by the
+first child. This violates the proposed upper bound on $p$.
+The example is conditional and concerns this particular choice
+of valuations. It does not rule out a different construction.
+
+
+\section{One additional hypothesis}
+
+We give a variant in which the only hypothesis outside the
+transfer result of Corollary~\ref{extended} with all letters
+lower is the fixed two-letter formula
+\[
+                              U=(p\to q)\to q .
+\]
+It says exactly that $q$ agrees with $p\to q$ throughout
+the cone. Equivalently, every failure of $q$ can be advanced
+to a point forcing $p$ while still omitting $q$.
+
+Use the names and colours of \cite[Section~1]{shared}.
+Give the core colour $X$ and one auxiliary colour $i$ to
+each distinct arrow or join subformula of an input $A$,
+with a dummy colour if there are no such subformulas.
+Use a surjection from the Boolean assignments of fresh
+marker bits onto the colours. Let $g_D$ be the double
+negation of the description for $D$. Set $C=g_{\{X\}}$,
+$H_i=g_{\{X,i\}}$ and $E=\bigvee_j g_{\overline{\{j\}}}$,
+with $j$ ranging over all colours. A name $z_B$ is used for
+each subformula $B$. Use three additional fresh letters
+$p,q,r$, of which just $p,q$ occur in $U$.
+
+Let $\Pi$ be the conjunction of the following expressions.
+\begin{enumerate}
+\item Include $(C\to z_B)\to z_B$ for every name,
+$z_\bot\leftrightarrow\neg C$ if needed and
+$z_{B\land D}\leftrightarrow(z_B\land z_D)$ for meets.
+Keep the forward conditions
+$z_{B\to D}\land z_B\to z_D$ and the implications from
+either summand name to the join name. Add
+$z_D\to z_{B\to D}$ at every arrow row.
+\item Require $(C\lor\neg C)\to(p\land q\land r)$.
+For every index use the entries
+\[
+\begin{array}{c|ccc}
+ &p&q&r\\ \hline
+ i:\ B\to D&z_B&z_{B\to D}&\top\\
+ i:\ B\lor D&\top&z_B&z_D
+\end{array}
+\]
+with top throughout a dummy row. At entry $w$ in column
+$t$ include $(H_i\land w)\to t$ and
+$(H_i\land t)\to(C\lor w)$.
+\item Include $\bigl(\bigwedge_i(H_i\to q)\bigr)\to q$.
+This determines $q$ across tuples with more than one
+auxiliary colour.
+\end{enumerate}
+For the last join condition and the conclusion take
+\[
+ V=\left(\bigvee_{i:\,B\lor D}(H_i\land z_{B\lor D})\right)
+                                      \to(q\lor r),
+                     \qquad W=E\lor z_A .
+\]
+An empty disjunction means bottom. Every conjunct of $\Pi$
+and also $V$ belongs to the enlarged $G$ of
+Corollary~\ref{extended} with all letters lower. In item 3
+this uses closure of $B$ under implications from guards.
+
+\begin{theorem}\label{one}
+For either $K=H$ or $K=\ML$ we have
+\[
+          A\in K\quad\Longleftrightarrow\quad
+           (\Pi\land V\land U)\to W\in K .
+\]
+Deleting either $U$ or $V$, with all of $\Pi$ retained, gives
+agreement between the two logics. Consequently uniqueness is
+equivalent to extending the all-lower transfer theorem to allow
+the one extra hypothesis $(p\to q)\to q$ in this family.
+\end{theorem}
+\begin{proof}
+Use Sections 3, 4 and 7 of \cite{shared}. In the core table
+add the clause $z_D\to z_{B\to D}$. With both reverse
+conditions present this follows from the ordinary arrow
+definition. Without either condition it is a forward clause
+admitted by both separate transfers.
+
+Here are the details of the changed product valuation. In
+the encoding product let $p,r$ be true on the pure core
+and with no core. Read their entries on a mixed row with
+exactly one auxiliary index. With the core and two or
+more auxiliary indices make them false. Give $q$ value true
+without the core, and with core point $w$ set $q$ true
+exactly when every retained index has its $q$-entry true at
+$w$. This includes the empty conjunction. It is a persistent
+table of the permitted kind. Item 3 holds because any false
+entry can be retained with just its own index and the core.
+
+On a mixed arrow row, suppose the arrow name fails at the
+core point. If the reverse arrow condition is imposed, there
+is a core successor with $z_B$ true and $z_D$ false.
+By the forward condition $z_{B\to D}$ is still false there.
+Keeping the index gives a successor forcing $p$ and omitting
+$q$. On a mixed join row $p$ already holds. At any tuple
+with $q$ false retain the core and just a failing index and
+apply the corresponding argument. This proves $U$ whenever
+it is required. On a mixed join row, $V$ reads exactly the
+reverse join condition. No other mixed tuple can force its
+premise. The pure cases follow from the assigned constants.
+
+In the decoding, combine any pure core point with a fixed
+maximal point of colour $i$ as in \cite[Section~4]{shared}.
+At an arrow row, $z_B\to z_D$ at the core gives $p\to q$
+at the pair. Indeed at any mixed successor $p$ gives $z_B$
+at its pure core restriction. There $z_D$ holds and hence
+$z_{B\to D}$ by the added forward clause. The links give
+$q$, which holds also at pure successors. Now $U$ gives
+$q$ at the pair and thus the required arrow name on the
+core. At a join row use $V$ and the links for $q,r$.
+The row argument uses no other reverse conditions. Thus the
+theoremhood equivalence also relates the deletion of $U$ or
+$V$ to omission of precisely the respective reverse clauses
+from the modified name table. The deletion of $U$ is covered
+directly by Corollary~\ref{extended}, and for deletion of $V$
+the core table has no disjunction, so \cite[Theorem~1]{marked}
+applies.
+\end{proof}
+
+\begin{corollary}\label{localized}
+Suppose $A\in\ML\setminus H$. For every $n\ge1$ there is
+a finite simplex forcing $\Pi,V$ at the root and omitting $W$
+such that some team forces $p\to q$ and omits $q$.
+Every inclusion-minimal such team consists of more than
+$n$ vertices, with exactly one auxiliary vertex. Its auxiliary
+colour is an arrow index. It contains a whole marked block
+and is not itself marked.
+\end{corollary}
+\begin{proof}
+Start with a substitution proving $\Pi,V,U$ and omitting $W$
+by structural completeness and Theorem~\ref{one}. Use the
+all-lower construction, closing the tree under the indicated
+regular restrictions and requesting witnesses for every
+missing $p\to q$ at every marked node. At ordinary teams $U$
+holds by agreement with $h$, and no marked team can force
+$p\to q$ while omitting $q$, by the requested witnesses.
+All small teams are ordinary. The root forces $\Pi,V$ by
+Corollary~\ref{extended} and omits $W$ by agreement of
+right coefficients and letters at the root. Therefore $U$
+must fail since the translated implication belongs to $\ML$.
+
+Take a minimal witness. By item 3 a subteam keeping only the
+core and a single auxiliary colour still omits $q$ and by
+persistence still forces $p\to q$. Minimality makes it the
+whole witness. Pure teams force $q$. A join or dummy index
+would force $p$, a contradiction. On an arrow row the value
+of $q$ is exactly that of the arrow name at the pure core
+part, by the links and the lifting equation for the name.
+Thus retaining the entire core and just one auxiliary vertex
+still omits $q$. Minimality proves the assertion.
+\end{proof}
+
+The four symbols $U,V,\Pi,W$ describe unboundedly many inputs
+through the names and colours, even though $U$ is fixed.
+The conditional corollary supplies arbitrarily large failures
+in constructed valuations. It supplies no single valuation
+satisfying $U$ together with the other conditions and the
+root omission.
+
+
+\section{A single deletion in a finite team}
+
+On a finite simplex $U$ of Section~7 holds exactly when each
+inclusion-minimal failure of $q$ forces $p$. We give another
+version that uses only one unrestricted letter in the extra
+hypothesis, at the cost of a regular parameter. For a guard
+$g=\neg a$ let
+\[
+          D(g,p)=\bigl((g\to p)\to(p\lor g)\bigr)\to(p\lor g).
+\]
+
+\begin{lemma}\label{deletion}
+On a finite simplex let a vertex be inside if it forces $g$,
+and outside otherwise. The root forces $D(g,p)$ iff for each
+inclusion-minimal nonempty inside team $T$ omitting $p$ and
+each outside vertex $v$, there is a $t\in T$ such that
+\[
+                       (T\setminus\{t\})\cup\{v\}\nf p.
+\]
+\end{lemma}
+\begin{proof}
+A failure yields an inclusion-minimal team $Z$ omitting
+$p\lor g$ on which $(g\to p)\to(p\lor g)$ holds. By
+persistence, every proper nonempty subteam of $Z$ satisfies
+$p\lor g$. At $Z$ the implication $g\to p$ must fail, so the
+inside part $T$ is nonempty and omits $p$. If there were two
+outside vertices, deleting one would still leave a team
+omitting both $p$ and $g$. Thus $Z=T\cup\{v\}$. Deleting any
+inside vertex forces $p$, whence $T$ is minimal among inside
+failures. Conversely a violation of the stated condition gives
+$Z=T\cup\{v\}$ omitting $p\lor g$ and $g\to p$, while every
+proper nonempty subteam forces $p\lor g$. It refutes $D(g,p)$.
+\end{proof}
+
+\begin{theorem}\label{one-letter}
+Agreement for all formulas
+\[
+                  (\Sigma\land D(\neg a,p))\to W
+\]
+where $\Sigma$ is in the enlarged all-lower class $G$ of
+Corollary~\ref{extended} and $W$ is a lattice expression in
+letters and right coefficients is equivalent to $H=\ML$.
+\end{theorem}
+\begin{proof}
+Use a core $X$, one colour $i$ per distinct arrow, and a further
+colour $\xi$. There are no rows for joins. Use the bit $a$ to select $\xi$ when true and a
+surjection of the remaining marker bits onto the other colours
+when false. Thus $g=\neg a$ excludes $\xi$. Keep the names,
+$C$, $E$ and $W$ of Section~7 for this palette.
+Use the lifting clauses, the bottom and conjunction equations,
+all forward conditions including $z_D\to z_{B\to D}$, and
+the join equations in both directions directly on the names.
+Write
+\[
+       H_i=g_{\{X,i\}},\qquad
+       H'_i=g_{\{X,i,\xi\}},\qquad J=g_{\{X,\xi\}}.
+\]
+For the fresh letter $p$ impose $(J\lor\neg C)\to p$ and,
+for row $i$ naming $B\to D$, with $t_i=z_{B\to D}$, impose
+\begin{align*}
+ H_i\land p&\to(C\lor z_B\lor t_i),\\
+ H'_i\land t_i&\to p,\\
+ H'_i\land p&\to(g\lor J\lor t_i).
+\end{align*}
+Their conjunction with the preceding clauses is $\Sigma$.
+These conditions all have the required grammar.
+
+For a canonical counterexample to $A$, use the product with
+one singleton of each auxiliary colour. The core names read
+the actual formulas as before, and are true without the core.
+Make $p$ true without the core. With the core, take the
+conjunction over all retained arrow indices of the following
+entries evaluated at the core:
+\[
+ \begin{cases}
+     z_B\lor t_i &\text{if $\xi$ is absent},\\
+     t_i         &\text{if $\xi$ is present}.
+ \end{cases}
+\]
+This table is persistent, and the three links hold directly.
+At any failure of $p\lor g$ the core, $\xi$, and some
+index with $t_i$ false are present. Keep precisely these
+three factors and advance the core to a witness for failure
+of $B\to D$. The name $t_i$ still fails, so $p\lor g$ fails.
+After deleting $\xi$ the entry $z_B\lor t_i$ is true, so
+$g\to p$ holds at the three-factor tuple. This supplies the
+required witness at every failure of $p\lor g$, proving
+$D(g,p)$. The initial root omits $W$.
+
+Conversely take a canonical cone with $\Sigma,D(g,p)$ true
+and $W$ false. At any pure core point $w$ forcing
+$z_B\to z_D$ combine it with one maximal point of each colour
+$i,\xi$ by disjoint-guard pasting above the initial root.
+The resulting point has precisely these three colours and
+least pure core restriction $w$. We show that
+$(g\to p)\to(p\lor g)$ holds there. At any successor
+losing a colour the conclusion is automatic: losing $\xi$
+gives $g$, losing the core gives $\neg C$, and losing $i$
+gives $J$. At a successor retaining all three and forcing
+$g\to p$, restrict to $X,i$. There $p$ and hence
+$z_B\lor t_i$ hold by the first link. The pure core
+restriction is unchanged by this restriction and extends
+$w$. Thus $z_B$ there implies $z_D$ and hence $t_i$.
+In either case $t_i$ holds on the pure restriction and lifts
+to the three-colour successor. The second link gives $p$,
+as required. Applying $D(g,p)$ at the original three-colour
+point gives $p$ there. The last link gives $t_i$ and hence
+$t_i$ at $w$. This proves the reverse arrow condition.
+The remaining core equations hold by construction, so the
+pure core root refutes $A$ under the named valuation.
+The equivalence of theoremhood follows for both logics as
+in Section~7.
+\end{proof}
+
+By the corollary on guard restrictions the implication with
+$\Sigma$ alone already transfers. To finish by this version
+one must arrange the deletion condition of Lemma~\ref{deletion}
+while preserving the hypotheses and the root omission.
+Deleting a vertex can change other name values, including
+the value required by the second link. The lemma gives no
+independent permission to change that value.
+
+
+\section{Where the deletion test can fail}
+
+For a finite core simplex with the forward name conditions,
+including $z_D\to t_i$, and the exact join and conjunction
+conditions, take one new vertex of each arrow colour and one
+vertex $v$ of colour $\xi$. Use the product table of Section~8
+with the given name values, whether or not the arrows are
+correct. This is the simplex on the enlarged vertex set.
+All of $\Sigma$ holds. If the original root omits $z_A$,
+the enlarged root omits $W$.
+
+\begin{lemma}\label{minimal}
+In this construction the failures of the deletion test are
+exactly the pairs $(T,v)$ given by
+\[
+       T=S\cup\{i\},\qquad
+       S\text{ an inclusion-minimal core failure of }t_i,\qquad
+                         S\nf z_B
+\]
+for the arrow $B\to D$ indexed by $i$. We identify $i$ with
+its one vertex.
+\end{lemma}
+\begin{proof}
+An inside team omitting $p$ must contain a nonempty core
+part and at least one arrow index whose entry fails. It
+can discard every other index while retaining the failure.
+If minimal it therefore has the form $T=S\cup\{i\}$, where
+$S$ omits $z_B\lor t_i$. After adding $v$, deleting $i$
+forces $p$. Deleting a core vertex gives $p$ exactly when
+the remaining core forces $t_i$, with the empty core giving
+truth automatically. Thus a violation requires that $S$ be
+minimal for failure of $t_i$. Conversely a minimal $t_i$
+failure omitting $z_B$ gives just such a minimal inside
+failure and every allowed deletion restores $p$.
+\end{proof}
+
+\begin{corollary}\label{large}
+Suppose $A\in\ML\setminus H$. For every bound $n$ the
+construction of Section~8 admits a simplex forcing $\Sigma$
+and omitting $W$ with at least one violation of the deletion
+test, all of whose violations use more than $n$ core vertices.
+In fact every offending core team properly contains at least
+one marked block of Theorem~\ref{pair}.
+\end{corollary}
+\begin{proof}
+Use the lower valuation of Theorem~\ref{pair} on the core.
+Include the extra forward clauses $z_D\to t_i$ from the start.
+They are valid for the intended names and are preserved by
+both valuations. All ordinary teams and all marked teams
+have correct arrows in the sense of that theorem. A minimal
+failure of $t_i$ at either kind of team must force $z_B$:
+there is a subteam forcing $z_B$ and omitting $z_D$, hence
+omitting $t_i$ by the forward condition. Minimality makes
+this the original team. Thus an offending $S$ in
+Lemma~\ref{minimal} is neither ordinary nor marked, proving
+the size and containment claims. At least one violation is
+necessary, since otherwise the enlarged simplex would
+refute the translated Medvedev theorem of Theorem~\ref{one-letter}.
+\end{proof}
+
+This corollary concerns a sequence of different finite models.
+It does not produce a model avoiding every violation. The
+outstanding step is to impose the deletion property at the
+mixed teams while preserving the other clauses and the omitted
+name at the root.
+
+\begin{thebibliography}{9}
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman
+and its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{blocks}\emph{Finite simplices for nested substitution
+witnesses in the Medvedev uniqueness problem}, companion note,
+\texttt{ml-nested-blocks.tex}.
+\bibitem{marked}\emph{Nested marked teams and reverse implications
+in the Medvedev uniqueness problem}, companion note,
+\texttt{ml-marked-teams.tex}.
+\bibitem{shared}\emph{One shared implication for all disjunctions
+and arrows in the Medvedev uniqueness problem}, companion note,
+\texttt{ml-shared-clause.tex}.
+\end{thebibliography}
+\end{document}

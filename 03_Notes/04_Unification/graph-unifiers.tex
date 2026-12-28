@@ -1,0 +1,788 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={Graph homomorphisms and a binary premise},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}Graphs and unifiers}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 27 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Req}{\mathcal J}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\Ter}{\operatorname{Ter}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\nil}{\mathord{\partial}}
+\newcommand{\rr}{\mathbin{\upharpoonright}}
+\newcommand{\st}{\mathbin{\ast}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\rightI}{\mathcal R_I}
+\newcommand{\finit}{\mathcal W}
+\newcommand{\extcl}{\mathcal E_I}
+\newcommand{\univI}{T_I}
+\newcommand{\fml}{\mathcal L}
+\newcommand{\al}{\Sigma}
+\newcommand{\mo}{m_i}
+\newcommand{\kw}{k}
+\newcommand{\oi}{\overline i}
+\newcommand{\RI}{\mathcal R_i}
+\newcommand{\vis}{\mathcal V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cw}{\operatorname{cw}}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\RG}{\mathcal R_G}
+\newcommand{\EG}{\mathcal E_G}
+\newcommand{\TG}{T_G}
+\newcommand{\mg}{m_G}
+\newcommand{\cls}{\mathcal C}
+\newcommand{\fs}{\mathcal S}
+\newcommand{\paral}{\mathrel{\Vert}}
+\newcommand{\ade}{\mathord{+}}
+\newcommand{\terset}{D}
+\newcommand{\full}{K}
+\newcommand{\tc}{\mu}
+\newcommand{\ineq}{\mathrel{\not\le}}
+\newcommand{\ep}{\mathcal E}
+\newcommand{\proj}{\rho}
+\newcommand{\rk}{\lambda}
+\newcommand{\rrf}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\amin}{a_*}
+\newcommand{\bmin}{b_*}
+\newcommand{\ma}{\mathcal M}
+\newcommand{\ca}{\mathcal A}
+\newcommand{\cb}{\mathcal B}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\Min}{\operatorname{Min}}
+\newcommand{\bx}{\mathsf X}
+\newcommand{\by}{\mathsf Y}
+\newcommand{\bp}{\mathsf P}
+\newcommand{\bq}{\mathsf Q}
+\newcommand{\bn}{\mathsf N}
+\newcommand{\bb}{\mathsf B}
+\newcommand{\nr}[1]{\neg_{#1}}
+\newcommand{\HG}{H_0}
+\newcommand{\pro}{\mathbin{\odot}}
+\newcommand{\ii}{\mathsf I}
+\newcommand{\jj}{\mathsf J}
+\newcommand{\mone}{m}
+\newcommand{\fail}{\not\Vdash}
+\newcommand{\fla}{\mathsf T}
+\newcommand{\Sb}{\mathcal S}
+\newcommand{\pen}{\mathcal P}
+\newcommand{\htest}{\mathsf H}
+\newcommand{\br}[1]{[#1]}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ax}{\mathsf A}
+\newcommand{\tp}{\mathrm{tp}}
+\newcommand{\NW}{\mathsf W}
+\newcommand{\halt}{\mathbf 0'}
+\newcommand{\data}{\mathsf D}
+\newcommand{\slot}{\mathsf S}
+\newcommand{\aux}{\mathsf L}
+\newcommand{\HH}{\mathsf{H}}
+\newcommand{\VV}{\mathsf{V}}
+\newcommand{\TT}{\mathsf{T}}
+\newcommand{\FR}{\mathsf{F}}
+\newcommand{\CPC}{\mathsf{CPC}}
+\newcommand{\FP}{\mathsf{A}^{\flat}}
+\newcommand{\leg}{\mathsf{Leg}}
+\newcommand{\gen}{\mathcal{W}}
+\newcommand{\dd}{\delta}
+\newcommand{\cst}{\operatorname{cost}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\KP}{\mathsf{KP}}
+\newcommand{\om}{\mathrel{\not\Vdash}}
+\newcommand{\ham}{\mathbin{\#}}
+\newcommand{\gd}{G}
+\newcommand{\row}{\mathsf r}
+\newcommand{\col}{\mathsf c}
+\newcommand{\Gr}{\mathcal G}
+\newcommand{\Uni}{\mathsf U}
+\newcommand{\De}{\Delta}
+\newcommand{\ds}{\mathcal S}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\hood}{\mathcal N}
+\newcommand{\colgraph}{\mathcal K}
+\newcommand{\lan}{\mathcal L}
+\newcommand{\Rows}{\mathcal R}
+\newcommand{\Cols}{\mathcal C}
+\newcommand{\JM}{\mathsf J}
+\newcommand{\clq}{K}
+\newcommand{\gstar}{\mathcal P}
+\newcommand{\role}{\ell}
+\newcommand{\frq}{\mathcal F}
+\newcommand{\rc}{\leadsto}
+\newcommand{\We}{\mathsf W}
+\newcommand{\Order}{\preceq}
+\newcommand{\E}{\mathcal E}
+\newcommand{\PM}{\mathsf{Pair}}
+\newcommand{\Mix}{\mathsf{Mix}}
+\newcommand{\Dead}{\mathsf{Free}}
+\newcommand{\rt}{\mathcal T}
+\newcommand{\pij}{\mathsf P}
+\newcommand{\tri}{\triangleleft}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 27 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries Graph homomorphisms and a binary premise\par}
+\vspace{5pt}
+{\large\color{slate}An exact description of substitution instances and a finite test for regular conclusions\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+We study the premise $D\land G\land Q$ of the one-sign
+reduction for Medvedev uniqueness. Its unifiers admit an
+explicit cofinal family indexed by finite simple graphs.
+A given unifier is an instance of the one for $Z$ exactly
+when a graph computed on two vertices maps homomorphically
+to $Z$. Every nonempty finite graph occurs up to homomorphic
+equivalence. The complete graph on $m$ vertices needs just
+$m+1$ input letters, and even the first substitution image
+requires that many. For conclusions with the second input
+regularized, one computable substitution suffices. Agreement
+of the resulting tests with Medvedev logic remains open.
+
+\section{The premise and the answer}
+
+Fix an intermediate logic $H$ with the disjunction property
+and structural completeness for finitary single-conclusion
+rules. We use $H\subseteq\ML$ \cite{woj}. Medvedev logic
+$\ML$ is validity on all finite simplices $M_V$, the nonempty
+subsets of a nonempty finite set $V$ ordered towards smaller
+sets, with persistent valuations. In particular $M_2$ has
+one root below two incomparable terminals. We call such a
+valued model an edge.
+
+Use two letters $p,q$. Put
+\[
+\begin{aligned}
+ C&=\neg\neg q,& I&=\neg q,& e&=C\lor I,& d&=I\to p,\\
+ n&=p\to e,& l&=n\to e,& T&=n\lor l,& R&=e\lor d,\\
+ N&=n\to R,& W&=d\to T,& l'&=W\to T,& Q&=(N\land l')\to R.
+\end{aligned}
+\]
+The following premise is fixed throughout.
+\begin{equation}\label{premise}
+ \boxed{\quad
+ \De=\neg\neg p\land(C\to p)\land(l\to(e\lor p)),
+                   \qquad\JM=\De\land Q .\quad}
+\end{equation}
+The simplifications of the premise in \cite{one} are
+verified below. Its relevance is that
+\begin{equation}\label{red}
+ H=\ML\quad\Longleftrightarrow\quad
+ \text{$H$ and $\ML$ agree on $\JM\to B(p,C)$ for every $B$}.
+\end{equation}
+This equivalence is the input from \cite[Theorem 1]{one}.
+Our graph and substitution theorems do not depend on it.
+
+A unifier is a substitution $\sigma$ with $\sigma\JM\in H$.
+Write $\sigma\Order\tau$ when $\sigma$ is an instance of
+$\tau$, that is, $\sigma$ and $\eta\tau$ agree on $p,q$
+modulo $H$ for some substitution $\eta$. An input letter
+means a letter in an image of the substitution.
+
+\begin{theorem}\label{main}
+One can compute a substitution $\Uni_Z$ from any finite
+simple undirected graph $Z$ on $m\ge1$ vertices. It uses
+$m+1$ input letters and unifies $\JM$ in every $H$.
+For a unifier $\sigma$ the graph $\colgraph_\sigma$
+of Definition~\ref{cg} is computable solely from the two
+images of $\sigma$, using only terminal and edge evaluations.
+We have
+\begin{equation}\label{char}
+          \sigma\Order\Uni_Z
+               \quad\Longleftrightarrow\quad
+                    \colgraph_\sigma\longrightarrow Z,
+\end{equation}
+where the arrow on graphs denotes existence of a graph
+homomorphism. Moreover $\colgraph_{\Uni_Z}$ and $Z$ admit
+homomorphisms in both directions.
+\end{theorem}
+
+Consequently $\Uni_Y\Order\Uni_Z$ exactly when $Y\to Z$.
+The chain $\Uni_{K_m}$ for complete graphs is cofinal and
+strictly increasing. The least positive $m$ needed for
+$\sigma$ is $\max(1,\chi(\colgraph_\sigma))$. Here the
+graph with no vertices has chromatic number zero. There
+is no maximal unifier, hence no complete antichain up to
+the ordinary preorder.
+
+\begin{theorem}\label{bound}
+If $\Uni_{K_m}\Order\sigma$ and $\sigma$ is a unifier then
+$|\Var(\sigma p)|\ge m+1$. For $B(p,C)$ define $b(B)$
+by weights one for $p,\bot$, zero for $C,\top$, maximum
+for a meet, sum for a join, and the consequent's weight for
+an implication. Treat $C$ as an atom. For $m\ge\max(1,b(B))$,
+\begin{equation}\label{onecheck}
+            \JM\to B(p,C)\in H
+                      \quad\Longleftrightarrow\quad
+            \Uni_{K_m} B(p,C)\in H .
+\end{equation}
+\end{theorem}
+This gives a computable single candidate for a substitution
+witness on this family. It does not decide membership of the
+right side. It does not assume that $\sigma q$ is itself regular.
+
+\section{Terminal assignments and edges}
+
+Use the free prime-filter space $X$ for a finite alphabet
+containing the substitution inputs. All formulas in this
+section are evaluated after the substitution in question.
+Write $P=\sigma p$ and temporarily keep the short names
+$C,I,e,d,\ldots$ for their substituted values. The terminals
+are Boolean assignments to the input letters, called raw
+assignments. Rows have $\sigma q$ false and columns have
+$\sigma q$ true. A point is pure if all the terminals above
+it are rows or all are columns. Other points are mixed.
+
+We recall the model facts needed for the proof
+\cite{blocks,root}. The order on $X$ is inclusion of prime
+theories, with clopen tests for membership and nonmembership.
+The truth lemma follows from prime filter extension. The
+least theory is $H$ on this alphabet by disjunction.
+For a set $S$ of terminal assignments let $g_S$ be double
+negation of a Boolean description of $S$. It says that
+all terminals above a point are in $S$. We write $x\rr S$
+for the least extension of $x$ in $g_S$ when $S$ meets
+its support, the set of terminals above $x$. The support
+of the extension is the intersection with $S$.
+
+The restrictions are increasing, compose by intersection
+and admit independent advances on disjoint groups. In
+particular an extension of a restriction, retaining the
+same support, can be lifted leaving the complementary
+restriction unchanged. On a partition into two nonempty
+parts of the support we can also keep just one selected
+terminal in each part as its prescribed restriction.
+These facts follow from Kreisel--Putnam and the strong
+union law as recalled in \cite[Section 5]{root}. Maximal
+omissions and maximal points with prescribed clopen tests
+exist by compactness and closed order. Cones of $X$ validate
+$H$ for clopen upsets, which extend to the whole space by
+order separation and compactness. Products with deletion
+of these cones and one-point spaces validate $H$ under
+clopen upset valuations \cite{blocks,root}. Only the addition
+of one point as a new factor will be needed in the graph
+argument.
+
+\begin{lemma}\label{simple}
+If every strict successor of $x\in X$ loses a terminal
+of $x$, its cone is exactly a simplex on its support.
+In particular each maximal mixed point is an edge.
+\end{lemma}
+\begin{proof}
+For $y\ge x$ let $S$ be the support of $y$. Then
+$y\ge x\rr S$. If strict, lift this advance keeping the
+complementary restriction of $x$ fixed. This gives a strict
+successor without loss of support. When the complement is
+empty simply use $y$ itself. Thus $y=x\rr S$. All nonempty
+subsets of the support occur and the order is reverse
+inclusion. A maximal mixed point satisfies the hypothesis
+and can have only two terminals, since restricting to one
+of each kind retains mixedness.
+\end{proof}
+
+An edge with endpoints $a,b$ permits any raw truth set at
+the root contained in the intersection of the endpoint truth
+sets. The two endpoint assignments may coincide. In testing
+a substitution we use all such choices. An edge with one
+row and one column is positive if $P$ holds at the root and
+negative otherwise. At a mixed point $n$ says all accessible
+edges are negative and $l$ says they are all positive. Indeed
+any mixed point forcing $P$ extends to a positive edge, and
+any mixed point forcing $n$ extends to a negative edge.
+
+Thus $\De$ requires density of $P$, truth on pure columns,
+and truth at a mixed point exactly when all its edges are
+positive. This is equivalent in intuitionistic logic to
+$D\land G$ of \cite{one}, since $p$ implies $d$. Under it
+$j=l\to(e\lor p)$ holds, and the $W$ of that note becomes
+$d\to T$ since $p$ implies $l$ and $e$ implies $n$.
+Also $(T\lor W)\to T$ is equivalent to $W\to T$.
+This verifies the identification in \eqref{red}.
+
+\begin{definition}\label{cg}
+For a row assignment $a$ let $\hood(a)$ consist of the
+column assignments $c$ for which some edge $ac$ is positive.
+Call a row live when $\hood(a)\ne\emp$ and inactive otherwise.
+Write $a\ham b$ for the existence of a pure row edge on
+$a,b$ omitting $P$. The graph $\colgraph_\sigma$ has the
+column assignments as vertices and an edge $cc'$ whenever
+\[
+         a\ham b,\qquad c\in\hood(a),\qquad c'\in\hood(b)
+\]
+for some rows $a,b$. Use the union of the two image alphabets
+as the raw alphabet. Unused extra letters just duplicate
+vertices without changing existence of homomorphisms to or
+from this graph.
+\end{definition}
+
+For a unifier this graph has no loops. If $a\ham b$ and
+$c\in\hood(a)\cap\hood(b)$, take the three vertices $a,b,c$,
+choosing the three indicated edge values independently.
+Put all raw letters false at the whole team. All mixed
+edges there are positive, but the pure pair omits $P$.
+This contradicts $\sigma\De\in H\subseteq\ML$. In particular
+$a\ham a$ is impossible for a live row. This proof uses
+two copies of $a$ when needed.
+
+\section{Where a large pure omission is possible}
+
+\begin{lemma}\label{pair}
+Let $\sigma$ unify $\JM$ and let $z$ be a maximal pure
+row omission of $P$ in $X$. Either every terminal above
+$z$ is inactive or the cone of $z$ is a two-vertex simplex
+on distinct row assignments $a,b$ with
+$\hood(a)\cap\hood(b)=\emp$.
+\end{lemma}
+\begin{proof}
+Choose a live row $a$ above $z$, a column $c\in\hood(a)$
+and a raw mask making their edge positive. Adjoin the
+one-point column $c$ as a deletable factor to the cone of
+$z$. Keep the pure inputs, and on $(y,c)$ make a raw
+letter true precisely if it belongs to the chosen mask,
+holds at $y$ and $y$ forces $g_{\{a\}}$. These values are
+clopen and persistent, including under deletion. At the
+pair $(a,c)$ they realize the chosen mask.
+
+At $(z,c)$ the pure omission makes $d$ false. The point
+is mixed and has a positive edge. It also has a negative
+one since otherwise $\De$ would force $P$ there.
+Every strict mixed successor has $d$ true by maximality
+of $z$. Consequently $N$ holds at $(z,c)$, since the only
+mixed point omitting $d$ there does not force $n$.
+
+Now $Q$ implies that $l'$ fails there. Some point with
+both signs forces $W=d\to T$. Such a point cannot be a
+strict successor since it would force $d$ and hence $T$.
+Thus the root itself forces $W$. It follows that no strict
+mixed successor sees both signs.
+
+Choose a row $b$ above $z$ making a negative edge with $c$
+in this product. It differs from $a$ since the product has
+just one pair $(a,c)$ for that terminal. Every proper
+successor of $z$ loses $a$ or $b$, by adjoining $c$ again.
+If there were a third row above $z$, the restriction to
+$\{a,b\}$ would contradict this loss. Lemma~\ref{simple}
+gives an actual two-vertex simplex, so $a\ham b$. The
+no-loop observation finishes the proof.
+\end{proof}
+
+There is also a converse. It explains why the pair
+condition is enough for the graph construction, even on
+an infinite free space.
+
+\begin{lemma}\label{q}
+Suppose $\sigma\De\in H$ and every maximal pure row omission
+of $P$ is either supported on inactive rows or has an actual
+two-vertex cone on distinct assignments. Then $\sigma Q\in H$.
+\end{lemma}
+\begin{proof}
+At a point $x$ omitting $R$ the pure row restriction omits
+$P$. Advance it to a maximal omission $z$. Simultaneously
+advance the column restriction to one terminal $c$. This
+gives a mixed successor of $x$ with restrictions $z,c$.
+If the rows of $z$ are inactive, every edge at this successor
+is negative. It witnesses failure of $N$ at $x$.
+
+Otherwise take a maximal mixed successor with these two
+restrictions fixed. This is possible, for instance by
+maximizing the condition that the same three terminals
+remain above the current point. Retaining both row terminals
+keeps the row restriction $z$ because its cone is a pair.
+The new point has a three-vertex simplex cone by
+Lemma~\ref{simple}. If both signs are negative, $N$ again
+fails at $x$. They cannot both be positive by $\De$.
+In the remaining case this triple sees both signs, omits
+$d$ and forces $W$, since no strict successor sees both
+signs. It witnesses failure of $l'$ at $x$. Thus $N\land l'$
+always fails where $R$ fails.
+\end{proof}
+
+Equivalently, under $\sigma\De\in H$ the only extra test
+in the two lemmas is the size and shape of the maximal
+pure omissions meeting live rows. The distinction between
+an actual pair and a point with two row assignments above
+it is essential in the sufficiency proof.
+
+\section{The substitution attached to a graph}
+
+Let $Z$ have vertex set $[m]=\{1,\ldots,m\}$. Use letters
+$u,x_1,\ldots,x_m$. Partition terminal assignments into
+roles as follows.
+\begin{itemize}
+\item When $u$ is true use row role $\row_A$, where
+$A=\{i:x_i\text{ is true}\}$.
+\item When $u$ is false and the set of true indices is
+$\{1,i\}$, use column role $\col_i$. This includes $\{1\}$
+for $i=1$. Give every remaining assignment with $u$ false
+role $\col_1$.
+\end{itemize}
+Role guards $g_S$ test that only the indicated roles occur
+above a point. Use $g_a$ and $g_{a,b}$ for a single role
+and a pair. Put
+\[
+ C_*=\neg u,\qquad I_*=\neg\neg u,\qquad e_*=C_*\lor I_* .
+\]
+Call $A,B$ compatible for a possible omission if they are
+distinct and every pair in $A\times B$ is an edge of $Z$.
+This allows an empty set on one side. Nonempty intersections
+are excluded since $Z$ has no loops. Let $\EE_Z$ be the set
+of these unordered pairs. Put
+\[
+\begin{aligned}
+  E_{AB}&=g_{\row_A}\lor g_{\row_B},&
+  V&=\bigvee_{A,\ i\in A}(g_{\row_A,\col_i}\land x_i),\\
+  \Dead&=g_{\row_\emp}\to u,&
+  \Mix&=(V\to e_*)\to e_*,\\
+  \PM_Z&=\bigwedge_{\{A,B\}\in\EE_Z}
+     \bigl(g_{\row_A,\row_B}\to((u\to E_{AB})\to E_{AB})\bigr).
+\end{aligned}
+\]
+The desired substitution is
+\begin{equation}\label{U}
+       \Uni_Z p=\Dead\land\PM_Z\land\Mix,\qquad
+       \Uni_Z q=C_*\land(\neg\neg x_1\to x_1).
+\end{equation}
+The double negation of the second image is $C_*$, since
+$\neg\neg x_1\to x_1$ is dense. The two occurrences of $u$
+outside the guards in the first image test a completely
+free dense input on the empty row role and an edge value
+on pairs of other roles.
+
+\begin{lemma}\label{uworks}
+The substitution in \eqref{U} unifies $\JM$.
+\end{lemma}
+\begin{proof}
+Work on $X$ for its input letters. The first image holds
+on all terminals and on all pure column points. On a mixed
+point $\Mix$ holds exactly when every accessible mixed edge
+forces $V$. At an edge of roles $\row_A,\col_i$ this means
+$i\in A$ and $x_i$ true at the edge.
+
+If a mixed point forces $\Mix$, all its row roles contain
+each index of its column roles. Indeed any chosen row
+terminal and column terminal can be taken together by
+independent advance and then advanced to an edge. It follows
+that $\Dead$ and $\PM_Z$ hold at the original point. There
+is no empty row role and no compatible pair among its row
+roles, which all contain a common index. Thus on mixed
+points the first image agrees with $\Mix$. This proves
+$\De$.
+
+On the pure row side, a failure of $\Dead$ has an extension
+supported on $\row_\emp$, whose members admit no positive
+column. A failure of a conjunct of $\PM_Z$ has an extension
+with just the two indicated row roles present, both occurring,
+and forcing $u\to E_{AB}$. Maximize the presence of both
+roles above that extension. Every strict successor loses
+one of the roles. Lemma~\ref{simple} gives a simplex, with
+just one vertex per role since otherwise one could keep
+one of each on a proper subteam. This pair still omits
+$\PM_Z$. Hence a maximal pure row omission has one of the
+two forms of Lemma~\ref{q}. This proves $Q$.
+\end{proof}
+
+\paragraph{The graph of \eqref{U}.}
+A positive edge from $\row_A$ to $\col_i$ requires $i\in A$.
+An omitted pure pair between two nonempty row roles requires
+$\{A,B\}\in\EE_Z$. Therefore the map taking each column
+assignment to its index is a homomorphism
+$\colgraph_{\Uni_Z}\to Z$. Conversely use the canonical column
+assignments with true bits $\{1,i\}$. For each edge $ij$ of
+$Z$, the rows $\row_{\{i\}},\row_{\{j\}}$ can make an
+omitted pair by setting $u$ false on that edge. Each can
+make a positive edge to its respective canonical column
+by setting $x_i$ or $x_j$ true there. This gives
+$Z\to\colgraph_{\Uni_Z}$, including for isolated vertices.
+
+\section{Factoring an arbitrary unifier}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+If $\sigma\Order\tau$ for any two unifiers, evaluation of
+the further substitution at each terminal sends rows to
+rows and columns to columns. It takes each witnessing raw
+edge to an edge with the indicated endpoint images and
+the same output values. This gives a homomorphism
+$\colgraph_\sigma\to\colgraph_\tau$. When there are extra
+input letters not in $\sigma p,\sigma q$, fix them false
+on the edges and terminals. The preceding paragraph now
+gives necessity in \eqref{char}.
+
+Suppose conversely that $\phi:\colgraph_\sigma\to Z$ is
+a homomorphism. For each row assignment $a$ put
+\[
+                 A_a=\{\phi(c):c\in\hood(a)\}.
+\]
+Give $a$ role $\row_{A_a}$ and each column $c$ role
+$\col_{\phi(c)}$. For each $i$ take the regular guard
+$T_i$ for the union of rows with $i\in A_a$ and columns
+with $i\in\{1,\phi(c)\}$. Continue to write
+$P=\sigma p$, $C=\neg\neg\sigma q$, $I=\neg\sigma q$
+and $e=C\lor I$. Define
+\begin{equation}\label{lift}
+        \eta u= I\land P,\qquad
+        \eta x_i= T_i\land(C\to\sigma q)\land(e\lor P).
+\end{equation}
+At the raw terminals the roles are the intended ones by
+density of $P$. Hence $\eta C_*=C$ and $\eta I_*=I$.
+On pure column points $\eta x_1$ is exactly $\sigma q$,
+and $\neg\neg\eta x_1$ holds there. This recovers
+$\eta\Uni_Z q=\sigma q$, with equality here and below
+taken modulo $H$.
+
+At a mixed edge from $a$ to $c$, the only possible disjunct
+in the reading of $V$ uses $i=\phi(c)$. If $P$ holds, then
+$i\in A_a$, $T_i$ holds and $C\to\sigma q$ holds since the
+only pure column extension is the terminal $c$. Thus $V$
+holds in the new reading. If $P$ fails then $e\lor P$
+fails and no disjunct applies. Consequently the mixed
+values of $P$ and $\eta\Uni_Z p$ agree by $\De$ for the
+two unifiers. Both hold throughout the pure column side.
+
+On pure rows, $P$ implies the readings of $\Dead$ and
+$\PM_Z$ by persistence and $\eta u=I\land P$. For a
+failure of $P$ take a maximal pure row omission above it.
+If all its terminals are inactive, the reading of $\Dead$
+fails there. Otherwise Lemma~\ref{pair} gives an actual
+edge $ab$ with $a\ham b$, at least one of the rows live.
+Every index of $A_a$ is adjacent in $Z$ to every index
+of $A_b$ by the homomorphism property. At least one set
+is nonempty and they are disjoint, so the roles are distinct
+and $\{A_a,A_b\}\in\EE_Z$. The pair omits $\eta u$, with
+each strict extension supported on just one role. Thus the
+reading of $\PM_Z$ fails there. This proves equality for
+the first image and finishes the factorization.
+\end{proof}
+
+\paragraph{Order consequences.}
+The graphs here are finite and have no loops, so each maps
+to a sufficiently large complete graph. Strictness of the
+complete-graph sequence follows since a homomorphism from
+a complete graph into a loopless graph must be injective.
+These facts give the cofinality and nullarity assertions.
+For example, a five-cycle gives a stage strictly between
+$K_2$ and $K_3$. It contains an edge, admits a three-colouring,
+has no triangle and admits no two-colouring.
+
+The factorization also computes greatest common instances
+of two graph substitutions in the \emph{whole} unifier
+preorder. If $Y\times Z$ is the categorical graph product,
+with adjacency required in both coordinates, then
+\[
+  \sigma\Order\Uni_Y\ \text{and}\ \sigma\Order\Uni_Z
+        \quad\Longleftrightarrow\quad
+                 \sigma\Order\Uni_{Y\times Z}.
+\]
+Indeed two homomorphisms combine into one by pairing.
+For any unifier $\sigma$ with at least one column, $\Uni_{\colgraph_\sigma}$
+is the least graph substitution above it, up to mutual
+instantiation. For a unifier with no columns use $\Uni_{K_1}$.
+
+\section{Optimal input counts and one substitution test}
+
+\begin{proof}[Proof of the input bound of Theorem~\ref{bound}]
+Use the $2^m$ row assignments and the $m$ canonical column
+assignments of $\Uni_{K_m}$. An instantiation of $\sigma$
+equal to $\Uni_{K_m}$ sends them to assignments denoted by
+$a_A$ and $c_i$ on the full input alphabet of $\sigma$.
+We claim
+\begin{equation}\label{hood}
+             c_i\in\hood(a_A)\quad\Longleftrightarrow\quad i\in A .
+\end{equation}
+The positive direction follows from the edge with $x_i$
+true before taking the instantiation. For $i\notin A$,
+the pair $\row_A,\row_{\{i\}}$ can omit the first output
+since the two sets are disjoint. This persists as
+$a_A\ham a_{\{i\}}$, and $c_i\in\hood(a_{\{i\}})$.
+The no-loop argument gives $c_i\notin\hood(a_A)$.
+
+For fixed row and column status, possibility of a positive
+edge depends only on endpoint restrictions to
+$\Var(\sigma p)$. Any mask on the intersection of those
+restricted endpoints can be extended with all other inputs
+false at the root. Thus \eqref{hood} separates the $2^m$
+row restrictions pairwise, and the $m$ column restrictions
+pairwise. No row restriction can equal a column restriction.
+Every indicated row and column can make a negative mixed
+edge, by taking all bits false on the edge before the
+instantiation. If the row restriction coincided with that
+of a column we could copy such a negative edge on two
+columns. This contradicts the pure column clause of
+$\De$. We have proved
+\[
+                  2^{|\Var(\sigma p)|}\ \ge\ 2^m+m ,
+\]
+which gives $|\Var(\sigma p)|\ge m+1$.
+\end{proof}
+
+We next count column assignments while keeping the whole
+row side. This count is independent of the number of raw
+letters and of the size of the order above any given point.
+
+\begin{lemma}\label{thin}
+On the free space $X$, suppose the values of $p,C$ satisfy
+$\De$ everywhere, with $C$ the regular column guard.
+Let $\Rows$ be the set of row assignments. If $B(p,C)$
+fails at $x$, there is a set $S$ of at most $b(B)$ column
+assignments such that $x\rr(\Rows\cup S)$ exists and still
+omits $B$.
+\end{lemma}
+\begin{proof}
+For $C$ keep the rows alone, and for bottom keep just
+one available terminal if necessary. For $p$ the pure
+row case needs no columns and the pure column case is
+impossible. At a mixed failure some accessible edge is
+negative by $\De$. Keep its column. The least restriction
+still sees that edge.
+
+For a meet use a failed factor. For a join take the union
+of the two selected sets and use monotonicity of restrictions
+and persistence. For an implication advance to a witness
+$y\ge x$ and choose $S$ for the consequent there. The
+restricted $y$ still satisfies the antecedent and lies
+above the corresponding restriction of $x$. This proves
+the assertion by induction.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{onecheck}]
+The forward direction holds by unification. For a failure
+of the displayed implication on the left use structural
+completeness to obtain $\sigma\JM\in H$, $\sigma B\notin H$.
+Apply Lemma~\ref{thin} at the free root. Put
+$U=\Rows\cup S$, a nonempty set, and choose $\alpha\in U$.
+On each raw input letter $v$ use the substitution
+\[
+                \theta v=(g_U\land v)
+                               \lor(\neg g_U\land\alpha(v)),
+\]
+with $\alpha(v)$ a truth constant. This is the identity on
+the cone of the restriction used in the lemma. It sends
+all terminal assignments into $U$. Hence $\theta\sigma B$
+still fails there and $\theta\sigma$ remains a unifier.
+Its graph maps into the subgraph of $\colgraph_\sigma$
+on $S$ by terminal evaluation of $\theta$. Consequently it
+maps to $K_m$, even if $S$ is empty. Theorem~\ref{main}
+makes $\theta\sigma$ an instance of $\Uni_{K_m}$, so
+$\Uni_{K_m} B$ cannot belong to $H$.
+\end{proof}
+
+\section{The one-vertex graph still tests uniqueness}
+
+\begin{corollary}\label{onevertex}
+The following conditions are equivalent.
+\begin{enumerate}[label=(\roman*)]
+\item $H=\ML$.
+\item For every $B(p,C)$ with $\JM\to B(p,C)\in\ML$,
+one has $\Uni_{K_1}B(p,C)\in H$.
+\item For every $B(p,C)$ with $\Uni_{K_1}B(p,C)\in\ML$,
+one has $\Uni_{K_1}B(p,C)\in H$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Condition (i) gives (iii), and (iii) gives (ii) by unification
+and $H\subseteq\ML$. To prove the remaining implication
+we specify the exact countermodel input used from
+\cite[Theorem 1, sections on the second interpretation and
+encoding on a product]{one}.
+
+If $H\ne\ML$, that construction supplies a $B(p,C)$ with
+$\JM\to B(p,C)\in\ML$ and a failure of $B$ on an admissibly
+valued deletion product $Y\pro\{b\}\pro\{c\}$ validating $H$.
+Here $Y$ has a dense value $f$ and a regular value $h$.
+Only $c$ has the column colour. On pure rows the input
+takes values
+\[
+            p(y)=f(y),\qquad p(b)=1,\qquad
+                           p(y,b)=f(y)\land h(y).
+\]
+It is true at $c$ and true on mixed points exactly at
+the pair $bc$. More precisely the $B$ used here is the
+curried conclusion of $J_B$ of that note, moving $\Phi'$
+and the translated implication into the consequent. Its
+failure is established there for the indicated model.
+
+Read $u$ on pure rows by the three displayed values and
+put it false on all points retaining $c$. Read $x_1$ true
+exactly at $b,c,bc$. These are admissible persistent
+assignments. The roles of terminals in $Y,b,c$ are now
+$\row_\emp,\row_{\{1\}},\col_1$, respectively.
+On pure rows $\Dead$ tests $f$ on the $Y$ coordinate if
+present. The single pair test on $(y,b)$ says that every
+terminal $t$ above $y$ has $u(t,b)$ true. This is $h(y)$
+by density of $f$ and regularity of $h$. On the unmixed
+row roles the pair test is automatic. The mixed test is
+true on mixed points exactly at $bc$. These descriptions
+also follow directly by the two relative implications
+in the definition of $\PM_Z$ and $\Mix$. Thus
+$\Uni_{K_1}p$ and $\Uni_{K_1}C$ read exactly the two
+required inputs. This refutes $\Uni_{K_1}B(p,C)$ in $H$,
+contrary to (ii).
+\end{proof}
+
+The one-vertex statement is about testing equality for all
+the indicated theorems. It does not assert that $K_1$ suffices
+to witness each non-theorem of \eqref{onecheck}. The chromatic
+number is exact for the ordinary instance relation. The
+size of a graph needed for one particular failed conclusion
+is a different question.
+
+\paragraph{Finite checks.}
+The companion program \texttt{graph\_unifiers.py} exports
+the formulas and checks the graph, the premise and the lift
+of \eqref{lift} back into the same template. The option
+\texttt{--test} checks every graph through three vertices
+and also the cycles and complete graphs on four and five
+vertices. It exhausts the input valuations on simplices
+through four vertices for $m=1$, three for $m=2,3$, and two
+for $m=4,5$, a total of $1\,127\,651$ graph and valuation
+pairs. These examples are independent of the general proofs.
+
+\begin{thebibliography}{9}
+\small\raggedright\setlength{\itemsep}{2pt}
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman
+and its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{one} \emph{One required sign still suffices for the full
+Medvedev uniqueness problem}, supplied research note
+\texttt{ml-one-active-sign.tex}, 16 December 2026.
+\bibitem{blocks}\emph{Finite simplices for nested substitution
+witnesses in the Medvedev uniqueness problem}, supplied note
+\texttt{ml-nested-blocks.tex}, Section 2.
+\bibitem{root}\emph{Replacing an isolated root by a simplex},
+companion draft \texttt{root-replacement.pdf}.
+\end{thebibliography}
+\end{document}

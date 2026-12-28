@@ -1,0 +1,410 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\sig}{\sigma}
+\newcommand{\nr}{\neg_R}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ca}{C_\alpha}
+\newcommand{\KK}{\mathcal K}
+\title{Exchanging five-vertex witnesses\\and a relative unary law}
+\author{Research note}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a condition under which all minimal witnesses of the
+fourth record in a two-sign reduction can be joined by replacing
+one vertex at a time. The argument uses a finite case analysis
+of the union of two witnesses, with the enumeration specified
+in Section 2. It yields a five-state law for an arbitrary
+additional formula and a sharp seven-vertex test for a fragment
+in the original letters. A seven-vertex example explains the
+restriction on the exchange argument.
+\end{abstract}
+
+\section{The order to be studied}
+
+Let $H$ be a structurally complete intermediate logic with
+the disjunction property, so $H\subseteq\ML$. A simplex on
+$V$ consists of the nonempty subsets of $V$ ordered by reverse
+inclusion. Use the formulas and records of \cite{joint}:
+\[
+\begin{gathered}
+ C=\neg\neg q,\quad I=\neg q,\quad e=C\lor I,\quad
+ d=I\to p,\quad R=e\lor d,\quad n=p\to e,\quad l=n\to e,\\
+ j=l\to(e\lor p),\quad W=(d\land j)\to(e\lor p\lor n),
+ \quad N=n\to R,\quad G=l\to R,\\
+ D=\neg\neg p\land(C\to p)\land((d\land l)\to(e\lor p)),\\
+ T=n\lor l,\quad n'=T\lor W,\quad l'=n'\to T,
+ \quad Q=(N\land l')\to R,\\
+ R'=T\lor N,\qquad W'=N\to(T\lor W\lor l'),
+ \qquad N'=n'\to R',\quad G'=l'\to R',\\
+ \ca=W'\to(R'\lor W\lor l'),\qquad z=R'\lor W'.
+\end{gathered}
+\]
+Write $\ZZ$ for the region omitting $R'$. There $L$ means $W$,
+$P$ means $l'$, $\alpha$ means $W'$ with $W,l'$ both false,
+and $\beta$ means failure of $W'$. Thus $z$ excludes $\beta$
+and $\ca$ excludes access to $\alpha$. We require
+\[
+              \KK=D\land G\land Q\land N'\land(\ca\to z).
+\]
+There is no $L$ and every $\beta$ sees $\alpha$. In particular
+$\Phi'$ of \cite{joint} is automatic, since its consequent
+includes $N'$ as a disjunct. Under these assumptions every
+$\beta$ on a simplex contains one on five vertices, by
+\cite[Lemma 3]{joint}, and none occurs on fewer vertices.
+An active point forcing $N$ and omitting $W$ is denoted $b_3$.
+
+\begin{theorem}\label{connect}
+On every simplex satisfying $\KK$, in every team of record
+$\beta$, the five-element subteams of record $\beta$ form
+a connected graph when adjacency means differing by exchange
+of one vertex.
+\end{theorem}
+
+We give the finite combinatorial part of the proof explicitly.
+It uses the omission of $p$ on pairs of rows and the signs on
+row-column edges. It does not enumerate valuations on large
+teams.
+
+\section{A deletion lemma}
+
+Give each row-row pair the bit for truth of $p$, and each
+row-column pair the bit for a positive sign. Columns have
+colour $C$ and rows have colour $I$. Define families of
+triples $\mathcal A,\mathcal J,\mathcal T$ as follows.
+For two rows forming an omitted pair and a column, put
+the triple in $\mathcal A$ for signs $-,-$ and in
+$\mathcal J$ for opposite signs. Two positive signs are
+forbidden by $G$. Put a triple in $\mathcal T$ for two
+rows forming a true pair with opposite signs, or one row
+with opposite signs against two columns.
+
+Say that a set has a family if it contains a member of that
+family. On four-element sets define $\mathcal B,\mathcal X$
+by requiring both $\mathcal J$ and $\mathcal T$, with
+$\mathcal A$ absent for $\mathcal B$ and present for
+$\mathcal X$. Forbid any four-element set having $\mathcal A$
+and $\mathcal J$ without $\mathcal T$. Call a five-element
+set with $\mathcal B$ and $\mathcal X$ a witness.
+
+These rules have the following meanings. A triple of
+$\mathcal A$ is all-negative active, $\mathcal J$ gives
+$b_1$ and $\mathcal T$ gives upper type 4. On four vertices
+with both signs, an all-negative active subteam requires
+a triple of $\mathcal A$. Indeed a four-vertex all-negative
+subteam would use the whole team. The $b_1$ and type 4
+observations always have triples by \cite[Section 1]{joint}.
+Consequently $\mathcal B$ gives exactly $b_3$ on four vertices,
+$\mathcal X$ gives exactly $\alpha$ there, and the forbidden
+four-element case gives $L$. A five-element witness is a
+$\beta$. Conversely each five-element $\beta$ contains the
+two four-element sets since it sees $\alpha$ and $b_3$.
+Both must occur strictly and both need four vertices.
+
+\begin{lemma}[Finite case analysis]\label{delete}
+Let $S,T_0$ be two witnesses on their union $U$, subject
+to the two prohibitions just stated. Put $I_0=S\setminus T_0$,
+$J_0=T_0\setminus S$, $d_0=|I_0|=|J_0|\ge2$. Link two
+vertices $i,j$ when $U\setminus\{i,j\}$ has both
+$\mathcal A$ and $\mathcal B$. Some $i\in I_0$ and
+$j\in J_0$ are linked directly or both linked to a common
+$k\in S\cap T_0$.
+\end{lemma}
+\begin{proof}
+First discard pairs with a direct link detectable inside the
+two witnesses. Write $a_S$ if every $\mathcal A$ in $S$
+contains $I_0$, and $b_S$ for the same statement with
+$\mathcal B$. Define $a_{T_0},b_{T_0}$ using $J_0$.
+We need only consider
+\[
+                  (a_S\lor b_{T_0})\land(b_S\lor a_{T_0}).
+\tag{1}
+\]
+For instance, if the first clause fails, choose a triple
+in $S$ missing $i\in I_0$ and a quadruple in $T_0$ missing
+$j\in J_0$. They both survive deletion of $i,j$.
+In particular $d_0=5$ is impossible.
+
+Here is the enumeration for the remaining cases. Number rows
+first, starting at zero. Order all pairs $(i,j)$ with $i<j$
+and $i$ a row by increasing $j$, breaking ties by increasing
+$i$. In each five-element case retain the lexicographically
+least bit word under separate permutations of rows and columns.
+There are two to four rows. Testing the two prohibitions and
+the two required quadruples gives the following complete list:
+\[
+\begin{array}{c|l}
+\text{rows}&\text{words}\\ \midrule
+2&\texttt{0000110}\\
+3&\texttt{001001100},\ \texttt{011000010},\
+  \texttt{011000011},\ \texttt{011001010},\ \texttt{011001011}\\
+4&\texttt{0011010001},\ \texttt{0011010011},\
+  \texttt{0011010100},\ \texttt{0011110010},\ \texttt{0011110011}
+\end{array}
+\]
+For each word choose all $d_0$ exclusive positions. The
+following table counts the remaining loops with multiplicity.
+A gluing includes the choices of positions and the bijection
+on the common part. A filling assigns the still unspecified
+pair bits. The local column imposes both prohibitions throughout
+the union. The next column retains only fillings without a
+direct link. The last retains those without a common neighbour
+as well.
+\[
+\begin{array}{c|rrrrr}
+ d_0&\text{gluings}&\text{fillings}&\text{local}&
+ \text{no direct link}&\text{neither}\\ \midrule
+2&614&7,316&2,591&267&0\\
+3&369&112,608&13,766&99&0\\
+4&30&794,624&28,455&0&0
+\end{array}
+\]
+For reproducibility, the full loop for this table is below.
+The conditions on triples and quadruples above apply literally.
+Either order of the list of marked words gives the same counts,
+since each unordered pair is visited once, including repetitions.
+\begin{small}
+\begin{verbatim}
+For d = 2, 3, 4:
+  M = [(w,D) for every listed w and d-subset D of its positions]
+  For each unordered pair (w,D),(v,E) from M, repetition allowed:
+    If (1) fails, continue.
+    For every colour-preserving bijection between the complements:
+      Identify corresponding vertices. Reject conflicting bits.
+      Count a gluing.
+      For each bit assignment to unfilled pairs involving a row:
+        Count a filling. Compute A,J,T on all triples.
+        Reject a forbidden triple or quadruple. Count as local.
+        B = quadruples containing J,T but no A
+        link(i,j) = some member of A avoids both i,j
+                    and some member of B avoids both i,j
+        If any link from D to E, continue. Count no direct link.
+        If some shared k links to both D and E, continue.
+        Count neither.
+\end{verbatim}
+\end{small}
+Every eligible pair occurs in these loops after separately
+normalizing its two witnesses. The bijections allow these
+normalizations to be independent. The final column proves
+the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{connect}]
+In a smallest counterexample take two five-element witnesses
+$S,T_0$ in different components. Their union must be the
+entire team since otherwise the same two vertices of the
+graph are already connected inside their union by minimality.
+They differ in at least two positions. For linked $i,j$
+the double deletion has an all-negative active point and a
+$b_3$, hence is a $\beta$. It therefore contains a witness.
+Every proper subteam containing a witness has a connected
+witness graph by minimality.
+
+A direct link now joins $S$ and $T_0$ through the graphs
+of the two single deletions, whose intersection contains the
+double-deletion witness. A link through $k$ joins them by
+using also the graph of the single deletion of $k$. This
+contradicts Lemma~\ref{delete} in either case.
+\end{proof}
+
+\section{A unary law and two bounds}
+
+For an arbitrary formula $t$, put
+\[
+               m=t\to z,\qquad r=m\to z,\qquad s=r\to(z\lor t).
+\]
+On the $\beta$ order these have the meanings of negation,
+double negation and the implication from double negation to $t$.
+
+\begin{theorem}\label{unary}
+For every $t$ one has
+\[
+       \KK\ \to\ \big((s\to(z\lor m\lor r))\to(z\lor m\lor r)\big)
+                  \ \in H .
+\tag{2}
+\]
+On the $\beta$ part of any free cone satisfying $\KK$, number
+a point by the first true entry of $t,m,r,s,\top$. The respective
+lists of accessible numbers, including the current one, are
+\[
+                       1,\qquad 2,\qquad 13,\qquad
+                       124,\qquad 12345 .
+\tag{3}
+\]
+\end{theorem}
+\begin{proof}
+Suppose (2) fails. Curry its two hypotheses into one and use
+structural completeness. After substitution both hypotheses
+are theorems and the free root omits $z,m,r$. Thus there is
+a $\beta$ forcing $t$ and one forcing $m$.
+
+We can see each on five vertices in the raw inputs of that
+same substitution. For the first take the implication from
+the substituted hypotheses and $t$ to $\ca\lor W'$, keeping
+$\HH$ in the premise and using the substituted meanings of
+the letters. To spell out the substitution step, the proof
+of \cite[Theorem 1]{joint} starts with a unifier of the premise.
+Here we take a further substitution unifying these raw
+formulas and omitting the substituted conclusion. It exists
+by structural completeness since the first $\beta$ sees
+$\alpha$. That proof constructs a five-vertex model in the
+new inputs. Reading back the further substitution yields a
+raw simplex for the original substitution. The second case
+uses $m$ in place of $t$.
+
+Combine these raw valuations on disjoint faces, with all mixed
+raw inputs false. Both hypotheses hold throughout, by
+$H\subseteq\ML$. Theorem~\ref{connect} supplies a path
+between these two witnesses. On each five-element witness
+exactly one of $t,m$ holds, since it has no proper $\beta$.
+Take adjacent witnesses of different values. Their union has
+six vertices, sees both values and has only minimal $\beta$
+points as proper $\beta$ successors. Hence $m,r$ both fail
+there, but $s$ holds, contrary to the second hypothesis.
+
+For (3), type 3 sees 1 and excludes 2. Types 4 and 5 see
+both 1 and 2, and only 5 of these sees 3. Formula (2)
+ensures that each of 4 and 5 sees 4. The other entries
+follow by persistence. The same argument applies on a
+simplex, either by the exchange theorem directly or by
+$H\subseteq\ML$.
+\end{proof}
+
+Let
+\[
+             h=W'\to(R'\lor W\lor l'\lor G').
+\]
+This excludes an $\alpha$ seeing $P$. Every $\beta$ in
+our setting sees an $\alpha$ without access to $P$, by
+\cite[Proposition 7, proof]{joint}. Recall also the fixed
+nine labels off $\ZZ$. A $P$ sees only $P$ inside $\ZZ$,
+and an $\alpha$ sees either just its own kind $\alpha_0$
+or all three of $\alpha_P,\alpha_0,P$, according as $G'$
+holds or fails there. Thus at a $\beta$ the only remaining
+choices outside the $\beta$ order are access to $P$ and
+to $\alpha_P$, excluded by $G'$ and $h$ respectively.
+
+\begin{theorem}\label{sharp}
+For arbitrary $B(p,C)$ there is agreement between $H$ and
+$\ML$ on
+\[
+               (\KK\land h)\to B,\qquad
+               (\KK\land(G'\to z))\to B .
+\tag{4}
+\]
+The sharp numbers of vertices needed for a simplex refutation
+are seven and six, respectively.
+\end{theorem}
+\begin{proof}
+If a witnessing free cone has its root outside $\beta$, it
+forces $N$ or $W'$. Indeed failure of $W'$ gives both signs,
+so $R'$ then entails $N$. Use the five- and six-vertex tests
+recalled in \cite[Theorem 6]{joint} with the other hypotheses
+included. Otherwise start at a $\beta$.
+
+For the first implication use (3) with $t=G'$. Access to
+$\alpha_P$ is excluded, and access to $P$ is exactly failure
+of $t$. The five numbers now determine all $p,C$ truths by
+induction on formulas. To realize them use the convention
+of \cite[Section 3]{joint}: one column $c$, one positive
+row $b$, a negative row $a$, and negative good rows.
+Give $p$ at $c$ and just at $bc$ on mixed teams. On pure
+rows take $ab$ as a minimal omission. The good rows are
+one distinguished $w$ and a nonempty list $D_0$. Take
+$ag$ as a minimal omission for every $g\in D_0$.
+All additional minimal omissions are listed here:
+\[
+\begin{array}{c|c|c}
+ \text{number}&D_0&\text{additional minimal omissions}\\ \midrule
+ 1&g&\eps\\
+ 2&g&gw\\
+ 3&g,j_0&gj_0w\\
+ 4&g,j_0&j_0w\\
+ 5&g,j_0,k&gj_0w,\ kw
+\end{array}
+\]
+A $\beta$ has $a,b,c,w$ and a nonempty part of $D_0$.
+Every such team sees $\alpha_0$ at $agbc$ for a retained
+$g\in D_0$, and no $\alpha_P$ occurs. Truth of $G'$ is
+avoidance of the additional omissions. This gives (3) at
+the indicated roots. For sharpness require type 5 by taking
+$B=z\lor t\lor m\lor r\lor s$ for $t=G'$. Such a point
+sees 3 strictly and the latter sees 1 strictly, so at least
+seven vertices are required.
+
+For the second implication every $\beta$ sees $P$. Use
+$t=h$. Every $\beta$ sees one forcing $h$ by the consequence
+of \cite[Theorem 1]{joint}: the joint test can be taken with
+the additional premise forbidding such a point if it is
+absent. A five-vertex $\beta$ seeing $\alpha$ cannot see
+an $\alpha_P$. Thus only types 1 and 3 remain, with all
+outside access determined. Type 1 is the second row of the
+table. For type 3 take $D_0=\{g,j_0\}$ and add all three
+omissions $gw,j_0w,gj_0$. Every $\beta$ still sees $P$.
+The root sees $\alpha_P$ on $agj_0bc$, but each proper
+$\beta$ forces $h$. Requiring $B=z\lor h$ gives the lower
+bound of six since $\alpha_P$ needs at least five and occurs
+strictly.
+\end{proof}
+
+\section{The role of the condition on the fourth record}
+
+Without the condition that every $\beta$ sees $\alpha$,
+the graph of five-element witnesses can be disconnected.
+Take rows $0,1,2,3,4$ and columns $5,6$. At column 5
+only row 3 is positive. At column 6 exactly rows 1 and 3
+are positive. Take pure row omissions generated by
+$12,03,04$. Make $p$ true on pure columns and on mixed
+teams exactly when the row part forces $p$ and all signs
+are positive. Here $D,G,Q,N'$ hold. For $G$ the omitted
+pairs cannot have two positive signs at any one column.
+For $Q$ an active point forcing $N$ has an omitted pair
+with opposite signs at a column, hence sees $b_1$. For
+$N'$, a team of both signs with $W$ cannot retain the
+changing row with both columns. At either single column
+no positive row makes omitted pairs with both ends of a
+negative omitted pair. The same holds on the fixed rows
+with both columns. This excludes $L$.
+
+By the triple and quadruple tests the witness graph has
+the two components
+\[
+       \{01345,02345,01346,02346\},\qquad
+       \{01256,12356,12456\}.
+\]
+No pair across the display shares four vertices. The team
+$01235$ is a $\beta$ seeing no $\alpha$. This example concerns
+the five-element witnesses containing $\mathcal B,\mathcal X$.
+There is no conclusion here about every possible choice
+of a different family of witnesses.
+
+In particular, (4) leaves the case where both access tests
+$G',h$ can vary on the $\beta$ order, and the more general
+case where some $\beta$ has no $\alpha$ successor. It does
+not decide unrestricted Medvedev uniqueness.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{joint} \emph{A five-vertex test with arbitrary premises
+and the strict spectra of a minimal obstruction},
+\texttt{ml-joint-signs.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,506 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.01in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\up}{\mathord{\uparrow}}
+\title{A single Medvedev theorem and two terminal colours}
+\author{Research note}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a structurally complete intermediate logic $H$ with the disjunction
+property, equality with Medvedev logic is equivalent to the validity
+in $H$ of all Medvedev theorems in one letter and one regular parameter
+when the letter itself is replaced by an arbitrary Medvedev theorem.
+The main step is a two-colour minimization argument. A unary formula
+forces a sign at a fixed first part of a team to be independent of the
+second part. This allows a second part to be minimized while preserving
+two witnesses. Three letters in the final instance suffice. Every
+instance on just two letters belongs to $H$.
+\end{abstract}
+
+\section{Statement}
+Let $M_V$ consist of the nonempty subsets of a finite nonempty set $V$,
+ordered by reverse inclusion. Its worlds are called teams. Write $\ML$
+for validity on all $M_V$ under arbitrary persistent valuations. Let
+$H$ be a structurally complete intermediate logic with the disjunction
+property. We use $\mathsf{KP}\subseteq H\subseteq\ML$ \cite{woj}.
+For a marker $r$ write $C=\neg\neg r$, $W=\neg r$. The latter is
+expressible in $C$ alone. These are the two visible colours. On a
+simplex they say that all vertices in the current team have the
+corresponding terminal value of $r$.
+
+\begin{theorem}\label{main}
+The following are equivalent.
+\begin{enumerate}
+\item $H=\ML$.
+\item If $O(p,C)\in\ML$ uses only the letter $p$ and the regular
+parameter $C$, and $s\in\ML$, then $O(s,C)\in H$.
+\item Whenever $O(p,\neg\neg r)\in\ML$ and
+$s(r,y,z)\in\ML$, with no other letters in either expression,
+one has
+\[
+                     O(s(r,y,z),\neg\neg r)\in H .
+\]
+\end{enumerate}
+The input $s$ in condition 2 may use additional letters.
+In case of strict inclusion
+it can be chosen to omit the marker $r$ entirely.
+\end{theorem}
+
+If a construction uses $r$ also inside $s$, one may replace that
+occurrence throughout $s$ by a fresh letter. The resulting instance
+still fails in $H$, since identifying the markers restores the original.
+The implications from 1 to 2 and from 2 to 3 are immediate.
+Sections 2--4 prove that 2 implies 1. Section 6 establishes
+the same implication from 3.
+
+Write $\neg_J T=T\to J$. For a formula $A$, the translation $A_J$
+uses bottom $J$ and replaces each letter by the disjunction of $J$
+with its indicated reading. It preserves the three binary connectives.
+It holds wherever $J$ holds. On the order of points omitting $J$
+it gives the original evaluation in the readings, by induction on
+implication.
+
+\section{An observation on two colours}
+We use the following terms in $p,C$.
+\begin{align*}
+ a&=C\to p,& d&=W\to p,& e&=C\lor W,\\
+ E&=W\lor d,& F&=E\lor a,& R&=e\lor a,\\
+ D&=(a\land d)\to(e\lor p),&
+ Q&=d\to p,& j&=\neg_R\neg_R D\to(R\lor D),\\
+ L&=d\to\neg_R\neg_R D,& M&=d\to\neg_R D,&
+ G&=(L\to F)\lor(\neg_E Q\to F).
+\end{align*}
+For a binary formula $B$ put
+\[
+ \Phi=\neg\neg p\land
+       \bigl(d\to(j\to(D\lor\neg_R D))\bigr)\land
+       \neg_F\neg_F(L\lor M),
+ \qquad
+ O_B=\bigl(\Phi\land(B_E(a,Q)\to G)\bigr)\to G .
+\]
+
+\begin{lemma}\label{simplex}
+If $B\in\ML$, then $O_B\in\ML$.
+\end{lemma}
+\begin{proof}
+Suppose a team forces the premise of $O_B$ and omits $G$.
+Write $X,Y$ for its $C,W$ parts. For $i=0,1$, let $X_i$ be the
+nonempty subsets of $X$ at which $p$ has value $i$, and likewise
+for $Y_i$. Both parts are nonempty. Indeed the failures of $F$
+are exactly $X_0\times Y_0$, identifying a pair with its union.
+All singletons force $p$ by $\neg\neg p$. On mixed teams $a,d$
+test the two parts separately. The region omitting $R$ and forcing
+$d$ is $X_0\times Y_1$.
+
+Fix an inclusion-minimal $x\in X_0$. We claim that
+\[
+                    D(x,\{v\})\qquad(v\in Y)
+\]
+has constant truth value. Suppose two vertices disagree. If their
+pair belongs to $Y_1$, then above the team consisting of $x$ and
+this pair, the only strict successors omitting $R$ use the two
+individual vertices. Thus $D$ and $\neg_R D$ both fail at the
+team, while $j$ holds. Indeed $\neg_R\neg_R D$ fails there and
+can hold at a strict successor omitting $R$ only where $D$ holds.
+This contradicts the second conjunct of $\Phi$. If the pair belongs
+to $Y_0$ then it is inclusion-minimal there. The team is now maximal
+among failures of $F$. Hence it forces $L\lor M$ by the third
+conjunct. But at the two singleton successors $d$ holds, and relative
+to $R$ they are maximal. The two values of $D$ rule out both $L$
+and $M$, again a contradiction.
+
+By failure of $L\to F$, choose a witness in $X_0\times Y_0$
+forcing $L$ and shrink its first part to such a minimal $x$.
+At every vertex of its second part $D(x,\{v\})$ is true.
+By the claim this holds for every vertex of $Y$. It follows that
+$L(x,y)$ holds for every $y\in Y_0$, since all maximal successors
+omitting $R$ above any mixed $d$-successor still omitting $R$
+are of the indicated singleton form.
+
+Choose a witness $(x',y')$ to the failure of $\neg_E Q\to F$.
+Shrink $y'$ to a minimal $y_0\in Y_0$. The team $(X,y_0)$
+still omits $G$, using $(x,y_0)$ and $(x',y_0)$ as witnesses.
+Its successors omitting $E$ retain precisely $y_0$ together with
+an arbitrary nonempty part of $X$. They form $M_X$, so
+$B_E(a,Q)$ holds at $(X,y_0)$. This contradicts the premise.
+\end{proof}
+
+\section{The binary formula}
+Suppose $H\ne\ML$. Use the two-letter reduction of \cite{review}
+to choose
+\[
+       A(u,v)=(\neg\neg u\land(v\to u))\to A_0(u,v)
+                    \quad\text{in }\ML\setminus H.
+\]
+Put $T=A\lor u$. In the canonical prime-filter model of the free
+$H$-algebra choose a maximal failure $t$ of $T$ above a point
+forcing the premise of $A$ and omitting $A_0$. Such a point exists
+by failure of $A$. On that premise $u$ cannot hold at a failure
+of $A_0$, since $A_0(\top,v)$ is a unary Medvedev theorem and
+hence belongs to $H$ by unary agreement \cite{review}.
+Maximality follows by taking unions of chains of prime filters.
+On $Z=\up t$ we thus have $u$ dense, $v\le u$, both letters
+false at $t$, and $T$ true exactly off $t$.
+
+Use binary variables $b,q$ and the abbreviations
+\[
+  I=\neg q,\quad J=\neg\neg q,\quad h=I\to b,\quad
+  E'=I\lor h,\quad F'=E'\lor(J\to b).
+\]
+Set
+\[
+             B(b,q)=
+ \bigl(A_{E'}(J\to q,h\to b)\to F'\bigr)\to F'.
+\]
+Then $B\in\ML$. On a simplex at any failure of $F'$, both
+parts determined by the terminal values of $q$ omit $b$.
+Minimize the negative part omitting $b$, retaining the positive
+part. The team still omits $F'$ and its successors omitting $E'$
+form the simplex on its positive part. Thus the translated $A$
+holds there, as required.
+
+We now describe the valuations on a product of canonical cones.
+A tuple retains a nonempty set of coordinates and can advance or
+drop them independently, keeping at least one. Use copies of $Z$
+labelled $P,N,H_0$ and singleton factors $n,k,l$. The visible
+$C$-side consists of $P,N,n,k$, the $W$-side of $H_0,l$.
+Write $X,Y$ for the respective products. For each label $i$
+write $g_i$ for the regular test of having just that label,
+$m_i$ for its absence, and $[i]D=g_i\to D$. These tests are
+implemented by a finite partition of Boolean marker assignments.
+Give each factor its own assignment, with the bit of $r$ specifying
+the visible side. Give $u,v$ their original values in each copy,
+true on singletons, and use conjunction across retained coordinates.
+Then $[i]D$ reads $D$ on the indicated single factor if present
+and is vacuous otherwise.
+
+These valuations validate all theorems of $H$ by the product
+argument of \cite[Section 5]{it}. Briefly the free frame with a
+fresh tag maps boundedly to the product of two free frames by
+taking least restrictions to the complementary guards and forgetting
+the tag, using two-tag amalgamation. Iterate and restrict to the
+cone of the prescribed roots, using terminal points for singletons.
+Conditional coordinate truths pull back to implications from tags,
+and absence tests to guards. Thus we only use valuations pulling
+back to formulas.
+
+Put
+\[
+ T_i=[i]T,\qquad K=T_N\lor m_n,\qquad
+ U=T_P\land(K\lor m_k)\land(K\lor[P]v),\qquad
+ Q_0=m_N\land m_n\land m_k\land[P]u .
+\]
+The test $Q_0$ ignores the $Y$-coordinates. On $X$ it requires a
+pure $P$ point forcing $u$. Thus on $X$ we have $Q_0\le U$ and $Q_0\le T_N$.
+Consider $B(U,Q_0)$ there. The positive colour of $Q_0$ is
+exactly $P$, by density of $u$. The other three labels are
+negative. On the pure negative part $U$ fails exactly when
+$N$ is at $t$ and both $n,k$ are present. Hence the failures
+of $E'$ are precisely the tuples retaining those three entries
+and an arbitrary point $z$ of $P$. There $J\to q$ reads $u(z)$,
+and $h\to b$ reads $v(z)$. Indeed if $v(z)$ holds then $T_P$
+persists, and $h$ ensures $K\lor m_k$ at each successor.
+If $v(z)$ fails, drop just $k$ to obtain $h$ without $U$.
+This copy of $Z$ has only its root omitting $F'$, since the
+pure $P$-test reads $T_P$. At that root the translated $A$
+fails. Thus $B(U,Q_0)$ fails at the root of $X$.
+
+\section{Checking the outer observation}
+Define the single input
+\[
+       V=T_{H_0}\lor m_l,\qquad
+       s=U\land V\land
+          \bigl(e\lor(T_N\land(Q_0\lor T_{H_0}))\bigr).
+\]
+Each of $U,V,T_N,T_{H_0}$ belongs to $\ML$, so $s\in\ML$.
+Evaluate $O_B$ with $p=s$. Its pure values are $U,V$ respectively.
+The only failure of $V$ on $Y$ is the full root $y_0$.
+Thus the points omitting $E$ are the copy $(x,y_0)$ of $X$,
+where $a$ reads $U$ and $Q$ reads $Q_0$. Indeed $Q_0$ implies
+$U,T_N$ there, so suffices for $d\to p$ on mixed successors,
+and pure successors satisfy the implication as well. If $Q_0$
+fails, drop just $l$ to make $d$ true while $p$ fails.
+Therefore $B_E(a,Q)$ fails at the full root.
+
+Write $X_0,X_1,Y_0,Y_1$ as in Lemma~\ref{simplex} for the pure
+values. Every point has a terminal extension and every terminal point forces
+$s$, proving $\neg\neg p$.
+For $(x,y)\in X_0\times Y_1$ the following facts suffice.
+\begin{enumerate}
+\item If $N$ is retained at $t$ in $x$, then $D$ fails.
+Keep only that coordinate of $x$ and retain $y$. This gives
+$U,V$ true but $T_N$ false, hence a mixed failure of $p$.
+\item If $N$ is absent or strictly above $t$ and $y$ is terminal,
+then $D$ holds. Both $T_N,T_{H_0}$ hold and persist, so $U,V$
+suffice for $p$ at mixed successors.
+\end{enumerate}
+
+We verify the second conjunct of $\Phi$. Suppose $D$ and
+$\neg_R D$ both fail at a point of $X_0\times Y_1$.
+If $\neg_R\neg_R D$ holds, $j$ already fails. Otherwise there
+are successors still omitting $R$ forcing $D$ and $\neg_R D$,
+respectively. The first requires $P$ retained at $t$, since
+by fact 1 the $N$-test is true there and $U$ is false.
+The second requires $K$ false. Indeed if $K$ holds at such
+a successor, $P$ must be at $t$ there. Keep just $P$ and
+advance the other side to a terminal point to obtain $D$
+by fact 2, still omitting $R$. The original tuple therefore
+retains $P,N$ at $t$ and $n$. Drop $n$ alone. At this point
+$U$ is still false and $D$ fails by fact 1. Yet $K$ now holds,
+so every successor omitting $R$ keeps $P$ at $t$ and can
+reach $D$ by the same argument. Thus $\neg_R\neg_R D$ holds
+there, disproving $j$ at the original point.
+
+At a failure of $F$ retaining $P$ at $t$, keep only this
+coordinate on the first side. This gives $L$ by fact 2.
+Otherwise every successor still omitting $R$ must keep $N$
+at $t$, since $U$ fails there. Hence $M$ holds by fact 1.
+This proves $\neg_F\neg_F(L\lor M)$, and also shows that any
+failure of $F$ forcing $L$ must retain $P$ at $t$. For the last
+claim use a terminal second coordinate to see that $L,M$ cannot
+both hold at a failure of $F$.
+
+Finally at a failure of $F$ forcing $\neg_E Q$ the first
+coordinate has no $P$-part, by density of $u$. Therefore it
+retains $N$ at $t$ and both $n,k$. The two witnesses required
+to omit $G$ together require every coordinate at its root.
+Conversely the full root sees both witnesses, by keeping
+just $P$ or just $N,n,k$ on the first side. It is thus the
+unique failure of $G$. Since $B_E(a,Q)$ fails there, we obtain
+$B_E(a,Q)\to G$ throughout the product. The full root refutes
+$O_B(s,C)$, proving Theorem~\ref{main} by Lemma~\ref{simplex}.
+
+
+\section{The number of underlying letters}
+
+One can impose a bound on the letters in the final instance.
+Here the visible regular parameter may be
+$C=\neg\neg R_0$ for any Boolean description $R_0$ in the same
+underlying alphabet as $s$. The condition $O(p,\neg\neg r)\in\ML$
+is tested with $p,r$ independent before this substitution.
+
+\begin{theorem}\label{bound}
+In condition 2 of Theorem~\ref{main} it suffices to test instances
+$O(s,\neg\neg R_0)$ on three underlying letters. On at most two
+underlying letters every such instance belongs to $H$, irrespective
+of uniqueness. In the original formulation with an independent
+marker, $s$ itself may be restricted to three letters.
+\end{theorem}
+
+\begin{proof}
+We first show that two letters cannot detect strict inclusion by
+this test. In the free frame on the underlying letters, partition
+the terminal assignments according to the bit $R_0$. At least
+one part does not contain the all-ones assignment. In that part
+no two distinct assignments share a positive bit. We show that
+every Medvedev theorem on the underlying letters holds throughout
+the corresponding pure side.
+
+Indeed at any point $z$ of this side, take one factor for each
+terminal assignment above it, namely the cone of the least
+restriction to that assignment. Least restrictions exist by
+$\mathsf{KP}$. The cone of $z$ maps boundedly to the product
+with coordinate deletion, by sending each point to its nonempty
+list of such restrictions. To lift a tuple of advances, first
+restrict to the union of the requested assignments and then use
+complementary-guard amalgamation inductively. On a tuple retaining
+more than one coordinate each underlying letter is false, since
+a true letter would give a common positive bit. Thus this map
+preserves the valuation with all mixed letters false.
+
+Each single factor has constant terminal assignment. Every finite
+list of observations in it can be matched at a finite simplex.
+Letters with negative bit are false, and those with positive bit
+are jointly true cofinally. The usual filtration by subformulas
+therefore has a greatest class, and every finite rooted order
+with a greatest point is a bounded image of a simplex
+\cite{review}. This can be applied simultaneously to match any
+fixed implication depth, since on a finite alphabet there are
+only finitely many inequivalent formulas of bounded depth.
+Products of the matches preserve the same depth at the root.
+For depth zero this follows from the mixed valuation. For the
+inductive step, points agreeing to depth $j+1$ have the same
+set of depth-$j$ successor types, by the implications testing
+absence of individual types. Match the retained coordinate
+successors independently and apply induction to the new tuple.
+A product of finite simplices with deletion is the simplex on
+their disjoint union. This proves the assertion about the pure
+side.
+
+In particular all failures of $s$ then have the other colour
+in common. The common-colour realization theorem \cite{common}
+gives the required transfer. If only one visible colour occurs,
+the same result applies immediately. All arguments can be run
+on the countably generated frame with the partition by the
+specified underlying letters.
+
+For the converse we describe the preceding construction using
+only $x,y,z$. Use the following partition of their eight terminal
+assignments. In each of the first three factors the symbols
+$u,v$ denote the source valuations on $Z$.
+\[
+\begin{array}{c|c|c|c}
+ \text{factor}&\text{assignments}& (x,y,z)\text{ on the factor}
+                                      &\text{visible colour}\\ \hline
+ P&110,111&(u,1,v)&C\\
+ N&100,101&(u,0,v)&C\\
+ H_0&010,011&(0,u,v)&W\\
+ l&000&(0,0,0)&W\\
+ c&001&(0,0,z_c)&C
+\end{array}
+\]
+Here $c$ is a two-vertex simplex replacing the two singleton
+factors $n,k$ together. Give $z_c$ truth at the singletons only.
+On a tuple use the conjunction of the coordinate values of
+each underlying letter. These valuations pull back to formulas
+by the same product argument, using a pair of singleton
+coordinates for the last factor and their absence tests to
+express $z_c$. The table gives exactly the required tests of
+which factors are present, since $u$ holds at every terminal
+point of $Z$. Take $R_0$ to describe the union of the $C$-rows.
+
+Use $T_P=[P]T(x,z)$, $T_N=[N]T(x,z)$ and
+$T_{H_0}=[H_0]T(y,z)$. In the preceding expressions replace
+$[P]u,[P]v$ by $[P]x,[P]z$, and replace $m_n,m_k$ by
+$m_c,[c]z$, respectively. These are formulas in the three
+letters. All conjuncts defining $s$ still contain a Medvedev
+theorem as before. To check the change in the order, the pure
+negative failure on the first side now requires $N$ at $t$ and
+the entire $c$-team. The witness obtained by dropping $k$
+keeps one vertex of $c$ instead, making $[c]z$ true while
+$m_c$ remains false. In the verification of $\Phi$, dropping
+$n$ to make $K$ true now means dropping the whole $c$-part.
+The retained $P,N$ still give the same failure of $D$ and
+the same access to truth of $D$. Finally, the negative witness
+for failure of $G$ requires the whole $c$-team, and the positive
+witness requires $P$ at $t$ as before. These checks preserve the
+unique failure of $G$ and the two successive readings of $A$.
+Thus $O_B(s,\neg\neg R_0)$ fails. Replacing the outer parameter
+by $\neg\neg r$ with $r$ fresh preserves nontheoremhood by
+specialization, leaving $s$ in its three underlying letters.
+\end{proof}
+
+In particular the restriction on the number of letters concerns
+the entire instance. The last assertion gives an upper bound for
+the input alone when the marker is independent. The proof gives
+no lower bound of three for that different count.
+
+
+\section{Using a single letter as the marker}
+In fact the visible test in the three-letter bound may be
+$\neg\neg r$ for one of the three letters $r,y,z$ in the
+input itself. We give the modification since it dispenses with
+a change of visible partition. We keep the source $A,T,Z$ of
+Section 3.
+
+We need a factor $N$ in which $r,y$ are dense. On this factor
+write
+\[
+ t_0=T(r,z),\qquad
+ k_0=t_0\lor y\lor(y\to t_0),\qquad
+ b_0=\rho_{t_0}(y).
+\]
+Here $t_0$ is a formula, distinct from the point $t$ of Section 3.
+The order relations $t_0\le k_0\le b_0$ follow from the unary
+calculation, or directly from the relative definitions.
+We claim there is a canonical cone with the following properties.
+\begin{enumerate}
+\item $b_0$ holds everywhere except at the root.
+\item Some strict successor of the root omits $k_0$.
+\item Every failure of $k_0$ has a successor forcing $k_0$
+while still omitting $t_0$.
+\end{enumerate}
+To obtain a failure of $b_0$, take a product of three copies
+of $Z$ with deletion. Give $r,z$ the values of $u,v$ by
+conjunction, and put
+\[
+ y=[3]T(u,v)\land\bigl([1]T(u,v)\lor[2]T(u,v)\bigr)
+\]
+using the three hidden tags, with the same conjunctive values
+of $u,v$. All these values pull back to formulas. Both $r,y$
+are dense. On the pure third root $t_0$ fails and $y\to t_0$
+holds. On the pair of the first two roots $t_0$ fails by
+projection and $y$ fails, but every strict successor of that
+pair forces $y$. Thus on the order omitting $t_0$, the latter
+pair forces double negation of $y$ without $y$, and the third
+root forces its negation. The triple omits $b_0$.
+
+Pass to the canonical theory of this valuation and maximize the
+failure of $b_0$ there, keeping density of $r,y$. This gives 1.
+Failure of $\rho$ on the relative order supplies a successor
+forcing relative double negation without $y$, which forces
+$b_0$ and omits $k_0$. This proves 2. Failure of $y\to t_0$
+gives 3 at once.
+
+Now take factors $P,N,H_0,l$ with terminal tests on the first
+two bits $(r,y)$ equal respectively to $10,11,01,00$.
+On $P$ use $(r,y,z)=(u,0,v)$, on $H_0$ use $(0,u,v)$,
+on $N$ use the cone just constructed, and on $l$ use zeros.
+Give mixed tuples the conjunction of their coordinate values.
+Thus $C=\neg\neg r$ selects exactly $P,N$. Use
+\[
+ T_P=[P]T(r,z),\qquad T_{H_0}=[H_0]T(y,z),\qquad
+ T_N=[N]t_0,\quad K=[N]k_0,\quad B_N=[N]b_0 .
+\]
+In Section 3 replace $U,Q_0$ by
+\[
+ U=T_P\land B_N\land(K\lor[P]z),\qquad
+ Q_0=m_N\land[P]r .
+\]
+Keep $V,s$ of Section 4 with these replacements. All tests in
+$s$ now use only $r,y,z$, and $s\in\ML$ since $t_0,k_0,b_0$
+are Medvedev theorems.
+
+Here is the check of the affected steps. On the pure negative
+part of the first side, $U$ is exactly $b_0$. Property 1
+therefore fixes $N$ at its root on the inner active copy.
+There the reading $h\to b$ gives $v$ as before. In fact $h$
+requires $B_N$, and if $v$ fails one may advance $N$ to
+a strict failure of $k_0$ by property 2. At that point $h$
+holds and $U$ fails. For the outer calculation, if $T_N$
+fails at the first coordinate of a pair in $X_0\times Y_1$,
+one can advance $N$ to a point forcing $b_0$ but omitting
+$t_0$, using property 2 when necessary. Retain only this
+coordinate on the first side. It forces $U$ and omits $T_N$,
+giving fact 1 of Section 4. Fact 2 there uses only persistence
+of $T_N$ and the terminal truth of $T_{H_0}$ and is unchanged.
+In the proof concerning $j$, a failure of $K$ can be advanced
+to truth of $K$ while preserving failure of $T_N$ by property 3.
+This replaces dropping $n$, while keeping the $P$-root.
+Finally a failure of $F$ forcing $\neg_E Q$ again has no
+$P$-coordinate. It must keep the root of $N$ by property 1.
+Together with the positive witness this fixes the whole root,
+as required. This proves the asserted version with $C=\neg\neg r$.
+
+\section{What remains}
+For a fixed candidate $H$, consider the following implication.
+For all formulas $O(p,\neg\neg r)$ and $s(r,y,z)$,
+\[
+ O(p,\neg\neg r),\ s(r,y,z)\in\ML
+ \quad\Longrightarrow\quad O(s(r,y,z),\neg\neg r)\in H .
+\]
+By Section 5, the assertion holds if $s$ uses only $r,y$.
+Section 6 shows that the assertion as displayed would give
+uniqueness. The proof uses a separator in order to construct a
+failed instance. It does not supply a separator unconditionally.
+Establishing the implication for every candidate, or exhibiting
+a candidate with a failed instance, remains necessary.
+
+\begin{thebibliography}{9}
+\bibitem{common}\emph{A common terminal colour and finite simplex realization},
+companion note, \texttt{ml-common-colour.tex}.
+\bibitem{review}\emph{Finite frames and free algebras in Friedman's
+Problem 41}, companion review, section on a single unary conclusion.
+\bibitem{it}\emph{Iterating a single substitution with regular
+parameters in the Medvedev uniqueness problem}, companion note.
+\bibitem{woj} P. Wojtylak, \emph{On a problem of H. Friedman and its
+solution by T. Prucnal}, Reports on Mathematical Logic 38 (2004), 69--86.
+\end{thebibliography}
+\end{document}

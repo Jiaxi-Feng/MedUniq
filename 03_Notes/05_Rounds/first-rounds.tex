@@ -1,0 +1,722 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={The first rounds of elimination below Medvedev logic},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}Finite rounds}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 27 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Req}{\mathcal J}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\Ter}{\operatorname{Ter}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\nil}{\mathord{\partial}}
+\newcommand{\rr}{\mathbin{\upharpoonright}}
+\newcommand{\st}{\mathbin{\ast}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\rightI}{\mathcal R_I}
+\newcommand{\finit}{\mathcal W}
+\newcommand{\extcl}{\mathcal E_I}
+\newcommand{\univI}{T_I}
+\newcommand{\fml}{\mathcal L}
+\newcommand{\al}{\Sigma}
+\newcommand{\mo}{m_i}
+\newcommand{\kw}{k}
+\newcommand{\oi}{\overline i}
+\newcommand{\RI}{\mathcal R_i}
+\newcommand{\vis}{\mathcal V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cw}{\operatorname{cw}}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\RG}{\mathcal R_G}
+\newcommand{\EG}{\mathcal E_G}
+\newcommand{\TG}{T_G}
+\newcommand{\mg}{m_G}
+\newcommand{\cls}{\mathcal C}
+\newcommand{\fs}{\mathcal S}
+\newcommand{\paral}{\mathrel{\Vert}}
+\newcommand{\ade}{\mathord{+}}
+\newcommand{\terset}{D}
+\newcommand{\full}{K}
+\newcommand{\tc}{\mu}
+\newcommand{\ineq}{\mathrel{\not\le}}
+\newcommand{\ep}{\mathcal E}
+\newcommand{\proj}{\rho}
+\newcommand{\rk}{\lambda}
+\newcommand{\rrf}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\amin}{a_*}
+\newcommand{\bmin}{b_*}
+\newcommand{\ma}{\mathcal M}
+\newcommand{\ca}{\mathcal A}
+\newcommand{\cb}{\mathcal B}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\Min}{\operatorname{Min}}
+\newcommand{\bx}{\mathsf X}
+\newcommand{\by}{\mathsf Y}
+\newcommand{\bp}{\mathsf P}
+\newcommand{\bq}{\mathsf Q}
+\newcommand{\bn}{\mathsf N}
+\newcommand{\bb}{\mathsf B}
+\newcommand{\nr}[1]{\neg_{#1}}
+\newcommand{\HG}{H_0}
+\newcommand{\pro}{\mathbin{\odot}}
+\newcommand{\ii}{\mathsf I}
+\newcommand{\jj}{\mathsf J}
+\newcommand{\mone}{m}
+\newcommand{\fail}{\not\Vdash}
+\newcommand{\fla}{\mathsf T}
+\newcommand{\Sb}{\mathcal S}
+\newcommand{\pen}{\mathcal P}
+\newcommand{\htest}{\mathsf H}
+\newcommand{\br}[1]{[#1]}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ax}{\mathsf A}
+\newcommand{\tp}{\mathrm{tp}}
+\newcommand{\NW}{\mathsf W}
+\newcommand{\halt}{\mathbf 0'}
+\newcommand{\data}{\mathsf D}
+\newcommand{\slot}{\mathsf S}
+\newcommand{\aux}{\mathsf L}
+\newcommand{\HH}{\mathsf{H}}
+\newcommand{\VV}{\mathsf{V}}
+\newcommand{\TT}{\mathsf{T}}
+\newcommand{\FR}{\mathsf{F}}
+\newcommand{\CPC}{\mathsf{CPC}}
+\newcommand{\FP}{\mathsf{A}^{\flat}}
+\newcommand{\leg}{\mathsf{Leg}}
+\newcommand{\gen}{\mathcal{W}}
+\newcommand{\dd}{\delta}
+\newcommand{\cst}{\operatorname{cost}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\KP}{\mathsf{KP}}
+\newcommand{\om}{\mathrel{\not\Vdash}}
+\newcommand{\ham}{\mathbin{\#}}
+\newcommand{\gd}{G}
+\newcommand{\SU}{\mathsf{SU}}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\Km}{K}
+\newcommand{\Rol}{\mathcal R}
+\newcommand{\Ax}{\mathcal D}
+\newcommand{\CI}{\mathcal C}
+\newcommand{\Fm}{\mathrm{Fm}}
+\newcommand{\ups}{\operatorname{Up}}
+\newcommand{\Cl}{\operatorname{cl}}
+\newcommand{\Om}{\Omega}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 27 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries The first rounds of elimination below Medvedev logic\par}
+\vspace{5pt}
+{\large\color{slate}Finite axioms for bounded right tests and a common undecidable fragment\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+Starting with all intermediate logics below or equal to
+Medvedev logic that have the disjunction property, require
+each individual structural-completeness test to be attainable
+in every neighbourhood. Already the first derivative agrees
+with Medvedev logic on the whole right fragment and on a
+common $\Pi^0_1$-complete family. The proof gives a finite
+effective basis for right tests of each bounded weight.
+After three rounds every surviving logic contains strong
+union. From that point a round can answer any finite list
+of simultaneous tests in a single approximating logic. We
+distinguish this assertion from the existence of fixed
+witnesses at a limit stage. The equality $K_\omega=\{\ML\}$
+is left open.
+
+\section{The question about finite rounds}
+
+We use countably many letters, the intuitionistic connectives
+and constants. By an intermediate logic we mean a set of formulas
+between $\IPC$ and classical logic closed under uniform substitution
+and modus ponens. Write DP for the disjunction property. Use SC
+for structural completeness with single conclusions and finite
+premise sets, equivalently
+\[
+       A\to B\notin L\quad\Longrightarrow\quad
+      (\exists\sigma)\ \sigma A\in L,\quad \sigma B\notin L.
+\]
+We write $\ML$ for validity on all finite simplices
+$M_V=(2^V\setminus\{\emp\},\supseteq)$, $0<|V|<\infty$.
+A point is called a team. Letters persist to subteams.
+The logic $\ML$ has DP by combining two countervaluations on
+disjoint faces. For SC take a team forcing $A$ and omitting $B$
+and send the Boolean masks on fresh bits onto its vertices.
+For each letter take the disjunction, over the subteams forcing
+it, of the regular tests for containment in the indicated vertex
+set. Such a test is double negation of the Boolean description.
+Every team of every input simplex maps to the set of labels of
+its vertices, and every nonempty subset of that image lifts to
+a subteam. This proves the substituted premise and preserves
+failure of the conclusion on a simplex with one vertex for each
+label. Conversely any intermediate logic with DP and SC is
+contained in $\ML$ by Wojtylak's bound \cite{woj}.
+
+We study the derivative of \cite[Section 2]{game}. On the
+space of sets of formulas give each membership coordinate
+the discrete topology. Write $[F]=\{L:F\in L\}$ and set
+\[
+ \begin{aligned}
+ K_0&=\{L\subseteq\ML:L\text{ is intermediate with DP}\},\\
+ O_{A,B}&=[A\to B]\ \cup\
+              \bigcup_\sigma\bigl([\sigma A]\setminus[\sigma B]\bigr),\\
+ K_{\alpha+1}&=\bigcap_{A,B}\Cl(K_\alpha\cap O_{A,B}),
+       &K_\lambda&=\bigcap_{\alpha<\lambda}K_\alpha
+                               \quad(\lambda\text{ limit}).
+ \end{aligned}
+\]
+All $K_\alpha$ are compact and decreasing. The initial set
+is closed because violations have finite certificates, and
+the operations preserve closedness. Each SC member survives.
+As proved in \cite{game}, the sequence becomes stationary at
+a countable ordinal. Indeed each strict drop loses a previously
+occupied basic cylinder. At stationarity every $O_{A,B}$ is
+relatively open dense, so by Baire their intersection is dense.
+The stationary set is exactly the closure of the SC members.
+
+The question in this note is stronger than uniqueness.
+By compactness it asks whether
+\begin{equation}\label{finite}
+  \forall F\in\ML\quad\exists n<\omega\quad
+                 \forall L\in K_n\quad F\in L .
+\end{equation}
+In fact $K_n\setminus[F]$ are nested compact sets.
+A different survivor at $\omega$ would disprove \eqref{finite}.
+It would not by itself give another SC logic.
+
+\section{Rules with finite commitments}
+
+Write $\Gamma\Vdash_\alpha D$ when every $L\in K_\alpha$
+containing the finite list $\Gamma$ contains $D$. We may
+combine any finite list of omissions into the omission of
+their disjunction, by DP. Use $\bot$ for an empty list.
+
+\begin{proposition}\label{rule}
+A member $L$ of $K_\alpha$ belongs to $K_{\alpha+1}$
+exactly when it satisfies all the following rules on
+membership, with arbitrary finite $\Gamma$ and formulas
+$A,B,D$:
+\[
+ \frac{\displaystyle
+       \forall\sigma\quad \Gamma,\sigma A\Vdash_\alpha
+                                      D\lor\sigma B}
+      {\displaystyle
+       \Gamma\subseteq L\ \Longrightarrow\
+                           D\lor(A\to B)\in L}.
+\]
+\end{proposition}
+\begin{proof}
+If the bottom condition fails, fix $\Gamma$ true and
+$D,A\to B$ false in a neighbourhood of $L$. Membership in
+the derivative supplies there a witness in $K_\alpha$,
+contrary to the top condition. Conversely a failed closure
+test gives such a neighbourhood, adjoining the omission of
+$A\to B$ explicitly. If the top condition fails, its witnessing
+logic in $K_\alpha$ with $\sigma A$ true and $D,\sigma B$
+false automatically omits $A\to B$ by substitution. It meets
+the required open test, a contradiction.
+\end{proof}
+
+Thus one may first prove a finite list of laws in $K_1$,
+then require the approximant in $K_0$ to satisfy the same
+laws, \emph{without a second round}. The list must be
+available before the new substitution is known. The next
+section supplies a way to do this for an infinite fragment.
+
+\begin{lemma}\label{regular}
+Let $G$ be a regular formula, that is, $\neg\neg G\to G$
+is intuitionistically valid. If $G\to D\notin L$ for an
+intermediate logic $L$, there is a substitution $\theta$
+with $\theta G\in\IPC$ and
+$\IPC\vdash G\to(R\leftrightarrow\theta R)$ for all $R$.
+In particular $\theta D\notin L$.
+\end{lemma}
+\begin{proof}
+Choose a Boolean assignment $a$ making $G$ true. Otherwise
+$\neg G$ belongs to $\IPC$ by Glivenko's theorem. For letters
+of $G$ put $\theta p=G\to p$ if $a(p)=1$ and
+$\theta p=G\land p$ otherwise. Fix the other letters. Under
+$G$ the substitution fixes all formulas. Classically $\theta G$
+is true, since outside $G$ its inputs read $a$. Thus
+$\IPC\vdash\neg\neg\theta G$, and regularity proves
+$\theta G$.
+\end{proof}
+
+For any DP logic the rule
+$G\to(R\lor S)\,/\, (G\to R)\lor(G\to S)$ is admissible
+when $G$ is regular by the lemma. Hence all of $K_1$
+contains the Kreisel--Putnam axiom, by taking $G=\neg p$
+and using Proposition~\ref{rule}. In particular $K_1$ is a
+proper subset of $K_0$. For a direct failure in $\IPC$ take
+a root with three terminal successors labelled by just
+$p$, just $R$ and just $S$, respectively, with $R,S$
+distinct fresh letters.
+
+\section{A finite basis at every bounded weight}
+
+A right formula is generated from $\bot,\top$ by meets,
+joins and implications $A\to R$ with arbitrary antecedent
+and right consequent. The weight $b$ is one on the constants,
+maximum at meets, sum at joins and the consequent's weight
+at implications. The indicated construction, treating the
+antecedent as opaque, is preserved by substitution. The
+right formulas of weight at most $k$ form $\Rol_k$.
+
+On a simplex a failure of a right formula has a subteam
+witness of size at most its weight \cite{game}. At a meet
+take a failed conjunct. At a join take the union of two
+witnesses. At an implication take a witness to failure and
+shrink it for the consequent, retaining the antecedent.
+
+For a finite alphabet use the space $X$ of prime filters of
+the free $L$-algebra ordered by inclusion, with the usual
+truth lemma. Any formula absent at a point has a maximal
+omission above it by unions of chains. Each point of a
+valued simplex defines such a prime theory when $L\subseteq\ML$.
+We use finite partitions only on the small cones obtained below.
+
+\begin{lemma}\label{shapes}
+For $k\ge1$ there is an effective finite list of schemes
+$S$ in $\Rol_k$ with the following property. If $R\in\Rol_k$
+fails at a point, some instance $S'$ of one of the schemes
+fails there and $\IPC\vdash R\to S'$.
+\end{lemma}
+\begin{proof}
+Take binary trees on at most $k$ leaves. At a leaf use
+$a\to\bot$, and at an interior node $a\to(S_1\lor S_2)$,
+using a separate variable $a$ at each node. Carry a
+conjunction of previous antecedents, initially $\top$.
+At an implication pass to a refuting extension, conjoining
+its antecedent to the carried formula. At a meet choose a
+failed conjunct. At a disjunction take the carried formula
+as $a$ and restart each failing disjunct there with empty
+context. At $\bot$ use the carried formula as $a$. The case
+$\top$ cannot occur. The displayed implication follows by
+currying, weakening a meet and monotonicity of a join.
+The leaf count follows from the weight recursion.
+\end{proof}
+
+A bounded map is increasing and maps each cone onto the
+cone of its image. A cover below means a bounded surjection.
+
+\begin{theorem}\label{basis}
+One can compute a finite set $\Ax_k\subseteq\ML\cap\Rol_k$
+such that for any intermediate $L\subseteq\ML$ the following
+are equivalent.
+\begin{enumerate}[label=(\roman*)]
+\item $\Ax_k\subseteq L$.
+\item For every finite alphabet and every $R\in\Rol_k$ on
+it, each maximal omission of $R$ in $X$ has its entire cone
+covered by a simplex with at most $k$ vertices.
+\item $\ML\cap\Rol_k\subseteq L$.
+\end{enumerate}
+This assertion does not require DP.
+\end{theorem}
+\begin{proof}
+We describe the tests. Put $N=2^k-1$. First force the size
+bound $N$ on cones. For $N+1$ different Boolean patterns
+on $d=N$ fresh bits let $J_i$ be
+the implication from all true bits of pattern $i$ conjoined
+to all false bits of that pattern disjoined. An omission
+means the pattern occurs at a successor. For each scheme
+$S$ of Lemma~\ref{shapes} include
+\begin{equation}\label{count}
+           \left(\bigwedge_{i=1}^{N+1}(J_i\to S)\right)\to S
+\end{equation}
+as a test, using \emph{all} choices of $N+1$ different
+patterns. This test is in $\ML$. A refutation shrinks to a
+team of at most $k$ vertices still omitting $S$ and retaining
+the premise. Thus all $J_i$ fail there, impossible among at
+most $N$ subteams.
+
+The choice $d=N$ suffices for arbitrary cones. Take a
+linear extension of $N+1$ different points, smaller ones
+first. For each point except the first choose a conjunction
+of formulas true there separating it from all earlier ones.
+The resulting $N$ tests give the points different patterns.
+
+Next enumerate all rooted orders $P$ with $|P|\le N$ which
+are not covered by any simplex with at most $k$ vertices.
+This is a finite decidable search. Give every upset $U$ of
+$P$ a fresh name $z_U$. Let $\Delta_P$ record all constant
+and binary operation tables of $\ups(P)$ by equivalences,
+including the table of implications. For its root $r$ put
+$o=P\setminus\{r\}$. For each $S$ include
+\begin{equation}\label{diagram}
+           \big(\Delta_P\land(z_o\to S)\big)\to S .
+\end{equation}
+A simplex refutation would shrink as above, still omitting
+$z_o$. On the resulting simplex each point determines the
+unique element $a$ of $P$ at which membership in the upsets
+agrees with all names there. Indeed the names true at the
+point give a prime filter of the finite upset lattice.
+The resulting map is increasing. If $b\ge a$, implication
+from $\up b$ to $(\up b)\setminus\{b\}$ fails at $a$, so
+the corresponding names give an extension mapped to $b$.
+The omission of $z_o$ gives root image $r$. This is a
+forbidden cover, proving membership of \eqref{diagram}
+in $\ML$.
+
+To prove (i) implies (ii), let $x$ be a maximal omission
+of $R$. Choose $S'$ as in Lemma~\ref{shapes}. It too holds
+at every strict successor. If $\up x$ had more than $N$
+points, use the separating formulas as bits, with the
+patterns of those points, in \eqref{count}. All $J_i$ fail
+at $x$ and $S'$ is true strictly above $x$, a contradiction.
+Now $P=\up x$ is finite. Every upset of $P$ has a formula
+naming it on $P$, by a finite disjunction of conjunctions of
+formulas separating members from nonmembers. At $x$ the
+full table holds and $z_o\to S'$ holds by maximality.
+Thus \eqref{diagram} forces the required cover.
+
+For (ii) implies (iii), any missing $R$ has a maximal
+omission. The cover pulls its valuation back to a simplex
+countermodel. Finally (iii) implies (i) by construction.
+\end{proof}
+
+\section{One round suffices at every weight}
+
+\begin{theorem}\label{right}
+Every $L\in K_1$ agrees with $\ML$ on all right formulas.
+Moreover the conclusion of Theorem~\ref{basis}(ii) holds
+there for every $k$.
+\end{theorem}
+\begin{proof}
+Proceed by induction on $k$. At weight one the only scheme
+is $a\to\bot$. A refutation at a maximal omission forces $a$
+there, so the point is terminal. Equivalently all classically
+valid negations already belong to $\IPC$.
+For $k>1$ we can ask a $K_0$ approximant to contain the
+whole finite set $\Ax_{k-1}$ by induction.
+
+Suppose $R\in\ML\cap\Rol_k$ is absent from $L\in K_1$.
+At a point omitting it use Lemma~\ref{shapes}. The resulting
+instance belongs to $\ML$ and is absent from $L$. The leaf
+case is impossible, so it has form
+\[
+                  A\to(R_1\lor R_2),\qquad
+                                b(R_1),b(R_2)<k .
+\]
+By the first derivative there exist $M\in K_0$ with
+$\Ax_{k-1}\subseteq M$ and a substitution $\sigma$ with
+$\sigma A\in M$ and $\sigma(R_1\lor R_2)\notin M$.
+Since $M\subseteq\ML$, we obtain $\sigma(R_1\lor R_2)\in\ML$.
+By DP of $\ML$ one of the two substituted disjuncts lies
+in $\ML$. Its weight is still below $k$, so it belongs to
+$M$ by Theorem~\ref{basis}. This is a contradiction.
+\end{proof}
+
+In particular the number of nestings of implication on
+the right is immaterial for this derivative. The finite
+basis is used before the substitution is chosen. Agreement
+for any preselected finite list of substituted disjuncts
+would not suffice.
+
+\subsection{A direct edge argument}
+
+Here is a shorter reason for one small case used below.
+Scott's law
+\[
+ ((\neg\neg p\to p)\to(p\lor\neg p))\to
+                                 (\neg p\lor\neg\neg p)
+\]
+belongs to $K_1$ in the sense of common membership. It holds
+on simplices since a team with both terminal signs contains
+a mixed edge refuting the outer premise. A first-round witness
+would prove the substituted premise in $\ML$ and omit the
+conclusion in a sublogic, impossible since one of the two
+negations would be classically valid. In any finite-alphabet
+prime-filter model validating Scott and Kreisel--Putnam,
+every maximal mixed point for two complementary regular
+colours has an actual two-vertex cone.
+
+Indeed all strict extensions of such a point are pure.
+If some pure point is not terminal, take a formula $V$
+absent there and present at a strict extension. The dense
+formula $V\lor\neg V$ fails at that pure point. With $G$
+the guard for its colour, read $p=G\land(V\lor\neg V)$.
+Then $\neg\neg p=G$, and the antecedent $\neg\neg p\to p$
+fails at the mixed point. At every pure point that
+antecedent implies $p\lor\neg p$. This refutes Scott.
+Thus only terminals lie strictly above. Each colour has
+a least representative by Kreisel--Putnam, since adjoining
+a consistent regular formula to a prime filter generates
+a prime filter. Hence exactly two terminals occur.
+Maximal mixed points exist by unions of chains. This gives
+the edge step without assuming any finite model property.
+
+\section{An undecidable family already in the first derivative}
+
+We use the canonical tile diagram of Almeida and Knudstorp
+\cite{ak} and the substitution argument of the supplied
+review \cite[section on a common undecidable family]{review}.
+We detail the transfer because it is important which
+theorems the approximating logic must contain.
+
+For a Wang tile set $W$ and nonempty palettes
+$W_{ij}\subseteq W$ at four parities $i,j\in\{0,1\}$,
+use the following order $P$ with least point $r$ and
+maxima $H_0,H_1,V_0,V_1$. Put $c_a<s_a<a$ for each maximum
+$a$. Each fork lies just below the two indicated maxima.
+There are three forks on the two $H$ maxima, one for each
+directed step and one for no step, likewise on the $V$
+maxima. The tile forks $T_{ijt}$ lie below $H_i,V_j$,
+one for each $t\in W_{ij}$. There are no further relations
+apart from those required by $r$ and transitivity.
+
+Name all upsets $U$ by $z_U$. Let $\Delta$ record preservation
+of constants, meets, implications and the following specified
+joins. For two distinct maxima include the join of their
+singleton upsets. For the remaining joins of $U,V$ we specify
+$U\setminus V,V\setminus U,P\setminus(U\cup V)$ in that order.
+\begin{itemize}
+\item For a step from $a$ to the opposite parity $b$ on
+one axis let $Q$ be its fork and $N$ the other two forks on
+that axis. Use $\{c_b\},N,\{r,Q\}$.
+\item For a tile $T=T_{ijt}$ and horizontal step $Q$ out of
+$a=H_i$, let $G$ be the tile forks at $(1-i,j)$ with west
+colour equal to the east colour of $t$. Use
+$\{Q\},\{T\},\{r,s_a,c_a\}\cup G$. Likewise vertically
+use the north-to-south matching condition.
+\end{itemize}
+Set $o=P\setminus\{r\}$. Let $\Psi_W$ be the conjunction
+of $\Delta\to z_o$ over all palette choices, with an empty
+conjunction interpreted as top.
+
+\begin{theorem}\label{hard}
+For every $L\in K_1$,
+\[
+             \Psi_W\in L\quad\Longleftrightarrow\quad
+                   W\text{ has no periodic tiling}.
+\]
+Thus each $L\in K_1$ computes the halting problem under a
+uniform one-query reduction. No such $L$ is recursively
+axiomatizable.
+\end{theorem}
+
+\begin{proof}
+If $W$ tiles periodically choose even horizontal and vertical
+periods at least six and the palettes actually used. For
+completeness the following is the finite construction of
+\cite{ak,review}. Take one vertex per column and one per row
+of the torus. Give the former the respective $H$ parities
+and the latter the $V$ parities. Label each singleton by its
+maximum. Give a heterogeneous pair its tile or its directed
+step as appropriate, using the unused fork for nonconsecutive
+opposite parities on one axis. The long periods ensure the
+unused forks occur. Label each monochromatic team of size
+at least two by $s_a$, except the entire class, labelled
+$c_a$. Label the whole simplex by $r$. Leave other teams
+unlabelled. At a team read $z_U$ as true when all labels of
+its subteams lie in $U$. Every labelled team sees exactly
+the upper cone of its label. This proves the operation
+tables, including implication by passing to a labelled
+subteam and then to a witnessing label. For the join cuts,
+two maxima give a fork, and an entire parity class supplies
+an outgoing neighbour of each opposite-parity vertex.
+A step and a tile use either different vertices of the same
+source parity, giving $s_a$ or $c_a$, or the same vertex,
+giving a matching tile. These are precisely the required
+cuts. The root omits $z_o$. Thus $\Psi_W\notin\ML$.
+
+Conversely suppose a conjunct fails in $L\in K_1$.
+Choose a \emph{single} approximating $M\in K_0$ retaining
+Kreisel--Putnam and Scott and a substitution $\sigma$ with
+$\sigma\Delta\in M$ and $\sigma z_o\notin M$. The laws
+are available by the preceding sections. Work in the prime
+space for $M$ over the finite input alphabet of $\sigma$,
+whose least point is the theorem set by DP. Also read the
+same terms on arbitrary valued finite simplices, where
+$\sigma\Delta$ holds since $M\subseteq\ML$.
+
+At each point $x$ let $J_x$ be the intersection of all $U$
+with $\sigma z_U$ true there. By the tables $J_x$ is a
+nonempty upset, decreasing along extensions, and truth of
+$\sigma z_U$ means $J_x\subseteq U$. Each $v\in J_x$ is
+realized at some extension with $J=\up v$. Indeed implication
+from $\up v$ to $(\up v)\setminus\{v\}$ fails in the reading
+at $x$. Each designated join forces any $J$ meeting both
+differences to meet the complement of the union. These
+facts hold in both kinds of models.
+
+At the free root $J=P$. All four maxima occur at terminals.
+A terminal's maximum depends just on its Boolean input
+mask. A two-vertex edge with distinct terminal labels must
+carry the upper cone of a fork with those endpoints. The
+first join excludes just the pair of maxima, and every
+nonmaximal member of the edge upset must be realized at
+the edge itself.
+
+Make a finite directed graph on the masks of each axis,
+using an arc when some ordinary two-vertex valuation with
+the given endpoints supplies the designated step. Every
+mask $\lambda$ of label $a$ has an outgoing arc. To see
+this take a free point with $J=\up c_b$ at the opposite
+parity $b$ and let $D$ be its terminal masks. Take the least
+point $z$ for the regular guard allowing $D\cup\{\lambda\}$.
+It lies below the chosen point and below the root theory of
+any ordinary edge on $\lambda,\mu$ with $\mu\in D$, since
+the latter is a prime $M$-theory with the guard. If the edge
+does not already give the desired step, $J_z$ meets $N$ and
+contains $c_b$. The cut forces $r$ or $Q$, and $r$ would
+give the other axis despite the guard. Thus $Q$ occurs.
+Take a point above $z$ with $J=\up Q$ and advance maximally
+retaining both endpoint labels. Use the regular partition
+into label $a$ and the other labels, which is determined
+by Boolean masks. The direct edge argument gives a genuine
+two-vertex cone, still with the step fork by persistence
+of $\sigma z_{\up Q}$. Its masks are $\lambda$ and a member
+of $D$. This proves the arc assertion.
+
+On each horizontal--vertical pair take the tile of the edge
+with empty root mask. For a horizontal arc use its witnessing
+edge and the two selected cross edges to a vertical vertex
+in a triangle, with all bits false at the triple. Its $J$
+is the union of the three edge upsets. Otherwise a further
+member would have to be realized at the triple itself, giving
+a principal upset reaching exactly three maxima, which $P$
+does not have. The compatibility cut therefore forces the
+two tiles to match. The vertical case is identical. Each
+finite directed graph has a directed cycle. Their product
+gives the required periodic tiling.
+
+The computation claims follow from recursively enumerable
+completeness of periodic tiling \cite[Theorem 2.24]{ak}.
+The complement of theoremhood on this family is recursively
+enumerable complete, so theoremhood cannot be recursively
+enumerable.
+\end{proof}
+
+In particular even the condition $K_1\ne\{\ML\}$ could
+not be witnessed by a computably enumerable logic strictly
+below $\ML$. The complexity statement by itself does not
+distinguish the logics in $K_1$.
+
+\section{Simultaneous challenges after three rounds}
+
+\begin{theorem}\label{batch}
+Each $L\in K_3$ contains the strong union law \cite{chen}
+\begin{equation}\label{su}
+  \bigl(((\neg A\to B)\land(\neg B\to A))\to(R\lor Q)\bigr)
+                    \to\bigl((A\to R)\lor(B\to Q)\bigr).
+\end{equation}
+For $\alpha+1\ge3$, $L\in K_{\alpha+1}$, any neighbourhood
+$\mathcal V$ of $L$ and any finite list
+$A_i\to B_i\notin L$, there is a \emph{single}
+$M\in\mathcal V\cap K_\alpha$ with substitutions $\sigma_i$
+satisfying $\sigma_i A_i\in M$ and $\sigma_i B_i\notin M$
+for all $i$.
+\end{theorem}
+\begin{proof}
+The familiar proof by pasting \cite{review} can be counted
+round by round. A failure of \eqref{su} gives, in $K_2$,
+a substitution proving the outer premise and omitting
+both disjuncts. Use $A,B,R,Q$ now for the substituted
+formulas. Challenge $A\to R$ and retain the premise and
+the other omission in a member of $K_1$. Then challenge
+$B\to Q$ and retain the premise and the first witness in
+a member $M$ of $K_0$. We have
+\[
+  \sigma A,\tau B\in M,\qquad \sigma R,\tau Q\notin M.
+\]
+For fresh $t$ define $\rho v=(\neg t\land\sigma v)\lor
+(\neg\neg t\land\tau v)$ on the letters involved.
+Under $\neg t$ the reading is $\sigma$, under $\neg\neg t$
+it is $\tau$. Hence $\neg t\to\rho A$ and
+$\neg\neg t\to\rho B$ belong to $M$. Thus so do
+$\neg\rho A\to\rho B$ and $\neg\rho B\to\rho A$.
+The retained premise and DP give $\rho R$ or $\rho Q$.
+Setting $t$ to bottom or top respectively contradicts the
+corresponding omission.
+
+For the simultaneous assertion combine any two missing
+implications $A\to R,B\to Q$ using the new challenge
+\[
+ \big((\neg t\to A)\land(\neg\neg t\to B)\big)
+       \to\big((\neg t\to R)\lor(\neg\neg t\to Q)\big).
+\]
+It is missing in $L$. Otherwise apply \eqref{su} with
+antecedent letters replaced by $\neg t\land A$ and
+$\neg\neg t\land B$ and conclusion letters replaced by
+$\neg t\to R$ and $\neg\neg t\to Q$. The two implications
+inside its premise entail the two guarded assumptions,
+since the guards are incompatible. DP and specialization
+of $t$ give one of the excluded implications.
+
+A witness to the combined challenge in any intermediate
+logic gives witnesses to both original challenges there.
+For the first, after substitution we have $G\to A'$
+proved and $G\to R'$ unproved with $G$ regular, so
+Lemma~\ref{regular} supplies the further substitution.
+The second works the same way. Combine the finite list
+recursively, always using a fresh bit, and use the derivative
+just once. Shared letters of the original tests need not
+receive the same images in different witnesses.
+\end{proof}
+
+\paragraph{The limit issue.}
+For a finite list as in the theorem and $L\in K_\omega$
+the approximant can be chosen in $K_n$ for each $n<\omega$.
+This also holds for finite lists of later tests chosen
+in response to earlier substitutions, provided the total
+number of rounds is bounded in advance. Require all previous
+answers in the next neighbourhood and start with sufficiently
+many rounds. In contrast, the possible substitutions at the
+first round can depend on the total length. The sets demanding
+some witness are open, so an intersection argument for
+closed sets cannot fix those witnesses through the limit.
+
+\begin{thebibliography}{9}
+\small\raggedright\setlength{\itemsep}{2pt}
+\bibitem{game} \emph{Simultaneous substitution requirements and
+a finite test for agreement with Medvedev logic}, supplied
+research note \texttt{ml-implication-game.tex}, 13 December 2026.
+\bibitem{review} Supplied research review
+\texttt{friedman41-followup-review.tex}, sections on strong
+union and a common undecidable family.
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman and
+its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{ak} R.~N.~Almeida and S.~B.~Knudstorp,
+\emph{Medvedev logic is undecidable},
+\href{https://arxiv.org/abs/2609.13359}{arXiv:2609.13359}.
+\bibitem{chen} Z.~Chen, \emph{An intermediate logic contained
+in Medvedev's logic with disjunction property},
+\href{https://arxiv.org/abs/2502.17242}{arXiv:2502.17242}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,405 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={Disagreement on facets and the number of vertices},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}Disagreement on facets}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 26 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Req}{\mathcal J}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\Ter}{\operatorname{Ter}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\nil}{\mathord{\partial}}
+\newcommand{\rr}{\mathbin{\upharpoonright}}
+\newcommand{\st}{\mathbin{\ast}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\rightI}{\mathcal R_I}
+\newcommand{\finit}{\mathcal W}
+\newcommand{\extcl}{\mathcal E_I}
+\newcommand{\univI}{T_I}
+\newcommand{\fml}{\mathcal L}
+\newcommand{\al}{\Sigma}
+\newcommand{\mo}{m_i}
+\newcommand{\kw}{k}
+\newcommand{\oi}{\overline i}
+\newcommand{\RI}{\mathcal R_i}
+\newcommand{\vis}{\mathcal V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cw}{\operatorname{cw}}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\RG}{\mathcal R_G}
+\newcommand{\EG}{\mathcal E_G}
+\newcommand{\TG}{T_G}
+\newcommand{\mg}{m_G}
+\newcommand{\cls}{\mathcal C}
+\newcommand{\fs}{\mathcal S}
+\newcommand{\paral}{\mathrel{\Vert}}
+\newcommand{\ade}{\mathord{+}}
+\newcommand{\terset}{D}
+\newcommand{\full}{K}
+\newcommand{\tc}{\mu}
+\newcommand{\ineq}{\mathrel{\not\le}}
+\newcommand{\ep}{\mathcal E}
+\newcommand{\proj}{\rho}
+\newcommand{\rk}{\lambda}
+\newcommand{\rrf}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\amin}{a_*}
+\newcommand{\bmin}{b_*}
+\newcommand{\ma}{\mathcal M}
+\newcommand{\ca}{\mathcal A}
+\newcommand{\cb}{\mathcal B}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\Min}{\operatorname{Min}}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 26 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries Disagreement on facets and the number of vertices\par}
+\vspace{5pt}
+{\large\color{slate}A restriction on asymmetric representations at height five\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+We treat two-terminal frames whose mixed part has height at
+most five, under the four-fibre hypotheses stated below.
+Both intermediate fibres may branch. A possible counterexample
+has an asymmetric representation with one simplex factor.
+We show that two genuinely different non-top values on a
+facet can occur only under a precise deletion condition.
+In particular, if there are exactly as many vertices on the
+simplex side as minimal lifts from the opposite axis maximum,
+there is a simplex cover of the whole frame. The argument
+uses compatibility of the greatest right extensions on the
+other factor and a count of exceptional root covers.
+We also give a bound obtained from the sizes of the groups
+of facets having the same axis value.
+
+\section{The four fibres and the conclusion}
+
+Use the hypotheses and notation of \cite[Section 1]{two}.
+Here is a full statement of the setting. The finite rooted
+frame $F$ has two terminals. Each pure part, consisting of the
+points seeing just one specified terminal, is a two-point
+chain. At a mixed point the two least pure extensions exist
+and give two bits, with $0$ at the lower and $1$ at the upper
+point of each chain. In the mixed order $K$ assume
+\[
+         K_{00}=\{r\},\qquad K_{10}=A,\quad K_{01}=B,
+                   \quad K_{11}=R.
+\]
+The three noninitial fibres have greatest points
+$\amin,\bmin,z$, respectively. Suppose $F$ validates an
+intermediate logic $H$ with disjunction and finitary
+single-conclusion structural completeness. For $a\in A\cup B$ set
+\[
+        M(a)=\Min(R\cap\up a),\qquad
+        U=M(\bmin),\qquad D=M(\amin).
+\]
+A cover is an increasing surjection mapping every principal
+upset onto the principal upset of its value. A simplex $M_V$
+is the order of nonempty subsets of a finite nonempty $V$,
+ordered by reverse inclusion. Write $x\prec y$ for an order
+cover.
+
+By \cite[Theorem 4]{two}, if $F$ has no simplex cover,
+then after choosing the order of the two axes there is a
+representation by a continuous cover
+\[
+                       h:X\times M_V\longrightarrow K.
+\]
+Here $X$ is a principal cone in a finite-alphabet free
+$H$-space with root $o$. Each strict point lies above a
+root cover, and a terminal $\tau$ lies above every root
+cover. A terminal means a maximal point. The two bits are
+zero exactly at $o$ and $V$ in their respective coordinates.
+We have $n=|V|\ge3$, $|A|\ge2$, and
+$R\cap\up\amin$ contains a non-top point.
+At each terminal $\lambda$ of $X$,
+\[
+     h(\lambda,V)=\amin,\qquad h(\lambda,\{v\})=z
+                    \quad(v\in V),\qquad h(o,\{v\})=\bmin.
+\]
+A representation by two finite simplices gives a simplex
+cover of $F$, by using their disjoint union and the projection
+bits on the pure parts. This reduction uses the independent
+lifting of the pure projections valid on $H$-frames.
+Write $F_i=V\setminus\{i\}$ for a facet.
+
+\begin{theorem}\label{main}
+Assume $K$ has height at most five, counting points.
+If $F$ has no simplex cover, every representation just
+described satisfies $n>|D|$. More precisely, let
+\[
+          C_i(\lambda)=h(\lambda,F_i).
+\]
+If $C_i(\tau)$ and $C_i(\lambda)$ are distinct and both
+different from $z$, then $\lambda$ is the unique terminal
+having a non-top value different from $C_i(\tau)$ there.
+The least extension of $o$ missing $\lambda$ covers $o$.
+No single terminal $\lambda$ can disagree with $\tau$ in
+this way at two different facets.
+\end{theorem}
+
+The strict bound is meaningful even with many branches
+on both axes. We first prove a more detailed constraint.
+
+\section{A family indexed by the vertices}
+
+For any $x>o$, every $q\in M(h(x,V))$ occurs in row $x$
+on some facet. Lift $q$ at $(x,V)$ and retreat the row
+to $x$ and the column to any facet containing the answering
+team. The resulting value is in $R$ between $h(x,V)$ and
+$q$. In particular each terminal row contains every
+$\beta\in D$ on a facet, and $n\ge|D|$.
+
+\begin{lemma}\label{marked}
+If $F$ has no simplex cover, there is $\alpha\in U$ and
+a family of distinct order covers $o\prec x_v$, $v\in V$,
+such that
+\[
+       h(x_v,\{v\})=\alpha,\qquad
+       h(x_v,F_i)\le\alpha\quad\Longleftrightarrow\quad i\ne v.
+\]
+\end{lemma}
+\begin{proof}
+For each $\beta\in D$ choose an index $i_\beta$ with
+$C_{i_\beta}(\tau)=\beta$. Put $b_\beta=h(o,F_{i_\beta})$.
+Then $M(b_\beta)\le\beta$, where the set inequality is
+elementwise. In fact each minimum lifts from $(o,F_{i_\beta})$.
+Retreat to a root cover in $X$ under the lift and return to
+the given facet. This preserves the minimum, and the root
+cover lies below $\tau$.
+
+If for every $\alpha\in U$ some root cover $x$ has every
+facet value at most $\alpha$, put $a_\alpha=h(x,V)$.
+The preceding facet argument gives $M(a_\alpha)\le\alpha$.
+Moreover $w=h(x,F_{i_\beta})$ satisfies
+\[
+                   a_\alpha,b_\beta\le w\le\alpha,\beta .
+\]
+These are exactly the simultaneous choices of
+\cite[Theorem 1]{two}, which give a simplex cover.
+Thus some $\alpha$ has no such root cover.
+
+Lift this $\alpha$ from $(o,\{v\})$ for each $v$ and retreat
+to a root cover $x_v$. Minimality over $\bmin$ preserves
+the value. Every facet containing $v$ has value at most
+$\alpha$ in that row. The remaining facet must violate the
+inequality. This pattern also makes the covers distinct.
+\end{proof}
+
+\section{A common strict advance}
+
+We recall the right closure on $X$. Take the class generated
+by constants under meets, joins and implications with arbitrary
+clopen upset antecedent and consequent in the class. At $x$
+let $c(x)$ be its greatest extension agreeing on that class.
+It exists and is increasing. Indeed take all clopen upsets
+whose every upper bound in the class contains $x$. They form
+a prime filter. For the meet step, if $P\land Q$ entails
+a right test $R$ and both $P,Q$ are in the collection,
+use the two upper bounds $Q\to R$ and $(Q\to R)\to R$
+to infer $R$ at $x$. For primality, join missed right bounds.
+By Esakia duality the filter gives $c(x)$.
+Negations of clopen upsets are right, so $x$ and $c(x)$
+have exactly the same terminal extensions. Here terminals
+are separated by their Boolean assignments in the finite
+alphabet.
+
+\begin{lemma}\label{strict}
+If $F$ has no simplex cover, then $c(o)>o$.
+\end{lemma}
+\begin{proof}
+Record on $X$ the entire $h$-row and an arbitrary finite
+list of right tests, with parameter and subformula bits.
+Order the records by pointwise increase. For every row
+entry and every possible lift impose visibility of a record
+giving that lift at some later or equal column. Include
+witnesses to all omitted implications on the list. The
+initial record occurs only at $o$ by the first bit condition.
+Apply paired transfer \cite[Theorem 1]{pair} with these
+visibility conditions on the upper map, the selected right
+tests protected and no strict lower requests. The upper
+labelling on a simplex yields a bounded map over the same
+$M_V$, since columns advance independently. Both projection
+bits have the required coordinate dependence, inherited
+from the old rows. If its initial record were the original
+one, this would give a cover of $F$. Therefore a strict
+point of $X$ agrees with $o$ on the whole finite list, by
+agreement with the rooted lower labelling.
+
+The strict part of $X$ is compact since the first bit isolates
+$o$. Taking all finite lists together yields a strict point
+agreeing with $o$ on all right tests, proving the assertion.
+\end{proof}
+
+\section{Disagreement forces a specific deletion}
+
+Assume the height bound. We have
+$r<a<\amin<\beta<z$ for $a\in A\setminus\{\amin\}$
+and $\beta\in D$. Hence $D$ consists of coatoms, and
+$R\cap\up\amin=D\cup\{z\}$. The order $R$ has height at
+most three because every point of $R$ lies strictly above
+an axis point strictly above $r$. In particular any element
+of $R$ lying strictly below a coatom in $R$ is minimal there.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Suppose the two non-top values at $F_i$ differ as in the
+statement. Every point $x>o$ below both $\tau$ and
+$\lambda$ has the same entry at $F_i$. To see this,
+$c(x)$ is still below both terminals. Its entry at $F_i$
+lies in $R$ below two distinct coatoms and is therefore
+minimal in $R$. By Lemma~\ref{strict} the two entries
+\[
+                   h(x,F_i),\qquad h(c(o),F_i)
+\]
+are in $R$ and below that minimum. They are equal to it.
+
+A root cover in $X$ can lose at most one terminal. Indeed,
+if it loses $\lambda$, it lies above the least extension
+$o\rr\overline\lambda$ excluding that terminal. This extension
+exists by the regular guard for all the other Boolean assignments
+and the Kreisel--Putnam law \cite[Section 2]{twoinput}.
+It is strictly above $o$ and sees precisely the remaining
+terminals. So a cover losing $\lambda$ is exactly this one
+point. In particular at most one of the distinct $x_v$ of
+Lemma~\ref{marked} loses $\lambda$. All lie below $\tau$.
+
+Since $n\ge3$, some $x_v$ with $v\ne i$ retains $\lambda$.
+Its entry at $F_i$ is at most $\alpha$. But the entry of
+$x_i$ there is not at most $\alpha$. By the common entry
+just proved, $x_i$ must lose $\lambda$. Thus
+\[
+             x_i=o\rr\overline\lambda .
+\]
+This proves uniqueness of the differing terminal at this
+index. A second such index for the same terminal would
+force two of the $x_v$ to coincide.
+
+Suppose now $n=|D|$. Every terminal row on the facets is
+a bijection to $D$, by the facet observation. Two different
+bijections differ in at least two positions. Thus every
+terminal has the same facet entries as $\tau$. A nonempty
+team missing at least two vertices is contained in two
+facets with different coatom values on each terminal row,
+so its value there is $z$. All terminal rows are equal.
+The finite order of actual rows, ordered pointwise, now
+has least and greatest elements, since each row is below
+a terminal row. Its evaluation over $M_V$ is bounded by
+lifting at any representative of a row. A finite order
+with both endpoints is covered by a simplex as in
+\cite[Section 1]{two}. This gives the forbidden cover of $F$.
+\end{proof}
+
+The proof also gives a restriction on disagreements between
+two arbitrary terminals $\lambda,\mu$. At a facet where
+they have different non-top values, the same common-entry
+argument applies to every $x_v$ retaining both. If $n\ge4$
+at most two of the $x_v$ lose one of them, so at least one
+such $v$ is different from the index $i$ of the facet.
+Consequently $x_i$ must lose $\lambda$ or $\mu$. The two
+terminal rows can differ with both entries non-top at
+at most two facets.
+
+\section{A second bound from the other axis}
+
+\begin{proposition}\label{groups}
+Under the non-coverability hypotheses of Theorem~\ref{main},
+write $B_0=B\setminus\{\bmin\}$. Then $B_0\ne\emp$,
+$n\ge |B_0|$, and there is a proper team $S$ of size at
+least two such that $h(o,S)\in B_0$ and some terminal row
+has value $z$ at $S$. In particular if all terminal rows
+avoid $z$ on all facets then $n>|B_0|$.
+\end{proposition}
+\begin{proof}
+The singleton case is covered by \cite[Theorem 1]{one}.
+If $U=\{z\}$ the simultaneous test of \cite{two} passes
+with $a_z=\amin$ and the $b_\beta$ of Lemma~\ref{marked},
+using $w=\beta$. Hence some $\alpha\in U$ is strictly
+below $z$. The height bound applied to
+$r<b<\bmin<\alpha<z$ shows that $B_0$ is an antichain
+of atoms. Every such atom occurs on a facet in the initial
+row, by lifting the atom and retreating to a facet.
+
+Include the two pure sides in $h$ by using the projection
+bits. This gives a model on the product with deletion of
+$X$ and $M_V$. Use as requests at a point $d$ the downsets
+of its order covers in $F$. The model property is exactly
+boundedness, and a replacement of $X$ by a simplex would
+contradict the hypothesis. By the fixed-column theorem
+\cite[Theorem 1]{lock} with empty guard there are
+$o<x<t<k(x)$ in $X$ and one column $S$, initially allowing
+absence, with
+\[
+               h(x,S)<h(t,S)<h(k(x),S).
+\]
+Here $k$ preserves the terminal set, since its defining
+tests include all negations. At absence all three entries
+would be the upper pure point. At $V$ they would be three
+strictly increasing members of $A$, which has height two.
+Thus $S$ is nonempty and proper. All three entries lie in
+$R$, so the last one is $z$. It is also the value at $S$
+for every terminal above $x$.
+
+If $h(o,S)=\bmin$, the three entries preceded by
+$r<b<\bmin$ would give six points. Thus $h(o,S)=b_0\in B_0$
+and $S$ cannot be a singleton. Every facet containing $S$
+has initial value $b_0$, by minimality in $B$. If $z$ never
+occurs at a terminal facet, $S$ misses at least two indices.
+The repeated atom then gives the strict bound.
+\end{proof}
+
+Together these results leave the possibility of extra
+vertices and terminal rows redistributing the non-top
+values through positions labelled $z$. They do not exclude
+all height-five frames, or resolve uniqueness for general
+intermediate logics.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{two}\emph{Two pure chains and a finite test for a cover},
+companion draft.
+\bibitem{pair}\emph{Paired labellings on finite simplices},
+companion draft, \texttt{paired-transfer.pdf}.
+\bibitem{twoinput}\emph{Successor requests at the root and
+its covers}, companion draft.
+\bibitem{lock}\emph{A necessary chain in each remaining factor},
+companion draft, \texttt{fixed-columns.pdf}.
+\bibitem{one}\emph{A five-level case with a singleton axis},
+companion draft, \texttt{singleton-axis.pdf}.
+\end{thebibliography}
+\end{document}

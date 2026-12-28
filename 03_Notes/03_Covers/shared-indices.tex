@@ -1,0 +1,622 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={Shared indices for maximal outcomes},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}Shared indices}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 27 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Req}{\mathcal J}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\Ter}{\operatorname{Ter}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\nil}{\mathord{\partial}}
+\newcommand{\rr}{\mathbin{\upharpoonright}}
+\newcommand{\st}{\mathbin{\ast}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\rightI}{\mathcal R_I}
+\newcommand{\finit}{\mathcal W}
+\newcommand{\extcl}{\mathcal E_I}
+\newcommand{\univI}{T_I}
+\newcommand{\fml}{\mathcal L}
+\newcommand{\al}{\Sigma}
+\newcommand{\mo}{m_i}
+\newcommand{\kw}{k}
+\newcommand{\oi}{\overline i}
+\newcommand{\RI}{\mathcal R_i}
+\newcommand{\vis}{\mathcal V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cw}{\operatorname{cw}}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\RG}{\mathcal R_G}
+\newcommand{\EG}{\mathcal E_G}
+\newcommand{\TG}{T_G}
+\newcommand{\mg}{m_G}
+\newcommand{\cls}{\mathcal C}
+\newcommand{\fs}{\mathcal S}
+\newcommand{\paral}{\mathrel{\Vert}}
+\newcommand{\ade}{\mathord{+}}
+\newcommand{\terset}{D}
+\newcommand{\full}{K}
+\newcommand{\tc}{\mu}
+\newcommand{\ineq}{\mathrel{\not\le}}
+\newcommand{\ep}{\mathcal E}
+\newcommand{\proj}{\rho}
+\newcommand{\rk}{\lambda}
+\newcommand{\rrf}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\amin}{a_*}
+\newcommand{\bmin}{b_*}
+\newcommand{\ma}{\mathcal M}
+\newcommand{\ca}{\mathcal A}
+\newcommand{\cb}{\mathcal B}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\Min}{\operatorname{Min}}
+\newcommand{\bx}{\mathsf X}
+\newcommand{\by}{\mathsf Y}
+\newcommand{\bp}{\mathsf P}
+\newcommand{\bq}{\mathsf Q}
+\newcommand{\bn}{\mathsf N}
+\newcommand{\bb}{\mathsf B}
+\newcommand{\nr}[1]{\neg_{#1}}
+\newcommand{\out}{Z}
+\newcommand{\ob}{\theta}
+\newcommand{\sig}{\sigma}
+\newcommand{\src}{\tau}
+\newcommand{\boxset}{\mathscr B}
+\newcommand{\boxim}{\mathcal I}
+\newcommand{\clrs}{\mathcal U}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 27 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries Shared indices for maximal outcomes\par}
+\vspace{5pt}
+{\large\color{slate}A finite test and a sufficient condition for simplex covers\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+A compatibility condition on pairs of observations makes a
+multidimensional array of outcomes factor through one finite
+index per terminal colour. We bound the number of indices
+without bounding the number of variables in a unifier. A
+binary example fails the resulting test although it admits
+independent advances and interpolation on every full interval.
+An additional hypothesis allows a construction of a simplex
+from the array. The general uniqueness problem remains open.
+
+\section{The finite test}
+
+Let $H$ be an intermediate logic with the disjunction property
+and structural completeness for single-conclusion finitary
+rules. Thus $A\to B\notin H$ gives a substitution $\sigma$ with
+$\sigma A\in H$ and $\sigma B\notin H$. We use the known
+inclusion $H\subseteq\ML$ \cite{woj}, where $\ML$ is validity
+on the simplices $M_V$ of nonempty subsets of a finite
+nonempty set $V$, towards smaller subsets. A bounded map is
+an increasing map sending each principal cone onto the cone of
+its image. A cover means a surjective bounded map.
+
+Let $F$ be a finite rooted frame validating $H$. Its terminals
+form a set $D$ with $|D|\ge2$. Support is the set of terminals
+above a point and $K$ is the suborder of points of full support
+$D$, with root $r$. For $\emp\ne A\subseteq D$, the least
+extension of $a\in K$ supported in $A$ is denoted by
+$\rho_A a=a\rr A$. Write $\pi_i=\rho_{D\setminus\{i\}}$,
+$\Omega=\Max K$ and $W(a)=\Omega\cap\up a$.
+
+Take a surjection $\sig:\Omega\to Z$ to a finite set of
+outcomes. For each $i\in D$ take a map $\ob_i:Z\to Z_i$.
+Assume
+\begin{enumerate}[label=\textnormal{(\arabic*)}]
+\item $\ob_i\sig$ depends only on $\pi_i$ on $\Omega$.
+\item For $i\ne j$ the pair $(\ob_i,\ob_j)$ is injective on $Z$.
+\end{enumerate}
+For example, an outcome can be a word of edge labels and
+$\ob_i$ can keep the edges avoiding $i$. Condition (2) then
+holds if distinct words differ on at least two edges of a
+simple graph. Put $E(a)=\sig[W(a)]$.
+
+\begin{theorem}\label{box}
+There are nonempty sets $U_i$ of size at most $|Z|$ and a
+surjection $f:\prod_i U_i\to Z$ with these properties.
+\begin{enumerate}[label=\textnormal{(\alph*)}]
+\item In a line obtained by varying coordinate $i$, the value
+of $\ob_i f$ is constant and each $\ob_j f$ for $j\ne i$ is
+injective along the line.
+\item Write $B=(B_i)_i$ with $\emp\ne B_i\subseteq U_i$ for
+a box and $f[B]=f[\prod_i B_i]$. There is a relation
+$\mathcal P$ between $K$ and boxes, containing
+$(r,(U_i)_i)$. At any $(a,B)\in\mathcal P$ we have
+$E(a)=f[B]$ and both of the following hold.
+\begin{align*}
+  B'\subseteq B &\ \Longrightarrow\
+        \exists a'\ge a\quad(a',B')\in\mathcal P,\\
+  a'\ge a,\ a'\in K &\ \Longrightarrow\
+        \exists B'\subseteq B\quad(a',B')\in\mathcal P .
+\end{align*}
+\end{enumerate}
+Here and below inclusion of boxes is componentwise.
+\end{theorem}
+
+This is a finite necessary test. Enumerate the sizes and arrays
+in (a), starting each relation with the pairs satisfying
+$E(a)=f[B]$. Delete any pair violating one of the two clauses
+in (b) until nothing changes. No pair of a valid relation can
+be deleted. The final relation works exactly when it retains
+the prescribed initial pair. We do not claim that passing this
+test suffices for a simplex cover.
+
+\section{Why separate indices exist}
+
+We recall the ingredients about $H$ from
+\cite[Sections 2--4]{cover} and \cite[Section 1]{pure}.
+In a finite $H$-frame or the prime theory space $X$ of a
+finite free alphabet, terminals can be coloured using finitely
+many colours. Support then counts colours. Least restrictions
+exist to sets meeting the support, preserve precisely the
+retained support and compose by intersection. On disjoint
+parts of the support the restrictions can be advanced
+independently. In particular one can advance a restriction
+preserving its support and keep the complementary restriction
+unchanged. These assertions apply also to finer colourings.
+They follow from the Kreisel--Putnam and strong union
+principles respectively. Bounded maps preserve restrictions
+under the induced colouring by their action on cones.
+
+There is a continuous bounded map $h$ from a \emph{whole}
+such $X$ onto $F$. To recall the diagram argument, name
+$\up a$ by a letter $p_a$ and put $d_a=\bigvee_{b>a}p_b$.
+Exclude, by implications, every letter pattern other than
+the intended ones, and require for $a\le b$ that
+\[
+                 (p_a\wedge(p_b\to d_b))\to d_a .
+\]
+These clauses ask to see $b$ at each point labelled $a$.
+The conjunction $\Delta$ holds everywhere in the intended
+valuation on $F$ while $d_r$ fails at its root. Structural
+completeness applied to $\Delta\to d_r$ gives this diagram
+on $X$. The least theory, provided by disjunction, has
+label $r$. The pattern constraints include the empty pattern
+if it is not intended, using the empty conjunction $\top$.
+
+The raw terminals of $X$ are the Boolean assignments, coloured
+by $h$. Write $T_i$ for the assignments of colour $i$. Full
+points have maximal full extensions by compactness, closed
+order and clopen fullness. At a maximal full point $v$ there
+is just one raw terminal of each colour, since an extra one
+could be deleted by a finer restriction. Every restriction
+$v\rr A$ is maximal at its support by independence. Thus the
+cone of $v$ is precisely a simplex with one vertex per colour.
+Its image $h(v)$ belongs to $\Omega$ by boundedness.
+
+Conversely fix one raw terminal in each $T_i$. Give the simplex
+on these terminals any persistent valuation of the free letters
+agreeing there. Each team gives a theory in $X$ since
+$H\subseteq\ML$. The map to theories is bounded. Indeed if a
+successor of a theory were missing from the finite image of
+the corresponding cone, a basic truth pattern would separate
+it from that image. The implication excluding the pattern
+would then hold at the team and fail at its theory. Now the
+whole team gives a maximal full theory, since every proper
+subteam is missing a colour.
+
+\begin{lemma}\label{raw}
+The outcome at such a simplex depends only on the selected raw
+terminals. The resulting array $g:\prod_i T_i\to Z$ has
+$\ob_i g$ independent of input $i$.
+\end{lemma}
+\begin{proof}
+Varying the valuation of a letter only on a team with at
+least two vertices leaves both opposite faces at two of its
+vertices unchanged. The corresponding restricted theories
+and their labels stay fixed. Conditions (1) and (2) fix the
+outcome. Any chosen valuation can be reduced to one with
+every letter false on all nonsingletons by erasing letters
+in order of decreasing team size. This preserves persistence.
+With this last valuation, changing one terminal leaves the
+opposite face untouched, proving the second assertion.
+\end{proof}
+
+Fix one reference terminal of every colour. Identify two
+members of $T_i$ when they give the same $g$ at the reference
+values of the other coordinates. In fact equality in any one
+context implies equality in every context. On changing input
+$j\ne i$, the two new outcomes agree under $\ob_j$ by the
+previous equality, and agree under $\ob_i$ by the lemma.
+Condition (2) proves the assertion by changing the other
+inputs one at a time. Let $U_i$ be the classes. They number
+at most $|Z|$. The induced array $f$ satisfies (a) by (2),
+since distinct classes give different outcomes in every
+context.
+
+For a full $x\in X$, let $B_i(x)$ be the types in $U_i$ of
+the raw terminals above $x$ of colour $i$. Then
+\begin{equation}\label{eq:box}
+                        E(h(x))=f[B(x)] .
+\end{equation}
+Indeed every joint selection of raw terminals above $x$
+can be retained by a single restriction and then extended to
+a maximal full point. Conversely any $w\in W(h(x))$ lifts
+above $x$ and the lift can be maximized while full, keeping
+its image. The maximal full cones and Lemma~\ref{raw} give
+both inclusions. Taking $\mathcal P$ to consist of all
+$(h(x),B(x))$ proves (b), by restriction to a subbox and
+boundedness of $h$ respectively. This proves
+Theorem~\ref{box}.\hfill$\square$
+
+\section{Additive constraints and an obstruction}
+
+Suppose that $Z\subseteq G^{\mathcal E}$ for an abelian
+group $G$ and the edges $\mathcal E$ of a simple graph on
+$D$. Use the $\ob_i$ retaining all edges avoiding $i$ and
+assume (1). Suppose $Z\subseteq z_0+C$ for a subgroup
+$C\le G^{\mathcal E}$ having no nonzero element supported
+on one edge. We may take $z_0$ to be the outcome at the
+reference tuple. Condition (2) follows at once. Write
+$C_i$ for the subgroup of $C$ supported on edges incident
+to $i$.
+
+\begin{corollary}\label{additive}
+Identify $U_i$ with subsets of $(Z-z_0)\cap C_i$ containing
+zero. The array in Theorem~\ref{box} can be written
+\[
+                  f(u)=z_0+\sum_i u_i .
+\]
+In particular every $E(a)$ is a sum $z_0+\sum_i B_i$ of
+nonempty subsets $B_i\subseteq U_i$ with the same array
+for all $a$.
+\end{corollary}
+\begin{proof}
+The change in $f$ when changing input $i$ lies in $C_i$.
+Its difference on varying input $j\ne i$ lies in
+$C_i\cap C_j=0$ by taking the differences in the other
+order. Each change is therefore independent of all other
+inputs. Measure it from the reference tuple.
+\end{proof}
+
+Equivalently, a nonnegative integer array indexed by the edge
+values $e=(e_{ij})$ at box $B$ has entries
+\[
+       N_B(e)=\sum_{u\in\prod_i B_i}
+        \prod_{ij\in\mathcal E}
+        {\bf 1}\{e_{ij}=(z_0)_{ij}+(u_i)_{ij}+(u_j)_{ij}\}.
+\]
+The required outcomes are exactly its nonzero entries, viewed
+as a set of indices. The use of one index in several factors
+was motivated by \cite{atg}. All statements here are exact
+finite support statements. They use no asymptotic estimates
+or numerical error bounds.
+
+Take the three edges of a triangle, $G=\mathbb F_2$, and
+$C$ the even parity code. Each $C_i$ is a line. A nonempty
+subset of a line is a point or the whole line, so every
+$E(a)$ has size $1$, $2$ or $4$. This bound applies also at
+intermediate full points, even when $E(r)$ has size four.
+
+\subsection*{A nineteen-point order}
+
+Take three terminals. On each two-element support use the
+nonempty subsets of $\{0,1\}$ ordered by reverse inclusion.
+On the full support use the nonempty subsets of
+$Z=\{000,011,101\}$ in that order. Project to a pair by
+taking the set of bits on its edge and to a singleton by
+the constant map. Larger supports precede smaller ones
+exactly when the projected label precedes the target. This
+gives $3+3\cdot3+7=19$ points. The indicated projections
+are least restrictions. For independent advancement the
+only substantive case is a pair and its complementary
+singleton. Filter the full set by the chosen nonempty
+subset of the possible bits on that pair. This advances
+the pair exactly as requested.
+
+There is even interpolation by a cube on every full interval
+$A\le B$, that is, $B\subseteq A$. Fix a word in $B$.
+Every word of $A\setminus B$ agrees with it on some edge.
+Assign the discarded word to the coordinate opposite such
+an edge. At $I\subseteq D$ remove all words assigned to
+members of $I$. This is increasing, has endpoints $A,B$,
+and the step adding $i$ preserves $\pi_i$. Nevertheless
+$E(r)=Z$ has size three, so this order validates no such
+$H$. Taking all four even words instead gives the same
+obstruction above the root at any three-word set. These
+exclusions alone do not give a counterexample to uniqueness.
+
+\section{Reading index counts from the order}
+
+For any setting of Theorem~\ref{box} put
+\[
+  n_j(a)=\max\{|E(b)|: b\in K,\ b\ge a,\
+                                  |\ob_j[E(b)]|=1\}.
+\]
+Maximal extensions ensure that the set is nonempty.
+\begin{lemma}\label{count}
+For every $(a,B)$ in any relation satisfying
+Theorem~\ref{box} we have $|B_j|=n_j(a)$ for every $j$.
+In particular the cardinalities in the test are prescribed
+at the outset.
+\end{lemma}
+\begin{proof}
+Hold all the other inputs fixed and vary $j$ in $B_j$.
+This subbox is represented above $a$, has constant $\ob_j$,
+and gives $|B_j|$ different outcomes. Conversely any $b$
+in the maximum is represented on a subbox of $B$. In that
+subbox no input other than $j$ can have two different values,
+since $\ob_j f$ is injective on any line in a different
+direction. This gives the reverse bound.
+\end{proof}
+
+Thus one can require the exact counts even before deleting
+pairs. For instance all count vectors in
+$\prod_j\{1,\ldots,n_j(a)\}$ must occur above $a$.
+Whenever $a\le b$ and all counts agree, $E(a)=E(b)$.
+None of this assumes injectivity of $f$ on its whole domain.
+
+\begin{theorem}\label{positive}
+Assume (1), (2) and that there is an $i\in D$ such that
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+\item $\ob_i$ is injective,
+\item $\pi_i(a)$ is determined by $E(a)$ on $K$,
+\item each nonempty fibre of $E$ in $K$ has a greatest point.
+\end{enumerate}
+Then a simplex covers $F$.
+\end{theorem}
+
+The proof will use (i) to read the set of reachable outcomes
+and their possible subsequent reductions on the face missing
+$i$. This step is needed since two distinct boxes might
+have the same image under $f$.
+
+\begin{lemma}\label{same}
+Under (i) and (ii), if $E(a)=E(b)$, then $n_j(a)=n_j(b)$
+for every $j$.
+\end{lemma}
+\begin{proof}
+For each full $a$ the set $\ob_i[E(a)]$ is determined by
+$\pi_i(a)$. Indeed $\pi_i$ maps maximal full extensions
+onto maximal extensions of $\pi_i(a)$ on its support.
+This follows in one direction by independent advancement,
+and in the other by lifting and maximizing. Apply (1).
+By (i), $E(a)$ is therefore determined by $\pi_i(a)$.
+
+By (ii) the two points have the same $\pi_i$. For any
+$a'\in K$ above $a$ one can advance $\pi_i(b)$ to
+$\pi_i(a')$ by a full advance $b'$ of $b$. Then
+$E(b')=E(a')$. By symmetry the two families of reachable
+sets coincide. Now use the formula for $n_j$.
+\end{proof}
+
+There is a more general criterion, useful when only finer
+observations determine an opposite face. Refine $P_0=E$
+by the recursion
+\[
+    P_{k+1}(a)=\big(P_k(a),\{P_k(b):b\in K,\ b\ge a\}\big).
+\]
+Take the stable partition $P$, which exists by finiteness.
+In particular $P$ determines $P_1$ and hence every $n_j$.
+For any fixed array and relation in Theorem~\ref{box}, the
+$P$-value of a related point is determined by the box.
+Induct on $k$, using both clauses of (b) to replace the
+successor set by all subboxes.
+
+\begin{theorem}\label{stable}
+It suffices that $n_i(r)=1$ for some $i$, that $\pi_i$ be
+determined by $P$, and that each $P$-class have a greatest
+point.
+\end{theorem}
+
+Under the assumptions of Theorem~\ref{positive},
+$n_i(r)=1$ by (i). The proof of Lemma~\ref{same} shows
+that $E$ determines $P_1$. Thus $P$ has exactly the classes
+of $E$, so Theorem~\ref{stable} implies Theorem~\ref{positive}.
+
+\section{Proof by simultaneous rows}
+
+\begin{proof}[Proof of Theorem~\ref{stable}]
+Use the map $h:X\to F$ and the types constructed above,
+so $U_i$ has one element. Call a point $y$ complete if
+it has all types above it. For every box $B$ write $L_B$
+for the raw terminals of the types specified by $B$.
+The finite row of $y$ is
+\[
+                         R_y(B)=h(y\rr L_B).
+\]
+It is increasing towards smaller boxes and increasing in
+$y$. Its entry has $P$-value determined by $B$ alone,
+since the refined support is exactly $B$.
+
+Suppose $a'\in K$ is above $R_y(B)$. Lift it to a full
+$u\ge y\rr L_B$ by boundedness and set $B'=B(u)$.
+Then $B'\subseteq B$ and $u\ge y\rr L_{B'}$. Advance
+this last restriction to $u$, keeping the complementary
+restriction fixed. This uses the colouring by types, so
+that the advanced part still has its entire specified
+support. If there is no complement just take $u$. The
+result is a complete $y'\ge y$ with $R_{y'}(B')=a'$.
+
+Order the finite set $Q$ of rows pointwise. Its least row
+comes from the free root. To obtain a greatest row, visit
+all boxes, lifting the entry at each to the greatest point
+of its $P$-class. In the preceding paragraph the subbox
+$B'$ must equal $B$ for this lift, since all $n_j$ are
+unchanged and Lemma~\ref{count} computes all side lengths.
+Each step therefore attains the desired entry without
+disturbing any earlier greatest entry. The row obtained is
+greatest.
+
+A finite order with bottom and top has a simplex cover.
+Use two markers and one vertex per interior point. Output
+the top if a marker or two incomparable interior vertices
+are missing. Otherwise output the largest missing interior
+point or the bottom if none is missing. This is increasing.
+An increase to an interior point is obtained by deleting its
+vertex, and top by deleting a marker. For a singleton order
+use a singleton.
+
+Use such a simplex for $Q$ in colour $i$. Give every other
+colour $j$ one vertex per member of $U_j$. A full team then
+specifies a row $R$ and a box $B$. Send it to $R(B)$. The
+map is increasing, has root image $r$, and lifts every full
+successor by the second paragraph and the row cover.
+Changes of the $i$ part preserve $\pi_i$ because $P$ is
+determined by $B$. Changes of any other single part $j$
+preserve $\pi_j$, since the corresponding two restrictions
+of the same representative $y$ agree after removing $j$.
+
+At support $A$ complete the team arbitrarily to a full team
+and project the image to $A$. This is well defined by
+changing one missing part at a time. Nested teams admit
+nested completions, proving monotonicity. To lift a target
+$t$ of support $T\subseteq A$ above the current image, let
+$a$ be the image of a full completion. Then $\rho_T a\le t$.
+Advance this projection to $t$ in $F$ by a full advance of
+$a$, lift it on the full team and keep just $T$. This gives
+a subteam of the original team mapping to $t$.
+\end{proof}
+
+\section{Finite observations on infinite spaces}
+
+Let $Y$ be a rooted Esakia space validating $H$ for clopen
+upset valuations, with a finite clopen colouring of terminals
+by $D$. All colours are present. At each support $S$ take
+finite ordered labels with clopen fibres. They are increasing
+within each support. Restriction to a nonempty $T\subseteq S$
+is exact on labels via increasing projection maps which compose.
+Thus a label can increase across supports by projecting first.
+The initial label is fixed. Prescribe any finite list of true
+visibility clauses on full labels, each asking at a given label
+to see a member of a specified set of full labels. These data
+include the setting of \cite{obs}.
+
+On maximal full points let the outcome $\sig$ depend on the
+label. Assume (1) on these points, with $\pi_i$ the label
+of the opposite restriction, and assume (2). Use exactly
+the occurring outcomes $Z$. Define $E(y)$ at each full $y$
+by the outcomes of its maximal full extensions and use
+the same recursion as for $P_k$, over actual full extensions.
+Fix a finite $k\ge1$. These data are clopen. Indeed a label
+occurs at a maximal full extension just when one can reach
+a full point of that label above which no full point changes
+the label. Compactness and closed order give maximal full
+extensions, and the Esakia property makes these tests clopen.
+It also gives clopenness at subsequent stages of the recursion.
+
+\begin{proposition}\label{infinite}
+For each $P_k$-value, the outcome set $E$ has the form
+$f[B]$ for one common array as in Theorem~\ref{box}(a),
+with side lengths given by $n_j$ computed over actual
+successors. In the additive setting Corollary~\ref{additive}
+applies to all these sets.
+
+Suppose $n_i$ is one at the root, $\pi_i$ is determined by
+$P_k$, and each $P_k$-value has a greatest full label among
+the labels occurring with that value. Assume that from every
+full point with that value one can reach this greatest label
+without changing $P_k$. Then the prescribed root label and
+all full visibility clauses can be realized exactly on a
+finite coloured simplex, respecting the projections.
+\end{proposition}
+
+\begin{proof}
+Add the finite $P_0,\ldots,P_k$ data to the full labels.
+Order each set of outcomes and each set of reachable values
+by reverse inclusion, retaining all the previous components.
+For each label include projection visibility at each nonempty
+subsupport. At each full label require visibility of every
+member of every recorded set of subsequent $P_l$-values,
+$l<k$. For every $w\in E$ require visibility of a full
+label of a maximal full point with outcome $w$ and $E=\{w\}$.
+Also require visibility of some label of a maximal full point
+at every full label. Such labels may not be maximal in the
+label order, but any maximal full point of a new realizing
+model must itself have one. In the second assertion include
+the greatest-label clauses. Require every original augmented
+full label to occur above the initial label.
+
+Transfer these finite clauses to a whole free space as in
+Section~2. For a target set of labels use the conjunction
+of the exclusions $p_b\to d_b$ in place of the single
+exclusion. Projection visibility makes the supports actual
+and the projections exact. Indeed terminals have singleton
+support, each named colour is reachable, and the label of
+the least restriction lies between the assigned projection
+and a visible copy of it. Every maximal full point now has
+a label of an original maximal full point, together with its
+singleton $E$. The recorded $E$ is exact by maximizing the
+witnesses with singleton $E$, and by reverse inclusion.
+Induction gives exactness of the recorded $P_l$ from the
+visibility of each listed value and reverse inclusion.
+
+Apply Lemma~\ref{raw} and the ensuing construction on this
+free space. To prove \eqref{eq:box} use exactness of $E$ in
+place of boundedness. Every subbox is still obtained by
+restriction and each full advance gives a subbox. The count
+proof therefore applies pointwise, and every $P_l$ depends
+only on the current box, by induction. This proves the
+first assertion.
+
+Use rows of augmented full labels as in Section~5. A prescribed
+answer at an entry is available by visibility. The argument
+lifting this answer to a row uses only independent advancement.
+The greatest-label clause yields a greatest row exactly as
+before since $P_k$ determines all counts. The simplex map
+therefore attains all prescribed answers and is exact under
+projection. No boundedness of the finite label order was used.
+\end{proof}
+
+\paragraph{Checks and limits.}
+The accompanying \texttt{check\_indices.py} tests the fifteen
+nonempty subsets of the even triangle code, including all
+normalized additive arrays. It also checks 6,678 full cones
+for four positive arrays, including one with two opposite
+corners identified. Conditions (1)--(2) and the existence
+of the indicated greatest labels are substantive restrictions.
+These arguments neither assume nor establish the finite
+model property for $H$.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman and
+its solution by T.~Prucnal}, Reports on Mathematical Logic 38
+(2004), 69--86.
+\bibitem{cover}\emph{Successor requests at the root and its covers},
+companion draft, \texttt{cover-transfer.pdf}.
+\bibitem{pure}\emph{Products with prescribed pure parts},
+companion draft, \texttt{pure-parts.pdf}.
+\bibitem{obs}\emph{Finite observations on possibly infinite cones},
+companion draft, \texttt{finite-observations.pdf}.
+\bibitem{atg}\href{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}{\emph{Arithmetic tensor geometry}},
+OpenAI preprint, 11 December 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1236 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\KP}{\mathsf{KP}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\act}{\mathcal A}
+\newcommand{\full}{\mathcal B}
+\newcommand{\rk}{\mathcal K}
+\title{Binary nullary unification and the uniqueness\\of Medvedev logic}
+\author{Research note}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose a structurally complete intermediate logic $H$ with the
+disjunction property is strictly weaker than Medvedev logic.
+We give a two-letter Medvedev theorem for which ordinary and
+exact unification in $H$ are nullary. Every unifier proves an
+additional two-letter right formula refutable on a finite simplex.
+The test depends only on an upper bound for the number of
+variables in the first image. A uniform construction reduces
+theoremhood to existence of a maximal unifier. With a fixed
+right conclusion the least number of input variables for a
+counter-substitution is one or two according to theoremhood.
+We also construct a binary problem
+outside Medvedev logic with nullary unification in every such
+logic, including Medvedev logic itself.
+The proof uses relative double negation twice to name auxiliary
+vertex classes and two families of labelled paths. A homogeneous
+triple of rows transfers the output of a substitution to a
+countermodel over $H$. The binary criterion leaves open whether
+a strictly weaker candidate exists.
+\end{abstract}
+
+\section{The statement}
+
+Write $M_V$ for the simplex of nonempty subsets of a finite
+nonempty set $V$, ordered by reverse inclusion. A point is a team.
+Let $\ML$ be the logic of all such frames under persistent
+valuations. We take $H$ structurally complete with the disjunction
+property and use $\KP\subseteq H\subseteq\ML$ \cite{woj}.
+For a formula $F$ on $p,q$ consider the substitutions $\sigma$
+with $\sigma F\in H$. Ordinary generality compares the two
+images by further substitution modulo $H$. For $J=H,\ML$ set
+\[
+           \rk_J(\sigma)=\{D(p,q):\sigma D\in J\}.
+\]
+In the exact preorder $\sigma$ is at least as general as $\tau$
+if $\rk_H(\sigma)\subseteq\rk_H(\tau)$, equivalently if its
+congruence kernel is included in that of $\tau$. We also use the
+analogous comparison via $\rk_{\ML}$ on the same $H$-unifiers.
+Ordinary generality implies both inclusions.
+
+\begin{theorem}\label{main}
+If $H\subsetneq\ML$, there is $F(p,q)\in\ML$ such that
+\begin{enumerate}
+\item any two $H$-unifiers of $F$ have a common ordinary
+generalization which unifies $F$ in $H$,
+\item for each $m$ there is a right formula $C_m(p,q)\notin\ML$
+such that $\sigma F\in H$ and
+$|\Var(\sigma p)|\le m$ imply $\sigma C_m\in H$,
+\item every $H$-unifier of $F$ has a strictly more general
+$H$-unifier in all three comparisons simultaneously.
+\end{enumerate}
+In particular none of the three preorders has a complete
+antichain of unifiers.
+\end{theorem}
+
+A right formula is built from constants by conjunction,
+disjunction and implication with arbitrary antecedent and right
+consequent. These formulas are closed under substitution, and
+$H$ agrees with $\ML$ on them. For disjunction use the disjunction
+property of $\ML$, obtained by placing two refutations on disjoint
+faces. For $A\to R\notin H$, structural completeness supplies
+$\sigma A\in H$ and $\sigma R\notin H$.
+Induction on the right construction gives $\sigma R\notin\ML$,
+so $A\to R\notin\ML$.
+
+The four-letter construction in \cite{null} uses separate
+regular parameters for five colours. Here the two bits at the
+vertices serve only to distinguish three primary classes.
+Further classes are read from pairs. The need to keep these
+classes independent is the main point of the finite test.
+
+\section{The two-letter formula}
+
+We use one earlier reduction. By \cite[section on one dense
+proposition and one regular proposition]{review}, strict
+inclusion gives
+\[
+       A(u,v)=\neg\neg u\to B(u,\neg\neg v)\in\ML\setminus H.
+                                                               \tag{1}
+\]
+At maximal points classify the two Boolean values of $p,q$
+in that order by
+\[
+              X=11,\qquad S=10,\qquad T=01,\qquad O=00 .
+\]
+For a union $D$ of classes let $g_D$ be the double negation of
+its Boolean description and $[D]L=g_D\to L$. Write unions by
+juxtaposition and use a bar for complement in all four classes.
+In a simplex $[D]L$ tests $L$ on the whole $D$-part, with true
+value when absent. Set
+\[
+ \begin{gathered}
+ E=g_{\bar X}\lor g_{\bar S}\lor g_{\bar T},\qquad
+ P=[XS]p,\qquad Q=[XT]q,\qquad W=E\lor[X]p,\\
+ n_E U=U\to E,\qquad j_E U=n_E n_E U .
+ \end{gathered}
+\]
+For $L_E(U,V)$ replace bottom by $E$ and the letters of $L$
+by $E\lor U,E\lor V$, preserving the binary connectives.
+On the order $\act$ omitting $E$ this evaluates $L$ on the
+restricted inputs with ordinary bottom. Off $\act$ the translation
+is true, by induction. In particular $j_E$ reads double negation
+on $\act$. Take
+\[
+      F=[XST]\Bigl(\bigl(j_E P\land(A_E(P,Q)\to W)\bigr)
+                                                  \to W\Bigr).
+                                                               \tag{2}
+\]
+
+\begin{lemma}\label{valid}
+The formula $F$ belongs to $\ML$.
+\end{lemma}
+\begin{proof}
+At a purported failure take a team with no $O$-vertex forcing
+the inner premise and omitting $W$. Keep the whole $X$-part
+and one vertex each of $S,T$. The result still omits $W$.
+Its active subteams keep the last two vertices and an arbitrary
+nonempty subset of the $X$-part. This is a simplex. Thus
+$A_E(P,Q)$ holds there, a contradiction.
+\end{proof}
+
+\section{Two successive partitions inside the active order}
+
+We construct a finite test using only $p,q$. All descriptions in
+Sections 3--5 are on simplices without $O$-vertices. A primary
+active team, in $\act$, has all three classes $X,S,T$.
+The maximal points of $\act$ have one vertex of each class.
+At each such triple give its $X$-vertex the tentative mark
+\[
+ R\text{ if }P,\qquad
+ D_1\text{ if }P\text{ is false and }Q\text{ is false},\qquad
+ D_2\text{ if }P\text{ is false and }Q\text{ is true}.
+\]
+For $I\subseteq\{R,D_1,D_2\}$ let $\chi_I$ be $j_E$ of
+the Boolean test of membership using $P,Q$. Throughout, a
+Boolean test inside relative double negation is written by
+any Boolean description in conjunction, disjunction and negation,
+with each negation replaced by $n_E$ on $\act$ or by $n_{E'}$
+on the next relative order. This gives its Boolean value at
+every maximal point of that order. Then $\chi_I$ means all
+accessible active triples have mark in $I$. Abbreviate
+\[
+ \langle I\rangle L=\chi_I\to(E\lor L),\qquad
+ \operatorname{dec}_E(L)=j_E L\lor n_E L .
+\]
+Impose at the original team the formula
+\[
+  [X](p\land q)\to
+  \bigl(E\lor(\operatorname{dec}_E(P)\land
+                  (n_E P\to\operatorname{dec}_E(Q)))\bigr).
+                                                               \tag{3}
+\]
+Here and below these are requirements in an antecedent and
+need not be right formulas.
+
+For a fixed $X$-vertex keep just it and all $S,T$ vertices.
+Condition (3) makes its mark independent of the latter choices.
+Thus the marks partition $X$. At an active team
+$\langle I\rangle L$ tests $L$ after retaining exactly the
+$X$-vertices with marks in $I$ and keeping all $S,T$ vertices.
+It is vacuously true if no such $X$-vertex is present. Indeed
+the indicated team is the largest active subteam satisfying
+$\chi_I$, whenever one exists. We use single marks without braces.
+Put
+\[
+  E'=E\lor\bigvee_{i\in\{R,D_1,D_2\}}
+             \chi_{\{R,D_1,D_2\}\setminus\{i\}} .
+\]
+Thus $E'$ is right and the second active order $\full$, omitting $E'$,
+requires $R,D_1,D_2,S,T$ all present.
+
+For $D=D_1,D_2$ let $J_{D_1}=\{D_1,D_2\}$,
+$J_{D_2}=\{R,D_2\}$, and define
+\[
+       a_D=\langle J_D\rangle[X]p,\qquad
+       b_D=\langle J_D\rangle[X]q .
+\]
+At maximal points of $\full$, $(a_D,b_D)$ reads the two bits
+on a pair. For each $D$ impose
+\[
+ \langle D\rangle[X](p\land q)\to
+       \bigl(E'\lor(\operatorname{dec}_{E'}(a_D)
+                         \land\operatorname{dec}_{E'}(b_D))\bigr).
+                                                               \tag{4}
+\]
+For any one $D$-vertex keep just that vertex of its class,
+keeping the rest of the classes unchanged. The bits are
+therefore independent of the other vertices by (4).
+Choose a fixed surjection from $00,10,01,11$ onto phases
+$0,1,2$ sending the first three in order to $0,1,2$.
+Each $D$-vertex now has a well-defined phase. Use $j_{E'}$
+of the corresponding Boolean tests on $a_D,b_D$ for phase
+guards $\eta^D_I$ with $I\subseteq\{0,1,2\}$. On $\full$ these
+require all retained $D$-vertices to have phase in $I$.
+We use the same relative conventions $n_{E'},j_{E'}$ as above.
+
+For $D=D_1,D_2$ write $p_D=\langle D\rangle[X]p$,
+$q_D=\langle D\rangle[X]q$. These read the two atoms on
+the pure $D$-part. Projection from successors in $\full$ to
+the simplex of the $D$-part is bounded, since that part can be
+shrunk independently of all the others. Thus every formula
+read with bottom $E'$ and inputs $p_D,q_D$ on $\full$ evaluates
+on the $D$-simplex, including its phase guards. This also holds
+with an arbitrary choice of $D$-subteam in place of the entire
+part.
+
+\section{Labelling the parts}
+
+We recall the path argument of \cite{null}, giving details
+because a negative test of a label must be right. All phase
+indices are taken modulo three. For each $D$ let
+$u_0=p_D$, $u_1=q_D$ and define, suppressing $D$,
+\[
+\begin{aligned}
+ d_i^1&=\eta^D_{\{0,1,2\}\setminus\{i\}},\\
+ d_i^2&=(u_0\lor u_1)\to(d_i^1\lor d_{i+1}^1),&
+ d_{i,e}^2&=u_e\to(d_i^1\lor d_{i+1}^1),\\
+ d_i^h&=d_{i+2}^{h-1}\to(d_i^{h-1}\lor d_{i+1}^{h-1}),&
+ d_{i,w}^h&=d_{i+2}^{h-1}\to
+                      (d_{i,w_L}^{h-1}\lor d_{i+1,w_R}^{h-1})
+                                     \quad(h\ge3).
+\end{aligned}
+\]
+Here $e=0,1$, $w$ has length $h-1$, and $w_L,w_R$ delete the
+last and first bit, respectively. The tests are right and true
+off $\full$. Failure of a labelled test implies failure of
+its unlabelled version by induction.
+
+Take a block of $k\ge3$ consecutive vertices of phases
+$0,1,2,0,\ldots$ with one bit on each consecutive pair.
+On teams meeting two or more phases in this block let $u_e$
+hold exactly on consecutive pairs of bit $e$. A window means
+a set of consecutive vertices in the specified order.
+
+\begin{lemma}\label{path}
+On the simplex of this block a failure of $d_i^h$ requires
+at least $h$ vertices for $2\le h\le k$. Among teams of size
+$h$ it occurs exactly on windows starting in phase $i$.
+For $d_{i,w}^h$ the same assertion holds with the additional
+condition that the window have edge word $w$.
+\end{lemma}
+\begin{proof}
+At order two the assertion follows from the edge rule and
+the three phases. For $h\ge3$ a witness must give two
+different failures of order $h-1$, at least in their unlabelled
+versions. Size $h-1$ is impossible by induction since the two
+starting phases differ. At size $h$ the witness must be the
+whole team. Each of the consequent failures then has a proper
+witness. For $h=3$ this follows from the edge rule. For $h>3$
+a whole-team witness for the first would force $d_{i+2}^{h-2}$,
+precluding the second failure. A whole-team witness for the
+second would force $d_i^{h-2}$, precluding the first. Thus
+two distinct windows of length $h-1$ overlap in $h-2$
+vertices. Their union is the required window, and their
+phases determine the order. Their words determine $w$.
+
+Conversely, the first and last shorter windows give both
+consequent failures. The antecedent $d_{i+2}^{h-1}$ holds.
+A proper witness to its failure would be a third shorter
+window of the same length. A whole-team witness is excluded
+by the edge rule when $h=3$, and otherwise would force
+$d_{i+1}^{h-2}$ contrary to the middle window. This finishes
+the induction.
+\end{proof}
+
+For each class $D$ take any prescribed finite number of
+disjoint blocks of size $k$ with distinct edge words, each
+containing a one. Choose $k$ large enough for these choices.
+On a nonempty team of a single phase set $p$ true precisely
+when it stays within a block and $q$ true just on singletons.
+On teams of more than one phase apply the edge rule with
+$p,q$ for $u_0,u_1$, giving both values false across blocks.
+Define
+\[
+ \alpha_D=\bigwedge_{i=0}^2
+           (\eta^D_{\{i\}}\to(E'\lor p_D)),\qquad
+ \beta_{D,w}=E'\lor d_{0,w}^k .
+\]
+At a point of $\full$ in the intended valuation the condition
+$\alpha_D$ true and $\beta_{D,w}$ false selects exactly the
+whole block of word $w$. Indeed each phase is confined to
+one block by $\alpha_D$, and the path failure for $k\ge3$
+requires edges of phases $01$ and $12$, so these blocks
+coincide. Lemma~\ref{path} now applies. For arbitrary
+valuations satisfying (3)--(4), this same pair of tests depends
+only on the $D$-part, irrespective of its internal structure.
+
+To associate the two marker classes with rows and columns, set
+\[
+\begin{split}
+ L_1&=\langle\{R,D_1\}\rangle
+       \bigl((\langle R\rangle[X]q\land q_{D_1})\to(E\lor[X]q)\bigr),\\
+ L_2&=\langle D_2\rangle\bigl([X]q\to(E\lor[XT]q)\bigr).
+\end{split}                                                     \tag{5}
+\]
+On $\full$, $L_1$ depends only on $R,D_1$, and $L_2$ only on
+$D_2,T$. For the former, one tests every subteam of the union
+of the $R,D_1$ parts, comparing $q$ on its two pieces with
+$q$ on the union, with empty pieces counted true. For the
+latter one tests all nonempty subteams of the $D_2$-part
+and nonempty subteams of $T$, requiring $q$ on their union
+whenever it holds on the first piece. These descriptions
+follow from (3) and the primary projections. In both cases
+the extra classes needed to stay in $\act$ may be retained
+independently.
+
+\section{The finite test}
+
+Fix integers $n\ge2$ and $k$ large enough for $2^n$ distinct
+row words and $n$ distinct column words as above. Index rows
+by $\epsilon\in\{0,1\}^n$ and columns by $j=1,\ldots,n$.
+Use $D_1$ for the row words and $D_2$ for the column words.
+Write
+\[
+ \begin{aligned}
+ \alpha_1&=\alpha_{D_1}\land L_1,&
+ \beta_\epsilon&=\beta_{D_1,w(\epsilon)},&
+ M_\epsilon&=\alpha_1\to\beta_\epsilon,\\
+ \alpha_2&=\alpha_{D_2}\land L_2,&
+ \beta'_j&=\beta_{D_2,w(j)},&
+ M'_j&=\alpha_2\to\beta'_j .
+ \end{aligned}
+\]
+Here $w$ is chosen separately in each class. To carry a row
+label means forcing $\alpha_1$ and omitting $\beta_\epsilon$.
+Column labels are defined in the same way. Thus $M_\epsilon$
+and $M'_j$ deny the existence of a labelled subteam.
+Put
+\[
+ P_R=\langle R\rangle[XS]p,\quad Q_R=\langle R\rangle[XT]q,\quad
+ V_1=j_{E'}Q_R,\quad V_0=n_{E'}Q_R .
+\]
+Let $\Gamma$ conjoin (3), both instances of (4), and all the
+following clauses, using pairwise distinct rows in each row list:
+\[
+\begin{gathered}
+ \langle R\rangle[X]\bigl((q\to p)\land((p\to q)\to q)\bigr),
+ \qquad j_{E'}P_R,\\
+ P_R\to(M_\epsilon\lor M_\delta),\\
+ \langle R\rangle[X]p\to
+                    (M_\epsilon\lor M_\delta\lor M_\gamma),\\
+ (\alpha_1\land\alpha_2)\to
+               (\beta_\epsilon\lor\beta'_j\lor V_{\epsilon_j})
+                      \qquad(\epsilon\in\{0,1\}^n,\ 1\le j\le n).
+\end{gathered}                                                    \tag{6}
+\]
+Use the right formula
+\[
+       C(n)=(g_{XST}\land\Gamma)\to
+            \left(\bigvee_\epsilon M_\epsilon\lor\bigvee_j M'_j\right).
+                                                               \tag{7}
+\]
+Indeed all $\beta$ tests are right, including their phase guards
+since the relative bottoms are right. All auxiliary letters in
+these definitions abbreviate formulas in $p,q$.
+
+\begin{lemma}\label{matrix}
+The formula $C(n)$ fails on a finite simplex. In every simplex
+refutation there are distinct $X$-vertices $x_\epsilon$,
+one $S$-vertex $s$ and $T$-vertices $t_j$ such that
+\[
+\begin{array}{ll}
+ \{x_\epsilon,s\}\Vdash p,&
+ \{x_\epsilon,x_\delta,s\}\nf p,\\
+ \{x_\epsilon,x_\delta\}\Vdash p,&
+ \{x_\epsilon,x_\delta,x_\gamma\}\nf p,\\
+ \{x_\epsilon,t_j\}\Vdash q\quad\Longleftrightarrow\quad
+                        \epsilon_j=1 .
+\end{array}                                                     \tag{8}
+\]
+The rows in each team are distinct.
+\end{lemma}
+\begin{proof}
+First build the intended simplex. Use one $R$-vertex for each
+row, one $T$-vertex per column, a single $S$-vertex, and the
+two families of blocks in $D_1,D_2$. All $R,D_1,D_2$ vertices
+have primary class $X$. Use the given bits of the primary
+classes at vertices. Within each $D$ use the block valuation
+above. On pure $R$ set $p$ true on teams of size at most two,
+$q$ just on singletons. Set $q$ true on the whole pure $T$-part
+and all its subteams.
+
+For teams meeting more than one of the five classes give the
+following values, making every unspecified value false.
+\begin{itemize}
+\item On $R,S$ pairs give $p$ truth. On $R,T$ pairs give
+$q$ the indicated matrix entry.
+\item On a pair from $D_1,D_2$ give $p,q$ the bits $00,10,01$
+according to the phase $0,1,2$ of the $D_1$-vertex. On a pair
+from $R,D_2$ use the same rule with the phase of the
+$D_2$-vertex.
+\item On a team meeting just $R,D_1$ give $q$ truth if its
+$R$-part is a singleton, its $D_1$-part lies in the matching
+row block and that part forces $q$.
+\item On a team meeting just $D_2,T$ give $q$ truth if the
+$D_2$-part forces $q$ and either has size one or belongs to
+one column block with the $T$-part consisting of the matching
+column vertex.
+\end{itemize}
+These prescriptions are persistent. In particular the last
+rule makes every $D_2,T$ pair positive. No $X$-team of size
+at least two forces both $p,q$. Hence (3) is required on
+$\act$ only for a singleton $X$-part. Its $P$-bit, and its
+$Q$-bit when the former is zero, give exactly the three marks,
+independently of the other parts at maximal active points.
+Likewise (4) requires constancy only at a singleton $D$-part.
+The two pair rules give precisely the chosen phases.
+
+By the block calculation, a row label requires its entire
+$D_1$ block and (5) requires exactly its matching row vertex
+as the $R$-part. Conversely these parts suffice. A column label
+requires its entire $D_2$ block and the corresponding $T$-vertex
+alone. Indeed each block has a $q$-positive pair by the choice
+of words, and this pair tests the column in (5). These descriptions
+verify the three indexed clauses of (6). The first clause holds
+on pure $R$ by the values on pairs and singletons. The second
+holds because all $R,S$ pairs force $p$. Inactive points cannot
+witness any omitted $M$-test. Each label occurs on some
+subteam with the other required parts retained. Thus (7) fails.
+
+Conversely, take a team witnessing failure in (7). Conditions
+(3)--(4) give the partitions above, and all the labels occur.
+From a witness to each row label choose one $R$-vertex
+$x_\epsilon$ and retain its entire $D_1$-part. From a witness
+to each column label choose one $T$-vertex $t_j$ and retain its
+entire $D_2$-part. Fix any $S$-vertex $s$. A selected pair of
+parts still gives its label after the singleton choice, by
+persistence of the link and because both marker tests depend only
+on the unchanged marker part. The row and column choices can be
+combined independently. The last clause of (6) at the combined
+team, passing to maximal $\full$-subteams, gives the last line
+of (8). Distinct rows differ on some column, so the $x_\epsilon$
+are distinct. The $t_j$ are also distinct.
+
+The condition $j_{E'}P_R$ gives the positive pair with $s$.
+To test two rows keep those two vertices, the union of the two
+selected row marker parts, $s$ and arbitrary nonempty $D_2,T$
+parts. Both row labels are accessible, hence $P_R$ fails by
+(6). This gives the negative triple with $s$. With three rows
+the same argument using their three labels gives failure of
+$p$ at the pure triple. Finally the first clause of (6)
+forces $p$ at each pure pair of rows. If $q$ holds, use
+$q\to p$. If $q$ fails, $(p\to q)\to q$ gives a subteam
+forcing $p$ and omitting $q$, necessarily the pair itself since
+its singletons force $q$. This proves (8).
+\end{proof}
+
+\section{From a homogeneous triple to a failure of the unifier}
+
+Take a substitution $\sigma$ on $p,q$ with at most $m$ input
+letters in $\sigma p$. The image $\sigma q$ is unrestricted.
+Put $b=2^{2m}$. Fix $n$ large enough that among
+$2^n$ vertices with $b$ vertex colours and $b$ pair colours
+one can always find three with common vertex colour and common
+pair colour. For example put $a_1=1$, $a_{i+1}=1+ba_i$ and
+take $2^n\ge b a_{b+2}$. First select a largest vertex colour class.
+From $a_{b+2}$ vertices choose one and retain at least $a_{b+1}$
+others with the same colour of their pair with it. Repeat.
+Among the first $b+1$ chosen vertices two have the same
+outgoing colour to all later vertices. Together with the last
+vertex they give the triple. Set $C_m=C(n)$ with $n\ge2$.
+
+Suppose $\sigma C_m\notin H$. Since it is right it fails
+on a simplex. View the truth sets of $\sigma p,\sigma q$ as
+the output valuation and apply Lemma~\ref{matrix}. For a team
+$K$ let $h(K)$ be the subset of $I=\Var(\sigma p)$ true on $K$.
+Write $h^+(K)$ for the corresponding subset of the full input
+alphabet $I\cup\Var(\sigma q)$.
+Colour each row vertex $x$ by $(h(\{x\}),h(\{x,s\}))$ and
+each pair $x,x'$ by $(h(\{x,x'\}),h(\{x,x',s\}))$. Both use at
+most $b$ colours. Choose the homogeneous triple $D$.
+For each $d=1,2,3$ let $H_d,H'_d$ be the input sets on any
+$d$-element subset of $D$ and on that subset with $s$ adjoined,
+respectively. These are well-defined, including $d=3$ where
+there is only one choice. Fix a column $j$ separating two of
+the selected rows. Call those rows $x_0,x_1$ by their entry
+in that column, and put $t=t_j$.
+
+Use a canonical cone refuting (1), with $u$ dense and
+$B(u,\neg\neg v)$ false at its root $z_0$. The first letter
+$u$ fails there. Otherwise it holds throughout and the second
+input is regular. On a model with maximal extensions, the set
+of available terminal signs of $v$ maps the cone boundedly
+to the simplex on its one or two signs. Indeed one may reach
+each individual sign at a terminal. The regular input is read
+on this simplex, contradicting (1) with $u$ constant true.
+
+Adjoin a point $z_*$ below $z_0$ copying the old atomic truths
+at $z_0$. Write $Y$ for this extended cone and $r$ for the
+upset consisting of the old cone. Without $r$ the new root
+has the theory of the old one, by collapsing the two roots.
+For $z\in Y$ put
+\[
+ d(z)=
+ \begin{cases}
+ 1& z\Vdash u,\\
+ 2& z\Vdash r,\quad z\nf u,\\
+ 3& z=z_* .
+ \end{cases}
+\]
+Thus from $z$ all positive counts at most $d(z)$ can be
+reached. In particular $z_0$ still realizes count two.
+
+Use the product with deletion of $Y$ and two singleton factors
+$s,t$. A coordinate may advance or be deleted, with at least
+one retained. Assign the inputs in $I$ by the following table,
+where $h(s),h(t)$ abbreviate singleton values:
+\[
+\begin{array}{c|l}
+ \text{point}&\text{true inputs}\\ \hline
+ z & H_{d(z)}\\
+ s,\ t\text{ separately} & h(s),\ h(t)\text{ respectively}\\
+ (z,s)& H'_{d(z)}\\
+ (z,t),\ z\Vdash u\land\neg v&h(\{x_0,t\})\\
+ (z,t),\ z\Vdash u\land\neg\neg v&h(\{x_1,t\})\\
+ \text{all other tuples}&\varnothing .
+\end{array}                                                     \tag{9}
+\]
+For inputs outside $I$, use the following additional rules.
+At $s,t$ separately copy their original singleton values.
+Whenever $z$ satisfies the first or second sign condition in
+the two $(z,t)$ rows of (9), use the corresponding $i=0,1$.
+At $z$ copy $h^+(\{x_i\})\setminus I$, and at $(z,t)$ copy
+$h^+(\{x_i,t\})\setminus I$. Set these extra inputs false
+in every remaining case, including $(z,s)$. The sign
+conditions are disjoint and persistent. In particular every
+core terminal receives precisely the complete input assignment
+of its selected row, since the rows agree on $I$.
+
+This is persistent by homogeneity and persistence of the
+original input valuation. For a fixed set of retained external
+coordinates each internal slice is a formula upset in the
+extended algebra. For example the possible nonconstant slices
+of an input in $I$ on $z$ alone are $u,r$. The extra slices
+are unions of the two displayed conditions. Consequently the product
+and prefix lemmas of \cite{review} apply. We recall the relevant
+form of these facts below.
+
+On points retaining only the core or the core and $s$, the
+count and the presence of $s$ give exactly the evaluation of
+the formulas on $I$ on the original face on
+$D\cup\{s\}$. Indeed that face maps boundedly to the order of
+counts and the presence bit, both decreasing, excluding
+$(0,0)$. Its inputs in $I$ factor through this map. The same map
+on $Y$ with $s$ is bounded since all smaller positive counts
+are available and coordinates can be deleted. The pure $s$
+point has count zero. Thus (8) identifies the output $p$ on
+$z$ with $r$ and on $(z,s)$ with $u$.
+
+The terminal classes in the output are $X$ for the core,
+$S$ for $s$ and $T$ for $t$. This uses $d=1$ at all core
+terminals and the singleton input sets. The order omitting
+$\sigma E$ is therefore precisely the copy $(z,s,t)$ of $Y$.
+On it $\sigma W$ reads $r$, and $\sigma P$ reads $u$.
+At any maximal $z$, the input cone of $(z,t)$ is the
+two-vertex face on $x_i,t$ with $i$ the Boolean value of
+$v$ at $z$, by (9). Hence $\sigma Q$ on maximal active
+points reads $v$. All active points have maximal active
+extensions, so the relative double negation of $\sigma Q$
+reads $\neg\neg v$. By (1) the translated $A$ fails at the
+new active root. This is the only failure of $\sigma W$,
+and $\sigma P$ is dense on the active order. The premise
+in (2) holds and $\sigma W$ fails there. This gives
+$\sigma F\notin H$ and proves part 2 of Theorem~\ref{main}.
+
+\paragraph{The two closure facts used in (9).}
+For precision, the initial canonical cone has the upset
+algebra of restrictions of formulas, an image of a free
+$H$-algebra. For any rooted frame with a specified upset
+algebra validating $H$, one may adjoin a duplicate root
+with compatible atomic values and take all upsets restricting
+to the old algebra. This algebra validates $H$ by the prefix
+lemma in \cite[section on a single unary conclusion]{review}.
+The new coatom is allowed. For the product with a finite
+simplex, the upsets having all internal slices in the given
+algebra and any persistent pure external part again validate
+$H$ by \cite[section on intervals and finite countermodels]{review}.
+The two singleton factors give precisely the simplex on two
+vertices. The latter lemma applies to these prescribed slices,
+without a claim of validity for arbitrary valuations on an
+infinite frame.
+
+\section{Combining unifiers}
+
+We use the canonical prime-filter model on the input alphabet,
+enlarging it by a fresh letter as necessary. For a consistent
+regular guard $g$ at a point $x$, adjoining $g$ gives a prime
+filter $x[g]$ by $\KP$. It is the least extension forcing the
+guard, and truth of $D$ there is membership of $g\to D$ in
+$x$. Available terminal assignments are precisely the old
+ones satisfying the guard. Successive restrictions intersect
+their guards whenever the intersection remains available.
+The same facts hold for Boolean combinations of output tests
+after taking double negation.
+
+Suppose $\sigma_0,\sigma_1$ are two $H$-unifiers of (2).
+For a fresh letter $a$ put $h_0=\neg a$, $h_1=\neg\neg a$ and
+\[
+           \tau b=(h_0\land\sigma_0 b)\lor(h_1\land\sigma_1 b),
+                         \qquad b=p,q.
+\]
+The specializations $a=\bot,\top$ recover the two substitutions.
+At a point seeing both tags neither output letter holds.
+At a point seeing only one tag all formulas are evaluated by
+the corresponding substitution.
+
+Suppose there were a failure of $\tau F$. Work at a point
+forcing the outer guard and the inner premise, omitting $W$,
+reading all tests through $\tau$. There are terminals of
+$X,S,T$ and no others among the primary classes. All $X$
+and $S$ terminals must have one common tag. Otherwise choose
+opposite tags on $X,S$, restrict by the regular guard keeping
+exactly those tags in these two classes and all $T$ terminals.
+At any active successor the $XS$ restriction has both tags,
+so $P$ is false. This contradicts $j_E P$ at the given point.
+
+If some $T$ terminal has the opposite tag, restrict to all
+$X,S$ and just the opposite tag in $T$. This leaves the least
+$X$-restriction unchanged, so $W$ is still false. Throughout
+the remaining active order $Q$ is false, since every $XT$
+restriction sees both tags. There $P$ is dense by $j_EP$.
+With the second input constantly false, $A$ holds for any
+dense first input. Indeed a dense letter on a rooted cone
+maps it boundedly to one point if true at the root, and
+otherwise to a two-point chain by its truth value. The chain
+is covered by a two-vertex simplex. The relative translation
+therefore gives $A_E(P,Q)$ at the restricted point, contrary
+to its premise $A_E(P,Q)\to W$.
+
+Hence all the available terminals have the same tag.
+This contradicts the corresponding initial unifier, proving
+part 1 of Theorem~\ref{main}. Unifiers exist, for instance
+by specialization to constant values with no $X$-terminal.
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+Given an $H$-unifier $\sigma$, choose $C_m$ as in part 2.
+Then $C_m\in\rk_H(\sigma)\subseteq\rk_{\ML}(\sigma)$.
+But $F\to C_m\notin\ML$ by Lemmas~\ref{valid} and
+\ref{matrix}. Hence $F\to C_m\notin H$, and structural
+completeness gives an $H$-unifier $\rho$ with
+$\rho C_m\notin H$. Since $C_m$ is right, also
+$\rho C_m\notin\ML$. The common generalization from part 1
+has both kernels contained in those of $\sigma$ and omits
+$C_m$ from both. This proves strictness in both comparisons
+and therefore also in ordinary generality. A complete
+antichain cannot exist since each member would have a strictly
+more general unifier and some member above that unifier.
+\end{proof}
+
+\begin{corollary}
+For a structurally complete intermediate logic $H$ with the
+disjunction property, each of the following is equivalent to
+$H=\ML$.
+\begin{enumerate}
+\item Every binary Medvedev theorem has a maximal ordinary
+$H$-unifier.
+\item Every binary Medvedev theorem has a maximal exact
+$H$-unifier.
+\item For every binary Medvedev theorem some $H$-unifier
+induces an injective homomorphism from the free two-generated
+Medvedev algebra to the countably generated one.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Under equality the identity suffices. Under strict inclusion,
+Theorem~\ref{main} excludes the first two assertions, and
+part 2 excludes the third by testing $C_m$ against $\top$.
+\end{proof}
+
+In particular a single binary Medvedev theorem would have no
+substitution point below the binary Medvedev theorem filter
+among its $H$-unifiers. This is an obstruction to strict
+inclusion only if such a point can be obtained independently.
+The argument does not provide it.
+
+\section{A uniform test for theoremhood}
+
+We now drop the assumption of strict inclusion. Denote the
+formula (2) by $F_A$, regarding its argument as variable.
+The matrix tests $C_m$ of Section 6 are independent of $A$
+and $H$. Use inputs of the form
+\[
+                 A(u,v)=\neg\neg u\to B(u,\neg\neg v)
+\]
+with the following properties.
+\begin{enumerate}
+\item $A(\top,v)$ and $A(u,\bot)$ are intuitionistically valid.
+\item On every finite simplex with $u$ true just at singletons,
+$A$ holds under every valuation of $v$.
+\end{enumerate}
+
+
+\begin{lemma}\label{test}
+For these inputs $F_A\in H$ if and only if $A\in H$.
+For all $m$, $F_A\to C_m\notin\ML$.
+If $A\notin H$, all three preorders of $H$-unifiers of $F_A$
+are nullary, and the bound of Theorem~\ref{main}(2) holds.
+\end{lemma}
+
+\begin{proof}
+First suppose $A\in H$ and $F_A\notin H$. By currying (2)
+and structural completeness, take a substitution proving the
+outer guard and both conjuncts of the premise, while leaving
+$W$ unproved. Read all tests through this substitution in the
+free model. The root sees terminals of $X,S,T$, and no others.
+Let $x$ be the least restriction to $X$. There $p$ fails
+since $[X]p$ fails at the root. Retain the whole cone above
+$x$ with its input valuation, and one terminal each of classes
+$S,T$. Form their product with deletion, setting every input
+letter false on tuples with at least two coordinates. This is
+an allowed valuation by the product lemma used in (9).
+
+The active order of the product is a copy of the cone above
+$x$. At the root $W$ still fails, since the pure core still
+omits $p$. On the active order the values of $P,Q$ are
+formula upsets on the core. To see this, compute each input
+formula separately for each retained subset of the two
+external coordinates. In computing an implication with the
+core present, conjoin its slice implications for all smaller
+external subsets including the current one, and its constant
+tests with the core deleted. The atomic slices are formulas
+or constants, so induction applies. Consequently $A\in H$
+gives $A_E(P,Q)$ there. The proved premise gives $W$,
+a contradiction.
+
+For the asserted failure of $F_A\to C_m$, return to the
+specific matrix valuation in Lemma~\ref{matrix}. If $F_A$
+failed, take a team witnessing the inner failure with
+$j_E P$ true. Every $X$-vertex there belongs to $R$.
+Indeed a vertex from either $D$-class, together with one
+$S$- and one $T$-vertex, would be a maximal active triple
+omitting $P$. Now retain all $X$-vertices and just one
+vertex each of $S,T$. The value of $W$ is still false.
+On this active simplex $P$ holds exactly on singleton
+$X$-parts by the rule for mixed teams in the matrix.
+The singleton condition on $A$ gives $A_E(P,Q)$ at this
+team, contradicting $A_E(P,Q)\to W$. This proves that the
+matrix forces $F_A$ and omits $C_m$.
+
+Finally let $A\notin H$. The construction (9) uses a
+counterexample to $A$, with $u$ dense and false at the
+root. This is available since $A(\top,v)$ is valid.
+It uses the second input only through its double negation.
+Hence the same construction gives Theorem~\ref{main}(2)
+for $F_A$. In particular $F_A\notin H$, by applying it
+to the identity with $m=1$. The proof combining unifiers
+uses only $A(u,\bot)$ in the case of an opposite tag.
+The argument for strict generalization now uses the just
+proved failure of $F_A\to C_m$ in place of validity of
+$F_A$ in $\ML$. This proves all the assertions.
+\end{proof}
+
+\begin{theorem}\label{uniform}
+There is a computable translation $D\mapsto G_D(p,q)$,
+independent of $H$, with the following alternatives for
+every structurally complete intermediate logic with the
+disjunction property.
+\begin{enumerate}
+\item If $D\in H$, then $G_D\in H$ and the identity is
+a most general unifier.
+\item If $D\notin H$, the unification problem for $G_D$
+is nullary in all three comparisons of Section 1.
+\end{enumerate}
+In both cases $G_D$ is unifiable and
+$G_D\to C_m\notin\ML$ for every $m$.
+\end{theorem}
+
+\begin{proof}
+We specify the use of the earlier reductions. First apply
+the effective construction in \cite[proof of the corollary
+in the section on a single unary conclusion]{review}
+to obtain
+\[
+       D'= (\neg\neg a\land(b\to a))\to L(a,b)
+          \quad\text{with}\quad D'\in H\iff D\in H.
+\]
+This is the shortened translation described there, stopping
+before the substitution of the unary conclusion. Next take
+$A=\Psi_{D'}$ of \cite[equations (24)--(26) and the theorem
+on decoding on the canonical space]{review}, renaming its
+input and marker to $u,v$. That theorem gives $A\in H$
+if and only if $D'\in H$. The constructions are syntactic
+and use no tests for membership in $H$.
+
+For clarity, here are the features of this second translation
+needed in Lemma~\ref{test}. Write
+\[
+ C=\neg\neg v,\quad I=\neg v,\quad e=C\lor I,\quad
+ d=I\to u,\quad E_0=I\lor d,\quad F_0=E_0\lor(C\to u).
+\]
+The outer implication of $\Psi_{D'}$ has consequent $F_0$.
+Its antecedent contains $\neg\neg u$ and $Q_0\to E_0$, where
+\[
+  w=e\lor u,\qquad n=w\to e,\qquad
+  Q_0=E_0\lor\bigl(d\to(e\lor n)\bigr).
+\]
+Thus after currying, the input has the required form since
+$I$ is equivalent to $\neg\neg\neg v$ and the remaining
+occurrences of $v$ are all through the same guards.
+Either $u=\top$ or $v=\bot$ gives $F_0$.
+When $u$ holds just at singletons of a simplex, $u\to e$
+holds, so $n$ and $Q_0$ hold everywhere. The indicated
+antecedent entails $E_0$, hence $F_0$. This verifies the
+singleton condition as well.
+
+Set $G_D=F_A$ and apply Lemma~\ref{test}. Substitution of
+constants giving no $X$-vertex is always a unifier. The
+identity, when a unifier, is most general in all three
+preorders.
+\end{proof}
+
+In particular, deciding whether a unifiable two-letter formula
+has a maximal ordinary or a maximal exact unifier is at least
+as hard as theoremhood in $H$. By the common periodic tiling
+reduction in \cite[section on a common undecidable family]{review}
+both problems are $\Pi^0_1$-hard, already under the promise
+that either the identity is a unifier or the problem is
+nullary. This conclusion also applies to $\ML$.
+
+\section{A small unconditional example}
+
+For an explicit example write $e_v=\neg\neg v\lor\neg v$ and
+take the input from \cite[final section]{null}
+\[
+ A_*=\neg\neg u\to
+          \bigl(((u\to e_v)\to e_v)\to(e_v\lor u)\bigr).
+\]
+This input satisfies Lemma~\ref{test}. In particular when $u$
+holds just at singletons we have $u\to e_v$. On the three-vertex
+simplex let $u$ hold on all proper teams and let the terminal
+signs of $v$ vary. At the full team $e_v$ fails, every mixed
+team has a mixed subteam forcing $u$, and $u$ fails. Hence
+$A_*\notin\ML$ and $A_*\notin H$. It follows that $F_{A_*}$
+has nullary unification in all three comparisons, even in $\ML$.
+
+The smallest simplex refuting $F_{A_*}$ has five vertices.
+Use three $X$-vertices $x_1,x_2,x_3$, one $S$-vertex $s$
+and one $T$-vertex $t$. Make $p$ true on the teams contained
+in $X\cup\{s\}$ with at most two $X$-vertices. Make $q$
+true on the three $X$-singletons, on $\{t\}$, and on
+$\{x_1,t\}$. On the active simplex $P,W$ hold precisely
+on proper $X$-parts. The terminal signs of $Q$ vary.
+Thus $j_EP$ holds and $A_*$ fails at the only active
+point omitting $W$, as needed in (2). Conversely a
+refutation on at most four vertices could be restricted
+to a team with all its $X$-vertices and one vertex each
+of $S,T$, preserving both the premise and omission of $W$.
+Its active simplex would have at most two vertices.
+There a team omitting $e_v$ must be the whole two-vertex
+team and has no proper subteam omitting $e_v$. If $u$ fails
+there then $u\to e_v$ holds there, so $A_*$ cannot fail.
+This contradicts the required failure of its translation.
+
+
+\paragraph{Why two letters are necessary.}
+For completeness, every unifiable one-letter problem has
+a complete antichain of size at most two in each preorder.
+Here is the unary calculation. Put $j=\neg\neg p\to p$.
+In the free model classify a point by the first true formula
+in the list
+\[
+               p,\quad\neg p,\quad\neg\neg p,\quad j,\quad\top .
+\]
+Scott's law
+$(j\to(p\lor\neg p))\to(\neg p\lor\neg\neg p)$ holds by
+right-fragment agreement. Indeed, in a simplex with opposite
+terminal signs the pair of disagreeing vertices forces $j$
+and omits both $p,\neg p$. The sets of accessible classes,
+including the current one, are respectively
+\[
+       \{1\},\quad\{2\},\quad\{1,3\},\quad
+       \{1,2,4\},\quad\{1,2,3,4,5\}.
+\]
+For class 5, failure of $j$ gives class 3 and Scott's law
+gives class 4. The other entries follow from the definitions.
+Thus unary truth depends only on class. Each entry of the
+list defines precisely the upset of its own class, so any
+unary formula is equivalent in $H$ to a disjunction of
+entries, one per minimal true class. There are at most two
+since the middle classes 3 and 4 are incomparable and
+class 1 lies above both.
+
+For the five entries respectively take the images
+$\top,\bot,j,\neg\neg p,p$. Each makes its entry a theorem
+and equals $p$ under that entry. For the third, use
+$\IPC\vdash\neg\neg j$ and $\neg\neg p\vdash j\leftrightarrow p$.
+By disjunction, any unifier makes some chosen entry a theorem
+and is an instance of its indicated substitution modulo $H$.
+Pruning the complete list gives the claim. The bound two
+is attained by $\neg\neg p\lor j$. The images $j$ and
+$\neg\neg p$ prove respectively only the first and only the
+second disjunct, even when kernels are compared in $\ML$.
+For the first omission use a dense letter false at the root
+of a two-vertex simplex, and for the second use $p=\bot$.
+
+\section{A fixed conclusion with two small refutations}
+
+Retain the notation $X,S,T,E,P,Q$ of Section 2. Define the
+following right formulas, independent of $D$ and $H$:
+\[
+\begin{aligned}
+ L&=n_E Q\lor j_E Q,\\
+ C^-&=([X]p\to L)\to L,\\
+ C^+&=\bigl(P\land([X]q\to L)\bigr)\to L,\qquad
+ C^\circ=C^-\lor C^+ .
+\end{aligned}                                                    \tag{10}
+\]
+Here $L$ is right because $E$ is right. On an active team
+of a simplex $L$ holds just when every $X,T$ pair has the
+same value of $q$. Indeed the maximal active subteams
+have one vertex of each of $X,S,T$, and $Q$ reads the
+value on the first and third of these vertices.
+
+A failure of either implication in (10) gives a witnessing
+team where $L$ fails. Fixing one $X$-vertex and retaining
+all $S,T$-vertices gives both $[X]p$ and $[X]q$. Thus each
+row is constant across the $T$-vertices, and two rows have
+different values. Choose $x_0,x_1$ from opposite rows, any
+$s$ of class $S$ and any $t$ of class $T$, with
+\[
+                     \{x_i,t\}\Vdash q\iff i=1 .                \tag{11}
+\]
+In the first test the witnessing team must omit $[X]p$,
+and in the second it forces $P$. In fact one may keep just
+the four chosen vertices, since $L$ still fails and each
+premise persists.
+
+Each test has a smallest refutation on four vertices.
+For $C^-$ let $p$ hold on the three singletons of classes
+$X,S$, and let $q$ hold on the singletons of classes $X,T$
+and on $\{x_1,t\}$. For $C^+$ keep $q$ unchanged and
+make $p$ true on every nonempty subset of $\{x_0,x_1,s\}$.
+To refute both add a third $X$-vertex $x_2$ to the second
+model, putting $p$ on its singleton and $q$ on its
+singleton and on $\{x_2,t\}$, with no other new truths.
+The two tests fail on the faces using respectively $x_0,x_2$
+and $x_0,x_1$ for the two rows. Four vertices cannot suffice
+for both since the two witnessing teams would have to be
+the same and $P$ entails $[X]p$. Thus $C^\circ$ has minimum
+size five. Furthermore the five-vertex model forces $F_A$
+for every $A$. At any active team with $x_2$ the triple
+$x_2,s,t$ refutes $j_EP$ by omitting $P$ at a maximal
+active team. Without $x_2$ the team forces $W$.
+
+For a syntactic class of possible first images take the
+formulas
+\[
+ M=\bigvee_{\ell=1}^r\left(R_\ell\land
+                         \bigwedge_{b\in B_\ell} b\right),
+ \qquad R_\ell=\neg\neg D_\ell,\qquad
+        \varnothing\ne B_\ell\text{ a finite set of letters}.    \tag{12}
+\]
+There is no bound on $r$ or on the number of variables.
+This includes all positive lattice terms in letters without
+constants by taking regular guards equal to $\top$.
+
+\begin{theorem}\label{fixed}
+For every formula $D$ let $G_D$ be as in
+Theorem~\ref{uniform}. The following numbers are identical:
+\[
+ \min\bigl\{|\Var(\sigma p)|:
+         \sigma G_D\in H,\ \sigma C\notin H\bigr\},
+                 \qquad C=C^-,\,C^\circ.
+\]
+They equal one if $D\in H$, and two if $D\notin H$.
+Counting the union of the variables in both images gives
+two in both cases. Moreover $D\in H$ if and only if there
+exists an $H$-unifier of $G_D$ omitting $C^+$ with first
+image of form (12).
+\end{theorem}
+
+\begin{proof}
+For $D\in H$ use the identity. A variable-free first image
+is constant at all vertices, excluding the simultaneous
+occurrence of $X$ and $T$, hence excluding a failure of
+$C^-$. Here and below failure of a substituted right formula
+in $H$ gives a simplex countermodel by right agreement.
+To obtain three different terminal classes $X,S,T$, at least
+two input bits are needed in the union of the two images,
+regardless of $D$. The identity uses two such bits.
+
+Suppose $D\notin H$. Then $G_D=F_A$ with $A\notin H$ as
+in Section 8. Take the core $Y$ and the upset $r$ of Section 6
+with $u$ dense and $A$ false at its new root. We use the
+same product with $s,t$. It suffices to obtain the following
+output values:
+\begin{enumerate}
+\item the core terminals are of class $X$ and $s,t$ are
+of classes $S,T$,
+\item on $z$ alone the output $p$ reads $r$, and on
+$(z,s)$ it reads $u$,
+\item at every terminal $z$ the output $q$ on $(z,t)$
+equals the Boolean value of $v$ at $z$.
+\end{enumerate}
+Indeed these give exactly the failure of $\sigma F_A$
+following (9).
+
+For either test let $h(K)$ denote the complete raw input
+assignment at a team of the witnessing simplex. At $s,t$
+copy $h(s),h(t)$ respectively. Whenever
+$z\Vdash u\land\neg v$ or $z\Vdash u\land\neg\neg v$,
+call the corresponding index $i=0$ or $1$. At such $z$
+copy $h(\{x_i\})$, and at $(z,t)$ copy $h(\{x_i,t\})$.
+Otherwise set the inputs at $(z,t)$ empty. Make the inputs
+at $(s,t)$ and $(z,s,t)$ empty throughout. This gives the
+terminal and edge requirements by (11). We complete the
+table separately in the two cases.
+
+\emph{Unary first image and $C^-$.}
+Suppose $\sigma p$ has one variable $b$. Its Boolean
+function is nonconstant by $X,T$, and $\sigma p$ is not
+regular since the entire $X$-part omits it. The five
+classes in Section 9 now give $\sigma p\equiv_H b$.
+Indeed a unary formula true just at the negative Boolean
+point among the two terminals is equivalent to $\neg b$.
+One true just at the positive terminal is equivalent
+either to $b$ or to $\neg\neg b$, according to its value
+in class 3. In the table set $b$ equal to $r$ at $z$
+and to $u$ at $(z,s)$. This agrees with the copied
+singleton values where specified, and both $x_i,s$
+force $b$ while $t$ omits it. Set remaining unspecified
+inputs false. Persistence follows from $u\le r$ and the
+two persistent sign conditions. This realizes all three
+requirements, contradicting unification. In particular this
+excludes a unary first image for $C^\circ$ also, by
+disjunction introduction.
+
+\emph{First image (12) and $C^+$.}
+The team $\{x_0,x_1,s\}$ forces $\sigma p$ by $P$.
+Choose a true summand of (12) and put $B=B_\ell$.
+At $z$ without a specified sign index give exactly $B$
+when $r$ holds, and otherwise the empty set. At $(z,s)$
+give exactly $B$ when $u$ holds, and otherwise the empty
+set. All three original singletons have every bit of $B$,
+so this table is persistent. On the pure core and on
+$(z,s)$ the chosen regular guard holds because every
+terminal assignment is one of those three. Where we
+gave the empty set no summand can hold, as all $B_\ell$
+are nonempty. Thus the two readings are precisely $r,u$,
+again contradicting unification. In both cases the slices
+are formula upsets of the extended algebra as in (9).
+
+\emph{A unifier using two input letters.}
+For independent letters $k,a$ put
+\[
+ \begin{aligned}
+ \tau p&=\neg\neg(k\lor a)\land
+                  (((\neg\neg a\lor\neg a)\to k)\to k),\\
+ \tau q&=\bigl(\neg\neg k\land(\neg a\lor\neg\neg a)\bigr)
+                                      \lor\neg\neg(k\leftrightarrow a).
+ \end{aligned}                                                   \tag{13}
+\]
+In the order $k,a$, assignments $11,10,01,00$ have
+classes $X_+,X_-,S,T$, the first two making up $X$.
+We show that this unifies $G_D$ for every $D$.
+
+Read all tests through $\tau$ on the canonical model.
+An active point with an available $X_-$ terminal has
+an active extension retaining only $X_-,S,T$, by least
+restriction to their regular guard. Throughout the active
+order above this extension, the $XT$ restriction sees both
+$10$ and $00$. Thus $Q$ is false there, by (13), and
+$j_EQ$ fails at the original point. Consequently at any
+active point forcing $j_EQ$ all $X$-terminals have sign
+$+$. At its $XS$ restriction the letters have terminal
+assignments among $11,01$. Both $\neg\neg(k\lor a)$ and
+$\neg\neg a$ hold there. Hence the test $\neg\neg a\lor\neg a$
+is true, and the antecedent of the last implication of
+$\tau p$ entails $k$ at this restriction. This gives $P$.
+
+In the active order the implication from the double
+negation of the second reading to the first reading
+therefore holds throughout. This is a disjunct of the
+consequent $F_0$ of $\Psi_{D'}$ in Section 8.
+It follows that $A_E(P,Q)$ holds and hence $\tau G_D\in H$.
+
+Finally take a simplex with one vertex of each of the four
+displayed assignments, with both raw letters true only at
+their prescribed singletons. At each $X,T$ pair the output
+$q$ agrees with the sign of the $X$-vertex, and on the
+two $X$-vertices together the output $q$ is false.
+There $\tau p$ is false as well. Indeed the regular
+decision fails on the pair and each singleton has $k$,
+so the antecedent of the last implication holds while
+$k$ fails. This witnesses failure of $\tau C^-$. In a
+second model additionally make $k$ true at the $X$-pair.
+Now all subteams on $X,S$ force $\tau p$. To check its
+last implication, a team containing $s$ cannot force
+the antecedent since $s$ forces the regular decision and
+omits $k$. A team without $s$ forces $k$. Thus $P$
+holds and the unchanged output $q$ witnesses failure of
+$\tau C^+$. By the disjunction property $\tau C^\circ$
+also fails in $H$. This proves the upper bound and
+finishes the proof.
+\end{proof}
+
+\begin{corollary}\label{parameter}
+For the single fixed right formula $C^-$ in (10), $H=\ML$
+if and only if every two-letter theorem $F(p,q)$ of $\ML$
+admits a substitution $\sigma$ with
+\[
+       \sigma p=p,\qquad \sigma F\in H,\qquad \sigma C^-\notin H.
+\]
+The criterion is unchanged if $\sigma p$ is allowed to be
+any one-variable formula. In either version $\sigma q$ may
+use arbitrarily many new variables.
+\end{corollary}
+\begin{proof}
+For equality use the identity. Otherwise choose $D\in\ML
+\setminus H$. Then $G_D\in\ML$ by Theorem~\ref{uniform}
+applied to $\ML$, while Theorem~\ref{fixed} excludes both
+kinds of substitutions for $G_D$ in $H$.
+\end{proof}
+
+Without the condition on the first image, structural
+completeness gives the substitution for every such $F$:
+$F\to C^-$ fails in $\ML$ and hence in $H$. The construction
+(13) exhibits the difference directly on the translated
+family. A bound on the total number of variables alone does
+not distinguish the two cases in Theorem~\ref{fixed}.
+
+\paragraph{A related four-vertex test.}
+The first image can also be required to be a finite conjunction
+of clauses
+\[
+                 R\to b,\qquad R=\neg\neg B,\quad b\text{ a letter}.
+                                                               \tag{14}
+\]
+Use the fixed right formula
+\[
+ C^{\rm g}=\bigl([X]p\land j_E P\land(P\to L)
+                                 \land([X]q\to L)\bigr)\to L .
+\]
+Then $D\in H$ if and only if an $H$-unifier of $G_D$ with
+first image of form (14) omits $C^{\rm g}$.
+For the forward implication use the identity, writing
+$p$ as $\top\to p$. On $x_0,x_1,s,t$ let $p$ hold on the
+nonempty proper subsets of $\{x_0,x_1,s\}$ and take $q$
+as for the four-point refutation of $C^-$. This refutes
+$C^{\rm g}$. The same row argument gives minimality and
+selects the four vertices in any refutation. Here $W$
+holds everywhere and so does $F_A$.
+
+For the converse suppose $D\notin H$ and take the four
+vertices in a refutation of $\sigma C^{\rm g}$. All proper
+nonempty faces of $\{x_0,x_1,s\}$ force $\sigma p$.
+Indeed $[X]p$ gives the pure pair and $j_E P$ gives the
+other pairs by going to maximal active triples. The triple
+itself omits $\sigma p$ by $P\to L$ and (11). Thus some
+clause in (14) has its guard true and its letter false
+at this triple. In particular this guard holds at all
+three vertices.
+
+For $z\in Y$ let $J(z)$ consist of the signs of $v$ at
+terminals above $z$, and put
+\[
+                h_z=\bigcap_{i\in J(z)} h(\{x_i\}).
+\]
+At $z$ give the input set $h_z$ when $r$ holds, and the
+empty set otherwise. At $(z,s)$ give $h_z\cap h(s)$
+when $u$ holds, and the empty set otherwise. Keep the
+values at $s,t$ and the edge rule for $(z,t)$ in the
+proof of Theorem~\ref{fixed}. The table is persistent.
+For each letter the condition of belonging to $h_z$ is
+a constant or one of $\neg v,\neg\neg v$, so the slices
+are allowed. Each clause whose guard holds at a point
+with the indicated intersection assignment has its letter
+true there, since the guard holds at every terminal in
+the intersection and the singletons force all clauses.
+This applies at every successor where the intersection
+assignment is used, as well as at the pure singleton $s$.
+Thus $\sigma p$ holds on the pure core where $r$ holds,
+and on core with $s$ where $u$ holds. At the remaining
+points of these two slices, the selected guard still holds
+by its terminal values and its letter is false. This gives
+the same readings $r,u$ and hence the contradiction as before.
+
+\section{The remaining compactness question}
+
+For each $G_D$ above and every finite set of indices $J$
+there is a single $H$-unifier $\sigma$ leaving all the
+$\sigma C_j$ for $j\in J$ unproved. Indeed for each $j$,
+$G_D\to C_j\notin H$ gives an $H$-unifier omitting $C_j$
+by structural completeness. The combination in Section 7
+gives a common generalization which omits them all.
+Under $D\notin H$ no single unifier can omit the entire
+sequence, since $m=|\Var(\sigma p)|$ always suffices to
+give $\sigma C_m\in H$.
+
+Consequently, for the fixed sequence $C_m$, equality
+$H=\ML$ is equivalent to the following condition.
+For every $D\in\ML$, if every finite subfamily of the
+$C_m$ can be omitted by one $H$-unifier of $G_D$, then
+the whole family can be omitted by one such unifier.
+For equality use the identity. For strict inclusion take
+$D\in\ML\setminus H$. In this case $G_D$ itself belongs
+to $\ML$ by Theorem~\ref{uniform} applied to $\ML$.
+The unconditional example above shows why a general
+principle for arbitrary unifiable formulas cannot settle
+this issue. The compactness assertion restricted to
+Medvedev theorems remains open.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman
+and its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{review} \emph{Finite frames and free algebras in
+Friedman's Problem 41}, \texttt{friedman41-followup-review.tex}.
+\bibitem{null} \emph{A four-variable test for nullary exact
+unification in the Medvedev uniqueness problem},
+\texttt{ml-nullary.tex}.
+\end{thebibliography}
+\end{document}

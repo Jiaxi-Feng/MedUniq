@@ -1,0 +1,480 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={A sharp eight-vertex theorem for two colours},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}A cofinal decision}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 26 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Req}{\mathcal J}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\Ter}{\operatorname{Ter}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\nil}{\mathord{\partial}}
+\newcommand{\rr}{\mathbin{\upharpoonright}}
+\newcommand{\st}{\mathbin{\ast}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\rightI}{\mathcal R_I}
+\newcommand{\finit}{\mathcal W}
+\newcommand{\extcl}{\mathcal E_I}
+\newcommand{\univI}{T_I}
+\newcommand{\fml}{\mathcal L}
+\newcommand{\al}{\Sigma}
+\newcommand{\mo}{m_i}
+\newcommand{\kw}{k}
+\newcommand{\oi}{\overline i}
+\newcommand{\RI}{\mathcal R_i}
+\newcommand{\vis}{\mathcal V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cw}{\operatorname{cw}}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\RG}{\mathcal R_G}
+\newcommand{\EG}{\mathcal E_G}
+\newcommand{\TG}{T_G}
+\newcommand{\mg}{m_G}
+\newcommand{\cls}{\mathcal C}
+\newcommand{\fs}{\mathcal S}
+\newcommand{\paral}{\mathrel{\Vert}}
+\newcommand{\ade}{\mathord{+}}
+\newcommand{\terset}{D}
+\newcommand{\full}{K}
+\newcommand{\tc}{\mu}
+\newcommand{\ineq}{\mathrel{\not\le}}
+\newcommand{\ep}{\mathcal E}
+\newcommand{\proj}{\rho}
+\newcommand{\rk}{\lambda}
+\newcommand{\rrf}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\amin}{a_*}
+\newcommand{\bmin}{b_*}
+\newcommand{\ma}{\mathcal M}
+\newcommand{\ca}{\mathcal A}
+\newcommand{\cb}{\mathcal B}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\Min}{\operatorname{Min}}
+\newcommand{\bx}{\mathsf X}
+\newcommand{\by}{\mathsf Y}
+\newcommand{\bp}{\mathsf P}
+\newcommand{\bq}{\mathsf Q}
+\newcommand{\bn}{\mathsf N}
+\newcommand{\bb}{\mathsf B}
+\newcommand{\nr}[1]{\neg_{#1}}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 26 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries A sharp eight-vertex theorem for two colours\par}
+\vspace{5pt}
+{\large\color{slate}Allowing a change on one of the two mixed regions\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+In the two-colour downset formulation of the Medvedev
+uniqueness question, we weaken one of the two decision
+conditions of the six-vertex theorem. The new condition
+allows a point to lose access to the region with neither
+pure colour available, provided the loss is always possible
+further up the same mixed region. We prove an eight-vertex
+bound with a matching example. The construction uses a
+restriction to one negative and one positive class of
+terminal assignments. It keeps one additional bit on this
+restriction and proves the required changes of that bit.
+
+\section{Models and theorem}
+
+Use the active models of \cite{down}. The ambient space is
+a rooted Esakia space validating an intermediate logic $H$
+with disjunction and single-conclusion finitary structural
+completeness. Its maximal points, called terminals, have
+two colours given by a clopen partition there. Take any
+nonempty clopen downset $L$ avoiding the terminals, and
+evaluate all formulas on $L$. The letter $c$ holds when all
+ambient terminal extensions have the first colour, and $w$
+when they all have the second colour. These are the only
+letters. In a team model the ambient order is a finite simplex
+of nonempty subsets under reverse inclusion. Thus $L$ consists
+of teams closed under taking supersets and excludes all
+singletons. The vertices are coloured.
+
+Use $\bx,\by$ for the pure regions of $L$ where $c,w$
+respectively hold. On $L$ put
+\[
+  a=\neg c,\quad d=\neg w,\quad e=c\lor w,\quad
+  F=e\lor a\lor d,\quad r=\neg(a\land d),\quad
+  R_c=e\lor a,\quad R_w=e\lor d.
+\]
+The mixed points of $L$ have four regions:
+\[
+\begin{array}{c|cccc}
+\text{Region}&\bb&\bp&\bq&\bn\\ \hline
+\text{Pure regions accessible}&\bx,\by&\bx&\by&\text{neither}
+\end{array}
+\]
+In particular $r$ excludes access to $\bn$.
+For $\nr J A=A\to J$ impose
+\begin{equation}\label{conditions}
+  d\to(\nr{R_c} r\lor\nr{R_c}\nr{R_c}r),
+        \qquad a\to(r\lor\nr{R_w}r).
+\end{equation}
+Within $\bp$ the first condition decides whether $r$ is
+inaccessible or cofinally accessible. Within $\bq$ the second
+decides $r$ itself. Thus on comparable points of $\bp$
+the possibility of reaching $r$ within $\bp$ is unchanged.
+On comparable points of $\bq$, $r$ is unchanged.
+
+\begin{theorem}\label{eight}
+Any finite list of formulas in $c,w$ at the root of an active
+model satisfying \eqref{conditions} is realized at the root of
+a team model satisfying the same conditions on at most eight
+vertices. Eight are necessary in general. The same assertion
+holds after interchanging the colours.
+\end{theorem}
+
+We give the proof through Section~5. These hypotheses differ
+from the uniform edge hypotheses of \cite{old}. The present
+test allows opposite readings at cross-colour pairs.
+
+\section{Terminal signs}
+
+As in \cite[Theorem 3]{down}, transfer the list and the
+conditions to a whole free $H$-space on finitely many letters.
+Indeed using the ambient dense upset $p$ complementary to $L$,
+replace bottom by $p$ and letters by their colour tests joined
+with $p$. Structural completeness applied to the implication
+from all desired truths including density to the disjunction
+of omissions including $p$ gives a substitution. Disjunction
+supplies the least theory with the required values.
+We continue to write $p$ for the substituted value.
+A point in the ambient space is called active when it omits
+$p$. We use the least restrictions to subsets of terminal
+assignments, independent advance on disjoint restrictions,
+and the conjunction product as recalled in \cite{down}.
+In addition we use interval interpolation \cite[Theorem 4]{cube}:
+if $x\le z$ are mixed, their interval contains a mixed point
+with first restriction that of $x$ and second restriction
+that of $z$, and conversely. When $z$ is active the whole
+interval is active.
+
+The following are all the mixed regions outside $\bb$ after
+refinement. In $\bp$ write
+\[
+ \begin{array}{c|l}
+ P_1&r\text{ true}\\
+ P_2&r\text{ inaccessible within }\bp\\
+ P_3&r\text{ false and accessible within }\bp .
+ \end{array}
+\]
+In $\bq$ use $Q_+$ and $Q_-$ for $r$ true and false.
+Each of these regions sees itself and the indicated pure
+state. A negative reading of $r$ gives access to $\bn$,
+and $P_3$ also has access to $P_1$. These lists are exhaustive
+by \eqref{conditions}. Each of $\bx,\by,\bn$ sees only itself.
+
+A pure root or a root in $\bn$ needs just one active pair.
+For a root in $P_1,P_2$ or $\bq$ take an active pure pair
+and one opposite vertex, keeping the full triple and adding
+a mixed pair exactly for the negative reading of $r$.
+For $P_3$ take two first vertices $x_1,x_2$ and two second
+vertices $y_1,y_2$. Generate $L$ by the first pair and
+$\{x_1,y_1,y_2\}$, meaning all their supersets. The full
+team sees $\bn$ and reaches $P_1$ by dropping $y_1$.
+This gives exactly the required lists. Assume henceforth
+the root lies in $\bb$.
+
+\subsection*{Four classes of terminal assignments}
+
+Let $A,E$ be the classes of first-colour terminals giving
+$Q_-,Q_+$ when paired with a pure second omission. Let
+$B,D$ be the classes of second-colour terminals giving
+$P_1$ or $P_3$, and $P_2$, respectively, when paired with
+a pure first omission. The letter $B$ for a set of terminals
+is distinct from the region $\bb$.
+
+These signs are well defined. For any two points of $\bp$
+with the same terminal as second restriction, their product
+still belongs to $\bp$ since this terminal is idempotent and
+the first restriction still omits $p$. It lies below both,
+so the decision on the ability to reach $r$ gives agreement.
+The proof for $\bq$ uses its decision on $r$. By independent
+advance, every point of $\bp$ has all its second terminals
+in the indicated class. Likewise for $\bq$ on the first side.
+A pure point seeing both signs of its colour is necessarily
+active, since otherwise pairing with a pure active point
+of the other colour contradicts this last assertion.
+
+If $\bn$ does not occur, $r$ holds everywhere, a case of
+\cite[Theorem 3]{down}. Thus assume it occurs. Every $\bn$
+point has only first terminals in $A$: multiply it by a pure
+second omission, giving a $Q_-$ point below it with the
+same first terminals. In particular $A$ occurs. In $\bb$:
+\begin{itemize}
+\item $Q_-,Q_+$ are accessible exactly when $A,E$ respectively
+occur, by independent advance. Access to $\bn$ is equivalent
+to presence of $A$.
+\item $P_1,P_2$ are accessible exactly when $B,D$ respectively
+occur. For a $B$ terminal one reaches $P_1$ directly or
+through $P_3$.
+\item $P_3$ is accessible exactly when there is access to
+$\bn$ with all second terminals in $B$. In the reverse
+direction use interval interpolation to retain the original
+first restriction while taking the second restriction of the
+$\bn$ witness. This gives a point in $\bp$ with access to
+$\bn$ and of the positive second sign.
+\end{itemize}
+We call the last test $H_0$. It is decreasing under advance,
+and depends just on the restriction to $A\cup B$:
+the $\bn$ witness in question uses only those terminals.
+We set $H_0=0$ if either class is missing.
+
+\section{The case with no negative second terminal}
+
+When $D$ is empty, $H_0$ is just presence of $A$ at a $\bb$
+point. The entire outside list is determined by which of
+$A,E$ occur. The accessible $\bb$ states are determined by
+the first pure active part alone, since the second pure
+active part can be held fixed.
+
+Record the presence of each first sign and whether its pure
+restriction is active. A missing part is coded as absent.
+A present inactive part can be kept or dropped, and a present
+active part can also be made inactive by reaching a terminal.
+These are exactly the possible independent changes, subject
+to retaining a first active point. Activity means having both
+signs or an active single part. These claims follow from
+independent advance and the two-sign rule.
+
+For each first sign initially present take two vertices if
+its restriction is active and one otherwise. Take three
+vertices of class $B$. Generate $L$ by the following teams:
+\begin{itemize}
+\item all pairs of first vertices, and the whole second triple,
+\item one $A$ vertex with any two $B$ vertices.
+\end{itemize}
+In the second line take all such triples. On $\bq$ the first
+part is a singleton, and access to $\bn$ is equivalent to
+class $A$. Every $\bp$ point can reach $P_1$ by keeping a
+single second vertex. Thus \eqref{conditions} holds. From
+$\bb$ the first flags have all changes just listed. Access to
+$P_3$ and to $\bn$ is precisely presence of $A$, as required.
+The description of the outside lists now proves the result
+by induction on formulas. This construction uses at most
+seven vertices.
+
+\section{Both signs allowed on the second side}
+
+Suppose $D$ occurs. Every active pure first point sees an
+$A$ terminal. To prove this, pair the point with a $D$
+terminal. The result belongs to $P_2$, so has a successor
+in $\bn$, giving the required terminal. In particular a
+pure $E$ part cannot be active.
+
+At a $\bb$ point keep the following data. For $A,B,D$ write
+$0$ for active, $1$ for present inactive, and $-$ for absent.
+For $E$ keep just presence or absence. Also record $H_0$.
+We always retain $A$. The rule for first activity is
+\[
+              A\text{ active or }E\text{ present}.
+\]
+The rule for second activity is that $B,D$ are both present,
+or a present second part is active. These rules follow from
+the two-sign property and least restriction.
+
+The parts $E,D$ may be advanced or deleted independently
+of each other and of the restriction to $A\cup B$. Thus it
+remains to specify the possible changes of that restriction.
+With $B$ present the following is the complete table, where
+parentheses abbreviate the three entries $(A,B,H_0)$.
+A state on the right is allowed only when compatible with
+the two activity rules at the resulting $\bb$ point.
+\[
+\begin{array}{c|l}
+\toprule
+ \text{Present state}&\text{Reachable states with }B\text{ retained}\\
+\midrule
+(0,0,1)&\text{all six states}\\
+(1,0,1)&(1,0,1),\ (1,1,1),\ (1,1,0)\\
+(0,1,1)&(0,1,1),\ (0,1,0),\ (1,1,1),\ (1,1,0)\\
+(0,1,0)&(0,1,0),\ (1,1,0)\\
+(1,1,1)&(1,1,1),\ (1,1,0)\\
+(1,1,0)&(1,1,0)\\
+\bottomrule
+\end{array}
+\]
+Dropping $B$ or starting with it absent leaves just the
+available $A$ changes, with $H_0=0$. One can do this by
+restricting to $A$ and taking any permitted advance.
+
+\subsection*{Checking the table}
+
+An active $B$ forces $H_0=1$. Indeed advance the $A$ part
+to a terminal keeping the active $B$ part. The resulting
+$Q_-$ point sees $\bn$ within $A\cup B$. Both activity bits
+can only go from $0$ to $1$ when retained, and $H_0$ can
+only decrease. These observations prove all exclusions.
+
+If $H_0=1$, a witnessing $\bn$ extension gives $(1,1,1)$
+on the two parts, as its pure restrictions are inactive.
+From $(0,0,1)$ we can keep $B$ active while moving $A$ to
+a terminal, giving $(1,0,1)$. Applying interval interpolation
+towards the $\bn$ witness while keeping $A$ fixed gives
+$(0,1,1)$. In state $(0,1,1)$ the restriction itself is
+in $P_3$. One can reach $P_1$, giving $(0,1,0)$, and then
+advance $A$ to a terminal to reach $(1,1,0)$.
+
+For the change $(1,1,1)$ to $(1,1,0)$ whenever needed,
+the first activity rule requires $E$ present. In the original
+$\bb$ point restrict to $A\cup E\cup B$, or lift the indicated
+$A\cup B$ advance with the old $E$ part unchanged.
+The resulting first part is active, and the second is in
+$B$ and inactive. The point is in $P_3$ because the
+$A\cup B$ restriction sees $\bn$. Advance to $P_1$. The
+first restriction must still see both $A$ and $E$ since
+neither part can be active by itself. Restrict back to
+$A\cup B$. This gives $(1,1,0)$ above the prescribed
+restriction. The argument is about the restricted order.
+The unchanged or prescribed $D$ part can subsequently be
+included by independent advance. In this way intermediate
+moves used to establish entries of the table need not
+themselves be in $\bb$.
+This proves the table and its independence from the two
+remaining parts, subject to activity.
+
+\subsection*{Building the team model}
+
+Use the data of the root. For $A$ or $D$ present use two
+vertices when active and one when inactive. For $E$ present
+use one. For $B$ present use three if active, two if inactive
+with $H_0=1$, and one otherwise. Absent classes are empty.
+Generate $L$ by all instances of the following patterns:
+\[
+ \begin{array}{c|l}
+  \text{First colour only}& AA,\ AE\\
+  \text{Second colour only}& D D,\ B D,\ B B B\\
+  \text{Mixed}& A D,\ A B B .
+ \end{array}
+\]
+Repeated letters here require distinct vertices.
+The pure activity and presence rules hold literally.
+When both pure parts are inactive a mixed point belongs to
+$\bn$ exactly by one of the last two patterns.
+A $\bq$ point has a single first vertex and sees $\bn$
+exactly for a vertex of class $A$: any active second part
+contains a $D$ or three $B$ vertices. A $\bp$ point with
+a $D$ vertex on the second side has just that vertex there
+and always sees $\bn$. With only $B$ on the second side
+it can reach $P_1$ by keeping a singleton. Hence both
+decisions hold.
+
+At $\bb$ the flag $H_0$ is precisely the presence of at
+least two $B$ vertices. Counts $3,2,1$ of $B$ give the
+three pairs $(B,H_0)=(0,1),(1,1),(1,0)$.
+Deleting vertices now gives exactly the table, the two
+other part changes, and the required outside lists. Thus
+all recorded states determine the same formula values as
+in the free-space model. This proves the upper bound
+$2+1+3+2=8$.
+
+\clearpage
+\section{Sharpness}
+
+Take the model just constructed with the maximum counts.
+A finite test singling out the necessary counts uses
+\[
+ f=(a\land r)\to R_w,\quad
+ g=(d\land r)\to R_c,\quad
+ j=(d\land\nr{R_c} r)\to R_c .
+\]
+On $\bb$ these say respectively that $E,B,D$ are absent.
+Require \eqref{conditions} and omit at the root
+\[
+            F,\quad r,\quad f,\quad g,\quad j,\quad
+                  f\to F,\quad g\to F,\quad j\to F .
+\]
+The maximum-count model satisfies these requirements.
+
+In a team model satisfying the test, signs are defined
+directly on vertices by the same rule. For example two
+$\bp$ points with the same single second vertex have a
+common $\bp$ predecessor obtained by using the whole first
+side with that vertex. One can restrict from a larger
+second part to each of its vertices. The other sign
+argument is symmetric, and every $\bn$ team has only first
+vertices of class $A$ by enlarging its second part to the
+whole second side. Thus the three absence tests have
+the indicated meanings.
+
+There must be an $E$ vertex and active pure teams of $A$,
+$B$ and $D$ separately. Indeed the last three implications
+require $\bb$ successors omitting $E,B,D$ respectively as
+classes of vertices. Each active pure team needs two
+vertices. Suppose a $B$ pair were active. Choose one $A$
+vertex and the $B$ pair. This is a $Q_-$ team, so some
+$\bn$ subteam uses that $A$ vertex and just one of the
+$B$ vertices. Add an $E$ vertex to this subteam. The first
+pair is active since its signs differ. The resulting point
+is $P_3$, but it has no proper $\bp$ successor: the only
+second vertex must stay and neither first singleton is
+active. This contradicts access to $P_1$. Hence three $B$
+vertices are necessary. This proves sharpness and completes
+Theorem~\ref{eight}.\hfill$\square$
+
+The proof uses the decision of $r$ on $\bq$ in the argument
+forcing all first terminals of $\bn$ into a single class.
+With only the decision of cofinal accessibility on both
+sides, that argument no longer applies. The unrestricted
+uniqueness problem is left open.
+
+\subsection*{Reproducibility}
+The companion script \texttt{check\_cofinal.py} uses Python's
+standard library. It evaluates both decisions and compares
+successor sets with the proof on all 26 initial choices in
+the two constructions. It checks 1,334 active teams, 321
+with access to both pure regions. The unique template
+meeting the sharpness test has counts $(2,1,3,2)$.
+The lower bound for unrestricted team sizes below eight is
+the argument above.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{down}\emph{Two colours on a downset of teams},
+companion draft, \texttt{two-colour-downsets.pdf}.
+\bibitem{cube}\emph{Preserving restrictions to terminal colours
+in the Medvedev uniqueness problem}, supplied research note,
+\texttt{ml-exact-restrictions.tex}.
+\bibitem{old}\emph{Eight vertices for a two-colour fragment of the
+Medvedev uniqueness problem}, supplied research note,
+\texttt{ml-eight-vertices.tex}.
+\end{thebibliography}
+\end{document}

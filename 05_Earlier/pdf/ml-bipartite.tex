@@ -1,0 +1,631 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\sig}{\sigma}
+\newcommand{\nr}{\neg_R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\AAa}{\mathcal A}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\LL}{\mathcal L}
+\title{Three witnesses force a complete bipartite graph\\in a test for Medvedev uniqueness}
+\author{Research note}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study substitutions proving a premise while leaving one
+fixed conclusion unproved. Requiring three different witnesses
+forces the graph of omitted pairs to be complete bipartite
+after isolated assignments are removed. Every cross pair is
+omitted for every mask. All other omissions on the pure side
+are determined by the isolated assignments alone. On the
+cone of those assignments the pure value factors through
+the source formula for every combination of two independent
+choices of an external vertex. Assuming a separating source
+formula, exactly the sets of at least five assignments with
+a pair sharing a true letter support the rule. The conclusions
+are conditional and do not assert the existence of a separator.
+\end{abstract}
+
+\section{The strengthened rule}
+
+Let $H$ be a structurally complete intermediate logic with
+disjunction, so $H\subseteq\ML$. Here $\ML$ is validity on all
+orders $M_V$ of nonempty subsets of a nonempty finite set $V$
+under reverse inclusion. For the construction assume
+\begin{equation}\label{sep}
+ B(u,v)=(\neg\neg u\land(v\to u)\land(\neg\neg v\to v))
+                    \to B_0(u,v)\quad\in\ML\setminus H .
+\end{equation}
+Such a $B$ exists if $H\ne\ML$ by \cite[Theorem 1]{side}
+and regularization. The necessary conditions below only
+use $B\in\ML$.
+
+Use the notation of \cite{test}:
+\[
+\begin{gathered}
+ C=\neg\neg q,\quad I=\neg q,\quad e=C\lor I,\quad
+ d=I\to p,\quad R=e\lor d,\quad \neg_J A=A\to J,\\
+ n=p\to e,\quad l=n\to e,\quad j=l\to(e\lor p),\quad
+ W=(d\land j)\to(e\lor p\lor n),\\
+ N=n\to R,\quad G=l\to R,\quad
+ D=\neg\neg p\land(C\to p)\land((d\land l)\to(e\lor p)),\\
+ Z_2=(N\land\nr W)\to R,\qquad
+ Z_4=N\to(R\lor\nr W\lor\nr\nr W),\\
+ h=e\lor n\lor l,\quad m=t\to h,\quad r=m\to h,\quad
+ s=r\to(h\lor t),\quad J=d\to(h\lor r\lor s),\\
+ E=R\lor W\lor\nr W,\quad U=(d\land r)\to(h\lor t),\quad
+ K=(d\land m)\to h,\quad V=K\to E.
+\end{gathered}
+\]
+A mixed point sees both colours $I,C$. The rows have colour
+$I$, the columns colour $C$. The signs of mixed edges are
+given by $p$. An upper point is mixed and forces $d$. The
+other mixed points are active, i.e.\ omit $R$. Under $D,G,N$
+every active point sees both signs. Among active points,
+state 1 means $W$, state 2 means no access to state 1,
+and state 4 means access to both 1 and 2. The formula $W$
+excludes access to an upper point seeing both signs.
+Failure of $Z_i$ is access to state $i$. On upper points
+of both signs $m$ means that $t$ is inaccessible within that
+region, and $r$ means that no such $m$ is accessible.
+Thus $K$ excludes an upper point of both signs with $m$,
+and $U$ excludes one with $r$ but without $t$.
+
+Classify a state 2 point by its truth values for $(U,K)$:
+\[
+                  0=(1,1),\qquad A=(0,1),\qquad B'=(1,0).
+\]
+Put $P_2=N\land\nr W$ and write
+\[
+\begin{aligned}
+ S_2&=P_2\to(R\lor U\lor K),\\
+ L_3&=((P_2\land U\land K)\to R)
+   \lor((P_2\land K)\to(R\lor U))
+   \lor((P_2\land U)\to(R\lor K)),\\
+ \Theta_B&=D\land G\land N\land(h\to t)\land(t\to R)\land J
+ \land S_2\land(L_3\to Z_4)\\
+ &\hspace{12mm}{}\land\big((E\lor Z_2)\leftrightarrow B^E(U,V)\big).
+\end{aligned}
+\]
+Here $B^E$ changes bottom to $E$ and the inputs to $E\lor U$,
+$E\lor V$. It reads $B$ on the order omitting $E$ and holds
+elsewhere. The clause $S_2$ excludes the fourth combination
+of bits at state 2. Wherever $Z_4$ fails, $L_3$ must fail,
+so all three displayed combinations occur.
+
+On a simplex $\Theta_B\to Z_4$ holds whenever $B\in\ML$.
+Indeed at a minimal witness of state 4 there is one column
+and exactly one minimal omitted pure row pair, by the
+extraction in \cite[Section 3]{test}. That argument needs
+two distinct occurrences of state 2, supplied here by $L_3$.
+The points omitting $E$ form a simplex. At the witness
+both $E,Z_2$ fail, contradicting $B\in\ML$.
+
+\section{Assignments and products}
+
+Fix a finite raw alphabet. A terminal assignment is the set
+of true raw letters. The mask on a two-vertex team is any
+subset of the intersection of its assignments. For a nonempty
+set $S$ of assignments let $g_S$ be the double negation of its
+Boolean description. Set $g_\eps=\bot$. We seek a substitution
+$\sigma$ into the raw alphabet satisfying
+\begin{equation}\label{rule}
+     g_S\to\sigma\Theta_B\in H,\qquad g_S\to\sigma Z_4\notin H.
+\end{equation}
+Suppress $\sigma$ in interpreting the tests. Let $\CC$ be
+the column assignments in $S$. On the row assignments form
+a graph joining two assignments if some mask on their pure
+edge omits $p$. An edge cannot be a loop. In fact with any
+fixed column the two signs must be opposite on an omitted
+pair, for every independent choice of the masks to the column,
+by $N,G$. Two copies of the same assignment could be given
+the same mask to that column. A column exists since state 4
+is witnessed. Let $\LL$ consist of the isolated row assignments.
+
+\begin{theorem}\label{main}
+For every witness to \eqref{rule} the following hold.
+\begin{enumerate}
+\item The nonisolated assignments split into two nonempty
+classes $\AAa,\BB$. Every pair across the classes omits $p$
+for every mask. There are no other edges.
+\item On the entire pure row cone one has
+\begin{equation}\label{factor}
+ p\ \longleftrightarrow\
+ (g_{\LL\cup\AAa}\lor g_{\LL\cup\BB})\land(g_\LL\to p).
+\end{equation}
+\item For every column $c$, there are dense formulas $u_a$
+for $a\in\AAa$ and regular formulas $v_b$ for $b\in\BB$
+on the cone of $g_\LL$. For every combination on this cone
+\[
+              v_b\le u_a,\qquad p\ \longleftrightarrow\ B(u_a,v_b).
+\]
+In particular $g_\LL\to\sigma p\in\ML\setminus H$ in
+unsubstituted notation for the raw inputs.
+\end{enumerate}
+Under \eqref{sep}, a witness exists exactly when $|S|\ge5$
+and some two distinct assignments in $S$ share a true letter.
+\end{theorem}
+
+We recall the tools from \cite[Section 2]{types} and
+\cite[Section 4]{cone}. The prime-filter space $X$ of the
+countably generated free $H$-algebra has a least point for
+each consistent regular guard, denoted $x_S$ for $g_S$.
+On any principal cone the map to the least restrictions
+to two complementary terminal colours, deleting a missing
+part, is a bounded surjection onto the corresponding product.
+Thus the restrictions advance independently. Finite clopen
+terminal partitions may be used. Omissions of a formula
+extend to maximal ones by compactness.
+
+The deletion product $Y\star Z$ lets each coordinate advance
+or disappear, retaining at least one. We use products of two
+principal cones and external finite simplices with clopen
+valuations on the parts. They validate $H$, and their formula
+values are clopen on each part. In particular a product
+whose terminal assignments are all in $S$ forces the
+substituted premises. Raw inputs on intersecting faces can
+be pasted when they agree on the overlaps, making inputs
+false outside those faces. A single external mask depending
+on a terminal assignment in an internal cone can be extended
+persistently. For a specified assignment use its mask only
+where all remaining terminals have that assignment and
+intersect the mask with the current internal raw truths.
+This is clopen and gives the exact mask at the terminals.
+
+In $X$ take a pure $I$-point $x\ge x_S$ maximal omitting $p$.
+Call it a fork if its only strict successors are two terminals.
+There is at least one nonfork of this kind and at least one
+raw omitted pair, by \cite[Section 4]{cone} applied above
+$x_S$. The argument there uses only products on the available
+assignments, so applies under $g_S$. Explicitly a state 2
+witness supplies a pure maximal omission, which cannot be a
+fork since the two fixed opposite signs would give state 1.
+A state 1 witness supplies an omitted pair by
+\cite[Lemma 2]{four}. In this last argument the pair can
+be taken in the set of terminal assignments above the witness:
+extend the pure row restriction to a maximal omission, and
+against a retained column use $N,G$ for all masks to obtain
+two forced opposite signs there. No strict advance of that
+omission can retain both signs by $W$. Independent restrictions
+force the fork. This also applies to a point of another
+admissible product by taking its theory in $X$, since a
+guard for its available assignments belongs to that theory.
+
+\section{Three witnesses at every choice of the product}
+
+\begin{lemma}\label{three}
+Take \emph{any} nonfork $x$ as above, any omitted pair $a,b$
+with its raw valuation and any column $c$. On
+\[
+                      Y\star M_{\{a,b,c\}},\qquad Y=\up x ,
+\]
+use the canonical raw valuation on $Y$ and any compatible
+clopen extension retaining the specified raw data. The
+unique state 4 point is the full root. The state 2 points
+are exactly
+\[
+                       (x,c),\quad (x,a,c),\quad(x,b,c).
+\]
+The first has profile $0$ and the other two have profiles
+$A,B'$ in some order. For all $u>x$, both pure positions
+$(u,a),(u,b)$ force $p$.
+\end{lemma}
+\begin{proof}
+Without $a,b$ the sole active point $(x,c)$ has state 2.
+Indeed the signs against $c$ are clopen terminal tests.
+If $W$ held there, no strict internal advance could see both
+signs, since $p$ is true at such advances. Independent advances
+of the two least sign restrictions would make $Y$ the excluded
+fork. The triple $abc$ has state 1, so take a maximal point
+of state 4. It keeps the column, an internal coordinate $y$
+and one or both external rows.
+
+Suppose only $a$ remains. Call a terminal bad if its pure
+pair with $a$ omits $p$. This is a clopen terminal test.
+At $(u,a,c)$ for $u\ge y$, state 1 is accessible precisely
+if some bad terminal is accessible. Indeed a bad terminal
+gives a state 1 triple. A state 1 witness must keep $a$
+and the internal factor and see a terminal opposite to $a$.
+Its pure pair with $a$ must omit $p$, else $W$ fails. Thus
+some bad terminal occurs above $y$.
+
+There is at most one state 2 point retaining $a$. If
+$(u,a,c)$ has state 2, all terminals of $u$ are good.
+Lift $u$ together with any bad terminal above $y$ as the
+two least restrictions of $w\ge y$. The point $(w,a,c)$
+sees both states, so $w=y$ by maximality. Hence $u$ is
+uniquely determined as the least good restriction of $y$.
+After dropping $a$ only $(x,c)$ could have state 2.
+This gives at most two such points, contradicting $L_3$.
+
+With both external rows present, a state 2 witness must
+retain $y$ itself. A strict internal advance or deletion
+would still see state 1 with both rows restored. It drops
+at least one row, leaving just the three possibilities
+displayed in the assertion with $y$ in place of $x$.
+All three must occur, forcing $y=x$ by the first one.
+Every maximal state 4 point is therefore the full root.
+The two tests are persistent, so $(x,c)$ has profile $0$.
+
+No terminal is bad for either external row by the two
+single-row state 2 points. If $(u,a)$ omitted $p$ for
+$u>x$, $(u,a,c)$ would have state 2 by the bad-terminal
+test. Restoring $b$ would contradict maximality. The other
+row works identically.
+\end{proof}
+
+\begin{corollary}\label{isolation}
+Every terminal above any pure nonfork maximal omission
+has assignment in $\LL$.
+\end{corollary}
+\begin{proof}
+If its assignment were $a$ on an omitted pair $ab$, adjoin
+that pair externally and prescribe on the terminal's edge
+to the external $b$ the same mask as on $ab$. Use the
+clopen extension described above, with other new raw inputs
+empty. This contradicts the last assertion of
+Lemma~\ref{three}.
+\end{proof}
+
+\section{A global choice of the two profiles}
+
+For a nonisolated assignment $a$, any nonfork $x$, and
+any column $c$, the profile at $(x,a,c)$ is either $A$
+or $B'$. In fact any compatible valuation of this face can
+be extended by a partner of $a$ with a specified omitted
+edge, by pasting. We claim that the profile depends only
+on $a$.
+
+Take two choices and paste their faces along the single
+vertex $a$, using separate copies of the internal cones
+and the two column vertices. Use the product of the internal
+cones and the simplex on the three external vertices, with
+empty raw inputs elsewhere. Its root is active since it
+sees $(x,c)$ from either choice. It cannot reach state 1.
+Indeed all its row assignments except possibly $a$ belong
+to $\LL$ by Corollary~\ref{isolation}. A state 1 witness
+would supply a raw omitted pair among these assignments.
+Thus the root has state 2. Opposite profiles at the two
+faces would omit both $U,K$ there, violating $S_2$.
+
+Let $\AAa$ consist of the assignments giving $A$, and
+$\BB$ those giving $B'$. Every omitted edge has one
+endpoint of each class by Lemma~\ref{three}. Both classes
+are nonempty. We prove that every mask across the classes
+omits $p$.
+
+Suppose $a\in\AAa,b\in\BB$ formed a true pair. Use the
+product of Lemma~\ref{three} with this true pair instead
+of the omitted one. The faces with one external row have
+opposite profiles, so $S_2$ forces access to state 1 from
+the active root. This is impossible. A witness retaining
+$x$ would see an upper point of both signs on dropping
+the external rows and advancing $x$ as above. Otherwise
+the internal pure coordinate, if present, forces $p$.
+If both signs are already available internally this refutes
+$W$ immediately. If both signs require distinct factors,
+use the true pair $ab$ or an internal terminal paired
+with an external row. All these pure pairs are true, by
+the assumption on $ab$ and isolation of internal terminals.
+Each opposite pair gives an upper point of both signs.
+This proves the complete bipartite assertion.
+
+To prove \eqref{factor}, a pure point seeing an assignment
+from each class omits $p$. Otherwise, for two such assignments
+$\alpha,\beta$, the implication
+\[
+       (I\land p\land g_S)\to
+                      (\neg g_{\{\alpha\}}\lor\neg g_{\{\beta\}})
+\]
+would fail in $X$. Right agreement supplies a simplex
+witness. Keeping one vertex of each assignment there
+would give a true cross pair. This proves the forward
+direction. For the reverse direction extend an omission
+on the pure row cone to a maximal one. A fork supplies a
+cross pair, whereas a nonfork forces $g_\LL$ by
+Corollary~\ref{isolation}. Either case falsifies the
+right side of \eqref{factor}.
+
+\section{Independent readings of the source}
+
+Fix the column $c$. For any $a\in\AAa,b\in\BB$ use the
+product of $Y=\up x_\LL$ with $a,b,c$, setting every new
+nonsingleton raw input empty. The following descriptions
+use $P(y)$ for the original pure value of $p$ on $Y$.
+
+On pure positions with internal coordinate $y$, adding
+one row does not change $P(y)$, and adding both rows gives
+a false value. In fact \eqref{factor} applies to their
+theories, since product valuations validate $H$ and all
+input assignments belong to $S$. The $g_\LL$-part is
+precisely the pure internal cone. The lone external rows
+have $p$ by density. As a result:
+\begin{enumerate}
+\item Without both external rows there is no access to
+state 1. Each omission of $P$ leads to a state 2 point
+with $c$ by keeping only the internal part and $c$.
+\item With both external rows and $c$, the formula $W$
+fails just when an internal coordinate is present. An
+internal terminal pairs truly with either external row,
+and one of the signs is opposite. Thus $E$ is omitted
+exactly on the copy $(y,a,b,c)$ of $Y$, where $Z_2$ reads
+$P(y)$.
+\end{enumerate}
+
+At the least internal point $P$ is false by
+Corollary~\ref{isolation} and existence of a nonfork.
+With a single added row and $c$ the point is of state 2
+and sees the corresponding profile above a nonfork.
+Consequently $S_2$ forces $K$ throughout the face with
+$a,c$ and $U$ throughout the face with $b,c$. Without
+an external row both tests hold. In particular $t$ holds
+at every upper point on this common face. Indeed if $t$
+failed there, $h$ would fail, and $K$ would give $r$,
+contrary to $U$.
+
+Let $u_a(y)$ be the truth of $t$ at $(y,a,c)$. We claim
+that $U$ on the copy of $Y$ equals $u_a$. Upper violations
+of $U$ must retain $a$ only among the two rows and keep
+the internal part, by the preceding paragraph. If $P(y)$
+holds, $(y,a,c)$ is upper and $K$ holds throughout that
+face. Therefore an omission of $t$ there already violates
+$U$, and a truth precludes all violations above it.
+If $P(y)$ fails then $t$ fails by $t\to R$, and a maximal
+pure omission above $y$ gives profile $A$ with $a,c$.
+It is a nonfork since all assignments lie in $\LL$.
+This proves the claim.
+
+The value $u_a$ is dense. For an internal terminal the
+triple with $a,c$ either has uniform sign, or is minimal
+of both signs, in which case a failure of $t$ would
+contradict $K$.
+
+Mark a terminal $i$ in $Y$ when $t$ fails on $ibc$.
+Its sign is then opposite to $b$ and equal to that of $a$.
+The test depends only on $b,c$ and the raw assignment of
+$i$. On the copy, $K$ means absence of any marked terminal.
+Indeed an upper violation must keep $b$ alone among the
+two external rows, see both signs, and have $m$ true.
+Keep an internal terminal opposite to $b$. Its triple
+still omits $t$, since $m$ persists. Conversely any such
+marked triple witnesses the violation. Thus $V=K\to E$
+on the copy is unanimity of the mark, a regular guard
+$v_b$. Where $v_b$ holds the signs with $a$ are unanimous,
+so $v_b\le u_a$.
+
+The last conjunct of $\Theta_B$ now gives
+$P=B(u_a,v_b)$ throughout $Y$. The reading $u_a$ uses
+no $b$ and $v_b$ uses no $a$. They are formulas on the
+raw alphabet by finite slicing and the Boolean mark test.
+In particular
+\[
+       g_\LL\to(\sigma p\leftrightarrow B(u_a,v_b))\in H.
+\]
+This proves $g_\LL\to\sigma p\in\ML$ by \eqref{sep} and
+$H\subseteq\ML$. It fails in $H$ at $x_\LL$.
+
+Therefore $\LL$ must contain two different assignments
+sharing a true raw letter. Otherwise all raw letters would
+be false whenever two different assignments remain possible.
+Projection to the product of the separate assignment cones
+then preserves the raw values. Each factor admits finite
+filtration with a greatest class, hence a simplex cover for
+any required finite list. The product calculation through
+the implication depth of $\sigma p$ then gives a finite
+simplex failure, as in \cite[Lemma 1]{assignment}. This proves
+the necessary bound of five since $\AAa,\BB,\CC$ are all
+nonempty.
+
+\section{Realizing precisely the required support}
+
+We first give the absorption fact that makes it possible to
+use just two internal assignments. Suppose $u,v$ are formula
+values on a principal cone of $X$, $u$ dense and $v$ regular
+with $v\le u$. Put $P=B(u,v)$. Then
+\begin{equation}\label{absorb}
+           u\lor\neg v\ \le P,\qquad (P\to u)=u .
+\end{equation}
+If $u$ is true only the regular guard remains, whose support
+map gives a simplex model. If $\neg v$ holds there is only
+one dense input, with the two possible states of that letter
+and a one- or two-vertex realization. These give the first
+inequality since $B\in\ML$. For the second, go from any
+omission of $u$ to a maximal such omission. On this cone
+$u$ is false just at the root. With the regular parameter
+$v$, Lemma 3 of \cite{cone} gives a simplex matching the
+value of $B$. Thus $P$ is true there, proving the second
+assertion. Moreover
+\begin{equation}\label{both}
+                      (P\to(v\lor\neg v))=v\lor\neg v .
+\end{equation}
+A maximal failure of the right formula $v\lor\neg v$,
+written with a double negation for $v$, has a simplex cover
+by Lemma 2 of \cite{cone}. At that failure $P$ holds.
+This proves \eqref{both}.
+
+Take $\alpha,\beta$ sharing a true letter $z$ and partition
+the remaining assignments into three nonempty classes of
+tags $a,b,c$. Write $L=\{\alpha,\beta\}$. The cone of $x_S$
+projects boundedly by least restrictions onto
+\[
+                      Y\star M_{\{a,b,c\}},\qquad Y=\up x_L,
+\]
+collapsing each of the three tag factors to a singleton.
+On $Y$ put
+\[
+             v=g_{\{\alpha\}},\qquad u=v\lor z,\qquad P=B(u,v).
+\]
+Here $u$ is dense. Also $P$ fails at $x_L$. Indeed use
+structural completeness on \eqref{sep} to obtain a valuation
+on the free model with $u_0$ dense, $v_0$ regular,
+$v_0\le u_0$ and $B(u_0,v_0)$ false at its root. Give
+$z$ value $u_0$, and on the other letters realize the
+two Boolean patterns $\alpha,\beta$ according to $v_0$,
+using constants, $v_0,\neg v_0$. The two patterns are
+distinct and $z$ is true at all terminals, so the resulting
+$g_{\{\alpha\}}$ is $v_0$. This refutes $g_L\to P$.
+
+In the product use $c$ as the only column. Let $a$ be
+negative and $b$ positive. Give the internal terminals
+negative sign on $v$ and positive sign otherwise. Set $q$
+true only on $c$. On pure rows put $p$ true exactly when
+$a,b$ are not both retained and any retained internal
+coordinate forces $P$. Set $p$ true at $c$ and on mixed
+points of all-positive sign. Give $t$ to all pure points
+and no active point. On the remaining mixed points use
+the following values, with $y$ the retained internal
+coordinate:
+\[
+\begin{array}{c|ccc}
+\toprule
+ \text{rows among the tags}&\eps& a& b\\
+\midrule
+ y\text{ present}&\top&u(y)&(\neg v)(y)\\
+ y\text{ absent}&\text{pure column}&\top&\top\\
+\bottomrule
+\end{array}
+\]
+These values are persistent. They pull back to formulas:
+for a row of the table require containment in its allowed
+tags by a guard, and test any internal requirement $T$ by
+$g_L\to T$. More explicitly for each possible set $S_0$
+of external tags take the conjunction of its containment
+guard $g_{L\cup S_0}$ with $g_L\to T_{S_0}$, where $T_{S_0}$
+is the formula specifying truth with that exact set and
+an internal point. Here unions with tags denote unions
+with their assignment classes. Use this disjunct only if
+$S_0$ is empty or the corresponding external-only point
+also forces the letter. Take the disjunction of these terms.
+Where an external-only point is true the same disjunct
+automatically gives truth there. Persistence ensures that
+this prescription covers exactly the desired positions.
+It gives a single substitution on the raw alphabet.
+
+We verify the clauses. A failure of $P$ sees both signs
+by \eqref{absorb}, and sees them together with a truth of
+$P$ on some advance by \eqref{both}. Thus $D,G,N$ hold.
+A mixed point with both $a,b$ reaches state 1 on $abc$.
+Without both rows an active point must have an internal
+omission of $P$, and it has state 2 by the preceding
+advance and absence of a state 1 witness. Indeed every
+active successor still has such an advance. State 4 is
+therefore exactly retention of $a,b,c$ with $P$ false.
+
+On upper points the table gives $h\to t$ by $v\le u$.
+The $a$ slice has no upper type 2 since a positive internal
+terminal gives a truth of $u$. With $b$, any upper omission
+of $t$ leads to the negative terminal triple of type 2
+and hence cannot be type 3. Without either row $t$ is
+true on upper points. Thus $J$ holds and $t\to R$ is
+immediate. At a state 2 point with internal coordinate $y$
+the profiles with no row, with $a$, and with $b$ are
+respectively $0,A,B'$. For $a$ use \eqref{absorb} to
+advance to $P$ true with $u$ false, giving both signs
+with $a$ and type 3. For $b$ keep a negative terminal,
+which exists by $P$ false. This verifies $S_2$ and the
+requirement of all three witnesses wherever $Z_4$ fails.
+
+Finally $E$ is omitted precisely at $(y,a,b,c)$, since
+$abc$ has state 1 and an additional internal terminal makes
+an upper opposite pair with an external row. On this copy
+$Z_2$ reads $P$. The test $U$ reads $u$, by \eqref{absorb}
+and the $a$ slice, and $K$ reads $\neg v$ by the $b$ slice.
+Consequently $V$ reads $v$ and the equation with $B^E$
+holds everywhere. The root omits $Z_4$ by failure of $P$
+at $x_L$. This proves \eqref{rule} and Theorem~\ref{main}.
+
+The graph is therefore compatible with a substitution for
+every hypothetical separator. Its isolated assignments
+carry the remaining problem in the precise sense of the
+factorization in Theorem~\ref{main}.
+
+\section{The least right consequence}
+
+In this section all formulas are on the raw alphabet unless
+fresh letters are explicitly allowed. Use the substitution in
+\eqref{rule} and write
+\[
+      Q=\sigma l\land\big(\sigma I\to
+                  (g_{\LL\cup\AAa}\lor g_{\LL\cup\BB})\big),
+                 \qquad M=g_\LL\to\sigma p .
+\]
+Here $\sigma l$ means the substituted formula $l=n\to e$.
+
+\begin{corollary}\label{least}
+On the cone of $g_S$ one has
+\[
+        \sigma p\ \longleftrightarrow\ Q\land M
+                         \quad\text{in }H,\qquad
+        \sigma p\ \longleftrightarrow\ Q
+                         \quad\text{in }\ML.
+\]
+The formula $Q$ is a least right consequence of $\sigma p$
+over $H$ under this guard. Its weight is two, and no right
+formula of smaller weight has this property. Nevertheless
+$g_S\to(Q\to\sigma p)\notin H$. Also none of the $u_a$ in
+Theorem~\ref{main} is equivalent in $H$ on the cone of $g_\LL$
+to a right formula, even with fresh inputs allowed.
+\end{corollary}
+\begin{proof}
+Under $D$, $p$ is equivalent to $d\land l$ on the whole
+model. This was the calculation at mixed points, while
+$l$ holds on either pure side, $d$ agrees with $p$ on the
+$I$ side and $C$ implies $p$. Apply \eqref{factor} under
+the antecedent $\sigma I$ and use $g_\LL\to\sigma I$
+on the guard. This gives the first equivalence. The second
+follows from $M\in\ML$. At $x_\LL$ the formula $Q$ holds
+but $\sigma p$ fails.
+
+If $T$ is right and $g_S\to(\sigma p\to T)\in H$, then
+$g_S\to(Q\to T)\in\ML$ by the second equivalence. The
+latter formula is right, so belongs to $H$. This proves
+leastness. Every weight-one right consequence holds
+everywhere on the guard, since all singletons of assignments
+in $S$ force $\sigma p$ and a failure on a simplex would
+have a singleton failure. Apply right agreement again.
+But $Q$ fails at an omitted cross pair, so weight one does
+not suffice.
+
+Finally, replacing $u_a$ on $g_\LL$ by a right equivalent
+would make $B(u_a,v_b)$ equivalent there to a right formula,
+since $v_b$ is regular. That formula would follow from
+$g_\LL$ in $\ML$ and hence in $H$. Theorem~\ref{main}
+would then give $M\in H$, a contradiction.
+\end{proof}
+
+The two inputs are chosen independently for a given column
+and a given substitution. No constancy of either input is
+asserted as the source formula varies.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{side} \emph{One constant pure side and the four conditions
+in the Medvedev uniqueness problem}, \texttt{ml-one-side.tex}.
+\bibitem{test} \emph{A six-vertex test and an exact translation
+with one additional letter}, \texttt{ml-single-sign-test.tex}.
+\bibitem{cone} \emph{Right parameters and a single exceptional
+point in two tests for Medvedev logic}, \texttt{ml-root-right.tex}.
+\bibitem{four} \emph{Four fixed conclusions for Medvedev uniqueness
+and the cones of their maximal failures}, \texttt{ml-four-conclusions.tex}.
+\bibitem{types} \emph{Which upper types suffice for the uniqueness
+problem for Medvedev logic?}, \texttt{ml-upper-types.tex}.
+\bibitem{assignment} \emph{Two edges and two disjoint edges in the
+Medvedev uniqueness problem}, \texttt{ml-assignment.tex}.
+\end{thebibliography}
+\end{document}

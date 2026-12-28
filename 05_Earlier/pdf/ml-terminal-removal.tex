@@ -1,0 +1,541 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\sig}{\sigma}
+\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\mc}{\mathcal C}
+\title{Removing one terminal from a minimal obstruction\\to the uniqueness of Medvedev logic}
+\author{Research note}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study a possible failure of uniqueness using finite ordered
+sets of labels. Each label may prescribe several sets in which
+a successor must be found. A labelling need not lift every
+comparison in the order. In a smallest counterexample every
+point with the root label sees every label, and every other
+label has a finite simplex realization. If an immediate
+successor of the root lies outside the downset of a maximal
+label, recording the values before and after adjoining one
+terminal gives a second obstruction. Counting its possible
+labels gives a lower bound of nine in that case. Without
+the incomparability assumption, a smallest obstruction has
+height at least four and at least seven labels. These restrictions leave open the
+existence of an obstruction.
+\end{abstract}
+
+\section{Finite sets of labels}
+
+Let $H$ be a structurally complete intermediate logic with
+the disjunction property. Thus $\mathsf{KP}\subseteq H
+\subseteq\ML$ \cite{woj}. As usual $M_V$ denotes the order
+of nonempty subsets of a finite nonempty vertex set $V$ by
+reverse inclusion. Its elements are teams and $\ML$ is validity
+on all such orders. Use the prime-filter space $X$ of the
+countably generated free $H$-algebra with its least point $o=H$.
+
+Consider a finite poset $P$ with least element $r$. For each
+$p\in P$ prescribe a finite family $\LL(p)$ of subsets of $\up p$.
+A labelling of an ordered set is an increasing map $h$ into
+$P$ subject to
+\begin{equation}\label{req}
+     h(x)=p,\quad L\in\LL(p)
+              \quad\Longrightarrow\quad
+               (\exists y\ge x)\ h(y)\in L.
+\end{equation}
+On $X$ we require clopen fibres. A labelling is rooted if it
+sends the least point to $r$. Call the data an obstruction if
+there is a rooted labelling of $X$ and no rooted labelling of
+a finite simplex. We minimize $|P|$ over all such data for
+this fixed $H$, without any bound on the families $\LL(p)$.
+This definition does not require a finite frame validating $H$
+under arbitrary valuations.
+
+\begin{lemma}\label{lab}
+An obstruction exists precisely when $H\ne\ML$.
+If a clopen labelling of a cone of $X$ has root label $p$,
+there is a clopen labelling of $X$ with the same root label
+and with range contained in the original range.
+\end{lemma}
+\begin{proof}
+Introduce letters $h_a$ for $a\in P$, meaning that the
+label is at least $a$. Force the possible truth patterns to
+be precisely among principal downsets. For every other
+pattern $I$ include the comparison
+\[
+       \bigwedge_{a\in I}h_a\ \to\ \bigvee_{a\notin I}h_a.
+\]
+Write $B_a=\bigvee_{b>a} h_b$. For $L\in\LL(p)$ include
+\[
+ \left(h_p\land\bigwedge_{a\in L}(h_a\to B_a)\right)
+                       \to B_p .
+\]
+At a point of label $p$ this requires an extension of exact
+label in $L$. Elsewhere the comparison is automatic.
+Let $\Delta$ be the conjunction of all clauses. Thus the
+premise of $\Delta\to B_r$ holds on a cone exactly for
+the prescribed labellings there. Restricting to a cone
+preserves every request. A refutation of the implication
+on a simplex supplies a rooted labelling by taking a witnessing
+team.
+
+On $X$ a clopen upset is definable by a formula, by order
+separation and compactness. On a closed upward cone its
+relative clopen upsets are restrictions of such upsets, by
+separating the two compact parts of the cone in $X$.
+Consequently a rooted labelling of $X$ gives a substituted
+refutation of $\Delta\to B_r$ in $H$. For the cone assertion
+use only the range of its labelling as the poset and intersect
+each request with that range. The implication excluding the
+root label is missing from $H$ by the same interpretation
+on the cone. Structural completeness gives a substitution
+proving the premise and leaving the conclusion unproved.
+Its truth sets on $X$ give the required new labelling.
+
+Conversely suppose $A\in\ML\setminus H$. Label each point
+of $X$ by its set of true subformulas of $A$, ordered by
+inclusion. Use just the realized labels. For every implication
+$C\to D$ absent from a label $p$, require a label above $p$
+containing $C$ and omitting $D$. The truth lemma gives
+\eqref{req}. In any rooted simplex labelling read letters
+by membership. Induction using the requests for absent
+implications, and modus ponens at all extensions for present
+implications, gives failure of $A$ at the root, which is
+impossible.
+\end{proof}
+
+\begin{proposition}\label{small}
+In an obstruction of minimum cardinality, for every rooted
+labelling $h$ of $X$ the following hold.
+\begin{enumerate}
+\item Every point of label $r$ sees every label.
+\item For each $x$ with $h(x)>r$ there is a finite simplex
+labelling with full label $h(x)$ and range contained in
+$h[\up x]$.
+\item $P$ has at least two maximal elements.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For the first assertion, omitting a label in such a cone
+would give a smaller obstruction by Lemma~\ref{lab}.
+For the second, the range on the cone omits $r$. Again
+use the lemma and minimality.
+
+For the third, every request is satisfiable in the cone
+of its label in $P$ by the first assertion. If $P$ had
+a greatest element $m$, it would be a bounded image of
+a simplex \cite[Section 2]{review}. For completeness,
+unless $P$ is a singleton, use the interior elements of $P$
+as vertices together with two new markers. If the omitted
+vertices contain a marker or incomparable elements, label
+the team $m$. Otherwise the omitted vertices form a chain.
+Use its largest member if nonempty, and $r$ otherwise.
+A team below $m$ can reach any strictly larger interior
+label by omitting that vertex, or $m$ by omitting one marker.
+The labelling therefore lifts every comparison and satisfies
+the requests. A singleton is immediate.
+\end{proof}
+
+\section{A terminal and two coordinates}
+
+We use the continuous commutative increasing product on $X$
+defined by the conjunction valuation on pairs with deletion
+\cite[Lemma 3]{blocks}. It satisfies
+\begin{equation}\label{back}
+ x*y\le x,y,\qquad
+ \up(x*y)=\up x\cup\up y\cup
+          \{u*v:u\ge x,\ v\ge y\}.
+\end{equation}
+In particular the maximal points above the product are
+exactly those above one or the other factor. When both
+factors are maximal, the product is the theory of an edge
+with these Boolean assignments. The product argument is
+recalled in \cite[Section 3]{triple}. Continuity also
+follows by matching the finitely many types through a fixed
+implication depth in the alphabet of each tested formula.
+
+\begin{theorem}\label{pair}
+Take an obstruction of minimum cardinality $N=|P|$.
+Let $j$ cover $r$ and let $m$ be maximal with $j\nleq m$.
+Put $A=\up j$, $B=P\setminus A$.
+Then
+\begin{align}
+       B&\subseteq\dn m,\label{blind}\\
+       N&\le 1+\sum_{b\in B\setminus\{r,m\}}
+                            |A\cap\up b| .\label{ineq}
+\end{align}
+In particular $m$ is the only maximal element outside $A$,
+and $N\ge9$.
+\end{theorem}
+\begin{proof}
+Fix a rooted labelling $h$. Choose a maximal point $v$ of
+$X$ labelled $m$, possible by Proposition~\ref{small} and
+maximality of $m$. Choose $x$ maximal among points labelled
+$j$, using compactness of the fibre and closedness of the
+order. For $y\ge x$ put
+\[
+            a(y)=h(y),\qquad b(y)=h(y*v).
+\]
+We have $a(y)\in A$ and $b(y)\le m,a(y)$, so $b(y)\in B$.
+The only common lower bound of $j,m$ is $r$. Hence
+$(a(x),b(x))=(j,r)$. By Proposition~\ref{small} the cone
+of $x*v$ sees every label. Its points have the three forms
+$y,y*v,v$ for $y\ge x$, by \eqref{back}. This proves
+\eqref{blind}.
+
+When $y>x$ we have $a(y)>j$ and $b(y)\ne r$.
+Indeed a point $y*v$ with label $r$ would see a $j$.
+A pure internal successor has label strictly above $j$,
+and all remaining successors have labels below or equal
+to $m$, which excludes $j$. Moreover $b(y)\ne m$ since
+$m\le a(y)$ would give $m=a(y)\in A$.
+
+Let $P'$ be the set of pairs $(a(y),b(y))$ realized for
+$y\ge x$, in coordinatewise order with root $(j,r)$.
+Give a pair $(a,b)$ the following requests, in each case
+retaining only pairs above it.
+\begin{enumerate}
+\item For $L\in\LL(a)$ require a pair $(a',b')$ with $a'\in L$.
+\item For $L\in\LL(b)$ with $m\notin L$ require a pair
+$(a',b')$ with $a'\in L$ or $b'\in L$.
+\end{enumerate}
+The labelling on the cone of $x$ satisfies these requests.
+For the second assertion use \eqref{back} at $y*v$.
+If $m\in L$, the point $v$ already gives the witness.
+The pair labelling has relatively clopen fibres by continuity.
+Lemma~\ref{lab} gives a rooted labelling by $P'$ on $X$.
+
+If a finite simplex realized $P'$, adjoin one vertex.
+On old teams use the first entry. On an old nonempty team
+together with the new vertex use the second entry of the
+old team's pair. Use $m$ at the new vertex alone. The
+inequalities $b\le a,m$ give persistence, and the two
+families of requests give \eqref{req}, including those on
+mixed teams. Each request at $m$ contains $m$ by maximality.
+The whole team has label $r$, a contradiction.
+Thus $P'$ is another obstruction, and counting its possible
+pairs proves \eqref{ineq}.
+
+Put $a_0=|A|$, $k=|B|-2$. For $b\in B\setminus\{r,m\}$
+the set $A\cap\up b$ excludes $j$ since $j$ covers $r$.
+Consequently
+\[
+          a_0+k+2=N\le 1+k(a_0-1),\qquad
+                         (a_0-2)(k-1)\ge3 .
+\]
+The first inequality forces $a_0\ge3$, $k\ge2$.
+The two positive integer factors in the last inequality
+have sum at least four, giving $N\ge9$.
+\end{proof}
+
+\section{An ordinary label and a height restriction}
+
+Keep a rooted labelling $h$ of $X$ for a minimum obstruction.
+A label is ordinary for $h$ if it is the image under $h$
+of the theory of some point of a valued finite simplex.
+These theories are points of $X$ since $H\subseteq\ML$.
+A point of a valued finite simplex has all extensions of
+its theory realized on subteams. Otherwise the finite set
+of successor theories could be separated from a missing
+extension by a test $[C]\setminus[D]$, contradicting
+the forcing clause for $C\to D$. In particular such a
+simplex inherits the labelling requests.
+
+\begin{lemma}\label{ordinary}
+The ordinary labels have a least member $u>r$, below every
+maximal label. If a point of $X$ has two maximal extensions
+whose labels are different maximal elements $m,n$ of $P$,
+there is an ordinary label above its label and below
+both $m,n$, witnessed on a two-vertex simplex.
+\end{lemma}
+\begin{proof}
+No ordinary label is $r$ by the preceding observation.
+Every maximal label occurs at a Boolean assignment, hence
+is ordinary. Put finite simplex witnesses for all ordinary
+labels on disjoint faces, making the input letters false
+on teams meeting different faces. The full team has an
+ordinary label below all of them.
+
+For the second assertion let $p$ be the given point's label
+and let $F_t$ define the clopen upset for labels at least $t$.
+Then $F_p\to(\neg F_m\lor\neg F_n)$ fails at that point.
+Structural completeness gives a substitution proving $F_p$
+and omitting both negations after substitution. Each omission
+of a negation gives a Boolean assignment satisfying its
+substituted argument, by passage to a maximal point.
+Use the two assignments on an edge with input letters false
+at the pair. The substituted $F_p$ holds there since
+$H\subseteq\ML$. Reading the substituted inputs as a new
+valuation gives the desired edge, whose two vertices have
+labels $m,n$ by maximality.
+\end{proof}
+
+\begin{theorem}\label{height}
+A minimum obstruction has a chain of at least four elements.
+\end{theorem}
+\begin{proof}
+Suppose every chain has at most three elements. Write
+$M=\Max P$ and $I=P\setminus(M\cup\{r\})$.
+By Proposition~\ref{small}, $|M|\ge2$. Lemma~\ref{ordinary}
+gives $u\in I$, and the elements of $I$ are pairwise
+incomparable. Hence $u$ is the only ordinary label in $I$.
+Every maximal point of $X$ has label in $M\cup\{u\}$.
+
+If $I=\{u\}$, take one vertex of each label in $M$ and
+duplicate one of them. Give each proper team of at least
+two distinct labels the label $u$. Give each monochromatic
+proper team its common vertex label. To check a request at
+$u$, take two distinct colours in the team. A product
+of maximal points with those colours has ordinary label
+$u$, and by \eqref{back} its only other labels above it
+are those two colours. Thus the request is met. The
+whole team can be given label $r$, since every label occurs
+and the labelling of $X$ shows that every requested set
+is nonempty. This contradicts the obstruction.
+
+Take $b\in I\setminus\{u\}$ and a point $y$ with label $b$.
+Its maximal extensions have labels in $M$ by incomparability.
+They all have the same label, say $m$, by Lemma~\ref{ordinary},
+since no ordinary label in $I$ is above $b$. The same
+conclusion holds at any point of any nonordinary label
+in $I$, possibly with a different maximal label.
+
+Take $n\in M\setminus\{m\}$ and maximal points $v_m,v_n$
+of the indicated labels. Put $e=v_m*v_n$, which has ordinary
+label $u$. The product $y*e$ has label $r$ since $b,u$
+are distinct members of $I$. By \eqref{back} the only
+labels on maximal extensions of $y*e$ are $m,n$. All maximal
+labels must occur there by Proposition~\ref{small}. Thus
+$M=\{m,n\}$.
+
+Choose $x\ge y$ maximal with $h(x*e)=r$, using the clopen
+test and the closed order. Every nonordinary label in $I$
+occurs above $x*e$. Its occurrence cannot be pure external
+since $\up e=\{e,v_m,v_n\}$. It must have the form $x$
+or $x*z$ for $z\in\up e$. Indeed if its internal coordinate
+were $x'>x$, then $h(x'*e)$ would be below that label and
+below $u$, hence equal to $r$, contrary to maximality.
+The point $x*e$ itself is excluded and $x*v_n$ has both
+maximal labels above it, so cannot have a nonordinary label
+in $I$. Only $x$ and $x*v_m$ remain. They are comparable
+and therefore account for at most one member of $I$.
+Thus $I=\{u,b\}$.
+
+Use three vertices labelled $m,m,n$. Give the edge between
+the two $m$ vertices label $b$ and the other edges label
+$u$. The $u$ requests hold as on the edge $e$. The only
+possible labels above $y$ are $b,m$, so every request
+at $b$ meets $\{b,m\}$. The full team can again be labelled
+$r$ since all labels occur. This last contradiction proves
+the theorem.
+\end{proof}
+
+\section{A chain construction and the first cardinal bound}
+
+The edge argument in Lemma~\ref{ordinary} also works for
+two distinct labels on maximal points even when the labels
+are not maximal in $P$. Define $G_t$ by the regular guard
+describing the Boolean assignments whose label is $t$.
+This is possible since the labelling is clopen and the
+space of Boolean assignments is compact. In the proof use
+$F_p\to(\neg G_m\lor\neg G_n)$. The two vertices then
+have the required exact labels by their Boolean values.
+
+\begin{proposition}\label{line}
+In a minimum obstruction the nonmaximal labels other than
+$r$ cannot be linearly ordered.
+\end{proposition}
+\begin{proof}
+Let $Z$ be the set of labels on maximal points of $X$.
+For each label outside $Z$ impose also a request for a
+strictly greater label. This holds in the original chart
+by passage to a maximal point. For each $p>r$ take a
+point with this label. Apply Lemma~\ref{lab} on its cone
+with the extra requests, then minimality using the strictly
+smaller range. This gives a simplex with full label $p$
+satisfying all the requests within that block. In particular
+its vertices are labelled in $Z$.
+
+Use two disjoint copies of every block. Assign the original
+labels inside each block. Each edge across blocks receives
+the product label of two maximal points carrying its vertex
+labels. This meets all requests at that edge by \eqref{back}.
+It cannot be $r$, since the product has at most three points
+in its cone, whereas the height bound gives $|P|\ge4$.
+
+Suppose the proper nonmaximal labels form a chain. Assign
+labels on larger teams meeting multiple blocks in increasing
+order of size, except on the full team. If some proper
+nonempty subteam has nonmaximal label, use the least such
+label. It lies below every other subteam label. To verify
+this for a maximal label $m$ occurring on a subteam, take
+a vertex there, which also has label $m$. If there is
+a vertex of another label, their edge has nonmaximal label
+below $m$. If all vertices have label $m$, every nonempty
+subteam has label at most $m$. If no proper nonempty
+subteam has nonmaximal label, all vertices have the same
+maximal label by considering the edges, and that label works.
+
+In each case the chosen label already occurs on a proper
+subteam, which provides all its required witnesses.
+The whole simplex now receives $r$, since every proper
+label occurs. This contradicts minimality.
+\end{proof}
+
+\begin{theorem}\label{seven}
+If $H\ne\ML$, every obstruction has at least seven labels.
+\end{theorem}
+\begin{proof}
+Suppose a minimum obstruction has at most six labels.
+By Theorem~\ref{pair} every cover of $r$ lies below every
+maximal label. By Proposition~\ref{small} there are at least
+two maximal labels. Theorem~\ref{height} requires a comparable
+pair among the proper nonmaximal labels, whereas
+Proposition~\ref{line} requires an incomparable pair.
+Thus there are exactly three such labels and exactly two
+maximal labels, denoted $m,n$.
+
+In the constructions below all vertices are labelled by one
+of $m,n$. Whenever all labels in $\up p$ occur on subteams
+of a team labelled $p$, all its requests hold. More generally
+it suffices to include the labels occurring in the cone of
+one point of $X$ labelled $p$. This follows from \eqref{req}.
+When a construction has full label $p$ and includes every
+label except $r$, a duplication gives the required new
+root: duplicate one vertex, label all proper teams by projection
+and give the full team label $r$. Projection lifts all
+subteams on the proper teams and one proper team still
+projects onto the entire old simplex.
+
+\subsection*{One cover $a$ of the root}
+
+The two remaining proper nonmaximal labels $b,c$ are
+incomparable and both lie above $a$. Each lies below one
+or both maximal labels. If both lie below both, use the
+triangle $m,m,n$, with $m$ on the monochromatic edge and
+$b,c$ on the other two edges. If just one is restricted,
+say $b$ lies below $m$ alone, use the same triangle with
+$b$ on the monochromatic edge and $c$ on both remaining
+edges. In each case give the triangle $a$ and duplicate.
+
+Suppose both are restricted. On an edge of two distinct
+maximal colours the product of the two chosen maximal
+points must have label $a$. Indeed the only alternatives
+are $a,r$ and the latter is impossible for the three-point
+cone of the product. Thus every request at $a$ can be
+satisfied with $a,m,n$ present.
+
+If the restrictions are opposite, take a pair of each colour,
+label the two monochromatic edges by their respective
+intermediate labels, and give every mixed team label $a$.
+Duplicate to add $r$. If both $b,c$ lie below $m$ alone,
+take three $m$ vertices with edges labelled $b,b,c$ and
+one $n$ vertex. Give the monochromatic triple and every
+mixed team label $a$. For the monochromatic triple, take
+a product of a point labelled $b$ and a point labelled
+$c$. No maximal point above it can have label $n$ by
+\eqref{back}. It cannot reach $n$ at all, since that
+label is maximal. It therefore has label $a$ by
+Proposition~\ref{small}. Its successor labels are among
+$a,b,c,m$, as required. Duplicate as before.
+
+\subsection*{Two covers $a,b$ of the root}
+
+The third proper nonmaximal label $c$ is above at least
+one of $a,b$. Suppose first $c$ lies below $m$ alone.
+The product of two maximal points of colours $m,n$
+has one of the two labels $a,b$, say $a$. Then $a$ is
+the least ordinary label and $b$ is nonordinary.
+Consequently the requests at $a$ are satisfied by $a,m,n$.
+
+If every request at $b$ meets $\{b,m,n\}$, use the triangle
+$m,m,n$ with the monochromatic edge labelled $c$ and the
+other two labelled $a,b$. Give the whole team $r$.
+Otherwise some request at $b$ requires $c$, so $b<c$.
+No point labelled $b$ sees $n$. Indeed it sees $c$,
+hence has a maximal extension labelled $m$ or $c$ above
+that occurrence. If it also saw $n$, the extended edge
+argument at the beginning of this section would give an
+ordinary label above $b$ below $n$ and below $m$ or $c$.
+Only $b$ could serve, a contradiction.
+
+We claim $a<c$ as well. If not, take the product of a
+point labelled $c$ and a maximal point labelled $n$.
+The product lies below both labels, so must have label
+$b$ or $r$. It cannot have label $b$ since it sees $n$.
+Yet it cannot see $b$ either: a pure internal extension is
+above $c$, and every other extension sees $n$.
+This excludes $r$. The claim follows.
+
+Use three $m$ vertices with all edges labelled $c$ and
+one $n$ vertex. Give the monochromatic triple label $b$.
+Its labels $b,c,m$ meet all requests at $b$ by the preceding
+exclusion of $n$. All proper mixed teams receive $a$, which
+is below $c$. Give the whole team $r$.
+
+Finally suppose $c$ lies below both maxima. If $c$ lies
+above both $a,b$, take two vertices of each colour and
+give the mixed edges label $c$, keeping maximal labels
+on monochromatic edges. Give the four triples labels
+$a,a,b,b$ and use $r$ on the whole team.
+
+In the remaining case, say $a<c$ while $b$ is incomparable
+with $c$. We show that $b$ is nonordinary. If $b$ were
+ordinary it would be the least ordinary label, so $a,c$
+would be nonordinary. At a point of label $c$ all maximal
+extensions would then have one and the same maximal label,
+say $m$, by Lemma~\ref{ordinary}. Take its product with a
+maximal point labelled $n$. The product sees both maximal
+labels, so lies below an ordinary label below both, necessarily
+$b$. Being also below $c$, it must have label $r$. But
+it cannot see $a$. Pure internal points lie above $c$,
+the pure external point has label $n$, and every mixed point
+still sees both $m,n$ and so lies below $b$. This is a
+contradiction.
+
+Since $b$ is nonordinary, at a point labelled $b$ all
+maximal extensions again have one and the same label, say
+$m$. Its cone has labels only $b,m$. Use three $m$ vertices
+and one $n$ vertex. Give the monochromatic pairs label $m$
+and the monochromatic triple label $b$. Mixed edges receive
+$c$ and mixed triples receive $a$. The latter see $c,m,n$.
+The full label $r$ completes the last refutation.
+\end{proof}
+
+These arguments concern a poset of labels with the requests
+\eqref{req}. They make no assumption that the poset itself
+validates $H$. They do not exclude larger systems where
+several comparable proper labels have additional requirements.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{woj} P. Wojtylak, \emph{On a problem of H. Friedman
+and its solution by T. Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{review} \emph{Finite frames and free algebras in
+Friedman's Problem 41}, \texttt{friedman41-followup-review.tex}.
+\bibitem{blocks} \emph{Finite simplices for nested substitution
+witnesses in the Medvedev uniqueness problem},
+\texttt{ml-nested-blocks.tex}.
+\bibitem{triple} \emph{Three simultaneous witness conditions
+and a sharp four-vertex bound for Medvedev logic},
+\texttt{ml-triple.tex}.
+\end{thebibliography}
+\end{document}

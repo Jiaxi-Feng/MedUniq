@@ -1,0 +1,522 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={Cubes inside principal intervals},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}Products and cubes}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 27 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Req}{\mathcal J}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\Ter}{\operatorname{Ter}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\nil}{\mathord{\partial}}
+\newcommand{\rr}{\mathbin{\upharpoonright}}
+\newcommand{\st}{\mathbin{\ast}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\rightI}{\mathcal R_I}
+\newcommand{\finit}{\mathcal W}
+\newcommand{\extcl}{\mathcal E_I}
+\newcommand{\univI}{T_I}
+\newcommand{\fml}{\mathcal L}
+\newcommand{\al}{\Sigma}
+\newcommand{\mo}{m_i}
+\newcommand{\kw}{k}
+\newcommand{\oi}{\overline i}
+\newcommand{\RI}{\mathcal R_i}
+\newcommand{\vis}{\mathcal V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cw}{\operatorname{cw}}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\RG}{\mathcal R_G}
+\newcommand{\EG}{\mathcal E_G}
+\newcommand{\TG}{T_G}
+\newcommand{\mg}{m_G}
+\newcommand{\cls}{\mathcal C}
+\newcommand{\fs}{\mathcal S}
+\newcommand{\paral}{\mathrel{\Vert}}
+\newcommand{\ade}{\mathord{+}}
+\newcommand{\terset}{D}
+\newcommand{\full}{K}
+\newcommand{\tc}{\mu}
+\newcommand{\ineq}{\mathrel{\not\le}}
+\newcommand{\ep}{\mathcal E}
+\newcommand{\proj}{\rho}
+\newcommand{\rk}{\lambda}
+\newcommand{\rrf}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\amin}{a_*}
+\newcommand{\bmin}{b_*}
+\newcommand{\ma}{\mathcal M}
+\newcommand{\ca}{\mathcal A}
+\newcommand{\cb}{\mathcal B}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\Min}{\operatorname{Min}}
+\newcommand{\bx}{\mathsf X}
+\newcommand{\by}{\mathsf Y}
+\newcommand{\bp}{\mathsf P}
+\newcommand{\bq}{\mathsf Q}
+\newcommand{\bn}{\mathsf N}
+\newcommand{\bb}{\mathsf B}
+\newcommand{\nr}[1]{\neg_{#1}}
+\newcommand{\HG}{H_0}
+\newcommand{\pro}{\mathbin{\odot}}
+\newcommand{\ii}{\mathsf I}
+\newcommand{\jj}{\mathsf J}
+\newcommand{\mone}{m}
+\newcommand{\fail}{\not\Vdash}
+\newcommand{\fla}{\mathsf T}
+\newcommand{\Sb}{\mathcal S}
+\newcommand{\pen}{\mathcal P}
+\newcommand{\htest}{\mathsf H}
+\newcommand{\br}[1]{[#1]}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ax}{\mathsf A}
+\newcommand{\tp}{\mathrm{tp}}
+\newcommand{\NW}{\mathsf W}
+\newcommand{\halt}{\mathbf 0'}
+\newcommand{\data}{\mathsf D}
+\newcommand{\slot}{\mathsf S}
+\newcommand{\aux}{\mathsf L}
+\newcommand{\HH}{\mathsf{H}}
+\newcommand{\VV}{\mathsf{V}}
+\newcommand{\TT}{\mathsf{T}}
+\newcommand{\FR}{\mathsf{F}}
+\newcommand{\CPC}{\mathsf{CPC}}
+\newcommand{\FP}{\mathsf{A}^{\flat}}
+\newcommand{\leg}{\mathsf{Leg}}
+\newcommand{\gen}{\mathcal{W}}
+\newcommand{\dd}{\delta}
+\newcommand{\cst}{\operatorname{cost}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\KP}{\mathsf{KP}}
+\newcommand{\om}{\mathrel{\not\Vdash}}
+\newcommand{\ham}{\mathbin{\#}}
+\newcommand{\gd}{G}
+\newcommand{\Ch}{\mathsf{Cheq}}
+\newcommand{\cube}{\mathsf Q}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cc}{\mathcal C}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 27 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries Cubes inside principal intervals\par}
+\vspace{5pt}
+{\large\color{slate}A criterion for unbounded cost and a local replacement theorem\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+For a structurally complete intermediate logic $H$ with disjunction,
+a formula has unbounded cost precisely when the logic of the
+principal interval above it in the countable free algebra lies
+inside the logic $\Ch$ of the finite cubes. More generally, cost
+at least $n$ gives all ordinary products of $n$ finite simplices
+as exact orders of omissions. The argument also changes the
+frame above which the lower order is tested. If an isolated
+least point witnesses failure of a Medvedev theorem, one may
+replace it by any rooted space validating $\Ch$ and keep the
+strict upper part intact. We give precise limitations of the
+criterion.
+
+\section{Two different products}
+
+Let $M_l$ be the order of nonempty subsets of an $l$-element
+set, ordered by reverse inclusion. Write
+\[
+ \cube_n=(M_2)^n,\qquad
+ \ML=\Log\{M_l:l\ge1\},\qquad
+ \Ch=\Log\{\cube_n:n\ge1\}.
+\]
+A point of $\cube_n$ is a word in $*,0,1$ of length $n$.
+Extensions can specialize any of the stars. The words without
+stars are the vertices. The power in this display is an
+\emph{ordinary Cartesian product}. Every coordinate is present.
+The logic $\Ch$ was studied by Litak \cite{litak} and more
+recently by Xiao \cite{xiao}. We use its frame description.
+
+Fix an intermediate logic $H$ with the disjunction property and
+structural completeness for finite single-conclusion rules.
+We use $H\subseteq\ML$ \cite{woj}. Spaces are second-countable
+Esakia spaces, evaluated on clopen upsets. An $H$-space here is
+a nonempty rooted space validating $H$. A bounded map is an
+increasing map taking each upper cone onto the upper cone
+of its image. Pullback by a continuous bounded map preserves
+all formula readings, by induction on implication.
+
+For the second operation write $X_1\pro\cdots\pro X_n$.
+Retain a nonempty subset of the coordinates and a point in
+each retained coordinate. Extensions may advance the retained
+entries independently and delete any of them, provided at least
+one remains. Use the product topology on each clopen part with
+fixed retained indices. Products with deletion of $H$-spaces
+are again $H$-spaces, by the two regular guards and strong
+union \cite[Section 2]{cost}. For example
+$M_l\pro M_m=M_{l+m}$ up to isomorphism.
+
+An arbitrary clopen valuation on this latter kind of product
+is \emph{critical for $A$} if $A$ fails at the joint root
+and holds on all nonempty proper subproducts. For one factor
+only failure is required. The cost $\cst(A)$ is the supremum of
+the numbers of factors in such critical products of $H$-spaces,
+with empty supremum zero. Write $a$ for the value of $A$
+in the countably generated free $H$-algebra and $J_A$ for
+the logic of $[a,1]$, with bottom $a$.
+
+\section{An exact order of failures}
+
+\begin{theorem}\label{main}
+If $1\le n\le\cst(A)$, then for any $l_1,\ldots,l_n\ge1$
+there is a valued $H$-space where the points omitting $A$,
+with their induced order, are precisely a copy of
+\begin{equation}\label{shape}
+                          M_{l_1}\times\cdots\times M_{l_n}.
+\end{equation}
+Consequently $J_A$ is contained in the logic of this product.
+In particular
+\[
+             \cst(A)=\infty
+                \quad\Longleftrightarrow\quad J_A\subseteq\Ch .
+\]
+\end{theorem}
+
+We use two results proved in companion notes.
+\begin{enumerate}[label=(\roman*)]
+\item If $\one\oplus U$ validates $H$, then $M_k\oplus U$
+validates $H$ for every $k\ge1$ \cite[Theorem 1]{root}.
+Here $\one$ is a single point and $\oplus$ puts its left
+summand below the entire right summand, with both summands
+clopen. The space $U$ may be empty and need not be rooted.
+\item If a formula $B$ has finite cost and belongs to $\ML$,
+then $B\in H$ \cite[Section 4]{cost}. Conjunction, disjunction
+and implication have cost bounded respectively by the maximum,
+the sum, and the cost of the consequent. The last bound allows
+any antecedent.
+\end{enumerate}
+
+\begin{proof}[Proof of the realization assertion]
+Group the factors of a critical product into $n$ nonempty
+blocks if necessary. Passing to the product of the grouped
+spaces preserves the order, topology and criticality.
+Choose a maximal omission of $A$ by compactness and closedness
+of the order. No factor has disappeared since each proper
+subproduct forces $A$. Restrict the factors to the upper cones
+of its entries. This restricts the product to the cone of
+the chosen point. Such cones are $H$-spaces, since clopen
+upsets of a cone extend to the ambient space by order
+separation and compactness.
+
+Now $A$ fails only at the joint root. That singleton is clopen.
+Holding the other roots fixed shows that each factor has a
+clopen root. Write these factors as $\one\oplus U_i$ and replace
+them by $M_{l_i}\oplus U_i$. Each new factor is an $H$-space
+by (i), so their product with deletion is one as well.
+Collapsing each $M_{l_i}$ to a point gives a continuous bounded
+surjection in that coordinate. The product of these maps is
+again bounded, since advances and deletions lift independently.
+
+Pull the valuation back along this product map. The set of
+omissions is the inverse image of the old joint root. Every
+coordinate must be present and in its new lower summand.
+This is exactly \eqref{shape}.
+\end{proof}
+
+For a formula $B$ in letters disjoint from those of $A$, write
+$B^A$ for the result of replacing bottom by $A$ and each input
+$p$ by $A\lor p$. Then
+\[
+                    B\in J_A \quad\Longleftrightarrow\quad B^A\in H .
+\]
+Indeed the indicated inputs lie in the interval. Conversely
+every interval assignment is obtained by a substitution fixing
+the letters of $A$. On any valued space $B^A$ holds throughout
+the truth set of $A$ and reads $B$ exactly on the induced order
+of omissions, by induction on $B$. Every upset of the finite
+clopen order \eqref{shape} extends to a clopen upset on adjoining
+the truth set of $A$. Thus the required inclusion follows.
+Taking every $l_i=2$ proves the forward implication of the
+equivalence in Theorem~\ref{main}.
+
+\subsection{A separate test for the reverse implication}
+
+For $m\ge3$ let $D=\neg p_1\lor\neg p_2$ and set
+\[
+ G_m=\left(\bigwedge_{1\le i<j\le m}\neg(p_i\land p_j)
+           \ \land\
+         \left(\left(\bigvee_{j=3}^m\neg p_j\right)\to D\right)
+                                                  \right)\to D.
+\]
+No $G_m$ belongs to $\Ch$. Take $2^n\ge m$ and assign the
+letters to distinct singleton vertices of $\cube_n$,
+using opposite vertices for $p_1,p_2$. The only point seeing
+both is the root, where none of the negations holds. Thus the
+root forces the outer premise and omits $D$.
+
+Suppose $k=\cst(A)<\infty$. If $k=0$, all formulas hold in
+the one-element interval. Otherwise choose $m>\binom{2k}{k}$,
+$m\ge3$. The formula $G_m^A$ has finite cost by (ii). To prove
+$G_m^A\in H$ it suffices to verify it on all simplices, as
+in \cite[Section 6]{cost}.
+
+In a putative failure on the downset omitting $A$, restrict
+to a team forcing the outer premise and omitting $D$.
+Choose subteams forcing $p_1$ and $p_2$ there. Shrink them to
+inclusion-minimal omissions of $A$. Each has at most $k$
+vertices by viewing it as a critical product of one-point
+spaces with deletion. Their union omits $D$, so every
+remaining $p_j$ must occur above it. Shrinking again, we get
+$m$ distinct minimal omissions by pairwise incompatibility.
+They form an antichain on at most $2k$ vertices. In a random
+permutation of a padded set of $2k$ elements the events that
+each chosen set is an initial segment are disjoint and have
+probability at least $1/\binom{2k}{k}$. This contradicts the
+choice of $m$. We have $G_m\in J_A\setminus\Ch$, proving the
+reverse direction.
+
+\begin{corollary}\label{uniq}
+For the fixed $H$, equality $H=\ML$ is equivalent to the
+nonexistence of an $A\in\ML$ with $J_A\subseteq\Ch$.
+\end{corollary}
+\begin{proof}
+If $A\in H$ then $J_A$ contains even bottom. If
+$A\in\ML\setminus H$, (ii) forces infinite cost, and
+Theorem~\ref{main} applies.
+\end{proof}
+
+\section{Changing the lower order while fixing the upper space}
+
+An infinite upper part suffices for the next assertion even
+if the whole space already validates $\ML$.
+
+\begin{theorem}\label{local}
+Suppose $\one\oplus U$ is an $H$-space and has no
+continuous bounded surjection onto it from a finite simplex. For every nonempty
+rooted space $L$ validating $\Ch$ on its clopen upsets,
+\[
+                           L\oplus U\models H .
+\]
+No second-countability assumption on $L$ is needed.
+\end{theorem}
+
+\begin{proof}
+The upper space is nonempty. Fix any clopen valuation on $U$
+for a proposed test $F\in H$. For each subformula $C$ of $F$
+let $u(C)$ be one if it holds everywhere on $U$, zero otherwise.
+Introduce a fresh $b$ and form
+\[
+ P=\bigwedge_{u(C)=1}(b\to C)\ \land\
+                \bigwedge_{u(C)=0}((b\to C)\to b),
+ \qquad
+ A=P\to b .
+\]
+Use $b=U$ and make the letters of $F$ false at the added
+point. This gives $P$ there, since each zero bit is witnessed
+in $U$. Thus $A$ fails precisely at that point.
+
+The cost of $A$ is infinite. The needed argument that finite
+cost gives an actual finite cover is given below. If a
+Medvedev theorem $B$ fails already, there is also a direct
+proof. Rename its letters to be disjoint, include $B\to b$
+in $P$, and use $P\to(b\lor B)$, equivalent to $P\to b$ for
+this enlarged $P$. This gives a member of $\ML\setminus H$,
+of infinite cost by (ii).
+
+Fix $n\ge1$ and follow the proof of Theorem~\ref{main} for $A$.
+Before replacement, $A$ fails only at the joint root.
+Consequently $P$ holds and $b$ fails at that root.
+Every strict successor forces $b$, by $A$ and $P$.
+
+After replacement by $M_2$ in each factor, the lower clopen
+order $W=\cube_n$ consists precisely of the omissions of $b$.
+Every $w\in W$ has the same upper truth bits as in $U$.
+Indeed $P$ holds everywhere, so
+\[
+ w\holds b\to C\quad\Longleftrightarrow\quad u(C)=1.
+\]
+For the reverse exclusion when $u(C)=0$, use $w\om b$
+and $(b\to C)\to b$. This argument concerns the valuation on
+the upper part alone.
+
+Now take any valuation on $\cube_n\oplus U$ extending the
+given one on $U$. Use its lower readings of the letters of $F$
+on $W$, retaining the constructed upper readings outside $W$.
+These combined upsets are clopen and persistent. Any lower
+atomic truth forces the corresponding upper bit to be one.
+By induction all the subformulas of $F$ agree at corresponding
+lower points. In the implication case, the lower extensions
+are compared by the order isomorphism, and the condition on
+all remaining extensions is exactly the common upper bit for
+that implication. The modified valuation is on an $H$-space.
+Thus $F$ holds on the lower cube. Its truth on $U$ follows
+from validity on $\one\oplus U$.
+
+Finally replace each letter $p$ with $u(p)=0$ by bottom, keep
+the others, and preserve constants, conjunction and disjunction.
+Use the rule
+\[
+                   (C\to D)^\flat=
+           u(C\to D)\land(C^\flat\to D^\flat),
+\]
+viewing bits as truth constants. This reads the given formulas
+on a lower space by induction. The preceding cube argument
+shows $F^\flat\in\Ch$, because every valuation of the retained
+letters on a cube extends to the prescribed upper valuation.
+Hence $F^\flat$ holds on $L$, as required.
+\end{proof}
+
+\subsection{Why finite cost bounds the whole cone}
+
+\begin{lemma}\label{bound}
+Suppose $A$ has finite cost $k$ and fails only at the root of
+a valued $H$-space $X$. Then some $M_j$, $1\le j\le k$, maps
+boundedly onto $X$.
+\end{lemma}
+\begin{proof}
+Here is a version of \cite[Theorem 1]{width} using only (ii).
+Give any finite list of further letters clopen upset values on
+$X$. Fix finitely many formulas true at its root and finitely
+many false there. Write $R$ for the conjunction of the true
+list and $S$ for the disjunction of the false list. The formula
+\[
+               \big(R\land(S\to A)\big)\to A
+\]
+fails at the root, since only the root omits $A$ and there $S$
+is false. Its cost is at most $k$. By (ii) it fails on a
+simplex. Restrict to a team forcing the outer premise, then to
+a minimal subteam omitting $A$. It still forces $R$ and omits
+$S$. Its size is at most $k$ by criticality.
+
+If $X$ has $N$ distinct points, distinguish them by finitely
+many clopen upsets and assign letters to these. Each realized
+Boolean pattern of their truth values is witnessed at a point
+above the root by omission of a single implication, from its
+positive conjunction to its negative disjunction. Asking for
+the $N$ omissions together on the small simplex gives
+$N\le 2^k-1$. Thus $X$ is finite.
+
+For each $x\in X$ assign a fresh $p_x$ the upset $\up x$.
+Impose at the root implications excluding all nonoccurring
+patterns as above. The remaining patterns uniquely name the
+points and are ordered by inclusion just as in $X$. Put
+$e_x=\bigvee_{z>x}p_z$. For each $x\le y$ require
+\[
+                   \big(p_x\land(p_y\to e_y)\big)\to e_x .
+\]
+This is true in $X$ because a point labelled $x$ sees $y$.
+Require the initial pattern at the root as well, using positive
+and negative tests. The resulting small simplex has an
+increasing labelling lifting every extension, as claimed.
+\end{proof}
+
+\subsection{A converse for finite spaces}
+
+Let $X=\one\oplus U$ be a finite $H$-space with least point
+$r$. Write $d_H(X)$ for the supremum of the numbers of factors
+in products with deletion of $H$-spaces admitting a continuous
+bounded surjection to $X$ with preimage of $r$ just the joint root.
+It is at least one. No finiteness of the factors is assumed.
+
+\begin{proposition}\label{index}
+Exactly one of the following holds.
+\begin{enumerate}[label=(\roman*)]
+\item $d_H(X)=k<\infty$. The number $k$ is the largest $j$
+for which $M_j$ admits a bounded surjection onto $X$ taking
+only its root to $r$. Some $\cube_n\oplus U$ fails $H$.
+\item $d_H(X)=\infty$. Every $L\oplus U$ as in
+Theorem~\ref{local} validates $H$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Use the finite labelling conditions of Lemma~\ref{bound},
+excluding the impossible patterns and imposing all lift
+conditions throughout. Let $R$ be their conjunction, and put
+$A=R\to e_r$. Then $\cst(A)=d_H(X)$. Indeed the surjections
+give critical products by pullback. Conversely maximize a
+critical failure and restrict to its cone. There $R$ holds
+and $e_r$ fails only at the joint root. Hence the labelling
+is the required surjection.
+
+If the value is finite take a product attaining $k$.
+Lemma~\ref{bound} covers it by $M_j$ with $j\le k$.
+Every factor has a terminal on its pure side. Each of these
+$k$ distinct terminals requires a vertex preimage, so $j=k$.
+Every proper team then misses a factor among its terminal
+images and cannot map to the joint root. Composition gives
+the stated maximum. If every $\cube_n\oplus U$ validated $H$,
+collapse the cube to $r$ and pull back the labelling. Then $A$
+fails exactly on the cube, implying $J_A\subseteq\Ch$,
+contrary to Theorem~\ref{main}.
+
+If the value is infinite take such a surjection with at least
+$n$ factors, group into $n$ blocks and replace each root by
+$M_2$. Compose the collapse with the old surjection. On the
+preimage of $r$ use instead the identity onto $\cube_n$.
+This gives a continuous bounded surjection to $\cube_n\oplus U$,
+since every lower point still sees every member of $U$.
+The last paragraph of the proof of Theorem~\ref{local} gives (ii).
+\end{proof}
+
+\paragraph{Scope.}
+The second alternative is compatible with an ordinary simplex
+cover. For the two-point chain, every simplex with at least two
+vertices maps to the chain by sending just the full team to
+the least point. In contrast, for $X=M_l$ and $l\ge2$,
+$d_H(X)=l$. At a preimage of the root every terminal colour
+of $M_l$ is visible. A proper subproduct cannot still see
+all the colours since only the root of $M_l$ has this property.
+Each factor must therefore have a colour exclusive to it and
+the original simplex attains the bound. These results give
+necessary conditions on a counterexample. They do not show
+that unbounded cost is impossible for a Medvedev theorem.
+
+\begin{thebibliography}{9}
+\small\raggedright\setlength{\itemsep}{1pt}
+\bibitem{woj}P.~Wojtylak, \emph{On a problem of H.~Friedman
+and its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{litak}T.~Litak, \emph{Some notes on the superintuitionistic
+logic of chequered subsets of $\mathbb R^\infty$},
+\href{https://arxiv.org/abs/1808.06393}{arXiv:1808.06393}.
+\bibitem{xiao}H.~Xiao, \emph{Non-finite axiomatizability and
+undecidability of $\Ch$},
+\href{https://arxiv.org/abs/2609.39577}{arXiv:2609.39577}.
+\bibitem{cost}\emph{How many factors are needed to refute a formula?},
+companion draft \texttt{factor-cost.pdf}.
+\bibitem{root}\emph{Replacing an isolated root by a simplex},
+companion draft \texttt{root-replacement.pdf}.
+\bibitem{width}\emph{Essential factors and finite simplex bounds},
+companion draft \texttt{essential-factors.pdf}.
+\end{thebibliography}
+\end{document}

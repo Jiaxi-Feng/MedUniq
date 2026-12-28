@@ -1,0 +1,895 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={One computable witness and no maximal unifier},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}Rows of a unifier}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 27 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Req}{\mathcal J}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\Ter}{\operatorname{Ter}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\nil}{\mathord{\partial}}
+\newcommand{\rr}{\mathbin{\upharpoonright}}
+\newcommand{\st}{\mathbin{\ast}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\rightI}{\mathcal R_I}
+\newcommand{\finit}{\mathcal W}
+\newcommand{\extcl}{\mathcal E_I}
+\newcommand{\univI}{T_I}
+\newcommand{\fml}{\mathcal L}
+\newcommand{\al}{\Sigma}
+\newcommand{\mo}{m_i}
+\newcommand{\kw}{k}
+\newcommand{\oi}{\overline i}
+\newcommand{\RI}{\mathcal R_i}
+\newcommand{\vis}{\mathcal V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cw}{\operatorname{cw}}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\RG}{\mathcal R_G}
+\newcommand{\EG}{\mathcal E_G}
+\newcommand{\TG}{T_G}
+\newcommand{\mg}{m_G}
+\newcommand{\cls}{\mathcal C}
+\newcommand{\fs}{\mathcal S}
+\newcommand{\paral}{\mathrel{\Vert}}
+\newcommand{\ade}{\mathord{+}}
+\newcommand{\terset}{D}
+\newcommand{\full}{K}
+\newcommand{\tc}{\mu}
+\newcommand{\ineq}{\mathrel{\not\le}}
+\newcommand{\ep}{\mathcal E}
+\newcommand{\proj}{\rho}
+\newcommand{\rk}{\lambda}
+\newcommand{\rrf}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\amin}{a_*}
+\newcommand{\bmin}{b_*}
+\newcommand{\ma}{\mathcal M}
+\newcommand{\ca}{\mathcal A}
+\newcommand{\cb}{\mathcal B}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\Min}{\operatorname{Min}}
+\newcommand{\bx}{\mathsf X}
+\newcommand{\by}{\mathsf Y}
+\newcommand{\bp}{\mathsf P}
+\newcommand{\bq}{\mathsf Q}
+\newcommand{\bn}{\mathsf N}
+\newcommand{\bb}{\mathsf B}
+\newcommand{\nr}[1]{\neg_{#1}}
+\newcommand{\HG}{H_0}
+\newcommand{\pro}{\mathbin{\odot}}
+\newcommand{\ii}{\mathsf I}
+\newcommand{\jj}{\mathsf J}
+\newcommand{\mone}{m}
+\newcommand{\fail}{\not\Vdash}
+\newcommand{\fla}{\mathsf T}
+\newcommand{\Sb}{\mathcal S}
+\newcommand{\pen}{\mathcal P}
+\newcommand{\htest}{\mathsf H}
+\newcommand{\br}[1]{[#1]}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ax}{\mathsf A}
+\newcommand{\tp}{\mathrm{tp}}
+\newcommand{\NW}{\mathsf W}
+\newcommand{\halt}{\mathbf 0'}
+\newcommand{\data}{\mathsf D}
+\newcommand{\slot}{\mathsf S}
+\newcommand{\aux}{\mathsf L}
+\newcommand{\HH}{\mathsf{H}}
+\newcommand{\VV}{\mathsf{V}}
+\newcommand{\TT}{\mathsf{T}}
+\newcommand{\FR}{\mathsf{F}}
+\newcommand{\CPC}{\mathsf{CPC}}
+\newcommand{\FP}{\mathsf{A}^{\flat}}
+\newcommand{\leg}{\mathsf{Leg}}
+\newcommand{\gen}{\mathcal{W}}
+\newcommand{\dd}{\delta}
+\newcommand{\cst}{\operatorname{cost}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\KP}{\mathsf{KP}}
+\newcommand{\om}{\mathrel{\not\Vdash}}
+\newcommand{\ham}{\mathbin{\#}}
+\newcommand{\gd}{G}
+\newcommand{\Row}{\operatorname{rows}}
+\newcommand{\Leaf}{\operatorname{leaves}}
+\newcommand{\Ke}{\operatorname{Ker}}
+\newcommand{\guard}{\mathsf g}
+\newcommand{\Col}{\operatorname{cols}}
+\newcommand{\co}{\mathsf c}
+\newcommand{\ro}{\mathsf r}
+\newcommand{\X}{\mathfrak X}
+\newcommand{\tagset}{\mathcal T}
+\newcommand{\mr}{\mathsf M}
+\newcommand{\ssig}{\operatorname{sig}}
+\newcommand{\ud}{\mathsf U}
+\newcommand{\pos}{L}
+\newcommand{\negat}{N}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 27 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries One computable witness and no maximal unifier\par}
+\vspace{5pt}
+{\large\color{slate}A binary premise for the Medvedev uniqueness problem\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+Let $H$ be any structurally complete intermediate logic with the
+disjunction property. We exhibit a two-letter premise whose unifiers
+form a strictly increasing cofinal sequence up to generality. There
+is no maximal unifier even in the exact preorder. Nevertheless, for
+every conclusion on the same letters a single substitution, computable
+from its syntax and independent of $H$, witnesses nonderivability
+whenever this occurs. We calculate the number of variables needed to
+represent each stage of the sequence. With one letter restricted to
+its regular part there is a linear bound on simplex size. With both
+letters unrestricted, agreement on the consequences of this one
+premise is equivalent to uniqueness, using the supplied dense-letter
+reduction. None of these results assumes finite model completeness
+for $H$.
+
+\section{The premise and the results}
+
+We use the following notation throughout:
+\[
+ I=\neg q,\qquad C=\neg\neg q,\qquad e=I\lor C,\qquad
+ N=p\to e,\qquad L=N\to e.
+\]
+Our fixed premise is
+\begin{equation}\label{prem}
+             \boxed{\quad\ax=\neg\neg p\land
+               \big((e\to p)\to(p\lor N)\big).\quad}
+\end{equation}
+Write $\ML$ for Medvedev logic, validity on all finite simplices
+$M_V$ of nonempty subsets of a finite nonempty set $V$, ordered
+towards smaller subsets. We call the subsets teams. An $H$-unifier
+$\sigma$ has $\sigma\ax\in H$. In the ordinary preorder $\sigma$
+is more general than $\rho$ if $\rho$ agrees on $p,q$ with
+$\eta\sigma$ modulo $H$ for some substitution $\eta$. In the
+exact preorder over $J$ we ask only for
+\[
+ \Ke_J(\sigma)\subseteq\Ke_J(\rho),\qquad
+ \Ke_J(\sigma)=\{B(p,q):\sigma B\in J\}.
+\]
+We use $J=H$ or $J=\ML$ and always require the substitutions to be
+$H$-unifiers. We have $H\subseteq\ML$ \cite{woj}. Thus ordinary
+generality implies both exact comparisons.
+
+Define $w(p)=2$ and $w(q)=w(\top)=w(\bot)=1$. At a conjunction
+take the maximum, at a disjunction the sum, and at an implication
+the weight of its consequent. Expand defined symbols first.
+
+\begin{theorem}\label{main}
+There is a computable sequence $(\tau_k)_{k\ge1}$ of $H$-unifiers
+of $\ax$ with the following properties, simultaneously for all $H$.
+\begin{enumerate}
+\item Every $H$-unifier is an ordinary instance of some $\tau_k$.
+The sequence is strictly increasing in generality for all three
+preorders.
+\item For every $B(p,q)$ and $k\ge w(B)$,
+\begin{equation}\label{criterion}
+                  \ax\to B\in H\quad\Longleftrightarrow\quad
+                                      \tau_k B\in H .
+\end{equation}
+\item Among $H$-unifiers at least as general as $\tau_k$ in the
+ordinary preorder, the smallest possible numbers of variables in
+the first image and in both images together are $k+1$ and $k+2$,
+respectively. Both are attained together.
+\end{enumerate}
+\end{theorem}
+
+In particular the problem is nullary in all three preorders.
+There is no maximal element, so no antichain can dominate the whole
+preorder. Examples of binary nullarity and of conditional nullarity
+for a Medvedev theorem occur in \cite{null}. The point here is the
+combination with \eqref{criterion}, an explicit order on the stages
+and the sharp input counts. The premise itself fails on three
+vertices, as seen below.
+
+\begin{theorem}\label{scope}
+For conclusions $B(p,C)$ the two logics agree on $\ax\to B$.
+In case of failure there is a refuting simplex with at most
+$4w(B)$ vertices, treating $C$ as one letter of weight one.
+For general conclusions $B(p,q)$ the following are equivalent:
+\begin{enumerate}
+\item $H=\ML$.
+\item $H$ and $\ML$ agree on every $\ax\to B(p,q)$.
+\end{enumerate}
+For the latter equivalence it suffices to compare the two logics
+on a family where the single substitution $\tau_1$ works in
+\eqref{criterion}, regardless of $w(B)$.
+\end{theorem}
+
+The last reduction uses the one dense and one regular proposition
+theorem of \cite{review}. We prove explicitly how this earlier test
+enters \eqref{prem}. The existence of the selector in
+\eqref{criterion} supplies no decision procedure for its right hand
+side. The last part of Theorem~\ref{scope} locates the unresolved
+comparison even at the first stage.
+
+\section{Reading a unifier as a finite matrix}
+
+We recall enough of the free-model facts to specify exactly where
+structural completeness is used. A failure $D\to F\notin H$ gives
+some $\sigma$ with $\sigma D\in H$ and $\sigma F\notin H$.
+The free space $X$ on the finite alphabet of any proposed
+substitution consists of prime filters, identified with their
+theories and ordered by inclusion. The axiom of disjunction for
+theorems gives a least point $o=H$ on this alphabet.
+Membership sets $[D]$ are clopen upsets, and membership agrees with
+forcing by prime-filter separation. The space is compact with closed
+order. Every clopen upset is a formula value by separation with
+membership sets and compactness. Terminal theories are the ordinary
+Boolean assignments.
+
+Here and below we use the elementary restriction facts of
+\cite{review,blocks}. For clarity we give their derivation. The
+following two schemes belong to $H$:
+\begin{align}
+ (\neg a\to(b\lor c))&\to
+                 ((\neg a\to b)\lor(\neg a\to c)),\label{kp}\\
+ (((\neg a\to b)\land(\neg b\to a))\to(u\lor v))
+          &\to((a\to u)\lor(b\to v)).\label{su}
+\end{align}
+Otherwise structural completeness makes a premise a theorem with
+both conclusion disjuncts unproved. Apply structural completeness
+again to each of these two implications after substitution. Paste
+the resulting substitutions $\rho_0,\rho_1$ on letters $z$ by
+\[
+              (\neg t\land\rho_0 z)\lor
+                         (\neg\neg t\land\rho_1 z)
+\]
+with $t$ fresh. Each guard recovers its own formulas. For
+\eqref{kp} both guards imply the pasted negative premise, so it holds
+outright by density. For \eqref{su} the guards imply respectively
+the two pasted antecedents. Each one's negation then forces the
+other antecedent. The theorem premise gives a disjunction, and a
+theorem disjunct specialized at the corresponding constant for $t$
+contradicts one of the chosen omissions.
+
+A regular guard $g_D$ is the double negation of a Boolean description
+of a set $D$ of assignments. It holds at $x$ just when all terminal
+extensions of $x$ lie in $D$. When some such extension lies in $D$,
+the filter generated by $x$ and $g_D$ is prime by \eqref{kp}.
+This gives the least extension $x[D]$ satisfying $g_D$. Its terminals
+are exactly those retained by $D$. The restriction is increasing on
+its domain, successive restrictions intersect the sets, and
+$g_D\to F$ reads $F$ at this restriction, with truth on absence.
+
+For a finite partition of the assignments, the map to the available
+least restrictions takes any cone boundedly onto the product with
+deletion of its restricted cones. A point of the product retains
+a nonempty set of entries. A successor advances or deletes entries,
+keeping at least one. Boundedness means that every successor lifts.
+For two complementary guards prescribe advances $v,w$. Seek $z$
+above the old point and below $v,w$, containing $\neg a\to b$ and
+$\neg b\to a$ for all $a\in v$, $b\in w$. For finite requirements
+conjoin the positives on each side with their guards to form $a_0,b_0$,
+and disjoin the required omissions on the two sides as $u_0,v_0$.
+Both $a_0\to u_0$ and $b_0\to v_0$ fail. Use \eqref{su} and the
+truth lemma to obtain a witness for those finite requirements.
+Compactness gives $z$. The restrictions there are $v,w$, since
+each guard contradicts the opposite guarded antecedent.
+Deletion uses the pure restriction directly. Iterate this argument
+for a finite partition.
+
+We also use the product of a free cone with one point for clopen
+upset valuations. It validates $H$. Indeed make the two restrictions
+with a fresh bit and forget that bit on one side, collapsing the other
+side to a singleton. Forgetting letters lifts successors by prime-filter
+separation along the free inclusion. Both restricted roots project
+to the required roots by specialization. These maps are continuous
+by the guard tests. Pass to a preimage of the chosen pair of roots
+and restrict to its cone. Pulling back the valuation proves the
+claim, since clopen upsets of a closed cone are restrictions of
+formula upsets by compactness and order separation.
+
+Now fix an $H$-unifier $\sigma$ and work on $X$ with $p,q$
+read as $\sigma p,\sigma q$. We suppress $\sigma$ on these
+outputs. A row is a terminal satisfying $I$, and a column one
+satisfying $C$. A point seeing both is mixed. An edge is a maximal
+mixed point. There is an edge above any mixed point, by compactness
+and closed order. Its two pure restrictions must be terminal,
+since a strict advance of either could be lifted. Thus its only
+strict successors are those two terminals. Conversely any prescribed
+row and column above a point are jointly visible on such an edge
+above it. Lift these two terminals and then maximize.
+The sign of an edge is $1$ if $p$ holds there and $0$ otherwise.
+
+\begin{lemma}\label{edges}
+The sign depends only on the assignments of the inputs in
+$\Var(\sigma p)$ at the row and at the column. This holds across
+all the edges of $X$ and all two-vertex input models.
+\end{lemma}
+\begin{proof}
+Every edge in $X$ is already a valued two-vertex simplex. Suppose
+two such simplex inputs have matching assignments on the stated
+letters, in row and column order, yet produce opposite signs.
+Take four distinct vertices with the prescribed raw values and
+retain both original edges. On the pair of rows make each variable
+of $\sigma p$ constantly its common endpoint value. Do the same
+on the pair of columns. Give all unspecified inputs value false
+on the remaining nonsingletons. This is persistent. The output
+$p$ holds on both pure pairs by constancy on the relevant inputs
+and the terminal truth of $p$. Hence $e\to p$ holds on the
+whole team. Yet the negative edge excludes $p$ and the positive
+one excludes $N$. This contradicts $\sigma\ax\in H\subseteq\ML$.
+\end{proof}
+
+For comparison, $\ax$ itself fails on the simplex with two rows and
+one column, with $p$ true on all singletons, on the pure row pair,
+and on just one mixed pair. On at most two vertices the only mixed
+team is an edge, which always satisfies $p\lor N$. Thus three is
+minimal for a failure with $p$ dense. The unqualified premise can
+of course fail at a singleton where $p$ is false.
+
+Write $s(r,c)$ for the sign at the indicated pair. The signature
+of a row is its entire vector $s(r,-)$ on all columns of $X$.
+Column signatures are defined dually. Let $\Row(\sigma)$ be the
+number of distinct row signatures, counting zero if there is no row,
+and just one for a nonempty set of rows with no columns. Adding unused
+letters only duplicates the assignments. Lemma~\ref{edges} gives
+\[
+              \Row(\sigma),\ \Col(\sigma)
+                          \ \le\ 2^{|\Var(\sigma p)|}.
+\]
+Here $\Col$ counts distinct column signatures with the dual
+conventions. At any mixed point $N$ means all visible pairs have
+sign $0$, and $L$ that all have sign $1$. Indeed any mixed truth
+of $p$ persists to an edge, each prescribed pair occurs on an edge,
+and a negative edge forces $N$.
+
+\begin{lemma}\label{readings}
+In the model of a unifier the following hold.
+\begin{enumerate}
+\item At a pure truth of $p$, all terminals have the same signature
+on their side, calculated using the \emph{entire} opposite side of $X$.
+\item At a mixed point $p$ holds exactly when both pure
+restrictions force $p$ and every visible pair has sign $1$.
+The other letter $q$ is false there and at every pure row point.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Given a pure row truth, combine it at the free root with any single
+column by the restriction lemma. The mixed point so obtained forces
+$e\to p$ since $p$ holds on both pure restrictions. By $\ax$ it
+forces $p$ or $N$, making all the signs to this column identical.
+Use every column and repeat with the roles exchanged. For the second
+part, both pure truths again give $e\to p$. An all-positive nonempty
+rectangle rules out $N$. The other direction uses persistence, as
+does the claim about $q$.
+\end{proof}
+
+\section{A cofinal sequence of substitutions}
+
+Fix $k\ge1$. Use the following finite list of colours:
+\[
+      \ro_i\quad(1\le i\le k),\qquad
+      \co_S\quad(S\subseteq\{1,\ldots,k\}).
+\]
+The table on these colours has sign $1$ just when $i\in S$.
+Take $k+1$ fresh bits $z_0,\ldots,z_k$. Code a column by the
+word with first bit $1$ and remaining bits the indicators of $S$.
+Code $\ro_i$ by the word with first bit $0$ and just bit $i$ set.
+For any row word take the first set bit of indices $1,\ldots,k$,
+using $\ro_k$ as the default when none is set. Write $g_a$ for the regular
+guard of a colour $a$, and $g_{a,b}$ for the regular guard of
+the union of two colours. Put $C_*=\neg\neg z_0$, $I_*=\neg z_0$.
+Put $D(v)=\neg\neg v\to v$. With one further input $y$ define
+\begin{align}
+ J&=\bigvee_a g_a \ \lor\
+                \bigvee_{i\in S}g_{\ro_i,\co_S},\notag\\
+ T&=\bigwedge_i(g_{\ro_i}\to D(z_i))\land
+                    \bigwedge_S(g_{\co_S}\to D(z_0)),\notag\\
+ \tau_k p&=J\land T,\qquad
+ \tau_k q=C_*\land(\neg\neg y\to y).\label{tau}
+\end{align}
+The second join ranges over all pairs $(i,S)$ with $i\in S$.
+Every $D(v)$ is dense. Its use in $T$ handles the unused words,
+which need not have the bit selected by their colour. On a cone
+all of whose terminals have the designated word, the test of
+a selected bit reads that bit itself.
+
+\paragraph{Linear-size implementation.}
+Despite the number of column colours, no large disjunction is needed.
+Put
+\[
+ \begin{aligned}
+ P_k&=(I_*\to D(z_k))\land(C_*\to\neg\neg z_k),\\
+ P_i&=((I_*\to z_i)\land(C_*\to\neg\neg z_i))
+          \lor((I_*\to\neg z_i)\land P_{i+1})\qquad(i<k).
+ \end{aligned}
+\]
+An equivalent first image in $H$ is
+\begin{equation}\label{linear}
+ (C_*\lor P_1)\land
+       \Big(C_*\to\Big(D(z_0)\land
+             \bigwedge_{i=1}^k(\neg z_i\lor\neg\neg z_i)\Big)\Big).
+\end{equation}
+Indeed the second conjunct requires a single column word when
+columns are present and tests its designated bit. If rows are
+present, the recursion skips indices absent from all rows. It
+can stop before $k$ only at a common first set bit, testing that
+bit on the pure row restriction. At $k$ it tests the default
+colour including the unused words. The column check at this
+index, or at the earlier stopping index, requires the correct
+sign when columns are present. These descriptions are exactly
+$J\land T$ by the restriction lemma. In particular
+\eqref{criterion} needs a substitution of length $O(w(B))$
+counting variable occurrences and connectives.
+
+\begin{proposition}\label{universal}
+Each $\tau_k$ unifies $\ax$ in $H$ and has exactly $k$ row
+signatures. An $H$-unifier $\sigma$ is an ordinary instance of
+$\tau_k$ modulo $H$ if and only if $\Row(\sigma)\le k$.
+\end{proposition}
+\begin{proof}
+All terminals satisfy the output $p$, and the two output
+guards are $I_*,C_*$. When $e\to p$ holds at a mixed point,
+$J$ on the pure restrictions allows only one colour on each
+side. The two pure truths also give $T$ at the point, since
+each colour is pure. For $i\in S$ we have $J$ there, and
+otherwise $J$ is impossible at a mixed successor. This proves
+$\ax$. The edge signs are exactly the indicated table, so the
+rows are distinct. The same computation of signs after any
+further substitution shows that an instance has at most $k$
+distinct rows. Indeed terminal words give the colours, and
+the equations in $H$ of an instance preserve the edge values.
+
+Conversely number the row signatures of $\sigma$ by distinct
+indices at most $k$. Give a column colour $\co_S$ according to
+its signs on these rows, setting unused entries to zero.
+This is a finite partition by Boolean assignments of the
+input alphabet of $\sigma$. Denote the regular guards for
+this partition by $h_a$, using $\bot$ for absent colours.
+We describe a substitution $\eta$ recovering $\sigma$.
+Take $\eta y=\sigma q$. For each bit $z_j$ take the join over
+colours whose designated word has that bit set. Use the
+summand $h_a\land\sigma p$ if the bit is the one tested at $a$
+in $T$, and $h_a$ otherwise.
+
+The terminal words are correct by density of $\sigma p$.
+Thus all $g_a$ read $h_a$ after substitution. On each such
+colour the designated test $D(\eta z_j)$ reads exactly $\sigma p$.
+The second output in \eqref{tau} recovers $\sigma q$ because
+$C_*$ reads $\neg\neg\sigma q$. On a pure part with two colours
+both first outputs are false by Lemma~\ref{readings} and $J$,
+while on a single colour the test gives the original $p$.
+At a mixed point both readings of $p$ agree by the same lemma:
+$J$ requires one colour on each side and a positive sign, and
+$T$ then checks the two pure truths. This proves
+$\eta\tau_k=\sigma$ modulo $H$.
+\end{proof}
+
+\section{Choosing one substitution from the conclusion}
+
+\begin{lemma}\label{budget}
+In a unifier model on $X$ suppose $B(p,q)$ fails at $x$.
+One can retain all columns and at most $w(B)$ row signatures
+by regular restriction at $x$, keeping a nonempty terminal set
+and the failure of $B$.
+\end{lemma}
+\begin{proof}
+Use the global signatures and denote restriction to all columns
+and the signatures in $S$ by $x_S$. For a failure of $q$,
+one row suffices when present, and otherwise no change is
+needed. A failure of $p$ on the row side can be retained by
+keeping two different signatures if two occur, by
+Lemma~\ref{readings}. If there is just one, keep it whole.
+A pure column failure needs no change. At a mixed point keep
+a failing pure restriction in this way, or keep the row of
+a negative edge, using the same lemma. For bottom keep any
+one visible signature if needed.
+
+For a conjunction use a failed conjunct. For a disjunction
+take the union of the two chosen lists. The new restriction
+is below both previous restrictions, so both failures persist.
+For $D\to F$ take $z\ge x$ forcing $D$ and omitting $F$.
+By induction choose $S$ so $z_S$ still omits $F$.
+It forces $D$ by persistence, and $x_S\le z_S$ by the
+restriction property. This keeps the failure at $x_S$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{criterion}]
+If $\ax\to B$ fails, structural completeness gives $\sigma$
+unifying $\ax$ with $\sigma B\notin H$. Apply Lemma~\ref{budget}
+at the free root. On the resulting cone there are at most $k$
+retained row signatures. Repeat the coding of
+Proposition~\ref{universal} on this cone, using the vector on
+the retained rows to colour each column. If several old column
+types become one, the proof is unchanged. A pure $p$-truth still
+uses just one colour, and the bit test reads $p$ even on a
+newly combined colour. The signs of all remaining pairs are
+unchanged. No condition is required on the discarded rows.
+We obtain a substitution $\eta$ such that $\eta\tau_k p,\eta\tau_k q$
+agree with $\sigma p,\sigma q$ throughout this cone. Thus
+$\eta\tau_k B$ fails somewhere in $X$, proving $\tau_k B\notin H$.
+Conversely a theorem $\ax\to B$ gives $\tau_k B$ by substitution
+and modus ponens.
+\end{proof}
+
+There is a different conclusion when $q$ is used only via $C$.
+
+\begin{proof}[Proof of the finite bound in Theorem~\ref{scope}]
+First retain rows by Lemma~\ref{budget}, counting the guard as
+one letter. Its failure is indeed retained with one row. Apply
+the symmetric argument to columns, keeping all remaining rows.
+Failure of $C$ requires just a row and no column. The restrictions
+to global signatures commute. The resulting cone uses at most
+$w(B)$ classes per side.
+
+For each present signature consider its pure restriction at the
+new root. Give the signature one vertex if $p$ holds there,
+two otherwise. Record it at any successor as absent, present
+with pure restriction forcing $p$, or present with that
+restriction omitting $p$. The last state can advance to the
+middle state by a terminal, and any present state can be deleted
+provided something remains. All independent changes of these
+types can be lifted by the restriction lemma. Thus the map to
+the list of states is bounded onto the indicated finite order.
+
+The values of $C,p$ depend only on this list.
+On a pure side two different present signatures exclude $p$,
+and one signature uses its own state. On a mixed point use
+Lemma~\ref{readings}. The same list order is a bounded image
+of the simplex on the chosen vertices. Read an empty group as
+absent, a singleton as a pure truth, and a full two-vertex group
+as a pure omission. Assign $q$ by $C$, which is regular in
+this model. The premise uses $q$ only via the two guards.
+Pullback therefore preserves $\ax$ and the failure of $B$.
+The number of vertices is at most $4w(B)$.
+\end{proof}
+
+\section{How many inputs does a stage need?}
+
+Fix an $H$-unifier $\sigma$ more general than $\tau_k$, so that
+$\eta\sigma$ agrees with $\tau_k$ modulo $H$. These equalities
+hold on all finite simplices. For each colour take the designated
+Boolean word on the $z$'s with $y$ true, and evaluate $\eta$ on
+these words. The $2^k$ resulting column assignments must be
+distinct even on the inputs of $\sigma p$. In fact different
+column codes are distinguished by some row, and
+Lemma~\ref{edges} would otherwise identify the signs. None
+can be zero on all these inputs. To see this, duplicate its
+terminal word and vary only $z_0$ at the pair. This varies
+$\tau_k p$ there, whereas zero input values at the two
+vertices force zero values of all those inputs throughout,
+leaving $\eta\sigma p$ constant. Thus
+\[
+                        2^{|\Var(\sigma p)|}-1\ \ge\ 2^k .
+\]
+
+Suppose next that at most $k+1$ inputs occur altogether.
+On a simplex with one vertex for each designated column word,
+vary $y$ only at the whole team, making it true on all strict
+subteams. Give the $z$'s any fixed persistent extension of
+the vertex values. Since $2^k\ge2$, the two valuations agree
+at every strict successor. Yet they give different $\tau_k q$
+at the whole team. Some input of $\sigma$ after $\eta$ must
+change there. It must be true at every one of the column
+assignments. With $k+1$ bits and $2^k$ distinct column
+assignments, all words with this common bit set occur.
+In particular one has just this bit true.
+
+Duplicate the designated column word giving this last assignment.
+On the pair vary $z_0$ and $y$ independently, keeping all
+singleton values fixed. The two outputs of $\tau_k$ assume
+all four possible masks there. The inputs of $\sigma$ after
+$\eta$ have at most two possible masks on the pair by
+persistence from that pair to the singletons. Their values on
+the singletons are fixed, so at most two output masks are
+possible. This contradiction proves the joint lower bound.
+Formula \eqref{tau} attains both bounds.
+
+\section{Strictness even for exact comparison}
+
+The row count directly separates the ordinary stages. To separate
+their kernels we need formulas in just $p,q$ which detect distinct
+rows. The pure column cones allow both letters to vary below a
+common terminal mask. We first use those variations to name blocks.
+
+\begin{lemma}\label{labels}
+For every $n\ge1$ there is an effective finite simplex partitioned
+at its vertices into $n$ nonempty blocks $Y_j$, with $p,q$ true
+on all singletons and false on teams meeting two blocks. There
+are tests $\chi_j,\psi_j$ in $p,q$ with
+\[
+          Z\holds\chi_j,\quad Z\om\psi_j
+                          \quad\Longleftrightarrow\quad Z=Y_j .
+\]
+\end{lemma}
+\begin{proof}
+Use a finite order with top $t$ of mask $11$ and two points
+$+,-$ immediately below, of masks $10,01$. Add three incomparable
+points of mask $00$ whose sets of covers are $\{+\}$, $\{-\}$
+and $\{+,-\}$. At every further layer use one point of mask
+$00$ for each subset of the preceding layer of size at least
+two, taking that subset as its covers. The widths begin
+$3,4,11,\ldots$ and are unbounded. Stop as soon as there are
+enough points and select $n$ distinct ones $r_j$ from the bottom
+layer of mask $00$.
+
+The theories at distinct points are different. In a finite model
+equal theories imply that each successor can be matched by a
+successor of the same theory, since an unmatched theory can be
+separated from finitely many others by a finite list of truths
+and omissions. An implication tests the absence of such a list.
+If a pair with equal theories exists, minimize the sum of the
+two cone sizes. Incomparable members must have identical sets
+of strict successors by this matching and minimality. Comparable
+members would require a unique cover of the lower point with the
+same mask. Both possibilities are excluded by the construction.
+
+For each $r_j$ map a simplex boundedly onto its cone with only
+the whole team mapped to $r_j$. Use a vertex for each
+nonextremal point of the cone and two extra vertices. Send a
+team omitting no vertices to $r_j$, one omitting a nonempty
+chain of nonextremal labels to its largest omitted label, and
+all other teams to $t$. A greater nonextremal label may be
+appended to a chain, and omitting an extra vertex reaches $t$.
+This proves boundedness and all singletons map to $t$.
+
+Pull back the two letters and give crossing teams mask $00$.
+Every point in any one block satisfies
+\[
+                   (p\leftrightarrow q)\to(p\lor q),
+\]
+since every $00$ point in the auxiliary order sees an unequal
+mask. Every crossing team sees a two-vertex counterexample to
+this formula. Thus the theory of $r_j$ occurs just at $Y_j$.
+Separate it from all other theories in the finite model with
+a conjunction of truths and a disjunction of omissions.
+These formulas may be found by closing the finite lattice of
+valuation sets under the connectives.
+\end{proof}
+
+We use the notation $[I]D=I\to D$ and $[C]D=C\to D$.
+Put $V_0=N,V_1=L$, and for $b\in\{0,1\}$ put
+\[
+ M_{jb}=[C]\chi_j\ \to\ \big(e\lor[C]\psi_j\lor V_b\big),
+ \qquad
+ U=\bigwedge_j \big([I]p\to(M_{j0}\lor M_{j1})\big).
+\]
+On a mixed cone $M_{jb}$ asks that whenever a nonempty row
+part is combined with a column part carrying label $j$, all
+signs be $b$. The labels are tested on the pure column part
+alone. Use the $n$ distinct words $\epsilon^i$ of length $n$
+with a single one in position $i$. Define
+\begin{equation}\label{test}
+ B_n= U\ \to\
+  \bigvee_{i=1}^n\left([I]p\ \to\
+              \left(e\lor\bigvee_{j=1}^n M_{j,1-\epsilon^i_j}\right)
+                  \right).
+\end{equation}
+
+\begin{proposition}\label{strict}
+For every $H$-unifier $\sigma$ of $\ax$,
+\[
+          \sigma B_n\notin H\quad\Longrightarrow\quad
+                                 \Row(\sigma)\ge n .
+\]
+Moreover $\tau_n B_n\notin\ML$.
+\end{proposition}
+\begin{proof}
+Choose $x$ forcing $U$ and omitting all disjuncts.
+For each $i$ it has a mixed successor $y_i$ with its pure
+row restriction forcing $p$ and omitting every indicated
+$M_{j,1-\epsilon^i_j}$ at $y_i$. All rows of $y_i$ have
+one global signature by Lemma~\ref{readings}. For each $j$
+the omission gives a pure column point carrying label $j$
+and a column above that point at which this signature gives
+$\epsilon^i_j$. Indeed a failure of $V_{1-\epsilon^i_j}$
+at a mixed witness supplies the required edge.
+
+Lift the pure row restriction of $y_i$ together with the
+\emph{whole} column restriction of $x$, obtaining $z_i\ge x$.
+For each $j$ we can again lift the same labelled pure column
+point in this new cone. The indicated sign still occurs,
+since it depends only on the pair of terminals. Thus
+$M_{j,1-\epsilon^i_j}$ fails at $z_i$. By $U$ we have
+$M_{j,\epsilon^i_j}$ there. It follows that this row signature
+has value $\epsilon^i_j$ at \emph{every} terminal of every
+$j$-labelled column point above the column restriction of $x$.
+Each label occurs. Two different words must therefore use
+different global row signatures.
+
+For the converse take the column simplex of Lemma~\ref{labels}
+and one row per word. At a row singleton let $p$ be true and
+$q$ false. At larger pure row teams let both be false.
+On mixed teams let $q$ be false, and let $p$ hold exactly
+when the row part is a singleton $i$, the column part is
+contained in $Y_i$, and $p$ holds on that part. This is
+persistent. Both pure truths on a mixed team imply that the
+columns lie within one block and just one row occurs. It then
+forces $p$ or $N$ as required. Thus $\ax$ holds, and so does
+$U$ by the label property. Retaining row $i$ with all columns
+refutes the corresponding disjunct of \eqref{test}. Hence
+$B_n$ fails.
+
+This very valuation is recovered by $\tau_n$. Give the row
+vertices their designated words and columns in $Y_j$ the word
+for $\co_{\{j\}}$. For each bit take the union of its designated
+single-colour contributions as in Proposition~\ref{universal},
+using the given $p$ for the tested bit, and take $y=q$.
+The guards, the pure values, and then the mixed values are
+as specified. This proves $\tau_n B_n\notin\ML$.
+\end{proof}
+
+There is a sharp version of the row budget here. In any unifier
+model each outer disjunct of the consequent of \eqref{test}
+has the form $[I]p\to F$. A witness to its failure has at most
+one row signature by Lemma~\ref{readings}. Keeping that signature
+if present and all columns retains the witness without shrinking
+it. In the recursion of Lemma~\ref{budget} we can therefore give
+any $[I]p\to F$ weight one, independently of $F$. With this
+convention $B_n$ has budget $n$, and the proposition shows that
+$n$ is necessary.
+
+For $n=k+1$ this separates the kernels in both logics, since
+$\tau_k B_n\in H$ and $H\subseteq\ML$. Together with
+Proposition~\ref{universal} this completes Theorem~\ref{main}.
+
+\section{What remains at the first stage}
+
+For a formula $D(u,v)$ put
+\[
+      D_0=D(\neg\neg t\to t,\neg\neg s),\qquad
+      \Lambda=[C]p\to(L\lor N).
+\]
+Let $D^\circ$ replace $\bot$ by $e$, $u$ by $e\lor[C]q$
+and $v$ by $e\lor L$, preserving binary connectives.
+The translated formula holds away from the mixed points and
+therefore evaluates $D$ on the mixed order. This follows by
+induction, since a witness against a translated implication
+must be mixed.
+
+\begin{proposition}\label{stageone}
+For every $H$ as above and $B_D=\Lambda\to D^\circ$,
+\begin{equation}\label{first}
+          D_0\in H\quad\Longleftrightarrow\quad
+          \ax\to B_D\in H\quad\Longleftrightarrow\quad
+          \tau_1 B_D\in H .
+\end{equation}
+In fact $\tau_1\Lambda\in H$.
+\end{proposition}
+\begin{proof}
+If $\ax\to B_D$ fails, structural completeness applied after
+currying gives an $H$-unifier of $\ax\land\Lambda$ with
+$D^\circ$ unproved. Its free root is mixed. For each single
+column lift it with the full row restriction. The column
+forces $p$ by density, so $\Lambda$ makes all signs to this
+column equal. Thus all rows have the same signature. Conversely
+for any unifier of $\ax$ with at most one signature on the row
+side, Lemma~\ref{readings} makes $\Lambda$ hold. Indeed where
+the column restriction forces $p$, all the columns have one
+signature as well. Proposition~\ref{universal} now gives the
+second equivalence and the assertion about $\tau_1\Lambda$.
+
+In the mixed cone of the unifier just obtained, project onto
+the column cone. This map is bounded by the restriction lemma,
+keeping the row part when lifting an advance. The reading
+$[C]q$ is pulled back from the column value of $q$, which
+is dense there. Since the rows have identical signatures,
+$L$ is pulled back from the regular guard of the columns of
+positive sign. These are definable clopen values on the
+column cone. Consequently a failure of $D^\circ$ gives a
+failure of $D_0$ by substitution, using $t=q$ in output
+notation and taking $s$ to define the indicated guard.
+
+Conversely suppose $D_0$ fails in a free model. Use that model
+as the column side, writing $a=\neg\neg t\to t$ and $b=\neg\neg s$.
+Adjoin one row vertex by product with deletion. Assign the
+following clopen values, using the column coordinate whenever
+present:
+\[
+\begin{array}{c|ccc}
+ &\text{row alone}&\text{column side alone}&\text{mixed}\\
+ \midrule
+ p&1&b\lor\neg b&b\\
+ q&0&a&0
+\end{array}
+\]
+These values are persistent. The pure sides are exactly the
+ones named by $I,C$ since $a$ is dense. The letter $p$ is
+dense, and whenever $[C]p$ holds on a mixed point the column
+has decided $b$. In the positive case $p$ holds and in the
+negative case $N$ holds. This verifies $\ax,\Lambda$,
+including the immediate pure cases. On the mixed copy of
+the original model $[C]q$ reads $a$ and $L$ reads $b$ by
+regularity. We have a failure of $D^\circ$ while both
+hypotheses hold. This product validates $H$ by Section~2.
+\end{proof}
+
+The dense and regular proposition theorem of \cite{review}
+states that agreement on all $D_0$ is equivalent to equality.
+Applying \eqref{first} to $H$ and to $\ML$ proves the remaining
+claims of Theorem~\ref{scope}. For $\ML$, disjunction follows
+by placing two failures on disjoint faces. Structural completeness
+follows by labelling fresh Boolean assignments onto the vertices
+of a witnessing simplex and reading each letter by the join
+of the containment guards of its true teams. The map from
+any input simplex to the sets of visible labels is bounded
+onto a face, and the original failure is recovered using all
+labels.
+
+\paragraph{Consequences for a finite witness strategy.}
+The map $B\mapsto\tau_{w(B)}$ is one effective choice for this
+premise on its own two letters. The exact comparison in
+Proposition~\ref{strict} shows why no single fixed finite list
+independent of $B$ can replace it. In contrast, the family
+\eqref{first} already captures the unresolved uniqueness
+comparison while using just one stage. Thus unbounded growth
+of the number of rows and the difficulty of the comparison
+are separate issues. The result makes no assertion of a
+computable witness procedure for arbitrary premises or
+arbitrary additional letters, which would contradict the
+fixed-premise obstruction in \cite{fixed}.
+
+\paragraph{Finite checks.}
+The accompanying \texttt{row\_unifiers.py} exports either
+$\tau_k$ or $(\ax,B_n)$ as a formula graph. Run it with
+\texttt{--self-test} for the following independent finite checks.
+Of $28\,279$ persistent pairs on simplices of one through four
+vertices, $14\,778$ force $\ax$. The script checks the rectangle
+condition directly in all these cases. It compares \eqref{tau}
+and \eqref{linear} on $5\,331$ inputs and tests the indicated
+edge table for $1\le k\le5$. For $n=1,2,3$ it constructs the
+separators, checks all $15,255,8191$ nonempty teams respectively
+for the substitutions and the premise, and verifies the root
+failure of $B_n$. These tests illustrate the constructions.
+The general arguments do not depend on enumeration.
+
+\begin{thebibliography}{9}
+\small\raggedright\setlength{\itemsep}{1pt}
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman
+and its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{review}\emph{Finite frames and free algebras in Friedman's
+Problem 41}, supplied research manuscript
+\texttt{friedman41-followup-review.tex}, section
+\emph{One dense proposition and one regular proposition}.
+\bibitem{blocks}\emph{Finite simplices for nested substitution
+witnesses in the Medvedev uniqueness problem}, supplied manuscript
+\texttt{ml-nested-blocks.tex}, Section~2.
+\bibitem{null}\emph{Binary nullary unification and the uniqueness
+of Medvedev logic}, supplied manuscript \texttt{ml-binary-nullary.tex}.
+\bibitem{fixed}\emph{Substitution witnesses for a fixed binary premise},
+companion draft \texttt{fixed-premise.pdf}, especially the
+four-vertex argument and the finite selector construction.
+\end{thebibliography}
+\end{document}

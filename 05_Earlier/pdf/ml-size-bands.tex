@@ -1,0 +1,464 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\jj}{\mathcal J}
+\title{Size bounds for simultaneous lifts on finite simplices}
+\author{Research note}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A finite rooted order has a greatest element exactly when it
+admits simplex covers mapping every prescribed small team to
+the greatest element and every team above an arbitrarily small
+positive fraction of the vertices to the root. We construct the
+covers explicitly. Independent choices can be made without losing
+a colour. We use this to insert finite orders simultaneously on
+all supports of a coloured simplex. For unrestricted implications
+we characterize when each record admits a representative all
+of whose subteams losing a colour force every observation letter.
+\end{abstract}
+
+\section{Two independent outputs}
+
+Write $M_V$ for the nonempty subsets of a nonempty finite set
+$V$, ordered by reverse inclusion. A team is one such subset.
+Write $B_V$ for the same order with the empty set included as
+the greatest element. For an increasing map $f$, boundedness
+means $f[\up U]=\up f(U)$. In $B_V$ a successor is obtained by
+deleting elements. A cover is a bounded surjection.
+
+\begin{lemma}\label{gate}
+For $t\ge2$ put $D=[t]\times[t]$, where $[t]=\{1,\ldots,t\}$.
+Colour a pair of distinct
+elements red when their first coordinates agree, blue otherwise.
+To a subset of $D$ assign the set of colours of its pairs.
+This maps $B_D$ boundedly onto $B_{\{\mathrm{red},\mathrm{blue}\}}$.
+Every subset of more than $t$ elements receives both colours.
+\end{lemma}
+\begin{proof}
+A present colour can be retained alone by keeping one pair of
+that colour. For no colours retain the empty set. These and
+doing nothing give all lifts. A set missing red has at most
+one element in each row. A set missing blue lies in one row.
+\end{proof}
+
+Two useful operations preserve boundedness. Maps on disjoint
+input sets act independently in the ordinary product. Also
+$B_{[d]}^k\to B_{[d]}$ given by union is bounded: to obtain a
+subset $A$ of the union intersect each entry with $A$.
+
+\begin{theorem}\label{cube}
+Fix $d,m\ge1$ and $0<\delta<1$. Put
+$r=\lceil\log_2 d\rceil$ and take an integer $t>(r+1)/\delta$.
+For every multiple $N$ of $m t^{2r+1}$ there is a bounded map
+\[
+                     f:B_{[N]}\longrightarrow B_{[d]}
+\]
+such that
+\begin{equation}\label{band}
+ |U|\le m\ \Longrightarrow\ f(U)=\eps,\qquad
+ |U|\ge\delta N\ \Longrightarrow\ f(U)=[d].
+\end{equation}
+The map is onto. At a nonempty team, all lifts can be made
+by nonempty subteams.
+\end{theorem}
+\begin{proof}
+First construct $2^r$ outputs on $m t^{2r+1}$ inputs.
+For $r=0$ the only output is present when strictly more than
+$m$ inputs are present. This is bounded and the fraction of
+inputs retained when it is absent is at most $1/t$.
+
+At stage $j\ge1$, take $t^2$ disjoint copies of stage $j-1$,
+indexed by $D$. For each old output separately, its presence
+in the copies gives a subset of $D$. Apply Lemma~\ref{gate}
+to this subset, obtaining two new outputs. The whole map
+is bounded. Indeed the target of the first set of maps is
+the product of $t^2$ Boolean cubes. Transposing the rectangular
+array of bits gives the product of $2^{j-1}$ copies of $B_D$.
+This transposition is an order isomorphism. The pair maps
+now act on disjoint coordinates.
+
+A team of size at most $m$ still gives no outputs. If one
+specified output is absent, its preceding output was present
+in at most $t$ copies, by Lemma~\ref{gate}. In each other
+copy the retained fraction is at most $j/t$ by induction.
+The overall fraction is at most
+\[
+                    \frac1t+\left(1-\frac1t\right)\frac jt
+                               \ \le\ \frac{j+1}{t}.
+\]
+This proves \eqref{band} at stage $r$. Forget surplus outputs
+by coordinate projection. For a multiple of the input size,
+take the union of outputs from disjoint copies. If any output
+is absent it was absent in every copy, so the same fraction
+bound holds. For a nonempty desired output the lift cannot be
+empty. For the empty output one retained vertex suffices.
+\end{proof}
+
+In particular the assertion gives every subcollection of the
+outputs currently present, even at a team well below the
+large-team threshold. Size estimates at the whole team alone
+would not suffice for boundedness.
+
+\section{Finite orders and colours}
+
+\begin{corollary}\label{orders}
+Let $Q$ be a finite order with least point $b$ and greatest
+point $a$. For any $m,\delta$ as in Theorem~\ref{cube},
+and every sufficiently divisible $N$, there is a cover
+$M_{[N]}\to Q$ taking all teams of size at most $m$ to $a$
+and all teams of size at least $\delta N$ to $b$.
+\end{corollary}
+\begin{proof}
+For a nonsingleton $Q$ use as outputs its interior points
+and one marker. Read the set of absent outputs. An absent
+marker or incomparable absent points give $a$. The empty
+list gives $b$, and a nonempty chain gives its largest point.
+This is increasing. For a strict increase from below $a$
+to an interior point delete that point from the present
+outputs. For an increase to $a$ delete the marker.
+Thus this map on the cube is bounded. Compose with
+Theorem~\ref{cube}, using the nonempty lifts. A singleton
+order uses the constant map.
+\end{proof}
+
+The greatest element is necessary even for the large-team
+condition alone if the fraction can be chosen arbitrarily small.
+Indeed let $Q$ have $k$ maximal points. Every singleton of a
+cover has a maximal image. At least $N/k$ singletons have the
+same image. Their union cannot map to the root when $k>1$,
+since boundedness at a root image would require a subteam
+mapping to a different maximum and hence singletons mapping
+there. Thus $\delta\le1/k$ is impossible for $k>1$.
+
+\begin{lemma}\label{coloured}
+Suppose a team consists of vertices of $s$ colours, with $N$
+available vertices per colour. There is an increasing map to
+$Q$ taking every team of size at most $m$ to $a$ and every team
+of size at least $\delta N$ to $b$. From every team, every
+greater or equal value is attainable without changing the set
+of colours present.
+\end{lemma}
+\begin{proof}
+Use Theorem~\ref{cube} with fraction $\delta/s$ independently
+on each colour, then union the outputs and use the order map
+in Corollary~\ref{orders}. If the total size is at least
+$\delta N$, some colour has at least $(\delta/s)N$ vertices
+present. In lifting a desired subset of the union take a
+nonempty lift on each colour initially present, including
+those on which no output is to remain.
+\end{proof}
+
+
+\section{Different orders on every support}
+
+Let $I$ have $n$ colours and put $V=\bigsqcup_{i\in I}V_i$,
+with $|V_i|=N$. Write $V_S=\bigcup_{i\in S}V_i$.
+For each nonempty $S\subseteq I$ suppose given a finite order
+$Q_S$ with least point $b_S$ and greatest point $a_S$.
+Its label map $\ell_S:Q_S\to P$ is increasing into a common
+finite order. Require only
+\begin{equation}\label{ends}
+ \ell_S(b_S)\le\ell_T(b_T),\qquad
+ \ell_S(a_S)\le\ell_T(a_T)\qquad(\eps\ne T\subseteq S).
+\end{equation}
+Intermediate values on different supports need not be comparable.
+
+\begin{theorem}\label{all}
+Given $m\ge1$ and $0<\delta<1$, for a common $N$ as large
+as desired there are maps $f_S$ from the teams of support
+exactly $S$ onto $Q_S$ such that
+\begin{enumerate}
+\item each $f_S$ is bounded on its domain with the induced order,
+\item $h(U)=\ell_S(f_S(U))$ at $\supp U=S$ is increasing
+      on the \emph{whole} simplex,
+\item if $|U|\ge\delta N$ then $f_S(U)=b_S$, and if $|U|\le m$
+      then $f_S(U)=a_S$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Choose the size bands in order of decreasing support size.
+For a direct choice, use the construction of
+Lemma~\ref{coloured} with the same fraction $\delta$ on each
+support but with separate input groups as follows.
+We first need a scalable small-team bound. In the construction
+of Theorem~\ref{cube} replace each of the original $L$ inputs
+of a map with small-team parameter $1$ and fraction $\eta/2$
+by a group of $N/L$ vertices. Declare the input present
+if the group retains more than $(\eta/2)N/L$ vertices.
+This preliminary map is bounded on the Boolean cubes: a
+present input can be removed independently by emptying its
+group. If at least $\eta N$ vertices remain, the number of
+present inputs is at least $(\eta/2)L$, by counting the
+vertices in inactive groups. At most $(\eta/2)N/L$ vertices
+give no input at all. Thus, for all sufficiently divisible
+and large $N$, each colour separately has a map with large
+threshold $\eta N$ and small threshold $\epsilon N$, where
+$\epsilon=\eta/(2L)>0$ is independent of $N$.
+Every nonempty input can still be shrunk to a singleton for
+an empty output.
+
+For support size $s=n$ set $\delta_n=\delta$. Given
+$\delta_s$, apply this scaled construction with
+$\eta=\delta_s/s$ on each colour of each support of size $s$,
+using as many output bits as the order requires. Combine
+the colours as in Lemma~\ref{coloured}. Use the smallest
+of the resulting positive small fractions as $\epsilon_s$.
+For a singleton order an arbitrary $0<\epsilon_s<\delta_s$
+is harmless. If $s>1$ set $\delta_{s-1}=\epsilon_s/2$.
+There are finitely many divisibility conditions on $N$.
+Take a common multiple so large that all small thresholds
+exceed $\max(m,n)$. Each support now has the stated lifts,
+since the whole of $V_S$ goes to $b_S$.
+
+Let $U'\subseteq U$ have nonempty support $T\subsetneq S$,
+where $s=|S|$. If $|U|\ge\delta_s N$, the label at $U$ is
+$\ell_S(b_S)$ and the first inequality of \eqref{ends} applies.
+Otherwise
+\[
+              |U'|\le |U|<\delta_s N<\epsilon_{|T|} N.
+\]
+The label at $U'$ is then $\ell_T(a_T)$, and the second
+inequality applies. These cases verify all comparisons across
+different supports.
+\end{proof}
+
+The thresholds vary with support size. For example, a small
+enough team on three colours may already be in the interior
+of its order. Every subteam with fewer colours is then at
+the top of its own order. This is what permits the independent
+choice of the maps.
+
+\section{Application to observations of Medvedev theorems}
+
+Let $H$ be a structurally complete intermediate logic with
+the disjunction property. We use $\mathsf{KP}\subseteq H\subseteq
+\ML$ \cite{woj}. Let $x$ be a point of the free prime-filter model.
+Fix a finite partition of the terminal assignments into colours
+by Boolean tests on finitely many letters. Let $I$ be the colours
+present above $x$, and let $g_S$ be the double negation of
+the Boolean test for a set $S$ of colours. Thus $g_S$ means
+that the support is contained in $S$.
+For $\eps\ne S\subseteq I$ there is a least extension $x[S]$
+with support contained in $S$, of support exactly $S$.
+Indeed adjoining the guard gives a proper filter, prime by
+$\mathsf{KP}$. The same facts hold at any successor with
+its own support. On a simplex this restriction keeps all the
+vertices of the indicated colours.
+
+Observe a finite list of theorems $u_1,\ldots,u_l\in\ML$,
+each read as the value of a letter $p_j$, together with
+the guards. A finite simplex realization assigns upsets
+to these letters. It need not use their original definitions
+on the simplex.
+
+\begin{lemma}\label{cofinal}
+Every $y\ge x$ has an extension with the same support where
+all $u_j$ hold.
+\end{lemma}
+\begin{proof}
+Let $S=\supp y$, $u=\bigwedge_j u_j$ and
+$m_S=\bigvee_{i\in S}g_{I\setminus\{i\}}$.
+The formula $(u\to m_S)\to m_S$ belongs to $\ML$ and is
+right, hence is in $H$. Right formulas are generated from
+constants by meets, joins and arrows with arbitrary antecedent
+and right consequent. Agreement follows by induction uniformly
+under substitution. For an implication outside $H$, structural
+completeness gives an instance with antecedent in $H$ and
+consequent outside $H$. Apply induction and $H\subseteq\ML$.
+At disjunction use disjunction for $\ML$, by putting simplex
+refutations on disjoint faces. Since $y$ omits $m_S$, the
+required extension exists.
+\end{proof}
+
+For fixed $S$ one can evaluate formulas on the induced order
+of points with support exactly $S$. To write this in the original
+language at such a point use $m_S$ for bottom and translate
+an arrow with translated arguments $A',B'$ as
+$A'\to(m_S\lor B')$. Keep the lattice operations and letters.
+Write $\phi^S$ for this translation. The restriction of
+implication follows directly by induction. Use
+$[S]D=g_S\to D$ to read $D$ at the least restriction when
+$S$ is present.
+
+\begin{theorem}\label{joint}
+At each nonempty $S\subseteq I$ prescribe any finite list
+$\Phi_S$ of formulas in the observation letters. There is one
+finite coloured simplex on which all readings
+\[
+                       [S]\phi^S\qquad(\phi\in\Phi_S)
+\]
+at the root agree with those at $x$. Moreover, for each $S$
+the exact set of simultaneous list values on points of support
+$S$ above $x$ is attained on teams of support $S$, with no
+additional patterns. For any prescribed $m,\delta$ as in
+Theorem~\ref{all}, every such team with at least $\delta N$
+vertices gives the values at $x[S]$, and on all teams with
+at most $m$ vertices all observation letters hold.
+\end{theorem}
+\begin{proof}
+For each $S$ take the subformulas in the untransformed list
+and include every observation letter. At points of support $S$
+above $x$ record the true members, evaluated on that support
+alone. Order the realized records $Q_S$ by inclusion.
+The least record is that of $x[S]$. At a point forcing
+all letters, every later point forces them all as well.
+Consequently the entire record is fixed by the Boolean terms
+with all letters true, by induction on formulas. Every point
+has such an extension by Lemma~\ref{cofinal}, giving a greatest
+record. Use as labels the sets of true observation letters.
+They satisfy \eqref{ends} by persistence of the least
+restrictions and the common all-true value.
+
+Apply Theorem~\ref{all}, reading letters by these labels.
+The usual finite filtration argument applies independently on
+each support. A present implication holds by modus ponens in
+every larger record. A missing one has an actual witness on
+that support, hence a larger or equal record containing its
+antecedent and omitting its consequent. Boundedness of $f_S$
+supplies this witness in the simplex without dropping a colour.
+The other operations follow by induction. The surjectivity
+and both size conclusions now follow from Theorem~\ref{all}.
+\end{proof}
+
+
+\section{An exact test for implications that can lose colours}
+
+Now let $\Gamma$ be any finite subformula-closed list of
+observations, including the letters. Evaluate them with
+\emph{unrestricted} implication at every point above $x$.
+At support $S$ let $Q_S$ be the realized sets of true list
+members, ordered by inclusion. Again $b_S$ is the record at
+$x[S]$. There is a greatest record $a_S$, that of any point
+of support $S$ with all the $u_j$ true. Indeed at such a
+point and all its successors every $u_j$ holds, and the available
+supports are exactly the nonempty subsets of the current support.
+Induction on formulas determines all readings from the support
+alone. Now use Lemma~\ref{cofinal}. In any finite coloured
+simplex the same description gives $a_S$ whenever all the
+observation letters hold at a team of support $S$.
+
+Consider the following test for each $q\in Q_S$ and each
+$D\to E$ in the list but absent from $q$.
+\begin{equation}\label{criterion}
+\begin{split}
+ &\text{Some }q'\in Q_S,\ q'\ge q,\text{ contains }D
+                                  \text{ and omits }E,\\
+ &\hspace{12mm}\text{or some }\eps\ne T\subsetneq S
+              \text{ has }D\in a_T,\ E\notin a_T .
+\end{split}
+\end{equation}
+This is a finite test once the records have been given.
+It does not require an algorithm for finding them from $H$.
+
+\begin{theorem}\label{exact}
+The test \eqref{criterion} holds everywhere if and only if
+there is a finite coloured simplex meeting the following
+conditions.
+\begin{enumerate}
+\item At each support the list records are exactly $Q_S$.
+\item Each $q\in Q_S$ is realized by some team $U$ of support
+$S$ such that every nonempty subteam of $U$ losing a colour
+forces all the observation letters.
+\end{enumerate}
+When the test holds, we may in addition require both size
+bounds of Theorem~\ref{joint} and the correct records at all
+the full restrictions $V_S$.
+\end{theorem}
+\begin{proof}
+For necessity take the representative in the second condition.
+A witness for the failed implication either keeps its support
+and gives the first alternative by persistence, or loses a
+colour and gives the second by the description of $a_T$.
+
+Conversely use the whole records as labels and apply Theorem~\ref{all}, making the small threshold at least
+$n$. At each team the assigned record agrees with its semantic
+values by induction. Guard values are read by support, and
+the lattice cases follow from the records. For a present
+implication we must justify persistence even when the support
+changes. The whole records satisfy \eqref{ends} under inclusion since
+
+$b_S\subseteq b_T$ follows by restriction and $a_S\subseteq a_T$
+by the description above. Thus the arrow is in every subteam's
+record and modus ponens applies. For an absent arrow the first
+alternative lifts by boundedness at fixed support. For the second
+keep one vertex of each colour of $T$ and no others. This team
+has at most $n$ elements and gives $a_T$.
+
+To obtain the representatives in the second condition use
+the thresholds in the proof of Theorem~\ref{all}. At support
+size $s\ge2$ take a team of that support of size
+$\lceil\delta_s N\rceil\le\epsilon_{s-1}N$, increasing $N$
+if necessary. This team has value $b_S$ and every subteam of
+smaller support has its greatest value. Boundedness on the
+same support gives representatives of all $q\in Q_S$ inside
+it. At a singleton support the condition is vacuous.
+\end{proof}
+
+\begin{corollary}\label{three}
+Suppose an observation $\theta$ in one letter and the guards
+of three colours belongs to $\ML$, but fails at $x$ when its
+letter is interpreted by $u\in\ML$. Assume $u$ holds at
+every point of support one above $x$. Then the list of
+subformulas, enlarged by the letter, has an implication $D\to E$
+and a full-support record $q$ omitting it with the following
+properties.
+\begin{enumerate}
+\item No full-support record extending $q$ contains $D$
+while omitting $E$.
+\item Every witness at every realization of $q$ has precisely
+two colours and omits $u$.
+\item For each witnessing pair of colours $T$, the greatest
+record $a_T$ contains \emph{both} $D$ and $E$.
+\end{enumerate}
+The record $q$ may be chosen maximal among full-support
+omissions of that implication.
+\end{corollary}
+\begin{proof}
+If the test passed everywhere, the conclusion of
+Theorem~\ref{exact} would contradict the validity
+of $\theta$, since the full restriction would refute it.
+Take a failed test. An actual witness exists in the free
+model. It must lose a colour by the first alternative, and
+cannot have $u$ true by the second. Hence it has at least
+two colours, forcing a change from three to two. Persistence
+to $a_T$ gives $D$, so the second alternative forces $E$ there.
+Taking a larger record still omitting the implication preserves
+failure of both alternatives.
+\end{proof}
+
+The three-colour formulation is pertinent to unrestricted
+uniqueness by \cite[Theorem 1]{three}. The failure of a test
+in Theorem~\ref{exact} alone proves no separation. For example
+take vertices $a_1,a_2,b,c$ with the first two of colour $a$
+and the other two of distinct colours $b,c$. Let $p$ fail
+precisely on teams containing $\{a_1,a_2,b\}$. Every team
+can reach a team of the same support forcing $p$, by retaining
+one vertex of each colour. The full team omits
+$g_{\{a,b\}}\to p$, and only its two-colour face
+$\{a_1,a_2,b\}$ witnesses this. Here $p$ is just a simplex letter.
+The example explains why a method permitting witnesses on
+proper faces with letters still false is needed.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{three} \emph{One missing colour on a three-colour
+support and a composition test for Medvedev uniqueness},
+companion note, \texttt{ml-one-missing-colour.tex}.
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman
+and its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\end{thebibliography}
+\end{document}

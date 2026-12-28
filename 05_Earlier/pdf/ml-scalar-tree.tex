@@ -1,0 +1,663 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\nf}{\not\Vdash}
+\title{Asymptotically sharp iteration of a single letter\\
+in the Medvedev uniqueness problem}
+\author{Research note}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. Fix $k$ regular parameters and iterate a
+Medvedev theorem by substitution for its one remaining letter.
+The known upper bound for reaching a theorem of $H$ is $N=2^k$.
+If $H$ is strictly weaker than Medvedev logic, the worst time is
+at least $N-2$ even for one inflationary substitution
+repeated unchanged. Thus the normalized worst time has limit
+one in the strict case and zero in the equality case.
+Two coordinates carry comparable words in a finite binary tree.
+An implication on three faces detects whether one more bit can
+be added. A further implication recovers a second letter from
+the scalar iterate.
+\end{abstract}
+
+\section{The bound}
+
+A simplex is the frame of nonempty subsets of a finite nonempty
+set, ordered by reverse inclusion. Its points are called teams.
+Let $\ML$ denote validity on all such frames. We use the bounds
+$\mathsf{KP}\subseteq H\subseteq\ML$ of \cite{woj}.
+Use a single letter $p$, bottom, the parameters $\neg\neg q_i$
+for $1\le i\le k$ and the three binary intuitionistic connectives.
+For $t$ in this language put $p_0=p$, $p_{j+1}=t[p:=p_j]$.
+Write $D_H(k)$ for the supremum over $t\in\ML$ of the least
+positive $j$ with $p_j\in H$. In $D_H^+(k)$ restrict to
+$\IPC\vdash p\to t$.
+
+\begin{theorem}\label{main}
+If $H=\ML$ both quantities are one. If $H\subsetneq\ML$,
+write $N=2^k$. For $N\ge5$,
+\[
+          N-2\le D_H^+(k)\le D_H(k)\le N .
+\]
+In particular, under strict inclusion,
+\[
+           \lim_{k\to\infty}\frac{D_H^+(k)}{2^k}
+         = \lim_{k\to\infty}\frac{D_H(k)}{2^k}=1 .
+\]
+\end{theorem}
+
+The upper bound
+is \cite[Theorem 1]{iteration}. Briefly, after $j$ steps the
+iterate is true wherever at most $j$ parameter assignments are
+visible at maximal extensions. At the next step, observations
+on the one input which is true on all proper supports have a
+finite simplex realization. This is the unary lemma of that
+paper. The previous lower bound of \cite{half} uses two
+additional colours per step, with a further initial cost.
+Here a step uses one additional colour. The main induction starts at four colours, reached after one step. The auxiliary predicates below occur only in a
+countervaluation. None is an extra fixed parameter of the term.
+
+\section{A coordinate model}
+
+We first specify the rooted model $Y$ used for each colour.
+Its letters $v,s$ have the following properties, writing
+$\rho(v)=\neg\neg v\lor(\neg\neg v\to v)$ and $A=\rho(v)$.
+\begin{enumerate}
+\item A fixed formula $P(v,s)\to A$ belongs to $\ML$,
+$P(v,s)$ holds throughout $Y$, and $A$ fails just at its root.
+\item Whenever $s$ fails there is an extension, possibly the
+same point, where $A$ holds and $s$ still fails.
+\end{enumerate}
+In addition, we shall put a finite set of auxiliary
+predicates on $Y$.
+
+Here are the details giving room for those predicates.
+The two-letter reduction in \cite[section on a single unary
+conclusion]{review} under strict inclusion supplies
+\[
+          (\neg\neg b\land(d\to b))\to L(b,d)\in\ML\setminus H.
+\]
+By structural completeness take a substitution witnessing the
+premise at the free root of $H$ with $L$ false there. We use
+the same symbols $b,d$ for its images. In particular $b$
+fails at this root, since $L(\top,d)$ is a unary Medvedev
+theorem and $H$ agrees on all unary formulas \cite{review}.
+Use the countably generated free model $X$, so arbitrarily
+many fresh letters are available. Add a new root below $X$,
+copying the old atomic values there, and take the product
+with a singleton $*$ allowing coordinate deletion. As usual
+one can advance or delete either coordinate, retaining at
+least one. Use
+\[
+\begin{array}{c|cc}
+ &v&s\\ \hline
+ z\text{ alone}&z\in X&b(z)\\
+ *\text{ alone}&0&1\\
+ (z,*)&0&d(z).
+\end{array}                                                       \tag{1}
+\]
+The old formulas retain their old root values at the duplicate
+root by bisimulation. Put $C=\neg\neg v$, $e=C\lor\neg v$,
+and let $L^\circ$ use bottom $e$ and inputs
+$e\lor(C\to s),e\lor s$. Put
+$P=\neg\neg s\land(L^\circ\to A)$. On the mixed order retaining
+both coordinates the translation reads $L(b,d)$.
+The only failure of $A$ is the pair of the new root and $*$.
+The pair of the old root and $*$ forces $A$ and omits $s$,
+proving property 2. The first property follows from the table
+and the unary reduction in \cite{review}. For validity on a
+simplex retain the whole positive $v$-part and just one
+negative vertex at a purported failure. The mixed order becomes
+the positive simplex. Its first reading is dense there by
+$\neg\neg s$ and the second is below the first by persistence,
+contradicting the choice of $L$.
+
+We use the prefix and finite product lemmas of \cite{review}.
+They ensure validity of $H$ for the indicated upsets, including
+any predicates on $Y$ whose internal slices on $X$ are formula
+upsets and whose values at the added root are compatible with
+persistence. In particular no arbitrary valuation on an infinite
+frame is needed.
+
+\section{Two comparable words}
+
+Assume $N\ge 5$, and put $h=N-4$. Let $\mathcal T$ be the
+binary words of length at most $h$, ordered by extension, with
+one extra greatest point $\infty$. We can assign every point
+of $Y$ a value $\lambda$ in $\mathcal T$ so that the map is
+bounded and onto, the root has the empty word, and every
+principal upset pulls back to an allowed predicate.
+
+Here are details. A simplex maps boundedly onto $\mathcal T$.
+Use one vertex per nonempty word and two spares. A team
+omitting neither spare and omitting a chain of named words maps
+to the last omitted word, using the empty word when the chain
+is empty. All other teams map to $\infty$. One may append any
+longer extension, or omit a spare. The free model $X$ maps
+boundedly onto this simplex. Use a surjection from assignments
+of fresh letters to its vertices, taking the image of the
+maximal extensions of each point. Every nonempty subteam can
+be reached by least restriction to its regular guard, by
+$\mathsf{KP}$. The inverse image of a principal simplex upset
+is that guard. Extend the map over the added root with value
+the empty word. In (1) use the internal point when present
+and send $*$ alone to $\infty$. All these maps are bounded.
+This proves the assertion by the closure facts following (1).
+
+For $0\le d\le h$ write $C_d(x,y)$ when $\lambda(x),\lambda(y)$
+are words of length at most $d$ and one is a prefix of the other.
+The point $\infty$ is excluded. This is a downward closed
+relation, so its complement is persistent. Since the tree
+is finite, that complement is a finite union of products of
+principal upsets. For $d>0$ we have
+\[
+ C_{d-1}(x,y)\quad\Longrightarrow\quad
+   \exists x'\ge x\quad C_d(x',y)\ \land\
+                                  \text{failure of }C_{d-1}(x',y).
+                                                                    \tag{2}
+\]
+Indeed extend the longer of the two words to length $d$ and
+use boundedness in the first coordinate. The mechanism used
+below is that a word of length less than $d$ has two different
+extensions of length $d$. A word of length $d$ has only one.
+
+\section{The scalar term}
+
+Use the $N$ assignments of the parameters as ordered colours.
+For a set $T$ of colours put $g_T$ equal to the double negation
+of its Boolean description in the regular parameters. With
+$\bar b$ omitting colour $b$ from the whole palette, write
+\[
+         [T]D=g_T\to D,\qquad m_T=\bigvee_{b\in T}g_{\bar b}.
+                                                               \tag{3}
+\]
+On a simplex $[T]D$ tests $D$ on the entire $T$-part, with
+empty part counted as true. The formula $m_T$ says that some
+colour of $T$ is missing.
+
+For $|H_0|\ge2$ use the test
+\[
+        D_{H_0}=[H_0]\left(
+          \bigwedge_{b\in H_0}[H_0\setminus\{b\}]p\ \to p\right).
+                                                                    \tag{4}
+\]
+At the whole $H_0$-part it asks that $p$ hold whenever all
+one-colour deletions force $p$, including after any advance.
+It is automatic on parts missing a colour of $H_0$.
+
+Take $h=N-4$ stages, numbered
+$j=0,\ldots,h-1$. At a stage let $r=3+j$. We define a clause for each ordered set of
+size $r+2$,
+\[
+                S=\{b_1<\cdots<b_r<c<a\}.
+\]
+Write $W=S\setminus\{c\}$ and put
+\[
+\begin{array}{ll}
+ E=g_{\bar c}\lor[W]p,&
+ U_d=[S\setminus\{b_d\}]p\quad(1\le d\le r),\\
+ V=[S\setminus\{a\}]p,& F=E\lor U_1 .
+\end{array}
+\]
+For any formula $Q(v,s)$ write $Q_E(V,D)$ for its translation
+with bottom $E$ and inputs $E\lor V,E\lor D$.
+It is true wherever $E$ holds and on the order omitting $E$
+reads $Q$ at the indicated values, by induction on implications.
+Use $\rho_E(V)$ for the unary version. Define
+\[
+\begin{aligned}
+ \Lambda_S&=\bigwedge_{d=1}^r
+       \bigl(F\leftrightarrow(E\lor U_d)\bigr)
+                   \land\bigl(F\leftrightarrow\rho_E(V)\bigr),\\
+ \Theta_S&=[S]\bigl((\Lambda_S\land P_E(V,D_S))\to F\bigr),\\
+ Q_S&=[S]\bigl((U_1\to(U_2\lor U_3))\lor
+                         (U_2\to(U_1\lor U_3))\bigr),\\
+ \Phi_S&=\Theta_S\lor Q_S,\\
+ G_S&=\bigwedge_{T\subset S,\ |T|=|S|-2}[T]p,\qquad
+ K_S=[S]\bigl(G_S\to(m_S\lor\Phi_S)\bigr).
+\end{aligned}                                                       \tag{5}
+\]
+In particular all three subscripts on $U$ in $Q_S$ exist.
+
+\begin{lemma}\label{simp}
+The formula $\Theta_S$ is in $\ML$.
+\end{lemma}
+\begin{proof}
+Suppose a team of colours in $S$ forces the inner premise
+and omits $F$. It retains colour $c$ and has a nonempty
+$W$-part omitting $p$. Shrink the $b_d$-parts successively,
+each time to an inclusion-minimal subset, possibly empty,
+keeping this failure on $W$. The value of $U_d$ is unchanged
+in its own step, so $\Lambda_S$ preserves the failure of $F$.
+Each minimized part is now fixed in all remaining subteams
+omitting $E$. A smaller part witnessing failure would still
+witness it upon restoring all other parts to their values at
+the corresponding minimization step.
+
+Among these subteams the $a$-part can still vary subject to
+the $W$-failure. The $c$-part varies independently over all
+nonempty subsets of the present $c$-part. Projection to the
+latter simplex is bounded, and $V$ depends only on this
+projection since it drops $a$. Thus $\rho_E(V)$ remains false
+on minimizing the $a$-part while retaining the $W$-failure.
+By $\Lambda_S$ so does $F$. At this last team the active order
+omitting $E$ is precisely the $c$-simplex. On it $P$ holds
+and $\rho$ fails, contradicting $P\to\rho(v)\in\ML$.
+\end{proof}
+
+At the same stage, for every set of size $r+3$ write
+\[
+           J=\{b_1<\cdots<b_r<d<c<a\},\quad
+           S=J\setminus\{c\},\qquad
+           L_J=m_J\lor\Theta_S\lor D_{J\setminus\{d\}} .          \tag{6}
+\]
+Here the penultimate colour in the definition of $\Theta_S$ is
+$d$. The single term is
+\[
+     t=p\lor\bigwedge_{j=0}^{h-1}
+         \left(\bigwedge_{|S|=r+2}K_S
+                 \land\bigwedge_{|J|=r+3}L_J\right),
+              \qquad r=3+j .                                  \tag{7}
+\]
+An empty meet is true. All clauses belong to $\ML$ by
+Lemma~\ref{simp}, and $\IPC\vdash p\to t$.
+The conditional guard $G_S$ will be used when a clause for the
+next stage is evaluated one stage early.
+
+\section{The countervaluation}
+
+Take the product with deletion of $N$ copies of $Y$. A tuple
+retains some nonempty set of colours and a point $y_b$ in
+each retained factor. The marker bits have their colour values
+on pure factors and their conjunction on tuples. In this
+product $[T]$ simply reads the subtuple on $T$, with truth if
+it is empty. For an ordered support of size $r+1$ set the following truth value,
+where $\mathbf{1}_{\neg C_d}$ denotes the indicator of failure of $C_d$.
+\[
+ f_j(b_1,\ldots,b_r,a)
+          =\mathbf{1}_{\neg C_{h-j}}(y_{b_1},y_{b_2})
+                     \lor\bigvee_{l=3}^r A(y_{b_l})\lor v(y_a),           \tag{8}
+\]
+Here $0\le j\le h$ and $r=3+j$.
+
+At stage zero give $p$ truth below size $r+1$, use (8) at size
+$r+1$ and at size $r+2$ give it truth just when all its
+one-colour deletions force it and $s$ holds at the penultimate
+coordinate. Set it false at larger supports. This is persistent.
+
+We explain why $H$ holds for this valuation. All local predicates
+are in the specified $H$-algebra of $Y$. For a finite list of
+predicates replace a factor by the canonical cone of its root
+theory in these predicates. All finite-depth types at the root
+are unchanged. Products with the coordinate tests have the same
+property. Indeed at depth zero the tests for a coordinate being
+absent, or being absent or satisfying a given predicate, depend
+only on the retained set and the atomic types. At positive
+depth match previous-depth successor types independently. A
+missing previous-depth type is tested by the implication from
+the conjunction of its truths to the disjunction of its
+omissions, using finitely many representatives at bounded depth.
+The initial valuation just given is a persistent function of
+these tests. Explicitly one may use a disjunction of cases
+$g_T$ conjoined with the prescribed positive conditions on $T$,
+testing each coordinate conditionally on its presence. This
+works since a true case remains true on deleting coordinates.
+For the canonical cones the product valuation is a pullback by
+complementary regular tags, with each conditional test given
+by implication from its tag. Repeated two-guard pasting supplies
+the bounded map, as in \cite[Section 2]{step}. This proves
+validity for the stated valuation on the original product.
+
+\section{Proof of the lower bound}
+
+For a set $T$ with at least two elements write $M_T(p)$ for
+the conjunction of the tests $[T\setminus\{b\}]p$ over $b\in T$.
+In this section evaluate all displayed tests on their prescribed
+tuples. We prove three assertions at stage $j$, with
+$r=3+j$ and $n=r+1$.
+\begin{enumerate}
+\item The iterate $p_j$ is true on supports smaller than $n$.
+On support $n$ its value is exactly $f_j$ from (8).
+\item On $H_0=\{b_1<\cdots<b_r<c<a\}$, if $M_{H_0}(p_j)$
+and $s(y_c)$ hold then $p_j$ holds.
+\item On the same $H_0$, whenever the face
+$H_0\setminus\{c\}$ omits $p_j$, one has
+\[
+                         D_{H_0}(p_j)=s(y_c).                  \tag{9}
+\]
+\end{enumerate}
+
+At $j=0$ the first two assertions hold by construction.
+The second always gives the positive direction of (9), since
+any successor of smaller support forcing all deletion tests
+already forces $p_j$. For the negative direction at $j=0$,
+advance all $b_l$ to terminal points, keeping $c,a$ unchanged.
+Each deletion face then forces $p_0$. Indeed it retains at
+least one of these terminals in the first two positions.
+The full tuple still omits $p_0$ when $s(y_c)$ fails.
+This proves (9) initially.
+
+Suppose the assertions hold at $j<h$. In all tests below use
+$p_j$ for $p$. Fix $S=\{b_1<\cdots<b_r<c<a\}$ of size $n+1$.
+Write $x_l=y_{b_l}$ and put $d=h-j$. We first calculate
+$\Theta_S$.
+\begin{equation}
+ \Theta_S\text{ fails}\quad\Longleftrightarrow\quad
+ C_d(x_1,x_2),\quad
+ A(x_l)\text{ false }(3\le l\le r),\quad
+ A(y_c)\text{ false},\quad v(y_a)\text{ false}.                \tag{10}
+\end{equation}
+Indeed omission of $E$ forces all colours to be retained,
+by the first induction assertion. The displayed conditions
+other than failure of $A(y_c)$ describe exactly this active
+order. There all $U_l$ read $A(y_c)$. For deletion of one
+of the first two coordinates, use the fact that $x_3$ is
+at the root, with empty word, comparable to every word.
+For deletion of any other $b_l$ the two first words remain.
+Since $r\ge3$, the position of $c$ is an $A$-position in
+every such face. Also $V$ reads $v(y_c)$, and $D_S$ reads
+$s(y_c)$ by (9). The projection of this order onto the
+$c$-cone is bounded, since $c$ can advance independently.
+Thus $\rho_E(V)$ reads $A(y_c)$ and $P_E(V,D_S)$ holds.
+On inactive points $F$ and all the translated formulas hold.
+This proves (10).
+
+The effect of $Q_S$ in (5) is to replace $C_d$ by $C_{d-1}$
+in (10) for failure of $\Phi_S$. To verify this, work at a
+failure of $\Theta_S$. We claim that
+\[
+ U_1\to(U_2\lor U_3)\text{ fails}
+             \quad\Longleftrightarrow\quad
+                    |\lambda(x_1)|<d .                         \tag{11}
+\]
+Any witness to failure retains all colours because it omits
+both $U_2$ and $U_3$. Denote the three advanced words by
+$w_1,w_2,w_3$. Then $w_1$ is comparable to both $w_2,w_3$
+and their lengths are at most $d$. The later $A$-tests
+and last $v$-test agree on the three faces. Thus $U_1$ true
+requires $w_2,w_3$ incomparable. In particular $w_1$ cannot
+have length $d$. Conversely if $|\lambda(x_1)|<d$, extend
+$\lambda(x_2)$ to a word of length $d$ also extending
+$\lambda(x_1)$. Choose a different word of that length extending
+$\lambda(x_1)$. The two words are available at $x_2,x_3$
+respectively, since $x_3$ has empty word. Advancing just
+those coordinates gives the witness. Interchanging the first
+two positions proves the corresponding assertion for the other
+implication. This proves the claimed replacement. In particular,
+on a support of size $n+1$, $\Phi_S$ reads $f_{j+1}$.
+
+All earlier clauses of (7) hold. In an earlier $\Theta$ test,
+$[W]p_j$ holds since its set has size at most $n-1$.
+Larger clauses on any missing colour are automatic. Thus
+$p_{j+1}$ is true below size $n+1$. On $S$ itself $G_S$ holds
+throughout by the size bound, so $K_S$ agrees with $\Phi_S$.
+If $\Phi_S$ fails then $p_j$ already fails by restriction to
+$S\setminus\{c\}$ in (10). This proves the first assertion for
+the new stage.
+
+For the second assertion write
+$J=\{b_1<\cdots<b_r<d_0<c<a\}$ and suppose all one-colour
+deletions force $p_{j+1}$ and $s(y_c)$ holds. Every $K_S$ of
+the current size holds, since at the corresponding restriction
+$\Phi_S$ reads $f_{j+1}$. In the extra clause $L_J$ from (6),
+if $\Theta_{J\setminus\{c\}}$ fails, (10) shows that the
+tuple with both $d_0,c$ deleted omits $p_j$. By (9) on
+$J\setminus\{d_0\}$ the last disjunct of $L_J$ therefore
+reads $s(y_c)$, so $L_J$ holds.
+
+One clause remains when there is a next stage, namely $K_J$
+from that stage. At any full successor forcing $G_J$ every
+$n$-element restriction forces $p_j$. Delete $b_1$.
+All one-colour deletions of this smaller tuple force $p_j$
+and its penultimate coordinate still forces $s$. The old
+second induction assertion gives $p_j$ on this smaller tuple.
+Thus the next stage's $U_1$ holds there in the sense that
+$[J\setminus\{b_1\}]p_j$ holds at the full successor.
+This forces the next $F$, hence $\Theta_J$ there. This
+verifies the guarded implication $K_J$. All still larger
+clauses are automatic. The second assertion follows.
+
+Finally, on the same $J$, suppose $J\setminus\{c\}$ omits
+$p_{j+1}$ and $s(y_c)$ is false. By property 2 of $Y$ advance
+$c$ so that $A(y_c)$ holds and $s(y_c)$ remains false.
+By (2) advance $b_1$ so that the pair of first words remains
+in $C_d$ but leaves $C_{d-1}$. Keep all other coordinates.
+All one-colour deletions of this new tuple force $p_{j+1}$.
+Deleting $c$ or $a$ retains the changed first pair, and
+deleting any other coordinate puts $c$ into an $A$-position.
+Yet $\Theta_{J\setminus\{c\}}$ still fails by (10).
+The face with both $d_0,c$ deleted still omits $p_j$, so
+$D_{J\setminus\{d_0\}}$ fails by (9).
+This refutes $L_J$ while also keeping the old $p_j$ false
+by persistence to that face. We have exhibited a witness
+against $D_J(p_{j+1})$. This gives (9) at the new stage and
+completes the induction.
+
+At $j=h$ the support size is $N$ and the required relation
+is $C_0$. At the tuple of all roots the words are empty,
+all $A$-tests fail and $v$ fails. Thus $p_h\notin H$.
+Since all later iterates of a theorem are theorems by
+substitution closure, the first successful index is at least
+$h+1=N-3$. The next section improves
+this by one step, completing the proof of Theorem~\ref{main}.
+
+
+\section{Obtaining the initial valuation after one step}
+
+The preceding argument needs only the three assertions preceding
+(9) at the initial stage. We now produce these conditions
+\emph{after} a first scalar substitution. This saves one step
+in the lower bound. The new term adds clauses to the conjunction
+in (7), keeping its leading disjunct $p$.
+
+\subsection*{A choice of the coordinate model}
+
+We choose a particular witness for (1). In $X$ before adding
+the new root, we need a simplex coordinate $V$ such that
+$b$ holds on its pure side. This can be arranged by first
+performing one ordinary step of \cite{step}. More explicitly,
+start from the same type of binary separator as before, with
+a witness $b_0,d_0$ on a free cone. In the product of this
+cone with $V$ give $b,d$ the following values:
+\[
+\begin{array}{c|cc}
+     & b&d\\ \hline
+ y\text{ alone}& b_0(y)\lor L_0(b_0,d_0)(y)&b_0(y)\\
+ V\text{ alone}&1&0\\
+ (y,T),\ T\in V&d_0(y)&0 .
+\end{array}
+\]
+Here $\Delta(b_0,d_0)\to L_0(b_0,d_0)$ is the initial
+separator, with $\Delta(u,w)=\neg\neg u\land(w\to u)$.
+Writing $C_w=\neg\neg w$, put
+\[
+    W(u,w)=C_w\lor(C_w\to u),\qquad e_w=C_w\lor\neg w.
+\]
+For any $T(u,w)$ let $T^+$ replace bottom by $e_w$ and
+the inputs by $e_w\lor(C_w\to w),e_w\lor u$.
+The table satisfies $\Delta(b,d)$ and on the mixed order
+reads $b_0,d_0$ by the translation, collapsing the $V$-part
+to a singleton. The conclusion $W(b,d)$ at a mixed point
+reads $b_0\lor L_0$ there, by the pure first coordinate.
+Thus
+\[
+       L(b,d)=(\Delta^+\land(L_0^+\to W))\to W
+\]
+fails at the full root. The required $\Delta\to L$ is in
+$\ML$ by retaining all positive vertices and one negative
+vertex, as in \cite{step}. The table is persistent by
+$d_0\le b_0$ and legitimate by the finite product lemma.
+Use this product as $X$ in (1). This changes none of the
+two required properties of $Y$.
+
+For $V$ take the simplex covering $\mathcal T$ from Section 3.
+Use its tree value on $X$ when retained and $\infty$ otherwise,
+then extend to $Y$ as before. The boundedness argument still
+applies. Every point of $Y$ with a word can advance, keeping
+that word, to a pure $V$-point inside $X$. At the added root
+one can use the full $V$-team.
+
+Use two auxiliary predicates $u,w$ on $Y$ given, in the order
+of the three rows of (1), by
+\[
+      (u,w)=(\mathbf 1_{z\in X},b(z)),\quad(1,0),\quad(d(z),0).
+\]
+Then $\Delta(u,w)$ holds, and everywhere on $Y$
+\[
+ v=C_w\land u,\qquad s=u\land(C_w\to w),\qquad
+ K(u,w)=A,\quad
+ K=(\Delta\land\Delta^+\land(L^+\to W))\to W.                \tag{12}
+\]
+Indeed $W$ fails only at the mixed pair of the added root,
+where both translated inputs read the old values $b,d$.
+The biconditional of truth values $K=A$ follows, and
+$K\in\ML$ by the same one-vertex restriction. At every pure
+$V$-point both $u,w$ are true.
+
+\subsection*{The extra clauses}
+
+For a set $T$ write $\chi_T=m_T$. On its full-support order
+use relative bottom $\chi_T$ as in (5). For colours $i<j$ set
+\[
+   Z_{ij}=[\{i,j\}]\bigl([i]p\to(g_{\bar i}\lor p)\bigr)
+\]
+where $[i]$ abbreviates $[\{i\}]$. Denote by $V_{ij},S_{ij}$
+the translations of the first two expressions on the right
+of (12), respectively, with inputs $[j]p,Z_{ij}$, bottom
+$\chi_{\{i,j\}}$, and with the entire result guarded by
+$[\{i,j\}]$. For $i<j<c$ abbreviate the set by $T=ijc$,
+and put
+\[
+\begin{aligned}
+ H_{ijc}&=[T]\bigl(
+ ((\chi_T\lor Z_{ic})\leftrightarrow(\chi_T\lor Z_{jc}))
+                         \to K_{\chi_T}([c]p,Z_{ic})\bigr),\\
+ I_{ijc}&=[T]\bigl(M_T(p)\to(\chi_T\lor p)\bigr).
+\end{aligned}
+\]
+Here and below $K_{\chi_T}$ translates $K$ with the indicated
+bottom and joins that bottom to its inputs.
+
+We have $H_{ijc}\in\ML$. Indeed consider a team on these
+three colours satisfying the equivalence and retaining all
+three. Among the subteams retaining them, $Z_{ic}$ is
+independent of the $j$-part and $Z_{jc}$ independent of the
+$i$-part. By equality their value thus depends just on the
+$c$-part. The same holds for $[c]p$. Projecting to nonempty
+subsets of the $c$-part gives a bounded surjection preserving
+these inputs. This proves the translated $K$ on the full
+order. Outside it the conclusion holds automatically.
+
+For every four-set and five-set respectively add the clauses
+\[
+\begin{array}{ll}
+ m_{ijca}\lor H_{ijc}\lor I_{ijc}\lor V_{ia}
+                        & (i<j<c<a),\\
+ m_{ijdca}\lor H_{ijd}\lor S_{ic}
+                        & (i<j<d<c<a).
+\end{array}                                                       \tag{13}
+\]
+Both belong to $\ML$. Call the resulting inflationary term
+$\widetilde t$.
+
+\subsection*{Verification}
+
+On the product with one copy of $Y$ per colour give the raw
+letter $p$ the following values. At a singleton support use
+$u$. At support $i<j$ use $u(y_i)\land w(y_j)$. At support
+$i<j<c$ require all three pair values and failure of
+$C_h(y_i,y_j)$. Give $p$ the value false at larger supports.
+These prescriptions are persistent because $w\le u$, and
+are legitimate by the argument of Section 5.
+
+At a tuple retaining $i,j$ the formula $Z_{ij}$ reads $w(y_j)$.
+If this value fails, keep $j$ unchanged and advance $i$ until
+$u$ holds, possible by density. The converse follows from
+the pair rule. With the two colours present the projection
+onto the $j$-coordinate is bounded, so the relative readings
+$V_{ij},S_{ij}$ are exactly $v(y_j),s(y_j)$. Consequently
+$H_{ijc}$ reads $A(y_c)$ when all three colours are present.
+If this last value fails then $y_c$ is the root. In this
+case $I_{ijc}$ reads failure of $C_h(y_i,y_j)$. To see the
+nontrivial direction, if the words are comparable, advance
+the first two coordinates to pure $V$-points without changing
+the words, and advance the third to a pure $V$-point. Then all
+pair tests are true and the triple is still false.
+
+The first iterate is therefore true below size four and on a
+four-set it reads exactly $f_0$ of (8). All the clauses of
+(7) are automatic at these sizes. On a five-set the only
+clause from (7) that could interfere is $K_S$ for this five-set.
+But at any full successor forcing $G_S$ all triples force $p$.
+Hence omission of both $U_2,U_3$ requires retaining all five
+colours, and at any such tuple $U_1$ is false since the raw
+letter is false on every four-set. This proves the first
+implication of $Q_S$ there, so $K_S$ holds.
+
+Suppose all four-faces of a five-set $i<j<d<c<a$ force the
+first iterate. Their four-set clauses hold on the five-set
+because all tests are guarded on the indicated subsets.
+If $s(y_c)$ holds, the five-set clause holds too. This proves
+the second induction assertion. For (9), if the face omitting
+$c$ fails, the first two words are comparable, $A(y_d)$ fails
+and $v(y_a)$ fails. If $s(y_c)$ fails, advance $c$ until $A$
+holds and $s$ still fails. Advance $i$ to a terminal with
+value $\infty$. Every four-face now passes. Deleting $i$ or
+$j$ puts $c$ in the third position, deleting $d$ does likewise,
+and the remaining deletions keep the first pair with its
+$\infty$ value. The five-set clause still fails by $H_{ijd}$
+false and $S_{ic}$ false. This is the required witness for (9).
+
+Once the input is true below size four, (13) holds everywhere.
+In fact the unary and pair readings in $H$ then give constant
+truth on the full three-colour order, where $K(\top,\top)$
+is valid. Thus all the subsequent stages of (7) work unchanged.
+We obtain failure after $h+1=N-3$ steps and hence the stronger
+lower bound
+\[
+                  D_H^+(k)\ \ge\ N-2\qquad (N\ge5).             \tag{14}
+\]
+
+\section{The remaining gap}
+
+Under strict inclusion the difference between the universal
+upper bound $N$ and the largest time for an inflationary
+term is at most two. Consequently equality with $\ML$
+would follow if, for even one $k\ge3$, all these terms always
+reached a theorem of $H$ by step $2^k-3$. This is an equivalent
+test since for $\ML$ the first step suffices. The construction
+does not give such an upper bound. It starts with four colours
+so that a deletion can compare two coordinates with a third
+one that is still at the root. The number of parameters and the
+term change with $k$. There is no claim of an infinite sequence
+of failed iterates of a single fixed term.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman and
+its solution by T.~Prucnal}, Reports on Mathematical Logic 38
+(2004), 69--86.
+\bibitem{iteration} \emph{Iterating a single substitution with
+regular parameters in the Medvedev uniqueness problem},
+\texttt{ml-iteration.tex}.
+\bibitem{half} \emph{Two additional colours per iteration
+in the Medvedev uniqueness problem}, \texttt{ml-half.tex}.
+\bibitem{review} \emph{Finite frames and free algebras in
+Friedman's Problem 41}, \texttt{friedman41-followup-review.tex}.
+\bibitem{step} \emph{One additional assignment at a time in the
+Medvedev uniqueness problem}, \texttt{ml-one-step.tex}.
+\end{thebibliography}
+\end{document}
+

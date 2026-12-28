@@ -1,0 +1,848 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={Adding admissible implications and recovering the previous logic},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}Admissible implications}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 27 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\pro}{\mathbin{\odot}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\Jfin}{H_{\rm fin}}
+\newcommand{\ct}{2^{\aleph_0}}
+\newcommand{\negR}{\mathord{\sim}}
+\newcommand{\rhoF}{\rho_{\mathrm{fin}}}
+\newcommand{\SU}{\mathsf{SU}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\KP}{\mathsf{KP}}
+\newcommand{\Adm}{\mathcal A}
+\newcommand{\Mix}{\mathcal C}
+\newcommand{\App}{\mathcal P}
+\newcommand{\Sub}{\mathsf{Sub}}
+\newcommand{\cc}{\mathsf C}
+\newcommand{\rd}{\mathsf R}
+\newcommand{\ts}{\mathsf T}
+\newcommand{\noth}{\not\Vdash}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\one}{\mathbf{1}}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 27 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries Adding admissible implications and\\[2pt] recovering the previous logic\par}
+\vspace{5pt}
+{\large\color{slate}Disjunction, a uniform inverse, and a quantitative form of the Medvedev problem\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+Let $K$ be an intermediate logic with the disjunction property
+extending strong union. Close it under the addition of the
+implications corresponding to all its currently admissible
+rules, writing $\cc(K)$ for the resulting logic.
+We prove that disjunction persists and exhibit an effective
+translation $\ts$ with $A\in K$ exactly when $\ts(A)\in\cc(K)$.
+The proof uses a relative version of approximation by
+substitutions and a frame from the supplied two-column
+construction. Consequently the operation is injective and its
+iteration from strong union is strictly increasing through
+all finite stages. We also construct a version in which the
+premises must be unified in a fixed initial logic. We relate
+this version to a real-valued equation whose positive cuts
+are structurally complete. The first limit stage of the
+ordinary iteration remains a possible point of convergence
+to Medvedev logic.
+
+\section{The operation}
+
+Write $\ML$ for validity on all finite simplices $M_V$ of
+nonempty subsets of a finite nonempty set $V$, ordered by
+reverse inclusion. Work over countably many letters. A logic
+has disjunction (DP) if membership of $A\lor B$ implies membership
+of a disjunct. Write $\SU$ for intuitionistic propositional
+logic extended by the scheme
+\begin{equation}\label{su}
+ (((\neg P\to Q)\land(\neg Q\to P))\to(R\lor S))
+        \to ((P\to R)\lor(Q\to S)).
+\end{equation}
+We use the class $\mathcal D$ of intermediate logics
+containing $\SU$ and having DP. Its least element is $\SU$
+by Chen's theorem \cite[Theorem~4]{chen}. Its greatest element
+is $\ML$, by the regular guard argument below. Every structurally
+complete intermediate logic with DP belongs to $\mathcal D$.
+
+For $K,L\in\mathcal D$ with $K\subseteq L$, set
+\begin{align}
+ \Adm(K,L)&=\{A\to B:\ \forall\sigma\
+          (\sigma A\in K\ \Longrightarrow\ \sigma B\in L)\},
+                                                 \label{A}\\
+ \Mix(K,L)&=\IPC+\Adm(K,L),\qquad
+                  \cc(K)=\Mix(K,K).                \label{C}
+\end{align}
+Here $+$ closes under substitution and modus ponens.
+The displayed generating set is already substitution closed.
+We have $L\subseteq\Mix(K,L)$ by applying \eqref{A}
+to $\top\to B$ with $B\in L$. Structural completeness (SC)
+means that every admissible finitary single-conclusion rule
+is derivable. By conjunction and deduction, SC is precisely
+$\cc(K)=K$. The operation here adds implications to the theorems.
+The usual structural completion of a consequence relation
+keeps its theorems and adds rules.
+
+\begin{theorem}\label{main}
+For $K\subseteq L$ in $\mathcal D$ the following hold.
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+\item $\Mix(K,L)\in\mathcal D$. Rooted spaces validating
+$\Mix(K,L)$ are closed under finite products with deletion
+and under adding an isolated point below their root.
+\item For the fixed translation \eqref{T} one has
+\[
+        \boxed{\quad A\in K\quad\Longleftrightarrow\quad
+                                  \ts(A)\in\cc(K).\quad}
+\]
+In fact $A\in L$ implies $\ts(A)\in\Adm(K,L)$.
+\item $\cc$ is injective. If $K$ is not structurally complete,
+then $\cc^n(K)\subsetneq\cc^{n+1}(K)$ for every $n<\omega$.
+If $K\ne\ML$ then $\cc^n(K)\ne\ML$ for all such $n$.
+\end{enumerate}
+\end{theorem}
+
+\section{Free models and two complementary guards}
+
+We recall the required duality facts to specify the valuations
+in the proof. A space is a compact zero-dimensional ordered
+Esakia space, with its clopen upsets as admissible values. Thus
+clopen upsets separate $x\nleq y$, and the downward closure of
+a clopen set is clopen. We use the usual intuitionistic semantics
+on cones, with information increasing upwards. A closed upset
+inherits the space structure. Its clopen upsets extend to the
+ambient space by separation and compactness. In particular,
+space validity passes to cones. A bounded map is increasing
+and maps every cone onto the cone of the image. Pullback along
+a continuous bounded map preserves formula truth, by induction.
+
+For $J\in\mathcal D$ let $X_J$ be the space of prime filters
+of its countably generated free Heyting algebra, with inclusion
+order and the topology of membership and omission. It has
+least point $J$ by DP, and the canonical truth of a formula
+is membership. Every clopen upset is a formula value by
+separation and compactness. These facts follow also directly
+from the prime filter theorem. At an omitted implication
+one extends the filter by the antecedent while still omitting
+the consequent. The downward closure of $[P]\setminus[Q]$
+is then the complement of $[P\to Q]$, where brackets here
+denote truth sets. Compactness follows from the closed
+conditions on prime filters in the Boolean cube. Maximal
+filters are the Boolean assignments.
+
+Taking $P=Q=\neg p$ in \eqref{su} gives Kreisel--Putnam.
+If $G$ is regular, meaning $G=\neg\neg G$ in the algebra,
+a point $x$ with a $G$-successor has a least such successor
+$x[G]$. The filter generated by $x$ and $G$ is prime by
+Kreisel--Putnam. Thus $x[G]$ reads $D$ by $G\to D$ at $x$.
+The same reasoning works in every space validating $J$.
+Absence of $x[G]$ is the clopen condition $\neg G$.
+Regular values are read at a point by truth at all its
+maximal successors.
+
+For rooted spaces $X,Y$, write $X\pro Y$ for the disjoint
+union of $X,Y,X\times Y$, allowing advances in the retained
+coordinates and deletion of either coordinate of a pair.
+Give the three pieces their respective topologies.
+This is a space. On pairs each clopen set is a finite union
+of clopen rectangles, so downclosures are clopen by the
+corresponding property of the factors. Separation follows
+by lifting a separating coordinate test, allowing absence
+of that coordinate, and by using the pure upsets.
+
+\begin{lemma}\label{product}
+In a rooted space validating $\SU$, let $I=\neg c$ and
+$C=\neg\neg c$. If both occur, the map sending a point to
+its available least restrictions to $I,C$ is a continuous
+bounded surjection to the product with deletion of the two
+pure cones.
+\end{lemma}
+\begin{proof}
+At a point $x$ and two extensions $y,z$ of the respective
+pure kinds, seek a filter generated by $x$, every $I\to a$
+with $a\in y$ and every $C\to b$ with $b\in z$.
+It avoids the ideal generated by the complements of $y,z$.
+Otherwise some $a\in y,b\in z,R\notin y,S\notin z$ give
+\[
+        ((I\to a)\land(C\to b))\to(R\lor S)\in x
+\]
+by finite meets and joins. With $P=I\land a$ and $Q=C\land b$,
+the conjunction inside \eqref{su} entails both guarded
+implications. Strong union and primality give
+$P\to R\in x$ or $Q\to S\in x$, impossible at $y$ or $z$.
+A separating prime filter is an extension with restrictions
+exactly $y,z$. Here one may identify space points with prime
+filters of the clopen upsets by compactness and separation.
+To retain just one component pass to that pure point itself.
+Leastness gives monotonicity, and the guarded implication
+test gives continuity.
+\end{proof}
+
+To see the upper bound on $\mathcal D$, label the Boolean
+assignments of fresh bits surjectively by $V$. In $X_J$
+the set of accessible labels maps onto $M_V$ boundedly.
+Indeed the regular guard for a set of labels is the double
+negation of its Boolean description. Least restriction
+keeps precisely the indicated accessible labels. At the free
+root all labels occur. Each upset of $M_V$ pulls back to
+a disjunction of such guards. A simplex refutation is thus
+a refutation over $J$. The same construction works for
+an arbitrary simplex valuation at its root, uniformly in $J$.
+Disjunction for $\ML$ follows by putting two countervaluations
+on disjoint faces and making letters false on mixed teams.
+On a simplex the union of two teams witnessing failure of
+the consequent of \eqref{su} refutes its antecedent.
+
+For completeness, in any SC logic with DP the rule corresponding
+to \eqref{su} is admissible. If both conclusion disjuncts
+of an instance fail, take witnesses $\alpha P,\beta Q$ in
+the logic, with $\alpha R,\beta S$ outside. For fresh $c$
+substitute $(I\land\alpha p)\lor(C\land\beta p)$ for each $p$.
+The two pure guards respectively imply the images of $P,Q$.
+Thus the image of $\neg P$ implies $C$, and that of $\neg Q$
+implies $I$. A theorem premise would yield the image of
+$R\lor S$, contradicting DP upon setting $c$ to a constant
+in the theorem disjunct. SC now proves \eqref{su}.
+This is the argument of \cite[Section~12]{review}.
+
+\section{Realizing a root in two logics at once}
+
+Say that a rooted space has property $\App(K,L)$ when, for
+every admissible valuation and finite list of observations,
+there is one substitution $\sigma$ such that
+\begin{equation}\label{agreement}
+    r\holds D\quad\Longleftrightarrow\quad\sigma D\in K
+        \quad\Longleftrightarrow\quad\sigma D\in L
+             \qquad\text{for every $D$ on the list}.
+\end{equation}
+The two endpoint readings agree on that finite list.
+Simplices have this property by the preceding guard
+construction. The free space $X_K$ has $\App(K,K)$ since
+its clopen inputs are formulas.
+
+\begin{lemma}\label{cones}
+A space validates $\Mix(K,L)$ if and only if every principal
+cone has $\App(K,L)$.
+\end{lemma}
+\begin{proof}
+For the forward implication let $A$ be the meet of the
+truths and $B$ the join of the omissions, with the usual
+empty conventions. Then $A\to B$ fails, so is outside
+\eqref{A}. Choose $\sigma$ with $\sigma A\in K$ and
+$\sigma B\notin L$. This gives \eqref{agreement}.
+Conversely a failure of a generating implication gives a
+cone with $A$ true and $B$ false at its root. Property
+$\App(K,L)$ contradicts membership in \eqref{A}. The
+generators suffice since validity is closed under the
+rules of an intermediate logic.
+\end{proof}
+
+\begin{lemma}\label{pre}
+If $X$ has $\App(K,L)$, so does $\one\oplus X$, obtained by
+adjoining a new isolated point below the whole of $X$.
+\end{lemma}
+\begin{proof}
+Close the finite list under subformulas and include all
+letters in use. At the old root take $\sigma$ as in
+\eqref{agreement}. Let $b$ be the join of the images of the
+old omissions. Thus $b\notin L$ by DP. Choose a fresh $u$ and put
+\[
+                    c=u\lor(u\to b).
+\]
+Neither disjunct is in $L$, using $u=\top$ for the second.
+Hence $c$ fails at both free roots. In $\IPC$ one has $b\to c$
+and $(c\to b)\leftrightarrow b$. In particular each omission
+of $c$ has a successor forcing $c$ and omitting $b$.
+
+Replace a letter true at the new point by $\top$ and each
+other letter $p$ by $c\land\sigma p$. In either free model,
+on $c$ the new readings agree with the old substitution,
+since letters true at the new point were already true at
+the old root. At every omission of $c$ the readings agree
+with the added point, by induction. For an implication,
+check the two constituents locally at the added point and
+the truth of the implication at the old root. A local
+failure is reproduced at the omission of $c$. A failure
+at the old root is reproduced on a $c$-successor omitting
+$b$. If both checks pass, induction deals with all
+$c$-omissions and the old theorem deals with all $c$-truths.
+This proves \eqref{agreement} at both free roots.
+\end{proof}
+
+\begin{lemma}\label{join}
+The product with deletion of two rooted spaces with
+$\App(K,L)$ has $\App(K,L)$.
+\end{lemma}
+\begin{proof}
+A clopen upset of the mixed piece is a finite union of
+rectangles of clopen upsets. For a member and a nonmember
+use a separating upset in one coordinate, and use compactness
+first over nonmembers and then over members. Name these
+coordinate tests and both pure readings for every input letter.
+Intersect its mixed reading with both pure readings at the
+retained coordinates. This changes nothing in the original
+valuation and guarantees persistence for any new values
+of the named tests.
+
+All desired formula readings at the joint root can be computed
+from finitely many formula readings at the two factor roots.
+More precisely, keep formulas for the pure values and finite
+unions of rectangles of formula values for the mixed ones.
+Lattice operations are immediate. For implication write the
+two mixed values as
+\[
+       \bigcup_i a_i\times b_i,\qquad
+       \bigcup_{j=1}^m c_j\times d_j.
+\]
+Require the pure implications in both coordinates.
+Additionally, for each $i$ and $J\subseteq\{1,\ldots,m\}$
+require one of
+\[
+   x\holds a_i\to\bigvee_{j\in J} c_j,\qquad
+   y\holds b_i\to\bigvee_{j\notin J} d_j .
+\]
+Simultaneous failures give a mixed counterexample by taking
+both witnesses. Conversely at a mixed counterexample take
+$J$ to consist of the indices where the first coordinate
+misses $c_j$. This is a finite intersection of unions of
+rectangles and can be distributed.
+
+Apply the two approximation properties to the resulting
+factor lists, taking all named atomic tests as well. Use
+the resulting substitutions on the $I,C$ cones of $X_K$
+and $X_L$ with a fresh guard bit. At the pure roots the
+factor checks are unchanged. Indeed $I\to D$ is a theorem
+exactly when $D$ is, for $D$ independent of the bit,
+by specialization to $\bot$. The $C$ case uses $\top$.
+The product calculation therefore gives the requested
+answers in both products. Pull these valuations back
+by Lemma~\ref{product}. The same terms work in the two
+free models. Pure pieces are named by the corresponding
+guard conjoined with their readings. A rectangle of
+readings $a,b$ is named by $(I\to a)\land(C\to b)$
+after intersecting the readings with the required pure
+atomic conditions. On a pure point this last expression
+adds only truths already allowed there. Taking the join
+with both pure pieces gives the required atomic substitution.
+\end{proof}
+
+Every cone of a product is a factor cone or a product of two
+such cones. Lemmas~\ref{cones}--\ref{join} therefore give the
+two closure assertions. They also give DP by taking two
+refuting cones and retaining their respective valuations on
+the pure pieces, with false mixed inputs. Existence of refuting
+cones follows from prime filter semantics, since simplices
+validate $\Mix(K,L)$ by Lemma~\ref{cones}. This proves
+Theorem~\ref{main}(i).
+
+\section{Recovering the input logic}
+
+For $A=A(\mathbf p)$ choose three fresh letters $c,d,h$.
+Use $I=\neg c,C=\neg\neg c$ and set
+\begin{equation}\label{T}
+ \begin{split}
+ e&=I\lor C,\qquad E=e\lor(C\to d),\qquad Z=E\lor(I\to h),\\
+ \ts(A)&=(A^E\to Z)\to Z.
+ \end{split}
+\end{equation}
+Here $A^E$ replaces bottom by $E$ and $p$ by $E\lor p$,
+retaining the binary operations. It holds on $E$ and reads
+$A$ on the induced order of omissions of $E$, by induction.
+We use the translation and the order $P_0$ of
+\cite[Sections~2--3]{two}. We give the argument since the
+input logic $K$ need not be structurally complete.
+
+\begin{lemma}\label{forward}
+If $A\in L$ then $\ts(A)\in\Adm(K,L)$.
+\end{lemma}
+\begin{proof}
+Suppose the substituted premise is a theorem of $K$, hence
+of $L$, and the substituted $Z$ fails at the root of $X_L$.
+Use the substituted values of all letters of \eqref{T}
+in this paragraph. Both pure restrictions exist. The least
+$I$ point $s$ omits $h$. Above the least $C$ point choose a
+maximal omission $t$ of $d$, by compactness of the clopen
+omission set and closedness of the order.
+
+On the product of these two pure cones first use the original
+values of the \emph{raw} variables on the pure pieces and false
+raw letters on pairs. This valuation is obtained by pulling
+the product readings back to $X_L$ using
+$(I\land b)\lor(C\land b)$ for each raw letter $b$.
+Here $I,C$ still refer to the old substituted guards.
+Lemma~\ref{product} and substitution closure give the
+substituted premise throughout the product. The new readings
+of the guards continue to mark precisely the two pure sides
+since terminal values are unchanged.
+
+Restrict to the cone at $(s,t)$. Its root still omits $Z$.
+Its points omitting $E$ are exactly $(x,t)$ for $x\ge s$.
+The new readings of the inputs of $A$ on this slice are
+clopen upsets on the cone of $s$. Thus $A^E$ holds at $(s,t)$,
+contradicting the premise.
+\end{proof}
+
+\subsection*{A root with simple proper cones}
+
+For a nonempty rooted space $X$, let $P_0(X)$ consist of $X$
+and seven isolated points $r,w,a,b,i,j,m$. Its order is given
+by transitivity, the order within $X$ and the following list,
+where $x_0$ is the root of $X$:
+\[
+\begin{array}{c|l}
+\text{point}&\text{points put above it}\\ \hline
+r&w,x_0\\
+w&a,m\\
+x\in X&b,m\\
+a&i\\
+b&j\\
+m&i,j
+\end{array}
+\]
+It is a space by the finite clopen decomposition and the
+space conditions in $X$.
+
+\begin{lemma}\label{p}
+If $X$ has $\App(K,L)$, then $P_0(X)$ validates $\Mix(K,L)$.
+\end{lemma}
+\begin{proof}
+At the root apply Lemmas~\ref{pre} and~\ref{join} to
+$(\one\oplus X)\pro\{b<j\}$, where the chain is a bounded
+image of $M_2$. Map the pure prefix $o$ to $a$, pure $X$
+to $i$, and keep the pure chain. On pairs use
+\[
+      (o,b)\mapsto r,\qquad (o,j)\mapsto w,\qquad
+      (x,b)\mapsto x,\qquad (x,j)\mapsto m .
+\]
+This is a continuous bounded surjection. The lifts in $X$
+come from the first coordinate, the moves to $w,m$ from
+the chain, and the pure points by deletion. Thus the root
+has $\App(K,L)$.
+
+For a proper cone it suffices to treat the cones of $w$
+and $x_0$. Their mixed orders are respectively $w<m$
+and $X$ with a new greatest point $m$. On one pure side
+there is a single terminal and on the other a two-point
+chain. The map from the mixed order to that chain, taking
+the least accessible point in it, sends $m$ to the top
+and everything else to the bottom. It is bounded.
+
+For a finite list of observations in the second cone one
+can replace $X$ by the finite order of records of subformula
+truths on $X$, ordered by inclusion, retaining the four
+external points $b,i,j,m$. Old comparisons persist, and
+so do actual witnesses for every omitted implication.
+A recorded true implication remains true because every
+larger record contains it and obeys modus ponens, and the
+external successors are unchanged. The root record is least.
+
+Each resulting finite mixed order has a least and a greatest
+point and hence a simplex cover. Use a vertex per interior point
+and two spares. Send the full team to the least point.
+If the omissions are a nonempty chain of interior labels,
+use its greatest member, and otherwise use the greatest point
+of the order. Appending a higher label or omitting a spare
+gives the lifts. Add one more vertex for the constant pure
+side. Teams with this vertex and old vertices receive the
+old mixed label. Teams of old vertices alone receive the
+projection of that label onto the pure chain. The extra
+singleton gets the constant terminal. This map is bounded
+by the two lift properties. Pulling back to the simplex
+gives $\App(K,L)$ at the proper cone. For a point inside
+one of the two cones the same finite observations can be
+matched by including its record and restricting the cover
+to a preimage. Lemma~\ref{cones} now applies.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}(ii)--(iii)]
+Use Lemma~\ref{forward} for the forward direction.
+When $A\notin K$, take $X=X_K$ with its canonical valuation.
+Lemma~\ref{p} makes $P_0(X)$ a space for $\cc(K)$.
+Give $c,d,h$ respectively the upsets
+$\{b,j\},\{j\},\{i\}$. Extend the old inputs by making them
+true at every added point except $r$, where the old root
+bits may be copied. Precisely $r$ and $X$ omit $E$, and
+only $r$ omits $Z$. The induced copy of $X$ still refutes
+$A$ at its root, so $A^E$ fails at $r$. Therefore
+$A^E\to Z$ holds there and $\ts(A)$ fails.
+
+The displayed inverse in Theorem~\ref{main} gives injectivity.
+If a finite iterate is fixed, injectivity cancels each
+preceding step. Finally $\cc(\ML)=\ML$ by part (i) and
+maximality within $\mathcal D$. This proves part (iii).
+\end{proof}
+
+\section{A test for a jump to the upper endpoint}
+
+The relative operation need not have the same input at
+each end. Define $N(K,L)$ to consist of those formulas $F$
+for which there is a finite list $D_1,\ldots,D_m$ such that
+\begin{equation}\label{jump}
+ \sigma F\notin L\quad\Longrightarrow\quad
+       \sigma D_i\in L\setminus K\ \text{for some }i
+                   \qquad\text{for all }\sigma .
+\end{equation}
+The list can be empty. A formula belongs to $N(K,L)$ if any
+attempt to keep its failure over $L$ must reveal a discrepancy
+on the list.
+
+\begin{theorem}\label{sandwich}
+One has $N(K,L)\in\mathcal D$ and
+\[
+  L\ \subseteq\ \{A:\ts(A)\in\Mix(K,L)\}
+        \ \subseteq\ N(K,L)\ \subseteq\ \Mix(K,L).
+\]
+In particular $\Mix(K,L)=\ML$ if and only if
+$N(K,L)=\ML$. For $K=L$ all three sets preceding
+$\Mix(K,L)$ are equal to $K$.
+\end{theorem}
+\begin{proof}
+In the compact space of pairs of sets of formulas take the
+closure of
+\[
+          \{(\sigma^{-1}K,\sigma^{-1}L):\sigma\in\Sub\}
+\]
+and let $Z$ be its diagonal, identified with a set of theories.
+These are prime $L$-theories, since the second coordinates
+are prime $L$-theories and the defining conditions are closed.
+All root theories of valued simplices are in $Z$.
+By compactness $N(K,L)=\bigcap Z$. Indeed if \eqref{jump}
+fails, every finite list allows an agreeing pair omitting
+$F$ in both coordinates. Intersect the corresponding closed
+conditions. The converse follows by approximation of a
+diagonal pair.
+
+For each $z\in Z$ its cone in $X_L$ has $\App(K,L)$ at
+the root. A clopen valuation on the cone extends to formulas,
+and agreement on those substituted observations follows
+from the definition of $Z$. Conversely every root theory
+from a valuation on a space with $\App(K,L)$ belongs to $Z$.
+This proves substitution closure of the intersection, or one
+can compose the substitutions directly. DP follows from
+Lemma~\ref{join} using the two refutations and false mixed
+letters. The intersection is contained in $\Mix(K,L)$
+by Lemma~\ref{cones} applied to the free space of that logic.
+
+For $A\notin N(K,L)$ use a cone from $Z$ whose root omits
+$A$ and repeat the countervaluation of Theorem~\ref{main}
+on $P_0$ of this cone. Lemma~\ref{p} applies at the two
+different endpoints. Lemma~\ref{forward} gives the remaining
+inclusion. Since $A\in\ML$ entails $\ts(A)\in\ML$,
+the assertion about the upper endpoint follows.
+\end{proof}
+
+\section{Iteration and the first limit}
+
+Starting at $K\in\mathcal D$, consider the following two
+increasing sequences, taking unions at limits:
+\[
+  K_0=L_0=K,\qquad K_{\alpha+1}=\cc(K_\alpha),
+       \qquad L_{\alpha+1}=\Mix(K,L_\alpha).
+\]
+Both remain in $\mathcal D$. Each is stationary at a
+countable ordinal, since distinct strict successor steps
+add distinct formulas. Both eventual values are SC, since
+$\cc(L)\subseteq\Mix(K,L)$ whenever $K\subseteq L$. In
+the second case every underivable implication $A\to B$
+even admits a witness with $\sigma A\in K$ and $\sigma B$
+outside the eventual logic. Monotonicity in the second
+argument of $\Mix$ makes this eventual value the least
+extension with that stronger property in $\mathcal D$.
+Also $K_\alpha\subseteq L_\alpha$ by induction, using
+$\Mix(K_\alpha,K_\alpha)\subseteq\Mix(K,L_\alpha)$.
+No monotonicity of $\cc$ is assumed here.
+
+For the start $\SU$ a concrete first entry is available. We
+include details to avoid any effectiveness assumption. Use the
+nine-point order from \cite[Sections~1 and~3]{review}, with least
+point $r$, two incomparable terminals $a,b$ above every
+nonterminal, and remaining relations generated by
+\[
+       s<u,v,\qquad z<z_1,z_2<u .
+\]
+Use one letter per upset for its finite Heyting diagram
+$\Delta$ (the operation and constant tables by equivalences),
+and let $d$ name the complement of $r$.
+\begin{proposition}\label{nine}
+The formula $\Delta\to d$ lies in $\cc(\SU)\setminus\SU$.
+In fact the rule $\Delta/d$ is admissible in every member
+of $\mathcal D$.
+\end{proposition}
+\begin{proof}
+The order validates $\SU$. At a failure of the two conclusion
+disjuncts choose witnesses $y,z'$ for them. If they have the
+same singleton terminal support, they are the same terminal
+and give a counterexample to the premise. Otherwise their
+supports together contain both terminals. At any point above
+the starting point forcing $\neg P$, all accessible terminals
+must be outside the support of $y$. Thus the point is a
+terminal above $z'$ and forces $Q$. The symmetric assertion
+holds for $\neg Q$, so the initial point refutes the premise.
+The named valuation now refutes $\Delta\to d$.
+
+Suppose a substitution into $K\in\mathcal D$ makes $\Delta$
+a theorem and leaves $d$ unproved. On any valued $K$-space
+the substituted diagram gives a continuous bounded map to
+the nine-point order. Indeed the names true at a point form
+a prime filter of the finite upset lattice. For back to a
+point $t$ above its image, the implication from the name of
+$\up t$ to the name of $\up t\setminus\{t\}$ must fail,
+giving the required witness. On $X_K$ the map sends the root
+to $r$ and hence some point to $v$.
+
+There is a valued two-vertex simplex whose joint point maps
+to $v$. In the cone mapping onto $\up v$ use the regular
+guard for terminal $a$ and its complement. Advance both
+pure restrictions to maximal points and lift by
+Lemma~\ref{product}. Then take a maximal mixed extension.
+Mixed points are the clopen fibre of $v$, so this exists
+by compactness. All pure successors are the chosen two
+maximal points, giving the required edge.
+
+Use the original raw valuations on $X_K$ and this edge on
+$M_2$, with false mixed inputs on $X_K\pro M_2$. This product
+has $\App(K,K)$ at its root by Lemma~\ref{join}, so the
+substituted diagram holds there. Its root maps to $r$.
+Choose $x$ maximal with $(x,\{1,2\})$ mapping to $r$ and then
+a smallest $D\subseteq\{1,2\}$ with $(x,D)$ mapping to $r$,
+where the empty set gives pure $x$. Above this pair lift $z$.
+Its preimage must retain the first coordinate, since pure
+external images lie above $v$. If this coordinate is $y$,
+then $(y,\{1,2\})$ maps below both $v$ and $z$, hence to $r$.
+Maximality forces $y=x$. The same holds for lifts of $z_1,z_2$
+above that preimage. Its set of remaining vertices is properly
+contained in $D$ and has size at most one. With first coordinate
+fixed all subsequent choices form a chain, which cannot lift
+the incomparable $z_1,z_2$. This proves the proposition.
+\end{proof}
+
+For $A\in\ML\setminus K$, if its first entry in the ordinary
+sequence is at $\alpha$, the first entry of $\ts(A)$ is
+at $\alpha+1$. To check this, $\ts(A)$ cannot be in $K$
+since that would put it in $\cc(K)$. At each successor use
+Theorem~\ref{main}(ii), and first entries cannot occur at
+limits. Thus if $A\in K_1\setminus K_0$ the formulas
+$\ts^n(A)$ have exact entry stages $n+1$. At a nonzero
+limit $\lambda$ one has
+\[
+               \ts(A)\in K_\lambda\quad\Longleftrightarrow
+                              \quad A\in K_\lambda .
+\]
+This follows by applying the inverse at successor stages
+cofinal in $\lambda$. The equivalence does not establish
+SC of that union.
+
+\section{Real-valued equations and a uniform estimate}
+
+Let $d$ assign numbers in $[0,1]$ to formulas, with
+$d(p)=d(\bot)=1$ and
+\[
+  d(A\land B)=\max(d(A),d(B)),\qquad
+  d(A\lor B)=\min(d(A),d(B)).
+\]
+For an implication write
+\[
+ U_d(A,B)=\sup_\sigma\bigl(d(\sigma B)-d(\sigma A)\bigr)_+ ,
+                  \qquad t_+=\max(t,0).
+\]
+The number measures a possible gap between a substituted
+conclusion and its premise.
+
+\begin{theorem}\label{scores}
+Suppose, for all $A,B$, that
+\begin{equation}\label{val}
+ d(A\to B)=U_d(A,B),\qquad
+ d\big((p\land(p\to q))\to q\big)=0 .
+\end{equation}
+For every $0<t<1$, $J_t=\{F:d(F)\le t\}$ is a structurally
+complete intermediate logic with disjunction. There is a
+solution of \eqref{val} positive at some theorem of $\ML$
+if and only if there exists a second such logic.
+\end{theorem}
+\begin{proof}
+The second requirement and the first applied to that one
+formula give the strong modus ponens inequality
+\[
+                 d(B)\le\max(d(A),d(A\to B)).
+\]
+Also $d(\theta F)\le d(F)$ for every substitution. Use
+induction, taking the smaller set of composites in the
+supremum for implication. Put $c=d(A\to B)$. If
+$b=d(\sigma B)>a=d(\sigma A)$, then $b\le c$ by the
+two inequalities. For $0<\epsilon<c$ an instance with
+$b-a>c-\epsilon$ therefore has
+\begin{equation}\label{sharp}
+                    a<\epsilon,\qquad b>c-\epsilon .
+\end{equation}
+When $c>t$ choose $\epsilon<\min(t,c-t)$ to obtain an
+actual witness against admissibility in the cut.
+
+In the other direction substitution and modus ponens hold
+in the cut. For clarity, take substitutions as worlds with
+extensions $\sigma\mapsto\tau\sigma$. Make $p$ true at
+$\sigma$ when $\sigma p\in J_t$. The two directions just
+proved for implication and the lattice equations give
+truth of $F$ there exactly when $\sigma F\in J_t$. This
+proves intuitionistic soundness of $J_t$ at the identity.
+Substitution of constants gives classical soundness, and
+the minimum gives DP. This argument makes no assumption
+of attainment of the supremum at the zero cut.
+
+Finally the indicator of nonmembership in any SC logic with
+DP satisfies all equations, including \eqref{val}. Conversely
+a positive value on a Medvedev theorem yields a smaller
+logic at any sufficiently small positive threshold.
+\end{proof}
+
+The relative operation measures a uniform additive relaxation.
+Assume that the cuts $J_t$ belong to $\mathcal D$ for
+$0\le t<1$. This holds in particular for the scores constructed
+below. Then substitution and strong modus ponens hold by
+taking cuts. Consequently $U_d(A,B)\le d(A\to B)$.
+
+\begin{proposition}\label{error}
+If $d(A\to B)-U_d(A,B)\le\epsilon$ uniformly with
+$0<\epsilon<1$, then
+\[
+  \Mix(J_\epsilon,J_t)\subseteq J_{t+\epsilon}
+                     \qquad(\epsilon\le t<1-\epsilon).
+\]
+Conversely let $L_0,\ldots,L_n$ be the relative iteration above.
+Give a formula its least entry index divided by $n$,
+truncated to one and using one for nonentry. For $n\ge1$
+these scores have uniform error at most $1/n$.
+\end{proposition}
+\begin{proof}
+For $c=d(A\to B)>t+\epsilon$, choose $\sigma$ giving
+$b-a>c-\epsilon$. The bound $b\le c$ gives $a<\epsilon$
+and $b>t$. Thus every generator of the indicated relative
+operation belongs to $J_{t+\epsilon}$.
+
+In the converse direction the cuts are the $L_i$ for $i<n$.
+If $c=m/n$ with $m\ge2$, the implication is absent from
+$L_{m-1}=\Mix(L_0,L_{m-2})$. Hence some $\sigma$ has
+$\sigma A\in L_0$ and $\sigma B\notin L_{m-2}$, giving
+$U_d(A,B)\ge(m-1)/n$. For smaller $m$ the bound follows
+from nonnegativity.
+\end{proof}
+
+\section{A proof search with the initial logic fixed}
+
+The relative iteration has a useful positive description.
+Keep $K$ fixed. Use all members of $K$ as axioms, substitution,
+modus ponens and the countably branching rule
+\begin{equation}\label{inf}
+              \frac{\{\sigma B:\ \sigma A\in K\}}{A\to B}.
+\end{equation}
+Proof trees must be well founded. In particular the side
+condition in \eqref{inf} is always tested in the original $K$,
+even far up a proof tree.
+
+\begin{proposition}\label{proof}
+The conclusions of these trees form exactly the eventual
+value $L_*$ of the relative iteration. Equivalently $F\notin L_*$
+if and only if some set $D$ of formulas contains $F$, avoids $K$
+and satisfies
+\begin{align*}
+   \theta B\in D&\ \Longrightarrow\ B\in D,\\
+   B\in D&\ \Longrightarrow\
+                       (A\in D\text{ or } A\to B\in D)
+                                 \quad\text{for every $A$},\\
+   A\to B\in D&\ \Longrightarrow\
+      (\exists\sigma)\ (\sigma A\in K\text{ and }\sigma B\in D).
+\end{align*}
+It suffices to find any such $D$ meeting $\ML$ to refute
+uniqueness. One need not further impose a condition on the
+disjunctions in $D$.
+\end{proposition}
+\begin{proof}
+At stationarity every inference preserves membership, so
+tree induction gives one inclusion. Conversely the axioms of
+the next relative stage are obtained by \eqref{inf} from
+conclusions of the current stage. Attaching a well-founded
+proof for each premise below one new inference preserves
+well-foundedness. This gives the converse by transfinite
+induction, since at limits no new conclusions are required.
+For the second assertion the complement of $L_*$ works.
+Conversely the complement of any displayed $D$ contains the
+axioms and is closed under the three rules. The sufficient
+condition now follows from DP and SC of $L_*$.
+\end{proof}
+
+For example one may always take the formulas outside $\ML$.
+For the last clause, restrict a refuting simplex to a team
+where $A$ holds and $B$ fails. Its valuation is represented
+by joins of regular guards. This makes $A$ a theorem of $K$
+and leaves $B$ outside $\ML$. The same argument shows that
+the search for \emph{additional} omissions may be carried
+out inside $\ML$, treating all other formulas as already omitted.
+If $K$ is recursively enumerable, each witness for the last
+clause can be given together with a finite enumeration stage
+for $\sigma A$. This avoids making any positive choices about
+an unknown final logic.
+
+\paragraph{The outstanding step.}
+For the ordinary iteration the nine-point formula and its
+translates separate every pair of successive finite stages.
+This provides different witnesses at different stages.
+To obtain a second logic by this iteration one has to
+keep a single Medvedev theorem absent up to stationarity.
+Even for the start $\SU$ we have not excluded
+$K_\omega=\ML$. The quantitative estimate does not resolve
+this issue. Uniformly small errors do not by themselves
+supply a positive value on a fixed Medvedev theorem in an
+exact solution.
+
+\begin{thebibliography}{9}
+\small\raggedright\setlength{\itemsep}{2pt}
+\bibitem{chen} Z.~Chen, \emph{An Intermediate Logic Contained
+in Medvedev's Logic with Disjunction Property}, 2025.
+\href{https://arxiv.org/abs/2502.17242}{arXiv:2502.17242}.
+\bibitem{review} \emph{Finite frames and free algebras in Friedman's Problem 41},
+supplied research manuscript,
+\texttt{friedman41-followup-review.tex}, the nine-point order
+and complementary regular guards.
+\bibitem{two} \emph{A two-point extension and the number of
+variables in the Medvedev uniqueness problem}, supplied
+research manuscript, \texttt{ml-two-point.tex}, 21 December
+2026, Sections~2--3.
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman
+and its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\href{https://rml.tcs.uj.edu.pl/rml-38/wojtylak.pdf}{Article}.
+\end{thebibliography}
+\end{document}

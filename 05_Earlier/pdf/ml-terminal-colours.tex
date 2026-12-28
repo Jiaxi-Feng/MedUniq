@@ -1,0 +1,626 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\sig}{\sigma}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\BD}{\mathcal B}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cT}{\mathcal T}
+\title{Simultaneous realization of labels on finite simplices\\
+by separating the terminal colours}
+\author{Research note}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider an increasing labelling of a rooted order. At each label
+one can require a successor in each of several prescribed sets of
+labels. We ask for a labelling of a finite simplex satisfying
+the same requirements and attaining exactly the same labels.
+Under an independent lifting property for terminal colours we give
+a sufficient condition on the labels occurring at points with two
+or more colours. It holds if those labels form a chain. More
+generally one only needs comparability of the boundary labels
+with all mixed labels. The points with all colours can then have
+arbitrary branching away from the boundary. The proof first builds
+one finite order per colour. Designated tuples supply the mixed
+witnesses and separate copies of finite tables preserve the
+witnesses needed by pairs of colours. A finite test using meets
+allows some failures of comparability. We apply the result to the
+uniqueness problem for Medvedev logic.
+\end{abstract}
+
+\section{Realizing a range of labels}
+
+Let $M_V$ be the set of nonempty subsets of a finite nonempty
+set $V$, ordered by reverse inclusion. Its elements are called
+teams. Denote validity on all these simplices by $\ML$.
+Fix a structurally complete intermediate logic $H$ with the
+disjunction property. We use $\mathsf{KP}\subseteq H\subseteq
+\ML$ \cite{woj}. Write $X$ for the prime-filter space of the
+countably generated free $H$-algebra, with least point $o=H$.
+A maximal point is a Boolean assignment.
+
+Let $P$ be a finite poset. At each $p\in P$ let $\LL(p)$ be a
+finite family of subsets of $\up p$. A labelling of a poset $Y$
+is an increasing map $h:Y\to P$ satisfying
+\begin{equation}\label{req}
+ h(x)=p,\quad L\in\LL(p)
+       \quad\Longrightarrow\quad
+       (\exists y\ge x)\ h(y)\in L.
+\end{equation}
+We call the members of $\LL(p)$ requests. The spectrum of $x$
+is $h[\up x]$. We take $P$ to be the range when no other
+poset is specified. On $X$ a labelling is required to have
+clopen fibres. We say a labelling is realized on a simplex if
+a labelling on some $M_V$ has exactly its range, for the same
+requests. On rooted orders agreement of ranges implies agreement
+of root labels.
+
+\begin{proposition}\label{onto}
+The following conditions are equivalent.
+\begin{enumerate}
+\item $H=\ML$.
+\item Every finite labelling of $X$ is realized on a simplex.
+\item Every finite relatively clopen labelling of a principal
+cone of $X$ is realized on a simplex.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For a range $P$ introduce letters $d_a$ asserting that
+the label is at least $a$. Forbid each truth pattern
+$I\subseteq P$ other than a principal downset by the clause
+\[
+ \bigwedge_{a\in I}d_a\ \longrightarrow\ \bigvee_{a\notin I}d_a .
+\]
+Write $B_a=\bigvee_{b>a}d_b$. Include for each request
+$L\in\LL(p)$ the clause
+\[
+ \left(d_p\land\bigwedge_{a\in L}(d_a\to B_a)\right)\to B_p .
+\]
+Write $\Delta$ for the conjunction of these clauses. A cone
+satisfies $\Delta$ at its root precisely when the letters
+describe a labelling of that cone. Indeed $d_a\to B_a$ says
+that no occurrence of $a$ is accessible. Therefore the additional
+requirement that the range be all of $P$ is exactly the failure
+of
+\[
+                        D=\bigvee_{a\in P}(d_a\to B_a).
+\]
+For a labelling of a principal cone of $X$, its relatively clopen
+upsets interpreting $d_a$ are restrictions of formula upsets:
+separate each point inside from each outside by a formula and
+use compactness of both parts. Thus $\Delta\to D\notin H$.
+Structural completeness gives a substitution proving $\Delta$
+and leaving $D$ unproved. This gives a labelling on $X$ with
+exactly the prescribed range. This proves that 2 implies 3.
+If $H=\ML$, a simplex refutation of $\Delta\to D$ gives the
+desired labelling on a subteam, proving 1 implies 2.
+
+If $A\in\ML\setminus H$, label $X$ by sets of true subformulas
+of $A$, ordered by inclusion. For each absent implication
+$B\to C$ require a label containing $B$ and omitting $C$.
+The truth lemma supplies these witnesses. Reading atoms by
+membership on a realizing simplex would reproduce all subformula
+values by induction. It would refute $A$ at the full team,
+a contradiction. This proves 3 implies 1.
+\end{proof}
+
+\begin{corollary}\label{min}
+Suppose $H\ne\ML$. Minimize the size of the range of a
+labelling of $X$ without a simplex realization. Every proper
+spectrum in a minimizing labelling is realized in its entirety.
+If $s$ is this minimum and $n$ is the minimum for the root-only
+version in \cite{removal}, then $s\le n\le s+1$.
+\end{corollary}
+\begin{proof}
+Restrict to the cone with the given spectrum and intersect
+the requests with that spectrum. The passage from a cone to
+$X$ in Proposition~\ref{onto} and minimality apply.
+
+The inequality $s\le n$ follows since preserving the range
+preserves the root label. In the reverse direction adjoin a
+new least label which requests every old label separately.
+Choose a letter $t$ fresh for the finitely many formulas
+defining the old tests $d_a$ on $X$. Use the new label at
+points omitting $\neg t\lor\neg\neg t$ that see every old label
+at points forcing $\neg t$. This is a clopen downset since
+absence of $a$ on the latter region is tested by
+$(\neg t\land d_a)\to B_a$. It contains $o$: each old
+occurrence can be reproduced on the region forcing $\neg t$
+by pulling back its theory under the substitution $t:=\bot$.
+All the old labels on that region are retained. At unchanged
+points the entire cone is unchanged. Hence this is a labelling
+with the new root, and a simplex with that root would realize
+all old labels above it. To see that it supplies an old
+labelling as well, on that simplex replace every new label
+by the old least label. Each replaced point sees all the old
+labels, so its requests are satisfied.
+\end{proof}
+
+The two minima involve different requirements. In the
+range version a point other than the root can have the root
+label and a proper spectrum.
+
+\section{The order property and the main result}
+
+Hereafter $Y$ is a rooted poset, every point has a maximal
+extension, and $h:Y\to P$ is a labelling. Colour the maximal
+points by their labels. Write $Z$ for the set of colours and
+$\supp(x)$ for the colours above $x$. A point is pure if
+its support is a singleton, and mixed otherwise. We assume
+the following properties.
+\begin{enumerate}
+\item For $i\in\supp(x)$ there is a least pure extension
+$x_i$ of colour $i$.
+\item If $i,j$ are distinct members of $\supp(x)$ and
+$y\ge x_i,\ z\ge x_j$, there is a point $w\ge x$ with
+support $\{i,j\}$ and $w_i=y,\ w_j=z$.
+\end{enumerate}
+For each retained colour the projection $x\mapsto x_i$
+is increasing. Every pure point of colour $i$ has label
+at most $i$.
+
+\begin{lemma}\label{lifting}
+These properties hold on $X$ and on its principal cones
+for every finite relatively clopen labelling.
+\end{lemma}
+\begin{proof}
+The terminal colours are given on maximal points by Boolean
+tests in a finite alphabet, by compactness. Extend the tests
+to a partition of all assignments and take their double
+negations $g_i$. Then $g_i$ holds at exactly the points of
+support $\{i\}$ in the cone. For an available colour,
+adjoining $g_i$ to the prime filter of $x$ produces a proper
+prime filter, by the Kreisel--Putnam axiom applied to the
+regular guard. This gives $x_i$.
+
+We recall the short argument for the second assertion
+\cite[Section on two tags]{review}. The strong union schema
+\[
+ (((\neg A\to B)\land(\neg B\to A))\to(R\lor S))
+           \ \to\ ((A\to R)\lor(B\to S))
+\]
+holds in $H$. Indeed if it failed, structural completeness
+would make the outer premise a theorem under a substitution,
+leaving both disjuncts unproved. On these substituted formulas
+obtain further substitutions proving $A,B$ respectively and
+leaving $R,S$ respectively unproved. Combine them on each
+letter by $(\neg t\land\sigma_0 p)\lor
+(\neg\neg t\land\sigma_1 p)$ for fresh $t$. The two pure
+regions recover the respective substitutions. Thus $\neg A$
+entails $\neg\neg t$ and hence $B$, and likewise $\neg B$
+entails $A$. The outer premise proves the combined $R\lor S$.
+Disjunction followed by $t:=\bot$ or $t:=\top$ gives a
+contradiction.
+
+First replace $x$ by its least extension under the regular
+test for containment of support in $\{i,j\}$. The same
+prime-filter argument as before gives this least restriction,
+still below $y,z$. Use the filter generated by the restricted
+$x$ and all $g_i\to a$ for $a\in y$, $g_j\to b$ for $b\in z$.
+The filter is disjoint from the ideal generated by the
+complements of $y,z$. Otherwise finite meets and joins give
+\[
+ ((g_i\to a)\land(g_j\to b))\to(R\lor S)\in x,
+       \qquad a\in y,\quad b\in z,\quad R\notin y,\quad S\notin z .
+\]
+Apply strong union with $A=g_i\land a$, $B=g_j\land b$.
+The two implications with negated antecedents entail
+$g_i\to a$ and $g_j\to b$, since the guards are disjoint.
+Primality gives $A\to R\in x$ or $B\to S\in x$, impossible.
+A separating prime filter $w$ lies below $y,z$ and has the
+required least projections by construction.
+\end{proof}
+
+Let $K$ be the set of labels of mixed points. Define
+$\BD\subseteq K$ by taking the labels of points of either
+of the following two kinds:
+\begin{enumerate}
+\item mixed points with support properly contained in $Z$,
+\item points with exactly two colours and at least one of
+their two pure projections maximal in $Y$.
+\end{enumerate}
+We call these the boundary labels. A label belongs to $\BD$ if
+it occurs even once at such a point.
+
+\begin{theorem}\label{main}
+If every boundary label is comparable with every mixed label,
+$h$ is realized on a finite simplex. In particular a chain of
+mixed labels suffices, irrespective of the orders and requests
+on the pure regions.
+\end{theorem}
+
+We prove a more general version. For $p\in P$ and $L\subseteq P$
+write $p\Vdash_* L$ if $p\in L$ or some $L'\in\LL(p)$ satisfies
+$L'\subseteq L$. A point of label $p$ in a labelling then
+has a successor with label in $L$.
+
+\begin{theorem}\label{meet}
+Suppose every nonempty antichain $D$ in $K$ containing at most
+one member outside $\BD$ has a meet $d$ in $K$. Suppose further
+that, for each such $D$,
+\begin{equation}\label{combine}
+      L\in\LL(d)\quad\Longrightarrow\quad
+      d\in L\quad\text{or}\quad
+      (\exists p\in D)\ p\Vdash_* L.
+\end{equation}
+For every pair of distinct colours $i,j$ assume there is a
+greatest label $e_{ij}=e_{ji}$ among points of support
+$\{i,j\}$ having at least one maximal pure projection.
+Then $h$ is realized on a finite simplex.
+\end{theorem}
+
+Under the hypothesis of Theorem~\ref{main} all the antichains
+to be tested are singletons. The labels for each pair in
+Theorem~\ref{meet} are a nonempty finite chain by the lifting
+property. This proves Theorem~\ref{main} from Theorem~\ref{meet}.
+
+\section{Tables for one colour at a time}
+
+First note that
+\begin{equation}\label{edge}
+ e_{ij}\le i,j,\qquad
+ L\in\LL(e_{ij})\ \Longrightarrow\
+                         L\cap\{e_{ij},i,j\}\ne\eps .
+\end{equation}
+Indeed, starting at a representative, lift to two maximal
+pure projections. The label is still $e_{ij}$ by maximality.
+All mixed successors still have those projections and that
+label, and the only pure successors have labels $i,j$.
+
+Fix $i$. Use tuples of actual points
+\[
+                 (y,(z_j)_{j\ne i})
+\]
+where $y$ is pure of colour $i$, and $z_j$ has support
+$\{i,j\}$, with $(z_j)_i=y$ and $(z_j)_j$ maximal.
+Call the vector of their labels
+\[
+                       (a,(q_j)_{j\ne i})
+\]
+a row. Thus $a=h(y)$ and $q_j=h(z_j)\le a,j$. Take the
+finite set of all rows ordered coordinatewise. For a row
+$b$ use the notation $a(b),q_j(b)$. Adjoin the vector
+\[
+                        (i,(e_{ij})_{j\ne i})
+\]
+if absent. It is the greatest row. Write $R_i$ for this
+finite order.
+
+\begin{lemma}\label{rows}
+Every row $b\in R_i$ has the following properties.
+\begin{enumerate}
+\item Each request at $a(b)$ is met by an $a(b')$ with $b'\ge b$.
+For an actual tuple, every label above its pure point $y$
+is obtained in this way.
+\item Each request at $q_j(b)$ is met by $j$, or by an
+$a(b')$ or a $q_j(b')$ with $b'\ge b$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the extra greatest row use \eqref{edge} and the fact that
+each request at a terminal label $i$ contains $i$. For an
+actual tuple and any $y'\ge y$ lift from each $z_j$
+independently, advancing its $i$-projection to $y'$ and
+keeping its $j$-projection. This gives the first assertion.
+
+For a request at $q_j(b)$ choose its witness above $z_j$.
+A pure witness has label $j$ or occurs above $y$. If the
+witness is mixed, use it as the new $j$ entry. Its projection
+of colour $j$ is unchanged by maximality. With its projection
+of colour $i$ as $y'$, lift all other entries as before.
+The resulting row is at least $b$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{meet}}
+
+\subsection*{A finite tree of selected points}
+
+If $Z$ is a singleton then $P$ has a greatest element.
+Use $P$ itself with identity labelling: every request meets
+the cone of its label. We recall at the end of the proof why
+this suffices. Assume henceforth that $|Z|\ge2$.
+
+Start a finite tree $\cT$ with the root of $Y$. At a node $t$
+carrying a mixed point $x(t)$ include a child for every distinct
+strictly larger label occurring at a mixed successor, choosing
+one such successor as the child's point. Continue recursively.
+The tree is finite by finiteness of $P$ and strict increase
+of labels. Write
+\[
+                    S_t=\supp(x(t)),\qquad k_t=h(x(t)).
+\]
+Supports can only decrease along branches. For each $i\in S_t$
+choose a row $b_{it}$ as follows. Take $y=x(t)_i$ and for
+each $j\ne i$ let $s$ be the last node on the path to $t$
+(including $t$) still retaining $j$. The root retains every
+colour. Choose $z_j$ above $x(s)$ by lifting $y\ge x(s)_i$
+and a maximal point above $x(s)_j$. Thus even a colour dropped
+earlier is treated at the last node where it mattered.
+For every ancestor $s'$ of $t$, including $t$, we have
+\begin{equation}\label{anchor}
+            k_{s'}\le q_j(b_{it})\qquad(i\in S_t,\ j\in S_{s'},\ i\ne j).
+\end{equation}
+The pure entries increase along any branch retaining $i$.
+The pair entries need not increase between nodes.
+
+\subsection*{The order for colour $i$}
+
+Form a finite order $A_i$ with the following elements.
+\begin{enumerate}
+\item Use a point $u_{it}$ for each $t$ retaining $i$.
+Order these points by ancestry, descendants above ancestors.
+Its row is $b_{it}$.
+\item Immediately above each $u_{it}$ attach a separate copy of
+$\up b_{it}$ in $R_i$, keeping its own order. This copy has
+no comparisons with the descendants of $u_{it}$. Its elements
+carry their corresponding rows.
+\item Adjoin a new greatest point $1_i$ with greatest row.
+\end{enumerate}
+Use only the stated comparisons and their transitive consequences.
+The root node gives a least point of $A_i$. Write $a(u),q_j(u)$
+for the entries of the row at $u\in A_i$. The map $a$ is
+increasing on $A_i$. Every $u$ has above it an occurrence of
+its row where all further rows increase coordinatewise, and
+all larger rows are available. Indeed, for a tree node move
+to the bottom of its separate copy. For a point in a copy or
+the new greatest point one can keep the point itself.
+
+Take the product with deletion of all the $A_i$. Its points
+are tuples $v=(v_i)_{i\in S}$ for nonempty $S\subseteq Z$,
+and successors may drop coordinates and increase those retained.
+A pure tuple gets the label $a(v_i)$. This satisfies the requests
+by Lemma~\ref{rows} and the copies just constructed.
+For each tree node $t$ distinguish the mixed tuple
+\[
+                        w_t=(u_{it})_{i\in S_t}.
+\]
+Descendant tuples are successors of ancestor tuples.
+
+\subsection*{The mixed labels}
+
+At a tuple $v$ of support $S$ with $|S|\ge2$ form a set $C(v)$
+of proposed labels by the following two rules:
+\begin{align}
+ &q_j(u)\in C(v)
+       &&(i,j\in S,\ i\ne j,\ u\in A_i,\ u\ge v_i),\label{proposal}\\
+ &k_t\in C(v)
+       &&(w_t\ge v).\label{treeproposal}
+\end{align}
+Use just the union of these contributions. This set is nonempty
+and contained in $K$. It decreases under mixed advances.
+The use of \emph{every} $u\ge v_i$ in \eqref{proposal} is
+essential because of the absence of monotonicity between
+pair entries at different tree nodes.
+
+The minimal members of $C(v)$ include at most one label outside
+$\BD$. Indeed all entries in \eqref{proposal} belong to $\BD$.
+An entry of \eqref{treeproposal} outside $\BD$ requires
+$S_t=Z$. If two full-support nodes contribute, their last common
+ancestor contributes as well. For each colour $i$ the point
+$v_i$ lies below both designated tree points, hence below the
+point of their last common ancestor: the predecessors of a tree
+point in $A_i$ are precisely its ancestors, including itself.
+The ancestor label lies below both and strictly below both
+when the nodes are incomparable. This proves the assertion
+about minimal members.
+
+Assign $v$ the meet in $K$ of the minimal members of $C(v)$.
+This is the greatest lower bound in $K$ of the whole of $C(v)$.
+It exists by hypothesis and is increasing under mixed advances.
+It also lies below $a(v_i)$ for each $i\in S$ by using
+$u=v_i$ in \eqref{proposal}. This proves persistence to pure
+successors.
+
+\subsection*{Why every proposal has a witness}
+
+We show that each proposed label occurs at a successor where
+all requests of that label are met. The verification uses the
+assigned labels alone.
+
+First $w_t$ has exactly the label $k_t$. Every contributing
+tree point is a descendant of $t$ since it retains some
+colour and the tree comparisons for that colour require descent.
+All pair proposals at $w_t$ lie above $k_t$. To see this,
+consider $i,j\in S_t$ distinct and $u\ge u_{it}$. At every descendant
+node retaining $i$, equation~\eqref{anchor} with ancestor $t$
+applies even if the node has lost $j$. Its separate copy only
+increases that entry. The greatest point also satisfies the
+inequality. Since $k_t$ itself contributes, the assigned
+value follows.
+
+Every label occurring above $x(t)$ is attained above $w_t$.
+For a mixed occurrence use $w_t$ itself or the designated
+tuple of a child. For a pure occurrence of colour $i$ use
+the copy at $u_{it}$ and the first part of Lemma~\ref{rows}
+with the actual tuple chosen there. This proves the requests
+at $w_t$. It also proves surjectivity by taking $t$ to be the
+root.
+
+Next consider $q_j(u)$ as in \eqref{proposal}. Pass to the
+tuple retaining just $i,j$, taking $1_j$ for the second entry
+and, above $u$, a point $u'$ of the same row in its separate
+copy, or $u$ itself if already in a copy or at the greatest
+point. No tree proposal occurs at this pair or above it:
+a mixed tree tuple would have to retain both colours, whereas
+its $j$ entry is strictly below $1_j$. The proposals from
+the $i$ side have least member $q_j(u')=q_j(u)$. The only
+reverse proposal is $e_{ij}$, which is above it. Thus the
+pair has the proposed label. For each larger row in this
+copy the same argument gives its $j$ entry at the corresponding
+pair. The pure entries are obtained by deletion. Consequently
+the second part of Lemma~\ref{rows} gives all the requests at
+the chosen pair. This argument includes $u'=1_i$ by
+\eqref{edge}.
+
+Finally let $D$ be the minimal members of $C(v)$ and $d$ the
+assigned meet. For $L\in\LL(d)$ either $v$ itself suffices
+or \eqref{combine} supplies a proposed $p$ with $p\Vdash_* L$.
+We have just exhibited a successor with that label and all its
+requests met. It or one of its successors witnesses $L$.
+This finishes the verification of \eqref{req} without assuming
+it at any unverified tuple.
+
+\subsection*{Passing to a simplex}
+
+A finite poset with least and greatest elements is a bounded
+image of a simplex. For a nonsingleton take its interior
+elements as vertices and add two markers. If the omitted
+vertices include a marker or two incomparable elements,
+give the team the greatest value. Otherwise use the largest
+omitted element, or the least value for no omission.
+Any larger interior value is reached by omitting its vertex,
+and the greatest value by omitting a marker. A singleton
+order uses a single vertex. This gives a surjection taking
+each upper cone onto the cone of its value.
+
+Apply this construction to each $A_i$ on disjoint vertex
+sets. Intersecting a team with those sets and applying the
+maps in the nonempty parts gives a bounded surjection onto
+the product with deletion. Indeed any retained part can
+be advanced independently and all others dropped. Pullback
+preserves all requests and the range. This proves
+Theorem~\ref{meet}.\qed
+
+\section{Consequences}
+
+\begin{corollary}\label{necessity}
+In every finite labelling of $X$ having no simplex realization
+there is a boundary point and a mixed point with incomparable
+labels. In particular either two mixed points with distinct
+labels have this property with one of them missing a terminal
+colour, or the same holds with one of the two points having
+exactly two colours and one maximal pure projection.
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{lifting} and Theorem~\ref{main}.
+\end{proof}
+
+\begin{corollary}\label{height}
+Suppose a finite labelling of $X$ has range of height at most
+three. There is a simplex satisfying the requests with the same
+root label. If the root label does not occur under the given
+chart on any valued finite simplex, all labels can be preserved
+simultaneously.
+\end{corollary}
+\begin{proof}
+Here the label on a valued simplex at a team means the label
+of its theory in $X$. Such theories belong to $X$ since
+$H\subseteq\ML$. All extensions of such a theory occur on
+subteams: otherwise the finite set of accessible theories
+could be separated from the missing extension by a formula
+truth and a formula omission, contradicting the forcing
+clause for their implication. Thus these simplex labels
+satisfy the requests. Call their possible values ordinary.
+
+We may assume the root label $r$ is not ordinary. The ordinary
+labels have a least element $u$ by putting a finite list
+of witnessing simplices on disjoint faces of a larger simplex
+and taking all input letters false on teams meeting different
+faces. In particular $u>r$.
+
+Every mixed label $p>r$ is nonmaximal and ordinary. To prove
+ordinariness, take two distinct terminal labels $i,j$ above
+a representative of $p$. If either equals $p$ the claim
+holds. Otherwise both are maximal labels by the height bound.
+Let $F_b$ define the upset of points with label at least $b$.
+Then $F_p\to(\neg F_i\lor\neg F_j)$ fails. Structural
+completeness gives a substitution proving $F_p$ and leaving
+both negations unproved. Choose Boolean witnesses for the
+two substituted positive tests. Put them on an edge, with
+input letters false at the pair. The substituted $F_p$ holds
+there by $H\subseteq\ML$. Reading the substitution as a
+valuation, the edge has an ordinary label above $p$ below
+$i,j$. Only $p$ is possible.
+
+If such a $p$ exists then $r<u\le p$ and $p$ is nonmaximal,
+so the height bound forces $p=u$. Thus all mixed labels lie
+in $\{r,u\}$, and Theorem~\ref{main} applies.
+\end{proof}
+
+The last result concerns the height of the given range.
+It uses no minimality assumption.
+
+\begin{corollary}\label{four}
+If there is no simplex labelling with the same root label,
+then $|K|\ge4$. If equality holds, the mixed order, with
+no assumptions on the pure orders, is one of
+\[
+  r<b,c<e \quad (b\parallel c),\qquad
+  r<u<b,c \quad (b\parallel c).
+\]
+In the first case at least one of $b,c$ is nonordinary and
+at least one belongs to $\BD$. In the second case both $b,c$
+are ordinary and belong to $\BD$.
+\end{corollary}
+\begin{proof}
+There must be at least two colours by the greatest-element
+construction. As in Corollary~\ref{height}, $r$ is nonordinary
+and the ordinary labels have a least member $u>r$. We have
+$u\in K$. Indeed in the disjoint-face construction include
+a terminal of every colour. All extensions of the resulting
+theory are realized on subteams, so the support is full.
+
+Fix $k\in K$ and distinct colours $i,j$ above an occurrence
+of $k$. At that occurrence the formula
+\[
+                 F_k\to(\neg g_i\lor\neg g_j)
+\]
+fails, with the guards of Lemma~\ref{lifting}. Use structural
+completeness as in Corollary~\ref{height} to obtain an edge
+whose substituted valuation has label at least $k$ at the
+pair and exact labels $i,j$ at its ends. The exactness here
+uses the Boolean descriptions of terminal colours and does
+not require $i,j$ to be maximal in $P$. The edge theory has
+only its two endpoints as strict extensions, so its label is
+ordinary and belongs to $\BD\cap K$.
+
+Consequently every maximal element of $K$ is ordinary and
+belongs to $\BD$. In particular $u$ lies below all of them.
+The order $K$ cannot be a chain by Theorem~\ref{main}.
+A nonchain of at most three elements with a least member
+has two maxima with only the root below both. This excludes
+that size. At size four, two or more maxima force exactly
+two above $u$, giving the second order. With just one maximum
+the two remaining interior elements must be incomparable,
+giving the first. In the first order they cannot both be
+ordinary since $u>r$ lies below every ordinary label. Their
+pair is the only incomparable pair and hence meets $\BD$
+by Corollary~\ref{necessity}.
+\end{proof}
+
+The chain and meet tests
+do not settle the case of arbitrary mixed labels. In particular
+an incomparable pair may have a lower label whose requests
+need witnesses absent from both of the corresponding cones.
+The proof gives no way to omit that check.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{woj} P. Wojtylak, \emph{On a problem of H. Friedman
+and its solution by T. Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{review} \emph{Finite frames and free algebras in
+Friedman's Problem 41}, \texttt{friedman41-followup-review.tex}.
+\bibitem{removal} \emph{Removing one terminal from a minimal
+obstruction to the uniqueness of Medvedev logic},
+\texttt{ml-terminal-removal.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,453 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={Agreement at every terminal on the facets},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}Terminal agreement}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 27 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Req}{\mathcal J}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\Ter}{\operatorname{Ter}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\nil}{\mathord{\partial}}
+\newcommand{\rr}{\mathbin{\upharpoonright}}
+\newcommand{\st}{\mathbin{\ast}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\rightI}{\mathcal R_I}
+\newcommand{\finit}{\mathcal W}
+\newcommand{\extcl}{\mathcal E_I}
+\newcommand{\univI}{T_I}
+\newcommand{\fml}{\mathcal L}
+\newcommand{\al}{\Sigma}
+\newcommand{\mo}{m_i}
+\newcommand{\kw}{k}
+\newcommand{\oi}{\overline i}
+\newcommand{\RI}{\mathcal R_i}
+\newcommand{\vis}{\mathcal V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cw}{\operatorname{cw}}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\RG}{\mathcal R_G}
+\newcommand{\EG}{\mathcal E_G}
+\newcommand{\TG}{T_G}
+\newcommand{\mg}{m_G}
+\newcommand{\cls}{\mathcal C}
+\newcommand{\fs}{\mathcal S}
+\newcommand{\paral}{\mathrel{\Vert}}
+\newcommand{\ade}{\mathord{+}}
+\newcommand{\terset}{D}
+\newcommand{\full}{K}
+\newcommand{\tc}{\mu}
+\newcommand{\ineq}{\mathrel{\not\le}}
+\newcommand{\ep}{\mathcal E}
+\newcommand{\proj}{\rho}
+\newcommand{\rk}{\lambda}
+\newcommand{\rrf}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\amin}{a_*}
+\newcommand{\bmin}{b_*}
+\newcommand{\ma}{\mathcal M}
+\newcommand{\ca}{\mathcal A}
+\newcommand{\cb}{\mathcal B}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\Min}{\operatorname{Min}}
+\newcommand{\bx}{\mathsf X}
+\newcommand{\by}{\mathsf Y}
+\newcommand{\bp}{\mathsf P}
+\newcommand{\bq}{\mathsf Q}
+\newcommand{\bn}{\mathsf N}
+\newcommand{\bb}{\mathsf B}
+\newcommand{\nr}[1]{\neg_{#1}}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 27 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries Agreement at every terminal on the facets\par}
+\vspace{5pt}
+{\large\color{slate}A simultaneous choice of witnesses in the five-level problem\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+Suppose a finite frame of the indicated type validates a
+structurally complete intermediate logic with disjunction
+and has no finite simplex cover. In its product representation,
+all terminal rows have the same nontop value wherever they both
+give a nontop value on a facet. We give a short simultaneous
+intersection argument for at least four vertices. For three
+vertices we use the number of occurrences of each value, with
+a separate construction that changes only top entries.
+The result still allows a terminal to give the top where
+another terminal gives a coatom.
+
+\section{Setting and previous results}
+
+A bounded map is an increasing map taking each upper cone
+onto the upper cone of its image. A cover is a bounded
+surjection. Write $u\prec v$ for an order cover.
+The finite simplex $M_V$ is the order of nonempty subsets
+of a finite nonempty set $V$, with smaller sets higher.
+We call them teams.
+
+Let $H$ be an intermediate logic with disjunction and
+structural completeness for finitary single-conclusion
+rules. Assume $F$ is a finite rooted $H$-frame with two
+terminals and that the points seeing only one specified
+terminal form a two-point chain for each terminal.
+The other points form the mixed order $K$. Their least
+extensions on those two chains define two increasing
+bits, with zero at the lower point of each chain. Assume
+\[
+  K_{00}=\{r\},\qquad K_{10}=A,\qquad
+  K_{01}=B,\qquad K_{11}=R
+\]
+and assume that $A,B,R$ have greatest elements
+$\amin,\bmin,z$, respectively. Every chain in $K$ is
+to have at most five elements.
+
+Suppose there is no simplex cover of $F$. We use the
+following consequences of the preceding drafts
+\cite{two,facet,short,common}. After a possible exchange
+of axes, there is a continuous cover in the Cartesian
+product order
+\[
+             h:X\times M_V\longrightarrow K
+\]
+where $X$ is a principal cone of a finite-alphabet free
+$H$-space. The two bits vanish exactly at the root $o$
+of $X$ and the team $V$, respectively. The root is
+isolated and there are finitely many terminals. At least
+one terminal $\tau$ is common, meaning that it is above
+every order cover of $o$. Put
+\[
+\begin{gathered}
+   M(c)=\Min(R\cap\up c),\qquad D=M(\amin),\quad U=M(\bmin),
+   \qquad B_0=B\setminus\{\bmin\},\\
+   n=|V|,\qquad E_i=V\setminus\{i\},\qquad
+   d_i=h(o,E_i),\qquad C_i(\lambda)=h(\lambda,E_i)
+\end{gathered}
+\]
+for terminals $\lambda$ of $X$. We have $n\ge3$, $n>|D|$,
+and $z\notin D\cup U$. The nontop elements of $A$ and of
+$B$ are antichains of atoms. Every point of $R$ dominates
+an atom on each axis. Thus $R$ has height at most three,
+and $D,U$ consist of coatoms. In particular any member
+of $R$ below two different coatoms is minimal in $R$.
+
+\begin{theorem}\label{agreement}
+For every $i\in V$,
+\[
+                 \big|\{C_i(\lambda):\lambda\in\Max X\}
+                                    \setminus\{z\}\big|\le1.
+\]
+\end{theorem}
+
+Each terminal row has entry $\amin$ at $V$ and $z$ at
+singletons. The bottom row has entry $\bmin$ at singletons.
+Each $x>o$ gives all members of $M(h(x,V))$ on facets.
+Indeed lift such a minimum from $(x,V)$, then return to row
+$x$ and a facet containing the answering team. Minimality
+preserves the value. In particular every terminal row
+contains every $\beta\in D$ on facets, and
+$C_i(\lambda)\in D\cup\{z\}$.
+Every $b\in B_0$ occurs as some $d_i$ by retreating a
+witness to a facet. Similarly each member of $M(d_i)$
+occurs at $E_i$ on a root cover, since every strict point
+of $X$ lies above a root cover. Consequently, if
+$C_i(\tau)=\beta\in D$, then $M(d_i)\subseteq\dn\beta$.
+
+\section{Two useful tests}
+
+\begin{lemma}\label{cap}
+If for each $\beta\in D$ one can choose a distinct
+$i_\beta$ such that $h(x,E_{i_\beta})\in\dn\beta\cup\{z\}$
+for every $x\in X$, then $F$ has a simplex cover.
+\end{lemma}
+\begin{proof}
+Replace $z$ by $\beta$ at every chosen facet $E_{i_\beta}$.
+This preserves monotonicity along rows since the only
+strict predecessor team of a facet is $V$ and the entry
+there is below $\beta$. It also preserves monotonicity
+in $X$ by the hypothesis. Old witnesses for nontop
+targets at unchanged entries are unchanged. The new
+entries are coatoms and $z$ is still reachable everywhere
+on a terminal row at a singleton. Thus the map is bounded.
+
+Take the finite pointwise order of these rows, adjoining
+a row with $\amin$ at $V$, $\beta$ at each chosen facet,
+and $z$ elsewhere. This row is greatest and has every lift.
+The bottom row remains least. Evaluation on the product
+of the row order with $M_V$ is bounded, using any
+representative for an old row.
+
+A finite order with both endpoints is covered by a simplex.
+Use a vertex for each interior point and two extra markers.
+Return the greatest point if a marker is missing or two
+incomparable interior points are missing. Otherwise return
+the greatest missing interior point, defaulting to the least
+point. Further deletions give all increases. Pull back the
+rows along this cover and take the simplex on the disjoint
+union of the two vertex sets. On teams using only one side
+use its projection bit on the pure chain. This gives all
+pure lifts by dropping the other side and, if necessary,
+shrinking further. The two bits are well defined since the
+first bit is zero only on the least row and the second
+only at $V$.
+\end{proof}
+
+Choose once and for all $i_\beta$ with $C_{i_\beta}(\tau)=\beta$
+for every $\beta\in D$. Write $b_\beta=d_{i_\beta}$.
+Call $\alpha\in U$ critical if there is no $a\in A$ such that
+\begin{equation}\label{test}
+  M(a)\subseteq\dn\alpha,\qquad
+  (\forall\beta\in D)(\exists q\in R)\
+                a,b_\beta\le q\le\alpha,\beta .
+\end{equation}
+At least one critical $\alpha$ exists by the simultaneous
+test of \cite[Theorem 1]{two}, since
+$M(b_\beta)\subseteq\dn\beta$ already holds. No critical
+$\alpha$ belongs to $D$. In fact, lift $\alpha$ from
+$(o,\{i_\alpha\})$ if $\alpha\in D$ and retreat to a root
+cover. Minimality above $\bmin$ preserves the singleton
+value. Every facet containing that singleton has value
+at most $\alpha$, and $E_{i_\alpha}$ also has value at
+most $\alpha$ by commonness of $\tau$. Thus the axis
+value and the prescribed facets give \eqref{test}.
+
+\begin{lemma}\label{two}
+For a critical $\alpha$ there are distinct root covers
+$x_v$, $v\in V$, satisfying
+\begin{equation}\label{pattern}
+    h(x_v,\{v\})=\alpha,\qquad
+    h(x_v,E_j)\le\alpha\quad\Longleftrightarrow\quad j\ne v .
+\end{equation}
+Any point $w$ above two different $x_v$ has $h(w,V)=\amin$.
+\end{lemma}
+\begin{proof}
+Lift on the indicated singleton and retreat as above.
+If all facets were at most $\alpha$, \eqref{test}
+would hold, proving the displayed pattern and distinctness.
+If $w\ge x_j,x_k$ for $j\ne k$ and $h(w,V)\ne\amin$,
+then all three axis entries are the same atom $a$.
+The two rows together give every comparison required
+in \eqref{test}, using the row whose exceptional position
+is different from the prescribed position. Hence
+$M(a)\nsubseteq\dn\alpha$. Choose a minimum $\delta$
+outside $\dn\alpha$. It must occur at $E_j$ in row $x_j$
+and at $E_k$ in row $x_k$. It must also occur in row $w$,
+which is impossible since at every facet one of the two
+earlier entries is in $R$ above $a$ and at most $\alpha$,
+so cannot be at most $\delta$.
+\end{proof}
+
+\section{A disagreement leaves just three vertices}
+
+Suppose that $C_i(\lambda)=\beta$ and $C_i(\nu)=\gamma$
+are distinct members of $D$. By \cite[Theorem 1]{common}
+no common terminal gives a nontop value there.
+In particular both terminals are noncommon. The least
+restriction $p_\lambda=o\rr\overline\lambda$ omitting
+$\lambda$ covers $o$, loses just $\lambda$, and is the
+only root cover missing it. The analogous statement
+holds for $\nu$. These facts follow from least restrictions,
+since a cover missing $\lambda$ must equal $p_\lambda$.
+
+For later use, there are fixed values $a\ne\amin$ and $q$
+such that every $x>o$ seeing two terminals with different
+nontop entries at $E_i$ satisfies
+\begin{equation}\label{pair}
+                  h(x,V)=a,\qquad h(x,E_i)=q .
+\end{equation}
+Indeed, the right closure $c$ of \cite[Section 3]{facet}
+is increasing, extensive, preserves terminals and has
+$c(o)>o$ under our hypothesis. Thus $h(c(x),E_i)$
+is below two different coatoms and is minimal in $R$.
+It dominates both $h(c(o),E_i)$ and $h(x,E_i)$, which
+must therefore equal it. This gives a single $q$ for
+all such pairs. Its axis value must be an atom since
+the two coatoms are distinct members of $D$. Comparing
+with $c(o)$ proves the assertion about $a$ too.
+
+Fix a critical $\alpha$ and its $x_v$. At most one of
+them sees both $\lambda,\nu$. Indeed, apply the exact
+facet theorem \cite[Theorem 11]{exact} at $o$ to the
+chosen covers together with $p_\lambda,p_\nu$.
+It gives an increasing map from a simplex to $X$,
+preserving terminal supports exactly, with these covers
+on specified facets. Each of the two terminals occurs
+on precisely one vertex since a facet misses it.
+If two of the $x_v$ see both terminals, the intersection
+of their specified facets still contains those two
+vertices. Its image has axis value $\amin$ by
+Lemma~\ref{two} and $a$ by \eqref{pair}, a contradiction.
+
+Hence $3\le n\le3$. Both $p_\lambda,p_\nu$ belong to
+the three marked covers. This holds for \emph{each} pair
+of disagreeing terminals and for \emph{each} critical
+$\alpha$. Since $n>|D|$ we have $D=\{\beta,\gamma\}$.
+Write
+\[
+       P=\{\xi:C_i(\xi)=\beta\},\qquad
+       Q=\{\xi:C_i(\xi)=\gamma\}.
+\]
+Every terminal in $P\cup Q$ is noncommon and its own
+deletion gives a distinct marked cover, so
+$2\le |P|+|Q|\le3$. The other two indices are precisely
+$i_\beta,i_\gamma$, since $C_i(\tau)=z$.
+
+If both sets are singletons, every terminal except possibly
+the sole member $\lambda$ of $P$ gives $\beta$ at $E_{i_\beta}$.
+Indeed every terminal row must use $\beta$ somewhere
+and $E_{i_\gamma}$ permits only $\gamma$ or $z$ by
+\cite{common}. Hence every point seeing any terminal
+other than $\lambda$ gives at most $\beta$ there.
+The part seeing only $\lambda$ is the singleton
+$\{\lambda\}$ by the removal theorem \cite[Theorem 3]{remove},
+using $o\prec p_\lambda$. At that terminal the entry
+is $\beta$ or $z$. The same argument works for $\gamma$.
+Lemma~\ref{cap} now gives a contradiction.
+
+\section{Three disagreeing terminals}
+
+It remains to treat $|P|=2$, $|Q|=1$, after interchanging
+the names if needed. For any critical $\alpha$ both
+deletions of members of $P$ see a terminal from each set
+and so give $a,q$ in \eqref{pair}. Thus $q\le\alpha$
+by \eqref{pattern}, and the deletion of the sole member
+of $Q$ is $x_i$. Write $j=i_\beta$, $k=i_\gamma$.
+
+The two rows $x_j,x_k$ have axis entry $a$.
+As in Lemma~\ref{two}, there is a unique
+$\delta\in M(a)\setminus\dn\alpha$. It occurs at $E_j$
+in row $x_j$ and at $E_k$ in row $x_k$, and persists
+there at any advance retaining $a$ at $V$. In particular
+$\delta\le\beta,\gamma$. We claim
+\begin{equation}\label{uniform}
+        M(a)=\{q,\delta\},\qquad
+                      d_j,d_k\le q\le\alpha,\beta,\gamma.
+\end{equation}
+Let $u=o\rr\overline\tau$, the least restriction omitting
+the common terminal. It still sees all of $P\cup Q$.
+Both $x_j\rr\overline\tau$ and $x_k\rr\overline\tau$
+dominate $u$ and still see both types. Hence all three
+points have axis entry $a$ by \eqref{pair}. Persistence
+and minimality give $h(u,E_j)=h(u,E_k)=\delta$.
+The remaining facet gives $q$, which is minimal in $R$.
+This proves the assertion about $M(a)$. The entry
+$h(x_k,E_j)$ is above $a,d_j$ and below the two distinct
+coatoms $\alpha,\beta$. Thus it is a minimum above $a$
+and must be $q$. Use $h(x_j,E_k)$ for the other comparison.
+
+\subsection*{Applying the finite construction}
+
+We check the sufficient test of \cite[Theorem 1]{branch}
+for all $\alpha\in U$. Its kinds $s$ are prescribed
+$\eta\in D$ with $(b_s,C_s)=(d_{i_\eta},\eta)$,
+and free $b\in B_0$ with $(b_s,C_s)=(b,z)$.
+The test first asks for $a_s\in A$ and $\delta_s\in R$
+such that
+\[
+    a_s,b_s\le\delta_s\le C_s,\qquad a_s\le\alpha,\qquad
+    M(a_s)\subseteq\dn\alpha\cup\{\delta_s\}.
+\]
+For every other prescribed kind $\eta$ one needs
+$w\in R$ with $a_s,b_\eta\le w\le\alpha,\eta$.
+When $\delta_s\nleq\alpha$, each
+$\delta_s<t<z$, $t\ne C_s$, requires $w\in R$ with
+\begin{equation}\label{w}
+      a_s\le w\le\alpha,t,\qquad
+                         \bmin\le t\text{ or }b_s\le w,
+\end{equation}
+except that free kinds need no check for $t\in D$.
+
+For noncritical $\alpha$ use \eqref{test}, setting
+$\delta_s$ to the corresponding comparison witness for a
+prescribed kind and to $\alpha$ for a free kind. We have
+$a_s\le\alpha$ since the minima above $a_s$ are nonempty.
+
+For critical $\alpha$, choose $v=i_s$ for a prescribed
+kind and any $v$ with $d_v=b_s$ for a free kind. Take
+$a_s=h(x_v,V)$ and $\delta_s=h(x_v,E_v)$. The pattern
+\eqref{pattern}, commonness of $\tau$, and occurrence of
+all minima on facets give the initial conditions, using
+the same row for other prescribed positions.
+For prescribed $s$ we have $a_s=a$ and $\delta_s=\delta$.
+For $t\in D$ use $w=q$ by \eqref{uniform}.
+
+Finally, if $t\notin D$ lift $t$ from $(x_v,E_v)$.
+The strict inequality $\delta_s<t<z$ makes $\delta_s$
+minimal in $R$. An answer keeping $E_v$ cannot raise the
+axis entry to $\amin$, since $t\notin D$ and $t<z$.
+It cannot retain $a_s$ either, since $\delta_s$ is the
+unique minimum above $a_s$ outside $\dn\alpha$ and its
+occurrence must persist. Thus the answer omits a further
+index $\ell$. Use $w=h(x_v,E_\ell)$ in \eqref{w}. If
+$\bmin\nleq t$, the bottom entry at the answering team
+dominates $d_v,d_\ell$ and is at most $t$, forcing
+$d_v=d_\ell$. All checks pass. The finite construction
+gives the forbidden cover and proves Theorem~\ref{agreement}.
+\hfill$\square$
+
+\subsection*{The remaining obstruction}
+
+By Lemma~\ref{cap}, for some $\beta\in D$ every position
+at which a common terminal gives $\beta$ must also give
+a value incomparable with $\beta$ on a strict row.
+This value is a coatom. Indeed it dominates an entry
+at a root cover which is below $\beta$, so it cannot
+be a minimum in $R$. At every terminal above this strict
+row the entry must be $z$ by Theorem~\ref{agreement}.
+The argument leaves open precisely how to handle such
+entries together across the rows. The unrestricted
+uniqueness question also remains open.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{two}\emph{Two pure chains and a finite test for a cover},
+\texttt{two-pure-chains.pdf}.
+\bibitem{exact}\emph{Preserving restrictions to terminal colours in the Medvedev uniqueness problem}, supplied research note,
+\texttt{ml-exact-restrictions.tex}.
+\bibitem{remove}\emph{Removing a terminal},
+\texttt{removing-a-terminal.pdf}.
+\bibitem{facet}\emph{Disagreement on facets and the number of vertices},
+\texttt{facet-disagreement.pdf}.
+\bibitem{branch}\emph{A construction with two branching axes},
+\texttt{branching-axes.pdf}.
+\bibitem{short}\emph{A short intermediate fibre},
+\texttt{short-fibre.pdf}.
+\bibitem{common}\emph{Agreement at a common terminal},
+\texttt{common-agreement.pdf}.
+\end{thebibliography}
+\end{document}

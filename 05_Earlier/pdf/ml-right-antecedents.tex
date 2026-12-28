@@ -1,0 +1,922 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\R}{\mathcal R}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\tp}{\operatorname{tp}}
+\title{Lifting right antecedents on finite simplices\\
+and a limit on existential definitions}
+\author{Research note}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. We extend a simultaneous finite realization
+theorem for $H$ by allowing arbitrary right formulas as antecedents
+in the class evaluated exactly at all teams. The proof decomposes
+the failure of a right formula on a product into failures in
+individual factors with a common bound on their total weight.
+A finite tree of substitutions then supplies approximations from
+below to extensions satisfying such formulas. We also show that
+even existential quantification over additional persistent letters
+does not give a definition of $(p\to q)\to q$ by the extended
+class of hypotheses on all finite simplices. We also prove an
+addition law for the minimum weight of unproved substitution
+instances up to equivalence. Under strict inclusion this minimum
+can grow exponentially in the number of added markers.
+\end{abstract}
+
+\section{The extension}
+A simplex consists of the nonempty subsets of a finite nonempty
+set ordered by reverse inclusion. We call its points teams.
+Valuations are persistent under passage to nonempty subteams.
+The logic of these frames is $\ML$. Throughout, $H$ is a
+structurally complete intermediate logic with the disjunction
+property. We use $H\subseteq\ML$ from Wojtylak \cite{woj}.
+
+A right formula is generated from $\top,\bot$ by $\land,\lor$
+and the rule $A\to R$ with arbitrary $A$ and right $R$.
+Use the weights
+\[
+ b(\bot)=b(\top)=1,\quad b(R\land S)=\max(b(R),b(S)),\quad
+ b(R\lor S)=b(R)+b(S),\quad b(A\to R)=b(R).
+\]
+Substitution for letters preserves this weight. On a simplex
+a failed right formula has a failing subteam of size at most
+its weight. For a failed implication shrink a witness for the
+failure of its consequent, retaining its premise. For a failed
+disjunction take the union of two witnesses. This also shows
+that two valuations agreeing on teams of size at most $b(R)$
+agree on $R$ everywhere.
+
+Partition the letters into lower and upper letters, written
+$d$ and $u$ respectively. Write $p$ for any letter and $R$
+for a right formula. Use the least classes given by
+\[
+\begin{array}{rcl}
+ B&::=& d\mid R\mid B\land B\mid B\lor B\mid R\to B,\\
+ K&::=& u\mid R\mid K\land K\mid P\to K,\\
+ G&::=& p\mid R\mid K\mid G\land G\mid G\lor G\mid B\to G,\\
+ P&::=& p\mid R\mid P\land P\mid P\lor P\mid G\to P .
+\end{array}
+\]
+The last rule for $B$ extends the regular-guard rule of
+\cite[Corollary 4]{joint}. Repetitions of a symbol in a
+production stand for independent choices.
+
+\begin{theorem}\label{main}
+For any prime theory of the free $H$-algebra, any finite list
+of its members of class $G$ and any finite list of formulas of
+class $P$ absent from it are simultaneously realized as truths
+and omissions at the root of a finite simplex. In particular
+$H$ and $\ML$ agree on $P$.
+\end{theorem}
+
+A right antecedent need not have a least extension satisfying
+it. For instance two vertices disagreeing on $a$ give two
+incomparable minimal extensions satisfying $\neg a\lor\neg\neg a$.
+Our proof uses different extensions for different requests.
+It covers tests such as $A\to(\neg a\lor\neg\neg a)$ even when
+$A$ contains all the letters being evaluated.
+
+\section{How a product can fail a formula}
+
+Take any finite list of pointed Kripke models. A point of their
+product retains a nonempty set of coordinates and an accessible
+point in each. Successors can delete coordinates and advance
+the remaining ones independently. At a tuple a letter holds
+when it holds at every retained coordinate. We use the root
+retaining every coordinate at its original point. Pure tuples
+retain just one coordinate.
+
+For a finite alphabet and a depth $m$, let the type of a
+point be its set of truths of implication depth at most $m$
+on that alphabet, with one representative per equivalence
+class over all Kripke models. There are finitely many
+representatives. At depth zero this follows from the lattice
+operations. At the next depth take lattice combinations of
+letters and arrows between earlier representatives.
+
+Inclusion of types is preserved by the product operation.
+Indeed if $\tp_m(x)\subseteq\tp_m(y)$ with $m>0$, every
+$(m-1)$-type accessible at $y$ occurs above $x$. Its absence
+would be detected by the implication from the conjunction of
+its true representatives to the disjunction of its false ones.
+Match the retained coordinates of each successor in this way,
+and apply induction to obtain equality of the product types
+at depth $m-1$. Together with inclusion on letters this gives
+the claim. In particular for a fixed number $j$ of factors,
+truth of an arbitrary formula $A$ at their product is a finite
+union of conditions
+\[
+               x_1\Vdash A_1,\ldots,x_j\Vdash A_j .
+\]
+Use types at the depth of $A$ on its alphabet, and for each
+tuple of types giving truth take the conjunction of the true
+representatives of each coordinate. The same lists work for
+all choices of models.
+
+\begin{lemma}\label{cost}
+For each right formula $R$ there is a finite list of nonempty
+tuples of right formulas $(S_1,\ldots,S_j)$, independent of
+the number of factors, such that
+\[
+           \sum_{i=1}^j b(S_i)\le b(R).
+\]
+The product omits $R$ exactly when one listed tuple can be
+assigned to $j$ distinct coordinates, each omitting its
+assigned formula. The only tuple of length one needed is $(R)$.
+\end{lemma}
+\begin{proof}
+The constant cases use the pure test. For conjunction take
+the union of the lists. For disjunction combine a tuple from
+each list in all ways, identifying any matching of slots from
+the two tuples. At identified slots take the disjunction of
+the two tests. These are exactly the possible overlaps of
+two witnesses to failure. The total weights satisfy the claimed
+bounds.
+
+For $A\to R_0$ choose a successor forcing $A$ and omitting
+$R_0$. Keep only the factors used by a failure tuple
+$(S_1,\ldots,S_j)$ for $R_0$. Failure persists by this tuple,
+and $A$ persists by deletion. For each of the finite conditions
+$(A_1,\ldots,A_j)$ describing truth of $A$ on $j$ factors
+put
+\[
+                    (A_1\to S_1,\ldots,A_j\to S_j)
+\]
+on the new list. For the condition realized by the chosen successor, each
+implication fails at its original coordinate. Conversely,
+take witnesses to the listed failures independently in the
+specified factors and discard all other factors. The resulting
+tuple forces $A$ and omits $R_0$. The weight does not increase.
+
+At each stage apply the description to a one-factor product.
+A one-slot failure always gives failure of the parent on
+that pure factor, and a pure failure always implies failure
+on the product by persistence. Thus we may replace all
+one-slot entries by the single test specified in the lemma.
+\end{proof}
+
+Write $M(R)$ for the finite set of individual tests in all
+tuples of length at least two. Each has strictly smaller weight
+than $R$. If a product satisfies $R$, record in each coordinate
+$R$ itself and all the members of $M(R)$ true there. Keeping
+these truths in the respective coordinates suffices for
+truth of $R$ on the product, by the lemma. In particular no
+bound on the eventual number of coordinates is needed when
+preparing the lists.
+
+\section{The finite tree}
+
+We recall the data from \cite[Lemma 4]{blocks}. Write $X$
+for the ordered space of prime theories of the free $H$-algebra
+on a countable alphabet, $o=H$. Give it the topology of
+membership and omission. A finite tree has a substitution
+$\sigma_v$ at each node $v$, with
+$\sigma_w=\gamma_w\sigma_v$ on each edge to a child $w$.
+The output point of $v$ is $x_v=\sigma_v^{-1}o$.
+
+Reserve a disjoint finite simplex on extra vertices at each
+node. Its union with the blocks of the children is the block
+$B_v$. At every nonempty $Y\subseteq B_v$ the construction
+assigns an input point $t_v(Y)\in X$. At the whole block it
+is $o$. At a proper team take the product with deletion of
+the nonempty parts, using the actual simplex theory on the
+extra face and
+$\gamma_w^{-1}t_w(Y\cap B_w)$ on each child part.
+These products of theories are computed using their canonical
+cones. We use their membership in $X$ and the other product
+properties proved in \cite[Lemma 3]{blocks}.
+At the root put $h(Y)=\sigma_{\rm root}^{-1}t_{\rm root}(Y)$.
+Then $h(B_v)=x_v$ and $h$ is increasing under passage to
+subteams. The extra faces can be chosen so that all specified
+right formulas agree with $h$ in the valuation reading letters
+by membership in $h$. On teams containing no entire block
+every formula agrees with $h$.
+
+Here are two facts about successors used below. First, the
+inverse image map of a substitution lifts extensions of
+prime theories. Given $z\supseteq\gamma^{-1}x$, adjoin
+$\gamma z$ to $x$ while excluding the images of formulas
+outside $z$. An obstruction would put the image of an
+implication from a finite conjunction in $z$ to a disjunction
+of omissions in $x$, contrary to primality of $z$. Prime
+filter separation gives the lift. Second, every extension
+of a product theory in $X$ is the theory of an actual successor
+tuple. The set of successor theories is compact, by compactness
+of the cones, the finite choice of retained sets and continuity
+of the type calculation. Any omitted extension would be
+separated from it by a finite conjunction of required truths
+and a finite list of omissions. The corresponding implication
+would hold at the root of the product and fail at that
+extension. The argument also applies to a finite simplex
+in place of a canonical factor.
+
+Fix a finite type at the output, meaning a finite alphabet
+and a depth, and a finite list of right antecedents. At the
+root take a finite input type large enough to read the images
+under the root substitution of all output representatives.
+At each child choose a type large enough to read the
+$\gamma_w$-images of all representatives for the parent type.
+Thus type inclusion passes backwards along an edge. Write
+$\preceq_v$ for inclusion of the chosen input types at $v$.
+
+At a node $v$ keep a finite family of finite sets $D$ of
+right formulas in the input language. Each $D$ is a single
+request to make all its members true together. At the root
+start with the singleton requests $\{\sigma_{\rm root}R\}$
+for the listed antecedents. At each node discard members
+already in $o$, omitting empty requests. Do not split the
+remaining sets into singleton requests.
+
+For each remaining $D$ and each $v$-type of a point of $X$
+containing $D$, add a child $w$ for which $\gamma_w^{-1}o$
+has this type and contains $D$. This is possible by structural
+completeness applied to the implication whose premise is
+the conjunction of $D$ and the true type representatives
+and whose conclusion is the disjunction of the omitted
+representatives. The indicated point refutes the implication.
+Allow also the ordinary witness children of \cite[Theorem 2]{joint},
+each gaining a new member of a fixed finite list of output
+formulas. Every edge preserves all truths in the output
+theory $x_v$.
+
+On \emph{every} edge to a child pass down, for every remaining
+$D$, all the requests
+\[
+       \gamma_w(D\cup L),\qquad
+                 L\subseteq\bigcup_{R\in D}M(R).
+\]
+We keep the ancestry of the requests, even if two of them
+happen to be identical. Each inherited request retains the
+images of all still unmet members of its parent. Every addition
+has weight strictly smaller than the maximum parent weight.
+
+\begin{lemma}\label{finite}
+The resulting tree is finite.
+\end{lemma}
+\begin{proof}
+It is finitely branching. On a hypothetical infinite branch
+only finitely many edges are ordinary witness choices, by
+strict gains in the fixed output list. Each other edge is
+chosen to settle one request. Some initial request therefore
+has descendants selected infinitely often along this branch.
+
+Take any request with infinitely many such selections and
+maximum weight $k$. Follow the branch to the first selection
+among its descendants, allowing selection of the request
+itself. On the next node all original members have become
+theorems under the intervening substitutions. Indeed every
+one of them persisted in the selected descendant unless
+already a theorem. The same substitutions along the branch
+apply to every other descendant of the request. Consequently
+all its surviving descendant requests at that next node
+have maximum weight strictly less than $k$. The only other
+members were added as smaller tests, and substitution
+preserves their weight. There are finitely many requests at
+that node, so one of these descendants must again have
+infinitely many selections below it. Descent in positive
+integers is impossible. The tree is finite by K\"onig's lemma.
+\end{proof}
+\section{Lifting below an extension}
+
+\begin{lemma}\label{back}
+At a node $v$, let $D$ be a request received there, and
+let $\varnothing\ne Y\subseteq B_v$. If $y\in X$ extends
+$t_v(Y)$ and contains $D$, there is a nonempty $Z\subseteq Y$
+such that
+\[
+                     D\subseteq t_v(Z),\qquad t_v(Z)\preceq_v y.
+\]
+\end{lemma}
+\begin{proof}
+Induct upwards from the leaves. Discard theorems from $D$.
+If it becomes empty take $Z=Y$. If $Y=B_v$ use the child
+chosen for $D$ and the type of $y$. Its entire block is a
+proper subteam with the specified theory in the input
+language of $v$.
+
+Otherwise lift $y$ to a successor of the product tuple for
+$Y$. Each retained coordinate satisfies every $R\in D$.
+In that coordinate record $D$ together with precisely the
+additional tests in $\bigcup_{R\in D}M(R)$ true there.
+If the extra face is retained, take its actual successor
+subteam, using the compactness observation above. For each
+retained child $w$, lift the chosen coordinate extension to
+a point above $t_w(Y\cap B_w)$ by the inverse image property.
+It contains the $\gamma_w$-image of the recorded request.
+By construction this is a request received at $w$.
+The induction hypothesis gives a nonempty subteam of
+$Y\cap B_w$ which satisfies that request and has type
+included in the type of the lifted point.
+
+Take the union of the obtained subteams. It is nonempty
+and still proper in $B_v$. The inverse images on the edges
+preserve inclusion of the specified types, so the type
+of the new product is included in that of $y$. For each
+$R\in D$ all the recorded truths are retained. Lemma~\ref{cost}
+therefore gives truth of $R$ in the new product. This
+finishes the induction.
+\end{proof}
+
+\begin{corollary}\label{backroot}
+For any listed right antecedent $R$ and any $y\supseteq h(Y)$
+with $R\in y$, there is a nonempty $Z\subseteq Y$ with
+$R\in h(Z)$ and output type included in the output type of $y$.
+\end{corollary}
+\begin{proof}
+Lift $y$ along the root substitution, use Lemma~\ref{back}
+on the corresponding singleton request and take the inverse
+image back to the output language.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Choose a root substitution by structural completeness applied
+to the implication from the conjunction of requested truths
+to the disjunction of requested omissions. Use the ordinary
+witness children of \cite[Theorem 2]{joint} at every node,
+including the additional nodes in Section 3. Explicitly,
+for each missing $G\to P$ in the last rule of the chosen
+parses, use the node itself when $G$ is true, and otherwise
+choose a further substitution making $G$ true and $P$ false.
+There is a strict gain in the finite list of these premises
+at every such proper step.
+
+Include all right antecedents in the $B$ rules among the
+initial requests and all right coefficients among the tests
+calibrated on the extra faces. Choose the output type to
+include all indicated $B$ subformulas up to equivalence.
+Use membership in $h$ for lower letters. Make an upper
+letter true on $Y$ if its membership holds on every nonempty
+$Z\subseteq Y$ that is a whole block or contains no whole
+block. Call these $Z$ test teams. As in \cite[Lemma 1]{joint},
+the right coefficients agree with $h$ everywhere, since the
+extra faces can be chosen larger than their weights. At
+test teams the two assignments agree on letters, and on
+teams containing no whole block they agree with $h$ on all
+formulas.
+
+We now have $Y\Vdash B$ iff $B\in h(Y)$ for every indicated
+$B$. The only new case is $R\to B'$. Membership implies
+truth by persistence and induction. In case of nonmembership
+choose $y\supseteq h(Y)$ containing $R$ and omitting $B'$.
+Corollary~\ref{backroot} gives $Z\subseteq Y$ whose theory
+contains $R$ and still omits $B'$, by the output type choice.
+By induction this refutes the implication at $Y$.
+
+For clarity the remaining simultaneous induction gives
+\begin{align*}
+ (\forall Z\subseteq Y\text{ a test team},\ K\in h(Z))
+        &\ \Longrightarrow\ Y\Vdash K,\\
+ G\in h(Y)&\ \Longrightarrow\ Y\Vdash G,\\
+ B_v\Vdash P&\ \Longrightarrow\ P\in x_v.
+\end{align*}
+For $P\to K$ test any subteam forcing $P$. Every test team
+in it forces $P$, hence contains $P$ in its theory, by the
+third assertion at whole blocks and by full agreement at
+the other test teams. Thus each contains $K$ and the first
+assertion applies to the consequent. For $B\to G$ use exact
+agreement on $B$ on every subteam. For a missing $G\to P$
+use the witness block with $G$ present and $P$ absent.
+The lattice cases follow from primality, using only conjunction
+in the first assertion. Membership of $K$ at $Y$ gives its
+membership at every test team inside $Y$ by persistence.
+These facts give the assertions and hence the required
+realization at the root. Taking a single omission at $H$
+proves the agreement statement.
+\end{proof}
+
+\section{A limitation on replacing an ordinary antecedent}
+
+Put every letter in the lower class. Then $K$ consists of
+right formulas, and $G$ is generated by letters, right formulas,
+lattice operations and $B\to G$. In particular the extra
+hypothesis
+\[
+                         U(p,q)=(p\to q)\to q
+\]
+of \cite[Theorem 8]{joint} is not covered by its displayed
+parse. There is a stronger obstruction.
+
+\begin{proposition}\label{ramsey}
+There is no all-lower $G(p,q,\vec r)$ of the extended grammar
+such that on every finite simplex, for every valuation of $p,q$,
+the root forces $U(p,q)$ exactly when the valuation can be
+expanded on that same simplex to force $G$ at the root.
+\end{proposition}
+\begin{proof}
+Suppose such a formula is given. Fix a parse, and let $k\ge1$
+bound the weights of all the indicated right expressions.
+Take $d>k$, $d\ge 2$. On a sufficiently large finite simplex let
+\[
+             Y\Vdash p\ \Longleftrightarrow\ |Y|\le d,
+       \qquad Y\Vdash q\ \Longleftrightarrow\ |Y|<d.
+\]
+Every failure of $q$ contains a $d$-element subteam forcing
+$p$ and omitting $q$. Thus $U$ holds. Take an expansion
+forcing $G$. By the finite Ramsey theorem there is a set
+$T$ of $d+1$ vertices such that for each $1\le j<d$ the
+truth vector of all letters of the formula on a $j$-element
+subset of $T$ depends only on $j$. This uses finitely many
+colours and finitely many applications of the theorem.
+In particular any two such subteams of the same size have
+isomorphic valued cones. The team $T$ still forces $G$.
+
+Use a $d$-element subset $T'$ of $T$ as the new simplex.
+On all proper teams keep the old values. At $T'$ use the
+letter values at $T$. This defines a persistent valuation.
+The right expressions at the new root have exactly their
+old values at $T$. A failure has a witness of size at most
+$k$, and such a witness can be copied in either direction
+by the homogeneity just obtained.
+
+Every indicated $B$ has the same value at the new root as
+at $T$. For $R\to B'$ in the induction, truth transfers by
+the root agreements and the unchanged proper subteams.
+If the implication fails at $T$, a witness of size less
+than $d$ may be copied into $T'$. If its size is at least
+$d$, then $R$ holds already at $T$. Otherwise it would have
+a failing witness of size at most $k$ which could be copied
+into that large witness. Also $B'$ fails at $T$ by persistence
+of truth. The new root thus witnesses the failure by induction.
+
+Finally truth of $G$ transfers from $T$ to the new root.
+For $B\to G'$ use exact agreement on $B$ there and unchanged
+values at all proper teams. Lattice operations and letters
+give the other cases. Yet the new root omits both $p$ and
+$q$, and all its proper teams force $q$. It forces $p\to q$
+and refutes $U$, contrary to the assumed definition.
+\end{proof}
+
+The proposition concerns definitions at the root on a fixed
+simplex with the original $p,q$ held fixed. It does not settle
+the existence of a different simplex satisfying a given list
+of conditions. In particular it does not rule out a proof of
+uniqueness by changing the model and the original valuation
+simultaneously.
+
+\section{Why the descent stops at right antecedents}
+
+Lemma~\ref{cost} alone extends to arbitrary formulas by giving
+each letter weight one and using its pure test, since the
+product valuation is conjunctive. Lemma~\ref{finite} uses the
+further fact that weights do not increase under substitutions.
+For an exposed letter its image can have arbitrarily large
+weight. Even semantic bounds on the size of witnesses cannot
+be assigned to letters on simplices. A letter can be true
+precisely on the proper teams of an arbitrarily large simplex.
+
+For comparison, suppose one only needs to make a consistent
+finite conjunction $D$ of clauses $A\to p$ and $C\to\bot$
+true at a free root. It has a projective substitution of
+weight one on each letter. Choose a Boolean model $\epsilon$
+of $D$ and set
+\[
+ \delta p=
+ \begin{cases}
+       D\to p & \epsilon(p)=1,\\
+       (D\to p)\land\neg\neg D & \epsilon(p)=0
+ \end{cases}
+\]
+on its letters, fixing the other letters. Under $D$ this
+substitution is the identity. At Boolean assignments failing
+$D$ it returns $\epsilon$. Thus $\delta C$ is classically
+impossible for each negative clause, and $\neg\delta C$ is
+intuitionistically provable. For every $A\to p$, identity
+under $D$ gives $\delta A\to(D\to p)$. If $\epsilon(p)=0$,
+then $\delta A$ classically entails $D$, so $\delta A$ entails
+$\neg\neg D$ intuitionistically as well. This proves $\delta D$.
+Hence $\delta F\in H$ iff $D\to F\in H$.
+
+This observation does not furnish such substitutions for
+the other simultaneous requests. For example on a three-vertex
+simplex let $p$ hold precisely on singletons, and let $q,r$
+divide those singletons into two nonempty parts, both false
+on larger teams. The root forces $p\to(q\lor r)$ while
+omitting both $p\to q$ and $p\to r$. No substitution making
+the first formula a theorem and keeping both omissions can
+send $p$ to a formula of weight one. Indeed a formula of weight
+one is a conjunction of clauses of the above form, by currying
+and splitting conjunctions in the consequent. If consistent
+it has the indicated projective substitution, so disjunction
+at the free root forces one of the two implications to be a
+theorem. If inconsistent both are theorems. Thus even this
+simple demand prevents a uniform use of weight-one images.
+It remains open in this argument whether the required
+simultaneous descent can be obtained by another measure.
+
+
+\section{Preserving a root omission}
+
+The same obstruction persists with an additional omission,
+provided auxiliary letters in that omission occur only inside
+right formulas. This qualification matters when fresh names
+are used in the conclusion of a reduction.
+
+\begin{proposition}\label{anchored}
+Let $G$ be all-lower as in Proposition~\ref{ramsey}, and let
+$W$ be a lattice expression in $p,q$ and right formulas, which
+may involve the auxiliary letters. There is no such pair giving
+the equivalence
+\[
+ U(p,q)\text{ holds at the root}
+ \quad\Longleftrightarrow\quad
+ \text{some expansion forces $G$ and omits $W$ there}
+\]
+on every finite simplex with arbitrary given values of $p,q$.
+\end{proposition}
+\begin{proof}
+Use the same threshold assignment as before on a sufficiently
+large set $V$. Include the right leaves of $W$ in the weight
+bound $k$. In a witnessing expansion, let $K$ be the union
+of one small failing subteam for each right leaf of $W$
+false on $V$. Its size is bounded in advance by the sum of
+the weights of those leaves.
+
+Outside $K$ take a set $T$ of size $d+1$ homogeneous on
+all sizes $1,\ldots,d-1$ relative to $K$. Specifically, for
+each $L\subseteq K$ the letter values on $L\cup Z$ depend
+only on $L$ and $|Z|$ whenever $Z\subseteq T$ and $|Z|<d$,
+excluding the empty team. This follows again by finite Ramsey,
+using the simultaneous lists over the boundedly many $L$.
+At $K\cup T$ the hypothesis holds by persistence, and $W$
+still fails. Its failed right leaves keep their witnesses,
+and $p,q$ are both false there.
+
+Delete one vertex of $T$, leaving a set $Y$ of size $d$.
+On the simplex on $K\cup Y$ pull back the letters by the map
+\[
+ f(X)=
+ \begin{cases}
+ X\cup T &Y\subseteq X,\\
+ X       &Y\nsubseteq X.
+ \end{cases}
+\]
+It is monotone. We compare new values at $X$ with old ones
+at $f(X)$. If $Y\nsubseteq X$ the cone is unchanged.
+If $Y\subseteq X$, a small witness to a failed right expression
+can be copied in either direction, fixing its part in $K$
+and copying its part in $T$ by homogeneity. Thus all indicated
+right values are exact.
+
+Induct for exact agreement on $B$. For $R\to B'$ the
+direction from old truth to new truth follows from monotonicity
+of $f$ and induction. For the converse let $Z\subseteq f(X)$
+be an old witness at a changed team. If $|Z\cap T|<d$, copy
+it into $X$ keeping its $K$-part. The copied cone is unchanged
+and isomorphic to the original one. Otherwise $Z\cup T$
+still forces $R$. A small witness to the contrary could be
+copied into $Z$ since $k<d$. It still omits $B'$ by
+persistence of truth, and is $f(Y\cup(Z\cap K))$.
+The induction hypothesis supplies the needed witness in $X$.
+
+Thus $G$ transfers by induction at every team, and $W$ is
+still omitted at the new root. Yet $Y$ itself now omits
+$p,q$ and forces $p\to q$, refuting $U$. The equivalence
+was required for every valuation of the two original
+letters, so it applies also to these new values.
+\end{proof}
+
+\section{An exact lower bound for substitutions}
+
+There is a separate quantitative obstruction, conditional on
+strict inclusion. To disregard any complexity confined to
+right formulas put
+\[
+\begin{gathered}
+ w(p)=1,\qquad w(\bot)=w(\top)=0,\qquad
+ w(F\to G)=w(G),\\
+ w(F\land G)=\max(w(F),w(G)),\qquad
+ w(F\lor G)=w(F)+w(G).
+\end{gathered}
+\]
+Thus $w=0$ characterizes right formulas syntactically.
+For $A\notin H$ define
+\[
+ \mu_H(A)=
+  \min\{ w(F):\ \sigma A\notin H,\
+                       (\sigma A\leftrightarrow F)\in H\},
+\]
+allowing arbitrary substitutions and any additional letters in
+$F$. This minimum is finite, using the identity and $F=A$.
+
+For $x\in X$ write
+\[
+ c(x)=\{F:\ \text{every right $R$ such that }
+                              F\to R\in H\text{ belongs to }x\}.
+\]
+As in \cite[Section 2]{blocks}, this is the greatest extension
+agreeing with $x$ on right formulas and is increasing in $x$.
+To recall the filter argument, if $F,G\in c(x)$ and
+$F\land G$ entails a right $R$, first $G\to R\in x$,
+then $(G\to R)\to R\in x$ by $G\in c(x)$, whence $R\in x$.
+Primality follows by disjoining two missed right upper bounds.
+The remaining assertions follow from the definition.
+
+\begin{lemma}\label{protected}
+If $F$ fails at a product of points $x_i\in X$, there is
+a set of at most $w(F)$ coordinates such that $F$ still
+fails whenever these coordinates are held fixed and every
+other $x_i$ is independently replaced by any point of
+$[x_i,c(x_i)]$.
+\end{lemma}
+\begin{proof}
+For a failed letter keep one failing coordinate. Bottom
+needs none. For conjunction use a failed conjunct, and
+for disjunction take the union of the two sets.
+
+For failure of $A\to B$, choose a successor tuple retaining
+a set $J$ of coordinates with values $x'_i\supseteq x_i$,
+forcing $A$ and omitting $B$. Apply induction to $B$ on
+this tuple. Hold the indicated coordinates fixed at the
+original root. After any allowed changes form a successor
+on $J$ using $x'_i$ on those fixed coordinates and $c(x'_i)$
+on all others. This is possible since $c(x_i)\subseteq c(x'_i)$.
+It still forces $A$ by persistence and omits $B$ by induction.
+\end{proof}
+
+\begin{theorem}\label{width}
+If $H=\ML$, then $\mu_H(A)=0$ for every $A\notin H$.
+If $H\subsetneq\ML$, there is a fixed formula $S$ of weight
+$w(S)=1$ such that for every integer $m\ge1$, using only
+$\lceil\log_2 m\rceil$ additional marker letters, there is
+a formula $F_m$ with
+\[
+       F_m\in\ML\setminus H,\qquad
+                   \mu_H(F_m)=w(F_m)=m.
+\]
+In particular, $H=\ML$ iff $\mu_H$ has a finite uniform bound.
+\end{theorem}
+\begin{proof}
+If $A\notin\ML$, take a finite simplex refutation at its root.
+Map the Boolean assignments of finitely many fresh markers
+onto its vertices. For each original letter take the disjunction
+of the regular tests for containment in each team forcing
+the letter, with bottom for the empty disjunction. These are
+right formulas. On a simplex with a single vertex of each
+original label, giving it a chosen preimage assignment,
+the substitution reproduces the original model. Thus the
+instance is outside $\ML$ and hence outside $H$ and has
+weight zero.
+
+Conversely assume strict inclusion and take
+$L\in\ML\setminus H$. With $s$ fresh put
+\[
+                         S=(L\to s)\to s .
+\]
+It belongs to $\ML$ and setting $s=L$ shows that it is
+outside $H$. Choose regular guards $g_1,\ldots,g_m$ for
+a partition of the Boolean assignments of the new markers
+into nonempty classes, using $\top$ for one class if $m=1$.
+Set
+\[
+                   F_m=\bigvee_{i=1}^m (g_i\to S).
+\]
+It belongs to $\ML$. Each disjunct is outside $H$ by
+specializing the markers, so the disjunction property puts
+$F_m$ outside $H$. Its displayed weight is $m$.
+
+Suppose $\sigma F_m\notin H$. Each $\sigma(g_i\to S)$ is
+unproved. By structural completeness take $\gamma_i$ with
+$\gamma_i\sigma g_i\in H$ and $\gamma_i\sigma S\notin H$.
+Write $T=\ML$, a point of $X$ by the disjunction property
+of $\ML$, and set
+\[
+              x_i=\gamma_i^{-1}o,\qquad y_i=\gamma_i^{-1}T .
+\]
+We have $x_i\subseteq y_i\subseteq c(x_i)$, since $H$ agrees
+with $\ML$ on right formulas and they are closed under
+substitution. The agreement follows by induction on right
+formulas, uniformly under substitution, using structural
+completeness for a missing implication and the disjunction
+property of $\ML$ for joins.
+
+The product of the $x_i$ omits $\sigma F_m$. For each disjunct
+the pure $i$-th point is a witness against the implication.
+If just $x_i$ is replaced by $y_i$, the product forces
+$\sigma(g_i\to S)$. Indeed a successor forcing $\sigma g_i$
+cannot retain any other coordinate, since its pure projection
+there would force both $\sigma g_i$ and a disjoint $\sigma g_j$.
+On the remaining coordinate $\sigma S$ belongs to $y_i$
+by substitution closure of $\ML$. Thus changing any one
+coordinate suffices to make $\sigma F_m$ true.
+
+All product theories used here belong to $X$. The same
+conclusions apply to any $F$ equivalent in $H$ to $\sigma F_m$.
+Lemma~\ref{protected} therefore gives $w(F)\ge m$, proving
+the exact lower bound.
+\end{proof}
+
+The theorem rules out every fixed bound, even a bound imposed
+only after substitution and passage to equivalent formulas,
+if a strict candidate exists. For $m=2^k$ the bound is
+exponential in the number $k$ of added markers. The input
+formula varies with $m$. This argument neither forces an
+unbounded minimum for a single formula nor establishes a
+uniform upper bound independently of the uniqueness question.
+
+
+\section{The exact addition law}
+
+The particular separator in Theorem~\ref{width} is unnecessary
+for computing the effect of combining formulas on disjoint
+guards. The minimum itself is additive for this operation.
+In the following theorem the formulas $A_i$ may share all
+their letters.
+
+\begin{theorem}\label{sum}
+Suppose $A_1,\ldots,A_m\notin H$. Let $g_i$ be the regular
+tests for a partition of the assignments of fresh marker
+letters into $m$ nonempty classes. Then
+\[
+      C=\bigvee_{i=1}^m (g_i\to A_i)\notin H,\qquad
+                 \mu_H(C)=\sum_{i=1}^m\mu_H(A_i).
+\]
+\end{theorem}
+\begin{proof}
+Specializing the markers shows that each disjunct is unproved.
+Apply the disjunction property. For the upper bound choose
+minimizers $\theta_i,F_i$ for $A_i$, renaming their output
+letters away from all markers. Fix the markers and send each
+input letter $a$ of the $A_i$ to
+\[
+                    \bigvee_i (g_i\land\theta_i a).
+\]
+Under $g_i$ this agrees with $\theta_i$, since distinct guards
+are incompatible. The resulting instance of $C$ is equivalent
+in $H$ to $\bigvee_i(g_i\to F_i)$. It remains unproved by
+specialization and disjunction. This gives the upper bound.
+
+For the converse suppose $\sigma C\notin H$ and
+$F\leftrightarrow\sigma C\in H$. Write $D_i=\sigma g_i$.
+Each $D_i$ is a consistent regular formula, since
+$D_i\to\sigma A_i$ is unproved. Use the weight-one projective
+substitution $\gamma_i$ of Section 6 for $D_i$, written as a
+negation. It is the identity under $D_i$, proves $D_i$, and
+\[
+   \gamma_i E\in H\ \Longleftrightarrow\ D_i\to E\in H,\qquad
+                    w(\gamma_i E)\le w(E).
+\]
+In particular $x_i=\gamma_i^{-1}o$ contains $D_i$ and
+omits $\sigma A_i$.
+
+For arbitrary $z_i\supseteq x_i$ in $X$, truth at the product
+of their cones satisfies
+\[
+             \prod_i^*z_i\Vdash F
+       \quad\Longleftrightarrow\quad
+                 \sigma A_i\in z_i\ \text{for at least one }i.
+             \tag{1}
+\]
+Indeed a successor satisfying $D_i$ can retain only the
+$i$-th coordinate, and this pure coordinate is itself available
+and satisfies $D_i$. Product theories belong to $X$, so
+the equivalence with $\sigma C$ applies.
+
+Use the proof of Lemma~\ref{cost} for arbitrary formulas with
+weight $w$, allowing zero weights. A letter uses its one-slot
+test. None of the other inductive steps requires positivity
+of the weights for the total bound. We do not use strict
+decrease or a bound on the number of slots here. For the fixed
+$m$ factors, assign slots to distinct coordinates in every
+possible way, padding unused coordinates with $\bot$.
+Discard lists that do not witness failure at $(x_i)_i$.
+Any list witnessing failure at an extension tuple also witnesses
+it there, by persistence in the individual coordinates.
+We obtain finitely many lists $(Q_{\tau,1},\ldots,Q_{\tau,m})$
+such that
+\[
+ \begin{split}
+   &\sum_i w(Q_{\tau,i})\le w(F),\\
+   &\prod_i^*z_i\nf F\quad\Longleftrightarrow\quad
+        \exists\tau\ \forall i\quad Q_{\tau,i}\notin z_i
+                                      \qquad(z_i\supseteq x_i).
+ \end{split}                                                     \tag{2}
+\]
+Every $Q_{\tau,i}$ is implied by $\sigma A_i$ throughout the
+cone of $x_i$. Otherwise keep the other coordinates at $x_j$
+and vary coordinate $i$ alone. Equations (1) and (2) would
+give opposite answers.
+
+Fix $i$ and put $a_i=\mu_H(A_i)$. There is a point
+$z_i\supseteq x_i$ omitting $\sigma A_i$ but containing all
+$Q_{\tau,i}$ with $w(Q_{\tau,i})<a_i$. For $a_i=0$ take $x_i$.
+Otherwise, if no such point existed, the conjunction $Q_i$
+of those tests would be equivalent to $\sigma A_i$ throughout
+the cone of $x_i$. Use $\top$ if there are no tests.
+Then $\gamma_i Q_i$ would be equivalent in $H$ to
+$\gamma_i\sigma A_i$, which is outside $H$, yet
+\[
+                      w(\gamma_iQ_i)\le w(Q_i)<a_i.
+\]
+This contradicts the defining minimum.
+
+Choose these points independently. Their product omits $F$
+by (1), so a single list in (2) has all its entries omitted.
+For this list $w(Q_{\tau,i})\ge a_i$ for every $i$.
+Summing proves the lower bound.
+\end{proof}
+
+The equivalence requirement in the minimum cannot be weakened
+to mere implication. For every $A\notin H$, the formula
+$(A\to t)\to t$ with $t$ fresh is an unproved consequence
+of $A$ of weight one. In the proof of Theorem~\ref{sum} one
+needs both directions of (1) on all independent extensions.
+The addition law gives no uniform bound for the minimum by
+itself. Such a bound would still have to be established, or
+a strictly weaker structurally complete logic with disjunction
+would have to be constructed.
+
+
+\section{Arbitrary contexts of separated tests}
+
+The addition law allows implication in the outer context if
+the input formulas are classically valid. Let $I=\{1,\ldots,m\}$
+and $D_i=g_i\to A_i$ as in Theorem~\ref{sum}. Assume in addition
+that every $A_i$ is classically valid. Let $L$ be any formula in
+$m$ letters and put $D=L(D_1,\ldots,D_m)$. On the Boolean cube
+$\mathcal P(I)$ ordered by inclusion let the $i$-th letter hold
+at $J$ exactly when $i\in J$. Evaluate $L$ intuitionistically
+on this frame and let $f(J)$ be its truth value.
+
+\begin{corollary}\label{contexts}
+If $f(\varnothing)=1$ then $D\in H$. Otherwise $D\notin H$ and
+\[
+    \mu_H(D)=
+     \min_{S\subseteq I,\ f(I\setminus S)=0}
+                       \sum_{i\in S}\mu_H(A_i).
+\]
+\end{corollary}
+\begin{proof}
+Map a prime theory to the set of tests $D_i$ it contains.
+This is a bounded map onto the cube. To see the back condition,
+let $S$ be a nonempty subset of the tests still missing,
+identified with their indices. Adjoin the regular guard
+for the union of their colours, taking the least extension.
+Such least extensions exist by the Kreisel--Putnam axiom in
+$H$ \cite{woj,blocks}. Every original witness to a missing
+test in $S$ satisfies the union guard, so is still accessible.
+All other guards are now impossible. Thus precisely the tests
+in $S$ remain missing. For $S=\varnothing$ take a maximal
+extension and use classical validity. The free root maps to
+$\varnothing$. Induction therefore identifies $D$ in $H$
+with a monotone lattice expression for $f$ on the $D_i$,
+for instance its positive disjunctive normal form. This
+equivalence persists under substitution.
+
+The constant cases are immediate. Otherwise, given an
+unproved instance $\sigma D$ and an equivalent formula $F$,
+choose an inclusion-minimal $S$ with $f(I\setminus S)=0$
+among subsets of the indices of the missing $\sigma D_i$
+at the free root. Such an $S$ exists by the lattice expression
+and primality. It is nonempty. Use the lower-bound proof of
+Theorem~\ref{sum} with only the coordinates in $S$. On those
+products all tests outside $S$ are automatically true, since
+their guards are incompatible with every retained guard.
+With those inputs true, $f$ is exactly the disjunction over
+$S$, by minimality. Consequently (1) holds with indices
+restricted to $S$. The same proof gives
+$w(F)\ge\sum_{i\in S}\mu_H(A_i)$.
+
+Conversely take an inclusion-minimal minimizing set $S$.
+Use a Boolean substitution of the marker letters whose
+outputs hit exactly the colours in $S$, hitting each one.
+Such a substitution is obtained from the truth table of
+a surjection onto chosen assignments of the retained colours.
+The double negations of the output descriptions give a new
+partition, and the other guards become impossible. The
+lattice expression is now equivalent to the disjunction
+over $S$. Apply Theorem~\ref{sum} to this partition and
+compose the substitutions to get the upper bound.
+\end{proof}
+
+The fresh markers and the restriction to one test per colour
+play distinct roles. In particular splitting a test by
+the same partition a second time gives no general doubling
+procedure. Within a single colour all the other guards of
+that partition are already impossible. Neither the addition
+law nor the calculation on the cube produces an unbounded
+lower bound for one fixed formula.
+
+\begin{thebibliography}{9}
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman
+and its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{blocks}\emph{Finite simplices for nested substitution
+witnesses in the Medvedev uniqueness problem}, companion note,
+\texttt{ml-nested-blocks.tex}.
+\bibitem{joint}\emph{Two valuations on one simplex and a dependency
+test for the Medvedev uniqueness problem}, companion note,
+\texttt{ml-joint-transfer.tex}.
+\end{thebibliography}
+\end{document}

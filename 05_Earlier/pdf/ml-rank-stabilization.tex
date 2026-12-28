@@ -1,0 +1,521 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hmargin=1.04in,vmargin=.97in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\op}{\mathcal S}
+\newcommand{\eps}{\varnothing}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\ttt}{\mathbf t}
+\title{Exact stabilization on finite alphabets\\in a decreasing sequence of intermediate logics}
+\author{Research note}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. Starting at Medvedev logic, form successive
+logics over $H$ by using the theorems at one stage as the ordinary
+inputs of Medvedev theorems at the next, allowing arbitrary regular
+parameters. If $H$ is strictly weaker than Medvedev logic, the
+first stage agreeing with $H$ on $k$ letters is exactly $2^k-k$.
+All preceding inclusions remain strict on those same $k$ letters.
+The lower bound adds the contributions of disjoint sets of
+terminal assignments, each with a common true letter. The
+proof uses a minimization on one set and an implication test
+on the others. We also prove a two-colour disjunction that is
+independent of the quantitative construction.
+\end{abstract}
+
+\section{The sequence}
+
+A simplex $M_V$ consists of the nonempty subsets of a finite
+nonempty set $V$, called teams, ordered by reverse inclusion.
+Medvedev logic $\ML$ is validity on all simplices. Let $H$ be
+as in the abstract. We use $\mathsf{KP}\subseteq H\subseteq\ML$
+\cite{woj}. For $H\subseteq J\subseteq\ML$, let $\op(J)$
+be the intermediate logic generated over $H$ by the formulas
+\[
+             B(A_1,\ldots,A_l,\neg\neg Q_1,\ldots,\neg\neg Q_s)
+\]
+for $A_i\in J$ and arbitrary $Q_j$, whenever
+$B(p_1,\ldots,p_l,\neg\neg q_1,\ldots,\neg\neg q_s)$ is in
+$\ML$ on disjoint lists of distinct letters. We use the sequence
+from \cite{descent},
+\[
+                  J_1=\ML,\qquad J_{n+1}=\op(J_n).
+\]
+Write $J|_k$ for restriction to an alphabet of $k$ letters.
+Then $\op(J)\subseteq J$ since replacing the $A_i$ by truth in
+$J$ leaves an instance of a Medvedev theorem in regular parameters
+alone, which holds in $H$ \cite[Lemma 2]{descent}.
+
+\begin{theorem}\label{main}
+If $H\ne\ML$, then for every $k\ge1$ and $N=2^k-k$,
+\[
+ \begin{aligned}
+   J_{n+1}|_k&\subsetneq J_n|_k &&(1\le n<N),\\
+   J_n|_k&=H|_k &&(n\ge N).
+ \end{aligned}
+\]
+Thus the least number of letters distinguishing $J_n$ from
+$J_{n+1}$ is the least $k\ge1$ with $2^k-k>n$.
+\end{theorem}
+
+For $k=1,2,3,4,5$ the first agreement stages under strict
+inclusion are $1,2,5,12,27$. These are statements about the
+logics $J_n$ with substitution and modus ponens. The lower
+bound allows more than one ordinary input place at a step.
+It does not assert the same lower bound for iterations of an
+arbitrary specified scalar term on $k$ raw letters.
+
+\subsection*{The upper bound used here}
+
+A finite Boolean partition of assignments is called a palette.
+For any set $D$ of colours, write $g_D$ for the double negation
+of a Boolean description of $D$, and $[D]R=g_D\to R$.
+These tests use only regular parameters. On a simplex $[D]R$
+reads $R$ on the whole $D$-part, with truth if it is empty.
+On the prime-filter model of the free $H$-algebra it reads $R$
+at the least restriction to $D$, when present, by
+Kreisel--Putnam. The support is the set of colours of maximal
+extensions. Successive restrictions intersect. The pasting
+lemma of \cite[Section 5]{iter} allows independent advances of
+two complementary restrictions.
+
+Identify a Boolean assignment with the set of letters true in it.
+For a nonempty set $S$ of assignments put
+\[
+ \tau(S)=|S|-\max\{|I|:I\subseteq S,\ \alpha\cap\beta=\eps
+                           \text{ for distinct }\alpha,\beta\in I\}.
+\]
+We use \cite[Lemma 5]{descent}. At a free $H$-point with set
+$S$ of terminal assignments on the given alphabet, every formula
+of $J_n$ on that alphabet holds if $\tau(S)<n$.
+The induction starts with pairwise disjoint assignments. At the
+next step the common colour theorem of \cite{common} allows
+one to prescribe any assignment to be lost on the way to an
+omission of a preceding input. Choose one outside a largest
+disjoint family. The estimate extends to the generated logic
+because the generators are substitution closed and all letters
+outside the given alphabet can be specialized to constants.
+Deleting assignments with at least two true bits shows
+$\tau(S)\le 2^k-k-1$, proving the upper bound.
+
+\section{Two colours suffice for disjunction}\label{two}
+
+We first record a shortening of the three-colour argument
+of \cite{descent}. For an expression $L$ let $L_E(\mathbf u)$
+use bottom $E$ and inputs $E\lor u_i$, preserving all three
+binary connectives. It is true where $E$ holds and reads $L$
+on the induced order omitting $E$. This follows by induction
+on implications.
+
+\begin{proposition}\label{split}
+With two complementary colours $a,b$ and $A,B\in J$,
+\[
+                       [a]A\lor[b]B\in\op(J).
+\]
+In particular a point of the free $H$-model forcing $\op(J)$
+cannot have two extensions omitting members of $J$ with
+disjoint terminal sets.
+\end{proposition}
+\begin{proof}
+Write $B=L(\mathbf z)$ in its letters. On ordinary placeholders
+$r,t,\mathbf u$, put $E=g_{\{a\}}\lor[a]r$ and
+$F=E\lor[b]t$. The formula
+\[
+                         (L_E(\mathbf u)\to F)\to F              \tag{1}
+\]
+belongs to $\ML$. In a refutation minimize the $a$-part subject
+to the omission of $r$ on it, leaving the $b$-part unchanged.
+The omission of $F$ persists. The order omitting $E$ above
+this team is a simplex on the $b$-part, since the $a$-part
+must remain fixed. There $L_E$ holds, a contradiction.
+
+Substitute $r=A$, $t=B$ and $u_i=[a]A\lor[b]z_i$.
+All images belong to $J$. At any free $H$-point omitting $E$,
+projection to the $b$-restriction of its extensions omitting $E$
+is bounded by complementary pasting. The translated $L$ thus
+reads $B$ on the $b$-part. It follows that $L_E$ is equivalent
+in $H$ to $F$, also where $E$ holds. The instance of (1)
+therefore gives $F$ in $\op(J)$, as required. Any two disjoint
+closed sets of terminals are separated by a finite Boolean
+test, so the assertion about extensions follows by persistence.
+\end{proof}
+
+Consequently $\op(J)$ and $J$ have the same extensions with
+disjunction. In fact set $A=B$ and take the marker fresh.
+Disjunction selects one of the two brackets and a constant
+specialization of the marker recovers $A$.
+
+\section{Keeping one group fixed}\label{keep}
+
+Let the palette be the disjoint union of two nonempty groups
+$P,Q$. For nonempty $R\subseteq P$ put
+\[
+             H_R=[(P\setminus R)\cup Q]v_R .
+\]
+We will use a finite list $\mathcal R$ of such sets covering
+$P$, with independent ordinary letters $v_R$. Write
+\[
+ Z=E\lor H_{R_0},\qquad
+ \Lambda=\bigwedge_{R\in\mathcal R}
+                 (Z\leftrightarrow(E\lor H_R))
+\]
+for one fixed $R_0\in\mathcal R$. We use the formula
+\[
+             \mathcal L(E,D,\mathbf v)
+                =\big(\Lambda\land(D\to Z)\big)\to Z .           \tag{2}
+\]
+The role of $H_R$ is that it ignores every change to the
+$R$-part.
+
+\begin{lemma}\label{keep-lemma}
+Suppose $E$ holds whenever the $P$-part or the $Q$-part is
+absent. Suppose that on every simplex, at any team omitting
+$E$ where every strict reduction of the $P$-part alone restores
+$E$, the formula $D$ is true. Then (2) is in $\ML$.
+\end{lemma}
+\begin{proof}
+At a purported failure with the premise true choose a minimal
+$P$-subteam preserving omission of $E$, keeping $Q$ fixed.
+Shrink towards that choice one colour at a time. At every
+intermediate team $E$ is false by persistence of truth towards
+subteams. For a colour being shrunk take $R$ containing it.
+The test $H_R$ is unchanged, so $\Lambda$ keeps $Z$ false.
+At the last team $D$ holds, contradicting $D\to Z$.
+\end{proof}
+
+Here are two choices of $D$.
+\begin{enumerate}
+\item With $E=g_P\lor g_Q\lor[P]r$, use
+$D=L_E(\mathbf u)$ for any $L\in\ML$.
+At a team as in Lemma~\ref{keep-lemma} the order omitting
+$E$ is exactly the simplex of nonempty $Q$-subteams with
+the minimizing $P$-part fixed.
+\item Let $T(p)$ be a Medvedev theorem in one ordinary letter
+and the guards on $Q$. Assume that in every implication
+subformula, treating the guards as atoms, the consequent
+is true after putting $p=\top$ for arbitrary guard values.
+Assume the same of $T$ itself. Use
+\[
+ E=g_P\lor g_Q\lor u,\qquad D=T^\sharp(E).
+\]
+Here $\sharp$ replaces each $Q$-guard $g_C$ by
+$g_{P\cup C}$ and the input by $E$. The constant $\bot$
+may be treated as $g_\eps$.
+\end{enumerate}
+
+\begin{lemma}\label{lift}
+The second choice satisfies the hypothesis of
+Lemma~\ref{keep-lemma}.
+\end{lemma}
+\begin{proof}
+At a minimizing team write $P_0,Q_0$ for its parts.
+If a subteam has $P$-part strictly smaller than $P_0$,
+it forces $E$, by first restoring all of $Q_0$ and using
+minimality. A subteam with empty $Q$-part forces $E$ as well.
+On the simplex of nonempty $Y\subseteq Q_0$ give $p$ the
+value of $E$ at $P_0\cup Y$. At such teams every subformula
+of $T^\sharp(E)$ coming from $T$ reads exactly its value
+on that simplex. Indeed in the implication step all additional
+successors force $E$ and hence the translated consequent.
+The other successors keep $P_0$ and a nonempty $Q$-part,
+where induction applies. This proves $D$ at the required point.
+\end{proof}
+
+\section{The model for one group}\label{one}
+
+We spell out the precise input from \cite{exact}. Assume
+$H\ne\ML$. In the deletion product a point retains any
+nonempty set of coordinates, and a successor can independently
+advance or discard coordinates. We use the models validating
+$H$ for persistent valuations clopen on each fixed set of
+retained coordinates, as in \cite[Section 2]{context}.
+The products below are finite products in that sense.
+In particular the number of points in a factor need not be
+finite.
+
+\begin{lemma}\label{single}
+Let $Q$ be an ordered set of $d+1$ colours, $d\ge1$.
+There is a product with one coordinate per colour, with a
+single dense letter $p$ and the indicated terminal colours.
+There are predicates $b_1,\ldots,b_d$ on this product with
+the following properties.
+\begin{enumerate}
+\item $b_1$ is read by a Medvedev theorem $B_1$ on the
+product. For $2\le j\le d$, $b_j$ is read by $T(b_{j-1})$
+where $T$ is a Medvedev theorem satisfying the hypotheses
+of the second choice in Section~\ref{keep}. In particular
+each $b_j$ is read by a formula in $J_j$, and
+$b_{j-1}\le b_j$.
+\item $b_d$ fails at the tuple of roots. An omission of $b_d$
+requires all $d+1$ colours.
+\item If $d\ge2$ and $b_d$ fails, then deleting any one
+colour gives an omission of $b_{d-1}$ on that face.
+The corresponding assertions are valid on every subpalette
+of size at least two, with its inherited order and with
+$d$ decreased to one less than its size.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Use the model and $p_0$ of \cite[equation (11)]{exact},
+and take $b_j=p_j$ for $j\ge1$ from that paper.
+Density of $p_0$ follows from its pure value $h$.
+By equation (13) there, on a support of size $j+1$ omission
+of $b_j$ requires the first coordinate in $Z_{j+1}$, all
+interior coordinates at their root, and the last coordinate
+omitting $v$. These conditions suffice as well. The sets
+$Z_i$ are decreasing and contain the root, which omits $v$.
+This proves all the deletion assertions, including deletion
+of the first or the last coordinate. The iterates are true
+on smaller supports. Restricting the palette just omits clauses
+with missing colours, as in \cite[Corollary 9]{exact}.
+
+For precision we need a small change to the term after the
+first step. Use (10) of \cite{exact} for $B_1$. For $T$
+remove the initial families (9) and the second meet in $G_S$
+in (7), which tests density on pairs. For every $b_j$,
+$j\ge1$, the removed initial clauses hold because the input
+is true on all pure parts. In the normalized two-colour test
+this makes $d$ true, giving its consequent. The removed
+density tests also hold throughout. At a pair of terminal
+coordinates $b_1$ holds by (13), since its first coordinate
+cannot belong to $Z_2$, and later values hold by inflationarity.
+Every two-colour tuple extends to such a pair. Hence the changes
+preserve every subsequent reading on the chosen model.
+
+The modified formula is in $\ML$ because the theorem
+$[S](\Psi_S\to F)$ in (6) remains a disjunct in each $\Theta_S$,
+independent of the deleted guards. Here is the syntactic check
+for Lemma~\ref{lift}. Brackets on the input have consequent $p$.
+The inner implication of $D_S$ also has consequent $p$.
+In (6) the relative bottom $E$ includes $[W]p$, and every
+translated subformula becomes true with $p=\top$, even if
+the guards are viewed as arbitrary letters. The same holds for
+$F$ and $E\lor U_i$, so both directions of each equivalence
+have the required property. The remaining implications in
+(6)--(8) have consequents of these forms or containing a test
+already true at $p=\top$. In particular the outer bracket in
+$D_S$ and those in (6),(7) satisfy the requirement.
+The leading disjunct $p$ gives both inflationarity and truth
+of $T(\top)$.
+\end{proof}
+
+For an empty part we agree to count the corresponding $b_j$
+as true. The lemma uses the model in \cite{exact} for the
+largest palette. On its smaller faces the same first formulas
+and the same modified terms are restricted to the available
+colours.
+
+\section{Adding contributions from disjoint groups}\label{adding}
+
+Take finitely many pairwise disjoint ordered groups of colours,
+each of size at least two, and the product of their models
+from Lemma~\ref{single}. Write $d_C=|C|-1$ for group $C$.
+The inputs for different groups can be independent for now.
+The assertions below concern one chosen product valuation.
+The theorems witnessing them belong to the indicated logics
+without any valuation restriction.
+
+\begin{lemma}\label{add}
+Suppose the last group is $Q$ and let $P$ be the union of the
+earlier groups. Write $m=\sum_{C\ne Q}d_C$. For each
+$1\le j\le d_Q$ a formula of $J_{m+j}$ reads
+\[
+                    a\lor b_j,\qquad
+           a=\bigvee_{C\ne Q}b^{C}_{d_C},                       \tag{3}
+\]
+where a superscript indicates a group restriction and
+the term without a superscript is on $Q$.
+If $P$ is empty use $a=0$. Markers are fixed by the
+terminal colours. The assertion also applies when any
+of the earlier groups is restricted to a subpalette of
+size at least two or omitted entirely.
+\end{lemma}
+\begin{proof}
+Induct on $m+j$. With no earlier group use Lemma~\ref{single}.
+Suppose $m>0$. In (2) use one set $R_i$ for each colour $i$
+of $P$. If its group has size greater than two take
+$R_i=\{i\}$. If its group has size two, remove the entire
+group as $R_i$, ignoring duplicate sets. In either case
+the total weight of the earlier groups drops by one.
+By induction we can take $v_{R_i}$ to read
+$a_i\lor b_j$ on the remaining colours, in $J_{m+j-1}$.
+Here $a_i$ is the disjunction for the reduced list.
+The bracket $H_{R_i}$ restricts to those colours. At any
+point omitting $a$ all earlier groups are full, and
+Lemma~\ref{single} gives
+\[
+                     a_i=0\quad\text{for every }i.               \tag{4}
+\]
+For a removed two-colour group one simply loses a false
+disjunct.
+
+If $j=1$, the induction applied to the earlier groups alone
+gives an $A\in J_m$ reading $a$ on $P$. Use the first
+choice in Section~\ref{keep}, with $r=A$ and $L=B_1$
+from the last group. For each letter $z$ of $B_1$ put
+\[
+                  u_z=[P]A\lor[Q]z .
+\]
+These inputs belong to $J_m$. On the order omitting $E$ the
+$P$-part omits $a$ and the $Q$-part is nonempty. Projection
+to the $Q$-part is bounded and the inputs there read the
+original $z$. Thus $D$ reads $b_1$ on this order. By (4)
+all $H_{R_i}$ read $b_1$ there as well. Off that order $Z$
+and $D$ hold. Consequently $\Lambda$ and $D\to Z$ hold
+throughout, and (2) reads $Z=a\lor b_1$.
+
+For $j\ge2$ use the second choice with $T$ from
+Lemma~\ref{single}. By induction use as $u$ a formula of
+$J_{m+j-1}$ reading $a\lor b_{j-1}$. Thus $E$ reads that
+same disjunction, since absence of $P$ or of $Q$ already
+makes it true. At a point omitting $E$, (4) gives $H_{R_i}$
+equal to $b_j$ for every $i$. At points forcing $E$ the
+value $a\lor b_j$ is true by inflationarity. This proves
+$\Lambda$ everywhere and $Z=a\lor b_j$.
+
+We verify the reading of $D$ in this second case. At any
+point with $a=0$ and a nonempty $Q$-part, the translated term
+$T^\sharp(E)$ reads $T(b_{j-1})$ at that part. Indeed, match
+all advances on $Q$ by keeping the earlier groups fixed.
+Among extensions still omitting $a$ with $Q$ present, the
+guard values and the input are those on $Q$ alone. At every
+other extension $E$ holds and the translated consequents are
+automatically true. Induction on subformulas, as in
+Lemma~\ref{lift}, proves the reading. Therefore $D\to Z$
+holds throughout. In either case Lemma~\ref{keep-lemma}
+and the indicated choice of inputs place (2) in $J_{m+j}$.
+This completes the induction.
+\end{proof}
+
+\section{Returning to the raw alphabet}
+
+For a set $S$ of Boolean assignments let $g_S$ be its regular
+guard. An omission with support contained in $S$ means a failure
+at an $H$-point forcing $g_S$. Define
+\[
+ \lambda(S)=\min\{|D|: D\text{ is a set of letters meeting
+                    every nonempty assignment in }S\}.
+\]
+Write $S^+=S\setminus\{\eps\}$. Under strict inclusion let
+$r(S)$ be the largest $n\ge1$ for which a formula in $J_n$
+on the raw alphabet has an omission with support contained in
+$S$, using zero if there is no such $n$.
+
+\begin{theorem}\label{bounds}
+For each nonempty $S$, under $H\ne\ML$,
+\[
+              |S^+|-\lambda(S)\ \le\ r(S)\ \le\ \tau(S).
+                                                                    \tag{5}
+\]
+In particular, equality holds throughout if the smallest
+number of letters meeting all nonempty assignments equals
+the largest number of pairwise disjoint nonempty assignments.
+\end{theorem}
+\begin{proof}
+For the upper bound use monotonicity of $\tau$ and the estimate
+of Section 1. For the lower bound partition $S^+$ into groups
+by choosing for each assignment a letter it contains from
+a minimum meeting set. Each chosen letter is used, by
+minimality. Discard singleton groups. If no group remains
+the lower bound is trivial. Otherwise the sum of $|C|-1$
+is exactly $|S^+|-\lambda(S)$.
+
+Use the construction of Lemma~\ref{add} with these groups,
+taking $j=d_Q$. We explain why no extra raw letter is needed.
+On a pure group $C$, give its chosen letter the value $p_0$
+of Lemma~\ref{single}. Its terminal value is always true,
+as required on the assignments in $C$. Give each other letter
+the truth value specified by all retained colours, using
+conjunction. On a tuple meeting several groups take, for
+each raw letter, the conjunction of its values on the
+nonempty group parts. This valuation is persistent and clopen
+on each retained set, with exactly the prescribed assignments
+at terminals. Read all marker bits by Boolean tests in the raw
+letters, double negated when used as guards. Every map from
+the available terminal assignments to a finite palette can
+be extended arbitrarily on assignments outside that set.
+
+Formally, a term local to a group uses guards restricting
+to its specified colours on that group, and a term in a
+smaller collection of groups needs to agree only on the
+corresponding restriction. Substitution closure permits
+these choices separately at each application of (2). In
+the first choice of $D$, the formula $B_1$ can be used
+with its actual raw letters after these substitutions,
+as any Medvedev theorem is allowed there. The second choice
+uses only the single preceding input and regular tests.
+This realizes (3) on the raw alphabet. Its failure at the
+tuple of all roots gives the desired omission. Taking the
+theory of that point under the specified valuation yields a
+prime $H$-theory. Absence of an assignment is recorded by the
+negation of its conjunction of literals, so passage to this
+theory preserves the terminal set.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For $1\le n<2^k-k$, take the $k$ singleton assignments and
+any $n$ distinct assignments containing at least two letters.
+For their union $S$ we have
+\[
+             |S^+|=k+n,\qquad \lambda(S)=k,\qquad \tau(S)=n .
+\]
+Indeed the singleton assignments force every letter to be
+chosen and already form a largest disjoint family.
+Theorem~\ref{bounds} supplies a formula in $J_n$ failing
+at a point with support contained in $S$. All formulas of
+$J_{n+1}$ on this alphabet hold at that point, by Section 1.
+This proves the strict steps. The same upper estimate gives
+stabilization at $2^k-k$, completing the proof.
+\end{proof}
+
+\paragraph{Example.}
+For three letters the nonempty assignments may be partitioned
+into the groups
+\[
+     \{100,110,101,111\},\qquad \{010,011\},\qquad \{001\}.
+\]
+Their contributions are $3,1,0$. Thus if $H\ne\ML$ there is
+a formula on three letters in $J_4\setminus J_5$.
+Here $J_5|_3=H|_3$ and all four earlier inclusions are
+strict on three letters.
+
+\paragraph{Scope.}
+The formula in a strict step depends on the assumed separation
+from $\ML$. A direct criterion for equality is that for just
+one $k\ge2$, the logics $J_{2^k-k-1}$ and $H$ agree on $k$
+letters. This criterion follows in both directions from
+Theorem~\ref{main}. We have not established the earlier
+agreement for any $k\ge2$. The issue of whether a strictly
+weaker $H$ exists remains open here.
+
+\begin{thebibliography}{9}
+\raggedright\small\setlength{\itemsep}{1pt}
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman
+and its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{descent} \emph{Decreasing intermediate logics with the
+same extensions having the disjunction property},
+\texttt{ml-descent.tex}.
+\bibitem{iter} \emph{Iterating a single substitution with regular
+parameters in the Medvedev uniqueness problem},
+\texttt{ml-iteration.tex}.
+\bibitem{common} \emph{A common terminal colour and finite simplex
+realization}, \texttt{ml-common-colour.tex}.
+\bibitem{context} \emph{Testing a substitution in an arbitrary
+context by two copies of each factor}, \texttt{ml-context.tex}.
+\bibitem{exact} \emph{The exact iteration bound for one letter
+with regular parameters}, \texttt{ml-scalar-exact.tex}.
+\end{thebibliography}
+\end{document}

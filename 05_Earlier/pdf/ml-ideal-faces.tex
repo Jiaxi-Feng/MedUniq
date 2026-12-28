@@ -1,0 +1,304 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.06in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Clop}{\operatorname{Clop}}
+\newcommand{\Up}{\operatorname{Up}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\supp}{\operatorname{supp}}
+\title{Open ideals on the proper faces\\of a coloured clopen model}
+\author{Research note}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a finite realization theorem for the case of one
+missing colour. We assume that the proper faces have valuations
+given by finite unions of open ideals, and that the possibility of
+reaching an upper failure is constant on the lower region.
+No assumption on the availability of singleton failure patterns
+is needed. The proof keeps density and the colour partition
+in a finite intuitionistic model, then duplicates selected
+vertices in a simplex cover.
+\end{abstract}
+
+\section{Setting}
+
+Let $M$ be a nonempty compact zero-dimensional Hausdorff space
+partitioned into finitely many nonempty clopens $M_i$ indexed
+by $i\in S$, where $|S|\ge2$. Write $M_U=\bigcup_{i\in U}M_i$.
+The frame consists of all nonempty clopens of $M$, ordered by
+reverse inclusion. The support of $V$ consists of the colours
+it meets. The guard $g_U$ means $V\subseteq M_U$. Interpret
+one letter $p$ by a persistent truth set. We make three assumptions.
+\begin{enumerate}
+\item[(a)] If $p$ fails then at most one colour is missing.
+\item[(b)] For every finite family of disjoint nonempty clopens
+$V_1,\ldots,V_k$, some clopen contained in their union meets
+every $V_j$ and forces $p$.
+\item[(c)] For each $i$ let $C_i=S\setminus\{i\}$. On the
+nonempty clopens of $M_{C_i}$, truth of $p$ means inclusion
+in one member of a fixed nonempty finite list of relatively open
+sets $O_{i,t}\subseteq M_{C_i}$.
+\end{enumerate}
+The following notation agrees with \cite{chain}:
+\[
+ m_S=\bigvee_{i\in S} g_{C_i},\qquad
+ b_i=g_{C_i}\to p,\qquad
+ e=m_S\lor\bigwedge_{i\in S}b_i,\qquad
+ D=\left(\bigwedge_{i\in S} b_i\right)\to(m_S\lor p).
+\]
+At a full point, one meeting all colours, set
+$F=\{i:b_i\text{ fails}\}$. Call it lower if $F\ne\varnothing$
+and upper otherwise. The lower region consists exactly of points
+omitting $e$. At a lower point $D$ fails precisely if an upper
+point omitting $p$ is accessible.
+
+\begin{theorem}\label{main}
+Under (a)--(c), suppose $D$ is constant on the lower points.
+For any finite list of formulas in $p$ and the guards, the joint
+truth values at the whole space are realized at the whole team of
+a finite coloured simplex with a persistent valuation of $p$.
+\end{theorem}
+
+To see how this applies to the uniqueness problem, take a
+structurally complete intermediate logic $H$ with the disjunction
+property and a canonical point as in \cite{chain}, with $p$
+interpreted by a Medvedev theorem $u$. Choose the atomless clopen
+representation of \cite{lift} above the point. All formula tests
+in the original letters agree at the root and the represented
+restrictions. Condition (a) passes to these restrictions.
+For (b), each $V_j$ is given at terminal points by a regular
+guard on the enlarged alphabet. Let $m$ be the disjunction of
+the guards for missing each of the $V_j$. Then
+$(u\to m)\to m$ belongs to $\ML$ and is in the right fragment,
+so belongs to $H$ by right-fragment agreement as recalled in
+\cite{chain}. At the clopen union of the $V_j$ the formula
+$m$ fails. Hence a subclopen there forces $u$ and omits $m$.
+Constancy of $D$ on the lower region passes to the representation
+as well. Condition (c) is a separate assumption. By the
+incompatibility theorem of \cite{ideals} it is equivalent to
+absence, on each such face, of an infinite sequence of true
+clopens with pairwise false unions.
+
+\section{The proper faces}
+
+For an open subset $U$ of $M$, put
+$J(U)=\{V\in\Clop(M):\varnothing\ne V\subseteq U\}$.
+The truth set of $b_i$ is
+\[
+                      \bigcup_t J(O_{i,t}\cup M_i).
+\]
+Indeed, if the $C_i$-part is empty the implication is automatic.
+Otherwise the entire $C_i$-part is the least accessible point
+of that guard.
+
+\begin{lemma}\label{dense}
+For each $i$ one of the $O_{i,t}$ is dense in $M_{C_i}$.
+Also, for every nonempty proper $U\subsetneq C_i$, some
+$O_{i,t}$ contains $M_U$.
+\end{lemma}
+\begin{proof}
+If no entry were dense, choose a nonempty relative clopen gap
+disjoint from each entry. Use the nonempty cells of the finite
+partition of $M_{C_i}$ by all these gaps. Condition (b) gives a
+true clopen meeting every cell and thus every gap. This contradicts
+(c). The second assertion follows by applying (a) and (c) to
+$M_U$.
+\end{proof}
+
+If the root is upper then all proper supports force $p$ and
+a full point omitting $p$ always has a full successor forcing it
+by (b), applied to its parts. Thus only support and the truth
+of $p$ matter, by induction on formulas. A simplex with one
+vertex per colour suffices if the root forces $p$. Otherwise
+duplicate one vertex and make $p$ true precisely off the whole
+team. Assume henceforth the root is lower.
+
+When $D$ is true at the root, $p$ agrees everywhere with
+$\bigwedge_i b_i$. At full points this follows from $D$ and
+persistence of $p$. At a point missing $i$, the implication
+$b_i$ already entails $p$. This gives the theorem in this case
+by finite-union validity in \cite{ideals}: use the implication
+from the conjunction of the observed truths to the disjunction
+of the observed failures, interpreting each guard by a regular
+formula on marker bits. To ensure the marker interpretation in
+the finite model one can equivalently use the list transfer
+below with the described partition constraints and
+$p=\bigwedge_i b_i$. In the implication argument, the marker
+bits may be given by clopen unions of parts and the Boolean
+assignments mapped onto $S$. If the implication fails on a
+simplex, restricting to a witnessing team realizes the list.
+
+\section{Recording lower observations}
+
+Now suppose $D$ fails at every lower point. We first reduce
+root observations to formulas in the $b_i$ and the guards.
+The nonlower types are completely determined by support and the
+truth of $p$. A point missing at least two colours has $p$
+throughout. At support $C_i$, the false type, if present, has
+the true type at the same support above it by (b), and every
+strictly smaller nonempty support occurs with $p$ true.
+At an upper point all proper supports have $p$ true and the
+same two possibilities occur on full support by (b).
+These lists include the current type and determine all formula
+truths by induction.
+
+From each lower point all proper nonempty supports occur with
+$p$ true, both upper types occur, and a proper false type with
+support $C_i$ occurs just when $b_i$ fails. These assertions use
+(b), the assumed failure of $D$, and the least restriction to a
+face. Write $\mathcal N$ for the first group of types, comprising
+all proper true types and both upper types. Denote the optional
+false type of support $C_i$ by $n_i$. We can calculate truth
+on these types even if some optional types are absent.
+
+For an observation $B$ define $B^*$ in $b_i$ and the guards
+to agree with $B$ on the lower region and to hold outside it.
+Use $e$ for both $p$ and bottom, $e\lor g_U$ for guards, and
+preserve conjunction and disjunction. Put
+\[
+ (B\to C)^*=(B^*\to C^*)\land(e\lor K_{B,C}),
+\]
+where $K_{B,C}=\bot$ if some member of $\mathcal N$ forces $B$
+and omits $C$. Otherwise take
+\[
+ K_{B,C}=\bigwedge\{b_i:n_i\text{ forces }B\text{ and omits }C\}.
+\]
+An empty meet is top. The first conjunct looks for counterexamples
+only on the lower region. At lower points the second excludes
+exactly the nonlower counterexamples by the preceding lists.
+This proves the required equivalence by induction. The calculation
+works unchanged in a finite simplex with the same successor rules.
+
+\section{A finite model with the colour constraints}
+
+Use the finite-union calculation of \cite{ideals} on the translated
+observations and on $e$. For clarity, every expression in the
+$b_i$ and guards has a finite nonempty list of terms in the
+Heyting algebra of opens, representing a union of sets $J(U)$.
+Use variables for the parts $M_i$ and the entries $O_{i,t}$.
+The lists for the inputs are as given above, and bottom has list
+$\{\varnothing\}$. Joins concatenate and meets take pairwise
+intersections. Implication of lists $(U_s)_{s\in I},(V_t)_{t\in K}$
+has list
+\[
+         \left(\bigwedge_{s\in I}
+                     (U_s\Rightarrow V_{f(s)})\right)_{f:I\to K},
+\]
+where $U\Rightarrow V=\operatorname{int}((M\setminus U)\cup V)$.
+The identity follows because an ideal covered by finitely many
+ideals is included in one of them. Root truth of a list says
+that at least one term is top.
+
+Let $h_i$ and $o_{i,t}$ be the corresponding propositional
+variables, and $h_U=\bigvee_{i\in U}h_i$. Form a conjunction
+$\Gamma$ of the following formulas.
+\begin{enumerate}
+\item $h_S$ and $\neg(h_i\land h_j)$ for distinct indices,
+and $o_{i,t}\to h_{C_i}$ for all entries.
+\item For each $i$, $\neg\neg(o_{i,t}\lor h_i)$ with $t$
+chosen as in the density assertion of Lemma~\ref{dense}.
+\item For each nonempty proper $U\subsetneq C_i$,
+$h_U\to o_{i,t}$ with $t$ from the second assertion of
+Lemma~\ref{dense}.
+\item One term equal to top for each list true at the root.
+\end{enumerate}
+Each conjunct has value top in the open algebra. In item 2
+the selected entry is dense within the complementary clopen
+and adjoining $M_i$ gives a dense open of the whole space.
+Every term $T$ in a list false at the root has value strictly
+below top. This collection is nonempty since $e$ is false.
+Thus $\Gamma\to T$ is absent from $\IPC$ for every such $T$.
+By the finite model property, take one finite rooted countermodel
+for each, restricted so that its root forces $\Gamma$ and omits
+$T$. Take their disjoint union $Y$. Then $\Gamma$ holds throughout
+and no designated false term has top value.
+
+We now use the frame of nonempty upsets of $Y$ in reverse
+inclusion. Put $H_i$ and $O'_{i,t}$ for the upsets in $Y$
+assigned to the variables $h_i$ and $o_{i,t}$. These $H_i$ form
+a partition into upsets, so comparable points have the same colour.
+Use the same lists with $J(U)$ now the nonempty subupsets of $U$,
+and $\Rightarrow$ the implication in $\Up(Y)$. The calculation is
+unchanged since all ideals in a finite lattice are principal.
+Hence the root observations in the translated language, including
+failure of $e$, agree. In particular every colour is present.
+The constraints imply that every maximal point belongs to
+$O'_{i,t}\cup H_i$ for the dense choice of $t$, for every $i$.
+Thus any upset consisting of maximal points forces every $b_i$.
+
+\section{Realizing upper failures}
+
+Use the following version of the simplex cover from \cite{ideals}.
+For each $y\in Y$ build a block with whole label $\up y$.
+At a maximal $y$ use one vertex labelled $\{y\}$. Otherwise take
+the disjoint union of the blocks for all $z>y$. Read each team
+by the union of the labels of its nonempty parts. Duplicate one
+vertex twice, giving three copies in all. Read proper teams by
+projection to the preceding union and label just the enlarged
+whole block by $\up y$. Finally take the union construction on
+the blocks of the minimal points of $Y$. Every vertex of a
+block has the colour of its defining point.
+
+This is a bounded surjection. For union labels a required
+subupset is a union of its intersections with the labels of the
+nonempty parts. Proper teams in an enlarged block lift subteams
+of their projections. The enlarged whole block can drop both
+new copies and reach every proper nonempty subupset of $\up y$.
+Singletons receive maximal labels. Also any team whose label
+contains a nonmaximal point has a same-colour subpair labelled
+entirely by maximal points. At a whole enlarged block use the
+two new copies. On a proper team lift such a pair from the
+projection. For a union use a part containing a nonmaximal
+label. This proves the additional assertion by induction on
+blocks.
+
+Pull back the guards and $b_i$ under this map. The support of
+a label is precisely the set of colours of the team. The
+pulled-back $b_i$ depends only on the part outside colour $i$.
+Indeed the label on that part is the intersection of the full
+label with $\bigcup_{j\ne i}H_j$, by the union of monochromatic
+blocks. For an empty part use the empty label. The inclusion
+test in some $O'_{i,t}\cup H_i$ is thus exactly the test that
+this restricted label is included in some $O'_{i,t}$.
+
+On a proper support define $p$ to be true on all teams missing
+at least two colours and, at support $C_i$, to agree with $b_i$.
+This is persistent by item 3 and the inclusion tests. At full
+support make $p$ true exactly on the transversals, the teams
+with one vertex of each colour. These have only maximal points
+in their labels, so all their proper parts satisfy $p$.
+The resulting valuation is persistent. The actual formula
+$g_{C_i}\to p$ now agrees with the pulled-back $b_i$ everywhere:
+test the entire part outside $i$, using item 3 for a nonempty
+part missing an additional colour. In particular the translated
+formulas have the required values.
+
+Each support has a true subteam of the same support, by taking
+one vertex per colour. A lower team has a nonmaximal point in
+its label, since some $b_i$ fails. Take the same-colour pair
+given by the block construction, and one arbitrary vertex per
+other colour in the team. Their union has only maximal points
+in its label by the monochromatic block construction. It is
+upper and omits $p$ because of the pair. Thus every lower team
+sees an upper failure, as required. The nonlower types and
+successor rules of the translation are satisfied, so the
+original observations agree at the root. This proves
+Theorem~\ref{main}.
+
+\begin{thebibliography}{9}
+\bibitem{chain} \emph{Chains of omitted vertices in the
+one-missing-colour case}, companion note, \texttt{ml-chain.tex}.
+\bibitem{ideals} \emph{Finite unions of ideals and Medvedev
+validity}, companion note, \texttt{ml-open-ideals.tex}.
+\bibitem{lift} \emph{Prescribing overlapping faces in the free
+model of an intermediate logic}, companion note,
+\texttt{ml-overlap-lemma.tex}.
+\end{thebibliography}
+\end{document}

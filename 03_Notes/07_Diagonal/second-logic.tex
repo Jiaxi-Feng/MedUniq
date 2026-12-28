@@ -1,0 +1,1218 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={A second structurally complete intermediate logic with the disjunction property},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}The uniqueness question}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 27 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\pro}{\mathbin{\odot}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\Jfin}{H_{\rm fin}}
+\newcommand{\ct}{2^{\aleph_0}}
+\newcommand{\negR}{\mathord{\sim}}
+\newcommand{\rhoF}{\rho_{\mathrm{fin}}}
+\newcommand{\SU}{\mathsf{SU}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\KP}{\mathsf{KP}}
+\newcommand{\Adm}{\mathcal A}
+\newcommand{\Mix}{\mathcal C}
+\newcommand{\App}{\mathcal P}
+\newcommand{\Sub}{\mathsf{Sub}}
+\newcommand{\cc}{\mathsf C}
+\newcommand{\rd}{\mathsf R}
+\newcommand{\ts}{\mathsf T}
+\newcommand{\noth}{\not\Vdash}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\clD}{\mathcal D}
+\newcommand{\Jp}{\mathsf J}
+\newcommand{\ms}{\mathsf M}
+\newcommand{\Guard}{\mathsf G}
+\newcommand{\Miss}{\mathsf V}
+\newcommand{\Val}{\mathsf{val}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\data}{\mathsf d}
+\newcommand{\rootp}{\mathsf{Out}}
+\newcommand{\botp}{\mathsf{Zero}}
+\newcommand{\samep}{\mathsf{Copy}}
+\newcommand{\gatep}{\mathsf{Gate}}
+\newcommand{\eqp}{\mathsf{Eq}}
+\newcommand{\allc}{\mathcal I}
+\newcommand{\SB}{\mathsf S}
+\newcommand{\atg}{\mathsf g}
+\newcommand{\ath}{\mathsf f}
+\newcommand{\stage}{\mathscr K}
+\newcommand{\atR}{\mathsf r}
+\newcommand{\first}{\mathbf 0}
+\newcommand{\vars}{\operatorname{Var}}
+\newcommand{\crt}{\mathcal T}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 27 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries A second structurally complete intermediate\\[3pt] logic with the disjunction property\par}
+\vspace{5pt}
+{\large\color{slate}A diagonal construction for the Medvedev uniqueness problem\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+We construct an intermediate logic $H\subsetneq\ML$ with the
+disjunction property in which every admissible finitary rule
+is derivable. The construction iterates the addition of implications
+corresponding to the current admissible rules. A translation $\ts$
+reflects theoremhood from the new logic back to the old one. A
+second translation interprets a finite computation and the formula
+it prints. On a finite simplex, refuting this interpretation refutes
+the printed formula on a strictly smaller simplex. The reverse
+construction works over arbitrary free models with strong union
+and disjunction. Diagonalizing gives a single Medvedev theorem
+which stays outside the iteration through its stationary stage.
+
+\section{The question and the proof}
+
+Work with countably many letters and the operations
+$\bot,\land,\lor,\to$. Negation, top and equivalence are
+abbreviations. Intermediate logics are substitution-closed sets
+of formulas between $\IPC$ and classical logic, closed under modus
+ponens. A logic $K$ has the \emph{disjunction property} (DP) if
+$A\lor B\in K$ entails $A\in K$ or $B\in K$. It is
+\emph{structurally complete} (SC) if
+\begin{equation}\label{sc}
+ \big[\ \forall\sigma\ (\sigma A\in K\ \Longrightarrow\
+                    \sigma B\in K)\ \big]\quad\Longrightarrow\quad
+                                  A\to B\in K .
+\end{equation}
+Here $\sigma$ runs over arbitrary substitutions. Conjoining finitely
+many premises and using deduction gives the usual rule formulation.
+
+For $V$ finite and nonempty, let $M_V$ be the nonempty subsets
+of $V$ ordered by reverse inclusion. Call these points teams.
+Medvedev logic $\ML$ is validity on all such simplices, under all
+persistent valuations. The question is the uniqueness problem
+in \cite[Problem~6.5]{ak}, also discussed in
+\cite{woj,fz}. Prucnal's existence theorem concerns $\ML$ itself.
+We retain substitution closure throughout.
+
+\begin{theorem}\label{main}
+There exists a structurally complete intermediate logic $H$
+with DP and $H\subsetneq\ML$.
+\end{theorem}
+
+We outline the proof with all the dependencies before giving the
+constructions. Let $\clD$ be the class of intermediate logics with
+DP containing the strong union scheme \cite{chen}
+\begin{equation}\label{su}
+ (((\neg P\to Q)\land(\neg Q\to P))\to(R\lor S))
+        \to ((P\to R)\lor(Q\to S)).
+\end{equation}
+For $K\in\clD$ define
+\begin{equation}\label{operator}
+ \Adm(K)=\{A\to B:\forall\sigma\
+      (\sigma A\in K\Longrightarrow\sigma B\in K)\},\qquad
+ \cc(K)=\IPC+\Adm(K).
+\end{equation}
+The plus sign denotes closure under substitution and modus ponens.
+Here we add implications as theorems. Adding admissible rules to
+a consequence relation while keeping its theorems would give a
+different operation. We use four facts.
+
+\begin{enumerate}[label=\textnormal{(\arabic*)}]
+\item Every $K\in\clD$ is contained in $\ML$. There exist
+$K_0\in\clD$ and a specific $B_*\in\ML\setminus K_0$
+(Sections~\ref{spaces} and~\ref{seed}).
+\item $K\subseteq\cc(K)\in\clD$, and equality is equivalent to SC
+(Section~\ref{closure}).
+\item There is an effective translation $\ts$ with
+\begin{equation}\label{reflect}
+                  \ts(A)\in\cc(K)\quad\Longrightarrow\quad A\in K .
+\end{equation}
+A simplex refutation of $\ts(A)$ gives one of $A$ with at most
+as many vertices (Section~\ref{inverse}).
+\item From a program $e$ compute a formula $\Jp_e$ without running
+$e$. If $e$ halts and prints the syntax of $B$, then
+\begin{align}
+ \Jp_e\in K&\quad\Longrightarrow\quad B\in K
+                                    \qquad(K\in\clD),\label{print}\\
+ M_V\not\models\Jp_e&\quad\Longrightarrow\quad
+       M_W\not\models B\quad\text{for some }0<|W|<|V| .
+                                                        \label{shrink}
+\end{align}
+Sections~\ref{machine}--\ref{interpret} prove these two
+implications. Only \eqref{shrink} decodes an arbitrary countermodel.
+\end{enumerate}
+
+\begin{proof}[Proof of Theorem~\ref{main} from these facts]
+Use one program $e$ which halts and prints the syntax of
+\begin{equation}\label{fixed}
+             \ts(F),\qquad F=B_*\land\Jp_e .
+\end{equation}
+Section~\ref{diagonal} supplies the elementary program construction.
+All formulas here are ordinary finite expressions.
+
+First $F\in\ML$. Otherwise choose a simplex with as few vertices
+as possible refuting it. Since $B_*\in\ML$, it refutes $\Jp_e$.
+By \eqref{shrink} a strictly smaller simplex refutes $\ts(F)$.
+Fact (3) then contradicts minimality.
+
+For every $K\in\clD$ there is a backward implication
+\begin{equation}\label{invariant}
+ F\in\cc(K)\ \Longrightarrow\ \Jp_e\in\cc(K)\
+ \overset{\eqref{print}}{\Longrightarrow}\ \ts(F)\in\cc(K)\
+ \overset{\eqref{reflect}}{\Longrightarrow}\ F\in K .
+\end{equation}
+In the middle step apply \eqref{print} to $\cc(K)$ itself.
+Start at $K_0$ and put $K_{\alpha+1}=\cc(K_\alpha)$, taking
+unions at nonzero limits. These form an increasing chain in
+$\clD$, since the closure conditions and DP persist at unions of
+chains. Inflationarity suffices. No order preservation of $\cc$
+is assumed. Since $B_*\notin K_0$, we have $F\notin K_0$.
+By \eqref{invariant} and the definition at limits, $F$ stays
+out at every stage. Some countable stage is stationary, since
+otherwise the strict steps below $\omega_1$ would give uncountably
+many distinct formulas. Its logic $H$ has DP, is SC by (2), and
+omits $F\in\ML$. Fact (1) finishes the proof.
+\end{proof}
+
+\section{Free models and independent restrictions}\label{spaces}
+
+We use Kripke semantics, with $x\le y$ meaning that information
+increases from $x$ to $y$. Thus $A\to B$ holds at $x$ if all
+$y\ge x$ forcing $A$ force $B$. A bounded map is increasing
+and maps each principal cone $\up x$ onto $\up f(x)$.
+Pullback along such a map preserves truth by formula induction.
+
+\subsection{Spaces and valuations}
+A space will mean an Esakia space. This is a compact ordered space
+where clopen upsets separate $x\nleq y$ (a test holds at $x$
+and fails at $y$) and the downward closure of every clopen set
+is clopen. We use clopen upsets as admissible inputs. The order
+is closed by separation. In particular these spaces are Hausdorff,
+and clopen upsets and their complements generate the topology
+by compactness. The admissible inputs form a Heyting algebra, with
+$U\to V$ the complement of the downward closure of $U\setminus V$.
+A closed upset inherits these properties. Its clopen upsets extend
+to clopen upsets of the space, by separating each member from
+each nonmember and taking two finite subcovers. For clopen subsets
+use Boolean combinations instead. Downward closure in the closed
+upset can be computed by extending a clopen subset, taking downward
+closure, and intersecting back, since all successors stay inside.
+This applies in particular to principal cones. Validity passes to
+them. All finite posets carry the discrete topology.
+
+For an intermediate logic $K$ let $X_K$ be the prime filters of
+its countably generated free Heyting algebra (formulas modulo
+$K$-provable equivalence), ordered by inclusion, with the topology
+of membership and omission. We recall the details we use.
+The prime filters form a closed subset of the Boolean cube of
+all subsets, hence are compact. A formula is true in the canonical
+valuation exactly at the filters containing it. At an omitted
+implication extend the filter by the antecedent while avoiding
+the consequent, using prime filter separation. This proves the
+implication step and shows that the downward closure of a basic
+set $[A]\setminus[B]$ is the complement of $[A\to B]$, with
+brackets here denoting truth sets. Compactness gives the assertion
+for all clopens. Every clopen upset is a formula value by
+separation and compactness. Consequently $X_K$ validates $K$
+under all admissible valuations. Its maximal points are the
+classical assignments. When $K$ has DP it is itself the least
+point and we call it the free root. At that root the canonical
+truths are exactly $K$.
+
+Conversely in any space, points identify with the prime filters
+of its clopen upsets. Indeed membership and omission requirements
+of a prime filter are finitely satisfiable by distributivity and
+primality, hence simultaneously realizable by compactness.
+Separation gives uniqueness and recovers the order.
+
+\subsection{Two guards}
+A regular upset $G$ satisfies $G=\neg\neg G$. It holds just when
+all accessible maximal points belong to it. Every point extends
+to a maximal one by compactness of closed cones and the chain
+condition for Zorn's lemma. Substituting $P=Q=\neg p$ in
+\eqref{su} gives Kreisel--Putnam
+\[
+   (\neg p\to(R\lor S))\to
+                  ((\neg p\to R)\lor(\neg p\to S)).
+\]
+In a space validating \eqref{su}, if some successor of $x$ forces
+a regular clopen upset $G$, there is a least such successor $x[G]$.
+Indeed the filter generated by $x$ and $G$ is proper and prime by
+Kreisel--Putnam, using $G=\neg(\neg G)$. A clopen upset $a$ holds
+at $x[G]$ exactly when $G\to a$ holds at $x$. Absence of the
+restriction is the clopen condition $\neg G$.
+
+For two nonempty rooted spaces $X,Y$ let
+\[
+        X\pro Y=X\ \sqcup\ Y\ \sqcup\ (X\times Y).
+\]
+In this product with deletion, an extension advances each retained
+coordinate and may delete a coordinate of a pair. All points have
+at least one coordinate. Use the disjoint union topology. This is
+a rooted space. For the separation property one can test that
+a coordinate is absent, or that it is absent or satisfies a
+separating upset. For downclosures, a clopen set on the product
+piece is a finite union of clopen rectangles. Use the two
+downclosures for each rectangle and include the downclosures
+from the pure pieces.
+
+\begin{lemma}\label{split}
+Let $I=\neg c$, $C=\neg\neg c$ for a clopen upset $c$.
+In a rooted space validating \eqref{su} with both guards present,
+sending $x$ to its available restrictions $x[I],x[C]$ gives a
+continuous bounded surjection to the product with deletion of
+the two pure cones.
+\end{lemma}
+\begin{proof}
+The pure cones start at the restrictions of the root. At every
+point at least one restriction exists, by considering a maximal
+extension. Leastness gives monotonicity and the implication tests
+give continuity. A move to a pure point lifts to that point itself.
+
+For the mixed case take $y\ge x[I]$ and $z\ge x[C]$. Form the
+filter generated by $x$, all $I\to a$ with $a\in y$ and all
+$C\to b$ with $b\in z$. It avoids the ideal generated by the
+complements of $y,z$. Otherwise, combining finite meets and joins,
+some $a\in y,b\in z,R\notin y,S\notin z$ give
+\[
+             ((I\to a)\land(C\to b))\to(R\lor S)\in x .
+\]
+Put $P=I\land a,Q=C\land b$. Since $I$ implies $\neg Q$ and
+$C$ implies $\neg P$, the conjunction
+$(\neg P\to Q)\land(\neg Q\to P)$ entails
+$(I\to a)\land(C\to b)$. By \eqref{su} and primality,
+$P\to R\in x$ or $Q\to S\in x$, impossible at $y$ or $z$.
+Choose a separating prime filter $w$. Then $x\le w\le y,z$,
+and its restrictions contain every test of $y,z$ respectively.
+They are exactly $y,z$. This gives all mixed lifts. The root
+maps to the root, so the map is onto.
+\end{proof}
+
+\begin{lemma}\label{upper}
+If $K\in\clD$ then $K\subseteq\ML$. In fact every simplex
+valuation can be realized at the free root by a substitution.
+\end{lemma}
+\begin{proof}
+Choose finitely many fresh bits and label their Boolean assignments
+surjectively by $V$. Map a point of $X_K$ to the set of its
+accessible labels. Every label occurs at the root. The double
+negation of a Boolean description of a subset $S\subseteq V$ is
+a regular guard. It holds exactly when all accessible labels are
+in $S$. Least restriction to this guard retains precisely the
+accessible labels in $S$, when any occur, because every such
+maximal successor lies above the restriction. This proves the
+bounded map property onto $M_V$. Each simplex upset pulls back
+to the join of the guards for the teams in that upset. Using
+these as the images of the letters realizes the valuation.
+\end{proof}
+
+\section{A starting logic and a separating formula}\label{seed}
+
+Here is a finite construction of the start, so we need no
+completeness theorem for strong union. In a poset say that two
+points are incompatible if they have no common upper bound.
+Consider the following condition for $x\le y,z$. There is a
+$w$ with $x\le w\le y,z$ such that, for every $t\ge w$,
+\begin{equation}\label{frame}
+ t\text{ incompatible with }y\ \Longrightarrow\ t\ge z,
+ \qquad
+ t\text{ incompatible with }z\ \Longrightarrow\ t\ge y .
+\end{equation}
+This implies \eqref{su}. If the two disjuncts of the conclusion
+both fail at $x$, take witnesses $y,z$ forcing $P,Q$ and missing
+$R,S$ respectively. An extension of $w$ forcing $\neg P$ is
+incompatible with $y$ and so forces $Q$, and likewise for
+$\neg Q$. Thus $w$ refutes the premise.
+
+Condition \eqref{frame} is preserved by products with deletion.
+In each coordinate present in both $y,z$ choose a component
+witness above the corresponding coordinate of $x$. In a coordinate
+used by just one take its value, and omit all unused coordinates.
+These choices define $w$. A common upper bound exists exactly
+when some shared coordinate has a common upper bound, since all
+others may be deleted. If $t\ge w$ is incompatible with $y$,
+it cannot use a coordinate exclusive to $y$. In each remaining
+coordinate of $t$ it extends the corresponding value of $z$, by
+the choice just made or by the component condition. Thus $t\ge z$.
+The other assertion follows by interchange.
+
+Use the seven-point order $D$ with least point $r$, incomparable
+maxima $a,b$ above all five other points, and the following
+relations among the five, closed under transitivity:
+\[
+                 r<v,\qquad r<z<z_1,z_2 .
+\]
+This shortens the obstruction in \cite{review}. The only
+incompatible pair is $a,b$. For $y=z$ take $w=y$. For distinct
+$y,z$ take $w=x$. If a point is incompatible with one, it is the
+opposite maximum and lies above the other. Thus $D$ satisfies
+\eqref{frame}.
+
+Let $K_0$ be validity on all finite nonempty products with
+deletion of copies of $D$, including $D$ itself. It is an
+intermediate logic and contains \eqref{su}. If two formulas fail
+on respective products, combine their valuations on the pure
+pieces of the product of those products and make letters false
+on pairs. Both fail at the new root by persistence. This proves
+DP.
+
+For each upset $U$ of $D$ take a letter $p_U$. Let $\Delta_D$
+be the conjunction of the two constant equations and all
+operation equations of its upset algebra, using $\leftrightarrow$
+for equality. For instance the implication table uses
+$p_{U\to V}\leftrightarrow(p_U\to p_V)$. Put
+\begin{equation}\label{seedform}
+                   B_*=\Delta_D\to p_{D\setminus\{r\}} .
+\end{equation}
+The naming valuation refutes $B_*$ on $D$. We claim it is in
+$\ML$. Otherwise on a simplex cone the equations hold and the
+last letter fails at its root. The true names at a point form a
+prime filter of the finite upset lattice, hence give a point of
+$D$. This increasing map sends the root to $r$ and is bounded.
+Indeed, to lift $t$ above an image, the implication from the
+name of $\up t$ to the name of $\up t\setminus\{t\}$ must fail
+by the table, giving a preimage of $t$.
+
+Such a map cannot exist. Lift $v$. From a team mapping to $v$
+lift $a,b$ and shrink their preimages to singletons. Their
+two-element union $E$ still maps to $v$, since it is above the
+original team and below both singletons. Take an inclusion-minimal
+team $U$ containing $E$ and mapping to $r$. Inside $U$ lift $z$
+to $Z$ and inside $Z$ lift $z_1,z_2$ to $Z_1,Z_2$. Each of
+$Z\cup E,Z_1\cup E,Z_2\cup E$ maps to $r$, the only common
+predecessor of $v$ and the respective image. Thus all three
+unions are $U$. Each of $Z,Z_1,Z_2$ contains $U\setminus E$.
+As $Z$ is proper in $U$, it has at most one further element.
+This leaves a chain of possibilities for $Z_1,Z_2$, although
+their images are incomparable. This proves the claim.
+
+\section{Adding admissible implications preserves disjunction}\label{closure}
+
+Fix $K\in\clD$. We give the argument for \eqref{operator}
+including two closure properties that will be used again.
+Say that a rooted space $X$ has property $\App_K$ if for every
+admissible valuation on $X$ and every finite list of formulas
+there is a single substitution $\sigma$ such that
+\begin{equation}\label{match}
+      r_X\holds A\quad\Longleftrightarrow\quad \sigma A\in K
+                \qquad\text{for each $A$ on the list}.
+\end{equation}
+Such a space validates $K$ by substitution closure and persistence.
+The space $X_K$ has this property, since its clopen upsets are
+formula values. All simplices have it by Lemma~\ref{upper}.
+It passes to continuous bounded images by pullback, when the
+root maps to the root.
+
+\begin{lemma}\label{allcones}
+A space validates $\cc(K)$ if and only if every principal cone
+has property $\App_K$.
+\end{lemma}
+\begin{proof}
+For the forward direction fix a cone and a valued finite list.
+Let $A$ be the meet of the root truths and $B$ the join of the
+root omissions, with the usual empty conventions. The implication
+$A\to B$ fails there, so cannot be in $\Adm(K)$. Take $\sigma$
+with $\sigma A\in K$ and $\sigma B\notin K$. This gives
+\eqref{match}. For the converse a failure of a generating
+implication gives a cone forcing its antecedent and omitting
+its consequent at the root. Apply \eqref{match} to these two
+formulas, contradicting the definition of $\Adm(K)$. Validity
+is closed under substitution and modus ponens.
+\end{proof}
+
+\begin{lemma}\label{prefix}
+If $X$ has $\App_K$, so does $\one\oplus X$, the space obtained
+by adjoining one isolated point below all of $X$.
+\end{lemma}
+\begin{proof}
+Close the list under subformulas. At the old root match the list
+by $\sigma$ and let $b$ be the join of the images of all old
+omissions. By DP, $b\notin K$. Choose a fresh $u$ and put
+$c=u\lor(u\to b)$. Neither disjunct is in $K$, using $u=\top$
+for the second. Thus $c\notin K$. In $\IPC$ we have $b\to c$
+and $(c\to b)\leftrightarrow b$. Indeed $c\to b$ implies $u\to b$,
+hence $c$, hence $b$. Every omission of $c$ in $X_K$ therefore
+has a successor forcing $c$ and missing $b$.
+
+Replace a letter true at the added point by $\top$ and each other
+letter $p$ on the list by $c\land\sigma p$. On $c$ the new readings
+agree with $\sigma$, since the letters true at the added point
+were true at the old root. At every omission of $c$ the readings
+agree with the added point, by induction. For an implication
+the conditions at that point are the local test on its two
+constituents and truth of the implication at the old root.
+A local failure transfers by induction. A failure at the old
+root transfers to a $c$-successor missing $b$, where the old
+image of the implication is false. If both tests pass, induction
+handles the $c$-omissions and the old theorem handles the
+$c$-truths. In particular the free root has the required readings.
+\end{proof}
+
+\begin{lemma}\label{join}
+If $X,Y$ have $\App_K$, so does $X\pro Y$.
+\end{lemma}
+\begin{proof}
+Each clopen upset on the mixed piece is a finite union of
+rectangles of clopen upsets. Indeed for a member and a nonmember
+one coordinate has a separating upset. For each member use
+compactness of the nonmembers to intersect finitely many such
+tests, then use compactness of the members to take a finite union.
+
+For each input letter name its two pure values and the coordinate
+tests of these rectangles by auxiliary letters in the factors.
+Intersect its mixed reading with the two pure readings in the
+respective coordinates. This changes nothing for the given
+valuation and ensures persistence for arbitrary new values of
+the named tests.
+
+For every formula in the list one can compute formulas for the
+pure values and a finite union of rectangles of formula values
+for the mixed part, uniformly in the two spaces. Lattice
+operations are immediate. For an implication write the mixed
+values of its antecedent and consequent as
+\[
+     \bigcup_i a_i\times b_i,\qquad
+     \bigcup_{j=1}^m c_j\times d_j .
+\]
+Require the pure implications at both coordinates.
+For every $i$ and $J\subseteq\{1,\ldots,m\}$ additionally require
+at least one of
+\[
+             x\holds a_i\to\bigvee_{j\in J}c_j,\qquad
+             y\holds b_i\to\bigvee_{j\notin J}d_j .
+\]
+Two failures give a mixed counterexample by pairing the witnesses.
+Conversely, at a mixed counterexample choose an antecedent
+rectangle it meets and let $J$ consist of the indices where
+its first coordinate misses $c_j$. This gives both failures.
+Distributing the finite intersections of unions gives the
+required rectangles.
+
+Match the resulting finite factor lists at their two roots,
+obtaining two substitutions. Take complementary guards
+$I=\neg u,C=\neg\neg u$ of a fresh letter in $X_K$.
+In the $I$-cone use the first substitution for the named tests
+and in the $C$-cone the second. The answers at the pure roots
+are unchanged. Indeed for $D$ independent of $u$, membership
+of $I\to D$ in $K$ is equivalent to membership of $D$, by
+specializing $u$ to $\bot$. For $C$ use $\top$. Both cones exist.
+The rectangle computation gives the same answers at the root
+of their product as on $X\pro Y$.
+
+Pull this last valuation back along Lemma~\ref{split}. All
+values are clopen upsets of $X_K$ and hence formulas. This gives
+the one substitution required by \eqref{match}.
+\end{proof}
+
+Now $\Adm(K)$ is substitution closed, and $\top\to B$ belongs
+to it for $B\in K$. Thus $K\subseteq\cc(K)$ and equality means
+exactly \eqref{sc}. Every simplex validates $\cc(K)$ by
+Lemma~\ref{allcones}, since its cones are simplices. In particular
+the new logic is consistent and intermediate. Every cone of a
+product is a factor cone or the product of two factor cones.
+Lemmas~\ref{allcones} and~\ref{join} imply that rooted spaces
+validating $\cc(K)$ are closed under products with deletion.
+If two formulas are outside $\cc(K)$, take refuting cones
+in the prime filter space of $\cc(K)$ and form their product.
+Their valuations on the pure pieces with false mixed letters
+refute the disjunction. This proves DP and fact (2).
+
+\begin{corollary}\label{Kprod}
+For $K\in\clD$ and any finite simplex $M$, the space
+$X_K\pro M$ validates $K$.
+\end{corollary}
+\begin{proof}
+Both factors have $\App_K$. Apply Lemma~\ref{join} and
+\eqref{match} at the product root.
+\end{proof}
+
+\section{Reflecting membership from one step later}\label{inverse}
+
+For any formula $A$, let $A^E$ replace $\bot$ by $E$ and
+every letter $p$ by $E\lor p$, retaining the binary operations.
+On $E$ the result holds. On points omitting $E$ it reads $A$
+on their induced order under the restricted valuation. Both
+claims follow by induction, since successors forcing $E$ cannot
+witness the failure of a translated implication.
+
+Use three fresh letters $c,d,h$, chosen effectively. With the
+construction of \cite{two}, put
+\begin{equation}\label{trans}
+ \begin{aligned}
+ I&=\neg c,\quad C=\neg\neg c,\qquad
+ E=I\lor C\lor(C\to d),\quad Z=E\lor(I\to h),\\
+ \ts(A)&=(A^E\to Z)\to Z .
+ \end{aligned}
+\end{equation}
+
+\begin{lemma}\label{tshrink}
+A refutation of $\ts(A)$ on $M_V$ yields a refutation of $A$
+on a simplex with fewer vertices.
+\end{lemma}
+\begin{proof}
+Choose a team forcing $A^E\to Z$ and omitting $Z$. Its vertices
+split into nonempty sets $U,W$ of the two terminal kinds $I,C$.
+The whole $I$-part $U$ misses $h$, and some nonempty subteam of
+$W$ misses $d$. Choose an inclusion-minimal such $W'$. The team
+$U\cup W'$ still omits $Z$, hence omits $A^E$. In its cone
+the omissions of $E$ are exactly $U'\cup W'$ for
+$\varnothing\ne U'\subseteq U$. This order is $M_U$.
+Relativization gives the result.
+\end{proof}
+
+For a rooted space $X$ with root $x_0$, let $P_0(X)$ consist of
+$X$ and seven isolated points $r,w,a,b,i,j,m$. Take the order
+on $X$ and the transitive closure of
+\begin{equation}\label{P0}
+    r<w,x_0,\quad w<a,m,\quad x<b,m\ (x\in X),\quad
+    a<i,\quad b<j,\quad m<i,j .
+\end{equation}
+This is a space by its finite clopen decomposition. The following
+lemma is the reason for using this order. It needs the root
+condition on $X$ alone.
+
+\begin{lemma}\label{pzero}
+If $X$ has $\App_K$, then $P_0(X)$ validates $\cc(K)$.
+\end{lemma}
+\begin{proof}
+First consider the root. Write $o$ for the new least point of
+$\one\oplus X$. The chain $\{b<j\}$ is a bounded image of
+$M_{\{1,2\}}$, sending both singletons to $j$. Thus
+$(\one\oplus X)\pro\{b<j\}$ has $\App_K$ by
+Lemmas~\ref{prefix} and~\ref{join}. The following table gives
+a continuous bounded surjection to $P_0(X)$, where $-$ means
+deletion and $x$ ranges over $X$:
+\[
+\begin{array}{c|ccc}
+          & b&j&-\\ \hline
+         o&r&w&a\\
+         x&x&m&i\\
+         -&b&j&\text{unused}
+\end{array}
+\]
+Each row and column is increasing. Above $(x,b)$ the lifts use
+the first coordinate for higher points of $X$, the change to
+$j$ for $m$, and deletion for $i,b,j$. Above $(o,j)$ they give
+$w,m,a,i,j$. The first entry sees the full table, and the other
+entries have the cones specified by \eqref{P0}. Continuity follows
+on each clopen piece. The root of $P_0(X)$ therefore has $\App_K$.
+
+It remains to show that the two proper cones at $w,x_0$ validate
+$\cc(K)$. This takes care of all their subcones too. Their
+mixed orders are respectively the chain $w<m$ and $X$ with
+a new greatest point $m$. In each cone the external pure points
+are a constant terminal and a two-point chain. Each mixed point
+sees the constant terminal. Its least successor on the chain
+is the bottom except at $m$, which sees only the top. This map
+from the mixed order to the chain is bounded.
+
+For the cone at $x_0$, any single formula under an admissible
+valuation can be checked after a finite replacement of $X$.
+Record at each point of $X$ the subformulas true there in the
+whole cone. Use the realized records ordered by inclusion,
+retaining the external points $b,i,j,m$ with their readings
+and all the indicated comparisons. The root record is least.
+The usual induction preserves truth. A recorded implication
+remains true since a higher record contains it and obeys
+modus ponens, and its external successors are unchanged.
+An omitted implication has an actual witness whose comparison
+survives. This proves the finite replacement assertion.
+
+In either resulting finite cone the mixed order $L$ has least
+and greatest points. First cover $L$ by a simplex. Use one vertex
+per interior point and two spare vertices. Send the full team
+to the least point. If the omitted vertices are a nonempty chain
+of interior labels, use its greatest member. In all other cases
+of nonempty omissions use the greatest point of $L$. This is
+increasing. Appending a higher label to the omissions lifts a
+move to an interior point, and omitting a spare reaches the top.
+There is always a vertex left for these moves.
+
+Now add one vertex for the constant terminal. Teams with this
+vertex and old vertices get the mixed label of the old vertices.
+Teams of old vertices alone get the projection of their mixed
+label onto the two-point chain. The extra singleton gets the
+constant terminal. This is bounded by the two preceding lift
+properties, deleting the extra vertex to reach the pure chain.
+The finite cones are thus bounded images of simplices and validate
+$\cc(K)$. By finite replacement so do the original proper cones.
+Apply Lemma~\ref{allcones}.
+\end{proof}
+
+\begin{proposition}\label{oneback}
+For $K\in\clD$, if $A\notin K$ then $\ts(A)\notin\cc(K)$.
+\end{proposition}
+\begin{proof}
+Use $P_0(X_K)$, which validates $\cc(K)$ by Lemma~\ref{pzero}.
+Give $c,d,h$ the upsets $\{b,j\},\{j\},\{i\}$ respectively.
+Extend the canonical inputs of $A$ by making them true at
+every added point except $r$, where they may all be false.
+Precisely $r$ and $X_K$ omit $E$, and only $r$ omits $Z$.
+In the induced order of omissions of $E$, the old root still
+refutes $A$, so $A^E$ fails also at $r$ by persistence.
+Then $A^E\to Z$ holds at $r$ while $Z$ fails. This proves
+\eqref{reflect}. Together with Lemma~\ref{tshrink} it gives (3).
+\end{proof}
+
+\section{Programs with finite records of their output}\label{machine}
+
+We turn to (4). The output of a program describes an ordinary
+finite formula $B$. Assign distinct natural numbers to its
+\emph{occurrences}, including the occurrences of letters.
+The program emits the following finite relations on numbers:
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Relation & Intended tuples \\ \midrule
+$\rootp(x)$ & the root occurrence of $B$\\
+$\botp(x)$ & an occurrence of $\bot$\\
+$\samep(x,y)$ & two occurrences of the same propositional letter\\
+$\gatep_\circ(x,y,z)$ & a $\circ$-node with left child $y$ and right child $z$\\
+\bottomrule
+\end{tabular}
+\end{center}
+There is a gate symbol for each $\circ\in\{\land,\lor,\to\}$.
+Use all pairs for $\samep$, including the diagonal. Unused
+numbers have no output tuples. Any abbreviations are expanded
+before the occurrences are numbered. In particular all the
+occurrences of a repeated input are tied together explicitly.
+
+Use deterministic finite register programs on natural numbers.
+They have finitely many initially zero registers, increment,
+a zero test with decrement on the positive branch, a halt state
+and an instruction emitting a specified relation on the current
+contents of specified registers. Instructions have explicit next
+states. A halt state stutters without further output. Fix an
+effective coding of these finite programs by natural numbers.
+All constructions below on the instruction tables are effective.
+
+\begin{lemma}\label{finiteprint}
+From $e$ one can compute a finite relational first-order theory
+$\crt_e$ with equality over nonempty domains. Each axiom has the
+form
+\begin{equation}\label{ae}
+            \forall \mathbf x\,\exists \mathbf y\,
+                             \psi(\mathbf x,\mathbf y)
+\end{equation}
+with a quantifier-free matrix. If the program halts there are
+finite models, and in every finite model the output relations
+are exactly its emitted tuples on an initial segment of the natural
+numbers, up to a common renaming. If it never halts there are no
+finite models. This construction only reads the finite table.
+\end{lemma}
+\begin{proof}
+Use a strict linear order on the domain, unary state predicates
+$Q_q(t)$ and binary register graphs $R_i(t,x)$. Use the same
+finite order for times and register values. Write $s(x,y)$ for
+$x<y$ with no intervening element. Require exactly one state at
+each time and exactly one value per register and time. At the
+least time require the initial state and the least element in
+each register. Require the halt state at the greatest time.
+
+At each pair of successive times impose the indicated transition.
+Explicitly, unchanged registers have equivalent rows. For an
+increment on $i$ at $t$ with successor $t'$, the current state
+implies the next state at $t'$ and
+\[
+ \forall x\big(R_i(t,x)\ \Rightarrow\
+               \exists y\,(s(x,y)\land R_i(t',y))\big).
+\]
+A zero test branches on the current value being the least element.
+There the register is unchanged. On the positive branch require
+the predecessor by reversing $s(x,y)$ in the display. Emit
+instructions preserve all registers, and halt preserves everything.
+For each output symbol $P$ require
+\[
+ P(x_1,\ldots,x_r)\ \Longleftrightarrow\
+   \bigvee_{q\text{ emitting }P}
+      \exists t\,\Big(Q_q(t)\land
+                 \bigwedge_{\ell=1}^r R_{i(q,\ell)}(t,x_\ell)\Big)
+\]
+universally, using the register numbers in the instruction.
+An empty disjunction is false. These are ordinary first-order
+sentences. In a finite order, induction from the least element
+forces the actual computation. An overflowing increment cannot
+take place, since a successor must exist. The last time must
+already be halted. Conversely choose an order large enough for
+the run and all its values, padding by the halt state. Thus time
+bounds introduce no spurious runs.
+
+For precision, convert this finite theory to \eqref{ae} as
+follows. Put sentences in prenex form. Choose each existential
+witness as a function of preceding universal variables, allowing
+constants. Add a relation for the graph of each function, with
+totality and uniqueness axioms. Totality has form \eqref{ae}
+and uniqueness is universal. In the remaining universal matrix
+replace function values by variables and universally require
+the matrix conditional on the graph facts. Constants use unary
+singleton graphs. This preserves the original reducts of finite
+models in both directions, since witnesses can be chosen on
+each finite domain. Finally every repeated argument within a
+relation atom can be replaced by a fresh existential variable
+constrained by an equality conjoined to the whole matrix.
+Simplify $x=x$ to true. Thus each atom can be taken to use
+distinct variable \emph{positions}, although those positions
+may take equal values. We may add a dummy universal variable
+to ensure the overall list is nonempty.
+\end{proof}
+
+The rest of the construction uses only the finite relational
+theory and its designated output symbols. It never inspects an
+actual output, even to count how many propositional letters
+occur there.
+
+\section{Using many copies of a finite domain}\label{slots}
+
+We give an elementary many-sorted presentation of $\crt_e$.
+It will allow every tuple to be read from a team that has one
+vertex of each selected colour. Let $m$ be at least three,
+at least the maximum number of variables in any one axiom of
+$\crt_e$, and at least three times the greatest relation arity,
+including the output symbols. Write $[m]=\{1,\ldots,m\}$.
+There will be $m$ nonempty sets $D_i$, called slots. A clause
+will use at most one variable of each slot. All variables have
+a specified slot. An $r$-ary relation $P$ has a copy
+$P_{i_1\cdots i_r}$ for every ordered list of $r$ distinct
+slots. For distinct slots use a binary $\eqp_{ij}$ to compare
+elements. Impose the following finitely many clauses, each of
+form \eqref{ae} with sorted variables.
+
+\begin{enumerate}[label=\textnormal{(\alph*)}]
+\item Use symmetry of $\eqp$ and transitivity across three
+distinct slots. For every $i\ne j$ require
+$\forall x_i\,\exists x_j\,\eqp_{ij}(x_i,x_j)$.
+\item For any two disjoint lists $\mathbf i,\mathbf j$ of slots
+of length $r$, impose universally
+\[
+ \bigwedge_{k=1}^r\eqp_{i_kj_k}(x_{i_k},x_{j_k})
+    \ \Longrightarrow\
+       \big(P_{\mathbf i}(\mathbf x_{\mathbf i})\
+          \Longleftrightarrow\ P_{\mathbf j}(\mathbf x_{\mathbf j})\big).
+\]
+Do this for every $P$.
+\item In each axiom of $\crt_e$ assign distinct slots to its
+variables, use the corresponding ordered relation copies and
+replace equality by $\eqp$. One choice of distinct slots per
+axiom suffices.
+\end{enumerate}
+Write $\Sigma_e$ for this finite list. In the next sections the
+relations used in the clauses, including $\eqp$, are treated as
+ordinary relation symbols on their specified slots.
+
+\begin{lemma}\label{copies}
+Every finite model of $\crt_e$ gives a model of $\Sigma_e$ by
+taking identical copies. Conversely each finite model of
+$\Sigma_e$ has a common quotient $D$ and surjections
+$\pi_i:D_i\to D$ for which $\eqp$ is equality of images, every
+relation copy is pulled back from $D$, and $D\models\crt_e$.
+\end{lemma}
+\begin{proof}
+For the converse join elements of different slots by the edges
+$\eqp$. Each connected component meets every slot. Within a
+component every two vertices in distinct slots are adjacent.
+To see this, first suppose $x,x'$ of one slot have a common
+neighbour $y$. They then have identical neighbours. For a
+neighbour $z$ of $x$ outside the slot of $y$, apply transitivity
+twice through $x$ and $y$. If $z$ is in the slot of $y$, take
+a neighbour of $y$ in a third slot. This is a common neighbour
+of $x,x'$ by transitivity, reducing to the preceding case.
+Now shorten any path of length at least three. If its first
+and third vertices have different slots use transitivity,
+and otherwise use their identical neighbourhoods to connect
+the first to the fourth. A path of length two between distinct
+slots shortens by transitivity too. Thus components give the
+desired equality quotient.
+
+For a tuple of $r$ components choose representatives in distinct
+slots. Any two choices can be compared to a third choice in
+slots disjoint from both, since $m\ge3r$. Clause (b) gives
+the same answer on all choices. This defines each relation on
+the quotient and proves the pullback assertion, including tuples
+with equal components. Clause (c) descends by surjectivity,
+first choosing representatives for the universally quantified
+tuple and then projecting the witnesses. The forward direction
+is immediate by equality of representatives' images.
+\end{proof}
+
+\section{One formula for the finite record}\label{record}
+
+Use the colours $\allc=\{\data\}\cup[m]$. Colour $\data$
+will supply an independent Kripke model for evaluating the
+printed formula. Choose fresh Boolean bits with a fixed
+surjection from their possible endpoint values onto $\allc$.
+For $S\subseteq\allc$ let $\Guard_S$ be the double negation
+of the Boolean description of the assignments coloured in $S$.
+Use the abbreviations
+\begin{equation}\label{modal}
+ [S]B=(\Guard_S\to B),\qquad
+ \Miss_S=\bigvee_{i\in S}\Guard_{\allc\setminus\{i\}} .
+\end{equation}
+For a singleton write $[i]$. On a simplex, $\Guard_S$ means
+that all vertices of the team have colours in $S$, and $\Miss_S$
+means that some colour of $S$ is missing. The formula $[S]B$
+reads $B$ on the subteam consisting of all vertices with
+colours in $S$, and is true if that subteam is empty. These
+assertions follow from the terminal interpretation of regular
+guards and persistence.
+
+Use letters $\ath_i$ for $i\in\allc$, a letter $\SB$, a
+letter $\atg$, and one letter $\atR_{P,\mathbf i}$ for each
+sorted relation symbol, including $\eqp$. These are all
+distinct and separate from the colour bits. We will define
+\begin{equation}\label{J}
+ \Jp_e=(\Phi_e\to\Omega),\qquad
+           \Omega=\bigvee_{i\in\allc}[i]\ath_i .
+\end{equation}
+The premise is a finite conjunction. Its first conjunct
+is $\neg\neg\SB$. Its second group of conjuncts encodes
+$\Sigma_e$. Its last group, in Section~\ref{interpret}, checks
+the values of the printed formula. Falsity of $\Omega$ requires
+every colour to occur, and each $\ath_i$ to fail on the entire
+part of that colour.
+
+Consider a sorted clause with universal slots $U$, existential
+slots $W$, $S=U\cup W\ne\varnothing$ and matrix $\psi$.
+Write the matrix with just literals, conjunctions, disjunctions
+and Boolean constants. Translate an atom with its specified
+order of arguments by
+\[
+      L_{P,\mathbf i}=[\{i_1,\ldots,i_r\}]\atR_{P,\mathbf i}.
+\]
+Translate a negative literal by $L_{P,\mathbf i}\to\Miss_S$,
+use $\top,\bot$ for the constants and retain the lattice operations.
+Denote the result by $\psi^\circ$. On a team with exactly one
+vertex of each colour in $S$ and no others, this is ordinary
+Boolean evaluation of the matrix. Indeed only the team itself
+among its successors retains all colours in $S$.
+
+Include in $\Phi_e$ for this clause the formula
+\begin{equation}\label{aecheck}
+ \left(
+   \Guard_S\land\bigwedge_{i\in U}[i]\SB
+   \land
+   \left(\left(\bigwedge_{i\in S}[i]\SB\land\psi^\circ\right)
+                                  \to\Miss_S\right)
+ \right)
+     \ \to\ \left(\Miss_U\lor\bigvee_{j\in W}[j]\ath_j\right).
+\end{equation}
+Empty meets and joins have their usual values. Include one
+such conjunct for every clause of $\Sigma_e$.
+
+\begin{lemma}\label{read}
+Suppose a simplex team forces the conjuncts so far and
+omits $\Omega$. Its vertices of each colour $i\in[m]$
+give a nonempty domain $D_i$. Read each relation on a tuple
+by the value of its letter on just the corresponding vertices.
+This is a model of $\Sigma_e$.
+\end{lemma}
+\begin{proof}
+At the individual vertices $\SB$ is true by $\neg\neg\SB$.
+For one clause, take any tuple of its universal vertices and
+add all vertices of each existential colour in $W$. The resulting
+team is nonempty. At this team the right side of \eqref{aecheck}
+is false, by the full colour omissions of $\ath_j$, and the
+first two tests on the left hold. The inner implication must
+fail. Some subteam therefore retains every colour in $S$ and
+forces $\psi^\circ$ and all indicated $\SB$ tests. Shrink this
+subteam to one vertex of each colour in $S$. No prescribed
+universal vertex is lost. By persistence $\psi^\circ$ still
+holds, so the Boolean matrix is satisfied. This proves the
+clause. In particular one never infers that an arbitrary
+$\SB$-team is a singleton.
+\end{proof}
+
+\paragraph{Conversely, writing the record.}
+Given a finite model of $\Sigma_e$, take a vertex for each
+member of each slot, distinguishing the copies. Write $V_M$
+for this disjoint union. On its simplex use these colours.
+For slot $i$ make $\ath_i$ true on all proper subteams of
+the full $i$-part and false on that full part. More precisely
+on any marker team it is true exactly when the team does not
+contain the full $i$-part. Let $\SB$ hold precisely at singletons.
+For the letter of an $r$-ary sorted symbol use the upward closure
+of the tuple teams on which the relation holds. All tuple teams
+for that letter have size $r$, so their readings are exact.
+Then \eqref{aecheck} holds throughout. Indeed at a team where
+$\Guard_S$ and the universal $\SB$ tests hold and the conclusion
+fails, the universal slots are singletons and all existential
+slots are full. Take witnesses from the sorted model. The
+one-per-slot subteam forces the matrix translation and all
+the $\SB$ tests while omitting $\Miss_S$, refuting the inner
+implication. This is precisely the required check.
+
+\section{Checking the value of the printed formula}\label{interpret}
+
+There is one remaining task. The finite record identifies the
+tree of a formula, of unrestricted size. We must evaluate it on
+a whole model with the same input at every occurrence of each
+letter. This is done with the single additional letter $\atg$
+and the following fixed patterns.
+
+For a tuple of distinct slots $\mathbf i$ let $S$ be its set
+of slots and put $T=S\cup\{\data\}$. For a sorted symbol on
+these slots define
+\begin{equation}\label{context}
+ D_{P,\mathbf i}=\Guard_T\land
+             \bigwedge_{i\in S}[i]\SB\land L_{P,\mathbf i},
+ \qquad
+           b_i^T=\Miss_T\lor [\{\data,i\}]\atg
+                    \quad(i\in S).
+\end{equation}
+The superscript $T$ in $b_i^T$ indicates the context, and
+every $b$ on one row below uses that row's $T$. Add to $\Phi_e$
+all instances over distinct slots of the following implications:
+\begin{equation}\label{ops}
+\begin{aligned}
+ D_{\eqp,ij}&\ \to\ (b_i^T\leftrightarrow b_j^T),\\
+ D_{\samep,ij}&\ \to\ (b_i^T\leftrightarrow b_j^T),\\
+ D_{\botp,i}&\ \to\ (b_i^T\leftrightarrow\Miss_T),\\
+ D_{\gatep_\circ,ijk}&\ \to\
+           \big(b_i^T\leftrightarrow(b_j^T\circ b_k^T)\big)
+                          &&(\circ=\land,\lor,\to),\\
+ (D_{\rootp,i}\land b_i^T)&\ \to\
+                            (\Miss_T\lor[\data]\ath_{\data}).
+\end{aligned}
+\end{equation}
+Together \eqref{J}, \eqref{aecheck} and \eqref{ops}, with
+$\neg\neg\SB$, complete the definition. In particular $e\mapsto
+\Jp_e$ is total and effective.
+
+\subsection{Reading the equations on a simplex}
+Suppose $e$ halts and prints $B$, and $\Jp_e$ fails on $M_V$.
+Choose a team forcing $\Phi_e$ and omitting $\Omega$.
+By Lemmas~\ref{read}, \ref{copies} and~\ref{finiteprint} its
+slots describe exactly the printed relations after passage to
+the common quotient. Let $W$ be all its data vertices. We have
+$0<|W|<|V|$, since the data part and all the slots are present.
+
+For a vertex $v$ in any slot assign the upset of $M_W$
+\begin{equation}\label{readg}
+             H_v=\{U\subseteq W:\
+                 U\ne\varnothing,\ U\cup\{v\}\holds\atg\}.
+\end{equation}
+Take any actual tuple of a relation in \eqref{ops}, represented
+by one vertex $v_i$ in each of its slots. At $W$ together with
+these vertices the corresponding $D_{P,\mathbf i}$ holds.
+Inside this cone the omissions of $\Miss_T$ are exactly
+\[
+            U\cup\{v_i:i\in S\},\qquad
+                               \varnothing\ne U\subseteq W.
+\]
+On this copy of $M_W$, $b_i^T$ reads $H_{v_i}$, since its guard
+deletes the other marker vertices. Off this copy all the $b_i^T$
+are true. Thus the equivalences in \eqref{ops} read equality of
+upsets of $M_W$, with bottom $\Miss_T$ and with the actual
+Heyting operations of $M_W$. In particular a successor losing
+a vertex of the tuple cannot affect the implication operation.
+This is exactly the relativization argument preceding
+\eqref{trans}.
+
+The first row makes $H_v$ depend only on the quotient element.
+Two representatives even in the same slot can be compared
+through a representative in another slot. The second row now
+gives one upset per propositional letter occurring in $B$.
+The third and fourth rows give, by induction on the printed
+tree, precisely its evaluation under these inputs. For an
+output representative $v$ the last row at $W\cup\{v\}$
+forces $W\notin H_v$, because the right side is false there.
+Hence $M_W\not\models B$. This proves \eqref{shrink}.
+
+\subsection{Writing the equations over an arbitrary free model}
+For the contrapositive of \eqref{print}, let $B\notin K$.
+Use $X=X_K$, with the canonical valuation refuting $B$ at
+the free root. Choose a finite record of the halting run by
+Lemma~\ref{finiteprint}, take identical slots by
+Lemma~\ref{copies} and use the marker simplex $M_{V_M}$ from
+Section~\ref{record}. Work on
+\begin{equation}\label{prodref}
+                         X\pro M_{V_M}.
+\end{equation}
+It validates $K$ by Corollary~\ref{Kprod}. Assign to each
+number $t$ naming a printed occurrence its actual clopen upset
+$H_t$ in the evaluation of $B$ on $X$. Assign the empty upset
+to unused numbers. This computation is made before defining
+the new valuation. There is no requirement that an input
+letter of $B$ retain its old meaning in the new valuation
+of $\Jp_e$.
+
+Use the prescribed colour bits on marker singletons and one
+fixed data bit pattern on the pure $X$ part. For clarity, each
+bit has a constant value on the whole pure data part, has
+the specified truth set among the marker singletons, and is
+false elsewhere. The maximal successors of any point are
+exactly those from its present coordinates. Thus the regular
+guards read the colours present, counting a retained data
+coordinate as colour $\data$. Restriction to a set of colours
+retains the data coordinate unchanged if requested and present,
+and intersects the marker team with the requested slots.
+It drops empty components. If nothing remains the guarded
+implication is vacuous. Otherwise this restriction is the least
+successor in the guard, so \eqref{modal} has precisely the
+indicated interpretation.
+
+Use the pure marker valuation of Section~\ref{record}. Make
+$\SB$ true on pure data too. Put $\ath_{\data}$ on the pure
+data part equal to the actual value of $B$. Except for the
+choices specified here, the letters so far may be made false
+on the other pieces. Finally put $\atg$ true on both pure pieces,
+and on pairs prescribe
+\begin{equation}\label{writeg}
+          (x,U)\holds\atg\quad\Longleftrightarrow\quad
+          U=\{v\}\ \text{and}\ x\in H_{t(v)},
+\end{equation}
+where $t(v)$ is the number represented by $v$. All these values
+are clopen upsets. In particular \eqref{writeg} uses just
+finitely many clopen upsets on the mixed piece, and deleting a
+coordinate preserves it.
+
+Every maximal point forces $\SB$, so $\neg\neg\SB$ holds.
+The guard $\Guard_S$ in \eqref{aecheck} confines its tests
+to the pure marker piece, where the clauses have been verified.
+For \eqref{ops}, any point missing a colour of $T$ satisfies
+the required right sides since all $b_i^T$ are then true.
+If all colours of $T$ are present and $D_{P,\mathbf i}$ holds,
+there are precisely one marker in each specified slot, no
+other markers, and one data coordinate $x$. The tuple is a
+true tuple by the pure marker readings. Within the cone the
+omissions of $\Miss_T$ keep the entire tuple and advance $x$
+freely. On this copy of $\up x$ the $b_i^T$ read exactly the
+chosen values $H_{t(v_i)}$. All equations hold by construction,
+including the implication equation. The output row holds because
+the value at the output is that of $B$ itself. Hence $\Phi_e$
+holds at the root of \eqref{prodref}. Every $[i]\ath_i$ fails
+there, for $\data$ by the initial countervaluation and for each
+slot by its full marker team. This refutes $\Jp_e$ on a space
+validating $K$, proving \eqref{print}.
+
+\section{The finite program in the diagonal step}\label{diagonal}
+
+To close the proof, fix effective choices for all fresh symbols,
+orders of finite lists, binary bracketing and expansion of
+abbreviations. The algorithm
+\begin{equation}\label{algorithm}
+       n\ \longmapsto\
+       \text{the output tuples for }\ts(B_*\land\Jp_n)
+\end{equation}
+is total on program codes. On invalid codes one may use a
+fixed default table. Computing \eqref{algorithm} uses the
+transition table in Lemma~\ref{finiteprint}, with no test of
+halting. In particular the size of the syntax of $\Jp_n$
+need not be bounded in advance. The number of slots is computed
+from the finite theory for the transition table, independently
+of any bound on the future run or output.
+
+Here are details of the elementary self-reference needed in
+\eqref{fixed}. Let $s(q,n)$ be a computable operation on finite
+program texts which prefixes the program $q$ by an initialization
+of its input register to $n$ and adjusts the labels. Starting
+with zeros it then runs $q$ on input $n$. Such a prefix can
+use $n$ increments. Programs with one input can implement
+the finite string algorithms in \eqref{algorithm} and $s$.
+For example, represent a stack as a number with the top symbol
+the least significant base-$b$ digit, using nonzero digits
+for symbols and zero for the empty stack. Push uses multiplication
+by a fixed base and addition of a digit. Pop uses division
+with remainder. Each operation uses increments and decrement
+loops with temporary registers, keeping the remainder in
+finite control. Two stacks and the current symbol in finite
+control simulate a tape, supplying a blank on an empty pop.
+Tuples on an output list can be unpacked into registers and
+emitted by the designated instructions.
+
+Take the code $p$ of the following one-input program. On input
+$q$ compute $n=s(q,q)$, compute \eqref{algorithm} at $n$,
+emit its tuples and halt. Now use the closed program with code
+\[
+                              e=s(p,p).
+\]
+It runs $p$ on $p$, computes exactly the number $e$, and
+prints precisely $\ts(B_*\land\Jp_e)$. Computing $s(q,q)$
+only copies and adjusts a finite text. No simulation of the
+program being described occurs. The program halts and the
+formula $F$ of \eqref{fixed} is finite. This supplies the last
+ingredient of Theorem~\ref{main}.
+
+\paragraph{Where finiteness enters.}
+The two uses of the interpretation are asymmetric. On the
+simplex side every decoded order is finite, so a locally correct
+computation with an initial and final state is the actual run.
+On the free-model side we choose that finite record ourselves.
+The data coordinate of \eqref{prodref} can remain infinite.
+In particular the proof never infers that a failure in $X_K$
+is visible on a finite quotient. The same closed formula
+\eqref{fixed} witnesses strict inclusion for the whole chain.
+
+\paragraph{Origin of the ingredients.}
+The order argument of Section~\ref{seed} and the use of
+complementary restrictions build on the supplied research
+notes \cite{review}. The frame \eqref{P0} and the translation
+\eqref{trans} come from \cite{two}. We have proved the form
+needed before structural completeness is reached. The question
+and the finite-model coding motivation are from \cite{ak}.
+The program construction and the two directions of the
+interpretation are given here in full.
+
+\begin{thebibliography}{9}
+\small\raggedright\setlength{\itemsep}{3pt}
+
+\bibitem{ak}
+R.~N.~Almeida and S.~B.~Knudstorp,
+\emph{Medvedev logic is undecidable}, 2026, Problem~6.5.
+\href{https://arxiv.org/abs/2609.13359}{arXiv:2609.13359}.
+
+\bibitem{chen}
+Z.~Chen, \emph{An Intermediate Logic Contained in Medvedev's
+Logic with Disjunction Property}, 2025.
+\href{https://arxiv.org/abs/2502.17242}{arXiv:2502.17242}.
+
+\bibitem{fz}
+J.~Feng and H.~Zhang, \emph{Nonuniqueness of Substitutional
+Implication --- A Note on Friedman's Problem 41}, 2026.
+\href{https://arxiv.org/abs/2612.39472}{arXiv:2612.39472}.
+
+\bibitem{woj}
+P.~Wojtylak, \emph{On a problem of H.~Friedman and its solution
+by T.~Prucnal}, Reports on Mathematical Logic 38 (2004), 69--86.
+\href{https://rml.tcs.uj.edu.pl/rml-38/wojtylak.pdf}{Article}.
+
+\bibitem{review}
+\emph{Finite frames and free algebras in Friedman's Problem 41},
+research note, December 2026,
+\texttt{friedman41-followup-review.tex}.
+
+\bibitem{two}
+\emph{A two-point extension and the number of variables in the
+Medvedev uniqueness problem}, research note, 21 December 2026,
+\texttt{ml-two-point.tex}, Sections~2--3.
+\end{thebibliography}
+\end{document}

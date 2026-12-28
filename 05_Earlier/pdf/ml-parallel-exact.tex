@@ -1,0 +1,413 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\nf}{\not\Vdash}
+\title{The exact length of parallel substitution\\
+with two varying letters}
+\author{Research note}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. Simultaneously replace two letters by
+Medvedev theorems in those letters and $k$ fixed regular
+parameters. If $H$ is strictly weaker than Medvedev logic, the
+maximum number of iterations needed to reach two theorems of $H$
+is exactly $2^k+1$. A single inflationary substitution attains
+the bound for each $k$. The proof uses a chain of binary
+Medvedev theorems and an implication that reads a second value
+by advancing one coordinate. With one varying letter the known
+upper bound is $2^k$. The result is conditional on strict
+inclusion and gives a further criterion for uniqueness.
+\end{abstract}
+
+\section{Parallel iteration}
+
+A simplex is the frame of nonempty subsets of a finite nonempty
+set, ordered by reverse inclusion. We write $\ML$ for validity
+on all such frames. Let $H$ be as in the abstract. We use
+$\mathsf{KP}\subseteq H\subseteq\ML$ from \cite{woj}.
+A substitution $\sigma$ fixes $q_1,\ldots,q_k$ and has components
+$\sigma r,\sigma l$ built from $r,l,\bot$ and the regular
+parameters $\neg\neg q_1,\ldots,\neg\neg q_k$ by the binary
+intuitionistic connectives. Both components must belong to
+$\ML$. Let $P_H(k)$ be the supremum, over these substitutions,
+of the least $j\ge1$ for which $\sigma^jr,\sigma^jl\in H$.
+The same pair of formulas is used at every step.
+
+\begin{theorem}\label{main}
+For every $k\ge0$,
+\[
+ P_H(k)=
+ \begin{cases}
+  1&\text{if }H=\ML,\\
+  2^k+1&\text{if } H\subsetneq\ML .
+ \end{cases}
+\]
+In the second case the bound is attained with
+$\IPC\vdash r\to\sigma r$ and $\IPC\vdash l\to\sigma l$.
+\end{theorem}
+
+Use all $N=2^k$ Boolean assignments of the parameters as ordered
+colours $1,\ldots,N$. For a set $S$ of colours, let $g_S$ be
+the double negation of a Boolean description of $S$ in the
+regular parameters. Write $[S]P=g_S\to P$. This tests $P$ on
+the restriction to $S$, with value true if that restriction
+is empty. Write $[c]$ for $[\{c\}]$, $\bar c$ for the complement
+of $\{c\}$, and
+\[
+                 m_S=\bigvee_{c\in S}g_{\bar c}.
+\]
+Thus $m_S$ says that at least one colour of $S$ is missing.
+These conventions hold on simplices and in the canonical model
+of the free $H$-algebra, by the least restriction property for
+regular guards.
+
+For the upper bound let $R_j,L_j$ denote the two components
+after $j$ steps, with $R_0=r,L_0=l$. At every point of support
+size $s$ both components hold after $s+1$ steps. Indeed every
+positive iterate is a pair of Medvedev theorems. At $s=1$ use
+the common-colour realization theorem of \cite{common} on the
+first pair to evaluate the second. In general the $s$-th pair
+holds at every successor of smaller support by induction,
+using the same assertion for later iterates. Therefore every
+failure of either input contains any one chosen colour of the
+current support. The same realization theorem evaluates the next
+pair correctly on a simplex, where both must hold. To include
+all later iterates in this induction just apply the argument
+to any input pair of index at least $s$. This works for any
+finite number of components. We prove sharpness using two.
+
+\section{A chain of tests}
+
+Assume $H\subsetneq\ML$. The following lemma extracts the part
+of the independent binary tests of \cite{limit} needed here.
+
+\begin{lemma}\label{chain}
+There are binary formulas $A_0,\ldots,A_N\in\ML$ with
+$A_{i-1}\vdash_{\IPC} A_i$ and $s\lor t\vdash_{\IPC} A_0(s,t)$.
+There is a canonical cone $Y$ of $H$ with root $x$, carrying
+$s,t$ with $t\le s$, on which $x$ omits every $A_i$.
+For each $i\ge1$, every point omitting $A_i$ sees a point
+forcing $A_i$ and omitting $A_{i-1}$.
+\end{lemma}
+\begin{proof}
+Use $N+1$ multiplicative binary Medvedev theorems
+$G_1,\ldots,G_{N+1}$, reindexing the tests of
+\cite[equations (4)--(5) and the multiplicativity lemma]{limit}
+starting at index two. For each $i$ a point $x_i$ satisfying
+$\neg\neg s\land(t\to s)$ omits $G_i$ and forces all the
+others. Each $G_i$ has consequent
+$\neg\neg t\lor(\neg\neg t\to s)$ and thus follows from
+$s\lor t$. Put
+\[
+       A_0=\bigwedge_{i=1}^{N+1}G_i,\qquad
+       A_i=G_i\lor(G_i\to A_{i-1})\quad(1\le i\le N).
+                                                               \tag{1}
+\]
+The entailments are immediate. A failure of the implication in
+(1) supplies the asserted successor.
+
+Take $x$ to be the product of all $x_i$ with deletion and the
+conjunction valuation. Such products give prime $H$-theories
+by the tagged product lemma \cite{local}. They preserve $t\le s$.
+For $0\le i\le N$, a product retaining at least the indices
+$1,\ldots,i,N+1$ at their roots omits $A_i$, allowing any
+additional root factors from the list. For $i=0$ use $G_{N+1}$.
+For $i>0$ it omits $G_i$, and deleting coordinate $i$
+gives a successor forcing $G_i$ by multiplicativity and
+omitting $A_{i-1}$ by induction. Take the canonical cone of
+the resulting theory $x$.
+\end{proof}
+
+\section{The formulas for one step}
+
+For a formula $A$ let $A_E(P,Q)$ use $E$ as bottom and
+$E\lor P,E\lor Q$ as letters, preserving the binary connectives.
+It holds off the order omitting $E$, and on that order
+evaluates $A$ with the restrictions of $P,Q$.
+
+For each singleton set $S=\{c\}$ put
+\[
+          \Theta_S=[c]A_0(r,l),\qquad \Phi_S=[c]A_1(r,l).
+\]
+For $S=W\cup\{c\}$, where $c=\max S$ and $m=|W|\ge1$, put
+\[
+\begin{aligned}
+ E&=g_{\bar c}\lor[W]r,&
+ U_w&=[S\setminus\{w\}]r\quad(w\in W),\\
+ F&=E\lor U_{\min W},&
+ D&=([W]r\to l),\\
+ \Lambda&=\bigwedge_{w\in W}\bigl(F\leftrightarrow(E\lor U_w)\bigr),\\
+ \Theta_S&=[S]\Bigl(
+    \bigl(\Lambda\land((A_m)_E(D,l)\to F)\bigr)\to F\Bigr),\\
+ \Phi_S&=\Theta_S\lor [S](A_{m+1})_E(D,l).
+\end{aligned}                                                   \tag{2}
+\]
+All local letters on the right are defined for this $S$.
+Parentheses after the guard $[S]$ indicate its entire argument.
+
+\begin{lemma}\label{simplex}
+All the $\Theta_S$ and $\Phi_S$ belong to $\ML$.
+\end{lemma}
+\begin{proof}
+Only $\Theta_S$ with $|S|\ge2$ requires proof. In a simplex
+consider a team of colours in $S$ forcing the inner premise
+and omitting $F$. Its $c$-part is nonempty and its $W$-part
+is nonempty and omits $r$. Choose a minimal nonempty subteam
+of the latter omitting $r$. Shrink the $W$-part towards this
+subteam one colour $w$ at a time, keeping the $c$-part fixed.
+At each stage $E$ is still false by persistence of failure
+under enlargement. Before shrinking colour $w$, the equation
+for $w$ gives failure of $U_w$. The truth of $U_w$ is
+independent of changes to that colour. The equation therefore
+preserves failure of $F$ at the new team.
+
+At the end any subteam omitting $E$ keeps the entire minimized
+$W$-part and a nonempty subset of the $c$-part. This is exactly
+a simplex. Thus $(A_m)_E(D,l)$ holds at the new team, contradicting
+the remaining implication in the premise. This argument allows
+empty individual colour classes inside $W$.
+\end{proof}
+
+For a set $T$ of size at least two put $a=\max T$,
+$S=T\setminus\{a\}$, $c=\max S$, $W=S\setminus\{c\}$.
+Define
+\[
+ \Psi_T=
+ \begin{cases}
+  (\Phi_S\lor[a]l)\land(\Theta_S\lor[a]r)
+                                     &\text{if }W=\varnothing,\\
+  \begin{aligned}
+  &(\Phi_S\lor[T\setminus\{c\}]l)\\
+  &\quad\land(\Theta_S\lor[T\setminus\{c\}]([W]r\to l))
+  \end{aligned}
+                                     &\text{if }W\ne\varnothing .
+ \end{cases}                                                     \tag{3}
+\]
+The desired single substitution is
+\[
+ \sigma r=r\lor\bigwedge_{\varnothing\ne S\subseteq\{1,\ldots,N\}}
+                       (m_S\lor\Phi_S),\qquad
+ \sigma l=l\lor\bigwedge_{|T|\ge2}(m_T\lor\Psi_T).
+                                                               \tag{4}
+\]
+The second meet is over subsets of the same palette, with empty
+meet $\top$. Each component is a Medvedev theorem by
+Lemma~\ref{simplex}. Inflationarity holds in $\IPC$.
+
+\section{Reading two values with a single remaining letter}
+
+Take the product with deletion of $N$ copies of $Y$ in
+Lemma~\ref{chain}, one per colour. Use the specified marker
+bits on each pure colour, with their conjunction across retained
+colours. Put $r=s,l=t$ on pure coordinates and both false on
+mixed tuples. These are allowed formula valuations by the
+tagged product lemma \cite{local,three}. In particular every
+theorem of $H$ holds in this valuation. Guards project to the
+corresponding subtuples, so the notation $[S]$ tests the value
+on the whole retained $S$-subtuple. The proof also works with
+different cones per colour whenever $t\le s$ on each of them.
+
+For a tuple with support $W=\{w_1<\cdots<w_m\}$ put
+\[
+                   B(W)=\bigvee_{i=1}^m A_i(y_{w_i}),
+\]
+where $y_w$ is the current point of colour $w$, and $A_i(y)$
+denotes its truth value on that factor. We now use $R_m,L_m$
+for the values of $\sigma^mr,\sigma^ml$.
+
+\begin{lemma}\label{invariant}
+For every $1\le m\le N$ the following assertions hold.
+\begin{enumerate}
+\item $R_m$ is true on supports smaller than $m$, and on
+a support $W$ of size $m$ it reads $B(W)$.
+\item $L_m$ is true on supports of size at most $m$.
+\item On $W\cup\{a\}$ with $|W|=m$, $a>\max W$, whenever
+$B(W)$ is false the two readings are
+\[
+          L_m=t(y_a),\qquad
+          ([W]R_m\to L_m)=s(y_a).                            \tag{5}
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For $m=1$ the singleton update gives $s\lor A_1=A_1$
+by Lemma~\ref{chain}. The second component is true on
+singletons. On $\{c,a\}$ with $c<a$, the update for the second
+component at a mixed tuple gives
+\[
+        \bigl(A_1(y_c)\lor t(y_a)\bigr)
+              \land\bigl(A_0(y_c)\lor s(y_a)\bigr).
+\]
+If $A_1(y_c)$ fails, this is $t(y_a)$. If $s(y_a)$ holds,
+any advance satisfying $[c]R_1$ satisfies the displayed formula
+or has become pure. If $s(y_a)$ fails, advance $y_c$ until
+$A_1$ holds but $A_0$ fails, keeping $y_a$ fixed. This gives
+a counterexample to the implication in (5). Thus the base
+case holds.
+
+Assume the assertions at $m<N$. All terms in (2)--(4) in the
+next calculation have inputs $R_m,L_m$. For any nonempty $S$
+of size at most $m$, both $\Theta_S,\Phi_S$ hold. For a
+singleton use $L_m$ true on the pure side and $t\vdash A_0$.
+Otherwise the proper face tested by $[W]R_m$ has size less
+than $m$, so $E$ holds throughout the $S$-restriction.
+
+Consider the whole support $S=W\cup\{c\}$ of size $m+1$,
+with $c$ its greatest colour. We claim
+\[
+ \Theta_S=B(W)\lor A_m(y_c),\qquad
+ \Phi_S=B(W)\lor A_{m+1}(y_c).                               \tag{6}
+\]
+When $B(W)$ holds, $E$ holds and both formulas are true.
+Otherwise the points omitting $E$ retain all of $W$ and $c$
+and still omit $B(W)$. They project boundedly onto the cone
+of $y_c$, since one may advance $c$ keeping $W$ fixed.
+On this order $D,L_m$ read $s,t$ on that coordinate by (5).
+Also each $U_w$ reads $A_m(y_c)$. Indeed deleting $w$ moves
+each later member of $W$ from position $i$ to $i-1$, and failure
+of $A_i$ entails failure of $A_{i-1}$ by (1). Thus all the
+remaining old disjuncts still fail, and the new last disjunct
+is $A_m(y_c)$.
+
+Consequently $\Lambda$ holds throughout. The formula
+$(A_m)_E(D,L_m)$ agrees with $F$ throughout, both being true
+outside the active order. This proves the first equality of
+(6), and the second follows by evaluating $(A_{m+1})_E$
+the same way and using $A_m\vdash A_{m+1}$.
+The calculations hold equally on the $S$-restriction of
+a larger tuple.
+
+For $R_{m+1}$ all supports of size at most $m$ now give
+truth. On $S$ the only effective new test is $\Phi_S$.
+If it fails then $R_m$ already fails on $W$ and hence on $S$.
+Thus $R_{m+1}$ reads exactly the second expression in (6),
+which is $B(S)$. Similarly $L_{m+1}$ is true on all supports
+of size at most $m+1$, since the $\Theta$ and $\Phi$ tests
+for (3) have size at most $m$.
+
+It remains to verify (5) for the larger index. On $T=S\cup\{a\}$
+with $a>\max S$, assume $B(S)$ fails. Both tests in (6) then
+fail and $B(W)$ fails. On the restriction $W\cup\{a\}$,
+induction gives $L_m=t(y_a)$ and $([W]R_m\to L_m)=s(y_a)$.
+Hence (3) gives $t(y_a)\land s(y_a)=t(y_a)$. The old
+$L_m$ on $T$ cannot change this value, by persistence to
+$W\cup\{a\}$. All the smaller clauses are true.
+
+Suppose $s(y_a)$ holds. At any full successor forcing
+$[S]R_{m+1}$ the first clause of (3) holds by $\Phi_S$.
+If $\Theta_S$ fails then $B(W)$ still fails by (6), so the
+second clause follows by the inductive reading of $s$ on
+$W\cup\{a\}$. On smaller supports $L_{m+1}$ holds already.
+This proves the implication in (5). Conversely, when $s(y_a)$
+fails, advance just $c$ until $A_{m+1}$ holds and $A_m$ still
+fails. Such an advance exists by (1). Now $\Phi_S$ holds,
+$\Theta_S$ fails, and the second clause of (3) fails. The old
+$L_m$ still fails by restriction to $W\cup\{a\}$, since
+$t(y_a)\le s(y_a)$. This witnesses failure of the implication
+and completes the induction.
+\end{proof}
+
+At the full tuple of roots all $A_i(y_{w_i})$ fail.
+Lemma~\ref{invariant} gives $\sigma^Nr\notin H$.
+Together with the upper bound this proves Theorem~\ref{main}.
+
+\section{The exact input requirement}
+
+Let $S$ be a nonempty set of Boolean assignments on a finite
+input alphabet. Here $g_S$ is the regular guard for these
+assignments. Join distinct assignments by an edge when some
+input bit is true in both. A matching is a collection of
+pairwise disjoint edges.
+
+\begin{theorem}\label{matching}
+For (4) there is a substitution $\tau$ of all its letters by
+formulas on the input alphabet with
+$g_S\to\tau(\sigma^Nr)\notin H$ if and only if the graph on
+$S$ has a matching of size $N$. For an unguarded failure the
+least number of inputs is $k+2$.
+\end{theorem}
+\begin{proof}
+Work at the least point $x_S$ of the input guard. Any failure
+of an $m$-th component there on $m$ visible colours requires
+some $(m-1)$-st component to fail at the least restriction
+omitting each prescribed one of these colours, for $m\ge2$.
+Otherwise all previous failures retain that colour, and the
+common-colour theorem makes the $m$-th components true.
+This applies after substitution since the previous components
+are still Medvedev theorems and the visible colours are given by
+Boolean tests. By the upper bound a failure at stage $N$ needs
+all $N$ colours. Successive least restrictions commute, so
+each individual colour must have a first-component or
+second-component failure at stage one. Each such formula is
+in $\ML$. The independent-set lemma of \cite{assign} requires
+two assignments sharing a true bit in each colour. These pairs
+give the matching.
+
+Conversely, restrict first to the union of the chosen pairs,
+one pair per colour. Failure there suffices by persistence.
+Choose Boolean marker formulas giving exactly the chosen labels
+on this union. On each pair let $\alpha$ be a shared true bit
+and $\beta$ a distinguishing bit. Use $s=\alpha$ and
+$t=\alpha\land\beta$ on its least cone. The root omits $A_N$.
+Indeed if the pair guard implied $A_N(\alpha,\alpha\land\beta)$
+in $H$, specialize $\alpha$ to $s$, $\beta$ to $t$ and all
+other bits to Boolean functions of $t$ reproducing their values
+on the two assignments. At the point $x$ of Lemma~\ref{chain},
+$\neg\neg s$ holds and $t\le s$. Hence the specialized regular
+guard holds and the two inputs read exactly $s,t$ throughout
+its cone, a contradiction. By (1) the root therefore omits
+all the $A_i$.
+
+Use the disjunction of the pure colour guards conjoined with
+their respective local inputs for each of $r,l$, giving false
+on mixed tuples. The simultaneous least restrictions to the
+pairs map the guarded cone boundedly onto the product with
+deletion of these pair cones, by repeated complementary-guard
+pasting \cite{step}. Thus Lemma~\ref{invariant} applies
+verbatim and the root omits the desired instance.
+
+Finally, the all-zero assignment is isolated. On $d$ inputs
+a matching of size $N$ requires $2^d\ge2N+1$. With $k+2$
+inputs use one bit always true, one bit to distinguish each
+pair and the other $k$ bits as its label. This attains the
+bound.
+\end{proof}
+
+The proof uses the same substitution through all $N$ stages
+for each fixed $k$. Its formulas depend on $k$, as do the
+number of fixed parameters and the list (1). It gives no
+single substitution that survives all finite stages.
+Proving an upper bound smaller than $2^k+1$ for even one
+$k$ uniformly for the two varying letters would imply uniqueness.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman
+and its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{common} \emph{A common terminal colour and finite
+simplex realization}, \texttt{ml-common-colour.tex}.
+\bibitem{local} \emph{Localization of maximal failures in the
+Medvedev interval}, \texttt{ml-localization.tex}.
+\bibitem{limit} \emph{A single accumulation point for binary
+separators in the Medvedev uniqueness problem},
+\texttt{ml-limit-point.tex}.
+\bibitem{three} \emph{Three colours and the uniqueness of
+Medvedev logic}, \texttt{ml-three-faces.tex}.
+\bibitem{assign} \emph{Two edges and two disjoint edges in
+the Medvedev uniqueness problem}, \texttt{ml-assignment.tex}.
+\bibitem{step} \emph{One additional assignment at a time in the
+Medvedev uniqueness problem}, \texttt{ml-one-step.tex}.
+\end{thebibliography}
+\end{document}

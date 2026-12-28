@@ -1,0 +1,558 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\sig}{\sigma}
+\newcommand{\nr}{\neg_R}
+\newcommand{\Om}{\mathcal O}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\YY}{\mathcal Y}
+\newcommand{\ZZ}{\mathcal Z}
+\title{Five assignments for a rule between\\two binary Medvedev theorems}
+\author{Research note}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each structurally complete intermediate logic $H$ with
+disjunction we consider the four-vertex translation with one
+constant pure side. Given a missing normalized Medvedev
+theorem we obtain a rule between two binary Medvedev theorems.
+On a prescribed set of Boolean assignments a counter-substitution
+exists exactly when the set has at least five members and two
+share a true bit. For failure of the implication alone the
+shared bit suffices. Thus all substitutions on two raw variables
+pass the rule and three raw variables suffice to refute it.
+The construction on five assignments simultaneously preserves
+all Medvedev theorems on a specified upper region. We use these
+facts to give a family of arity tests independent of the choice
+of $H$. The separation of arities is conditional on strict
+inclusion.
+\end{abstract}
+
+\section{The rule}
+
+Let $\ML$ denote validity on the orders of nonempty subsets of
+nonempty finite sets under reverse inclusion, called simplices.
+Assume that $H$ is intermediate, structurally complete and has
+the disjunction property. In particular
+$\mathsf{KP}\subseteq H\subseteq\ML$ \cite{woj}.
+Take
+\begin{equation}\label{source}
+ B(h,k)=\Delta(h,k)\to A(h,k),\qquad B\in\ML,\qquad
+ \Delta(h,k)=\neg\neg h\land(\neg\neg k\to h)\land(\neg\neg k\to k).
+\end{equation}
+Thus $k$ is regular below a dense letter on a cone witnessing
+failure. In the output letters $p,q$ put
+\[
+\begin{gathered}
+ C=\neg\neg q,\quad I=\neg q,\quad e=C\lor I,\quad
+ d=I\to p,\quad R=e\lor d,\quad \nr U=U\to R,\\
+ n=p\to e,\qquad l=n\to e,\qquad j=l\to(e\lor p),\qquad
+ W=(d\land j)\to(e\lor p\lor n),\\
+ A_1=\nr n\land W,\qquad A_2=\nr n\land\nr W,\qquad
+ \Phi=\big((A_1\to R)\lor(A_2\to R)\big)\to(R\lor n\lor\nr n),\\
+ N=n\to R,\qquad G=(d\land l)\to(e\lor p),\qquad F=G\lor N,\\
+ E=G\lor l,\qquad U=G\to R,\qquad V=R .
+\end{gathered}
+\]
+Write $B^*$ for $B$ with $\bot,h,k$ replaced by
+$E,E\lor U,E\lor V$ respectively, preserving the three binary
+connectives. Define
+\begin{equation}\label{pair}
+ \Psi_B=\Delta(p,q)\land\Phi\land(B^*\to F),\qquad
+ K_B=\Psi_B\to F,\qquad Q_B=\Psi_B\lor K_B .
+\end{equation}
+We use the one-sided translation of \cite[Theorem 3]{side}.
+Its comparison assumption on the input letters follows from
+$\Delta(h,k)$, and \eqref{source} can be curried into that
+form. In \eqref{pair} we have also included $C\to q$.
+This strengthens the premise, and the constructed outputs
+have $q$ regular. In particular $K_B$ and $Q_B$ belong
+to $\ML$. We test the rule
+\begin{equation}\label{rule}
+                               \frac{Q_B}{K_B}.
+\end{equation}
+
+Fix a finite alphabet of raw letters and a nonempty set $S$
+of Boolean assignments on them. An assignment is identified
+with its set of true letters. Two distinct assignments are
+adjacent if they have a common true letter. Write $g_S$
+for the double negation of a Boolean description of $S$,
+and $\vdash_S L$ for $g_S\to L\in H$. All substitution
+images below use only the raw letters.
+
+\begin{theorem}\label{main}
+Suppose $B\notin H$ in \eqref{source}.
+\begin{enumerate}
+\item Some $\sigma$ satisfies
+$\vdash_S\sigma Q_B$ and $\not\vdash_S\sigma K_B$ if
+and only if $|S|\ge5$ and $S$ contains an adjacent pair.
+\item In the positive case one may impose simultaneously
+\begin{equation}\label{extra}
+              \vdash_S\sigma(G\to D)
+                    \qquad\text{for every binary }D\in\ML .
+\end{equation}
+\item Some $\tau$ satisfies
+$\not\vdash_S\tau(Q_B\to K_B)$ if and only if $S$
+contains an adjacent pair.
+\end{enumerate}
+If $B\in H$, then $K_B\in H$ and no failure is possible.
+\end{theorem}
+
+The least point $x_S$ of the free prime-filter space satisfying
+the guard exists by Kreisel--Putnam and disjunction. Its
+theory is exactly $\{L:\vdash_S L\}$. Thus the condition in
+part 1 is equivalent to
+\begin{equation}\label{witness}
+                  \vdash_S\sigma\Psi_B,\qquad
+                  \not\vdash_S\sigma F .
+\end{equation}
+Indeed the disjunction at the least point must use its
+first disjunct when $K_B$ fails. Conversely a point forcing
+$\Psi_B$ and omitting $F$ omits $K_B$. Also $Q_B\to K_B$
+is intuitionistically equivalent to $K_B$, since under
+$\Psi_B$ the formula $Q_B$ holds and $K_B$ implies $F$.
+The assertion when $B\in H$ follows from the extraction of
+\cite[Section 5]{side} or from the argument below.
+
+\paragraph{Cones and products.}
+We use the canonical valuation in the free prime-filter space
+of $H$ over the raw letters, ordered by inclusion. Terminal
+points are the Boolean assignments. A formula omission can
+be maximized by unions of chains. On disjoint terminal
+classes, the least restrictions of a cone to the regular
+guards lift independent advances and deletions. This is
+the guard pasting result recalled in \cite[Section 2]{edges},
+from Kreisel--Putnam and the strong union schema. In particular
+the resulting projection is bounded, meaning that it takes
+each cone onto the cone of its image. The product of cones
+with independent advances and deletions, retaining at least
+one entry, validates $H$ for persistent clopen valuations on
+the respective parts. Formula slices on each fixed coordinate
+are again clopen formula values \cite[Lemma 3]{context}.
+One may also use singleton factors. If the available raw
+terminal assignments belong to $S$, all these models force
+$g_S$, so every premise proved under $g_S$ applies.
+
+We use the independent-set lemma of \cite[Section 3]{step}.
+On a cone whose distinct raw assignments have no common
+true bit in pairs, every instance in those raw letters
+of a Medvedev theorem holds. To recall its proof, project
+onto the product of the cones for individual assignments.
+On a tuple meeting two classes each raw letter is false.
+Within one class the terminals agree on every formula.
+Filtration by a finite subformula list yields a rooted
+order with a greatest point. Such finite orders are covered
+by simplices. Use the nonextremal points and two spares
+as vertices, map the whole team to the root, and map a team
+whose omissions form a nonempty chain of nonextremal points
+to its greatest omitted point. Other teams map to the
+greatest point. A larger nonextremal point can be omitted
+next and a spare gives access to the greatest point.
+Use a singleton in the one-point case. Keeping types to the
+required depth in each factor preserves the product type
+by matching advances and deletions. The disjoint union of
+the simplex vertices gives the required simplex model.
+
+\section{The five necessary assignments}
+
+Assume \eqref{witness} and suppress $\sigma$ on the displayed
+output letters. A point omitting $e$ is mixed. Call an
+omission of $R$ active. At a mixed point $n$ means that
+no mixed successor forces $p$, and $l$ excludes mixed
+successors forcing $n$. A mixed edge has one terminal of
+each colour $I,C$. Its sign is positive if $p$ holds there,
+negative otherwise. By an edge mask we mean the subset of
+the common raw truths retained at the edge.
+
+We recall the extraction of \cite[Section 5]{side}, since
+the count depends on where a particular failure occurs.
+Choose above $x_S$ an active point $s$ forcing $n$ and a
+mixed point $r$ forcing $d,l$ and omitting $p$. These
+exist by failure of $N,G$. Take $r$ maximal omitting
+$e\lor p$, and choose a pure $I$ successor $t$ of $s$
+maximal omitting $p$. Put
+\[
+                          X=\up t,\qquad Z=\up r .
+\]
+Let $D_X$ be the raw terminal assignments of $X$.
+
+\begin{lemma}\label{negative}
+Every edge from $D_X$ to every $C$-assignment of $S$
+is negative under every compatible raw mask.
+\end{lemma}
+\begin{proof}
+Choose a $C$-terminal $c'$ above $s$. Paste each terminal of
+$X$ with $c'$ above $s$ and advance to a maximal mixed point.
+This gives one negative mask for each assignment by persistence
+of $n$. Indeed a maximal mixed point has only its two terminal
+restrictions as strict successors, by independent advances.
+Use these masks on the product of $X$ with a singleton $c'$.
+A chosen mask extends to its slice by using it where the
+available terminals of $X$ all have the specified assignment,
+intersecting with the actual raw truths, and taking no raw
+truths otherwise. This is a persistent clopen choice.
+At $(t,c')$ we have $n$, since every mixed successor reaches
+a negative edge.
+
+Add a second singleton of any $C$-assignment, even another
+copy of $c'$. Use any prescribed compatible mask on its
+edge with a given terminal of $X$, extended in the same
+fashion. Use empty masks when both singletons are retained.
+If the second singleton gave a positive edge, the root
+would omit $R,n,\nr n$. All active successors must retain
+$t$ by maximality and at least one singleton. The root and
+the point with just $t,c'$ cannot force $\nr n$. Only
+one position remains for the two incompatible active
+requests $A_1,A_2$ of $\Phi$. This proves the lemma.
+\end{proof}
+
+Take the product of $X$ and $Z$, making all raw letters
+false when both entries are present. At any mixed point
+retaining $X$, a terminal of its $X$-coordinate and a
+$C$-terminal of the other coordinate give a negative edge.
+Thus $l$ fails there. Within $Z$ only $r$ witnesses the
+failure of $G$, by maximality. It follows that $G$ fails
+exactly when $r$ is retained, and $E$ fails precisely on
+\[
+                       \{(x,r):x\in X\}.
+\]
+The point $(t,r)$ omits $N$ by retaining $t$ together with
+a $C$-terminal of $Z$. Hence $F$ fails there, so $B^*$
+fails by the premise. The order omitting $E$ is a copy of
+$X$ and the readings on it are $U(x,r),V(x,r)$. This is
+the relative-bottom induction, since translated formulas
+hold outside that order. Thus $B$ fails on $X$ with these
+two formula slices. In particular $B\notin H$.
+
+By \eqref{source} there is $x_0\ge t$ on whose cone the
+two readings satisfy $\Delta$ and refute $A$ at $x_0$.
+Write $D_0$ for the terminal assignments of this smaller
+cone. It contains an adjacent pair $\alpha,\beta$ by the
+independent-set lemma applied to the two slices. The use
+of the raw alphabet here is legitimate. On the two-factor
+part the raw masks are empty, and the slices are formulas
+in the raw letters of $X$ alone. In particular $U(i,r)$
+holds for every terminal $i$ of this smaller cone, by
+density of the first reading.
+
+\begin{lemma}\label{extraassignment}
+Some terminal assignment of $X$ lies outside $D_0$.
+\end{lemma}
+\begin{proof}
+Advance $r$ to a maximal mixed point $r'$. It is a positive
+edge by $l$. Denote its $I,C$ terminals by $b,c$ respectively.
+Then $b\notin D_X$ by Lemma~\ref{negative}.
+At $(t,r')$ the point $(t,c)$ is active and forces $n$,
+but $r'$ alone is a positive edge. Thus $(t,r')$ omits
+$R,n,\nr n$. Apply $\Phi$ and take an active $A_1$ witness.
+It must keep an $X$ entry $x$ and the edge $r'$.
+Indeed retaining just $c$ from the edge gives $n$ at any
+mixed position, retaining $b$ alone gives a pure point,
+and the edge alone has $d$.
+
+Choose any terminal $i\ge x$ in $X$. The pure pair $(i,b)$
+must omit $p$. Otherwise $(i,r')$ forces $d$, sees both
+signs, and forces $j$, since the only mixed successor
+with $l$ is the positive edge. This contradicts $W$
+at the $A_1$ witness. Consequently $(i,r')$ omits $R$.
+It also forces $G$ since every mixed successor with $l$
+forces $p$. It is above $(i,r)$, proving $U(i,r)$ false.
+The assignment of $i$ therefore lies outside $D_0$.
+\end{proof}
+
+We have found $\alpha,\beta$, a third assignment in $D_X$,
+the assignment $b$ outside $D_X$ of colour $I$, and $c$
+of colour $C$. This proves the five-assignment lower bound.
+The third assignment is excluded specifically from the
+cone on which the first reading becomes dense.
+
+\section{Realization on the prescribed support}
+
+Suppose $S$ has at least five assignments and contains an
+adjacent pair $\alpha,\beta$. Let $a$ be a raw letter true
+at both. Among the remaining assignments choose $b$ with
+some true letter $z$. This is possible since at most one
+assignment has no true letter. Choose a further assignment
+$\delta$ and put all remaining assignments into one
+nonempty class $c$. The letters $a,z$ may coincide.
+
+On the cone $\YY$ of the least restriction to
+$\{\alpha,\beta\}$ take
+\[
+              h=a\lor g_{\{\alpha\}},\qquad k=g_{\{\alpha\}},
+                         \qquad P=h\lor B(h,k).
+\]
+Here $\Delta(h,k)$ holds. The root of $\YY$ omits $B(h,k)$.
+Indeed take a cone with values $h',k'$ satisfying $\Delta$
+and refuting $A$. Use $h'$ for the raw letter $a$ and
+give the other letters the terminal patterns of $\alpha$
+when $k'$ is true and $\beta$ otherwise, using constants,
+$k'$ or $\neg k'$ according to the two bits. These formula
+values are permitted on the cone. Its terminals have
+assignments in $\{\alpha,\beta\}$, and $g_{\{\alpha\}}$
+reads $k'$ by regularity. The two displayed readings
+are thus $h',k'$. This refutes the guarded implication
+for $B(h,k)$. The root also omits $h$ since on a
+two-vertex simplex with assignments $\alpha,\beta$ the
+common letter $a$ may be false at the pair. Hence the
+root omits $P$.
+
+Project the cone of $x_S$ to the product of the following
+four factors by the regular partition just specified.
+\begin{enumerate}
+\item The cone $\YY$ on $\{\alpha,\beta\}$.
+\item A singleton for $\delta$.
+\item The two-state chain on the $b$ part given by the
+truth of $z$. Both states occur, since $z$ may be false
+on a pair of vertices both of assignment $b$. It is dense
+there, so the map onto the chain is bounded.
+\item A singleton for the remaining class $c$.
+\end{enumerate}
+The two-state chain is itself the bounded image of a
+two-vertex simplex, mapping the edge to the lower state
+and both vertices to the upper state. We denote the
+states by $b^-,b^+$, in increasing order.
+
+Set $q$ true just on $c$ alone. For a nonempty first part
+$k_0$ formed by $\YY$ and $\delta$, put $t,w$ equal to
+$h,k$ if just the old coordinate $y\in\YY$ occurs, and
+both false whenever $\delta$ is present. Set $p_0=P(y)$
+if both $y,\delta$ occur, and set $p_0=1$ otherwise.
+With $c$ absent read $p$ by the table
+\[
+\begin{array}{c|ccc}
+\toprule
+ & b\text{ absent}&b^+& b^-\\
+\midrule
+ k_0\text{ present}&p_0&t&w\\
+ k_0\text{ absent}&\text{--}&1&1\\
+\bottomrule
+\end{array}
+\]
+With $c$ present let $p$ hold at $c$ alone and at $(b^+,c)$
+alone. This is persistent, using $k\le h$ on $\YY$.
+These readings are formulas in the raw alphabet.
+For example, on each fixed support, test an entry on
+$\YY$ by the implication from its guard and test $b^+$
+by $g_{\{b\}}\to z$. With $b$ present the first row is
+$w\lor((g_{\{b\}}\to z)\land t)$ using the guarded readings.
+Conjoin each support entry with the guard for containment
+in that support and disjoin over the supports. Persistence
+ensures that dropping a coordinate never introduces a
+wrong truth. This gives the substitution.
+
+\begin{lemma}\label{success}
+The table satisfies \eqref{witness} and \eqref{extra}.
+\end{lemma}
+\begin{proof}
+Both letters are normalized as in $\Delta(p,q)$.
+On mixed points $n$ says the $b$ part is absent and $l$
+says the first part is absent. The latter follows since a
+retained first part can supply a negative edge. Thus $G$
+fails exactly when $b^-,c$ are retained. The test $N$
+fails exactly when $y,\delta,c$ are present and $P(y)$
+fails. In particular the root omits $F$.
+
+The order omitting $E$ keeps $b^-,c$ with a nonempty
+first part. There $V$ reads $w$, while $U$ reads $t$.
+Indeed $G\to R$ requires the $d$-test on advancing from
+$b^-$ to $b^+$, and $t$ suffices there and on dropping
+the $b$ part. At every omission of $F$ we may drop
+$\delta$ and keep $y,b^-,c$. We then read $h,k$ over
+the old cone and $B(h,k)$ fails since $P(y)$ fails.
+This proves $B^*\to F$ on the whole product.
+
+For $\Phi$, a point omitting $R,n,\nr n$ retains
+$y,\delta,c$, a $b$ entry, and omits $P(y)$. Advance to
+$b^+$ if necessary. For $A_1$ keep $\delta,b^+,c$.
+This is active, has no active successor forcing $n$ and
+has no successor with $d$ seeing both signs. For $A_2$
+keep $y,b^+,c$ without $\delta$. This is active since
+$h(y)$ fails. All its active successors retain these
+three parts with a possible advance of $y$ still omitting
+$h$, so $\nr n$ holds. At each of them advance to an
+internal terminal. The resulting triple has $d$, sees both
+signs, and its only mixed successor with $l$ is the
+positive edge. Thus $W$ fails at each active successor.
+This gives $\nr W$ and verifies $\Phi$.
+
+Finally at a $G$-successor either $c$ has disappeared,
+leaving just a dense letter and a constant, or $b^-$
+is unavailable. In the latter case the only internal
+predicates still used are $h,P$, both dense with value
+one at every terminal. Every finite list of their
+observations can be realized on a simplex by filtration
+with a greatest class, as in Section 1. The remaining
+external factors are singletons, so the same finite-depth
+matching reproduces the table on a simplex. If the
+internal coordinate has disappeared, the remaining finite
+factors already have a simplex cover. Thus every binary
+Medvedev theorem holds at every such successor, giving
+\eqref{extra}.
+\end{proof}
+
+This proves parts 1 and 2 of Theorem~\ref{main}.
+For part 3, Sections 2 and 3 show that $K_B$ fails in
+$H$ with the normalization $\Delta(p,q)$. Indeed we can
+use the whole cube on three letters as support. Given
+any adjacent pair in a new support, repeat the first
+paragraph of this section on that pair with $K_B$ in
+place of the original target. The formulas
+$a\lor g_{\{\alpha\}},g_{\{\alpha\}}$ realize a failure
+of $K_B$ under the pair guard, hence under $g_S$.
+The converse follows from the independent-set lemma
+and $K_B\in\ML$. This completes the proof.
+
+\section{What requires Medvedev validity}
+
+We can classify the number of raw letters on a whole cube
+even without $B\in\ML$. Retain the form
+$B=\Delta(h,k)\to A(h,k)$ and the formulas in \eqref{pair}.
+Call a \emph{constant-parameter failure} a failure of $B$
+at the root of a simplex of at most two vertices on which
+$k$ is constant. Here the guard is omitted, or equivalently
+$S$ is the whole Boolean cube.
+
+\begin{theorem}\label{arity}
+If $B\in H$, then $Q_B/K_B$ admits no counter-substitution.
+If $B\notin H$, the least number of raw letters in a
+counter-substitution is two when $B$ has a constant-parameter
+failure and three otherwise.
+\end{theorem}
+\begin{proof}
+The extraction of Section 2 down to the point $x_0$ uses
+no Medvedev validity of $B$, and already excludes a witness
+when $B\in H$. Lemma~\ref{extraassignment} uses the density
+of the first reading on $\up x_0$, which still holds. Thus
+there are at least three distinct raw assignments outside
+$D_0$, consisting of the extra assignment of that lemma and
+$b,c$. Since $D_0$ is nonempty, one raw letter never suffices.
+
+With two raw letters, $D_0$ is necessarily a singleton.
+The reading $V$ is a formula slice in the raw letters,
+so all terminal points above $x_0$ agree on it. Regularity
+of $V$ makes it constant there. The remaining letter $U$
+is dense. If true at $x_0$ it gives the one-point theory.
+Otherwise the two states given by its truth are the bounded
+image of a two-vertex simplex, with $U$ true at the vertices
+alone. This gives the required constant-parameter failure.
+Thus the lower bound of three in the other case needs no
+further assumption on $B$.
+
+For three letters Section 3 always works when $B\notin H$.
+Its realization of the failure uses only the normalized
+source cone, and the alignment argument uses density of
+$h$, $k\le h$ and $P=h\lor B(h,k)$.
+
+For the two-letter construction choose two distinct nonempty
+assignments $\alpha,b$ from the cube, using the two remaining
+assignments for $\delta,c$. On the singleton-assignment
+cone for $\alpha$ take $h$ to be any raw bit true at
+$\alpha$. It is dense but false at the least point since
+a two-vertex model can have assignment $\alpha$ on both
+vertices and that bit false at the pair. If the given failure
+uses $k=0$, take $k=\bot$. The failure then occurs at the
+least point or one of its terminals, so $B(h,k)$ fails at
+the least point. If the given failure uses $k=1$, it has
+$h=1$ by normalization. Take $k=h$. A terminal now refutes
+$B(h,k)$, again giving failure at the least point.
+In both cases $k\le h$, and $P=h\lor B(h,k)$ fails there.
+The table of Section 3 applies with this internal cone.
+In particular the requirement for $A_2$ uses $h$ false
+at the retained internal entry. The only requirement for
+$B^*\to F$ after dropping $\delta$ is failure of $B(h,k)$
+there. Regularity of the internal $k$ everywhere is not
+needed. This proves sufficiency on two raw letters.
+\end{proof}
+
+For example, take
+\[
+                  B=\Delta(h,k)\to
+                         \bigl(k\lor\neg k\lor(\neg k\to h)\bigr).
+\]
+There is no constant-parameter failure. Indeed this formula
+even holds on every simplex of at most two vertices. In a
+mixed pair the only point forcing $\neg k$ is the negative
+vertex, where $h$ holds by density. A three-vertex simplex
+refutes it by taking $k$ true just on one vertex and $h$
+true just at the three vertices. The opposite pair forces
+$\neg k$ and omits $h$. Thus the difference between the
+two arities can occur even for $H=\ML$ if the requirement
+$B\in\ML$ is dropped. Theorem~\ref{main} and the following
+corollary use that requirement to obtain a rule between
+Medvedev theorems.
+
+\section{A sequence independent of a separator}
+
+Let $L_j$ be the conjunction of representatives of the
+binary Medvedev theorems of implication depth at most $j$
+modulo intuitionistic equivalence. These lists are finite
+up to equivalence. Their use does not assume a decision
+procedure for $\ML$. Put $B_j=\Delta(h,k)\to L_j(h,k)$.
+
+\begin{corollary}
+For $H$ as above, $H=\ML$ if and only if, for infinitely
+many $j$, the rule $Q_{B_j}/K_{B_j}$ has the same
+admissibility status on two raw letters and on three.
+For every $H$ the rule passes all two-letter substitutions
+for every $j$. Under strict inclusion a single substitution
+on three raw letters refutes all sufficiently late rules.
+It can be chosen to satisfy \eqref{extra}.
+\end{corollary}
+\begin{proof}
+If $H=\ML$ all conclusions belong to $H$. Otherwise the
+one-sided reduction \cite[Theorem 1]{side} and regularization
+give a binary point satisfying $\Delta$ outside the Medvedev
+spectrum. It omits $L_{j_0}$ for some $j_0$ and all later
+$L_j$. Apply Theorem~\ref{main} to the full Boolean cubes.
+The two-letter cube has four assignments and the
+three-letter cube has eight with an adjacent pair.
+For uniformity keep the table for $B_{j_0}$ unchanged.
+When $P(y)$ fails, $B_{j_0}(h,k)$ fails and therefore
+every later $B_j(h,k)$ fails. This was the only use of
+the source formula in validating $B^*\to F$. The
+premise and omission requirements thus persist.
+\end{proof}
+
+The two-letter test here permits arbitrary pairs of formulas
+in the two raw letters. It uses a different rule from the
+restricted endomorphism test of \cite{normal}.
+Its premise $Q_B$ invokes the disjunction property at
+the root. The rule is between Medvedev theorems, while
+multiplicativity of its premise is not asserted.
+Ordinary structural completeness concerns unrestricted
+substitutions. No implication from admissibility on two
+raw letters to unrestricted admissibility has been proved.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{woj} P. Wojtylak, \emph{On a problem of H.~Friedman
+and its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{side} \emph{One constant pure side and the four conditions
+in the Medvedev uniqueness problem}, \texttt{ml-one-side.tex}.
+\bibitem{edges} \emph{Two successive edge tests and a sharp assignment bound
+for the three upper types}, \texttt{ml-two-edge-tests.tex}.
+\bibitem{context} \emph{Testing a substitution in an arbitrary
+context by two copies of each factor}, \texttt{ml-context.tex}.
+\bibitem{step} \emph{One additional assignment at a time
+in the Medvedev uniqueness problem}, \texttt{ml-one-step.tex}.
+\bibitem{normal} \emph{Three images of a normalized root and
+a rule with one premise}, \texttt{ml-normalized-images.tex}.
+\end{thebibliography}
+\end{document}

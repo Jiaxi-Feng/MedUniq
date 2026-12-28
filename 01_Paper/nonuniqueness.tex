@@ -1,0 +1,1726 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[left=29mm,right=29mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs,needspace}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{142F42}
+\definecolor{water}{HTML}{15566A}
+\definecolor{slate}{HTML}{45545F}
+\definecolor{tint}{HTML}{F0F5F6}
+\usepackage[colorlinks,linkcolor=water,citecolor=water,urlcolor=water,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={A second structurally complete intermediate logic with the disjunction property},pdfsubject={The Friedman uniqueness problem for Medvedev logic},pdfkeywords={intermediate logic, admissibility, disjunction property, Medvedev logic, strong union, structural completeness}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{slate}The Friedman uniqueness problem}
+\fancyhead[R]{\small\color{slate}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection.\enspace #1}{}}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{.68em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{water}}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{2.1ex plus .8ex minus .2ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.6ex plus .6ex minus .2ex}{.6ex}
+\setlength{\parindent}{1.4em}
+\setlength{\parskip}{.15em plus .06em}
+\setlist{itemsep=3pt,topsep=4pt,leftmargin=1.9em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\CPC}{\mathsf{CPC}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\noth}{\not\Vdash}
+\newcommand{\pro}{\mathbin{\odot}}
+\newcommand{\Adm}{\mathcal A}
+\newcommand{\clD}{\mathcal D}
+\newcommand{\ts}{\mathsf T}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Guard}{\gamma}
+\newcommand{\Miss}{\delta}
+\newcommand{\Val}{\operatorname{val}}
+\newcommand{\allc}{\mathcal I}
+\newcommand{\SB}{\mathsf s}
+\newcommand{\fa}{\mathsf f}
+\newcommand{\ee}{\mathsf{Eq}}
+\newcommand{\rrr}{\mathsf{Op}}
+\newcommand{\oo}{\mathsf{Out}}
+\newcommand{\hole}{\bullet}
+\newcommand{\tg}{\mathsf{Tag}}
+\newcommand{\store}{\mathsf u}
+\newcommand{\lft}{\mathsf l}
+\newcommand{\gval}{\mathsf g}
+\newcommand{\kappaF}{\mathsf k}
+\newcommand{\scr}{\mathsf Q}
+\newcommand{\full}{\mathsf N}
+\newcommand{\readthree}[1]{\llbracket #1\rrbracket}
+\newcommand{\Bs}{\mathcal B}
+\newcommand{\chk}{\mathsf R}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\Fml}{\mathrm{Fm}}
+\newcommand{\step}[1]{{#1}^{+}}
+\newcommand{\pth}[1]{\par\smallskip\noindent\textit{#1.}\enspace}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+    {\LARGE\bfseries\color{ink} A second structurally complete intermediate logic\\[4pt]
+    with the disjunction property\par}
+    \vspace{8pt}
+    {\small\color{slate}28 December 2026\par}
+\end{center}
+
+\begin{abstract}
+\noindent
+Medvedev logic is not the only structurally complete intermediate logic with the disjunction property.
+We construct a proper sublogic with both properties.
+More generally, every proper sublogic of Medvedev logic that contains the strong union axiom and has the disjunction property has such an extension still strictly below Medvedev logic.
+A single formula distinguishes the two logics throughout the construction.
+It is valid on every finite Medvedev frame and remains unprovable as we successively add the implications corresponding to admissible rules.
+We obtain this formula by substituting a finite description of a formula with a placeholder into that very placeholder.
+\end{abstract}
+
+\section{Introduction}\label{intro}
+
+Suppose that every substitution which makes $P$ a theorem of a logic also makes $Q$ a theorem.
+Must $P\to Q$ be a theorem?
+For an intermediate logic an affirmative answer, for all $P$ and $Q$, is equivalent to structural completeness.
+Prucnal \cite{prucnal} proved that Medvedev logic $\ML$ is structurally complete.
+It also has the disjunction property, meaning that every provable disjunction has a provable disjunct.
+
+Is there a second intermediate logic with these two properties?
+This is the Friedman uniqueness problem \cite[Problem~6.5]{ak}.
+It arose from Problem~41 of Friedman \cite{friedman}.
+There is a distinction here which matters for the answer.
+Friedman's conditions on a set of formulas leave open whether the set is closed under substitution.
+Feng and Zhang \cite{fz} constructed solutions containing propositional letters.
+Replacing such a letter by falsity takes a member of the set outside the set.
+In the present problem all the logics under consideration are closed under every uniform substitution.
+
+We prove that a second such logic exists, strictly between intuitionistic logic and $\ML$.
+More generally, we show how to extend any proper intermediate sublogic of $\ML$ with the disjunction property and the strong union axiom to a structurally complete one still strictly below $\ML$ (Theorem~\ref{general}).
+
+The construction starts with such a logic $K$.
+Whenever the rule from $P$ to $Q$ is admissible in $K$, we add $P\to Q$ as a theorem.
+We then repeat the operation, testing admissibility in the new logic.
+If the operation eventually adds nothing, the resulting logic is structurally complete.
+
+Two things could go wrong.
+First, a new disjunction might be provable without either disjunct being provable.
+Second, even if the disjunction property is preserved, we might obtain all of $\ML$.
+For the first difficulty we exploit the strong union axiom studied by Chen \cite{chen}.
+For the second we start with any theorem $B$ of $\ML$ missing from $K$ and construct another theorem $F_B$ of $\ML$.
+It has $B$ as a conjunct and has the following additional property.
+If $F_B$ is provable just after an application of the operation, it was already provable just before that application.
+Thus, the same formula stays out at every stage.
+
+Why should a formula with this property be valid in $\ML$?
+A refutation of $F_B$ on a finite Medvedev frame would give another refutation of $F_B$ on a frame with fewer vertices.
+The two arguments use the same finite description of a formula.
+In one argument we read the description in a given countermodel.
+In the other we build a countermodel in which it can be read.
+
+Section~\ref{prelim} gives the conventions used in the paper.
+Section~\ref{strategy} states the main results and reduces their proof to three assertions.
+We give a starting logic in Section~\ref{seed} and prove preservation of the disjunction property in Sections~\ref{spaces} and~\ref{closure}.
+Section~\ref{inverse} gives the translation used to pass back one stage.
+Sections~\ref{alphabet}--\ref{two-directions} construct and verify the finite description.
+Section~\ref{consequences} records two consequences.
+
+\clearpage
+\section{Preliminaries}\label{prelim}
+
+We shall use both theories and logics.
+The distinction is important when we consider the formulas true at a point of a Kripke model.
+
+\subsection{Logics and rules}
+
+Let $\Fml$ be the set of formulas built from a countably infinite stock of letters by means of $\bot,\wedge,\vee,\to$.
+We use $\neg P$, $\top$ and $P\leftrightarrow Q$ as abbreviations for $P\to\bot$, $\bot\to\bot$ and $(P\to Q)\wedge(Q\to P)$, respectively.
+An empty conjunction is $\top$, and an empty disjunction is $\bot$.
+When a finite conjunction or disjunction is used as a syntactic expression, we fix an order and a bracketing.
+Every assignment of formulas to letters extends uniquely to a \textit{substitution} on $\Fml$.
+The replacements are simultaneous.
+A letter may occur in its own replacement.
+
+A \textit{theory} is a set of formulas containing intuitionistic propositional logic $\IPC$ and closed under modus ponens.
+An \textit{intermediate logic} is a theory closed under substitutions and contained in classical propositional logic $\CPC$.
+A set $K$ has the \textit{disjunction property} (DP) if $P\vee Q\in K$ implies $P\in K$ or $Q\in K$.
+
+Let $K$ be an intermediate logic.
+A rule with a finite set $\Gamma$ of premises and one conclusion $Q$ is \textit{admissible} in $K$ if every substitution $\sigma$ for which $\sigma\Gamma\subseteq K$ also satisfies $\sigma Q\in K$.
+It is \textit{derivable} if $Q$ can be obtained from $\Gamma$ and the theorems of $K$ by modus ponens.
+The deduction theorem makes this equivalent to $(\bigwedge\Gamma)\to Q\in K$.
+Since substitutions commute with finite conjunction, every admissible rule is derivable if and only if, for all $P,Q$,
+\begin{equation}\label{sc}
+    \big[\forall\sigma\,(\sigma P\in K\ \Longrightarrow\ \sigma Q\in K)\big]\ \Longrightarrow\ (P\to Q)\in K .
+\end{equation}
+In this case $K$ is \textit{structurally complete} (SC).
+The converse implication in \eqref{sc} holds in every intermediate logic by substitution and modus ponens.
+In particular, the quantifier in \eqref{sc} ranges over substitutions by arbitrary formulas, including those using new letters.
+
+\subsection{Models and finite simplices}
+
+We take a Kripke frame $(X,\le)$ to be a partially ordered set.
+Write $\up x=\{y\in X\mid x\le y\}$ for the \textit{cone} of $x$.
+A \textit{root} is a least point.
+A model on $X$ assigns an upset to each letter.
+We write $x\holds P$ if $P$ is true at $x$ and $x\noth P$ otherwise, indicating the valuation by a subscript when necessary.
+Falsity holds nowhere, and conjunction and disjunction are evaluated at the point in question.
+For implication we have
+$$x\holds P\to Q\quad\Longleftrightarrow\quad \forall y\ge x\ (y\holds P\Rightarrow y\holds Q).$$
+Truth persists at successors.
+One could equivalently use preorders here.
+Mutually accessible points agree on all letters, and identifying them preserves the truth of all formulas by induction.
+A frame \textit{validates} a formula if it holds at every point under every such valuation.
+A formula is \textit{refuted} if some point under some such valuation fails to force it.
+
+An increasing map $f:X\to Y$ is \textit{bounded} if $f[\up x]=\up f(x)$ for every $x$.
+In particular, a move from $f(x)$ to one of its successors can be lifted to a move from $x$.
+If each letter on $X$ is assigned the inverse image of its value on $Y$, then $x$ and $f(x)$ agree on every formula.
+In the induction on formulas it is precisely the lifting of successors that transfers a failure of implication from $Y$ to $X$.
+The inclusion of a cone is bounded, so restricting a model to a cone preserves all truth values there.
+We shall also use the substitution lemma.
+Giving $p$ the truth set of $\sigma p$ makes the new truth set of $A$ equal to the old truth set of $\sigma A$.
+
+\Needspace{9\baselineskip}
+For a finite nonempty set $V$, let
+$$M_V=(\{U\subseteq V\mid U\ne\varnothing\},\supseteq).$$
+We call $M_V$ a \textit{simplex}, the elements of $V$ its \textit{vertices}, and the nonempty subsets of $V$ its \textit{teams}.
+Its root is $V$.
+The cone of $U$ is $M_U$.
+For example, the root of $M_{\{a,b\}}$ has just two strict successors, $\{a\}$ and $\{b\}$.
+A letter may hold at both singletons and fail at the root.
+Medvedev logic $\ML$ consists of the formulas valid on every $M_V$.
+By persistence it suffices to test the root under every valuation.
+Whenever we compare the sizes of two simplices, we count vertices.
+
+\Needspace{9\baselineskip}
+\subsection{Prime theories}
+
+A point of a model supplies a theory, namely its set of true formulas.
+We shall frequently go in the other direction.
+A theory is \textit{prime} if it omits $\bot$ and has DP.
+For any intermediate logic $K$, let $X_K$ consist of the prime theories extending $K$, ordered by inclusion.
+In the \textit{canonical model} on $X_K$, a letter is true at $x$ just in case it belongs to $x$.
+If $K$ has DP, then $K$ itself is the root.
+
+We recall the separation argument since we shall need a version with several formulas to be omitted.
+For a theory $x$, the theory generated by $x$ together with $P$ is
+$$x[P]=\{A\mid P\to A\in x\}.$$
+Indeed, the right side is a theory containing $x$ and $P$ by intuitionistic logic, and every theory containing $x$ and $P$ contains the right side by modus ponens.
+
+\begin{lemma}\label{separation}
+Suppose that a theory $x$ is disjoint from a set $D$ of formulas containing $\bot$ and closed under binary disjunction.
+Then $x$ has a prime extension disjoint from $D$.
+In the canonical model on $X_K$ one has
+\begin{equation}\label{truth}
+    x\holds P\quad\Longleftrightarrow\quad P\in x .
+\end{equation}
+In particular, each formula outside $K$ fails at some point of $X_K$.
+\end{lemma}
+\begin{proof}
+By Zorn's lemma take an extension $y$ maximal among theories disjoint from $D$.
+The union of a nonempty chain of such theories is again one of them.
+If $P,Q\notin y$, maximality gives $A,B\in D$ with $P\to A,Q\to B\in y$.
+Then $(P\vee Q)\to(A\vee B)\in y$ and $A\vee B\in D$, so $P\vee Q\notin y$.
+This proves primality.
+
+For \eqref{truth} use induction on $P$.
+The atomic and lattice cases follow from the valuation, the intuitionistic rules and primality.
+An implication belonging to $x$ holds there by modus ponens in each extension.
+If $A\to B\notin x$, then $x[A]$ omits $B$.
+It is disjoint from $D_B=\{C\mid C\to B\in\IPC\}$.
+This set contains $\bot$ and is closed under disjunction.
+The first part supplies a prime extension containing $A$ and omitting $B$.
+The induction hypothesis makes this a witness to the failure of $A\to B$.
+Finally, apply the same separation argument to $K$ and $D_B$ whenever $B\notin K$.
+\end{proof}
+
+Our first use of this model will be to combine two substitutions into one.
+
+\section{The main results}\label{strategy}
+
+The construction uses one extra axiom to preserve the disjunction property.
+We write $\clD$ for the class of intermediate logics having DP and containing every instance of the \textit{strong union axiom} \cite{chen}
+\begin{equation}\label{su}
+ \big(((\neg P\to Q)\wedge(\neg Q\to P))\to(R\vee S)\big)
+             \to\big((P\to R)\vee(Q\to S)\big).
+\end{equation}
+
+\begin{theorem}\label{main}
+There is a structurally complete intermediate logic $H_*$ with the disjunction property such that
+$$\IPC\subsetneq H_*\subsetneq\ML\subsetneq\CPC.$$
+\end{theorem}
+
+We shall obtain $H_*$ by applying the following result to a particular member of $\clD$.
+
+\begin{theorem}[Extension theorem]\label{general}
+If $K\in\clD$ and $K\subsetneq\ML$, there is a structurally complete $H(K)\in\clD$ such that $K\subseteq H(K)\subsetneq\ML$.
+\end{theorem}
+
+For $K\in\clD$ put
+\begin{equation}\label{adm}
+ \Adm(K)=\{P\to Q\mid\forall\sigma\,(\sigma P\in K\Rightarrow\sigma Q\in K)\}.
+\end{equation}
+Let $\step K$ be the least intermediate logic containing $\Adm(K)$.
+Its existence is part of the proof below.
+We add the \textit{implication} $P\to Q$ as a theorem whenever the rule from $P$ to $Q$ is admissible in $K$.
+Admissibility is tested before the addition.
+For $P\in K$ we have $\top\to P\in\Adm(K)$ by substitution closure.
+Thus, $K\subseteq\step K$, and \eqref{sc} says exactly that $\step K=K$.
+
+\Needspace{9\baselineskip}
+Here are the three assertions needed for the proof.
+\begin{enumerate}[label=\textnormal{(\Roman*)},ref=\Roman*]
+    \item
+    There is a $K_0\in\clD$ and a formula $B_*\in\ML\setminus K_0$.
+    \item
+    Every $K\in\clD$ is contained in $\ML$, and $\step K$ exists and belongs to $\clD$.
+    \item
+    Given any $B\in\ML$, there is a formula $F_B\in\ML$ having $B$ as a conjunct such that, for every $K\in\clD$,
+    \begin{equation}\label{invariant}
+        F_B\in\step K\quad\Longrightarrow\quad F_B\in K .
+    \end{equation}
+\end{enumerate}
+
+\begin{proof}[Proof of the theorems from \textup{(I)--(III)}]
+For Theorem~\ref{general}, choose $B\in\ML\setminus K$.
+Since $B$ is a conjunct of $F_B$, we have $F_B\notin K$.
+Starting with $L_0=K$, form $L_{\alpha+1}=\step{L_\alpha}$ at successor stages and $L_\lambda=\bigcup_{\alpha<\lambda}L_\alpha$ at nonzero limit stages.
+We have $L_\alpha\subseteq L_{\alpha+1}$ at every step.
+We make no assumption about how admissibility changes when passing from one logic to a larger one.
+
+By induction, all the $L_\alpha$ belong to $\clD$ and omit $F_B$.
+At a successor use (II) and \eqref{invariant}.
+At a limit, both premises of any application of modus ponens in the union already lie in one member of the chain.
+Each disjunction in the union likewise belongs to one member, and the omission of $F_B$ passes to the union.
+
+There is a countable ordinal $\alpha$ with $L_{\alpha+1}=L_\alpha$.
+Otherwise we could choose, for each $\alpha<\omega_1$, the first formula of $L_{\alpha+1}\setminus L_\alpha$ in a fixed enumeration of $\Fml$.
+These formulas would all be distinct.
+Let $H(K)$ be the first stationary value.
+This specifies a logic as a set of formulas without asserting that its axioms can be effectively enumerated.
+It is structurally complete, is contained in $\ML$ by (II), and omits $F_B$.
+This proves Theorem~\ref{general}.
+
+Now put $H_*=H(K_0)$, using (I).
+To see that $H_*$ strictly extends $\IPC$, put $P=Q=\neg p$ in \eqref{su}.
+For a negation $G$ we have $(\neg G\to G)\leftrightarrow G$ in $\IPC$, so we obtain
+\begin{equation}\label{kp}
+    (\neg p\to(R\vee S))\to((\neg p\to R)\vee(\neg p\to S)).
+\end{equation}
+This instance of the Kreisel--Putnam principle fails at the root of a frame with three incomparable leaves.
+Take $p,R,S$ to be different letters and make each true at just one leaf, using different leaves.
+The two leaves forcing $\neg p$ force $R\vee S$ but disagree on $R$ and on $S$.
+Finally, $p\vee\neg p$ fails at the root of a two-vertex simplex when $p$ is true at just one singleton.
+This proves the remaining strict inclusion in Theorem~\ref{main}.
+\end{proof}
+
+\subsection{How to obtain the formula in (III)}
+
+The difficulty in (III) is to pass from a proof in $\step K$ to a proof in $K$.
+Section~\ref{inverse} supplies part of what we need.
+For each formula $A$ it gives a formula $\ts(A)$ using three additional letters such that
+\begin{equation}\label{oneway}
+    \ts(A)\in\step K\quad\Longrightarrow\quad A\in K .
+\end{equation}
+We still need to pass from $A$ to $\ts(A)$ in the \textit{same} logic.
+We will arrange this for one particular $A=F_B$ by the construction in Sections~\ref{alphabet}--\ref{two-directions}.
+We can then argue as follows.
+$$F_B\in\step K\ \Longrightarrow\ \ts(F_B)\in\step K\ \Longrightarrow\ F_B\in K.$$
+For the first implication we use the construction at $\step K$ itself, which is possible by (II).
+
+At the same time, a simplex refuting $F_B$ will give a smaller simplex refuting $\ts(F_B)$.
+A simplex refuting $\ts(A)$ will in turn give a smaller one refuting $A$.
+Taking a refutation of $F_B$ with the fewest vertices would therefore lead to a contradiction.
+This is how we shall prove $F_B\in\ML$.
+
+\section{A starting logic}\label{seed}
+
+To prove (I) we want a class of frames large enough to refute some theorem of $\ML$, but closed under an operation that allows us to refute a disjunction.
+The operation is suggested by the way a simplex splits when we divide its vertices into two parts.
+
+\subsection{A product of frames}
+
+For disjoint nonempty $U,V$, a team on $U\cup V$ can meet $U$ alone, $V$ alone, or both.
+In the third case we can specify it by giving the two nonempty intersections.
+When passing to a subteam, we may shrink either intersection or discard one altogether.
+
+Accordingly, for frames $X,Y$ define
+$$X\pro Y=X\sqcup Y\sqcup(X\times Y).$$
+At a successor we may advance each coordinate that we retain and may discard a coordinate of a pair.
+At least one coordinate must be retained.
+For example, $(x,y)\le x'$ in the $X$ summand if and only if $x\le x'$ in $X$.
+We call points in the two summands \textit{pure} and pairs \textit{mixed}.
+Both pure parts are upsets.
+The preceding description of teams gives
+\begin{equation}\label{prod}
+    M_U\pro M_V\cong M_{U\sqcup V}.
+\end{equation}
+
+If a formula fails at $x$ in one model and another fails at $y$ in a second model, we can refute their disjunction at $(x,y)$.
+Keep the old valuations on the pure parts and make every letter false at every mixed point.
+This valuation is persistent.
+Since $x$ and $y$ are successors of $(x,y)$ and keep their original theories, both formulas fail at $(x,y)$.
+In particular, \eqref{prod} proves DP for $\ML$.
+
+\subsection{The frame condition}
+
+Call two points \textit{incompatible} if they have no common successor, and write $s\perp t$ in this case.
+Consider the following form of the strong union condition \cite{chen}.
+Whenever $x\le y,z$, there is a $w$ with $x\le w\le y,z$ such that, for all $t\ge w$,
+\begin{equation}\label{frame}
+     t\perp y\ \Longrightarrow\ t\ge z,\qquad
+     t\perp z\ \Longrightarrow\ t\ge y .
+\end{equation}
+
+\begin{lemma}\label{startproof}
+The logic $K_0$ of all frames satisfying \eqref{frame} belongs to $\clD$.
+\end{lemma}
+\begin{proof}
+We check first that such a frame validates \eqref{su}.
+Suppose that at $x$ both $P\to R$ and $Q\to S$ fail.
+Choose successors $y,z$ of $x$ with $y\holds P$, $y\noth R$, $z\holds Q$ and $z\noth S$.
+Take $w$ as in \eqref{frame}.
+A successor of $w$ forcing $\neg P$ is incompatible with $y$, so it is above $z$ and forces $Q$.
+Interchanging the roles of $y,z$ shows that $w$ also forces $\neg Q\to P$.
+Since $w$ forces neither $R$ nor $S$, the antecedent of \eqref{su} fails at $x$.
+
+Next suppose both factors of $X\pro Y$ satisfy \eqref{frame}.
+Given $x\le y,z$ in the product, construct $w$ one coordinate at a time.
+For a coordinate present in both $y$ and $z$, use the witness in the corresponding factor above the coordinate of $x$.
+For one present in only one of $y,z$, take that value.
+Discard unused coordinates.
+
+Two points of the product are compatible exactly when they share a coordinate whose two values are compatible in its factor.
+Indeed, we may discard the other coordinate to obtain a common successor.
+If $t\ge w$ is incompatible with $y$, it cannot retain a coordinate exclusive to $y$.
+In each coordinate it retains it extends the corresponding value of $z$, either by construction or by \eqref{frame} in the factor.
+Hence, $t\ge z$.
+The other assertion follows by interchanging $y,z$.
+The disjunction argument above now applies to $K_0$.
+
+Finally, $K_0$ contains $\IPC$ by soundness, is closed under substitution and modus ponens, and is contained in $\CPC$ because the one-point frame satisfies \eqref{frame}.
+\end{proof}
+
+\subsection{A seven-point obstruction}
+
+We need a frame satisfying \eqref{frame} which cannot be obtained as a bounded image of a simplex.
+The following seven-point order $D$ is a simplification of a nine-point example in \cite{review}.
+First take five points with the order generated by
+$$r<v,\qquad r<z,\qquad z<z_1,\ z<z_2.$$
+Put two incomparable maxima $a,b$ above all five points.
+The only incompatible pair is $a,b$.
+For equal targets in \eqref{frame} take their common value for $w$.
+For distinct targets take $w=x$.
+Indeed, a point incompatible with one target must be the opposite maximum, which lies above the other target.
+Thus, $D$ satisfies \eqref{frame}.
+
+\begin{lemma}\label{noimage}
+There is no bounded map from a simplex to $D$ taking its root to $r$.
+\end{lemma}
+\begin{proof}
+Suppose such a map is given.
+We refer to the image of a team as its label.
+Lift the move from $r$ to $v$.
+From the resulting team lift the moves to $a$ and $b$, and shrink the two teams obtained to singletons.
+Their labels do not change, since $a$ and $b$ are maximal.
+The union $E$ of the singletons has exactly two vertices.
+Its label lies above $v$ and below both maxima, so it is $v$.
+
+Among all teams containing $E$ and labelled $r$ choose an inclusion-minimal one, $U$.
+There is at least one, namely the full team.
+Inside $U$ lift the move to $z$, obtaining a team $Z$.
+Inside $Z$ lift the moves to $z_1,z_2$, obtaining $Z_1,Z_2$.
+The team $Z\cup E$ has label $r$ because this is the only common predecessor of $v$ and $z$.
+The same applies to $Z_1\cup E$ and $Z_2\cup E$.
+By minimality,
+$$Z\cup E=Z_1\cup E=Z_2\cup E=U.$$
+Consequently, $U\setminus E\subseteq Z_1,Z_2\subseteq Z\subsetneq U$.
+Since $E$ has only two vertices, $Z$ contains at most one vertex outside $U\setminus E$.
+Thus, $Z_1$ and $Z_2$ are comparable.
+Their labels are incomparable, a contradiction.
+\end{proof}
+
+We express the obstruction by a formula.
+Use two letters $Y_p,N_p$ for each $p\in D$.
+The intended label at $x$ is the unique $p$ such that $x\holds Y_p$ and $x\noth N_p$.
+To obtain at least one label, put
+$$\Delta_0=\bigwedge_{S\subseteq D}\left(\bigwedge_{p\in S}N_p\ \to\ \bigvee_{q\notin S}Y_q\right).$$
+To express the order and the lifting of successors, put
+$$\Delta_{pq}=\begin{cases}
+    (Y_p\wedge(Y_q\to N_q))\to N_p &\text{if }p\le q,\\
+    Y_p\to N_q &\text{if }p\nleq q .
+\end{cases}$$
+Let $\Delta=\Delta_0\wedge\bigwedge_{p,q\in D}\Delta_{pq}$ and $B_*=\Delta\to N_r$.
+
+\begin{lemma}\label{obs}
+$B_*\in\ML\setminus K_0$.
+\end{lemma}
+\begin{proof}
+At each point $x$ in a cone where $\Delta$ holds, take $S=\{p\mid x\holds N_p\}$ in $\Delta_0$.
+It supplies a label.
+The clauses for $p\nleq q$ imply that whenever $x\holds Y_p$ and $x\noth N_q$ we have $p\le q$.
+This proves uniqueness and, by persistence of $Y_p$, monotonicity.
+At a point labelled $p$, for each $q\ge p$ the other clause forces $Y_q\to N_q$ to fail.
+Thus, there is a successor labelled $q$.
+If $B_*$ fails, a witness forces $\Delta$ and omits $N_r$.
+Its label is at most $r$, hence is $r$.
+On a simplex its cone would contradict Lemma~\ref{noimage}.
+
+On $D$ itself give $Y_p$ the upset $\up p$ and $N_p$ the upset $\{x\mid x\nleq p\}$.
+Then $\Delta_0$ holds everywhere, since at $x$ one may take $q=x$ whenever the antecedent indexed by $S$ holds.
+For $p\le q$, a point forcing $Y_p$ and omitting $N_p$ must be $p$ itself, and $q$ witnesses failure of $Y_q\to N_q$.
+For $p\nleq q$ the clause follows by transitivity.
+Hence, $r\holds\Delta$ and $r\noth N_r$.
+This proves (I).
+\end{proof}
+
+\section{Representing a point by substitutions}\label{spaces}
+
+We now turn to (II).
+Suppose $P$ is true and $Q$ false at a point of a model.
+If we can match this pair of truth values by membership in $K$ under one substitution, the rule from $P$ to $Q$ is not admissible in $K$.
+In a product we shall have several such tests to make at the same time.
+This suggests the following definition.
+
+\begin{definition}\label{represent}
+A pointed model $(X,v,x)$ is \textit{represented over $K$} if for every finite list $L$ of formulas there is a single substitution $\sigma$ such that
+\begin{equation}\label{rep}
+    x\holds_v A\quad\Longleftrightarrow\quad \sigma A\in K \qquad(A\in L).
+\end{equation}
+\end{definition}
+
+The valuation is part of the data.
+The substitution may depend on the list.
+A represented point forces all theorems of $K$ by substitution closure.
+Two points agreeing on all formulas are represented over exactly the same logics.
+In particular, we may pass between corresponding points along a bounded map with the valuation pulled back.
+Representation is also preserved by replacing the input letters by formulas, since substitutions compose.
+
+For the rest of this section let $K\in\clD$.
+The canonical root of $X_K$ is represented over $K$ by the identity substitution.
+Every one-point model is represented by replacing each true letter by $\top$ and every other letter by $\bot$.
+We want to combine two represented points in a product.
+First we show how to find two independently variable coordinates in the one model $X_K$.
+
+\subsection{Two restrictions of a prime theory}
+
+Let $G$ be a negation and let $x$ be a point of $X_K$.
+Suppose some successor of $x$ forces $G$.
+Among theories extending $x$ and containing $G$, the least is $x[G]$.
+In this case $x[G]$ is itself a point of $X_K$.
+Indeed, it is proper by the supposition, and if $A\vee B\in x[G]$, then $G\to(A\vee B)\in x$.
+By \eqref{kp} and primality of $x$, either $G\to A$ or $G\to B$ belongs to $x$.
+Thus, $x[G]$ is prime.
+
+For a letter $u$ let $I=\neg u$ and $C=\neg\neg u$.
+We call $x[I]$ and $x[C]$ the two \textit{restrictions} of $x$, using a restriction only when it is proper.
+At least one is available at every point.
+In fact, if no successor forces $I$, then $x$ forces $C$.
+At the root both are available since replacing $u$ by $\bot$ or by $\top$ shows, respectively, that $I\to\bot$ and $C\to\bot$ do not belong to $K$.
+
+For $G=I$ or $C$, the formula $G\to A$ at $x$ tests $A$ at the least successor $x[G]$ if the restriction is available.
+If the restriction is unavailable, $G\to A$ holds at $x$ for every $A$.
+
+\begin{lemma}\label{split}
+The map sending $x$ to its available restrictions is a bounded surjection
+$$X_K\longrightarrow(\up K[I])\pro(\up K[C]).$$
+\end{lemma}
+\begin{proof}
+A restriction unavailable at $x$ remains unavailable at all its successors.
+Each retained restriction can only increase.
+Thus, the map is increasing.
+A move to a pure point lifts to that point itself, since a theory containing one of $I,C$ cannot have a successor containing the other.
+
+For a mixed move let $y\supseteq x[I]$ and $z\supseteq x[C]$.
+We need a prime $w$ extending $x$ such that $w[I]=y$ and $w[C]=z$.
+To obtain the inclusions from right to left, adjoin to $x$ all formulas
+$$I\to A\quad(A\in y),\qquad C\to B\quad(B\in z).$$
+For the reverse inclusions it will suffice to keep $w$ inside $y\cap z$.
+
+Forbid all formulas intuitionistically implying $R\vee S$ for some $R\notin y$ and $S\notin z$.
+This set contains $\bot$ and is closed under disjunction.
+For the latter fact use primality of $y$ and $z$ to combine two omitted formulas on each side.
+
+Suppose the theory just generated contained a forbidden formula.
+Only finitely many of the adjoined implications would be used in a derivation.
+Taking the conjunctions of their respective consequents and applying the deduction theorem, we would have $A\in y$, $B\in z$ and
+$$((I\to A)\wedge(C\to B))\to(R\vee S)\in x$$
+for some such $R,S$.
+Put $P=I\wedge A$ and $Q=C\wedge B$.
+Since $I$ implies $\neg Q$ and $C$ implies $\neg P$, we have in $\IPC$
+$$((\neg P\to Q)\wedge(\neg Q\to P))\to((I\to A)\wedge(C\to B)).$$
+By \eqref{su} and primality, either $P\to R\in x$ or $Q\to S\in x$.
+The first alternative contradicts $P\in y$ and $R\notin y$, the second $Q\in z$ and $S\notin z$.
+
+By Lemma~\ref{separation} take a prime extension $w$ avoiding the forbidden set.
+Using $\bot$ for one of $R,S$ shows that $w\subseteq y\cap z$.
+Since $y$ contains $I$ and $z$ contains $C$, we have $w[I]\subseteq y$ and $w[C]\subseteq z$.
+The adjoined implications give the other inclusions.
+This lifts the mixed move.
+The root maps to the product root, so the map is onto.
+\end{proof}
+
+\subsection{Formulas on a product}
+
+The two restrictions allow us to use one substitution on the left and another on the right.
+We must say how a letter is to be interpreted when both coordinates are present.
+
+Consider models on $X$ and $Y$.
+For each letter $p$ choose formulas $L_p,R_p$ and a finite list of pairs $(A_{pi},B_{pi})$ of formulas.
+On the pure parts let $p$ have the value of $L_p$ in $X$ and of $R_p$ in $Y$.
+Let $p$ hold at $(x,y)$ just in case
+\begin{equation}\label{plan}
+    x\holds L_p,\qquad y\holds R_p,\qquad \exists i\ (x\holds A_{pi}\ \text{and}\ y\holds B_{pi}).
+\end{equation}
+The first two requirements ensure persistence when a coordinate is deleted.
+An empty list makes $p$ false at every mixed point.
+
+\begin{lemma}[Product lemma]\label{join}
+Suppose the two pointed models at $x$ and $y$ are represented over $K$.
+Then the point $(x,y)$ is represented over $K$ under each valuation of the form \eqref{plan}.
+\end{lemma}
+\begin{proof}
+We first reduce any finite list of tests on the product to finite lists of tests on the two factors.
+We then use Lemma~\ref{split} to combine substitutions for these lists.
+
+For each formula its pure truth sets are given by formulas of the two factors.
+Its mixed truth set is a finite union of rectangles, each side of a rectangle being the truth set of a formula in one factor.
+The formulas defining the sides depend only on the original formula and the choices in \eqref{plan}.
+This last uniformity will allow us to change the two models.
+
+For letters use \eqref{plan}, and for $\bot$ use the empty union.
+Intersections and unions cause no difficulty.
+For an implication suppose the mixed truth sets of the antecedent and consequent are, respectively,
+$$\bigcup_i a_i\times b_i,\qquad \bigcup_{j=1}^m c_j\times d_j,$$
+where a side and the formula defining it have the same name.
+First require that the two pure implications hold at $x$ and $y$.
+For mixed successors require, for every $i$ and $J\subseteq\{1,\ldots,m\}$, that
+\begin{equation}\label{rect}
+     x\holds a_i\to\bigvee_{j\in J}c_j
+     \qquad\text{or}\qquad
+     y\holds b_i\to\bigvee_{j\notin J}d_j .
+\end{equation}
+If both tests fail, pair the witnesses.
+This pair belongs to $a_i\times b_i$ and to none of the consequent rectangles.
+Conversely, for a mixed counterexample $(x',y')$ choose an antecedent rectangle containing it and take $J=\{j\mid x'\noth c_j\}$.
+For each $j\notin J$ we have $y'\noth d_j$.
+Hence, both tests fail.
+Distributing finite intersections over unions again gives a finite union of rectangles.
+
+Given the original finite list, choose substitutions $\sigma,\tau$ matching all the resulting factor tests at $x,y$.
+Choose $u$ absent from the substituted tests.
+For any formula $D$ free of $u$,
+$$I\to D\in K\quad\Longleftrightarrow\quad D\in K\quad\Longleftrightarrow\quad C\to D\in K.$$
+For example, to pass from $I\to D$ to $D$, substitute $\bot$ for $u$.
+For $C$ use $\top$.
+Thus, the roots $K[I]$ and $K[C]$ of the two cones in Lemma~\ref{split} give the desired answers to the substituted tests.
+
+On those cones use the canonical valuation with inputs replaced by $\sigma$ and $\tau$, respectively.
+The uniform rectangle calculation shows that their product root answers the original list correctly.
+To pull the product valuation back to $X_K$, send $p$ to
+\begin{equation}\label{mask}
+\begin{split}
+    &(I\to\sigma L_p)\wedge(C\to\tau R_p)\\
+    &{}\wedge\left(I\vee C\vee\bigvee_i((I\to\sigma A_{pi})\wedge(C\to\tau B_{pi}))\right).
+\end{split}
+\end{equation}
+At a point with only one available restriction, that restriction holds at the point itself.
+The last line is then true.
+With both restrictions available, neither $I$ nor $C$ holds there, and the last line tests membership in the union of rectangles.
+It follows from Lemma~\ref{split} that this substitution gives the required truth values at the canonical root.
+Apply \eqref{truth}.
+\end{proof}
+
+The following special case explains why one of our factors will often be finite.
+
+\begin{corollary}\label{finitejoin}
+Let $(X,v,x)$ be represented over $K$.
+Suppose $Y$ is finite and every persistent valuation on $Y$ is represented at $y$ over $K$.
+Consider a persistent valuation on $X\pro Y$.
+Assume that, for each letter, its restriction to pure $X$ and each of its slices $t\mapsto(t,s)$ for fixed $s\in Y$ are truth sets of formulas in $(X,v)$.
+Then the point $(x,y)$ is represented over $K$.
+\end{corollary}
+\begin{proof}
+Choose an auxiliary valuation on $Y$ naming every upset by a letter.
+If $U_s$ is the mixed slice of a given letter at $s$, its mixed truth set is
+$$\bigcup_{s\in Y}U_s\times\up s.$$
+The equality follows from persistence, which also ensures the two pure conditions in \eqref{plan} on this union.
+Apply Lemma~\ref{join}.
+\end{proof}
+
+\section{Admissible implications}\label{closure}
+
+We use the product lemma twice.
+First we show that all finite simplices give represented points.
+Then we identify the models needed to describe $\step K$.
+
+\begin{lemma}\label{upper}
+Let $K\in\clD$.
+Under every persistent valuation on a simplex each point is represented over $K$.
+In particular, $K\subseteq\ML$.
+\end{lemma}
+\begin{proof}
+It suffices to treat the full team, since the cone of any team is a simplex on that team.
+Use induction on the number of vertices.
+A one-vertex simplex is a one-point frame.
+Otherwise, split off a vertex and use \eqref{prod}.
+Every valuation on each factor is represented at its root by the induction hypothesis.
+Choose an auxiliary valuation on the first factor naming every upset by a letter.
+Then the pure restrictions and the mixed slices of the given valuation are definable there.
+Corollary~\ref{finitejoin} applies.
+Since every represented point forces every theorem of $K$, we have $K\subseteq\ML$.
+\end{proof}
+
+Call a model \textit{good over $K$} if each of its points is represented over $K$.
+This is a property of a frame together with a particular valuation.
+For instance, the canonical root of $X_K$ is represented over $K$, but this fact alone says nothing about the other points of the canonical model.
+
+\begin{lemma}\label{step}
+For $K\in\clD$ the formulas true throughout every model good over $K$ constitute the least intermediate logic $\step K$ containing $\Adm(K)$.
+Moreover, $\step K\in\clD$.
+\end{lemma}
+\begin{proof}
+Denote the indicated set of formulas by $S$.
+It contains $K$.
+It also contains $\Adm(K)$.
+Indeed, if $P\to Q$ fails in a good model, at some point $P$ holds and $Q$ fails.
+Matching the list $P,Q$ at that point gives a substitution taking $P$ into $K$ and $Q$ outside $K$.
+Thus, $P\to Q\notin\Adm(K)$.
+
+The set $S$ contains $\IPC$ and is closed under modus ponens.
+Goodness is preserved under substitutions of formulas for letters, so $S$ is closed under substitution.
+All one-point models are good, whence $S\subseteq\CPC$.
+
+To prove minimality, let $L$ be any intermediate logic containing $\Adm(K)$.
+We claim that its canonical model is good over $K$.
+At any point of that model take a finite list of formulas.
+Let $P$ be the conjunction of the true entries and $Q$ the disjunction of the false entries.
+The point refutes $P\to Q$, so $P\to Q\notin L$ by \eqref{truth}.
+In particular, $P\to Q\notin\Adm(K)$.
+Choose $\sigma$ with $\sigma P\in K$ and $\sigma Q\notin K$.
+Every true entry is taken into $K$ by conjunction elimination.
+No false entry is taken into $K$, since otherwise disjunction introduction would give $\sigma Q\in K$.
+This is exactly \eqref{rep}.
+By Lemma~\ref{separation} the canonical model refutes every formula outside $L$.
+Hence, $S\subseteq L$, proving $S=\step K$.
+
+Finally, if two formulas lie outside $S$, take good models refuting them at $x$ and $y$.
+Form the product with every letter false at mixed points as in Section~\ref{seed}.
+Every pure point retains its old theory, and every mixed point is represented by Lemma~\ref{join} with empty rectangle lists.
+Thus, the new model is good.
+At $(x,y)$ it refutes the disjunction, proving DP for $S$.
+Since $K\subseteq S$, the strong union axiom belongs to $S$ as well.
+\end{proof}
+
+This proves (II).
+As a check on the construction, we can already recover Prucnal's result for $\ML$ \cite{prucnal,woj}.
+By \eqref{prod}, $\ML$ has DP.
+Since $K_0\subseteq\ML$ by Lemma~\ref{upper}, it contains the strong union axiom.
+Thus, $\ML\in\clD$.
+Apply Lemma~\ref{upper} to $\step{\ML}\in\clD$ to obtain $\step{\ML}\subseteq\ML$.
+The opposite inclusion holds by construction.
+
+\subsection{Adjoining a least point}
+
+To prove \eqref{oneway} we shall start with a single represented root and build a model good over $K$.
+We first show that we can put one new point below the root.
+
+\begin{lemma}\label{prefix}
+Let $K\in\clD$ and let a model on $X$ be represented over $K$ at its root $x_0$.
+Adjoin a new least point $o$, obtaining the frame $\one\oplus X$.
+Every persistent extension of the old valuation is represented at $o$ over $K$.
+\end{lemma}
+\begin{proof}
+Close the finite test list under subformulas.
+Choose $\sigma$ matching this enlarged list at $x_0$.
+Let $b$ be the disjunction of the $\sigma$-images of the entries false there.
+By DP, $b\notin K$.
+In the canonical model, at any point missing $b$ all the substituted tests have precisely the answers they had at $x_0$.
+Indeed, true entries have images in $K$, and the image of any false entry implies $b$.
+
+We need a formula $c$ which fails at the canonical root and such that any point missing $c$ has a successor forcing $c$ but missing $b$.
+Choose $u$ absent from $b$ and put $c=u\vee(u\to b)$.
+Neither disjunct belongs to $K$, as is seen by substituting $\bot$ and $\top$ for $u$, respectively.
+Hence, $c\notin K$ by DP.
+In $\IPC$ we have $(c\to b)\leftrightarrow b$.
+In fact, $c\to b$ implies $u\to b$, hence $c$, and then $b$.
+Since $b$ implies $c$, any point missing $c$ misses $c\to b$ and has the required successor.
+
+Send each letter true at $o$ to $\top$ and each other letter $p$ to $c\wedge\sigma p$.
+At points forcing $c$ the new readings of listed formulas agree with their $\sigma$-images.
+For a listed letter true at $o$ this uses persistence to $x_0$ and hence membership of its $\sigma$-image in $K$.
+
+By induction the readings at every point missing $c$ agree with those at $o$.
+The atomic and lattice steps are immediate.
+At $o$ an implication $A\to B$ holds exactly when the local condition $o\holds A\Rightarrow o\holds B$ holds and $x_0\holds A\to B$.
+If the local condition fails, induction transfers the failure to each point missing $c$.
+If it holds, induction handles all successors missing $c$.
+If the implication holds at $x_0$, its $\sigma$-image is a theorem and deals with all successors forcing $c$.
+If it fails at $x_0$, the successor forcing $c$ and missing $b$ still refutes that implication under the new substitution.
+These observations give both directions of the induction step.
+The canonical root misses $c$, so \eqref{truth} finishes the proof.
+\end{proof}
+
+\section{Reflection through one extension}\label{inverse}
+
+Suppose $A\notin K$.
+At the root of $X_K$ the formula $A$ fails.
+To use Lemma~\ref{step} we need a failure in a model \textit{all} of whose points are represented over $K$.
+We shall add seven points to $X_K$.
+The old points will have new successors, so the truth value of $A$ at the old root may change.
+We first describe how to recover its original value.
+
+\subsection{Relativization}
+
+For formulas $A,E$ define $A^E$ by replacing $\bot$ by $E$ and each letter $p$ by $E\vee p$, leaving all three binary connectives unchanged.
+The copies of $E$ introduced in this process are left untouched.
+
+\begin{lemma}\label{relative}
+In a model on $X$ let $X'=\{x\in X\mid x\noth E\}$, with the induced order and the restricted valuation.
+At a point forcing $E$, every $A^E$ holds.
+At a point of $X'$, $A^E$ holds in the original model if and only if $A$ holds in the model on $X'$.
+\end{lemma}
+\begin{proof}
+Use induction on $A$.
+In the implication step a successor forcing $E$ cannot be a counterexample, since it forces the translated consequent.
+The remaining successors are exactly the successors in $X'$.
+\end{proof}
+
+We will use the following convention twice.
+In forming $A^E$ we may replace the clause $E\vee p$ by $E\vee D_p$, where $D_p$ is any formula.
+Here $D_p$ is inserted as it stands.
+The same proof works if $p$ on $X'$ is assigned the restriction of the truth set of $D_p$ in the \textit{original} model.
+Evaluating $D_p$ for the first time after restricting the order could give a different answer.
+
+\subsection{The translation}
+
+Choose three letters $c,d,h$ not occurring in $A$.
+As in the two-point construction of \cite[Sections~2--3]{two}, put $I=\neg c$, $C=\neg\neg c$ and
+\begin{equation}\label{trans}
+    E=I\vee C\vee(C\to d),\qquad Z=E\vee(I\to h),\qquad \ts(A)=(A^E\to Z)\to Z .
+\end{equation}
+To refute $\ts(A)$ at a root, it suffices to arrange that $Z$ fails just at the root and $A^E$ fails there.
+We will do this below.
+First let us see what a refutation on a simplex would entail.
+
+\begin{lemma}\label{tshrink}
+If $\ts(A)$ is refuted on $M_V$, then $A$ is refuted on a simplex with strictly fewer vertices.
+\end{lemma}
+\begin{proof}
+Take a team forcing $A^E\to Z$ and missing $Z$.
+Partition it into the set $U$ of vertices whose singletons force $I$ and the set $W$ of those whose singletons force $C$.
+A team forces $I$ just when all its singletons do, and likewise for $C$.
+Indeed, a true instance of $c$ at any subteam persists to a singleton, and the same observation applies to $\neg c$.
+Since both $I$ and $C$ fail, $U,W$ are nonempty.
+
+The failure of $I\to h$ implies that some nonempty subset of $U$ misses $h$, so $U$ itself misses $h$.
+The failure of $C\to d$ supplies a nonempty subset of $W$ missing $d$.
+Choose an inclusion-minimal such subset $W'$.
+The team $U\cup W'$ still misses $Z$ and still forces $A^E\to Z$.
+It therefore misses $A^E$.
+
+In its cone the teams missing $E$ are exactly
+$$U'\cup W'\qquad(\varnothing\ne U'\subseteq U).$$
+In fact, both parts must be present, and a proper subset of $W'$ has no nonempty subteam missing $d$.
+Conversely, each team displayed above has $W'$ as a witness to the failure of $C\to d$.
+The indicated order is isomorphic to $M_U$.
+Assign to each letter at $U'$ its old value at $U'\cup W'$.
+Lemma~\ref{relative} makes this a refutation of $A$ on $M_U$, where $0<|U|<|V|$.
+\end{proof}
+
+\subsection{Seven new points}
+
+For a frame $X$ with root $x_0$ form $P_0(X)$ by adjoining $r,w,a,b,i,j,m$.
+Keep the old order and take the transitive closure of the additional relations
+\begin{equation}\label{P0}
+   r<w,x_0,\qquad w<a,m,\qquad x<b,m\ (x\in X),\qquad a<i,\qquad b<j,\qquad m<i,j .
+\end{equation}
+We use this frame in two ways.
+We represent the new root as the image of a point of a product.
+For the other points we use the special shape of the cones above $w$ and $x_0$.
+
+\begin{center}
+\begin{minipage}{.98\linewidth}
+\begin{center}
+\begin{minipage}[c]{.47\linewidth}\centering
+\begin{tikzpicture}[x=1.13cm,y=.90cm,
+ pt/.style={circle,draw=water,fill=white,minimum size=5.2mm,inner sep=1pt},
+ edge/.style={draw=slate,line width=.6pt}]
+\node[pt] (r) at (0,0) {$r$};
+\node[pt] (w) at (-1,1) {$w$};
+\node[draw=water,fill=tint,rounded corners=2pt,minimum width=1.37cm,
+ minimum height=6mm] (x) at (1,1) {$X$};
+\node[pt] (a) at (-2,2) {$a$};
+\node[pt] (m) at (0,2) {$m$};
+\node[pt] (b) at (2,2) {$b$};
+\node[pt] (i) at (-1,3) {$i$};
+\node[pt] (j) at (1,3) {$j$};
+\foreach \u/\v in {r/w,r/x,w/a,w/m,x/m,x/b,a/i,m/i,m/j,b/j}
+  \draw[edge] (\u)--(\v);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{.49\linewidth}\centering
+\renewcommand{\arraystretch}{1.25}
+$\begin{array}{c|ccc}
+         & b&j&-\\ \hline
+         o&r&w&a\\
+         x\in X&x&m&i\\
+         -&b&j&\text{unused}
+\end{array}$
+\end{minipage}
+\end{center}
+\small
+\textbf{Figure 1.}
+The frame $P_0(X)$ and a map onto it from $(\one\oplus X)\pro\{b<j\}$.
+The box stands for the whole of $X$.
+Every point of $X$ lies below both $m$ and $b$.
+In the table $o$ is the new least point of $\one\oplus X$, and a dash indicates a deleted coordinate.
+\end{minipage}
+\end{center}
+
+\begin{lemma}\label{pzero}
+Let $K\in\clD$.
+Give $P_0(X)$ a persistent valuation.
+Restrict the \textit{atomic} valuation to $X$ and consider $X$ by itself.
+If the resulting model is represented over $K$ at $x_0$, then the model on $P_0(X)$ is good over $K$.
+\end{lemma}
+\begin{proof}
+\textit{The root.}
+The table in Figure~1 gives an increasing bounded surjection.
+The entry $(o,b)$ sees the entire table.
+Above $(x,b)$ one can move to higher old points by changing $x$, to $m$ by changing $b$ to $j$, and to $i,b,j$ by deleting one coordinate, possibly after a move.
+The successor images of $(o,j)$ are $w,m,a,i,j$.
+Those of $(x,j)$ are $m,i,j$.
+For the two pure parts the assertion follows from the last row and column.
+
+Pull the given valuation back along this map.
+Every valuation on the second factor $\{b<j\}$ is represented at $b$ by Lemma~\ref{upper}.
+Indeed, the two-vertex simplex maps boundedly onto this chain by sending its root to $b$ and both singletons to $j$.
+
+For the first factor we use an auxiliary valuation.
+On $X$ give a shifted list $p_1,p_2,\ldots$ the old values of $p_0,p_1,\ldots$ and make $p_0$ true throughout $X$.
+The model is still represented at $x_0$, by substitution.
+Make all these letters false at $o$.
+By Lemma~\ref{prefix} the first factor is represented at $o$.
+Now any upset of $\one\oplus X$ whose restriction to $X$ had an old formula value is definable.
+If it contains $o$, use $\top$.
+Otherwise conjoin $p_0$ with the shifted old formula.
+
+For the pulled-back valuation the pure first-factor readings are constant on $X$ by the last column of the table.
+For either fixed value of the second coordinate, the mixed slice on $X$ is either an old atomic value or a constant.
+Corollary~\ref{finitejoin} gives representation at $(o,b)$, hence at $r$.
+
+\pth{The proper cones}
+For a rooted order $Y$ let $D(Y)$ be obtained by adding $m,b,i,j$, placing every old point below $m$ and $b$, and putting $m<i,j$ and $b<j$.
+The cone of $x_0$ is $D(X)$.
+The cone of $w$ has the same form with a one-point $Y$, interchanging $i$ and $j$ and using $a$ for $b$.
+These two cones cover all points except $r$.
+We will prove that every point of $D(Y)$ is represented under every valuation.
+
+\pth{Finite $Y$}
+First cover $Y$ with one new greatest point $m$ by a simplex.
+Take a vertex for each $y\in Y$ and two spare vertices.
+Writing $y_0$ for the root of $Y$, put
+$$L(U)=\{y_0\}\cup\{y\in Y\mid\text{the vertex of }y\text{ is absent from }U\}.$$
+If both spares are present and $L(U)$ is a chain, label $U$ by $\max L(U)$.
+In every other case label it by $m$.
+Shrinking $U$ can only enlarge $L(U)$, and a nonchain stays a nonchain.
+Thus, the labelling is increasing.
+The full team has label $y_0$.
+A move to a strictly higher old label is lifted by deleting its vertex.
+That vertex is present since the proposed label is above $\max L(U)$.
+A move to $m$ is lifted by dropping one spare, leaving the other.
+This is a bounded surjection.
+
+Add one more vertex $*$.
+A team containing $*$ and old vertices receives the label just assigned to its old part.
+The singleton $\{*\}$ receives $i$.
+For teams without $*$ replace every label in $Y$ by $b$ and $m$ by $j$.
+On teams without $*$ this last projection onto $b<j$ is bounded.
+A mixed team can lift moves to labels in $Y\cup\{m\}$ by retaining $*$.
+It reaches $i$ by keeping just $*$.
+From a label in $Y$ it reaches $b$ by deleting $*$.
+It reaches $j$ by first moving to label $m$ if necessary and then deleting $*$.
+Thus, the enlarged labelling is a bounded surjection onto $D(Y)$.
+Pulling back any valuation and using Lemma~\ref{upper} proves the assertion for finite $Y$.
+
+\pth{Arbitrary $Y$}
+Fix a finite test list closed under subformulas.
+Record at each old point the set of listed formulas true there in $D(Y)$.
+Order the realized records by inclusion, obtaining a finite order $Y'$ with least element the record of $y_0$.
+In $D(Y')$ let each listed letter hold at the records containing it and retain its values at the four new points.
+Set unlisted letters false everywhere.
+This valuation is persistent.
+
+The record map, extended by the identity on the four new points, preserves and reflects the listed formulas.
+For the only delicate step, suppose an implication belongs to a record.
+Every larger record contains it and obeys modus ponens, and the four external successors are unchanged.
+By induction the implication holds at that record.
+If it was false at the original point, a witness to its failure still has a comparable image, and induction preserves the two values witnessing failure.
+At the four external points the cones are unchanged.
+This proves the assertion by induction.
+
+For the given list we can now use a substitution representing the corresponding point of $D(Y')$.
+This suffices for \eqref{rep} because the list was arbitrary.
+We have proved representation at every point of $P_0(X)$.
+\end{proof}
+
+\begin{proposition}[Reflection]\label{oneback}
+If $K\in\clD$ and $\ts(A)\in\step K$, then $A\in K$.
+\end{proposition}
+\begin{proof}
+Suppose $A\notin K$ and use $P_0(X_K)$.
+Give $c,d,h$ the upsets $\{b,j\},\{j\},\{i\}$, respectively.
+On $X_K$ keep the canonical values of the letters of $A$, and make these letters true at every added point except $r$, where they are false.
+Set any unused letters false everywhere.
+The restriction of the atomic valuation to $X_K$ is a substitution instance of its canonical valuation.
+Its root is therefore represented over $K$.
+Lemma~\ref{pzero} shows that the entire model is good over $K$.
+
+Here $I$ holds at $a,i$ and $C$ at $b,j$.
+The formula $C\to d$ fails precisely at points below or equal to $b$, and $I\to h$ fails precisely at points below or equal to $a$.
+Consequently,
+$$\{t\mid t\noth E\}=\{r\}\cup X_K,\qquad \{t\mid t\noth Z\}=\{r\}.$$
+In the induced order of the first set the old root still refutes $A$, since its cone there is exactly $X_K$ with the old inputs for $A$.
+By Lemma~\ref{relative} the old root refutes $A^E$ in the full model.
+By persistence $r$ also refutes $A^E$.
+Hence, $r\holds A^E\to Z$ while $r\noth Z$.
+Lemma~\ref{step} gives $\ts(A)\notin\step K$.
+\end{proof}
+
+We have proved \eqref{oneway} and one of the two decreases in the number of vertices.
+For the other direction we shall have to choose the formula $A$ with some care.
+
+\section{A finite description of a formula}\label{alphabet}
+
+We want a formula $F$ such that a refutation of $\ts(F)$ over $K$ can be used to refute $F$ over $K$.
+We also want to recover a refutation of $\ts(F)$ from any simplex refuting $F$.
+Writing a copy of $\ts(F)$ into $F$ would require us to have $F$ already in hand.
+We describe a way around this difficulty.
+
+\subsection{The order of construction}
+
+A \textit{template} is a formula in which we allow one additional symbol $\hole$ in the place of a letter.
+The symbol may occur any finite number of times.
+We shall define a formula $\scr_*(A)$ describing the syntax of a template $A$.
+It contains no placeholder.
+Write
+\begin{equation}\label{plug}
+    \bar t=t[\hole:=\scr_*(A)]
+\end{equation}
+for each subformula $t$ of $A$.
+For instance, if $A=p\to\hole$, then $\bar A=p\to\scr_*(p\to\hole)$.
+The description mentions a leaf of type $\hole$ by its label.
+It does not require a description of $\scr_*(A)$.
+
+Along with the description we shall define two formulas $\Phi,\Omega$ independent of $A$.
+Put
+\begin{equation}\label{readtest}
+    \chk_A=(\Phi\wedge\scr_*(A))\to\Omega .
+\end{equation}
+We shall prove two facts about $\chk_A$.
+\begin{enumerate}[label=\textnormal{(\alph*)}]
+    \item
+    If a simplex refutes $\chk_A$, a strictly smaller simplex refutes $\ts(\bar A)$.
+    \item
+    If $\ts(\bar A)\notin K$ for $K\in\clD$, then $\chk_A\notin K$.
+\end{enumerate}
+The purpose of choosing $\Phi,\Omega$ independently of $A$ is now apparent.
+Given $B\in\ML$, we may take
+\begin{equation}\label{diagonal}
+    A=B\wedge\big((\Phi\wedge\hole)\to\Omega\big),\qquad F_B=\bar A=B\wedge\chk_A .
+\end{equation}
+We first form $A$ with the placeholder still present.
+Only then do we form its description and substitute it.
+For this $A$, a refutation of $F_B$ on a simplex must refute $\chk_A$, and in any logic containing $F_B$ we have $\chk_A$ by conjunction elimination.
+Thus, (a) and (b) will give exactly the two properties required in Section~\ref{strategy}.
+
+What must the fixed formula $\Phi$ check?
+Imagine that for each subformula $t$ we have two proposed truth sets on one and the same frame.
+The first is to be the value of a description of $t$, and the second the value of $t$ after the substitution \eqref{plug}.
+The first computation treats $\hole$ as a leaf with a specified label.
+Its final result tells us what value to use for $\hole$ in the second computation.
+Both computations will be made relative to $E$ as in \eqref{trans}.
+We must be able to check them with a fixed number of formulas even when the number of subformulas of $A$ is arbitrarily large.
+
+\subsection{Choosing coordinates by colour}
+
+A binary connective involves three formulas at a time, the compound formula and its two immediate constituents.
+We therefore use three positions, numbered $1,2,3$, for markers of these formulas.
+Position $0$ is reserved for the points at which we want to evaluate them.
+Set $J=\{1,2,3\}$ and $\allc=\{0\}\cup J$.
+
+Use two letters as bits.
+For $i=0,1,2,3$ let $\beta_i$ be the conjunction of the literals corresponding to $00,01,10,11$, respectively.
+A bit $0$ calls for the negation of its letter, and $1$ for the letter itself.
+The \textit{colour} of a vertex of a simplex is the unique $i$ for which its singleton forces $\beta_i$.
+For $S\subseteq\allc$ define
+\begin{equation}\label{colours}
+   \Guard_S=\neg\neg\bigvee_{i\in S}\beta_i,\qquad
+   [S]P=(\Guard_S\to P),\qquad
+   \Miss_S=\bigvee_{i\in S}\Guard_{\allc\setminus\{i\}} .
+\end{equation}
+We abbreviate singleton subscripts and sets in brackets by listing their elements.
+For example, $[02]P$ means $[\{0,2\}]P$.
+
+On a simplex, a double negation holds precisely when the formula inside it holds at every accessible singleton.
+Thus, $\Guard_S$ says that all vertices have colours in $S$, and $\Miss_S$ says that some colour in $S$ is absent.
+The largest subteam with colours in $S$, if nonempty, is the least successor forcing $\Guard_S$.
+Consequently, $[S]P$ tests $P$ on that subteam.
+If there is no such nonempty subteam, $[S]P$ holds vacuously.
+
+We shall also use $X\pro M_V$, where $X$ is an arbitrary rooted frame and all vertices of $V$ have colours in $J$.
+On pure $X$ make both bits false throughout.
+The data coordinate $x$ in $(x,U)$ now plays the role of colour $0$.
+To evaluate $[S]P$, retain $x$ if $0\in S$, and keep just those vertices of $U$ whose colours are in $S$.
+Discard an empty component.
+If anything remains, evaluate $P$ there.
+Otherwise $[S]P$ holds.
+
+To verify this rule, observe that a double negation holds at a mixed point if and only if it holds at both pure projections.
+One direction follows from persistence.
+For the other, every mixed successor has a pure successor.
+Since $\beta_0$ holds throughout pure $X$, the asserted restriction is again the least successor forcing $\Guard_S$ whenever such a successor exists.
+
+\subsection{Letters and labels}
+
+The formula $\Phi$ must be able to check a template in which $\Phi$ itself occurs.
+This places a restriction on the alphabet.
+In particular, the letters used to write a description may themselves occur as leaves in the formula being described.
+We arrange that these letters can be identified individually.
+
+Let $\Bs$ consist of the two colour bits, a flag bit, sixteen letters $D_0,\ldots,D_{15}$, and four letters $\fa,\ee,\rrr,\oo$.
+These are $23$ distinct letters.
+A template uses letters in $\Bs$, any finite number of other letters called \textit{ordinary letters}, and possibly $\hole$.
+The letters $c,d,h$ in \eqref{trans} are reserved throughout.
+They cannot occur as ordinary letters in the template, as letters of $\Bs$, or as marks.
+For the application to $B$, choose all auxiliary letters outside its finite set of letters.
+
+Expand abbreviations before taking subformulas.
+Each subformula $t$ has a label $\ell(t)$.
+For a binary formula the label is its outer connective.
+For a leaf the label is $\bot$, $\hole$, the common label $\mathrm{ord}$ of ordinary letters, or the particular letter $b\in\Bs$.
+There are $3+3+23=29$ labels.
+
+To write these labels, choose distinct pairs consisting of a flag value and a digit in $\{0,\ldots,15\}$.
+For flag $0$ use digits $0$ through $12$ in the order
+$$\bot,\ \hole,\ \mathrm{ord},\ \wedge,\ \vee,\ \to,\ \text{first bit},\ \text{second bit},\ \text{flag},\ \fa,\ \ee,\ \rrr,\ \oo.$$
+For the label $D_j$ use flag $1$ and digit $j$.
+Let $\tg_\ell$ be the conjunction of the appropriate flag literal and the letter for the indicated digit.
+For example, the tag for $\hole$ is the negation of the flag conjoined with $D_1$.
+The symbol $\hole$ does not occur in that tag.
+Our construction of a model will give each marker exactly one tag.
+When we read a description from an arbitrary model we shall only require the indicated tag to hold.
+
+\subsection{What the description requires}
+
+For each \textit{distinct} subformula $t$ of $A$ choose a fresh letter $m_t$.
+In particular, different occurrences of the same ordinary letter have the same mark.
+The tuple attached to $t$ is
+$$k(t)=\begin{cases}
+    (t,t,t)&\text{if }t\text{ is a leaf},\\
+    (t,u,v)&\text{if }t=u\circ v .
+\end{cases}$$
+Here and below $\circ$ ranges over $\wedge,\vee,\to$.
+Write $m_{k(t)}$ for the corresponding triple of marks.
+
+We need markers of each of the three colours for every subformula.
+We shall use the failure of $[i]\fa$ to find these markers.
+For a formal argument $p$ put
+\begin{equation}\label{demand}
+    \full(p)=\bigwedge_{i\in J}((\Guard_i\wedge\neg p)\to\fa).
+\end{equation}
+On a nonempty team of colour $i$ missing $\fa$, this formula prevents $\neg p$ from holding.
+Some singleton in that team must therefore force $p$.
+
+For three formal arguments $\vec p=(p_1,p_2,p_3)$ and $b$ one of $\ee,\rrr,\oo$, put
+\begin{equation}\label{record}
+    U_b(\vec p)=\left(\Guard_J\wedge\bigwedge_{i\in J}[i]p_i\right)\to(\Miss_J\vee b).
+\end{equation}
+For example, on a team consisting of one vertex of each marker colour, if the three singletons force $p_1,p_2,p_3$ in their respective positions, this clause requires $b$ at the whole triple.
+We use $\ee$ for three copies of a single subformula, $\rrr$ for a compound formula and its two constituents, and $\oo$ for the tuple at the root of the syntax tree.
+
+For each label $\ell$ let
+\begin{equation}\label{line}
+ P_\ell(\vec p)=\full(p_1)\wedge U_{\ee}(p_1,p_1,p_1)
+     \wedge((\Guard_1\wedge p_1)\to\tg_\ell)
+     \wedge\begin{cases}
+          \top &\text{for a leaf},\\
+          U_{\rrr}(\vec p)&\text{for a connective}.
+     \end{cases}
+\end{equation}
+Define the description of a subformula recursively by
+\begin{equation}\label{desc}
+    \scr(t)=\begin{cases}
+         P_{\ell(t)}(m_{k(t)}) &\text{if }t\text{ is a leaf},\\
+         P_{\ell(t)}(m_{k(t)})\wedge\scr(u)\wedge\scr(v) &\text{if }t=u\circ v .
+    \end{cases}
+\end{equation}
+Finally, single out the tuple for the whole formula by putting
+\begin{equation}\label{close}
+    \scr_*(A)=\scr(A)\wedge U_{\oo}(m_{k(A)}).
+\end{equation}
+Only the letters of $\Bs$ and the marks occur in $\scr_*(A)$.
+The patterns \eqref{demand}--\eqref{line} were defined without reference to $A$.
+
+\begin{example}\label{toy}
+Take $A=p\to\hole$, where $p$ is ordinary.
+There are just three marks, $m_A,m_p,m_\hole$.
+The description requires a copy tuple for each of the three subformulas.
+For the only connective it also requires the tuple $(A,p,\hole)$, and this same tuple is designated as the output.
+The label for $p$ says only that it is ordinary.
+Its mark tells us which occurrences must have the same value.
+For example, if we used $p\to(p\vee\hole)$, both occurrences of $p$ would use $m_p$.
+\end{example}
+
+\begin{lemma}[Choice of markers]\label{choices}
+Suppose a team in a simplex forces $\scr_*(A)$ and fails to force $[i]\fa$ for each $i\in J$.
+For each $t$ and $i\in J$ we can choose a vertex $v_i(t)$ of colour $i$ whose singleton forces $m_t$.
+Write $V(t,u,v)=\{v_1(t),v_2(u),v_3(v)\}$.
+The following conditions hold for these choices.
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+    \item
+    The singleton of $v_1(t)$ forces $\tg_{\ell(t)}$, and $V(t,t,t)$ forces $\ee$.
+    \item
+    If $t$ is compound, then $V(k(t))$ forces $\rrr$.
+    \item
+    The team $V(k(A))$ forces $\oo$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For each $i$ take a pure $i$-team missing $\fa$.
+By \eqref{demand} for $m_t$, some singleton in that team forces $m_t$.
+Choose one for each pair $(i,t)$ and keep the choices fixed.
+Apply the tag clause in \eqref{line} at the first singleton and \eqref{record} at the indicated triples.
+There $[i]$ reads the chosen singleton and $\Miss_J$ fails.
+Different subformulas need not have different chosen vertices.
+\end{proof}
+
+\section{Checking the two evaluations}\label{interpreter}
+
+We now construct the fixed formulas $\Phi$ and $\Omega$ of \eqref{readtest}.
+A difficulty is that a formula of fixed length cannot have a separate letter for the value of each subformula of $A$.
+The markers allow us to use one letter at many points.
+For example, at a data point $x$ we may read a letter $\gval$ at $(x,\{v_1(t)\})$ to obtain a proposed value for $t$ at $x$.
+Changing the marker changes the subformula being considered.
+
+\Needspace{10\baselineskip}
+\subsection{The data to be checked}
+
+Use three ordinary letters $\gval,\lft,\store$.
+At a data point paired with a single marker for $t$, we want their readings to give, respectively,
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+    \item
+    the truth value of $(\bar t)^E$,
+    \item
+    the truth value of $\scr(t)^E$,
+    \item
+    the value assigned to the mark $m_t$ in the evaluation on the data frame.
+\end{enumerate}
+For each $b\in\Bs$ use an ordinary letter $\widehat b$ to give the data value of $b$.
+Use $\widehat c,\widehat d,\widehat h$ in the same way for the three letters in \eqref{trans}.
+One more ordinary letter $\kappaF$ gives the proposed value of $\scr_*(A)^E$.
+Call these hatted letters and $\kappaF$ the \textit{data letters}.
+We also use an ordinary letter $\SB$ which we will make true just at the singletons on the pure marker part of the model we construct.
+All these new letters are distinct and different from $c,d,h$ and from the letters of $\Bs$.
+In particular, $\widehat h$ is a new letter and $\store$ is yet another.
+
+To write down the checks, temporarily use variables $G_i,L_i,H_i$ for the three readings at position $i\in J$, and $d_s$ for the reading of the data letter $s$.
+Use $d_{\widehat c},d_{\widehat d},d_{\widehat h}$ in \eqref{trans} in place of $c,d,h$ to form $E_0,Z_0$.
+These temporary variables will all be eliminated.
+
+For a pattern $P(\vec p)$ in \eqref{record} or \eqref{line}, form $P^\dagger$ as follows.
+Replace $\bot$ by $E_0$, replace each $b\in\Bs$ by $E_0\vee d_{\widehat b}$, and replace each $p_i$ by $E_0\vee H_i$.
+Retain the binary connectives.
+For example, in computing $P^\dagger$ a subformula $\neg p_1$ becomes $(E_0\vee H_1)\to E_0$.
+This operation computes the relativized description on the data frame once the values of the three marks are supplied.
+
+For the second evaluation, the possible leaves require the following right sides.
+\begin{equation}\label{leaf}
+ V_\ell=\begin{cases}
+      E_0 &\ell=\bot,\\
+      d_{\kappaF} &\ell=\hole,\\
+      E_0\vee G_1 &\ell=\mathrm{ord},\\
+      E_0\vee d_{\widehat b} &\ell\text{ is the letter }b\in\Bs .
+ \end{cases}
+\end{equation}
+For an ordinary letter the equation $G_1\leftrightarrow(E_0\vee G_1)$ requires only that $G_1$ contain the truth set of $E_0$.
+We shall be free to use $G_1$ itself as the value of that letter.
+For the placeholder we will check the proposed value $d_{\kappaF}$ against the result of the first evaluation.
+
+\subsection{Holding a triple of markers fixed}
+
+Consider the point $(x,T)$ where $T$ has one marker of each colour in $J$.
+To test an implication on the data coordinate we must be able to vary $x$ while keeping $T$ fixed.
+For this purpose let $M=\Miss_{\allc}$, which says that at least one of the four colours is missing.
+At a successor of $(x,T)$ where $M$ still fails, the data coordinate and all three markers are still present.
+
+For a formula $Y$ in the temporary variables, let $\readthree{Y}$ be its relativization to $M$ with the simultaneous replacements
+\begin{equation}\label{bracket}
+    d_s\mapsto[0]s,\qquad G_i\mapsto[0i]\gval,\qquad
+    L_i\mapsto[0i]\lft,\qquad H_i\mapsto[0i]\store .
+\end{equation}
+We use the convention following Lemma~\ref{relative}.
+For example, $\readthree{G_i}=M\vee[0i]\gval$.
+First form $Y$, including any operation $P^\dagger$ it calls for.
+Then perform this outer relativization.
+The formulas on the right side of \eqref{bracket} are inserted last.
+
+\begin{lemma}\label{read}
+Let $T=\{v_1,v_2,v_3\}$ with $v_i$ of colour $i$.
+On $X\pro M_V$, the formula $\readthree{Y}$ at $(x,T)$ has the value of $Y$ at $x$ in the following model on $X$.
+At each $y\in X$, read $d_s$ at pure $y$ as the value of $s$, and read $G_i,L_i,H_i$ at $(y,\{v_i\})$ as the values of $\gval,\lft,\store$, respectively.
+The same holds in a simplex partitioned into data and marker vertices.
+\end{lemma}
+\begin{proof}
+In the cone of $(x,T)$ the points missing $M$ are precisely the points $(y,T)$ with $y\ge x$.
+They form a copy of $\up x$.
+At such a point the least successor satisfying $\Guard_0$ is pure $y$.
+The least successor satisfying $\Guard_{\{0,i\}}$ is $(y,\{v_i\})$.
+The assertion now follows from \eqref{bracket} and Lemma~\ref{relative}.
+The partition of a simplex uses \eqref{prod} with exactly the same restrictions of colours.
+\end{proof}
+
+In particular, $\readthree{G_1\to G_2}$ tests a condition at every higher data point with the same pair of markers in positions $1,2$.
+A test at just one data point would not suffice for implication.
+Here and below, the relevant points are those at which $M$ fails.
+They need not force $\neg M$, since deleting a marker makes $M$ true.
+
+\subsection{The fixed formulas}
+
+A check is needed only when the indicated marker tuple is present.
+For a condition $D$ write
+$$\mathsf W(D)=\Guard_{\allc}\wedge\left(\bigwedge_{i\in J}[i]\SB\right)\wedge D.$$
+The conjunct $\Guard_{\allc}$ allows all four colours.
+The following table specifies a finite list of formulas.
+For every row and every indicated choice of its parameter, include
+\begin{equation}\label{row}
+    \mathsf W(D)\to\readthree{Y}.
+\end{equation}
+In the last column an equality abbreviates a biconditional, and a list of equations denotes their conjunction.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Parameter & Condition $D$ & Formula $Y$ on the data frame\\
+\midrule
+$i\in J$ & $[J]\ee$ & $G_1=G_i,\ L_1=L_i,\ H_1=H_i$\\
+Leaf label $\ell$ & $[1]\tg_\ell\wedge[J]\ee$ & $L_1=P_\ell^\dagger,\ G_1=V_\ell$\\
+Connective $\circ$ & $[1]\tg_\circ\wedge[J]\rrr$ & $L_1=P_\circ^\dagger\wedge L_2\wedge L_3,\ G_1=G_2\circ G_3$\\
+Output & $[J]\oo$ & $d_{\kappaF}=L_1\wedge U_{\oo}^\dagger$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first row lets any position supply the value associated with a subformula.
+The next two rows express the recursive clauses of the two evaluations.
+The last row connects them.
+It identifies the value used for $\hole$ in the second evaluation with the value of the entire description in the first.
+
+In Example~\ref{toy}, the connective row on $(A,p,\hole)$ imposes $G_1\leftrightarrow(G_2\to G_3)$.
+The copy and leaf rows identify $G_3$ with $d_{\kappaF}$.
+By the output row this must be the value of the relativized description.
+Thus, the value required for the whole template is the one for $p\to\scr_*(p\to\hole)$ relative to $E$.
+
+For the output tuple we also include the implication
+\begin{equation}\label{finish}
+    \left(\mathsf W([J]\oo)\wedge\readthree{(G_1\to Z_0)\to Z_0}\right)\to(M\vee[0]\fa).
+\end{equation}
+Define $\Phi$ to be the conjunction of $\neg\neg\SB$, all instances of \eqref{row} and \eqref{finish}.
+Define $\Omega=\bigvee_{i\in\allc}[i]\fa$.
+If $\Omega$ fails, all colours are present.
+The full data part misses $\fa$.
+In a model of $\Phi$, if a triple satisfying $\mathsf W([J]\oo)$ is adjoined to that part, \eqref{finish} forces the bracketed test to fail.
+
+All patterns used in the table are fixed formulas on fixed alphabets.
+There are three copy clauses, $26$ leaf clauses, three connective clauses and one output equation.
+With $\neg\neg\SB$ and \eqref{finish}, this makes $35$ conjuncts in $\Phi$, independently of $A$.
+In particular, $\Phi$ contains no $m_t$, no placeholder, and no temporary variable.
+This completes the definitions in \eqref{readtest} and \eqref{diagonal}.
+
+\section{The two countermodel constructions}\label{two-directions}
+
+We verify the two assertions following \eqref{readtest}.
+Throughout this section $A$ may be any template using the indicated alphabet.
+Choose its marks to be distinct from all letters used in $A$, in the fixed formulas, or in \eqref{trans}.
+In particular, the ordinary letters used to write the checks are allowed to occur in $A$.
+
+\subsection{Reading an arbitrary refutation}
+
+Here the valuation is arbitrary.
+Several tags may hold at one vertex, and a mark may have several possible representatives.
+Only the triples supplied by Lemma~\ref{choices} will be needed.
+
+\begin{lemma}\label{smaller}
+If $\chk_A$ is refuted on $M_V$, then $\ts(\bar A)$ is refuted on a simplex with strictly fewer vertices.
+\end{lemma}
+\begin{proof}
+Take a team forcing $\Phi$ and $\scr_*(A)$ and missing $\Omega$.
+Write $W$ for its vertices of colour $0$ and $V'$ for the remaining vertices.
+Every colour occurs, since $[i]\fa$ fails for every $i\in\allc$.
+The cone of this team is $M_W\pro M_{V'}$.
+In particular,
+$$0<|W|\le |V|-3,\qquad W\noth\fa.$$
+
+\pth{Reading the table}
+Choose $v_i(t)$ as in Lemma~\ref{choices}.
+Every singleton forces $\SB$ by $\neg\neg\SB$.
+For each subformula $t$ define three upsets $G_t,L_t,H_t$ of $M_W$.
+To decide membership of $U$ in these sets, adjoin $v_1(t)$ to $U$ and read the letters $\gval,\lft,\store$, respectively.
+Also write $d_s$ for the truth set of $s$ on pure data.
+
+At every data team paired with $V(t,t,t)$ the condition of the first row of the table holds.
+By \eqref{row} and Lemma~\ref{read}, using $v_2(t)$ or $v_3(t)$ in place of $v_1(t)$ gives the same three upsets.
+It follows that at the tuple $V(k(t))$ each position reads the values of the subformula in that position.
+Lemma~\ref{choices} gives the required tag and relation.
+For a leaf the tuple is the copy tuple itself.
+For the whole formula $A$, the last row applies at $V(k(A))$.
+Consequently, all the required equations of the table hold as equalities of upsets on $M_W$.
+
+\pth{The new valuation}
+We now define a valuation $w$ on $M_W$ for the letters of $\ts(\bar A)$.
+\begin{itemize}
+    \item
+    For $b\in\Bs$ give $b$ the value $d_{\widehat b}$.
+    Give $c,d,h$ their corresponding hatted data values.
+    \item
+    Give each mark $m_t$ the value $H_t$.
+    \item
+    For each ordinary letter $p$ occurring in $A$ give $p$ the value $G_p$ at its one shared leaf.
+\end{itemize}
+Set unused letters false everywhere.
+These assignments have disjoint domains.
+The exclusion of $c,d,h$ from the ordinary letters is essential here, since the third clause must leave the first clause unchanged.
+In particular, a letter such as $\gval$ has two separate roles.
+It was read at many points of the original model to define the upsets $G_t$.
+If it occurs as a letter of $A$, it now receives the \textit{one} value $G_{\gval}$ in $w$.
+This distinction is needed when $A$ contains $\Phi$.
+
+Write $\Val_w(P)$ for the truth set of $P$ in this new model.
+The values of $E,Z$ are those of $E_0,Z_0$ in the data calculation.
+When the tuple is $k(t)$, the value of $P^\dagger_{\ell(t)}$ is precisely $\Val_w((P_{\ell(t)}(m_{k(t)}))^E)$.
+Indeed, the only letters of the description clause are in $\Bs$ or are the three marks.
+The same calculation applies to $U_{\oo}^\dagger$.
+
+\pth{First induction}
+We show that
+\begin{equation}\label{first-ind}
+    L_t=\Val_w(\scr(t)^E)
+\end{equation}
+for every subformula $t$ of $A$.
+For leaves this is the $L_1$ equation in the leaf row, including the case of the label $\hole$.
+For $t=u\circ v$ the connective row conjoins the value of the description clause for $t$ with $L_u$ and $L_v$.
+By induction this is exactly \eqref{desc} relativized to $E$.
+At the output the last row now gives
+\begin{equation}\label{holevalue}
+    d_{\kappaF}=\Val_w(\scr_*(A)^E).
+\end{equation}
+
+\pth{Second induction}
+We next show that
+\begin{equation}\label{second-ind}
+    G_t=\Val_w((\bar t)^E).
+\end{equation}
+For $\bot$ and the letters of $\Bs$ this follows from \eqref{leaf} and the choice of $w$.
+For an ordinary letter $p$ the leaf row gives $G_p=\Val_w(E)\cup G_p$, as required since $w(p)=G_p$.
+For $\hole$ use \eqref{holevalue}.
+For $t=u\circ v$ the $G_1$ equation combines $G_u$ and $G_v$ by $\circ$.
+In particular, for an implication the induction hypotheses identify the two truth sets at \textit{every} successor of each data point.
+Thus, they determine the truth set of the implication.
+
+Finally, pair the full data team $W$ with $V(k(A))$.
+Here $\mathsf W([J]\oo)$ holds and both $M$ and $[0]\fa$ fail.
+By \eqref{finish} and Lemma~\ref{read}, $(G_A\to Z_0)\to Z_0$ fails at the full data team.
+By \eqref{second-ind} with $t=A$, this is a refutation of $\ts(\bar A)$ in $w$.
+\end{proof}
+
+\subsection{Building a refutation over a logic}
+
+For the converse construction we start with the desired data values.
+We can therefore prescribe the colours and tags exactly.
+The checks must also hold at points which do not represent a tuple of subformulas.
+
+\begin{lemma}\label{write}
+For every $K\in\clD$, if $\ts(\bar A)\notin K$, then $\chk_A\notin K$.
+\end{lemma}
+\begin{proof}
+Let $X=X_K$ with canonical valuation $w$.
+Its root refutes $\ts(\bar A)$.
+Let $N$ be the finite nonempty set of distinct subformulas of $A$ and put $V=J\times N$.
+On $X\pro M_V$ we shall give a new valuation refuting $\chk_A$ at the root.
+All references to $\Val_w$ in constructing this valuation concern the old model on $X$.
+
+\pth{Pure markers}
+Give vertex $(i,t)$ colour $i$ and label $\ell(t)$ by assigning the two colour bits, the flag bit and exactly one digit as prescribed in Section~\ref{alphabet}.
+Let each bit and digit letter hold at a marker team just when it holds at all its vertices.
+Let $m_t$ hold at a team if every vertex has second coordinate $t$.
+Make $\SB$ true just at singletons and all three letters $\gval,\lft,\store$ true throughout the pure marker part.
+Let $\fa$ hold at $U$ if and only if $U$ contains none of the three entire sets $\{i\}\times N$.
+
+For $\vec t=(t_1,t_2,t_3)$ put
+$$T(\vec t)=\{(1,t_1),(2,t_2),(3,t_3)\}.$$
+For each letter in the following table, declare it true at a marker team $U$ if and only if \textit{every} triple $T(\vec t)\subseteq U$ meets the indicated requirement.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}cl@{}}
+\toprule
+Letter & Requirement on $\vec t$\\
+\midrule
+$\ee$ & $\vec t=(t,t,t)$ for some $t\in N$\\
+$\rrr$ & $\vec t=k(t)$ for some compound $t\in N$\\
+$\oo$ & $\vec t=k(A)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This use of a universal quantifier makes the assignment persistent.
+On a team with one vertex of each marker colour the table gives precisely the specified relation.
+
+\pth{Pure data}
+Make both colour bits false, and make $\SB,\gval,\lft,\store$ true.
+Give $\fa$ the old value $\Val_w(\ts(\bar A))$.
+Give each hatted letter the old value of its unhatted counterpart, and $\kappaF$ the old value $\Val_w(\scr_*(A)^E)$.
+
+\pth{Mixed points}
+At $(x,\{(i,t)\})$ assign to $\gval,\lft,\store$ the old truth values at $x$ of
+\begin{equation}\label{writevalues}
+    (\bar t)^E,\qquad \scr(t)^E,\qquad m_t,
+\end{equation}
+respectively.
+At a mixed point with more than one marker, make all three letters false.
+All values not specified above are false.
+The resulting valuation is persistent.
+In particular, the only letters which can be true at a mixed point are true throughout both pure parts.
+
+\pth{The description}
+The antecedents in \eqref{demand}--\eqref{line} involving $\Guard_i$ for $i\in J$ or $\Guard_J$ can hold only on pure marker teams.
+A pure $i$-team missing $\fa$ contains the whole set $\{i\}\times N$.
+It therefore has a singleton forcing $m_t$ for every $t$.
+This proves \eqref{demand}.
+A pure first-colour team forcing $m_t$ is the singleton of $(1,t)$, with the required tag.
+For \eqref{record} we need only check teams with all three colours present.
+Requiring $[i]m_{t_i}$ for each $i$ forces the team to be exactly $T(\vec t)$.
+The table of relations now gives the required letter in every description clause, including \eqref{close}.
+Thus, the product root forces $\scr_*(A)$.
+
+\pth{The checks}
+Every point has a pure data or singleton marker successor.
+Thus, $\neg\neg\SB$ holds.
+Where $M$ holds, all bracketed formulas hold by relativization, and so does the consequent of \eqref{finish}.
+At any point missing $M$ at which $\mathsf W(D)$ holds, the data coordinate and all three marker colours are present.
+Each colour $i$ in $J$ occurs just once by $[i]\SB$.
+Thus, the marker team is $T(\vec t)$.
+The first tag and the relations then select exactly the indicated cases of the table in Section~\ref{interpreter}.
+
+By Lemma~\ref{read}, the copy equations hold since \eqref{writevalues} is independent of $i$.
+The equations for $L_1$ follow by expanding \eqref{desc} relative to $E$.
+Those for $G_1$ follow by expanding $\bar t$.
+For an ordinary letter $p$ use $E\vee(E\vee p)\leftrightarrow E\vee p$, and for $\hole$ use the assigned value of $\kappaF$.
+The output equation is \eqref{close} relativized to $E$.
+On the output tuple the bracketed formula in \eqref{finish} has the old value of $\ts(\bar A)$, exactly the new pure data value of $\fa$.
+This proves \eqref{finish} as well, so the root forces $\Phi$.
+
+\pth{The refutation}
+At the root $[i]\fa$ fails for $i\in J$ because the entire set $\{i\}\times N$ is present.
+Also $[0]\fa$ fails by the old refutation of $\ts(\bar A)$.
+Hence, $\Omega$ fails and $\chk_A$ is refuted.
+
+It remains to pass from this refutation to nonmembership in $K$.
+The pure data values and all mixed slices at fixed marker teams are definable by formulas in the old model, by the assignments above and \eqref{writevalues}.
+The old root is represented over $K$.
+Every valuation on the finite marker simplex is represented over $K$ by Lemma~\ref{upper}.
+Corollary~\ref{finitejoin} therefore applies to the new valuation at the product root.
+A represented point forces every theorem of $K$, so $\chk_A\notin K$.
+\end{proof}
+
+\begin{example}[The two valuations]\label{values}
+Consider again $A=p\to\hole$ from Example~\ref{toy}.
+We can see both constructions in a small case.
+Start with a simplex on vertices $a,b$.
+Make $p$ and the second colour bit true everywhere, make $c$ true just at $\{b\}$ and make every other letter false.
+Both $E$ and $Z$ hold at the singletons and fail at $\{a,b\}$.
+In the induced model on the sole point missing $E$ the two colour bits read $01$.
+Consequently, $\Guard_1$ and $\neg m_A$ hold there and $\fa$ fails.
+The $i=1$ clause of $\full(m_A)$ fails.
+By Lemma~\ref{relative}, $\scr_*(A)^E$ fails at the full team in the original model.
+As $p$ holds there, $(\bar A)^E$ fails there too.
+Hence, $\ts(\bar A)$ fails at the full team.
+
+To illustrate the construction in Lemma~\ref{write}, use this two-vertex model as the data model in place of $X_K$.
+The construction adds three vertices for each of the three subformulas.
+By \eqref{prod} the new frame is a simplex on eleven vertices.
+The verification of the description and the checks in that proof uses only the old refutation at the root.
+It therefore gives a refutation of $\chk_A$ on this simplex.
+Notice that the two old vertices now have colour $0$.
+It is the \textit{hatted} letters which retain the two old bit values $0,1$.
+Reading the output tuple as in Lemma~\ref{smaller} recovers the failure of $\ts(\bar A)$ on the two data vertices.
+\end{example}
+
+\subsection{The diagonal formula}
+
+We now use the freedom to choose the template.
+All the auxiliary letters of the fixed formulas may be chosen outside the finite set of letters of $B$.
+
+\begin{proposition}\label{diagonalresult}
+For each $B\in\ML$ there is a formula $F_B\in\ML$ having $B$ as a conjunct such that $F_B\in\step K$ if and only if $F_B\in K$, for all $K\in\clD$.
+\end{proposition}
+\begin{proof}
+With $\Phi,\Omega$ fixed as above, form the template
+$$A=B\wedge((\Phi\wedge\hole)\to\Omega).$$
+Choose marks for the subformulas of $A$, form $\scr_*(A)$ by \eqref{desc} and \eqref{close}, and put
+$$F_B=A[\hole:=\scr_*(A)]=B\wedge\chk_A.$$
+This is a finite formula.
+For example, if the syntax tree of $A$ has $n$ nodes, the description uses at most $n$ new marks.
+It has one instance of a fixed pattern \eqref{line} at each node, joined by conjunctions as in \eqref{desc}, and one final instance of \eqref{record}.
+The added instances are never themselves submitted to the description procedure.
+
+If $F_B$ were refutable on a simplex, choose such a simplex with the fewest vertices.
+Since $B\in\ML$, this simplex refutes $\chk_A$.
+By Lemma~\ref{smaller} a strictly smaller simplex refutes $\ts(\bar A)=\ts(F_B)$.
+By Lemma~\ref{tshrink} a still smaller one refutes $F_B$, a contradiction.
+Thus, $F_B\in\ML$.
+
+Next suppose $F_B\in\step K$.
+Then $\chk_A\in\step K$.
+By Lemma~\ref{step}, $\step K$ belongs to $\clD$, so we can apply Lemma~\ref{write} to $\step K$ itself.
+Its contrapositive gives $\ts(F_B)\in\step K$.
+Proposition~\ref{oneback} now gives $F_B\in K$.
+The reverse implication follows from $K\subseteq\step K$.
+\end{proof}
+
+This proves (III) and completes the proof of Theorems~\ref{main} and~\ref{general}.
+In particular, taking $B=B_*$ of Lemma~\ref{obs} gives a single separating formula $F=F_{B_*}$.
+Both $H_*$ and $\ML$ are closed under substitution and both omit every propositional letter.
+They disagree on the implication $\top\to F$, since
+$$\top\to F\in\ML,\qquad \top\to F\notin H_*.$$
+No assertion about the decidability of either logic is needed in the proof.
+
+\section{Two consequences}\label{consequences}
+
+We first consider an approximation to structural completeness by successive tests on finite lists.
+We then ask what can be detected by finite frames validating a logic that omits the separating formula.
+
+\subsection{Successive tests for admissibility}
+
+Give the space of sets of formulas the topology in which a basic neighbourhood specifies membership and nonmembership of finitely many formulas.
+Write $[P]=\{L\mid P\in L\}$ and let $\KK_0$ consist of the intermediate logics contained in $\ML$ and having DP.
+For formulas $P,Q$ put
+$$O_{P,Q}=[P\to Q]\cup\bigcup_\sigma([\sigma P]\setminus[\sigma Q]).$$
+A member of $\KK_0$ belongs to $O_{P,Q}$ if it satisfies the instance of \eqref{sc} for this pair.
+Consider the successive tests
+$$\KK_{n+1}=\bigcap_{P,Q}\overline{\KK_n\cap O_{P,Q}},\qquad \KK_\omega=\bigcap_{n<\omega}\KK_n.$$
+In taking the closure one permits the logic witnessing the test to vary with the neighbourhood and with the pair.
+
+\begin{corollary}\label{rounds}
+Both $\ML$ and $H_*$ belong to $\KK_\omega$.
+In particular, $\KK_\omega\ne\{\ML\}$.
+\end{corollary}
+\begin{proof}
+Each logic belongs to $\KK_0$ and, by structural completeness, to every $O_{P,Q}$.
+Thus, each logic itself witnesses membership at every stage.
+They are separated throughout by $F$.
+\end{proof}
+
+\subsection{Finite frames}
+
+For an intermediate logic $L$ let $J(L)$ be the set of formulas valid on all finite frames validating $L$.
+Then $L$ has the finite model property exactly when $J(L)=L$.
+There is a useful alternative to the iteration of Section~\ref{strategy}.
+Choose a maximal member $H_{\max}$ of $\clD$ extending $K_0$ and omitting $F$.
+Such a member exists by Zorn's lemma, since $K_0$ omits $F$ and these conditions persist at unions of nonempty chains.
+By Proposition~\ref{diagonalresult}, $\step{H_{\max}}$ still omits $F$.
+Hence, maximality gives $\step{H_{\max}}=H_{\max}$.
+We do not assume $H_{\max}=H_*$.
+
+\begin{proposition}\label{residual}
+The logic $H_{\max}$ has the finite model property if and only if some finite frame validating $H_{\max}$ refutes $F$.
+\end{proposition}
+\begin{proof}
+We first show that $J(L)\in\clD$ for every structurally complete $L\in\clD$.
+On a frame validating $L$, every point with any persistent valuation is represented over $L$.
+Indeed, for a finite list take the conjunction $P$ of its true entries and the disjunction $Q$ of its false entries at the point.
+Then $P\to Q\notin L$.
+By structural completeness a substitution witnesses failure of admissibility, matching the list as in Lemma~\ref{step}.
+
+Consequently, the product $X\pro Y$ of two finite frames validating $L$ also validates $L$.
+For any valuation, every pure point already forces $L$.
+For mixed points apply Corollary~\ref{finitejoin}, naming all upsets of the first finite factor by an auxiliary valuation.
+The product argument of Section~\ref{seed} proves DP for $J(L)$.
+Moreover, $L\subseteq J(L)\subseteq\ML$, since all finite simplices validate $L$.
+Thus, $J(L)\in\clD$.
+
+Apply this to $L=H_{\max}$.
+If $F\notin J(H_{\max})$, maximality forces $J(H_{\max})=H_{\max}$.
+Conversely, this equality implies $F\notin J(H_{\max})$ by the choice of $H_{\max}$.
+\end{proof}
+
+In the countably generated free Heyting algebra for $H_{\max}$, the elements represented by $F$ and $\top$ are distinct and have the same image in the corresponding free algebra for $\ML$.
+Whether all homomorphisms with finite image identify this pair is a separate question.
+Indeed, every finite image validates $H_{\max}$, and every evaluation in a finite algebra validating $H_{\max}$ factors through the free algebra.
+For clarity, a finite Heyting algebra is the algebra of upsets of its poset of prime filters, ordered by inclusion.
+Indeed, each element corresponds to the set of prime filters containing it.
+Prime filters separate elements, and every principal upset is represented by the meet of the elements of its least filter.
+Every upset is a finite union of these, and the lattice isomorphism preserves implication by its defining adjunction.
+Consequently, the homomorphisms with finite image all identify the pair exactly when $F\in J(H_{\max})$.
+Proposition~\ref{residual} reduces the finite model property of this particular choice to one formula.
+The argument does not decide whether $H_{\max}$ has this property.
+
+\subsection*{Acknowledgments}
+The seven-point obstruction in Section~\ref{seed} and the construction of $P_0(X)$ in Section~\ref{inverse} draw on the unpublished notes \cite{review,two}.
+All arguments needed from those notes have been included.
+The proof and manuscript were developed with OpenAI Codex.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\setlength{\itemsep}{4pt}
+\bibitem{ak}
+R.~N. Almeida and S.~B. Knudstorp.
+\textit{Medvedev logic is undecidable}.
+Preprint, 2026.
+\href{https://arxiv.org/abs/2609.13359}{arXiv:2609.13359}.
+\bibitem{chen}
+Z. Chen.
+\textit{An intermediate logic contained in Medvedev's logic with disjunction property}.
+Preprint, 2025.
+\href{https://arxiv.org/abs/2502.17242v2}{arXiv:2502.17242v2}.
+\bibitem{fz}
+J. Feng and H. Zhang.
+\textit{Nonuniqueness of substitutional implication --- a note on Friedman's Problem 41}.
+Preprint, 2026.
+\href{https://arxiv.org/abs/2612.39472}{arXiv:2612.39472}.
+\bibitem{friedman}
+H. Friedman.
+\href{https://doi.org/10.2307/2271891}{One hundred and two problems in mathematical logic}.
+\textit{Journal of Symbolic Logic} \textbf{40} (1975), 113--129.
+\bibitem{prucnal}
+T. Prucnal.
+\href{https://doi.org/10.1007/BF00405383}{On two problems of Harvey Friedman}.
+\textit{Studia Logica} \textbf{38} (1979), 247--262.
+\bibitem{woj}
+P. Wojtylak.
+\href{https://rml.tcs.uj.edu.pl/rml-38/wojtylak.pdf}{On a problem of H. Friedman and its solution by T. Prucnal}.
+\textit{Reports on Mathematical Logic} \textbf{38} (2004), 69--86.
+\bibitem{review}
+\textit{Finite frames and free algebras in Friedman's Problem 41}.
+Unpublished research note, December 2026, Section~1.
+\bibitem{two}
+\textit{A two-point extension and the number of variables in the Medvedev uniqueness problem}.
+Unpublished research note, 21 December 2026, Sections~2--3.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,340 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\Up}{\operatorname{Up}}
+\newcommand{\Q}{\mathcal Q}
+\title{An obstruction from two successive product maps\\
+in the Medvedev uniqueness problem}
+\author{Research note}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $F$ be a finite rooted frame with no simplex cover, all of
+whose proper cones have simplex covers. Suppose its root has a
+marked immediate successor $s$, where marking is a finite test
+for detection by formulas of the right fragment. If the logic
+of the finite deletion products of $F$ and singletons is
+structurally complete, some unmarked point of the cone of $s$
+has a strict successor not above its least marked successor.
+In particular this cone has two comparable unmarked points.
+The proof composes a bounded surjection with itself and then
+restricts the inputs one at a time. Arbitrary compositions give
+a finite directed graph test for any given list of product maps.
+\end{abstract}
+
+\section{Frames and marking}
+
+For a finite nonempty set $V$ let $M_V$ be the simplex of
+nonempty subsets ordered by reverse inclusion. A bounded
+morphism is a map taking the cone of every point onto the cone
+of its image. A simplex cover is such a map from a simplex
+onto the given frame. We write $\ML$ for validity on all finite
+simplices. In a product $F_1\star\cdots\star F_k$ one retains
+any nonempty set of coordinates. A successor advances some
+coordinates and may delete any of them, retaining at least
+one. Grouping factors gives the same order, with a group
+absent precisely when all its factors are absent. Products
+of bounded surjections are bounded surjections by independent
+lifting. Products of simplices are simplices on disjoint
+unions of vertex sets. In a product we omit a factor $M_E$
+when $E=\varnothing$.
+
+Let $F$ be a finite rooted poset with root $r$. Mark its points
+from the top down, marking a point $v$ if the set of marked
+strict successors of $v$ has no least member. In particular
+every maximal point is marked. Each $x$ has a least marked
+successor $c(x)$, allowing $x$ itself. Indeed, either $x$ is
+marked or the test supplies that least point. The map $c$
+is increasing, idempotent and inflationary.
+
+A right formula is built from the constants by conjunction,
+disjunction and implications with arbitrary antecedent and
+right consequent. We recall the following facts from
+\cite{review,products} with proofs for use with the product maps.
+
+\begin{lemma}\label{mark}
+Two points of $F$ agree on all right formulas under every
+valuation if and only if they have the same value of $c$.
+If $h:F^{\star k}\star M_E\to F$ is bounded, $k\ge1$, and
+$f(t)$ is its value with one coordinate set to $t\in F$ and
+the remaining coordinates fixed, then
+\[
+                    c(a)=c(b)\quad\Longrightarrow\quad
+                    c(f(a))=c(f(b)).
+\]
+The other coordinates may be absent.
+\end{lemma}
+\begin{proof}
+On any frame an increasing inflationary self-map preserves
+the truth and failure of right formulas at corresponding
+points. For a failed implication $A\to R$ move its witness
+by the map. The antecedent persists, and failure of $R$ is
+preserved by induction. Truth is preserved by persistence.
+The other clauses are immediate. Apply this to $c$.
+
+For each marked $v$, the complement of $\dn v$ is defined
+by a right formula with parameters. With $p_v$ valued by
+$\up v$, take
+\[
+                  R_v=p_v\to\bigvee_{b>v\text{ marked}}R_b ,
+\]
+with empty join equal to bottom. Indeed $v$ itself witnesses
+failure at every point below it. If a witness were strictly
+above $v$, its least marked successor would lie below all
+marked strict successors of $v$, which contradicts marking.
+The sets of marked successors thus distinguish different
+values of $c$. Finally the operation on the product applying
+$c$ to the chosen coordinate when present is increasing and
+inflationary. Pull right formulas back along $h$, using
+boundedness, and apply the first argument on this product.
+The two modified inputs are identical when $c(a)=c(b)$.
+\end{proof}
+
+\section{A finite graph of triples}
+
+Fix $r<s\le c(r)$ such that $\up s$ has a simplex cover.
+The suborder
+\[
+                       R=\{r\}\cup\up s
+\]
+also has a simplex cover. Duplicate one vertex of a simplex
+covering $\up s$, send the whole enlarged team to $r$,
+and use the old cover after projection for all proper teams.
+The projection is bounded on each proper team, and one such
+team projects onto the whole original simplex.
+
+Use the finite state set
+\[
+ \Q=\{(a,b,d)\in F^3:a<b,\ a<d,\ b\nleq d,\ c(a)=c(b)\},
+ \qquad
+ I_s=\{(r,s,z):z\in F\setminus R\}\subseteq\Q .
+\]
+For a bounded surjection
+\[
+                     h:F^{\star k}\star M_E\longrightarrow F,
+                        \qquad k\ge1 ,
+\]
+define a relation $G_h$ on $\Q$. Choose one distinguished
+$F$ coordinate $j$. Let $q$ be the remaining data, including
+the subset of $E$ retained, which may be empty. Write
+$f_q(t)$ for $h$ with the $j$-th coordinate present and
+equal to $t$. Put an edge from $(a,b,d)$ to $(a',b',d')$
+if some $j,q$ satisfy
+\begin{equation}\label{transition}
+      (a',b',d')=(f_q(a),f_q(b),f_q(d))
+\end{equation}
+and the following deletion condition. Here $q'$ ranges over data
+obtained from $q$ by deleting any of the other retained
+coordinates or shrinking the subset of $E$, or both. The
+retained $F$ entries are unchanged.
+\begin{equation}\label{avoid}
+              f_{q'}(a)\nleq d' \qquad\text{if }q'\ne q.
+\end{equation}
+This also implies $f_{q'}(d)>d'$ for $q'\ne q$, by monotonicity.
+Dropping the deletion condition gives a weaker necessary test.
+
+\begin{theorem}\label{paths}
+Suppose $F$ has no simplex cover. For each nonempty finite
+list $h_1,\ldots,h_n$ of the indicated bounded surjections,
+with possibly different arities and auxiliary simplices,
+there is a path from $I_s$ whose successive edges belong to
+$G_{h_1},\ldots,G_{h_n}$ in that order.
+\end{theorem}
+\begin{proof}
+Compose the maps in levels, starting with $h_1$ at the
+lowest level. For $h_{i+1}$ take independent copies of the
+composition through level $i$ on its $F$ inputs and leave
+its own auxiliary simplex unchanged. The result $H_n$ is
+a bounded surjection on a product of copies of $F$ and
+simplices. Call the bottom copies of $F$ its leaves.
+
+Replace $F$ by the suborder $R$ at one leaf at a time,
+restricting the function $H_n$ without altering any value.
+Each domain is a suborder with the same root, still sent
+to $r$. The final domain has a simplex cover, so the final
+restriction cannot be bounded. Consider the first restriction
+losing boundedness. Write $D$ for the preceding domain,
+$D'$ for the new domain and $j_0$ for the changed leaf.
+The map on $D$ is bounded. Both domains carry the order
+induced from the full product.
+
+Choose $p$ maximal among the points in $D'$ where back fails,
+and fix $u\ge H_n(p)$ having no lift above $p$ in $D'$.
+Every strict successor of $p$ in $D'$ has image not below
+$u$, since otherwise back there would supply a lift.
+By back in $D$ choose $y\ge p$ there with $H_n(y)=u$.
+The entry of $y$ at $j_0$ must be present and equal to
+some $z\notin R$, since this is the only change to the
+domain. The corresponding entry of $p$ must be $r$, because
+$\up s$ is an upset.
+
+Holding every other entry of $y$ fixed, evaluate the composition
+with $r,s,z$ in turn at the changed leaf. Record the resulting
+three labels on the path from that leaf to the output as
+$(a_i,b_i,d_i)$, starting with $(r,s,z)$ at $i=0$.
+The branch containing that leaf is always present. Thus each
+step applies a common increasing function $f_q$ as in
+\eqref{transition}. At the output $a_n<u=d_n$: replacing
+$z$ by $r$ gives a point of $D'$ above $p$ with image at most
+$u$. Thus this point is $p$ itself, and its image cannot be
+$u$. Also $b_n\nleq u$. Otherwise apply back
+on $D$ above the point with entry $s$. The resulting lift
+still belongs to $D'$, since the leaf can only advance inside
+$\up s$ or disappear. These inequalities propagate back to
+every earlier triple by monotonicity: $a_i\le b_i,d_i$,
+equality with $d_i$ is impossible and $b_i\nleq d_i$.
+Lemma~\ref{mark} propagates equality of the two $c$ values
+forwards. Consequently every triple belongs to $\Q$.
+
+At a fixed step, deleting a sibling coordinate can be effected
+by deleting its entire group of leaves and auxiliary vertices
+in $y$. Shrinking the local simplex is also allowed. None of
+these changes deletes the distinguished leaf. Starting from
+$p$, any strict change to $q'$ gives a strict successor in
+$D'$. If its local output were at most $d'$, its final image
+would be at most $u$ by monotonicity of the remaining maps.
+This proves \eqref{avoid}.
+\end{proof}
+
+\begin{corollary}
+For each such $h$ some directed cycle in $G_h$ is reachable
+from $I_s$. For any given finite collection of maps one can
+start from $I_s$ and repeatedly replace a subset of $\Q$ by
+its image under any one of the relations. Reaching the empty
+set implies that $F$ has a simplex cover.
+\end{corollary}
+\begin{proof}
+Repeat a single map more than $|\Q|$ times for the cycle
+assertion. For the second assertion, each reachable set is
+the set of endpoints for the chosen list. There are only
+finitely many subsets. If $I_s$ is empty, then $R=F$.
+\end{proof}
+
+\section{The visible cone of a uniform chart}
+
+Let $F$ have no simplex cover but let each proper cone have
+one. Consider the intermediate logic $\HH_F$ of all nonempty
+finite products with deletion of copies of $F$ and singletons.
+It has the disjunction property by placing countervaluations
+on the two pure sides of a product, with letters false on pairs.
+Suppose $s$ is a marked immediate successor of $r$. If
+$\HH_F$ is structurally complete then $r$ cannot be marked,
+as the following proof also shows.
+
+\begin{theorem}\label{two}
+If $\HH_F$ is structurally complete, then there exist
+$a,b,d\in\up s$ with
+\[
+                     a<b\le c(a),\qquad a<d,\qquad b\nleq d .
+\]
+In particular $a,d$ are comparable distinct unmarked points
+of $\up s$, and $c(a)\nleq d$.
+\end{theorem}
+\begin{proof}
+For each upset $U$ of $F$ use a letter $p_U$. The full
+diagram $\Delta$ asserts by equivalences that the names
+preserve both constants and the tables of binary meets, joins
+and implications. The identity valuation on $F$ refutes
+$\Delta\to p_{F\setminus\{r\}}$. Structural completeness
+gives a substitution making $\Delta$ valid on all generating
+frames while leaving the substituted conclusion false at
+some point. On any valued generating frame these substituted
+names give a bounded map to $F$. Indeed the names true at
+a point form the prime filter of all upsets containing some
+one point of $F$, and the implication from $\up v$ to
+$\up v\setminus\{v\}$ tests the absence of a successor
+labelled $v$. The conclusion fails exactly over $r$.
+
+The set of labels occurring on finite simplices is a single
+cone $Y$. To see this, put finitely many witnessing valuations
+on disjoint faces of a larger simplex, with letters false
+elsewhere. The root label lies below every label that occurs,
+and all greater labels occur by back. The cone is proper,
+since a root label $r$ would give a simplex cover.
+Every marked point belongs to $Y$. For a marked $v$ use
+$R_v$ from Lemma~\ref{mark}, interpreting its parameters
+by the substituted names. This right formula fails at a
+preimage of $r$, hence fails on a finite simplex by
+right-fragment agreement. For clarity, the agreement follows
+by induction on right formulas using $\HH_F\subseteq\ML$.
+At implications structural completeness gives a substitution
+making the antecedent a theorem and leaving the right
+consequent unproved. At joins use the disjunction property
+of $\ML$, again by disjoint faces. Thus $Y$ contains $v$ by
+back. In particular $r$ is unmarked, $Y=\up s$ since $s$
+covers $r$, and $c(r)=s$.
+
+Choose a generating product of the form
+$F^{\star k}\star M_E$ with the least possible number $k$
+of copies of $F$ on which the chart can reach $r$.
+Here $k\ge1$. Fix a witnessing valuation and write $h$ for
+its map. It is a bounded surjection.
+
+In fact no generating product with fewer than $k$ copies can
+reach any point outside $Y$. If it reaches $v\notin Y$,
+combine that product with an ordinary simplex witnessing $s$.
+Use the two valuations on the pure sides, with the letters
+false at mixed points. Any common predecessor of $s$ and
+$v$ is $r$ because $s$ covers $r$. Thus the combined product
+reaches $r$ without increasing the number of $F$ factors.
+Consequently whenever one of the $k$ coordinates of $h$ is
+absent or is strictly above $r$, the output belongs to $Y$.
+Indeed restrict to the cone of this tuple. The cone of any
+retained proper entry is covered by a simplex. Pulling the
+input valuation back along such a cover gives the same
+output with fewer than $k$ full copies. This argument includes
+$k=1$, when the new witnessing source is simply a simplex.
+
+Apply Theorem~\ref{paths} to the list $h,h$. For the first
+edge $(a_0,b_0,d_0)=(r,s,z)$ the points $b_1,d_1$ belong
+to $Y$ by the preceding paragraph. If $a_1=r$, then
+$c(b_1)=c(r)=s$, so $b_1=s$ since $b_1\in Y$. This contradicts
+$b_1\nleq d_1$. Therefore $a_1>r$ and all three first
+entries are proper points of $F$. The second edge then has
+all three outputs in $Y$, proving the displayed assertion.
+Since $a<b\le c(a)$, the point $a$ is unmarked. A marked
+strict successor of $a$ must lie above $c(a)$ and hence
+above $b$, so $d$ is unmarked as well.
+\end{proof}
+
+\begin{corollary}
+If every unmarked point of $\up s$ has a unique immediate
+successor and that successor is marked, then $\HH_F$ is
+not structurally complete. This includes the case in which
+the unmarked points of $\up s$ form an antichain.
+\end{corollary}
+\begin{proof}
+In the first case every strict successor of an unmarked $a$
+is above its unique immediate successor $c(a)$. In the second
+case all immediate successors of an unmarked point are marked,
+so the marking test forces just one such successor.
+\end{proof}
+
+The test concerns the product logic of a fixed frame. A
+different structurally complete logic validating $F$ need
+not reach its root by a chart on products of $F$ and
+singletons. For a remaining candidate and a chart of minimum
+rank as above, all triples after the first two steps stay in
+$\up s$. The cycle in the graph can therefore be required
+entirely inside that cone.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{products}\emph{A construction of candidate logics by
+products and a finite obstruction to structural completeness},
+companion note, \texttt{ml-product-candidates.tex}.
+\bibitem{review}\emph{Finite frames and free algebras in
+Friedman's Problem 41}, companion review,
+\texttt{friedman41-followup-review.tex}.
+\end{thebibliography}
+\end{document}
+

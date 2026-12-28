@@ -1,0 +1,668 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={Substitutions over the Medvedev quotient},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}Iteration over a quotient}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 27 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\pro}{\mathbin{\odot}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\Jfin}{H_{\rm fin}}
+\newcommand{\ct}{2^{\aleph_0}}
+\newcommand{\negR}{\mathord{\sim}}
+\newcommand{\rhoF}{\rho_{\mathrm{fin}}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 27 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries Substitutions over the Medvedev quotient\par}
+\vspace{5pt}
+{\large\color{slate}Independence at three generators and nonperiodic iteration at four\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property, and let $J$ be Medvedev logic or the logic
+of the finite $H$-algebras. We consider the endomorphisms of the
+free $H$-algebra inducing the identity over $J$. At rank three
+their monoid is a direct product of three copies of a monoid
+changing just one generator. Consequently each endomorphism
+eventually has period dividing two. If $H\ne J$, rank four
+admits an endomorphism with all powers distinct and also a
+subgroup isomorphic to $S_4$. The latter can be constructed from
+\emph{any} missing two-letter theorem of $J$. Its group identity
+is a proper idempotent. We obtain an equivalent formulation of
+uniqueness using just a test for order three in a subgroup.
+No assertion that the strict case occurs is made.
+
+\section{The iteration test}
+
+Let $H$ be an intermediate logic with the two properties
+\[
+\begin{aligned}
+ A\lor D\in H &\ \Longrightarrow\ A\in H\text{ or }D\in H,\\
+ A\to D\notin H &\ \Longrightarrow\
+    (\exists\sigma)\ (\sigma A\in H,\ \sigma D\notin H).
+\end{aligned}
+\]
+We write $\ML$ for validity on finite simplices, the orders of
+nonempty subsets of finite nonempty sets directed towards smaller
+subsets. Write $\Jfin$ for validity in all finite Heyting algebras
+satisfying $H$. We have $H\subseteq\Jfin\subseteq\ML$
+\cite{woj,res}. Take $J=\ML$ or $J=\Jfin$ and put
+\[
+ B_X=F_H(X),\qquad \pi_X:B_X\twoheadrightarrow F_J(X),
+ \qquad R_X=\pi_X^{-1}(1),\qquad
+ \UU_X=\{s\in\End B_X:\pi_Xs=\pi_X\}.
+\]
+We use subscripts $n$ for alphabets of size $n$. An element of
+$\UU_X$ is an arbitrary substitution on $X$ agreeing with the
+identity over $J$, taken modulo $H$. We compose functions in
+the usual order. Subalphabets give subalgebras, by retraction.
+When $J=\Jfin$, $R_X$ is the intersection of the kernel filters
+of all maps from $B_X$ to finite algebras.
+
+\begin{theorem}\label{main}
+The monoids above satisfy the following assertions.
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+\item $\UU_1$ and $\UU_2$ are trivial. The monoid $\UU_3$
+is a direct product of its three submonoids fixing two
+specified generators. Each $s\in\UU_3$ satisfies
+$s^{N+2}=s^N$ for some $N$. Every subgroup has exponent
+dividing two.
+\item If $H\ne J$, there is no common $N$ for $\UU_3$.
+Already one changing generator suffices for unbounded indices.
+\item If $H\ne J$, $\UU_4$ contains a copy of the full
+transformation semigroup on a four-element set, up to
+reversing composition. It also contains an element whose
+positive powers are pairwise distinct.
+\end{enumerate}
+\end{theorem}
+
+A subgroup of a monoid may have its own identity. This convention
+matters here. We will locate the finite group in a retract, and
+give a test needing no quantification over retracts.
+\begin{corollary}\label{three}
+The following are equivalent.
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+\item $H=J$.
+\item Every $s\in\UU_4$ satisfies $s^4=s\ \Longrightarrow\ s^2=s$.
+\item Every $s\in\UU_4$ has two equal positive powers.
+\item There is a common $N$ with $s^{N+2}=s^N$ for all $s\in\UU_3$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Equality makes every monoid trivial. Under strict inclusion
+use Theorem~\ref{main}, taking a three-cycle among the four
+states for (ii). Conversely, if $s^4=s$ and $s^2\ne s$ then
+$s,s^2,s^3$ form a group of order three with identity $s^3$.
+\end{proof}
+
+The proof of the finite group assertion uses only two-letter
+separation, without any size lower bound on the kernel interval.
+The common-index assertion uses the stronger interval theorem
+of \cite{intervals}. The distinction will also give direct
+constructions in higher rank.
+
+\section{Why three changes separate}
+
+We recall two facts with their precise scope. The first is
+the description of lifts in \cite[Theorem~4]{covers}. For
+$x\in X$, writing $Y=X\setminus\{x\}$, we have
+\begin{equation}\label{lifts}
+ \pi_X^{-1}(\pi_X x)
+       =\bigcup_{r\in R_Y}[x\land r,\ r\to x].
+\end{equation}
+For the nontrivial inclusion one eliminates $x$ from
+$U\to x$ for a lift $U$, obtaining a coefficient in $J$
+on $Y$ which implies $U\to x$ already in $\IPC$.
+Conjoining $U[x:=\top]$ gives the reverse implication under
+the same coefficient. The elimination uses the substitution
+test and the duplication of a root in \cite[Theorem~2]{covers}.
+The second fact is unary agreement between $H$ and $\ML$
+\cite{review,covers}, hence also between $H$ and $J$.
+Thus $R_1=\{1\}$ and every generator in $B_2$ lifts uniquely.
+In particular, for $a,b$ two different generators one has
+\begin{equation}\label{binary}
+          a\le r,\qquad r\to a=a
+          \qquad (r\in R_{\{a,b\}}).
+\end{equation}
+Indeed $a\land r,r\to a$ are both lifts of $a$.
+
+\begin{lemma}\label{fixed}
+Fix $X=\{x,y,z\}$ and let $s\in\UU_X$ fix $x$. Put
+\[
+                D_x=(y\to x)\land(z\to x).
+\]
+Then $sD_x=D_x$ and $s$ fixes every element below $D_x$.
+All lifts of $x$ lie below $D_x$.
+\end{lemma}
+\begin{proof}
+Choose $r\in R_{\{x,z\}}$ such that $r\land sy=r\land y$,
+using \eqref{lifts}. By \eqref{binary} we have $r\to x=x$.
+Consequently
+\[
+ sy\to x=(r\land sy)\to x=(r\land y)\to x=y\to x .
+\]
+The same reasoning gives $sz\to x=z\to x$. Hence $sD_x=D_x$.
+Both $D_x\land sy$ and $D_x\land y$ are below $x\le r$,
+so they are equal. The equality with $z$ in place of $y$
+follows as well. The assignments agree modulo the congruence
+of the principal filter of $D_x$. Thus $D_x\land sa=D_x\land a$
+for every $a\in B_X$. If $a\le D_x$, then $sa\le sD_x=D_x$,
+which proves $sa=a$.
+
+Finally, a lift $u$ of $x$ satisfies $u\le t\to x$ for
+some $t\in R_{\{y,z\}}$. Since $y,z\le t$, one has $u\le D_x$.
+\end{proof}
+
+\begin{proposition}\label{product}
+Let $M_x$ be the submonoid of $\UU_X$ fixing all generators
+except possibly $x$, and define $M_y,M_z$ cyclically.
+Multiplication gives an isomorphism
+\[
+              M_x\times M_y\times M_z\ \cong\ \UU_X .
+\]
+\end{proposition}
+\begin{proof}
+An element of $M_y$ or $M_z$ fixes the entire fibre of $x$
+by Lemma~\ref{fixed}. The analogous assertion holds in each
+coordinate. Thus the submonoids commute pairwise and the
+product sends each generator to the value assigned by its
+own factor. Every triple of lifts defines an endomorphism
+by freeness, and each factor is determined by the image of
+its one moving generator. This proves both directions.
+\end{proof}
+
+Ruitenburg's theorem \cite{ruit,gs} gives some $N$ with
+$f^{N+2}=f^N$ for any substitution $f$ moving a single letter
+and fixing the parameters, already modulo $\IPC$. Apply it to
+one representing term per factor, taking the other two letters
+as fixed parameters. The largest of the three indices works for
+the product. Cancellation within any subgroup shows that each
+element of it squares to the group identity. This proves
+Theorem~\ref{main}(i).
+
+The proof of Proposition~\ref{product} is purely algebraic
+once \eqref{lifts} and \eqref{binary} hold. More generally,
+if two logics have the lift description and agree up to
+$n-2$ generators, the same proof works at rank $n$. Use
+$D_x=\bigwedge_{y\ne x}(y\to x)$ and uniqueness of lifts
+in rank $n-1$.
+
+\section{An interval with freely changing coordinates}
+
+Fix $p,q$, a proper element $r\in R_{\{p,q\}}$, and $m\ge1$
+new generators $z_1,\ldots,z_m$. Such an $r$ exists if $H\ne J$
+by the binary reduction \cite[Theorem~1]{res}. In $B_{m+2}$ put
+\begin{equation}\label{coding}
+ h_i=r\to z_i,\qquad
+ E=r\lor\bigwedge_{i=1}^m h_i,\qquad
+ t_i=E\land(r\lor z_i).
+\end{equation}
+An interval $[r,E]$ is a Heyting algebra with these bounds,
+the original meets and joins, and implication
+$u\Rightarrow v=E\land(u\to v)$.
+The top and bottom in a term evaluated on it are $E,r$.
+Let
+\[
+ \WW=\{s\in\End B_{m+2}:sp=p,\ sq=q,\
+               r\land sz_i=r\land z_i\text{ for all }i\}.
+\]
+This monoid is contained in $\UU_{m+2}$ since $\pi r=1$.
+Its members fix each $h_i$ and $E$. Write
+$\LL=[r,E]$ and let $\epsilon$ fix $p,q$ and
+send $z_i$ to $E\land z_i$. This is an idempotent in $\WW$.
+
+\begin{lemma}\label{corner}
+For any $\mathbf f=(f_1,\ldots,f_m)\in\LL^m$ put
+\begin{equation}\label{act}
+    s_{\mathbf f}p=p,\qquad s_{\mathbf f}q=q,\qquad
+    s_{\mathbf f}z_i=h_i\land f_i .
+\end{equation}
+The assignment $\mathbf f\mapsto s_{\mathbf f}$ is a bijection
+onto $\epsilon\WW\epsilon$. It sends $\mathbf t$ to
+$\epsilon$ and satisfies
+\[
+ s_{\mathbf f}t_i=f_i,\qquad
+ s_{\mathbf f}s_{\mathbf g}=s_{s_{\mathbf f}\mathbf g}.
+\]
+In particular, if the $f_i,g_i$ are given by terms in
+$\mathbf t$ on the interval, with fixed coefficients, the
+composition law is precisely substitution into those terms.
+\end{lemma}
+\begin{proof}
+We have $r\land h_i\land f_i=r\land z_i$, so
+$s_{\mathbf f}\in\WW$. The identity
+$E\le r\lor h_i$ implies
+\[
+             r\lor(h_i\land f_i)=f_i .
+\]
+This gives the first formula for $t_i$ and proves injectivity.
+The second follows from invariance of $h_i$. Also
+$h_i\land t_i=E\land z_i$. The idempotent $\epsilon$
+fixes every element below $E$, since it fixes $E$ and agrees
+with the identity modulo its principal filter. Hence it acts
+as an identity on either side of every $s_{\mathbf f}$.
+If $s=\epsilon s\epsilon$ in $\WW$, then
+$sz_i\le E$ and
+\[
+            h_i\land s t_i=s(h_i\land t_i)=s(E\land z_i)=sz_i .
+\]
+This gives the inverse tuple and proves the lemma.
+\end{proof}
+
+\begin{proposition}\label{relative}
+Let $D=[r,1]$ in the old two-generated algebra. In the
+interval $[r,1]$ of $B_{m+2}$ put
+\[
+       L=\langle D,\ r\lor z_1,\ldots,r\lor z_m\rangle .
+\]
+Then $\LL$ is isomorphic to $L$, sending $t_i$ to $r\lor z_i$
+and $E\land d$ to $d$ for $d\in D$. With this identification
+$\epsilon\WW\epsilon$ acts as exactly the monoid of
+endomorphisms of $L$ fixing $D$ pointwise.
+\end{proposition}
+\begin{proof}
+Send $L$ into $\LL$ by $a\mapsto E\land a$. Meeting with $E$
+preserves relative implication, by the Heyting adjunction.
+The substitution $\lambda:z_i\mapsto r\lor z_i$ fixing $p,q$
+takes $E$ to $1$ and is a left inverse on this image.
+
+For surjectivity, let $U$ be any term and $U^+$ its value
+with all $z_i=1$. We show that $r\lor\lambda U$ belongs
+to $L$. This is immediate on inputs, meets and joins. The
+implication step uses
+\begin{align*}
+ r\lor\lambda(U\to V)
+  &=
+ \big((r\lor\lambda U)\to(r\lor\lambda V)\big)
+ \land\big(r\lor(r\to(U^+\to V^+))\big).
+\end{align*}
+In fact, for $u=\lambda U,v=\lambda V$, the first factor
+is $u\to(r\lor v)$. Its meet with $r\to(u\to v)$ is $u\to v$,
+as is seen by assuming $u$. Under $r$ the two terms $u,v$
+agree with $U^+,V^+$, and the first factor dominates $r$.
+Distributivity gives the equality. The last factor is in $D$.
+
+Take $a\in\LL$. On $\bigwedge h_i$ the values $z_i$
+agree with $r\lor z_i$, so $a$ agrees with $\lambda a$ there.
+On $r$ both $a,\lambda a$ hold. Since $E=r\lor\bigwedge h_i$,
+we obtain
+\[
+              E\land\lambda a=a .
+\]
+Also $\lambda a\ge r$, so the preceding induction puts
+$\lambda a$ in $L$. This proves surjectivity.
+The endomorphisms in the lemma fix $E\land D$ pointwise,
+and the values on the displayed generators $t_i$ determine
+them uniquely. All possible tuples of these values are
+attained by \eqref{act}, proving the assertion about the
+monoid.
+\end{proof}
+
+\section{A finite transformation semigroup for each coefficient}
+
+For $u\in\LL$ write $u^*=u\Rightarrow r$, $\delta u=u^{**}$.
+The regular elements $\delta u$ form a Boolean algebra with
+meet, complement $*$ and join $u\mathbin{\dot\lor}v=\delta(u\lor v)$.
+For any function $F:\{0,1\}^m\to\{0,1\}^m$, take Boolean
+formulas for its coordinates and evaluate them in this
+Boolean algebra at $\delta t_1,\ldots,\delta t_m$.
+Call the resulting tuple $\mathbf f_F$ and set
+$\beta_F=s_{\mathbf f_F}$.
+
+\begin{theorem}\label{finite}
+For every $r<1$ in the binary kernel filter and every $m\ge1$
+the assignment $F\mapsto\beta_F$ is injective and
+$\beta_F\beta_G=\beta_{G\circ F}$.
+In particular $\UU_{m+2}$ has a subgroup isomorphic to
+the symmetric group on $2^m$ elements.
+\end{theorem}
+\begin{proof}
+Boolean formulas defining the same finite truth table agree
+in every Boolean algebra, by disjunctive normal form.
+The coordinate values of $\mathbf f_F$ are regular, so double
+negation has no effect when they are used as the next inputs.
+Lemma~\ref{corner} gives the composition rule. For injectivity,
+choose a bit string and substitute $1$ for every $z_i$ with
+bit $1$ and $r$ for each remaining $z_i$. This sends $E$ to
+$1$ and each $t_i$ to its indicated endpoint of $[r,1]$.
+Thus the coordinate truth table is recovered, since $r\ne1$.
+On permutations, passage to inverse removes the reversal
+of composition.
+\end{proof}
+
+For $m=2$ the substitution which displays the short test of
+Corollary~\ref{three} is especially simple. Put $a=\delta t_1$
+and $b=\delta t_2$. In \eqref{act} take
+\begin{equation}\label{cycle}
+           f_1=b,\qquad
+           f_2=(a\land b^*)\mathbin{\dot\lor}(a^*\land b).
+\end{equation}
+The corresponding truth table sends $(i,j)$ to
+$(j,i\mathbin{\mathrm{xor}}j)$. It fixes $00$ and cycles
+$01,11,10$. Thus $s^4=s$ and $s^2\ne s$. The group identity
+is $\beta_{\id}$, with coordinates $\delta t_i$ in
+Lemma~\ref{corner}. For $m\ge2$ it is a proper idempotent.
+Indeed set $z_1=1$, $z_2=0$ and all other $z_i=1$.
+Here $r$ is classically valid, so $\neg r=0$ in the free
+algebra. Hence $E$ becomes $r$, and $\epsilon z_1$
+becomes $r\ne1$. An identity in the corner cannot be the
+identity on the full algebra since $\epsilon\ne\id$.
+
+\begin{corollary}\label{retract}
+Under strict inclusion there is a projective retract $P$
+of $B_4$ which maps onto $F_J(4)$ and has a faithful $S_4$
+action inducing the identity on this quotient.
+\end{corollary}
+\begin{proof}
+Use the image of $\beta_{\id}$. Every element in the
+permutation group equals its composition with the idempotent
+on either side, so the group restricts faithfully and acts by
+automorphisms there. Surjectivity follows from
+$\pi_4\beta_{\id}=\pi_4$.
+\end{proof}
+
+In contrast, a unit of $\UU_n$ must be the identity, for
+\emph{every} finite $n$. Here is a proof that uses just
+duplication as in \cite[Lemma~3]{covers}. Let $s$ have inverse
+$v$. In a rooted prime-filter model validating $H$ for clopen
+valuations, suppose $k$ letters are true at the root. Add a new
+point just below the root. The $2^k$ possible masks there must
+have distinct output masks under $s$, since $v$ recovers them
+using the same old cone. Indeed the identities for both composites
+hold under all these extensions by the prefix lemma.
+If $l$ images are true at the old root, this gives $k\le l$.
+Applying the same count to $v$ gives equality.
+
+To distinguish letters, use the product with deletion from
+\cite[Lemma~3]{res}, also recalled below. If $x$ holds but
+$sx$ fails at a root, take the product of that cone with one
+vertex having just $x$ true. On mixed points make only $x$
+true. This is persistent since $x$ holds on the entire old cone.
+At the product root no image is true. The old side rules out
+$sx$ and the vertex rules out all other images since $s$ is
+classically the identity. This contradicts the count. Therefore
+$x\le sx$ for each generator. The same argument for the inverse
+gives equality.
+
+\section{Nonperiodic iteration and unbounded finite indices}
+
+For clarity, the product with deletion $Y\pro Z$ has points
+in one or both factors. An extension advances or deletes
+coordinates, retaining at least one. Products of rooted
+$H$-spaces validate $H$ for clopen persistent valuations
+on the pieces with fixed retained coordinates
+\cite[Lemma~3]{res}. We use this for $Y$ a prime-filter
+space and $Z$ a finite simplex. The proof of the product
+fact uses the least restrictions to complementary regular
+guards and their simultaneous lifting by strong union.
+
+\begin{lemma}\label{positive}
+For every $r<1$ as above, $\mathbf t$ freely generates the
+positive intuitionistic term algebra on $m$ letters inside
+$\LL$. Here positive permits $\land,\lor,\to,\top$, with
+no bottom. For some choice of $r$, it freely generates a
+copy of the full free Heyting algebra, even with countably
+many additional free parameters in $E\land D$.
+\end{lemma}
+\begin{proof}
+By Proposition~\ref{relative} we can use $r\lor z_i$
+in $[r,1]$. Suppose a positive identity fails in $\IPC$.
+Choose a finite rooted countermodel $K$ with given inputs.
+Choose a rooted $H$-space $Y$ with a valuation of $p,q$
+refuting $r$ at the root. For example, take the free dual
+space. Use $Y\pro M_V$, where $V$ has one vertex per nonroot
+point of $K$ and two spare vertices. In $M_V$ retain those
+teams for which the omitted vertices form a chain of named
+points, with neither spare omitted. These teams form a downset
+$T$. Map them to the greatest omitted point, using the root
+for the empty chain. This map is increasing and takes each
+upper cone within $T$ onto the corresponding upper cone of
+$K$, since a higher point can be omitted next.
+
+On the product keep $p,q$ on the pure $Y$ part and use
+falsity elsewhere. Consider the clopen downset
+\[
+           W=\{(y,t): y\text{ omits }r\text{ in }Y,\ t\in T\}.
+\]
+Every point of $W$ omits $r$ on the product by passage to
+the pure $Y$ successor. On $W$ use for $z_i$ the inputs
+on $K$ pulled back by the team map, making them true
+off $W$. Hence $r\lor z_i=z_i$ in this valuation.
+Every positive term is true off $W$. Its value on $W$
+is read on $K$, by induction, since the projection to $K$
+lifts advances while keeping $y$ fixed. This refutes the
+identity and proves positive freeness.
+
+For the last assertion, choose $r$ with $[r,1]$ in $B_2$
+containing a bounded Heyting copy of $F_{\IPC}(\omega)$.
+This is \cite[Theorem~1]{intervals} with upper endpoint
+$1$. Reserve countably many free elements as parameters
+and $m$ more as test values. Specializing $z_i$ to the
+test values sends $r\lor z_i$ to those same values,
+and fixes the parameters. No further identity is possible.
+Meeting the parameters with $E$ transfers the conclusion
+to $\LL$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}(iii)]
+Theorem~\ref{finite} gives the finite part. For the
+infinite orbit use $m=2$ and any proper $r$. Take
+\[
+          f_1=t_1\Rightarrow t_2,\qquad f_2=t_1\lor t_2.
+\]
+Under iteration the new pair is obtained by repeating this
+same operation, by Lemma~\ref{corner}. To see that all powers
+differ, in the free intuitionistic algebra set the starting
+pair to $\neg u,u$. Write $\varphi_1=\neg u,\psi_1=u$,
+and $\varphi_{i+1}=\varphi_i\to\psi_i$,
+$\psi_{i+1}=\varphi_i\lor\psi_i$.
+The $\psi_i$ are distinct. For a direct check use the order
+on $1,\ldots,N$ in which the successors of $i$ are itself
+and $1,\ldots,i-2$, with $u$ true just at $1$.
+Induction gives $\psi_i$ true precisely at indices at most
+$i$ and $\varphi_i$ true at indices below $i$ and at $i+1$,
+intersected with this order. Thus the positive terms of
+the second coordinate are pairwise inequivalent. The
+substitution of $\neg u$ here only tests a positive identity.
+Lemma~\ref{positive} transfers the inequivalence to $\LL$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}(ii)]
+Use $m=1$ and the free parameters of Lemma~\ref{positive}.
+For $n\ge2$ take parameters $a_1,\ldots,a_{n-1}$, putting
+$a_0=r,a_n=E$. With $x=t_1$ use the term
+\[
+    f(x)=x\lor\bigvee_{i=0}^{n-1}
+                       ((a_i\Rightarrow x)\land a_{i+1}).
+\]
+In an $(n+1)$-element chain let the parameters be the
+successive points $a_0<a_1<\cdots<a_n$, and start $x$ at
+$a_0$. The operation sends $a_j$ to $a_{j+1}$ for $j<n$
+and fixes $a_n$. By freeness and Lemma~\ref{corner}, the
+corresponding element of $\UU_3$ has the first $n$ positive
+powers distinct. Since $n$ is arbitrary this precludes a
+uniform index.
+\end{proof}
+
+\section{A restriction on every finite subgroup}
+
+We include an upper bound. It applies to groups with an
+arbitrary idempotent as their identity and requires no finite
+model property of $H$. For a prime filter $w$ of $B_n$, put
+\[
+    M(w)=\{i: (r\to x_i)\in w\text{ for some }r\in R_n\}.
+\]
+Equivalently these are the generators having at least one lift
+true at $w$. Indeed $r\to x_i$ is a lift, and if $u$ is a
+lift, $(u\to x_i)\in R_n$ and $u\le(u\to x_i)\to x_i$.
+
+\begin{lemma}\label{mask}
+If $w$ omits a member of $R_n$, then $|M(w)|\le n-2$.
+\end{lemma}
+\begin{proof}
+Suppose all but at most one generator are in the list.
+Meet the chosen coefficients with an omitted member of $R_n$,
+giving $a\in R_n$ omitted at $w$. Pass to a maximal extension
+$y$ omitting $a$, which exists by compactness and closed order.
+On the cone of $y$, all the listed generators hold at every
+strict successor. Each has value either top or the coatom $u$
+of strict successors, the latter also being the value of $a$.
+Thus the term for $a$ on that cone is an instance $b(v,u)$
+of a two-letter theorem of $J$, using the remaining generator
+$v$ or a constant if needed. This substitution fixes a choice
+of top or the second letter for each listed generator.
+By \eqref{binary} we have $b(v,u)\to u=u$ in this cone.
+Yet $b(v,u)=u<1$, a contradiction.
+\end{proof}
+
+\begin{theorem}\label{simple}
+For $n\ge2$, every nontrivial finite subgroup $G$ of $\UU_n$
+admits a nontrivial homomorphism to $S_{2^{n-2}}$. In particular
+every finite simple subgroup embeds there. For $n=4$ all finite
+subgroups are solvable. Under strict inclusion the finite simple
+groups occurring at rank $n\ge3$ are exactly the nontrivial
+simple subgroups of $S_{2^{n-2}}$, up to isomorphism.
+\end{theorem}
+\begin{proof}
+Take a maximal prime filter $w$ subject to disagreement among
+the masks
+\[
+             m(g)=\{i:gx_i\in w\},\quad g\in G .
+\]
+Here maximality is among points with disagreement. The set
+is nonempty by separation and clopen by finiteness. All strict
+successors agree across the group, although each successor
+can have its own common mask. The point omits some member of
+$R_n$, because $gx_i\leftrightarrow x_i\in R_n$.
+Each mask is a subset of $M(w)$.
+
+If $m(g)=m(h)$ then $g,h$ give the same valuation on the
+entire cone. Hence $m(gk)=m(hk)$ for all $k\in G$, by
+evaluating the terms $kx_i$. Right multiplication therefore
+acts transitively on the set of distinct masks. Inverting the
+acting element gives a homomorphism, nontrivial by the choice
+of $w$. Lemma~\ref{mask} bounds the number of masks. For a
+simple group the kernel is trivial. At rank four the image is
+solvable as a subgroup of $S_4$, and the kernel is solvable by
+induction on group order. The converse for simple groups follows
+from Theorem~\ref{finite}.
+\end{proof}
+
+In particular a prime order in a subgroup at rank $n$ can be
+at most $2^{n-2}$. This use of masks is related to the analysis
+of periods on finite frames in \cite{gs}. Here one uses a
+maximal disagreement in a possibly infinite free space. The
+loss of two coordinates follows from binary rigidity.
+
+\section{A formulation without naming the quotient}
+
+For the original question take $J=\ML$. On $B_\omega$ let
+$\mathcal C$ consist of the values of terms built from constants
+by meet, join and implication $U\to V$ with arbitrary $U$
+and already constructed $V$. Take a substitution $s$ on the
+first four letters using only those letters, extended by fixing
+every other generator.
+
+\begin{corollary}\label{final}
+An affirmative answer for $H$ is equivalent to the following
+condition on its free algebra. For every such $s$,
+\[
+     s|_{\mathcal C}=\id,\quad s^4=s
+                            \quad\Longrightarrow\quad s^2=s .
+\]
+The condition with three letters in place of four always holds.
+\end{corollary}
+\begin{proof}
+The pointwise stabilizer of $\mathcal C$ is exactly
+$\UU_\omega$ \cite{covers}. To recall the argument, every
+right term in $\ML$ is in $H$, by induction using disjunction
+in $\ML$ and structural completeness in $H$ at implication.
+Thus $\pi_\omega$ is injective on $\mathcal C$, giving one
+inclusion. Conversely, if $sx$ and $x$ differ on a simplex
+team, restrict to that team. Distinguish its vertices by fresh
+Boolean labels not used in $x,sx$. A right formula $g$ can
+be made true precisely on the proper subteams, by disjoining
+the tests for a missing label. The formulas $x\to g$ and
+$sx\to g$ then differ at the team. This is impossible if $s$
+fixes both $g$ and $x\to g$. Apply Corollary~\ref{three}
+and Theorem~\ref{main}(i).
+\end{proof}
+
+Thus the obstacle can already be put in the form of a
+finite cycle on a retract. The count at the end of Section~4
+only treats invertible maps of the entire free algebra.
+On the retract there are restrictions on which input masks
+extend the old cone. In particular the images of the moving
+letters are below $E$, which can become false when a vertex
+is adjoined. Consequently that count does not prove the
+condition in Corollary~\ref{final}. Nor does finding the
+cycle under the hypothesis of strict inclusion produce a
+second structurally complete logic with disjunction.
+
+\begin{thebibliography}{9}
+\small\raggedright\setlength{\itemsep}{2pt}
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman
+and its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\href{https://rml.tcs.uj.edu.pl/rml-38/wojtylak.pdf}{Article}.
+\bibitem{ruit} W.~Ruitenburg, \emph{On the period of sequences
+$(A^n(p))$ in intuitionistic propositional calculus},
+Journal of Symbolic Logic 49 (1984), 892--899.
+\href{https://doi.org/10.2307/2274142}{Article}.
+\bibitem{gs} S.~Ghilardi and L.~Santocanale,
+\emph{Free Heyting algebra endomorphisms, Ruitenburg's
+theorem and beyond}, Mathematical Structures in Computer Science
+30 (2020). \href{https://doi.org/10.1017/S0960129519000203}{Article}.
+\bibitem{review} Supplied manuscript,
+\texttt{friedman41-followup-review.tex}, unary analysis and
+the prefix construction.
+\bibitem{res} Companion draft, \emph{Finite residuals and
+independent binary axioms}, \texttt{finite-residuals.tex}.
+\bibitem{covers} Companion draft, \emph{Projective covers
+of free Heyting algebras}, \texttt{projective-covers.tex}.
+\bibitem{intervals} Companion draft, \emph{Free intervals in the
+finite residual}, \texttt{residual-intervals.tex}.
+\end{thebibliography}
+\end{document}

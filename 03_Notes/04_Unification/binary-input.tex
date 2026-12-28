@@ -1,0 +1,748 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={A binary input with an independent regular parameter},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}Two input variables}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 27 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Req}{\mathcal J}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\Ter}{\operatorname{Ter}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\nil}{\mathord{\partial}}
+\newcommand{\rr}{\mathbin{\upharpoonright}}
+\newcommand{\st}{\mathbin{\ast}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\rightI}{\mathcal R_I}
+\newcommand{\finit}{\mathcal W}
+\newcommand{\extcl}{\mathcal E_I}
+\newcommand{\univI}{T_I}
+\newcommand{\fml}{\mathcal L}
+\newcommand{\al}{\Sigma}
+\newcommand{\mo}{m_i}
+\newcommand{\kw}{k}
+\newcommand{\oi}{\overline i}
+\newcommand{\RI}{\mathcal R_i}
+\newcommand{\vis}{\mathcal V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cw}{\operatorname{cw}}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\RG}{\mathcal R_G}
+\newcommand{\EG}{\mathcal E_G}
+\newcommand{\TG}{T_G}
+\newcommand{\mg}{m_G}
+\newcommand{\cls}{\mathcal C}
+\newcommand{\fs}{\mathcal S}
+\newcommand{\paral}{\mathrel{\Vert}}
+\newcommand{\ade}{\mathord{+}}
+\newcommand{\terset}{D}
+\newcommand{\full}{K}
+\newcommand{\tc}{\mu}
+\newcommand{\ineq}{\mathrel{\not\le}}
+\newcommand{\ep}{\mathcal E}
+\newcommand{\proj}{\rho}
+\newcommand{\rk}{\lambda}
+\newcommand{\rrf}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\amin}{a_*}
+\newcommand{\bmin}{b_*}
+\newcommand{\ma}{\mathcal M}
+\newcommand{\ca}{\mathcal A}
+\newcommand{\cb}{\mathcal B}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\Min}{\operatorname{Min}}
+\newcommand{\bx}{\mathsf X}
+\newcommand{\by}{\mathsf Y}
+\newcommand{\bp}{\mathsf P}
+\newcommand{\bq}{\mathsf Q}
+\newcommand{\bn}{\mathsf N}
+\newcommand{\bb}{\mathsf B}
+\newcommand{\nr}[1]{\neg_{#1}}
+\newcommand{\HG}{H_0}
+\newcommand{\pro}{\mathbin{\odot}}
+\newcommand{\ii}{\mathsf I}
+\newcommand{\jj}{\mathsf J}
+\newcommand{\mone}{m}
+\newcommand{\fail}{\not\Vdash}
+\newcommand{\fla}{\mathsf T}
+\newcommand{\Sb}{\mathcal S}
+\newcommand{\pen}{\mathcal P}
+\newcommand{\htest}{\mathsf H}
+\newcommand{\br}[1]{[#1]}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 27 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries A binary input with an independent regular parameter\par}
+\vspace{5pt}
+{\large\color{slate}A refinement of the two-colour reduction for Medvedev logic\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{An alternative proof.} The independent binary input theorem
+was established in the supplied note \cite{marker}, improving the
+three-variable input bound in \cite{colour}. We give a different
+proof using the obstruction to factoring a point from \cite{count}.
+It protects three designated tests while we change the value of one
+letter on selected mixed points.
+
+\section{Precise statement and dependencies}
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. Let $M_V$ denote the frame of nonempty subsets
+of a finite nonempty $V$, ordered by reverse inclusion. Its points
+are teams. Medvedev logic $\ML$ is validity on all $M_V$ for persistent
+valuations. Write $O(p,C)$ for a formula with just the two indicated
+inputs. In the following statement $x,y,r$ are distinct.
+
+\begin{theorem}\label{main}
+The following conditions are equivalent, using the source reduction
+specified below.
+\begin{enumerate}
+\item $H=\ML$.
+\item For every $s(x,y)\in\ML$ and every $O(p,\neg\neg r)\in\ML$,
+\[
+                         O(s(x,y),\neg\neg r)\in H .
+\]
+\end{enumerate}
+\end{theorem}
+The marker is independent even before any specialization. A unary
+$s$ cannot exhibit failure of condition 2, by unary agreement and
+$O(\top,\neg\neg r)\in\ML$. In the latter formula there is just one
+regular parameter. This sharpness assertion concerns the case
+$H\ne\ML$, whose existence is open.
+
+\paragraph{Inputs from earlier work.}
+We use $H\subseteq\ML$ \cite{woj}. The source result from \cite{review}
+(also the starting point of \cite{side}) says that $H\ne\ML$ yields
+\begin{equation}\label{src}
+ A_0(h,k)=(\neg\neg h\land(k\to h))\to A'(h,k)
+                         \quad\text{in }\ML\setminus H .
+\end{equation}
+We use the prefix argument of \cite{review} and the product lemma in \cite{products}. More explicitly,
+a rooted Esakia space validating $H$ under clopen valuations admits an
+isolated new least point, and we may form finite products with
+deletion of such spaces. A product $X\pro Y$ has points
+$(x,y)$ with either entry optionally absent, except that both cannot
+be absent. An entry may advance or disappear independently. Each
+piece with fixed present entries has the product topology, and these
+pieces are clopen. The products used here have clopen persistent
+valuations. One-point factors and finite chains are allowed.
+All points in these models have terminal extensions. A terminal in a
+product has one entry, itself terminal.
+
+By structural completeness applied to \eqref{src}, the prime-filter
+space of the countable free $H$-algebra admits a valuation forcing
+$\neg\neg h$ and $k\to h$ everywhere with $A'$ false at its least
+point. The least point exists by disjunction. Prefix one new point
+with both letters false. This gives a model $Z$ with isolated root,
+$h$ dense, $k\le h$, both letters false at the root, and $A_0$ still
+false there.
+
+Our construction actually proves a local implication. Starting with
+\emph{any} binary $\ML$-theorem falsified at such a normalized root,
+the stated products suffice to refute condition 2. The only use of
+the reduction to \eqref{src} is to provide a first such model.
+
+\paragraph{Conventions.}
+For a formula $A$ write $A_D(U,V)$ for the translation taking bottom
+to $D$, its two letters to $D\lor U,D\lor V$, and preserving the
+binary connectives. This holds everywhere $D$ holds and evaluates $A$
+with the indicated readings on the induced order omitting $D$.
+Induction on implication proves both assertions. Write
+$\neg_D B=B\to D$. An assertion about an accessible point allows
+the point itself. A strict advance excludes it.
+
+\section{Two different tests on the same two terminal values}
+We recall the four-vertex construction of \cite{side}, with the
+factor test of \cite{count}. The details matter because one factor
+will later be combined with extra entries whose nonterminal values
+are unconstrained. For this section use letters $x,y$. Put
+\[
+\begin{aligned}
+ C_*&=\neg\neg y,& I_*&=\neg y,& e_*&=C_*\lor I_*,
+ &d_*&= I_*\to x,\\
+ R_*&=e_*\lor d_*,& n&=x\to e_*,& \ell&=n\to e_*,
+ &N_*&=n\to R_*,\\
+ j_*&=\ell\to(e_*\lor x),&
+ G_*&=(d_*\land\ell)\to(e_*\lor x),&
+ E_*&=G_*\lor\ell,& F_*&=G_*\lor N_*.
+\end{aligned}
+\]
+For the longer expressions set
+\begin{align*}
+ J_*&=(N_*\to R_*)\to(n\lor R_*),\\
+ \Pi_*&=\neg\neg x\land(C_*\to x)\land(C_*\to y)
+              \land(\ell\to R_*)\land J_*,\\
+ W_*&=(d_*\land j_*)\to(e_*\lor x\lor n),\\
+ A_1^*&=\neg_{R_*}n\land W_*,\qquad
+ A_2^*=\neg_{R_*}n\land\neg_{R_*}W_*,\\
+ \Phi_*&=\big((A_1^*\to R_*)\lor(A_2^*\to R_*)\big)
+                     \to(R_*\lor n\lor\neg_{R_*}n).
+\end{align*}
+For an input $A(h,k)$ and an extra condition $\Lambda(x,y)$ define
+\[
+ \widehat A=A_{E_*}(G_*\to R_*,R_*),\qquad
+ \fla(A;\Lambda)=(\Pi_*\land\Phi_*\land\Lambda
+                          \land(\widehat A\to F_*))\to F_* .
+\]
+The extra condition will distinguish two copies with the same
+terminal values.
+
+\begin{lemma}\label{tv}
+If $A\in\ML$, then $\fla(A;\Lambda)\in\ML$ for every $\Lambda$.
+\end{lemma}
+\begin{proof}
+In a simplex call a team mixed when it meets both colours $I_*,C_*$,
+and call a mixed edge positive when it forces $x$. On mixed teams
+$n$ excludes positive edges, and $\ell$ excludes negative ones.
+Suppose the premise holds and $F_*$ fails. Failure of $N_*$ gives a
+mixed team forcing $n$ with the $I_*$-part omitting $x$. Shrink
+that part to an inclusion-minimal omission $U$, and keep one
+$C_*$-vertex $c$. For every other $C_*$-vertex $c'$ in the
+original team, $U\cup\{c'\}$ also forces $n$. Otherwise the team
+$U\cup\{c,c'\}$ omits $R_*,n,\neg_{R_*}n$, and $\Phi_*$ requires
+two incompatible witnesses $A_1^*,A_2^*$ omitting $R_*$. The only
+successors omitting $R_*$ keep $U$ and at least one of these two
+vertices. Only the one keeping $c'$ alone can force $\neg_{R_*}n$.
+
+Choose an inclusion-minimal mixed witness to failure of $G_*$,
+with parts $S,T$. All its edges are positive, so $S$ is disjoint
+from $U$. At $U\cup S\cup T$ both failures persist by their witnesses.
+Inside this team any witness to failure of $G_*$ avoids $U$, hence
+is exactly $S\cup T$ by minimality. Consequently $E_*$ is omitted
+precisely on $S\cup T$ with a nonempty part of $U$ adjoined.
+This is $M_U$. Thus $\widehat A$ holds at the union, contradicting
+$\widehat A\to F_*$.
+\end{proof}
+
+\subsection{A product obstruction and a stability property}
+In an unmodified product a letter is true just when all retained
+entries force it. We refer to the terminal values of $(x,y)$ by
+two bits. In such a product $d_*$ holds exactly when it holds on
+each retained entry. Indeed an $I_*$-successor has only
+$I_*$-entries, and individual entries can be isolated by deletion.
+
+\begin{lemma}\label{obstruct}
+In an unmodified product the following properties hold.
+\begin{enumerate}
+\item A point with at least two entries cannot force $\Pi_*$ and
+omit $N_*$. Thus $\fla(A;\Lambda)$ holds at a tuple exactly when it
+holds at all its entries.
+\item If $w$ forces $n$ and omits $R_*$ with terminal values
+$10,11$, then adjoining a terminal $10$ to $w$ falsifies $J_*$.
+The same holds starting at any predecessor of $w$.
+\item If one entry has terminal values in $\{10,11\}$ and forces
+$J_*$, adjoining any entries with terminals all $11$ preserves
+$J_*$. Their nonterminal values may vary.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For item 2 let $t$ be the added terminal. The pair $(w,t)$ omits
+$R_*$ and also $n$, by pairing $t$ with an $11$ terminal above $w$.
+Every successor omitting $R_*$ retains a first entry omitting $d_*$,
+since $t$ forces $d_*$. The first entry must be mixed. A pure $I_*$
+entry would leave only colour $10$, and a pure $C_*$ entry would
+force $d_*$. Dropping $t$ if necessary gives a successor forcing $n$
+and omitting $R_*$. Hence $N_*\to R_*$ holds at $(w,t)$, disproving
+$J_*$.
+
+For item 1, $\Pi_*$ allows only $10,11$ at terminals. A witness
+to omission of $N_*$ forces $n$ and omits $R_*$. It cannot keep
+two entries, since opposite colours in distinct entries give a mixed
+edge forcing $x$. Such a pair of colours exists whenever a mixed
+tuple has at least two entries. Thus the witness $w$ occurs on
+one factor alone. Advance a different factor to a terminal.
+Colour $10$ contradicts item 2. For colour $11$, take an
+$I_*$-successor of $w$ omitting $x$, available by failure of $d_*$.
+Its pair with this terminal omits $R_*$ yet forces $\ell$, since
+each mixed successor reaches a positive mixed edge. This contradicts
+$\ell\to R_*$. An omission of $\fla(A;\Lambda)$ now requires
+a one-entry witness to failure of its defining implication, proving
+the assertion about tuples.
+
+For item 3, at any point omitting $R_*$ a first entry must remain
+and must omit $d_*$. If all extra entries are gone, use $J_*$
+on that first entry. Otherwise keep one extra terminal $11$
+and an $I_*$-successor of the first entry omitting $x$. As above,
+the pair omits $R_*$ and forces $\ell$, hence $N_*$ because
+$e_*$ implies $R_*$. This disproves $N_*\to R_*$ at the point
+in question. It proves $J_*$ throughout the product cone.
+\end{proof}
+
+\subsection{Producing the factors}
+For a rooted model $Z$ as in Section 1 with old letters $h,k$ and
+isolated root $z$, write $\mathcal D(Z)$ for the following product
+with four added vertices $\delta,b_1,b_2,c$. The old coordinate
+and $\delta$, each optional, form the first part $a$. If present,
+put $a_0=(z,\delta)$ for its least possible value and define
+\[
+ (t(a),w(a))=
+ \begin{cases}
+  (h(z'),k(z'))&a=z'\text{ alone},\\
+  (0,0)&\delta\text{ is retained}.
+ \end{cases}
+\]
+Here and below the notation $h(z')$ denotes a truth value.
+Give $y$ truth just at $c$ alone. With $c$ retained, $x$ is true
+just at $c$ alone and at the edges $\{b_i,c\}$. With $c$ absent
+the values of $x$ are
+\[
+\begin{array}{c|ccc}
+\toprule
+ &\text{no }b_i&\text{one }b_i&\text{both }b_i\\
+\midrule
+a\text{ present}&a\ne a_0&t(a)&w(a)\\
+a\text{ absent}&\text{--}&1&1\\
+\bottomrule
+\end{array}
+\]
+These values are persistent by $k\le h$ and $h(z)=0$ and are
+clopen by isolation of $z$. The output has isolated root, both
+letters false there, $x$ dense and $y\le x$ regular. Its terminal
+values are $10,11$. Wherever only $11$ is seen both letters hold.
+
+\begin{lemma}\label{decode}
+On $\mathcal D(Z)$, $\Pi_*,\Phi_*$ hold everywhere and $F_*$
+fails just at the root. The root reads every old formula $B$
+by
+\[
+          \mathcal L(B)=\widehat{(\neg\neg h\to B)}.
+\]
+If $A$ fails at $z$, then $\fla(A;\Lambda)$ fails at the new root
+exactly when $\Lambda$ holds there, and holds off that root.
+\end{lemma}
+\begin{proof}
+At mixed points $n$ means both $b_i$ are gone, and $\ell$ means
+$a$ is absent. Hence $\ell\to R_*$ holds, $G_*$ fails exactly with
+$b_1,b_2,c$ retained, and $N_*$ fails exactly with $a_0,c$
+retained. Only the full root omits $F_*$. To check $J_*$, at an
+omission of $R_*,n$ which also omits $N_*$, keep only $z,b_i,c$
+for one retained $b_i$. This yields $N_*$ without $R_*$ since
+$h(z)=0$. If $N_*$ already holds there is nothing to change.
+The other clauses of $\Pi_*$ follow from the table.
+
+For $\Phi_*$ it suffices to consider a point omitting
+$R_*,n,\neg_{R_*}n$. It retains $a_0,c$ and a $b_i$. The triple
+$\delta,b_i,c$ omits $R_*$ and forces $A_1^*$, since no mixed
+$d_*$-successor there has edges of both signs. Keep $z,b_i,c$
+for $A_2^*$. Here $R_*$ fails. Any successor still omitting $R_*$
+retains $b_i,c$ and an old entry $z'$ omitting $h$. It omits $n$.
+Advancing $z'$ to a terminal makes $d_*$ true, with both signs of
+edge and with $j_*$ true since the only all-positive mixed
+successor is the edge $b_i,c$. Thus $W_*$ fails above every such
+successor, as needed for $\neg_{R_*}W_*$.
+
+Omitting $E_*$ amounts to retaining $b_1,b_2,c$ and a nonempty $a$.
+Here $R_*$ reads $w(a)$ and $G_*\to R_*$ reads $t(a)$.
+Dropping one $b_i$ tests $t(a)$, which suffices on all slices where
+$G_*$ holds by the table. In this reading $\neg\neg h$ says
+$\delta$ is absent, by density on $Z$ and the zero value on
+$\delta$. The remaining order has least point $z$. This proves
+the reading of $\mathcal L$ and shows $\widehat A$ fails at
+the new root if $A$ fails at $z$. The last assertion follows.
+\end{proof}
+
+Now form $Z_1=\mathcal D(Z)$, renaming $x,y$ to $h,k$, and put
+$A_1=\fla(A_0;\top)$ with the same renaming. Form
+$Z_2=Z_1\pro C_2$ with unmodified letters, where $C_2$ is
+a chain of two points with $h$ true at both and $k$ true just
+at the top. Both models meet the input hypotheses. The theorem
+$A_1$ fails at either root, by deletion in the second case.
+The test $B=\neg\neg k\to k$ holds at the first root but fails
+at the second. Define
+\[
+\begin{aligned}
+ N&=\mathcal D(Z_1),& T_N&=\fla(A_1;\mathcal L(B)),\\
+ \HG&=\mathcal D(Z_2),& T_H&=\fla(A_1;\mathcal L(B)\to F_*).
+\end{aligned}
+\]
+By Lemmas~\ref{tv} and \ref{decode}, both tests belong to $\ML$,
+and each fails just at the root of its own factor and nowhere
+on the other. Let $P$ be $N$ with $x,y$ exchanged, put
+$T_P=T_N(y,x)$, and on $P$ call $y,x$ respectively $u,v$.
+Thus $u$ is dense, $v\le u$, $v$ regular, and $T_N(u,v)$
+fails at the root. Crossed tests hold throughout. Indeed a point
+meeting the crossed premise would have only $11$ at terminals,
+whereupon $R_*$ is automatic in that orientation.
+
+\section{Two observations valid on every simplex}
+We restate the nested observations of \cite{colour}. This section
+is independent of the product construction. Use a binary formula
+$A(u,v)\in\ML$, eventually $T_N(u,v)$. On inputs $b,q$ put
+\begin{gather*}
+ I=\neg q,\quad J=\neg\neg q,\quad h'=I\to b,\quad
+ E'=I\lor h',\quad F'=E'\lor(J\to b),\\
+ B(b,q)=\big(A_{E'}(J\to q,h'\to b)\to F'\big)\to F'.
+\end{gather*}
+The bound variable name $B$ from the previous construction is
+no longer in use. At a team omitting $F'$, both terminal parts
+of $q$ are nonempty and omit $b$. Shrink the negative part to a
+minimal omission while retaining the positive part. The resulting
+team still omits $F'$ and the order above it omitting $E'$ is the
+simplex on the positive part. Thus the translated $A$ holds there.
+This proves $B\in\ML$.
+
+On the outer inputs $p,C$ put $C=\neg\neg r$, $W=\neg C$ and
+\begin{align*}
+ a&=C\to p,&d&=W\to p,&e&=C\lor W,\\
+ E&=W\lor d,&F&=E\lor a,&R&=e\lor a,\\
+ D&=(a\land d)\to(e\lor p),& Q&=d\to p,&
+ j&=\neg_R\neg_R D\to(R\lor D),\\
+ L&=d\to\neg_R\neg_R D,& M&=d\to\neg_R D,&
+ G&=(L\to F)\lor(\neg_E Q\to F).
+\end{align*}
+Finally let
+\[
+ \Phi=\neg\neg p\land\big(d\to(j\to(D\lor\neg_R D))\big)
+                   \land\neg_F\neg_F(L\lor M),\qquad
+ O_B=(\Phi\land(B_E(a,Q)\to G))\to G .
+\]
+
+\begin{lemma}\label{outer}
+If $B\in\ML$, then $O_B(p,\neg\neg r)\in\ML$.
+\end{lemma}
+\begin{proof}
+Suppose a team satisfies the premise but omits $G$.
+Write $X,Y$ for its two parts of colours $C,W$, and $X_i,Y_i$
+for nonempty subteams of those parts with $p$-value $i$.
+On mixed teams $a,d$ read the pure values. The omissions of
+$F$ are exactly $X_0\times Y_0$, and the omissions of $R$ with
+$d$ true are $X_0\times Y_1$. Every singleton forces $p$.
+
+Fix a minimal $x_0\in X_0$. Then $D(x_0,\{t\})$ has the same
+value for all $t\in Y$. Indeed take a disagreeing pair. If the
+pair belongs to $Y_1$, its union with $x_0$ forces $d$ and
+omits $D,\neg_R D$. It forces $j$ since $\neg_R\neg_R D$
+fails there, and the only strict successors omitting $R$ use
+just one of the two vertices. This contradicts $\Phi$. If the
+pair lies in $Y_0$, the union is a maximal omission of $F$.
+It must force $L\lor M$, impossible by the two values at the
+singleton successors.
+
+Take a witness to failure of $L\to F$, minimizing the first
+coordinate to such an $x_0$. Then $D$ holds for all the vertices
+of the second part of this witness, hence for all vertices of $Y$.
+Consequently $L(x_0,y)$ holds for every $y\in Y_0$, by looking
+at maximal remaining omissions of $R$ above $d$-successors.
+In a witness to failure of $\neg_E Q\to F$ minimize the second
+coordinate to $y_0\in Y_0$. The team $(X,y_0)$ now sees both
+witnesses, so omits $G$. The order omitting $E$ above it keeps
+exactly $y_0$ and an arbitrary nonempty part of $X$. Thus
+$B_E(a,Q)$ holds there, contradicting the premise.
+\end{proof}
+
+\section{Using one shared terminal value}
+We construct the inner formula $s$ and its countervaluation.
+Introduce a three-point chain $D_3$ carrying, in increasing order,
+the \emph{pointwise} values $00,10,11$. Add one singleton $l$
+of value $00$. Form
+\[
+ X=P\pro N\pro D_3,\qquad Y=\HG\pro\{l\},\qquad X\pro Y .
+\]
+Give $r$ truth exactly on the pure $X$-part. Thus $C$ holds
+exactly there and $W$ exactly on the pure $Y$-part. Neither $r$
+nor any test of this partition will occur in $s$.
+\[
+\begin{array}{c|ccccc}
+\toprule
+\text{factor}&P&N&D_3&\HG&l\\
+\midrule
+\text{terminal values of }xy&01,11&10,11&11&10,11&00\\
+\text{side}&X&X&X&Y&Y\\
+\bottomrule
+\end{array}
+\]
+
+\paragraph{The change of valuation.}
+Use conjunction of the coordinate values for $y$. Use conjunction
+for $x$ with the following exception. Set $x$ false if the $\HG$
+entry sees an $11$ terminal and at least one of the $N,D_3$
+entries also sees an $11$ terminal. Absent entries see nothing.
+The exception describes a clopen downset, since seeing a fixed
+terminal colour is the complement of the corresponding exclusion
+guard. It affects no terminal and no pure part. Call a tuple
+meeting the condition exceptional, even when its unmodified
+$x$ was already false.
+
+\begin{lemma}\label{flags}
+For $i=P,N,\HG$, the formula $T_P,T_N,T_H$, respectively, fails
+at a tuple exactly when $i$ is retained at its own root.
+\end{lemma}
+\begin{proof}
+One direction follows by deleting every other entry. Conversely
+an omission of one of these tests gives a successor forcing
+$\Pi_*$ and omitting $N_*$, in the corresponding orientation.
+An exceptional tuple reaches a pair of $11$ terminals, one in
+$\HG$ and one in $N$ or $D_3$. At that pair both double negations
+hold but $x$ fails. This violates $\Pi_*$ in \emph{both}
+orientations. Hence the witness is nonexceptional and its
+entire cone is unmodified. By Lemma~\ref{obstruct} it has only
+one entry. The chain and the singleton cannot give such a
+witness since no mixed point for either orientation occurs there.
+The factor calculation in Section 2 proves the claim.
+\end{proof}
+
+For a set $S$ of terminal values let $g_S$ be the double negation
+of the disjunction of the Boolean descriptions of those values
+in $x,y$. Thus $g_S$ says that all visible terminals belong to $S$.
+Use $[S]B=g_S\to B$, listing the values without braces. Put
+\begin{align*}
+ f&=[11]x,& g&=[11]y,& v'&=[01,11]x,& u'&=[01,11]y,\\
+ J'&=[10,11]J_*,&m&=g_{01,10,11},&
+ K&=T_N\lor g,& B_N&=T_N\lor f .
+\end{align*}
+The required binary expression is
+\begin{align}
+ U&=T_P\land B_N\land(K\lor v'),& V&=T_H\lor m,\nonumber\\
+ s&=U\land V\land\big(T_N\lor(J'\land m)\big)
+              \land\big(T_H\lor(J'\land f\land u')\big).
+              \label{input}
+\end{align}
+All three $T$-formulas are in $\ML$, so $s$ belongs to $\ML$.
+In fact $T_P\land T_N\land T_H$ intuitionistically implies $s$.
+
+\section{Reading the two inner arguments}
+Count the value of a formula on an absent coordinate as true.
+Write $x_3,y_3$ for the letters on $D_3$, $u_P,v_P$ for $u,v$
+on $P$. Use $\xi,\eta$ for points of $X,Y$, respectively,
+and $\eta_0$ for the root of $Y$.
+
+\begin{lemma}\label{readargs}
+The pure $X$-value of $s$ is
+\begin{equation}\label{purex}
+ U=T_P\land(T_N\lor x_3)\land(T_N\lor y_3\lor v_P).
+\end{equation}
+The pure $Y$-value is $V$ and fails just at $\eta_0$.
+With $p=s$, the omissions of $E$ are precisely $(\xi,\eta_0)$
+for $\xi\in X$. There $a$ reads $U$ and $Q$ reads
+\begin{equation}\label{pureq}
+ q_0(\xi)=(N,D_3\text{ both absent})\ \land\ u_P .
+\end{equation}
+\end{lemma}
+\begin{proof}
+On the pure $X$-side, $m,T_H$ hold. A successor with terminals
+only $10,11$ has at most the $N$ entry with terminals of
+colour $10$. All other entries see only $11$. Thus $J'$ holds
+by Lemma~\ref{obstruct}(3), or by $R_*$ if $N$ is absent.
+Both $P,N$ force both letters whenever they see only $11$.
+The chain $D_3$ has only that terminal colour throughout.
+Consequently $f=x_3$, $g=y_3$, $v'=v_P\land x_3$ by deletion
+and conjunction. Absorption with $T_N\lor x_3$ gives
+\eqref{purex}. On the pure $Y$-side, the relevant guards discard
+$l$, giving $J',f,u'$ from $\HG$. Both $T_P,T_N$ hold.
+Here $m$ says $l$ is absent. This proves the pure readings.
+Since $a,d$ test the two pure projections, the description of
+$E$ and $a$ follows.
+
+Suppose \eqref{pureq} holds. Only the $P$-entry remains on $X$,
+with $u$ true, hence $T_P$ true. There is no exception anywhere
+above this tuple. At mixed successors with $d$ true, $T_P,T_N,V$
+suffice for the first three conjuncts of \eqref{input}.
+Moreover $J'$ holds by Lemma~\ref{obstruct}(3), applied to $\HG$
+and a possible $P$-entry seeing only $11$ after restriction.
+The guard for $f$ retains only parts where both letters hold.
+The guard for $u'$ retains $P$ with $u$ true and at most an
+$\HG$-part seeing only $11$. Thus $s$ holds at all mixed
+$d$-successors. On pure successors the same implication follows
+from the pure readings. This proves $Q$.
+
+Conversely, when \eqref{pureq} fails, drop just $l$. Now $d$
+holds but $T_H$ fails. We show that $J'\land f\land u'$ fails.
+\begin{itemize}
+\item If a retained $N$ sees $10$, isolate a $10$ terminal from
+it together with the root of $\HG$. This pair sees only $10,11$.
+Its cone is unmodified. By Lemma~\ref{obstruct}(2) and failure
+of $N_*$ at the $\HG$ root, $J_*$ fails. This disproves $J'$.
+\item If a retained $N$ sees $11$, or $D_3$ is present, the
+exceptional pair of $11$ terminals disproves $f$.
+\item Otherwise $u_P$ fails. Keep only the $P$ entry, which
+disproves $u'$.
+\end{itemize}
+These cases cover every failure and prove the claim.
+\end{proof}
+
+\begin{lemma}\label{readb}
+With $A=T_N(u,v)$ the root of $X$ omits $B(U,q_0)$.
+Consequently $B_E(a,Q)$ fails at the root of the full product.
+\end{lemma}
+\begin{proof}
+On $X$, the positive terminals of $q_0$ are precisely those
+of $P$, by density of $u$. The negative terminals are those
+of $N,D_3$. On the negative part, $U$ reads $T_N\lor x_3$,
+false exactly when both entries are at their roots. Thus
+$h'=I\to U$ reads $T_N\lor x_3$ on all of $X$. On the positive
+part $U$ reads $T_P$. It follows that $E'$ is omitted on exactly
+a copy of $P$ with $N,D_3$ fixed at their roots, and $F'$ is
+omitted there just at the full root.
+
+On this copy $J\to q_0$ reads $u$. Also $h'\to U$ reads $v$.
+Indeed if $v$ holds then $T_P$ persists, and $h'$ supplies
+the second conjunct of \eqref{purex}, while $v_P$ supplies
+the third. If $v$ fails, advance the chain alone to its middle
+point $10$. Then $h'$ holds and $U$ fails. Therefore the
+translated $A$ fails at the full root, since $T_N(u,v)$ fails
+at the root of $P$. As $F'$ holds everywhere else, $B$ fails
+there. Now use Lemma~\ref{readargs} and relative translation.
+\end{proof}
+
+\section{Checking the outer observation in the product}
+Use the notation $X_i,Y_i$ of Lemma~\ref{outer} for the two
+pure readings, so $Y_0=\{\eta_0\}$. Every terminal forces $s$,
+giving $\neg\neg p$. Consider $(\xi,\eta)\in X_0\times Y_1$,
+the region with $d$ true and $R$ false. We first check two facts.
+\begin{enumerate}
+\item If $\xi$ retains the root of $N$, then $D$ fails. Keep
+only that root on $X$ and advance $\eta$ to a terminal. The two
+pure readings are true. If the terminal is $l$, then $m$ fails.
+If it has colour $10$ in $\HG$, the unmodified pair omits $J'$
+by Lemma~\ref{obstruct}(2) applied with $N$ as first entry.
+If it has colour $11$, the exceptional pair above disproves $f$.
+In each case $T_N$ is false and \eqref{input} gives a mixed
+failure of $p$.
+\item If $\xi$ does not retain the root of $N$ and $\eta$ is
+terminal, then $D$ holds. Indeed $T_N,T_H$ hold and persist,
+so at mixed successors $s$ reads $T_P$, the same as the pure
+$X$-value there.
+\end{enumerate}
+
+We check $d\to(j\to(D\lor\neg_R D))$. The only relevant points
+lie in $X_0\times Y_1$. Suppose $D$ and $\neg_R D$ both fail.
+If $\neg_R\neg_R D$ already holds, $j$ fails as required.
+Otherwise there are successors still omitting $R$ forcing
+$D$ and $\neg_R D$, respectively. At the first, fact 1 and
+\eqref{purex} require the root of $P$. At the second, the pure
+$X$-test $K=T_N\lor y_3$ must be false. Indeed if true it
+would force the retention of the root of $P$ wherever $U$
+fails, since $y_3$ implies $x_3$. Keeping just that $P$
+and advancing the other side to a terminal then gives $D$
+without $R$ by fact 2.
+
+Consequently the original tuple retains both roots $P,N$ and a
+chain entry. Delete just the chain. The new point still omits $R$
+and $D$, by the $P$ root and fact 1. Now $K$ holds on the pure
+first projection. Every further successor omitting $R$ keeps the
+$P$ root and can reach $D$ while omitting $R$ by fact 2.
+This gives $\neg_R\neg_R D$ after the deletion, disproving $j$
+at the original point.
+
+At any omission of $F$, the second entry is $\eta_0$ and the first
+omits $U$. If it retains the $P$ root, keep just that entry on
+the first side. The point still omits $F$ and forces $L$, since
+every subsequent omission of $R$ with $d$ true reaches a further
+such omission with $D$ true by fact 2. In the absence of the $P$
+root, any successor still omitting $R$ keeps the $N$ root by
+\eqref{purex}. Thus $M$ holds by fact 1. This proves
+$\neg_F\neg_F(L\lor M)$ and completes $\Phi$.
+It also follows that any omission of $F$ forcing $L$ retains the
+$P$ root, since $L$ and $M$ are incompatible there by advancing
+the second entry to a terminal.
+
+At an omission of $F$ forcing $\neg_E Q$, the $P$ entry must be
+absent. Otherwise keep only that entry on the first side and
+advance it to a terminal, using density of $u$ and \eqref{pureq}.
+This gives $Q$ without $E$. Without $P$, failure of $U$ requires
+$N,D_3$ both at their roots. Conversely these two roots alone on
+the first side give $\neg_E Q$ and omit $F$, by \eqref{pureq}.
+The two witnesses needed for a failure of $G$ therefore require
+every entry at its root. The full tuple does see both, keeping
+only $P$ or only $N,D_3$ on the first side.
+
+Thus $G$ fails just at the full root. Lemma~\ref{readb} gives
+$B_E(a,Q)\to G$ throughout. The root refutes $O_B(s,\neg\neg r)$.
+Lemmas~\ref{tv} and \ref{outer} and \eqref{input} show that this
+is an instance forbidden by condition 2 of Theorem~\ref{main}.
+The converse is substitution closure of $\ML$. \hfill$\square$
+
+\paragraph{Remaining gap.}
+The test has three variables in all. The two input variables occur
+in $s$ alone, and the third occurs only in the outer regular
+parameter. No argument here proves that all these instances belong
+to $H$. The construction gives a way of turning a hypothetical
+separation into one of this restricted form.
+
+\newpage
+\section{A finite check of the construction}
+The companion file \texttt{check\_binary\_input.py} uses Python and
+NumPy. It replaces $Z_1,Z_2$ by two two-point chains. Both have
+$h$ true only at the top. On the first $k$ is always false, on
+the second $k=h$. This reproduces the distinction by
+$\neg\neg k\to k$. For this calculation alone use $A_1=h$.
+It fails at both roots, as required for the countervaluation, but
+it has no claim to Medvedev validity.
+
+Each of $P,N,\HG$ now has $3\cdot 2^4-1=47$ points.
+Their product with deletion and the two remaining factors has
+\[
+                       48^3\cdot 4\cdot 2-1=884\,735
+\]
+actual points. The script indexes them by seventeen chains, including
+the direction for each optional singleton. It keeps one artificial
+all-absent greatest point where even bottom holds. This does not
+affect truth at any actual point. An implication $A\to B$ is evaluated
+by taking the complement of the downclosure of points forcing $A$
+and omitting $B$. Downclosure is computed successively along all
+directions. Relative evaluations use the appropriate upset in place
+of bottom.
+
+The $23$ checks include persistence, the three tests of
+Lemma~\ref{flags}, both pure projections, the mixed reading of $Q$,
+the two assertions about $D$, the unique failures of $G,F'$,
+and the final observation. All checks pass. These are finite tests
+of the formulas and of the valuation used in the implication from
+a separation to a restricted one. They do not exhibit a separation.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{woj} P. Wojtylak, \emph{On a problem of H. Friedman and
+its solution by T. Prucnal}, Reports on Mathematical Logic 38
+(2004), 69--86.
+\bibitem{review} \emph{Finite frames and free algebras in Friedman's
+Problem 41}, supplied manuscript \texttt{friedman41-followup-review.tex}.
+\bibitem{colour} \emph{A single Medvedev theorem and two terminal
+colours}, supplied note \texttt{ml-two-colour.tex}, Sections 2--4, 6.
+\bibitem{marker} \emph{An independent regular parameter and a binary
+input in the Medvedev uniqueness problem}, supplied note
+\texttt{ml-binary-marker.tex}, Theorem 1.
+\bibitem{side} \emph{One constant pure side and the four conditions
+in the Medvedev uniqueness problem}, supplied note
+\texttt{ml-one-side.tex}, Sections 2--4.
+\bibitem{count} \emph{Counting factors in a two-letter cone of prime
+theories}, supplied note \texttt{ml-counting-factors.tex},
+the reading and irreducibility lemmas.
+\bibitem{products} \emph{Removing a terminal at the root},
+companion draft \texttt{removing-a-terminal.tex}, product lemma
+and its reduction to the product of free cones.
+\end{thebibliography}
+\end{document}

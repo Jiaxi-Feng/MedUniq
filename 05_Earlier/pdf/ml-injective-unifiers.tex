@@ -1,0 +1,524 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\KP}{\mathsf{KP}}
+\newcommand{\up}{\mathord{\uparrow}}
+\title{Injective substitutions and the Medvedev uniqueness problem}
+\author{Research note}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+On the countably generated free algebra of Medvedev logic, every
+injective endomorphism induced by a substitution fixing all but
+finitely many letters is a permutation of the generators. We prove
+this by exact lifting of valuations and a count of the possible
+extensions of a boundary valuation. We then show that, under
+structural completeness and the disjunction property, a separator
+in one letter and regular parameters cannot be unified by such
+an endomorphism. For arbitrary substitutions, including those
+of infinite support, a five-colour construction gives a uniform
+obstruction. If the logic is proper in Medvedev logic, one fixed
+Medvedev theorem has no unifier inducing an injective endomorphism
+of the free Medvedev algebra. A family of explicit valuations
+bounds from below the number of inputs needed to lift finite
+prescriptions.
+\end{abstract}
+
+\section{Exact lifting}
+
+Let $M_V$ be the simplex of nonempty subsets of a finite nonempty
+set $V$, ordered by reverse inclusion. Its points are called teams.
+A valuation assigns to each letter a set of teams closed under
+nonempty subsets. Write $\ML$ for validity on all such simplices.
+Work on a countably infinite alphabet. A substitution has finite
+support if it fixes all but finitely many letters. Its endomorphism
+of the free $\ML$-algebra is injective precisely when
+$\sigma B\in\ML$ implies $B\in\ML$ for every formula $B$,
+as follows by testing bi-implications.
+
+\begin{theorem}\label{rigid}
+If a finite-support substitution $\sigma$ induces an injective
+endomorphism of the countably generated free $\ML$-algebra, then
+there is a permutation $\pi$ of finite support on the alphabet
+such that $\sigma p\leftrightarrow\pi p$ belongs to $\ML$
+for every letter $p$.
+\end{theorem}
+
+\begin{proof}
+Choose a finite set $P$ containing all moved letters and all letters
+of their images. Thus $\sigma$ sends letters of $P$ to formulas
+on $P$ and fixes every letter outside $P$. For each $V$ the map
+$T_V$ on the finite set of $P$-valuations on $M_V$ takes a valuation
+to the truth sets of $\sigma p$ for $p\in P$. It commutes with
+restriction to each nonempty face, since the face is a generated
+cone.
+
+We first prove surjectivity of $T_V$. Fix a target valuation $u$.
+Use finitely many fresh letters outside $P$ and a surjective
+labelling of their Boolean assignments by $V$. Let $g_D$ be the
+double negation of a Boolean description for the labels in
+$D\subseteq V$. On any simplex it tests whether every vertex
+of the current team has a label in $D$. Put
+\[
+ \Gamma=\bigwedge_{p\in P}
+    \left(p\leftrightarrow\bigvee_{D\in u(p)}g_D\right),
+ \qquad
+ e=\bigvee_{v\in V}g_{V\setminus\{v\}}.
+\]
+The formula $\Gamma\to e$ fails on $M_V$ by giving each vertex
+its own label and using $u$. Thus $\sigma\Gamma\to e$ fails on
+a simplex, using injectivity and fixed marker letters. Take a team
+forcing $\sigma\Gamma$ and omitting $e$, and keep one vertex of
+each label. On the resulting face all equations still hold, so the
+$\sigma p$ have exactly the prescribed values on every subteam.
+Identifying this face by its labels with $M_V$ proves surjectivity.
+Finiteness gives bijectivity. The inverse maps also commute with
+restriction by bijectivity on each face.
+
+Here is the counting consequence. Suppose $|V|\ge2$ and fix a
+valuation on all proper nonempty faces, consistent on their
+intersections. Let $D$ be the set of letters true on every proper
+nonempty team. There are exactly $2^{|D|}$ extensions to the whole
+simplex, since one can choose an arbitrary subset of $D$ to hold
+at the whole team. Applying $T$ on the faces gives another
+consistent boundary valuation, with corresponding set $D'$.
+The commutation of $T$ and its inverse with restriction gives a
+bijection of the two sets of extensions. Hence $|D|=|D'|$.
+
+Write $b$ for the permutation of Boolean assignments induced on a
+one-vertex simplex, identifying assignments with subsets of $P$.
+Counting on a two-vertex simplex with arbitrary endpoint assignments
+$U,W$ gives
+\[
+                  |U\cap W|=|b(U)\cap b(W)|.
+\]
+Taking $U=W$ shows preservation of cardinality. In particular
+$b$ permutes singletons. Taking $W$ a singleton now shows $b$ is
+induced by a permutation of $P$. After permuting the output
+letters we can assume $b$ is the identity.
+
+Fix any valuation on $M_V$ making $p$ true at the whole team.
+Adjoin one vertex with assignment $\{p\}$. Make $p$ true everywhere
+and every other letter false on all teams containing the new vertex,
+keeping the given valuation on $M_V$. In the enlarged simplex the
+boundary set $D$ is exactly $\{p\}$. The image boundary has $D'$
+of size one and $D'\subseteq\{p\}$ by the new vertex. Thus $p$ is
+true in the image on the original team $V$. Applying this to each
+face proves that $T_V$ increases every valuation pointwise.
+A permutation of a finite set of valuations with this property is
+the identity, by following its cycles. Undoing the output permutation
+gives the theorem.
+\end{proof}
+
+The proof uses the unused letters in a substantive way. Injectivity
+on a finitely generated subalgebra alone does not supply the
+application to $\Gamma\to e$ with fresh markers. Likewise an
+embedding into a larger free algebra given by extra input letters
+does not supply bijectivity of the finite valuation maps.
+
+\section{Rigidity at maximal failures}
+
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. We use $\KP\subseteq H\subseteq\ML$
+\cite{woj}. For the next lemma the bounds suffice.
+
+\begin{lemma}\label{letter}
+Let $t$ be built from a single letter $p$, finitely many regular
+parameters $\neg\neg q_i$ on distinct letters other than $p$,
+and the propositional operations.
+If $t\leftrightarrow p$ belongs to $\ML$, it belongs to $H$.
+\end{lemma}
+\begin{proof}
+Use the canonical prime-filter model of the free $H$-algebra,
+where truth is membership. Classify maximal extensions by the
+Boolean assignments of the $q_i$, and let $S(y)$ be the set of
+colours seen at $y$. Every nonempty subset of $S(y)$ occurs above
+$y$. Indeed for a guard $g$ given by the double negation of the
+description of the chosen colours, the filter generated by $y$
+and $g$ is proper and prime. Primality uses $\KP$ to distribute
+$g\to(B\lor C)$ over the two disjuncts. Its maximal extensions
+are precisely the corresponding maximal extensions of $y$.
+
+If $p$ holds at $y$, then the support map on its cone is a
+bounded surjection onto $M_{S(y)}$ preserving all the displayed
+inputs, with $p$ everywhere true. Therefore $t$ holds there.
+If $p$ fails, extend $y$ to a maximal failure $z$ of $p$ by
+taking unions of chains of prime filters omitting $p$. Write
+$S=S(z)$. All strict successors force $p$, and their theories in
+these inputs depend only on their supports by the preceding
+argument. Every proper nonempty subsupport of $S$ is seen at
+a strict successor.
+
+If no strict successor has support $S$, take $M_S$ and make
+$p$ false at the whole team and true elsewhere. Otherwise
+duplicate one vertex of $S$, keeping its colour, and again
+make $p$ false just at the whole team. In either case the set
+of supports of the proper nonempty teams is exactly the set of
+supports at strict successors of $z$. At all these teams $p$
+is true, so the same bounded support argument applies. At the
+whole team the truth of every formula in the indicated inputs
+therefore agrees with truth at $z$, by induction testing each
+implication at the point itself and at strict successors.
+Since $t\leftrightarrow p$ belongs to $\ML$, $t$ fails at $z$
+and hence at $y$. The truth lemma proves the result.
+\end{proof}
+
+\begin{theorem}\label{unify}
+For $A=A(p,\neg\neg q_1,\ldots,\neg\neg q_k)$ the following
+are equivalent.
+\begin{enumerate}
+\item $A\in H$.
+\item Some substitution inducing the identity modulo $\ML$
+satisfies $\sigma A\in H$.
+\item Some finite-support substitution inducing an injective
+endomorphism of the countably generated free $\ML$-algebra
+satisfies $\sigma A\in H$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The identity gives both existence statements under 1. Under 3
+postcompose with the inverse letter permutation of
+Theorem~\ref{rigid} to obtain 2. Under 2 apply a further substitution
+sending $q_i$ to $\neg\neg q_i$, fixing $p$, and sending all
+other letters to bottom. Write $\tau$ for the composite.
+Then $\tau p$ lies in the language of Lemma~\ref{letter}
+and agrees with $p$ modulo $\ML$, hence modulo $H$. Also
+$\neg\neg\tau q_i$ agrees with $\neg\neg q_i$ already
+intuitionistically, since their arguments agree classically.
+Thus $\tau A\in H$ gives $A\in H$.
+\end{proof}
+
+\begin{corollary}
+For $H$ as above, $H=\ML$ if and only if every Medvedev theorem
+has an $H$-unifier of the kind in condition 3 of
+Theorem~\ref{unify}. It suffices to require these unifiers for
+Medvedev theorems in one letter and one regular parameter.
+\end{corollary}
+\begin{proof}
+Use the reduction to one dense proposition and one regular
+proposition in \cite{review}. A separator of the form
+$\neg\neg p\to L(p,\neg\neg q)$ would contradict
+Theorem~\ref{unify}.
+\end{proof}
+
+\section{What finite lifting alone gives}
+
+For any $A\in\ML$ on $P$ and any finite list of prescribed
+$P$-valuations on finite simplices there is a single substitution
+$\sigma$ such that $\sigma A\in H$ and each prescribed valuation
+is the exact output of $\sigma$ on that simplex for suitable
+inputs. Indeed give each prescription its own fresh markers and
+form $\Gamma_i,e_i$ as in Theorem~\ref{rigid}. Each
+$\Gamma_i\to e_i$ fails in $\ML$, so their disjunction fails
+by the disjunction property of $\ML$. Thus
+\[
+           A\to\bigvee_i(\Gamma_i\to e_i)
+\]
+fails in $\ML$ and hence in $H$. Structural completeness supplies
+a substitution unifying $A$ in $H$ and leaving every substituted
+test unproved. Each test after substitution is in the right
+fragment, since its consequent is a disjunction of double
+negations. Agreement on that fragment \cite{cubes} gives
+a finite simplex refutation for each. Retaining one vertex of
+each output label realizes all prescribed valuations as claimed.
+
+In particular, if $A$ in Theorem~\ref{unify} is a separator, then
+one cannot in general take all the inputs of these substitutions
+on $P$ alone, even when one asks only for all valuations on
+simplices with at most three vertices and $k=1$.
+Indeed, if the images of $P=\{p,q\}$ used only $P$ and gave
+all these outputs, the counting proof through three vertices
+would normalize the singleton map and force the normalized
+substitution to agree on every team of size at most two.
+The only remaining test in Lemma~\ref{letter} is a maximal
+failure of $p$ on two colours with a duplicate, taking $q$
+itself regular. At this three-vertex team every proper subteam
+forces $p$ and some vertex omits $q$. Thus the boundary set
+$D$ is just $\{p\}$. There are two possible root values, and
+the one with $p$ true is fixed by projection to the simplex
+on the two colours, where the substitution is already the
+identity. By bijectivity the other root value is fixed as well.
+This proves the needed agreement on every test of
+Lemma~\ref{letter} after regularizing $q$, a contradiction.
+The same argument for $k\ge1$ gives the bound $2^k+1$
+since in the last case every colour occurs and the boundary
+set again consists only of $p$.
+
+\section{Substitution points in the interval of Medvedev theorems}
+
+Let $o$ be the theorem filter of the countably generated free
+$H$-algebra and $T$ the prime filter of classes of $\ML$-theorems.
+Write $J=[o,T]$ in the spectrum of prime filters. Its topology
+is generated by the sets of filters containing a given element
+and their complements. A substitution point is a prime filter
+$\sigma^{-1}(o)$, with no restriction on the support of $\sigma$.
+
+\begin{lemma}\label{interval}
+$\sigma^{-1}(o)\in J$ if and only if $\sigma$ induces an injective
+endomorphism of the free $\ML$-algebra.
+\end{lemma}
+\begin{proof}
+Injectivity gives $\sigma B\in H\Rightarrow\sigma B\in\ML
+\Rightarrow B\in\ML$, as required. Conversely, suppose
+$\sigma^{-1}(o)\in J$. For $B\notin\ML$ there is a right formula
+$R\notin\ML$ such that $B\to R\in H$, by the argument for
+$c(o)=T$ in \cite[Lemma~10]{cubes}. Indeed take a countermodel to
+$B$ on a simplex and set $R=\Gamma\to e$ using its valuation as in
+Theorem~\ref{rigid}. A team forcing $\Gamma$ and omitting $e$
+projects boundedly by labels onto the countermodel. Hence
+$(B\land\Gamma)\to e$ belongs to $\ML$ and therefore to $H$ by
+right-fragment agreement. If $\sigma B\in\ML$, then
+$\sigma R\in\ML$ and so $\sigma R\in H$ by the same agreement.
+This contradicts $\sigma^{-1}(o)\subseteq T$.
+\end{proof}
+
+For such an injective substitution the exact lifting argument
+works for an arbitrary finite set $P$ of output letters. Use the
+marker equations for $P$ and any target valuation. The test
+$\sigma\Gamma\to\sigma e$ fails on a simplex. The Boolean values
+of the substituted markers at vertices determine output labels,
+so keeping one vertex of each label again realizes the target
+on the given simplex. Although other letters can occur in the
+substituted markers, the resulting input valuation need only be
+retained on the letters occurring in the $\sigma p$ for $p\in P$.
+
+\section{A uniform obstruction with five colours}
+
+The next theorem removes the finite-support restriction. The
+obstruction depends on the number of letters used to produce just
+four outputs, independently of what happens to the other letters.
+
+\begin{theorem}\label{matrix}
+Suppose $H\subsetneq\ML$. There exists
+$\Omega(p,r_1,r_2,r_3)\in\ML$ with each $r_i$ occurring only
+inside regular tests, having the following property. For each
+integer $m\ge0$ there is a valuation of these four letters on a
+simplex with $2^{3m+1}+6m+4$ vertices which is not the exact
+output of any substitution $\sigma$ such that
+\[
+   \sigma\Omega\in H,\qquad
+   \left|\bigcup_{t\in\{p,r_1,r_2,r_3\}}
+                         \operatorname{Var}(\sigma t)\right|\le m .
+\]
+In particular no $H$-unifier of $\Omega$ induces an injective
+endomorphism of the free $\ML$-algebra, even with infinite support.
+\end{theorem}
+
+\begin{proof}
+Choose a separator
+\[
+       A(u,v)=\neg\neg u\to B(u,\neg\neg v)\in\ML\setminus H
+\]
+by the two-variable reduction of \cite{review}. There is a cone
+$Z$ in the canonical prime-filter model of $H$ whose root
+forces $\neg\neg u$ and omits $B(u,\neg\neg v)$.
+Use three marker letters $r_i$ and a surjection of their Boolean
+assignments onto the five colours $X,U_0,U_1,V_0,V_1$.
+Let $g_D$ be the usual regular guard of a colour set $D$.
+Define
+\begin{align*}
+ E&=\bigvee_d g_{\overline{\{d\}}},&
+ P_i&=g_{\{X,U_i\}}\to p,&
+ Q_i&=g_{\{X,V_i\}}\to p,\\
+ R_i&=(Q_i\to E)\to E,&
+ D&=\bigl((E\lor P_0)\leftrightarrow(E\lor P_1)\bigr)
+                 \land(R_0\leftrightarrow R_1).
+\end{align*}
+The disjunction defining $E$ ranges over all five colours.
+Call a point active if it omits $E$. Write $A_E(F,G)$ for
+the formula with bottom replaced by $E$ and the two letters
+replaced by $E\lor F,E\lor G$. It holds at all inactive points
+and evaluates $A$ at active points on the order of active points
+alone, by induction. Set
+\[
+                          \Omega=D\to A_E(P_0,R_0).
+\]
+
+\paragraph{Validity on finite simplices.}
+Above any active team forcing $D$, the active subteams form the
+ordinary product of the five simplices on the colour classes.
+On it $P_i$ tests $p$ on the union of the current $X$-part
+and $U_i$-part, since this union is the least extension forcing
+the guard. Similarly $Q_i$ uses the $X$-part and $V_i$-part.
+Consequently $R_i$ tests $p$ on every pair consisting of a current
+$X$-vertex and a current $V_i$-vertex. Indeed the maximal active
+extensions choose one vertex of each colour, and $R_i$ is the
+relative double negation of $Q_i$.
+
+Thus $P_0=P_1$ and $R_0=R_1$ throughout the active product.
+For each equality, the two sides depend on the $X$-part and
+separate auxiliary parts. Keeping the $X$-part fixed and varying
+the auxiliary parts independently shows that the common truth
+value depends only on the $X$-part. In particular, at a singleton
+$X$-part, choosing each $V_i$-part to be any singleton shows
+that all the respective pair readings coincide. Projection to
+the $X$-simplex is bounded and the resulting two truth sets
+there are persistent. Hence $A\in\ML$ gives the desired
+relative conclusion. This proves $\Omega\in\ML$.
+
+\paragraph{A prescribed valuation.}
+Put $n=3m+1$. Take one vertex $x_\epsilon$ of colour $X$ for
+each binary string $\epsilon$ of length $n$, one vertex $s_i$
+of colour $U_i$, and $n$ vertices $t_{i,j}$ of colour $V_i$
+for $i=0,1$ and $1\le j\le n$. Give each vertex a chosen
+representative assignment for its colour, making the markers
+false at all nonsingletons. Let $p$ hold on every monochromatic
+team. On teams of more than one colour it holds exactly on
+\[
+        \{x_\epsilon,s_i\},\qquad
+        \{x_\epsilon,t_{i,j}\}\quad\text{when }\epsilon_j=1 ,
+\]
+where the first family is unconditional. These choices are
+persistent.
+
+Suppose $\sigma\Omega\in H$ and an input valuation on at most
+$m$ letters realizes the prescription by $\sigma$. Write $h(T)$
+for the set of input letters true at a team $T$. Associate to
+$x=x_\epsilon$ the triple
+\[
+                \bigl(h(\{x\}),h(\{x,s_0\}),h(\{x,s_1\})\bigr).
+\]
+There are at most $2^{3m}$ triples. Two distinct vertices have
+the same triple. Choose an index $j$ where their strings differ
+and denote the vertices by $x_b$ according to their $j$th bit
+$b\in\{0,1\}$. Write $t_i=t_{i,j}$ and put
+\begin{align*}
+ a&=h(\{x_b\}),& a'&=h(\{x_0,x_1\}),\\
+ b_i&=h(\{s_i\}), & c_i&=h(\{t_i\}),\\
+ d_i&=h(\{x_b,s_i\}),& d'_i&=h(\{x_0,x_1,s_i\}),&
+ f_i^b&=h(\{x_b,t_i\}).
+\end{align*}
+Here $a,d_i$ are independent of $b$.
+
+On the three-vertex face $\{x_0,x_1,s_i\}$ the inputs depend
+only on the number $k\in\{0,1,2\}$ of $X$-vertices retained and
+on whether $s_i$ is present. The map to these pairs of counts,
+excluding the all-zero pair and ordered by decreasing counts,
+is bounded. Hence $\sigma p$ is false at $(2,1)$ and true at
+$(1,1)$ in the induced count model. On the two-vertex face
+$\{x_b,t_i\}$, $\sigma p$ at the whole team has truth value $b$.
+
+\paragraph{Transfer to the canonical cone.}
+Form the product with deletion of $Z$ and four one-point factors
+$s_0,s_1,t_0,t_1$. A point retains a nonempty selection of factors
+and a point $z\in Z$ when the core factor is retained. A successor
+may delete factors and advance $z$. This product validates all
+theorems of $H$ under any persistent valuation whose slices at
+each fixed set of auxiliary factors, with the core present, are
+definable by formulas on $Z$. We use the product construction of
+\cite[Section~5]{it}. Briefly, after adding fresh disjoint tags,
+the map to the tuple of least available tagged extensions is
+bounded and onto by two-tag amalgamation. Forgetting the tags
+and restricting to the required cone gives this product. The
+condition that the core, if present, forces a given formula pulls
+back to a formula by implication from its tag. For a slice indexed
+by $S$, conjoin this conditional test with the guard allowing
+only the core and the factors in $S$. Include a slice only if
+the pure auxiliary team $S$ is allowed by the valuation, or
+$S$ is empty. Include also all true pure auxiliary teams by their
+own guards. Their disjunction gives the required pullback by
+persistence. Thus the claim is only about such valuations.
+
+Use input sets on the product as follows.
+\begin{itemize}
+\item At a pure core point $z$ use $a$ if $u$ holds, and $a'$
+otherwise. At a pure auxiliary singleton $s_i$ or $t_i$ use
+$b_i$ or $c_i$, respectively.
+\item At $(z,s_i)$ use $d_i$ if $u$ holds and $d'_i$ otherwise.
+At $(z,t_i)$ use $f_i^1$ if $u\land\neg\neg v$ holds and
+$f_i^0$ if $u\land\neg v$ holds. In all other cases at $(z,t_i)$
+use the empty set.
+\item At any point retaining at least two auxiliary factors
+use the empty set.
+\end{itemize}
+This valuation is persistent. In particular
+$a'\subseteq a$, $d'_i\subseteq d_i\cap a'\cap b_i$,
+$d_i\subseteq a\cap b_i$ and $f_i^b\subseteq a\cap c_i$.
+Its slices are definable. For instance, membership at $(z,s_i)$
+is the disjunction of the constant test for membership in
+$d'_i$ and the conjunction of $u$ with membership in $d_i$.
+
+Every maximal core point forces $u$, and so the substituted
+markers give colour $X$ there and the four designated colours
+at the auxiliary singletons. The active order for $\sigma E$
+is therefore a copy of $Z$, retaining all auxiliary factors.
+At such a point the least extension forcing the substituted
+guard for $P_i$ is $(z,s_i)$, and similarly for $Q_i$.
+
+On the cone of $(z,s_i)$ use $k=1$ where $u$ holds,
+$k=2$ where the core is retained and $u$ fails, and $k=0$
+where the core is absent. Together with the indicator of $s_i$
+this maps boundedly onto the corresponding cone in the count
+model. Indeed a transition from $2$ to $1$ is available by
+$\neg\neg u$, and factors may be deleted independently.
+The chosen inputs are the pullbacks of the inputs there.
+Consequently $\sigma P_i$ on the active order agrees with $u$.
+
+At a maximal core point $z$, the cone of $(z,t_i)$ is a
+two-vertex simplex with precisely the inputs of $\{x_b,t_i\}$,
+where $b$ is the truth value of $v$ at $z$. Thus $\sigma Q_i$
+agrees with $v$ at every maximal active point. Every active
+point has a maximal active extension, so $\sigma R_i$ agrees
+with $\neg\neg v$ on the active order. The active root now
+forces $\sigma D$ but omits $\sigma A_E(P_0,R_0)$ since
+$A(u,\neg\neg v)$ is equivalent to $A(u,v)$ there.
+This refutes $\sigma\Omega$, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{final}
+For a structurally complete intermediate logic $H$ with the
+disjunction property, the following are equivalent.
+\begin{enumerate}
+\item $H=\ML$.
+\item Every $\ML$-theorem has an $H$-unifier inducing an
+injective endomorphism of the free $\ML$-algebra.
+\item The substitution points lying in $J$ are dense in $J$.
+\item $T$ belongs to the closure of the substitution points
+lying in $J$.
+\end{enumerate}
+In condition 2 it suffices to test formulas in a single letter
+and three regular parameters.
+\end{corollary}
+\begin{proof}
+Equality makes $J$ a singleton represented by the identity.
+Condition 3 implies 4, and 4 implies 2 by Lemma~\ref{interval}
+applied in each basic neighbourhood of $T$ requiring a given
+theorem. Theorem~\ref{matrix} gives the remaining implication.
+\end{proof}
+
+In particular under strict inclusion one fixed formula $\Omega$
+admits simultaneous exact lifting for every finite list of
+prescriptions by structural completeness, but the number of
+inputs for its four letters is unbounded. For each $m$ the
+single right test $\Gamma\to e$ of the prescribed valuation
+in Theorem~\ref{matrix} is outside $\ML$, whereas its image is
+in $H$ under every $H$-unifier of $\Omega$ using at most $m$
+such inputs. Otherwise right-fragment agreement and restriction
+to one vertex of each output label would give the forbidden lift.
+No uniform input bound follows from the finite-list argument
+given here. Whether such a bound must hold is the remaining
+uniqueness question.
+
+\begin{thebibliography}{9}
+\bibitem{it}\emph{Iterating a single substitution with regular
+parameters in the Medvedev uniqueness problem}, companion note,
+\texttt{ml-iteration.tex}.
+\bibitem{cubes}\emph{Boolean cubes over a fixed set of maximal
+filters in the Medvedev uniqueness problem}, companion note,
+\texttt{ml-fibre-cubes.tex}.
+\bibitem{review}\emph{Finite frames and free algebras in
+Friedman's Problem 41}, companion review, section on one dense
+proposition and one regular proposition.
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman and
+its solution by T.~Prucnal}, Reports on Mathematical Logic 38
+(2004), 69--86.
+\end{thebibliography}
+\end{document}

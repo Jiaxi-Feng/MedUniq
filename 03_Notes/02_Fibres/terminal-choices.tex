@@ -1,0 +1,488 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={Separating choices at different terminals},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}Terminal choices}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 26 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Req}{\mathcal J}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\Ter}{\operatorname{Ter}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\nil}{\mathord{\partial}}
+\newcommand{\rr}{\mathbin{\upharpoonright}}
+\newcommand{\st}{\mathbin{\ast}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\rightI}{\mathcal R_I}
+\newcommand{\finit}{\mathcal W}
+\newcommand{\extcl}{\mathcal E_I}
+\newcommand{\univI}{T_I}
+\newcommand{\fml}{\mathcal L}
+\newcommand{\al}{\Sigma}
+\newcommand{\mo}{m_i}
+\newcommand{\kw}{k}
+\newcommand{\oi}{\overline i}
+\newcommand{\RI}{\mathcal R_i}
+\newcommand{\vis}{\mathcal V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cw}{\operatorname{cw}}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\RG}{\mathcal R_G}
+\newcommand{\EG}{\mathcal E_G}
+\newcommand{\TG}{T_G}
+\newcommand{\mg}{m_G}
+\newcommand{\cls}{\mathcal C}
+\newcommand{\fs}{\mathcal S}
+\newcommand{\paral}{\mathrel{\Vert}}
+\newcommand{\ade}{\mathord{+}}
+\newcommand{\terset}{D}
+\newcommand{\full}{K}
+\newcommand{\tc}{\mu}
+\newcommand{\ineq}{\mathrel{\not\le}}
+\newcommand{\ep}{\mathcal E}
+\newcommand{\proj}{\rho}
+\newcommand{\rk}{\lambda}
+\newcommand{\rrf}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Max}{\operatorname{Max}}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 26 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries Separating choices at different terminals\par}
+\vspace{5pt}
+{\large\color{slate}A simplex construction without a height bound\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+For finite frames and for finite observations of possibly
+infinite models, we give a sufficient condition for transfer
+to a finite simplex. Some choices of maximal full points can
+be assigned to separate terminal colours. We show that these
+choices then behave independently, even if they were specified
+only by one-coordinate tests. If one other colour can carry
+the remaining changes, and the records for each fixed set
+of choices admit a greatest accessible record, all successor
+requirements can be preserved. The argument allows arbitrary
+height and arbitrary branching within these sets. The conditions
+on choices and accessibility are substantive restrictions.
+
+\section{The finite-frame version}
+
+Let $H$ be an intermediate logic with the disjunction property
+and structural completeness for finite rules with one conclusion.
+A finite simplex is $M_V=(2^V\setminus\{\emp\},\supseteq)$,
+$0<|V|<\infty$. A cover is an increasing surjection taking each
+principal upset onto the principal upset of its value. Such
+maps are also called bounded surjections. We use the known
+inclusion $H\subseteq\ML$, where $\ML$ is validity on all
+finite simplices \cite{woj}.
+
+Let $F$ be a finite rooted frame validating $H$, with root $r$
+and set $D$ of maximal points, called terminals. The support
+of $x$ is the set of terminals above it. Write $K$ for the
+order of \emph{full} points, those of support $D$. Put
+\[
+  \Omega=\Max K,\qquad W(a)=\{w\in\Omega:w\ge a\}\qquad(a\in K).
+\]
+For $a\in K$ and nonempty $A\subseteq D$, write $\rho_A a$
+for its least extension supported in $A$, also written
+$a\rr A$. Use the constant projection for $A=\emp$.
+Write $\pi_i=\rho_{D\setminus\{i\}}$.
+
+Fix $i\in D$ and a set $J\subseteq D\setminus\{i\}$. For
+each $j\in J$ take a surjection $f_j:\Omega\to U_j$.
+Define the sets of remaining choices by
+\[
+           B_j(a)=f_j[W(a)],\qquad B(a)=(B_j(a))_{j\in J}.
+\]
+An empty tuple is permitted.
+
+\begin{theorem}\label{finite}
+Suppose the following hold.
+\begin{enumerate}[label=\textnormal{(\alph*)}]
+\item For each $j\in J$, if $\rho_{\{j\}}a=j$ then $B_j(a)$
+is a singleton.
+\item Points with the same $B$ have the same $\pi_i$.
+\item Each nonempty fibre of $B$ has a greatest point.
+\end{enumerate}
+Then a finite simplex covers $F$. Moreover, the map
+$w\mapsto (f_j(w))_{j\in J}$ identifies $\Omega$ with
+$\prod_{j\in J} U_j$. Under this identification
+$W(a)=\prod_{j\in J}B_j(a)$.
+\end{theorem}
+
+For example, with a single $j$ and $f_j$ the identity,
+condition (a) says that fixing the pure $j$ projection at
+its terminal makes the maximal full outcome unique.
+Conditions (b) and (c) now concern just the sets $W(a)$.
+With $J$ empty the result recovers the greatest-point
+construction of \cite[Proposition 3]{full}.
+
+\section{A version for finite observations}
+
+We use a rooted Esakia space $Y$ validating $H$ for clopen
+upset valuations, with a finite clopen colouring of its terminals
+by $D$. All colours occur. A support is now a set of colours.
+We recall three facts about these spaces
+\cite[Sections 2--4]{cover}, \cite[Section 1]{pure}.
+\begin{enumerate}
+\item When a nonempty part of the support is retained, the
+least restriction exists. Restrictions are increasing,
+compose by intersection and have exactly the retained support.
+A clopen upset test at a restriction is read by implication
+from the corresponding regular guard.
+\item Restrictions to disjoint parts of a support can be
+advanced independently. In particular, if $y$ has all the
+colours, any advance of $y\rr A$ still having support $A$
+can be realized as the $A$-restriction of a full advance
+of $y$. These assertions also hold for finer clopen colourings.
+\item A finite clopen ordered labelling with finite visibility
+requirements can be transferred to the \emph{whole} prime
+theory space $X$ of $H$ on a finite alphabet, retaining the
+least label. A requirement asks that a point of a specified
+label have an extension in a specified set of labels.
+\end{enumerate}
+The first two use the Kreisel--Putnam and strong union
+principles. For the third, name the principal upsets of the
+finite order, exclude all nonprincipal patterns, and express
+visibility by requiring that a point of the given label
+cannot exclude every target. The implication from this
+diagram to exclusion of the least label fails. Structural
+completeness gives the diagram on a whole free space, whose
+least point exists by disjunction.
+
+Let $K$ now be a finite order of labels of full points.
+For each $\emp\ne A\subseteq D$ let
+$\rho_A:K\to P_A$ be an increasing surjection to a finite
+order, with $\rho_D$ the identity. For $A\subseteq B$,
+$\rho_A$ factors through $\rho_B$ by an increasing map.
+These maps compose by inclusion. Label all points of support
+$A$ in $P_A$ with clopen fibres. Labels are increasing in
+the sense that on passing to a smaller support the old label
+is first projected. Assume exactness: the label of an
+$A$-restriction is the projection of the initial label.
+Every full label occurs and $r$ denotes the root label.
+Fix any finite list of visibility requirements on full
+labels, with full targets, satisfied by this labelling.
+
+Take $i,J$ as before. Use any nonempty finite $U_j$ and
+maps $B_j:K\to M_{U_j}$ that are increasing in the
+reverse-inclusion order, with $B_j(r)=U_j$.
+They need not be defined using $\Omega$.
+Assume the following at every full point of label $a$.
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+\item If $\rho_{\{j\}}a$ is maximal in $P_{\{j\}}$, then
+$B_j(a)$ is a singleton. Every $b\in B_j(a)$ occurs as
+$B_j=\{b\}$ at some full extension. Each point of singleton
+support can reach a maximal label of its own support.
+\item The projection $\pi_i(a)$ is determined by $B(a)$.
+\item For every occurring tuple $B$ there is a label $z_B$
+with that tuple. From every full point whose tuple is $B$
+one can reach the full label $z_B$.
+\end{enumerate}
+In (iii), $z_B$ is necessarily the greatest label in that
+fibre. The accessibility clause matters when the labelling
+is not a bounded map.
+
+\begin{theorem}\label{obs}
+Under these assumptions there is an exactly projected
+labelling on a finite coloured simplex with the given root
+label $r$ and all the prescribed full visibility requirements.
+It uses one vertex for each member of $U_j$ in colour $j\in J$,
+one per other colour outside $\{i\}\cup J$, and at most
+\[
+              \prod_{B\in\prod_{j\in J}M_{U_j}} |K_B|
+      \qquad\text{vertices of colour }i,\qquad
+              K_B=\{a:B(a)=B\}.
+\]
+Every tuple in this product occurs.
+\end{theorem}
+
+\section{Making the choices independent}
+
+Transfer to a whole free space $X$ using the third fact.
+Specifically, the label at a point includes its support.
+Use all the given visibility requirements, including the
+accessibility clauses in (i) and (iii). Require also visibility
+of each exact projection at its own support from each label.
+The resulting supports are the actual sets of terminal colours.
+Indeed terminal labels have singleton support, and every
+named colour is accessible by the projection requirement.
+At a least restriction the label lies between the prescribed
+projection and an accessible copy of it, so the labelling
+on $X$ is exact. Write $h$ for this labelling. Its terminal
+set is finite, the Boolean assignments of the free alphabet.
+We call these the raw terminals. The original colours on
+them are given by the support labels.
+
+\begin{lemma}\label{colour}
+For every $j\in J$ the raw terminals of colour $j$ can be
+coloured further by $U_j$ so that for every full $y$,
+\[
+       B_j(h(y))=\{b\in U_j:\text{some raw terminal of
+                                  type }(j,b)\text{ is above }y\}.
+\]
+\end{lemma}
+\begin{proof}
+A maximal full $v$ in $X$ has exactly one raw terminal of
+each colour. If it had two of one colour, removing just one
+of them by restriction would advance it strictly while keeping
+it full. Each restriction $v\rr A$ is maximal among points
+of support $A$ by independent advancement. In particular its
+single-colour restrictions are terminals. Any $x\ge v$ of
+support $A$ is above $v\rr A$ and hence coincides with it.
+Thus the cone of $v$ is a simplex with one vertex of each
+colour. By (i), $B_j(h(v))$ is a singleton.
+
+Every raw terminal of colour $j$ occurs above some maximal
+full point. Fix it as the $j$ projection by independence and
+then maximize among full points. Such maxima exist by
+compactness and closedness of order and fullness.
+
+We claim that two maximal full points $v,v'$ sharing a raw
+terminal of colour $j$ give the same singleton. Give each
+of their simplex cones its valuation of the free letters.
+Take disjoint copies of the vertex sets, identifying only
+their shared $j$ vertex, and take the simplex on the union.
+Retain both valuations on the two old faces and set all
+letters false at teams contained in neither face. This is
+persistent, since the two valuations agree on the intersection
+and every subteam of an old face stays in it.
+
+The theory of each team belongs to $X$ because $H\subseteq\ML$.
+The map to theories is bounded onto its image cone. Indeed
+an extension outside the finite image of a cone would be
+separated from that image by a basic clopen truth pattern.
+The implication excluding the pattern would hold at the
+base team and fail at its image theory, an impossibility.
+Consequently it preserves terminal colours and least
+restrictions for the induced colouring. The whole team has
+a full theory below $v,v'$ and its $j$ projection is precisely
+the shared terminal. By (i) the associated set of choices at
+$j$ is a singleton, proving the claim. This use of a whole
+free space allows us to glue the two valuations.
+
+Assign the resulting unique value to each raw terminal of
+colour $j$. Given full $y$, any one of its $j$ terminals may
+be retained in a maximal full advance by independence, so its
+assigned type belongs to $B_j(h(y))$. Conversely, for any
+$b\in B_j(h(y))$ apply (i) and maximize the full extension
+having singleton choice $\{b\}$. Its $j$ terminal has type $b$.
+\end{proof}
+
+In particular every refined colour occurs. Keep a single
+type for each original colour outside $J$. Put
+$\mathcal B=\prod_{j\in J} M_{U_j}$. For $B\in\mathcal B$
+write $L_B$ for the refined colours specified by $B$, together
+with all colours outside $J$. Call a point \emph{complete}
+if it has all refined colours. If $y$ is complete, define
+\[
+                         R_y(B)=h(y\rr L_B).
+\]
+This is a full label with tuple exactly $B$ by
+Lemma~\ref{colour}. All tuples therefore occur. The rows
+$R_y$ are increasing in $B$ and in $y$.
+
+\begin{lemma}\label{rows}
+The finite order $\mathcal Q$ of these rows, ordered
+pointwise, has a least and a greatest element. At a complete
+$y$, any full advance $u$ of $y\rr L_B$ with tuple $B'$
+can be realized in a row above $R_y$ at column $B'$.
+\end{lemma}
+\begin{proof}
+The free root gives the least row. In the second assertion
+$B'\ge B$ in $\mathcal B$ and the refined support of $u$
+is exactly $L_{B'}$, by the lemma. It follows that
+$u\ge y\rr L_{B'}$. Advance this projection to $u$ keeping
+the complementary projection, using independence. The new
+complete point $y'\ge y$ has $R_{y'}(B')=h(u)$.
+
+To obtain a greatest row, enumerate the finitely many $B$.
+At each step apply (iii) at the current restriction to $L_B$
+and the preceding assertion with $B'=B$. This makes the
+entry $z_B$. All earlier such entries are retained, since
+each is already greatest in its fibre. The resulting row
+dominates every row.
+\end{proof}
+
+\section{Constructing the simplex}
+
+Any finite order with a least and a greatest point has a
+simplex cover using at most as many vertices as points.
+For a nontrivial order take a vertex per interior point
+and two markers. Output the greatest element if a marker is
+missing or two incomparable interior vertices are missing.
+Otherwise output the largest missing interior point, or the
+least element if none is missing. This is increasing.
+Larger interior points lift by deleting their own vertices,
+and the greatest lifts by deleting a marker. For a one-point
+order use a single vertex.
+
+Take a simplex covering $\mathcal Q$ and colour its vertices
+by $i$. Adjoin one vertex for each refined colour outside $i$.
+A full team determines a row $R$ by its $i$ vertices and
+a tuple $B$ by its $J$ vertices. Give it the label $R(B)$.
+This is increasing, has the required root label and realizes
+every full visibility request. In fact choose a representative
+$R_y=R$ and use an actual answer $u$ above $y\rr L_B$.
+Lemma~\ref{rows} supplies a larger or equal row giving the
+answer at $B'\ge B$. Lift that row on the $i$ simplex and
+retain the prescribed subsets $B'_j$ elsewhere.
+
+Changing just the $i$ part of a full team keeps its
+$\pi_i$ by (ii). Changing just a $j$ part keeps $\pi_j$
+since both restricted representatives come from the same
+$y$ and are identical after removing all of colour $j$.
+All other colours have just one vertex. For a team of
+support $A$ complete it to a full team using arbitrary
+nonempty parts at the missing colours, and project its
+label to $A$. This is independent of the choices by
+changing one part at a time. Nested teams have nested
+completions, using the same parts whenever a colour is
+dropped, so the labelling is increasing and exact.
+Finally $|\mathcal Q|\le\prod_B|K_B|$, proving
+Theorem~\ref{obs}.\hfill$\square$
+
+\section{Applications}
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+Use each point as its own label and require visibility of
+every full successor. Each $B_j(a)$ is realized one choice
+at a time at maximal full extensions. The projection onto
+singleton support has only one maximal value, its terminal.
+Thus the hypotheses of Theorem~\ref{obs} hold. The full
+map in the construction is bounded onto $K$.
+
+For clarity, at an arbitrary team of support $A$ and target
+$t$ above its image, let $T$ be the support of $t$.
+Complete the team to a full one, of label $a$. Then
+$\rho_T a\le t$. In $F$ advance this restriction to $t$
+independently of the complement. Lift the resulting full
+point above $a$ by full boundedness, then restrict the lifted
+team to $T$. This gives a subteam of the original team of
+label $t$, proving boundedness everywhere.
+
+If two members of $\Omega$ have the same tuple of values
+of the $f_j$, they are in one fibre of $B$ and coincide by
+(c). For the reverse assertion take any $a\in K$ realized
+at a full point of the transferred free model. All full
+labels occur because they are required at the root.
+For each $j$ retain just one selected type in $B_j(a)$
+and keep the other colours. By Lemma~\ref{colour} this gives
+a full extension whose tuple consists of exactly the selected
+singletons. Any maximal full label above that label gives
+the selected tuple in $W(a)$. The reverse containment follows
+from the definition, proving the product description.
+\end{proof}
+
+\begin{corollary}\label{cap}
+Suppose $m:K\to K$ is increasing and extensive,
+$\pi_i m=\pi_i$, and $W$ separates the points of
+$\up m(r)$ in $K$. If some $j\ne i$ satisfies
+\[
+        \rho_{\{j\}}a=j\quad\Longrightarrow\quad |W(a)|=1 ,
+\]
+a simplex covers $F$.
+\end{corollary}
+\begin{proof}
+Every maximal point is fixed by $m$, so $W(m(a))=W(a)$.
+Since $m(a)\ge m(r)$, it is the unique point of that upper
+cone with this set of outcomes. It is therefore the greatest
+point of its fibre, and $\pi_i(a)=\pi_i(m(a))$ is determined
+by this fibre. Apply Theorem~\ref{finite} with $J=\{j\}$
+and $f_j$ the identity.
+\end{proof}
+
+For example, suppose $s=m(r)$ has at least two strict full
+successors, all maximal in $K$, and
+$\rho_{\{j\}}s\ne j$ for a $j\ne i$. Then $W$ separates
+$\up s$, since only $s$ has more than one outcome there.
+If $\rho_{\{j\}}a=j$ and $|W(a)|>1$, then $m(a)=s$
+implies $a\le s$, which is impossible by monotonicity.
+This proves the corollary's hypothesis. No height bound
+is imposed below $s$ or on branches incomparable with $s$.
+
+A source of such maps $m$ is the greatest extension agreeing
+on relative right formulas for the guard of missing colour $i$
+\cite[Section 2]{full}. The corollary requires its additional
+hypotheses. In particular, agreement of two projections at
+the root and at some higher point alone does not provide
+the map required there.
+
+\subsection*{The finite records of a possibly infinite model}
+
+Take a finite list of formulas closed under subformulas.
+At a full point record the truths on each nonempty restriction
+and the set of such vectors at maximal full extensions, as in
+\cite[Section 1]{obs}. Order the vectors by inclusion at each
+entry and the sets of endpoint vectors by reverse inclusion.
+Use the induced projections and the full witness requirements
+of \cite[Section 2]{obs}. They ensure the recorded truths at
+every support by induction on formulas.
+
+Theorem~\ref{obs} applies directly if (i)--(iii) hold.
+In particular one may take $B_j$ to be the images of the
+sets of endpoint vectors under any partition maps $f_j$.
+The singleton choices are accessible, and terminal records
+are maximal at singleton support. One must check the
+singleton condition on $B_j$ when the pure projection is
+maximal, the dependence of $\pi_i$, and accessibility in (iii).
+The result realizes all the prescribed truths at the root
+of a finite simplex. This formulation does not require the
+finite record labelling to be bounded.
+
+When different maximal full outcomes are still possible
+after fixing each of the available pure projections, they
+may not separate into the indicated choices. Even with a
+separation of outcomes, a fibre may lack a common greatest
+label. The argument does not remove either obstruction and
+does not settle uniqueness.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman and
+its solution by T.~Prucnal}, Reports on Mathematical Logic 38
+(2004), 69--86.
+\bibitem{cover}\emph{Successor requests at the root and its covers},
+companion draft.
+\bibitem{pure}\emph{Products with prescribed pure parts},
+companion draft.
+\bibitem{full}\emph{Lifting at points seeing every terminal},
+companion draft.
+\bibitem{obs}\emph{Finite observations on possibly infinite cones},
+companion draft.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,498 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={Removing a terminal at the root},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}Removing a terminal at the root}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 26 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Req}{\mathcal J}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\Ter}{\operatorname{Ter}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\nil}{\mathord{\partial}}
+\newcommand{\rr}{\mathbin{\upharpoonright}}
+\newcommand{\st}{\mathbin{\ast}}
+\newcommand{\holds}{\Vdash}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 26 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries Removing a terminal at the root\par}
+\vspace{5pt}
+{\large\color{slate}A partial result on the uniqueness of Medvedev logic\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. Suppose the root of a finite frame validating
+$H$ has a cover that loses a terminal $t$. Remove the points that
+see only $t$ and the points that do not see $t$. The remaining
+induced order still validates $H$. The minimum size of a simplex
+cover decreases by exactly one, with nonexistence preserved.
+This recovers the finite obstruction result in the supplied
+note \cite{fixed}. We give a version for compact orders, a
+bound on the number of external vertices for a class of formulas,
+and a description of what persists under repeated removals.
+
+\section{Orders and products}\label{orders}
+
+Use the convention that $x\le y$ makes $y$ an extension of $x$.
+A terminal is a maximal point. A point sees a terminal when the
+terminal is above it. Write $x\prec y$ when $x<y$ with no point
+in between. A bounded map is increasing and maps each principal
+cone onto the cone of its image.
+
+Work with rooted Esakia spaces $F$. These are compact ordered
+spaces with a least element, with clopen upsets separating
+$x\nleq y$ by containing $x$ and excluding $y$, and with clopen
+downclosures of clopen sets. We use clopen upset valuations.
+All finite rooted orders with the discrete topology are included.
+Validity on $F$ is denoted by $F\models H$. We assume throughout
+that $\IPC\subseteq H\subseteq\mathsf{CPC}$, that $H$ is closed
+under substitutions and modus ponens, and that
+\begin{align*}
+ A\lor B\in H &\ \Longrightarrow\ A\in H\text{ or }B\in H,\\
+ A\to B\notin H &\ \Longrightarrow\
+  (\exists\sigma)\ \sigma A\in H,\ \sigma B\notin H.
+\end{align*}
+The second condition expresses structural completeness for finitary
+single-conclusion rules. The logic $\ML$ of all finite simplices
+$M_V=(2^V\setminus\{\emp\},\supseteq)$, for finite nonempty $V$,
+has these properties, and $H\subseteq\ML$ \cite{woj,cover}.
+
+The product $U\odot V$ lets either coordinate advance or disappear,
+with at least one retained. Use an isolated greatest point $\nil$
+on each factor for disappearance, excluding the all-absent tuple.
+For a finite list the same conventions apply. The product of
+simplices is the simplex on disjoint vertex sets.
+
+\begin{lemma}\label{product}
+Products of finitely many rooted Esakia spaces validating $H$
+validate $H$. On any such space, the extensions of a point
+satisfying a given regular guard, if nonempty, have a least member.
+Here a regular guard is the double negation of a clopen upset.
+\end{lemma}
+
+\begin{proof}
+We recall the reduction to the free-cone product lemma in
+\cite[Sections 2--3]{cover}. The order is closed by clopen
+separation. All points have terminal extensions by compactness,
+and a double negation holds precisely when all visible terminals
+force its argument. Products as above are again Esakia spaces.
+Indeed, the finitely many pieces with fixed present coordinates
+are clopen. Clopens there are finite unions of clopen rectangles,
+whose downclosures are calculated coordinatewise, also allowing
+new coordinates in the downclosure.
+
+Take a clopen valuation on the product. Each input letter is
+determined by the present set and finitely many clopen upset
+tests on the factors. To see this, on any fixed piece separate
+each member of the upset from each nonmember by a clopen upset
+in one coordinate, using compactness twice to obtain finite
+unions of finite intersections. Use the indicated tests on each
+factor as letters. The resulting theory map is continuous and
+bounded onto a principal cone in a finite-alphabet free $H$-space.
+Here the free space consists of prime filters of the free Heyting
+algebra, ordered by inclusion, with the topology of formula truths
+and omissions. For boundedness, a missing extension of a theory
+would be separated from the compact image of its cone by a finite
+truth and omission pattern. The implication excluding this pattern
+would hold at the source, contrary to the given extension.
+
+The product map is bounded onto a product of free cones. The letter
+values descend to clopen upsets since the map is a continuous closed
+surjection with the lifting property and the values are constant on
+its fibres. The free-cone product lemma gives validity. Its ingredients
+are the Kreisel--Putnam law and independent lifting for disjoint
+regular guards, obtained from structural completeness and disjunction.
+
+For the assertion about least extensions use the Kreisel--Putnam
+law. If the nonempty compact set of guard extensions had no least
+member, for each of its points there would be a clopen upset
+containing the point and missing another member. A finite number of
+these upsets would cover the set. The implication from the guard
+to their union holds at the base point. The law gives the implication
+to one of the upsets there, a contradiction.
+\end{proof}
+
+\section{Turning a colour into vertices}\label{external}
+
+Let $I$ be a regular guard. Terminals forcing $I$ are called inside,
+and the others outside. Use the grammar of \cite[Section 5]{coherent}, with arbitrary
+formulas $A$ and the same guard throughout.
+\[
+ R::=\bot\mid\top\mid(I\to A)\mid R\land R\mid R\lor R
+                                    \mid(A\to R).
+\]
+As usual a regular guard may be given by a negation.
+For the indicated parse set the costs of the three initial cases
+to $1,0,0$, respectively, use maximum at a meet, sum at a join,
+and retain the cost of the consequent in the last production.
+Write $b_I(R)$ for this cost. Substitutions act also on $I$
+and preserve the displayed parse.
+
+\begin{theorem}\label{externalize}
+If $R\notin H$, there is a refutation at the root of a product
+with deletion consisting of at most one inside factor and at most
+$b_I(R)$ outside vertices. If present, the inside factor can be
+taken to be a principal cone in a finite-alphabet free $H$-space
+all of whose terminals force $I$. Each outside vertex is a separate
+one-point factor whose terminal omits $I$. At least one factor
+is present.
+\end{theorem}
+
+\begin{proof}
+First allow any finite number of inside free cones. We induct on
+the displayed parse under arbitrary substitutions. Bottom uses one
+Boolean point, classified by the guard, and top cannot fail.
+For $I\to A$ use a point of the free space forcing $I$ and
+omitting $A$ and take its cone. A failed meet needs just one
+failed conjunct. For a failed join, both disjuncts are missing
+from $H$. Combine the two refuting products by disjoint union of
+their factor lists. On tuples using both products set each input
+letter false, and on pure subproducts keep both valuations.
+These are clopen upsets and the two refutations persist on
+the two pure faces. The root refutes both and all terminal
+classifications persist. For $A\to R'$ use a substitution
+$\sigma$ making $\sigma A$ a theorem and leaving $\sigma R'$
+unproved. Apply induction with guard $\sigma I$ and read the
+old letters by their substituted values. Lemma~\ref{product}
+ensures truth of $\sigma A$.
+
+Finally group the inside factors. If there is more than one,
+apply the theory-map construction of Lemma~\ref{product} to that
+group with the finitely many slices of the input letters at all
+outside teams, including absence. Include the letters on the pure
+inside group. The resulting principal free cone, combined with
+the unchanged vertices, has exactly the required evaluation by
+boundedness. Every terminal of the new inside factor comes from
+a terminal of the group. This follows by extending any preimage
+to a terminal.
+\end{proof}
+
+In particular an arbitrary additional hypothesis $A$ can be
+required at the root, by applying the theorem to $A\to R$ and
+passing to a witnessing cone. A cone of the product is again of
+the indicated form, allowing dropped factors. The number of
+vertices in this result counts actual independent factors, even
+if many terminals have the same Boolean input assignment.
+
+\section{Deleting a terminal}\label{deletion}
+
+Let $F$ be a rooted Esakia space validating $H$, with least
+element $r$. Suppose a regular guard $I$ selects a nonempty
+proper subset of its terminals. Put $C=\neg I$. There is a
+least point $a$ of the $I$-region by Lemma~\ref{product}.
+The mixed part is the induced clopen order
+\[
+                  M=F\setminus(I\cup C).
+\]
+It has least point $r$ and is downward closed. It is again an
+Esakia space by restriction. Any clopen upset of $M$ extends to
+one of $F$, for example by adding $F\setminus M$.
+
+\begin{theorem}\label{main}
+If $r\prec a$, the $C$-region is a singleton $\{t\}$.
+The mixed part validates $H$, and the map
+\begin{equation}\label{map}
+ M\odot\{t\}\longrightarrow F,\qquad
+ (y,t)\longmapsto y,\quad (y,\nil)\longmapsto y[I],\quad
+ (\nil,t)\longmapsto t
+\end{equation}
+is a continuous bounded surjection. Here $y[I]$ is the least
+$I$-extension of $y$. In particular $F\models\ML$ if and only
+if $M\models\ML$.
+\end{theorem}
+
+\begin{proof}
+Here is the transfer argument underlying both assertions about the
+two regions. Let $B$ be any formula with a clopen valuation and
+$B$ false at $r$. The compact set of mixed points satisfying $B$
+does not meet $\dn a=\{r,a\}$. Cover it by one clopen upset $U$
+of $F$ missing $a$, using separation and compactness. If empty
+take $U=\emp$. Use a fresh letter $p$ for $U$ and set
+\[
+                  R=I\lor(I\to p).
+\]
+The cost is one because $I$ has a negation presentation. At $r$
+both disjuncts fail. Every point satisfying $B$ forces $R$, since
+a mixed such point forces $p$, and the other points force $I$
+or $C$. Thus $(B\to R)\to R$ fails on $F$ and does not belong
+to $H$. Apply Theorem~\ref{externalize} to obtain a product forcing
+$B\to R$ and omitting $R$ at the root. It must have an outside
+vertex since $I$ fails and an inside factor since $I\to p$ fails.
+Consequently it has exactly one outside vertex and a nonempty
+inside free cone, and the root omits $B$. In this argument the
+guard can be given by fresh letters with their own valuations
+if initially specified as an upset.
+
+If the $C$-region were not a singleton its least point would
+have a strict extension there. Choose a clopen upset separating
+these two points, named by $v$. At the least point neither $v$
+nor $\neg v$ holds. Apply the preceding argument with
+\[
+                     B=C\to(v\lor\neg v).
+\]
+On the resulting product the only $C$-point is the outside vertex,
+where the disjunction holds, a contradiction.
+
+Now put $E=I\lor C$. For a formula $L$ on $M$ extend its letter
+values to $F$ and translate by replacing bottom with $E$ and every
+letter $q$ by $E\lor q$, preserving the other connectives. Write
+$L^E$ for the translation. By induction $L^E$ holds outside $M$
+and at every mixed point reads $L$ in the induced mixed order.
+In particular if $L$ fails on $M$ it fails at $r$, so the preceding
+argument with $B=L^E$ gives a product refutation. In the product
+the mixed order consists exactly of pairs of an inside point and
+the outside vertex. It is a copy of the inside free cone, and
+the letter values restrict to clopen upsets. Therefore $L$ fails
+on a free cone and cannot belong to $H$.
+
+For \eqref{map}, $y[I]$ exists for mixed $y$ and varies increasingly.
+It varies continuously since the test for $y[I]\in U$ for any
+clopen upset $U$ is $I\to U$ at $y$, and clopen upsets and their
+complements generate the topology. Every mixed point sees $t$.
+These facts give monotonicity and continuity. From $(y,t)$ all
+mixed extensions are reached directly and $t$ by dropping $y$.
+Every $I$-extension $z$ of $y$ can be obtained as $w[I]$ for a
+mixed $w\ge y$. Indeed apply independent lifting for the two
+complementary guards to $z$ and $t$ above $y$. To recall the proof,
+choose clopen upsets $A,B$ containing $z,t$ inside the respective
+regions and clopen upsets $U,V$ missing $z,t$ respectively.
+The strong union law of \cite[Section 2]{cover} gives a $w\ge y$
+outside $U\cup V$ forcing
+\[
+                   (\neg A\to B)\land(\neg B\to A).
+\]
+Taking finite intersections of the first two neighbourhoods and
+finite unions of the latter two, compactness gives one $w$ below
+both $z,t$, with all these implications. Each $I$-extension of
+$w$ satisfies every such $A$, so it dominates $z$. Thus $w[I]=z$.
+The same argument gives boundedness from $(y,\nil)$ by applying
+it to any $z\ge y[I]$ and dropping the outside coordinate. From
+$(\nil,t)$ boundedness is immediate. Since the root maps to $r$
+the map is onto.
+
+If $M\models\ML$, apply Lemma~\ref{product} with $H=\ML$ and
+pull valuations back along \eqref{map}. The converse follows by
+applying the first part of this theorem with $H=\ML$.
+\end{proof}
+
+\section{An exact count and some consequences}\label{count}
+
+For a rooted order $F$ write $\mu(F)$ for the minimum number
+of vertices of a finite simplex admitting a bounded surjection
+onto $F$. Use infinity if no such simplex exists.
+
+\begin{theorem}\label{size}
+Under the hypotheses of Theorem~\ref{main},
+\[
+                          \mu(F)=1+\mu(M).
+\]
+For a finite rooted $H$-frame with a cover $a$ of $r$ missing
+any terminal $t$, the hypotheses always hold with $I$ the region
+not seeing $t$. Moreover $a$ misses precisely that one terminal.
+\end{theorem}
+
+\begin{proof}
+One inequality follows by \eqref{map}, adjoining a single vertex.
+Suppose $h:M_V\to F$ is a bounded surjection. Every vertex maps
+to a terminal and every terminal occurs at a vertex, by the lifting
+property. Let $W$ be all vertices not mapping to $t$, and choose
+one vertex $v$ mapping to $t$. In particular $W\ne\emp$. For each
+team its visible terminal images are exactly the images of its
+vertices. Thus $h(W)=a$. In detail, $h(W)$ lies in $I$,
+and some team has image $a$, necessarily a subset of $W$.
+Hence $h(W\cup\{v\})$ is a mixed predecessor of $a$, so it is $r$.
+The map
+\[
+                M_W\longrightarrow M,\qquad S\longmapsto h(S\cup\{v\})
+\]
+is bounded, since every team lifting a mixed extension must keep
+$v$ and a nonempty part of $S$. It is rooted and onto, proving
+the other inequality.
+
+In the finite case $\{t\}$ is a clopen upset. Put $I=\neg\{t\}$.
+The least $I$-point is strictly above $r$ and at most $a$, so
+it is $a$. A point missing a terminal has some other terminal
+extension. Every terminal other than $t$ is in $I$ and above $a$.
+\end{proof}
+
+\begin{corollary}[{\cite[Corollary 3]{fixed}}]\label{minimal}
+In a smallest finite rooted $H$-frame with no simplex cover,
+every cover of the root sees every terminal. Such a frame also has
+at least two terminals and at least two covers of its root.
+\end{corollary}
+
+\begin{proof}
+A cover missing a terminal would give the smaller frame $M$ by
+Theorems~\ref{main} and \ref{size}. An order with a least and a
+greatest element is covered by a simplex. For distinct endpoints
+use a vertex for each intermediate point and two markers. Send a
+team to the greatest point if it omits a marker or two incomparable
+intermediate points. Otherwise take the largest omitted point of
+the chain, using the least point for no omissions. A prescribed
+increase is obtained by omitting the corresponding vertex or a
+marker. A one-point order uses a single vertex.
+
+If the root has a unique cover $b$, take a simplex cover of
+$\up b$ by minimality. Duplicate any vertex, use projection on
+every proper team, and map the full team to $r$. A proper team
+still projects onto the whole old simplex, so this is bounded.
+\end{proof}
+
+\section{Iteration in a free cone}\label{iteration}
+
+If $F$ has finitely many terminals, the last part of
+Theorem~\ref{size} applies whenever a cover misses a terminal.
+Choose a clopen upset containing that terminal and no other
+terminal, and use its negation for $I$. The separation argument
+uses only finitely many pairs.
+
+\begin{proposition}\label{depth}
+Under Theorem~\ref{main}, let a formula $B\in\ML$ of implication
+depth $d$ fail just at $r$ on $F$ for a clopen valuation. Then
+some formula in $\ML$ of implication depth at most $d$ fails
+just at $r$ on $M$ for a clopen valuation. The alphabet may grow.
+\end{proposition}
+\begin{proof}
+Pull the valuation back along \eqref{map}. For a letter $p$
+let $p_0$ and $p_1$ name its pure inside and mixed slices and
+let $e_p$ be the Boolean constant giving its truth at $t$.
+Use the following translations for atomic letters:
+\[
+ p^{(0)}=p_0,\qquad p^{(1)}=p_1\land p_0\land e_p .
+\]
+Extend $e$ by Boolean evaluation. The two translations respect
+constants and lattice operations. The first commutes with
+implication. For the other put
+\[
+ (C\to D)^{(1)}
+   =(C^{(1)}\to D^{(1)})\land(C^{(0)}\to D^{(0)})
+           \land k_{C,D},
+\]
+where $k_{C,D}$ is the Boolean truth constant for $e_C\to e_D$.
+We count truth constants at depth zero.
+
+On an arbitrary order $Y$ any values of the doubled letters
+give a persistent valuation on $Y\odot\{t\}$ by the atomic
+translations and $e_p$. The conjunction in the second translation
+ensures persistence to both pure parts. Induction reads the two
+translations on the two corresponding slices. Taking $Y$ to be
+a simplex proves $B^{(1)}\in\ML$. Taking $Y=M$ with the indicated
+pullback values gives precisely the desired refutation, since
+the added conjuncts hold whenever $p_1$ does in this valuation.
+\end{proof}
+
+\begin{theorem}\label{infinite}
+Let $F_0$ be the cone of a point $r$ in a finite-alphabet free
+$H$-space, and suppose a Medvedev theorem fails precisely at
+$r$ in this cone. As long as a cover misses a terminal in the
+current space, choose such a terminal $t_j$ in $F_{j-1}$
+and form the mixed space $F_j$. Then the following hold.
+\begin{enumerate}
+\item Every $F_j$ is a rooted clopen downset of $F_0$ validating
+$H$ and having finitely many terminals. A Medvedev theorem
+still fails precisely at $r$, with no increase in implication
+depth.
+\item Each step removes precisely one cover $a_j$ of $r$ and
+creates none. If there are finitely many covers, the process
+ends with all remaining covers seeing all remaining terminals.
+\item In an infinite run $t_1>t_2>\cdots$ converges to the
+greatest element $t_\infty$ of $\bigcap_j F_j$, and
+$t_\infty>r$. The incidence relation in the original order is
+\[
+                         a_i\le t_j\quad\Longleftrightarrow\quad i>j .
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+At each finite stage there is a continuous bounded surjection
+\[
+                  F_j\odot M_{\{1,\ldots,j\}}\longrightarrow F_0
+\]
+acting as the identity when all $j$ exterior vertices accompany
+the first coordinate. For $j=0$ read this as the identity on
+$F_0$. This follows by composition of \eqref{map}, using that
+a product of bounded maps is bounded. In particular the original
+cone of each terminal of $F_j$ is covered by a simplex on $j+1$
+vertices. There are only finitely many such root theories over
+the fixed original alphabet, by pulling the canonical valuation
+back to the simplex. Thus there are only finitely many possible
+terminals. This proves inductively that the next step, if needed,
+is defined. The other assertions of the first part follow from
+Theorem~\ref{main} and Proposition~\ref{depth}.
+
+The deleted pure regions are $\up a_j$ in $F_{j-1}$ and
+$\{t_j\}$. The latter terminal is not a cover, since every point
+of $F_j$ is below it and $F_j$ cannot be a singleton.
+Downward closure now gives the second assertion.
+
+In an infinite run all later remaining points are below $t_j$
+and are different from it. In particular $t_{j+1}<t_j$.
+Compactness and closedness of the order give convergence to
+the infimum. This point belongs to each closed $F_j$, and
+dominates every point of the intersection. It differs from $r$
+because $\{r\}$ is relatively clopen by hypothesis. For $i>j$
+we have $a_i\in F_j$, hence $a_i\le t_j$. For $i=j$ the
+inequality fails by construction, and for $i<j$ the point
+$t_j$ survived deletion of $\up a_i$.
+\end{proof}
+
+For instance the construction applies to a maximal omission
+of any formula in $\ML\setminus H$, if one exists. The omission
+set is nonempty and compact with closed order. All strict
+extensions of such a point force the chosen formula.
+The last assertion of Theorem~\ref{infinite} is an order
+statement. Although the intersection has a greatest point,
+the translated formulas and their valuations can change at
+every step. The mere existence of that greatest point gives
+no refutation on a finite simplex. Nor do we exclude the
+case where the procedure stops with several covers retaining
+all terminals.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman and its
+solution by T.~Prucnal}, Reports on Mathematical Logic 38 (2004), 69--86.
+\bibitem{cover} \emph{Successor requests at the root and its covers},
+companion draft, 26 December 2026.
+\bibitem{fixed} \emph{Fixing one part of a product in the
+Medvedev uniqueness problem}, supplied archive,
+\texttt{ml-fixed-projections.tex}.
+\bibitem{coherent} \emph{Coherent extensions in the Medvedev
+uniqueness problem}, supplied archive, \texttt{ml-coherent-extensions.tex}.
+\end{thebibliography}
+\end{document}

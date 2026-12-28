@@ -1,0 +1,567 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\D}{\mathcal D}
+\newcommand{\eqd}{\equiv_{\D}}
+\title{Four substitutions for one dense input\\and one fixed regular parameter}
+\author{Research note}
+\date{14 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For one dense letter and a fixed regular parameter, every
+substitution preserving density is either the identity or
+factors through one of four explicit idempotents. This is an
+intuitionistic fact about terms. In each structurally complete
+intermediate logic with disjunction, the four idempotents
+unify every Medvedev theorem of a family sufficient for the
+uniqueness question. A missing theorem in this family would
+therefore have an exact four-element complete antichain in the
+restricted substitution order. Dropping the restriction on
+the input gives a simultaneous unifier outside these four
+classes, witnessed on five vertices. No existence of a missing
+theorem is assumed in proving the factorization.
+\end{abstract}
+
+\section{Substitutions}
+
+Put $C=\neg\neg q$, $I=\neg q$, $e=C\lor I$. We consider
+terms $s(p,C)$, so the only occurrence of $q$ is through $C$,
+with $I$ available as $\neg C$. Use the notation
+\[
+    s\eqd t\quad\Longleftrightarrow\quad
+       \IPC\vdash\neg\neg p\to(s\leftrightarrow t).
+\]
+A term belongs to $\D$ if $\IPC\vdash\neg\neg p\to\neg\neg s$.
+Work modulo $\eqd$ and keep $q$ fixed. These terms form a
+monoid with composition $s\circ h=s(h(p,C),C)$ and identity
+$p$. The density condition makes composition well defined in
+both arguments. Write $\partial p=\neg\neg p\to p$.
+Substitution of $\partial p$ realizes this convention without
+hypotheses, since $\partial p$ is dense and equals $p$ under
+$\neg\neg p$. In particular
+\[
+     s\eqd t\iff \IPC\vdash s(\partial p,C)
+                               \leftrightarrow t(\partial p,C).
+\]
+
+Put $U=e\to p$, $n=p\to e$, $j=n\to e$ and define
+\begin{equation}\label{maps}
+ \begin{aligned}
+ r_a&=p\lor C,& r_b&=p\lor I,\\
+ r_f&=U\land(p\lor n),& r_d&=U\land j.
+ \end{aligned}
+\end{equation}
+All four terms are inflationary, hence in $\D$. For a term
+$s$, write $U_s,n_s,j_s$ for the corresponding substitutions.
+
+The finite test $T$ consists of terminals $a,b$, pure points
+$t<a$, $z<b$, a mixed point $f$ just below $a,b$, and a chain
+$d<k$ with $k$ just below $a,b$. There are no further comparisons
+except those forced by transitivity. The test values are
+\[
+          p_0=\{a,b,k\},\qquad c=\{t,a\}
+                        \quad\text{for }p,q\text{ respectively}.
+\]
+In particular $C=c$. This test occurs in \cite{lift,eight,directed}.
+It validates $\ML$ for every valuation. Each cone is a bounded
+image of a simplex. For the cone of $d$, take two vertices
+of one colour and one of the other, map the full team to $d$,
+proper mixed teams to $k$ and pure teams to the corresponding
+terminals. The other cones require at most two vertices.
+
+\begin{theorem}\label{factor}
+For each $s\in\D$, exactly one of the following alternatives holds.
+\begin{enumerate}
+\item $s(p_0,c)=p_0$. In this case $s\eqd p$.
+\item $s(p_0,c)\ne p_0$. In this case $r_i\circ s\eqd s$
+for some $i\in\{a,b,f,d\}$.
+\end{enumerate}
+Each $r_i$ is idempotent. The four right ideals $r_i\circ\D$
+are pairwise incomparable and their union is exactly
+$\D\setminus\{p\}$ modulo $\eqd$.
+\end{theorem}
+
+\section{Proof of the factorization}
+
+Work throughout on any Kripke model forcing $\neg\neg p$
+at its root. No finiteness assumption is used here. At every
+point a successor forces $p$. A point forcing $e$ is called
+pure. Every mixed point has a successor of each pure sign,
+since failure of $C$ gives a successor forcing $I$ and
+failure of $I$ gives one forcing $q$.
+
+On either pure side the value of every term is determined
+by the sign and the current bit of $p$. When the bit is true
+it stays true. When false, both bits occur above the point
+including the point itself. This proves the assertion by
+induction, since $C$ is constant on each pure side. The
+terminal evaluations $s(a),s(b)$ are true by $s\in\D$.
+If $s(t)$ or $s(z)$ is true, $s$ holds on the entire
+corresponding pure side. Hence $r_a\circ s\eqd s$ or
+$r_b\circ s\eqd s$, as appropriate.
+
+Otherwise $s=p$ at every pure point. Thus $U_s=U$, and
+at all points omitting $U$ both $s$ and $p$ fail. It remains
+to work at mixed points forcing $U$. All their pure successors
+force $p$. Use the following three determinate cases in this
+region:
+\[
+\begin{array}{c|l|c}
+\toprule
+\text{case}&\text{mixed successors including the given point}
+              &\text{value of }s\\ \midrule
+p          &\text{all force }p&s(k)\\
+n          &\text{all omit }p&s(f)\\
+j\text{ and omission of }p
+           &\text{each reaches a mixed truth of }p
+                      &s(d)\\
+\bottomrule
+\end{array}
+\]
+The first two cases have constant mixed values of the inputs
+and both pure signs accessible. In the third case all mixed
+successors are in the first or third case and both cases are
+accessible. The table follows by induction, or by the bounded
+maps to the three indicated test cones. The remaining mixed
+points in the region see both a mixed truth of $p$ and
+a mixed truth of $n$. In fact failure of $n$ gives the former
+and failure of $j$ gives the latter. This description needs
+no assumption of maximal mixed extensions.
+
+Write $(s(k),s(f))$ in that order.
+\begin{enumerate}
+\item For $11$ every mixed point of the region has a mixed
+successor forcing $s$. Indeed either $n$ holds or some
+mixed successor forces $p$. Thus $n_s$ fails and $r_f(s)=s$.
+\item For $00$, $s$ holds nowhere in the mixed region, by
+the same successor argument. Hence $r_d(s)=s$ there.
+\item For $01$, $s$ holds precisely at the mixed truths of
+$n$. Therefore $j_s$ implies $s$, since any mixed truth of
+$p$ has no mixed successor forcing $s$. Again $r_d(s)=s$.
+\item For $10$ every mixed point omitting $j$ has a mixed
+successor forcing $n$, where $s$ fails everywhere in the
+mixed cone. Thus $j_s$ implies $j$. If $s(d)$ holds, the
+table gives $j\Rightarrow s$ on the region, so $r_d(s)=s$.
+If $s(d)$ fails, the table and persistence give $s=p$
+throughout the region.
+\end{enumerate}
+All asserted fixed point equations also hold on pure points
+and points omitting $U$, by the formulas for the two maps.
+This proves the alternatives, since only the last case with
+$s(d)$ false has the test value $p_0$. Kripke completeness
+gives the claimed intuitionistic equivalences.
+
+For idempotence the first two maps are immediate. For $r_f$
+and $r_d$ the pure values are unchanged, hence so is $U$.
+On the mixed region with $U$, the new value $p\lor n$
+is relatively dense, so a second application of $r_f$ changes
+nothing. The map $r_d$ on that region is relative double
+negation, also idempotent. At a point omitting $U$ the
+two outputs still fail. This proves idempotence.
+Consequently membership in $r_i\circ\D$ is equivalent to
+being fixed by $r_i$. At the test, each $r_i$ adds just its
+respective point $t,z,f,d$ to $p_0$. At any of the four
+enlarged values each other map still adds its own point.
+Thus none of the maps belongs to another one's right ideal,
+and the identity belongs to none. This finishes the proof
+of Theorem~\ref{factor}.
+
+\section{The restricted unification problem}
+
+Let $H$ be a structurally complete intermediate logic with
+the disjunction property. Use the known inclusion $H\subseteq
+\ML$ \cite{woj}. Take any Medvedev theorem of the form
+\begin{equation}\label{family}
+    F=(\neg\neg p\land A(p,C))\to F_0,\qquad
+    F_0=(C\to p)\lor(I\to p).
+\end{equation}
+For $s\in\D$ we ask if $F(s(\partial p,C),q)\in H$.
+This is equivalent to $\neg\neg p\to F(s(p,C),q)\in H$
+by normalization. Likewise $F(\partial p,q)\in H$ is equivalent
+to $F\in H$, by the density premise of \eqref{family}.
+
+\begin{theorem}\label{four}
+For $s\in\D$ one has
+\[
+ F(s(\partial p,C),q)\in H
+ \quad\Longleftrightarrow\quad
+              F\in H\ \text{ or }\ s(p_0,c)\ne p_0 .
+\]
+If $F\notin H$, the four substitutions \eqref{maps} form
+a complete antichain for the restricted problem. Generality
+is comparison by composition on the right in $\D$. This still
+holds if the comparisons use equivalence in $H$ under the
+density premise.
+\end{theorem}
+\begin{proof}
+The four maps unify every such $F$ even without normalizing
+their input, by the deletion theorem of \cite{eight}.
+For the last two maps that theorem uses the all-positive
+matrix and no-defect lemmas \cite{vertices,lift}. Consequently
+all their right multiples unify the normalized problem by
+substitution closure. Theorem~\ref{factor} gives completeness.
+The identity case gives exactly $F\in H$ by normalization.
+Incomparability still holds modulo $H$ since $T$ validates
+$\ML$, hence $H$, and a multiple of an idempotent is fixed
+by it. Each unifier is below at least one of these incomparable
+elements, so any complete family needs a representative of
+each maximal class.
+\end{proof}
+
+Thus if $H$ were strictly smaller, the binary reduction
+\cite[equation (26)]{review} would supply a Medvedev theorem
+with exactly these four maximal classes in the restricted
+problem. It would also follow that no failure of such an
+$F$ could be witnessed by structural completeness using
+just a normalized substitution in $\D$ with the parameter
+fixed. Indeed the witness would have to be the identity
+under density, making the premise a theorem under density.
+In $\ML$ that would imply $\neg\neg p\to F_0$, refuted by
+two vertices of each colour with $p$ true only on singletons.
+
+\section{One unrestricted input}
+
+Keeping $q$ fixed and still using it only via $C$, put
+\begin{equation}\label{new}
+ s_*=p\lor \bigl(C\land(\neg p\lor\neg\neg p)\bigr)
+             \lor\bigl(I\land(\neg\neg p\to p)\bigr).
+\end{equation}
+This time we use $s_*(p,C)$ directly with arbitrary $p$.
+Its output is intuitionistically dense. Its value on the pure
+$C$-side is $\neg p\lor\neg\neg p$, on the pure $I$-side it
+is $\partial p$, and on mixed points it equals $p$.
+
+\begin{theorem}\label{six}
+Let $F$ have the form \eqref{family}, now without requiring
+that it belong to $\ML$. Then
+\[
+ F(s_*,q)\in H\quad\Longleftrightarrow\quad
+ F(s_*,q)\ \text{holds on all simplices of at most six vertices}.
+\]
+Six cannot be decreased. In particular $(s_*,q)$ unifies
+every Medvedev theorem of \eqref{family} in $H$.
+\end{theorem}
+
+\begin{proof}
+The forward implication follows from $H\subseteq\ML$.
+For the converse suppose $F(s_*,q)\notin H$. Structural
+completeness gives a substitution proving its premise and
+leaving its conclusion unproved. In the free canonical model,
+choose maximal pure omissions $t,z$ of the resulting first
+output, of signs $C,I$ respectively. Use the product with
+deletion of their cones, with the raw inputs of the substitution
+canonical on the pure sides and false at mixed points.
+This is the product construction of \cite[Section 2]{vertices}
+or \cite[Lemma 6]{lift}. It validates $H$ for this valuation.
+Suppress the substitution, writing $p,q$ for its two values.
+The terminal signs of $q$ give exactly the two indicated pure
+sides. At the root the premise holds and the conclusion fails.
+The pure values of $s_*$ fail exactly at $t,z$.
+
+The strict cone above $t$ consists of just two terminals $+,-$,
+with $p$ respectively true and false. Indeed $t$ omits both
+$\neg p$ and $\neg\neg p$. Choose terminals of the two signs
+and paste them over $t$ as the least restrictions of a point to
+the two complementary guards of $p$, using the pasting lemma
+of \cite{vertices}. This point still omits the decision, so
+it must be $t$. Every strict successor decides and is thus
+above one of those two terminal restrictions.
+
+On the other side $z$ omits $\partial p$. A witness to the
+failed implication still omits it and hence equals $z$.
+Thus $\neg\neg p$ holds there, $p$ fails there and $p$
+holds throughout $V=(\up z)\setminus\{z\}$. This strict part
+is nonempty. A mixed point retaining either pure root omits
+$p$ by persistence of $s_*$. A pair with $-$ also omits $p$.
+All that remains of the valuation is the unary predicate
+\[
+                         h(y)=p(+,y),\qquad y\in V .
+\]
+It is the restriction of a formula upset on $\up z$ by the
+finite rectangle calculation in \cite{lift}.
+
+For clarity, on $V$ take the first true entry in
+\[
+           h,\quad\neg h,\quad\neg\neg h,\quad
+           \neg\neg h\to h,\quad\top .
+\]
+The accessible types from types $1$ through $5$, including
+the point itself, are $1,2,13,124,12345$, writing sets as
+strings of digits. This uses Scott's law at type $5$. By
+the strict-cone calculation in \cite[Section 3]{vertices}
+the possible sets of types on $V$ and matching valuations
+on the nonempty proper teams of a simplex are as follows:
+\[
+\begin{array}{c|ccccccc}
+\toprule
+\text{types on }V&1&2&12&13&124&1234&12345\\
+\text{vertices}&2&2&2&3&3&3&4\\
+\text{truth of }h&\text{all}&\text{none}&1&3&1&2&2\\
+\bottomrule
+\end{array}
+\]
+A number in the last line gives the number of positive singletons,
+with all other teams negative. In the fifth column one positive
+singleton gives type $4$ on its pairs with a negative vertex.
+In the last column a proper triple with two positive vertices
+and a negative one gives type $5$.
+
+Take the two left vertices $+,-$ and the indicated right
+vertices. Give $q$ the pure left side. On pure teams set $p$
+true just at $+$ on the left and at all proper teams on the
+right. On mixed teams set $p$ true only at pairs of coordinates
+$(+,D)$ with $D$ a proper right team satisfying the chosen
+predicate. This is persistent. The left orders agree. On
+the right distinguish the root and the five possible types
+above it. Each status has the same list of accessible statuses
+in the two models, including from the root by the chosen row.
+Retaining or deleting either coordinate thus gives the same
+successor lists for all product statuses. The values of $p,q$
+agree by construction. Induction on formulas transfers the
+root refutation to the simplex on at most six vertices.
+
+We prove optimality with a specific $F$. With the output
+letter still written $p$, use
+\[
+ \begin{gathered}
+  w=e\lor p,\qquad l=(p\to e)\to e,\qquad j'=l\to w,\\
+  Z=(e\to p)\to(e\lor j'\lor l),\qquad
+  F=(\neg\neg p\land(Z\to F_0))\to F_0 .
+ \end{gathered}
+\]
+In a simplex refutation after substituting $s_*$, minimize
+the team forcing the premise and omitting the conclusion.
+The left part has exactly the two vertices of opposite
+$p$-sign as above, and the right part omits $\partial p$
+only at its root within that pure part. At the full team
+the substituted $Z$ fails. Its witness is a mixed point with
+both pure projections proper and with $j',l$ both false
+on the substituted reading. It cannot have left projection
+$-$, since then $p$ is impossible on mixed successors and
+$j'$ holds. With left projection $+$, the two failures
+express type $5$ for $h$ on a proper right team. Such a team
+needs at least three vertices. Indeed a type $5$ point must
+see both a failure of $h$ with $h$ dense and a point where
+$h$ is impossible. A two-vertex team cannot have these
+successors, since the dense failure would have to be the
+whole team. Thus at least four right vertices are needed.
+The last column of the table gives a refutation with exactly
+four. The conclusion is false only at the full team and $Z$
+fails there by the indicated triple. The premise holds,
+proving sharpness.
+\end{proof}
+
+\section{Why the input restriction matters}
+
+The same unrestricted substitution \eqref{new} is not an
+instance of any of the four maps \eqref{maps}, even allowing
+arbitrary inputs for the first letter and keeping $q$ fixed.
+For any term $s$ put
+\[
+                  R(s)=\bigvee_{i\in\{a,b,f,d\}}(r_i(s)\to s).
+\]
+Idempotence of the four maps holds without the density premise,
+by the same proof given above. An instance of one of them
+therefore makes $R$ a theorem. We show that $R(s_*)$ fails
+on a simplex with five vertices.
+
+Use $+,-$ on the left and $1,2,3$ on the right. Take $q$ true
+on the pure left only. Give $p$ the same pure values as in the
+proof of Theorem~\ref{six}. On mixed teams make $p$ true
+exactly at the two edges $\{+,1\},\{+,2\}$. The two whole
+pure sides witness failure of the first two implications.
+The edge $\{-,1\}$ witnesses failure for $r_f$, and the triple
+$\{+,1,2\}$ for $r_d$. Thus all four implications fail
+at the full team, as claimed.
+
+Five vertices are necessary even for failure of $R(s)$ with
+any dense value $s$ on a simplex. The first two failures
+require a pure omission on each side, so each has at least
+two vertices. A witness for $r_d$ has both pure projections
+positive and is mixed with at least three vertices, since on
+a mixed edge $j_s$ entails $s$. Both projections are proper.
+One side therefore has at least three vertices.
+
+Under a dense input \eqref{new} reduces to $p\lor C$,
+so there is no tension with Theorem~\ref{factor}. The
+unrestricted example keeps the parameter fixed and uses no
+extra letters. It shows why the four-element classification
+cannot by itself settle the full structural completeness
+question.
+
+\section{How much freedom a counter-substitution needs}
+
+The previous section concerned substitutions proving $F$.
+A different task is to prove its premise while keeping its
+conclusion unproved. Call this a witness for a missing
+implication. In this section $q$ remains fixed and counts
+as one of the available regular parameters.
+
+\begin{theorem}\label{threshold}
+No Medvedev theorem $F$ of \eqref{family} has a witness in
+$H$ with first image $s(p,C)$, even for arbitrary input $p$.
+If $H\subsetneq\ML$, some such theorem has a witness with
+first image $s(\partial p,C,\neg\neg r)$. Thus among witnesses
+with one varying letter and fixed output parameter $C$, the
+least total number of regular parameters for a separation is
+two, when a separation exists.
+\end{theorem}
+
+\begin{proof}
+Suppose the premise becomes a theorem of $H$ but $F_0$
+does not. With $s(p,C)$ there must be an omission of $s$
+on each pure side. At a pure point the entire cone has
+constant $C$ and $s$ reduces to a formula of $p$ alone.
+Each of these two unary failures has a simplex realization,
+by the unary Scott calculation in \cite{vertices} (the five
+types are realized on at most three vertices). Place the two
+simplices on disjoint faces, give $q$ the first pure side,
+and extend $p$ by false at mixed teams. This simplex omits the
+substituted $F_0$ at its root. It forces the substituted premise
+since $H\subseteq\ML$, contradicting $F\in\ML$.
+
+For sufficiency we give explicit terms. By the dense and regular
+reduction in \cite{review} choose
+\[
+           A(u,r)=\neg\neg u\to L(u,\neg\neg r)
+                                  \quad\text{in }\ML\setminus H .
+\]
+Put $R=\neg\neg r$ and
+\[
+    B(u,v)=\bigl(\neg\neg u\land(v\to u)\bigr)
+                         \to L(u,\neg\neg v).
+\]
+Then $B\in\ML$ by substituting $v$ for $r$ in $A$ and
+adding the hypothesis $v\to u$. Moreover
+$B(u,u\land R)$ is intuitionistically equivalent to $A(u,r)$,
+since under $\neg\neg u$ the double negation of $u\land R$
+is $R$.
+
+We use the single-restriction test of \cite[equation (33)]{review}.
+For clarity, in its output language set
+\[
+ \begin{aligned}
+ h&=I\to p,& E&=I\lor h,& w&=e\lor p,\\
+ l&=(p\to e)\to e,& j'&=l\to w,&
+ [D]&=E\lor(h\to(e\lor D)),\\
+ P&=[j'],& S&=[j'\lor l].
+ \end{aligned}
+\]
+Translate $B$ by replacing $u,v,\bot$ by $S,P,E$ and preserving
+binary connectives. Write $B^\circ$ for the translation. Take
+\[
+          F=\bigl(\neg\neg p\land(B^\circ\to F_0)\bigr)\to F_0 .
+\]
+Indeed $F\in\ML$. In a minimal witnessing team for a refutation
+both pure parts omit $p$ at their roots alone. The subteams
+omitting $E$ retain the full $I$-part and a nonempty subset
+of the $C$-part. They form a simplex. The translation evaluates
+$B$ on it, contradicting the failure of $B^\circ$ at its root.
+
+Write $u_0=\partial p$, $v_0=u_0\land R$,
+$b_0=u_0\lor B(u_0,v_0)$ and
+\[
+         G_+=I\land R,\qquad G_-=I\land\neg R,\qquad
+         D_+=G_+\to u_0 .
+\]
+The proposed first image is
+\begin{equation}\label{star}
+\begin{split}
+ s={}&(C\land b_0)\\
+ &{}\lor\bigl(I\land(\neg G_+\lor\neg G_-\lor D_+)\bigr)\\
+ &{}\lor\bigl(\neg G_-\land
+          ((C\to v_0)\lor(D_+\land(C\to u_0)))\bigr).
+\end{split}
+\end{equation}
+
+Here are details verifying the substitution. In the free
+canonical frame use the partition into $C,G_+,G_-$ on
+terminals. Pass to the three available least restrictions,
+deleting absent components. Keep the first restriction
+unchanged, map the second to a two-point chain by the truth
+of $u_0$, and map the third to a singleton. The result is a
+bounded surjection onto the product with deletion of the
+$C$-cone, the chain and the singleton. Indeed complementary
+regular restrictions admit independent advances by the
+pasting lemma \cite{vertices}, applied twice. The chain map
+is bounded by density of $u_0$, and its lower point occurs
+since $G_+\to u_0$ fails on a two-vertex simplex with $q$
+false, $r$ true and $p$ true only at the vertices. Call the
+chain points $0<1$ and the singleton $-$. The regular
+output parameter is exactly the pure first side.
+
+At the first component $x$ alone the value of \eqref{star}
+is $b_0(x)$. On the other two components together, regarded
+as the exterior side, it fails just at their joint root
+$(0,-)$. At mixed points containing $x$ its values are
+\[
+\begin{array}{c|ccc}
+ \text{exterior state}&1\text{ alone}&0\text{ alone}
+                           &\text{any state retaining }-\\ \hline
+ s&u_0(x)&v_0(x)&0 .
+\end{array}
+\]
+This is immediate by least restriction in the displayed
+implications of \eqref{star}. The active points omitting
+$E$ after substitution are just $(x,0,-)$. At them $F_0$
+reads $b_0(x)$. The tests $S,P$ read $u_0(x),v_0(x)$.
+For the latter assertion, both positive chain slices force
+$l$ by density of $u_0$ and the advance $0<1$. Thus $j'$
+there reads the first output itself. On the singleton $-$
+alone in the exterior the output is impossible in the
+mixed order. On the proper exterior state $(1,-)$, $l$
+fails and $j'$ tests $u_0(x)$ on the surviving positive
+slice. This gives both readings.
+
+The first output is dense, and $B^\circ\to F_0$ holds
+throughout since $B(u_0,v_0)\le b_0$ on the active copy and
+$F_0$ holds off it. At the least $C$-point $B(u_0,v_0)$
+fails. Otherwise $C\to B(u_0,v_0)$ would be a theorem of
+$H$ and setting $q=\top$ would give $A(\partial p,r)\in H$,
+hence $A(p,r)\in H$. Also $u_0\to B(u_0,v_0)$ belongs to
+$H$, since $L(\top,R)$ does by unary agreement and on a
+cone forcing $u_0$ it is the required conclusion. Consequently
+$b_0$ fails there. The product root omits $F_0$. Pullback
+along the bounded map proves that \eqref{star} is a witness.
+\end{proof}
+
+This threshold concerns the first image written in the
+varying letter and regular parameters only. An ordinary
+occurrence of $q$ in that image carries more information
+than $C$. The two-ordinary-letter construction in
+\cite[equation (34) and its proof]{review} makes use of
+that extra information.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{woj} P. Wojtylak, \emph{On a problem of H. Friedman
+and its solution by T. Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{vertices} \emph{Eight vertices for a two-colour fragment
+of the Medvedev uniqueness problem}, companion research note,
+\texttt{ml-eight-vertices.tex}.
+\bibitem{lift} \emph{Lifting valuations on finite simplices
+and the uniqueness of Medvedev logic}, companion research note,
+\texttt{ml-simplex-lifting.tex}.
+\bibitem{eight} \emph{One eight-point valuation for the uniqueness
+of Medvedev logic}, companion research note,
+\texttt{ml-eight-points.tex}.
+\bibitem{directed} \emph{Simultaneous realization on two-terminal
+orders in the Medvedev uniqueness problem}, companion research note,
+\texttt{ml-directed.tex}.
+\bibitem{review} \emph{Finite frames and free algebras in
+Friedman's Problem 41}, companion research note,
+\texttt{friedman41-followup-review.tex}.
+\end{thebibliography}
+\end{document}

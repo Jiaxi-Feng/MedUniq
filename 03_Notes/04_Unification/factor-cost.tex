@@ -1,0 +1,871 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={How many factors are needed to refute a formula?},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}Counting factors}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 27 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Req}{\mathcal J}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\Ter}{\operatorname{Ter}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\nil}{\mathord{\partial}}
+\newcommand{\rr}{\mathbin{\upharpoonright}}
+\newcommand{\st}{\mathbin{\ast}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\rightI}{\mathcal R_I}
+\newcommand{\finit}{\mathcal W}
+\newcommand{\extcl}{\mathcal E_I}
+\newcommand{\univI}{T_I}
+\newcommand{\fml}{\mathcal L}
+\newcommand{\al}{\Sigma}
+\newcommand{\mo}{m_i}
+\newcommand{\kw}{k}
+\newcommand{\oi}{\overline i}
+\newcommand{\RI}{\mathcal R_i}
+\newcommand{\vis}{\mathcal V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cw}{\operatorname{cw}}
+\newcommand{\ord}{\mathcal O}
+\newcommand{\RG}{\mathcal R_G}
+\newcommand{\EG}{\mathcal E_G}
+\newcommand{\TG}{T_G}
+\newcommand{\mg}{m_G}
+\newcommand{\cls}{\mathcal C}
+\newcommand{\fs}{\mathcal S}
+\newcommand{\paral}{\mathrel{\Vert}}
+\newcommand{\ade}{\mathord{+}}
+\newcommand{\terset}{D}
+\newcommand{\full}{K}
+\newcommand{\tc}{\mu}
+\newcommand{\ineq}{\mathrel{\not\le}}
+\newcommand{\ep}{\mathcal E}
+\newcommand{\proj}{\rho}
+\newcommand{\rk}{\lambda}
+\newcommand{\rrf}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Max}{\operatorname{Max}}
+\newcommand{\amin}{a_*}
+\newcommand{\bmin}{b_*}
+\newcommand{\ma}{\mathcal M}
+\newcommand{\ca}{\mathcal A}
+\newcommand{\cb}{\mathcal B}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\Min}{\operatorname{Min}}
+\newcommand{\bx}{\mathsf X}
+\newcommand{\by}{\mathsf Y}
+\newcommand{\bp}{\mathsf P}
+\newcommand{\bq}{\mathsf Q}
+\newcommand{\bn}{\mathsf N}
+\newcommand{\bb}{\mathsf B}
+\newcommand{\nr}[1]{\neg_{#1}}
+\newcommand{\HG}{H_0}
+\newcommand{\pro}{\mathbin{\odot}}
+\newcommand{\ii}{\mathsf I}
+\newcommand{\jj}{\mathsf J}
+\newcommand{\mone}{m}
+\newcommand{\fail}{\not\Vdash}
+\newcommand{\fla}{\mathsf T}
+\newcommand{\Sb}{\mathcal S}
+\newcommand{\pen}{\mathcal P}
+\newcommand{\htest}{\mathsf H}
+\newcommand{\br}[1]{[#1]}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ax}{\mathsf A}
+\newcommand{\tp}{\mathrm{tp}}
+\newcommand{\NW}{\mathsf W}
+\newcommand{\halt}{\mathbf 0'}
+\newcommand{\data}{\mathsf D}
+\newcommand{\slot}{\mathsf S}
+\newcommand{\aux}{\mathsf L}
+\newcommand{\HH}{\mathsf{H}}
+\newcommand{\VV}{\mathsf{V}}
+\newcommand{\TT}{\mathsf{T}}
+\newcommand{\FR}{\mathsf{F}}
+\newcommand{\CPC}{\mathsf{CPC}}
+\newcommand{\FP}{\mathsf{A}^{\flat}}
+\newcommand{\leg}{\mathsf{Leg}}
+\newcommand{\gen}{\mathcal{W}}
+\newcommand{\dd}{\delta}
+\newcommand{\cst}{\operatorname{cost}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\KP}{\mathsf{KP}}
+\newcommand{\om}{\mathrel{\not\Vdash}}
+\newcommand{\ham}{\mathbin{\#}}
+\newcommand{\gd}{G}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 27 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries How many factors are needed to refute a formula?\par}
+\vspace{5pt}
+{\large\color{slate}Substitutions, finite simplex models and principal intervals\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. On finite products with deletion, allow
+arbitrary clopen persistent valuations. Suppose that for each of
+several formulas there is a uniform bound on the number of factors
+one must retain to witness a failure. Substituting those formulas
+into \emph{any} Medvedev theorem gives a theorem of $H$. We show that finiteness is equivalent both to termination
+of a substitution procedure and to a test in the interval of the
+countable free algebra above the given formula. The case of one
+factor is precisely interval validity of Kreisel--Putnam.
+The argument combines the splitting lemma of \cite{width} with
+the substitution tree of \cite{right}.
+
+\section{The assertions}
+
+A space here is a nonempty rooted second-countable Esakia space
+validating $H$ on its clopen upsets. We use inclusion of information
+as the order. In a product with deletion, denoted by $\pro$, a
+point has a nonempty set of retained coordinates, each carrying a
+point of its factor. Extensions can advance coordinates independently
+and discard any of them while keeping at least one. The root retains
+all roots. Each piece with fixed retained coordinates is clopen,
+with its product topology. We recall the facts ensuring that these
+products are spaces in Section~\ref{facts}.
+
+\begin{definition}
+A valued product of $n$ spaces is \emph{critical for $A$} if $A$
+fails at its root and holds at the root of each nonempty proper
+subproduct with the inherited valuation. Put
+\[
+       \cst(A)=\sup\{n:\text{some product of $n$ spaces is
+                               critical for } A\}.
+\]
+Use zero for the empty supremum. The valuation is any assignment
+of clopen upsets on the product. In particular, values on a
+mixed piece can differ from the conjunction of the pure values.
+\end{definition}
+
+The cost is at most $k$ exactly when each failure at a product
+root persists on some nonempty subproduct of at most $k$ factors.
+Take a minimal set of retained factors. All formulas at a retained
+tuple are evaluated on its upper cone, so restriction to the
+subproduct does not affect them.
+
+Let $\ML$ be validity on the simplices $M_V$ of nonempty subsets
+of a finite nonempty set $V$, ordered towards smaller sets. The
+subsets are called teams. We use $H\subseteq\ML$ \cite{woj}.
+
+\begin{theorem}\label{transfer}
+If $A_1,\ldots,A_l$ all have finite cost, then
+\[
+      T(p_1,\ldots,p_l)\in\ML
+        \quad\Longrightarrow\quad T(A_1,\ldots,A_l)\in H.
+\]
+The subalgebra of all elements of finite cost in the countably
+generated free $H$-algebra has logic precisely $\ML$. Finite cost is equivalent to well-foundedness in
+Definition~\ref{defrel}.
+\end{theorem}
+
+The letters in the $A_i$ may overlap. The theorem allows ordinary
+parameters that are regular, since a negation has cost at most
+one. The cost is the width of \cite{width}, here for formula tests.
+A raw letter has infinite cost. Already on a simplex of any
+size at least two, make it true exactly on proper teams.
+
+A second result gives a sufficient condition for finite cost by
+testing one formula in the interval $[a,1]$, where $a$ is represented
+by $A$. The interval has bottom $a$ and inherits the three binary
+operations. For $m\ge3$ put
+\begin{align*}
+ E_m&=\bigwedge_{i<j\le m}\neg(p_i\land p_j),&
+ D&=\neg p_1\lor\neg p_2,\\
+ \gd_m&=\left(E_m\land
+           \left(\left(\bigvee_{j=3}^m\neg p_j\right)\to D\right)
+                                                           \right)\to D .
+\end{align*}
+Here pair indices start at one. Every $\gd_m$ is a theorem
+of $\ML$. At a failure with the outer premise true, take one
+vertex forcing $p_1$ and one forcing $p_2$. Their pair omits $D$
+and forces $\neg p_j$ for each $j\ge3$, a contradiction.
+
+\begin{theorem}\label{interval}
+If $[a,1]$ in the countable free $H$-algebra validates $\gd_m$,
+then $2^{\cst(A)}<m$. Conversely, for $k=\cst(A)<\infty$
+the interval validates $\gd_m$ whenever $m>\binom{2k}{k}$. The following three conditions are equivalent:
+\begin{enumerate}[label=(\roman*)]
+\item the interval validates the Kreisel--Putnam axiom,
+\item the interval validates $\gd_3$,
+\item $\cst(A)\le1$.
+\end{enumerate}
+\end{theorem}
+
+Thus the interval axiom forces preservation of $A$ under
+forming products from factors satisfying $A$, even with
+arbitrary compatible mixed valuations. This is stronger than
+the usual product condition for a fixed conjunction valuation.
+
+\section{Products and the tests obtained from a context}\label{facts}
+
+Write $X$ for the space of prime theories of the countably
+generated free $H$-algebra. We use the following standard facts
+and the product argument in \cite{root,blocks}. Basic clopens
+are finite truth and omission tests. Compactness follows by
+putting the closed conditions for prime filters in a Boolean
+cube. The truth lemma for implication follows by prime filter
+extension. The downclosure of $[B]\setminus[C]$ is the complement
+of $[B\to C]$, giving the Esakia property. A clopen upset is
+defined by a formula, by order separation and compactness.
+Disjunction gives the least point $o=H$.
+
+Every space as defined above has a continuous bounded map onto
+its image in $X$ for each clopen valuation, by taking theories.
+Here bounded means increasing and mapping each upper cone onto
+the upper cone of the image. A missing extension could be
+separated from the compact image of the cone by a basic
+neighbourhood $[B]\setminus[C]$, contradicting the implication
+test. Valuing the letters by a list of all clopen upsets gives
+a homeomorphism and order isomorphism onto a principal cone,
+since the space is second-countable and compact. The same
+argument for an arbitrary substitution $\gamma$ shows that
+$x\mapsto\gamma^{-1}x$ lifts extensions. Principal cones of
+$X$ validate $H$, since each clopen upset on a cone is the
+restriction of a formula upset by compactness and order separation.
+
+We recall the product lemma to specify its use here. In a free
+space with an extra bit $t$, the least restrictions to the
+two guards $\neg t,\neg\neg t$ exist when consistent by
+Kreisel--Putnam. For an inconsistent guard use absence.
+The two restrictions admit independent advances and deletions
+by the strong union scheme
+\[
+ (((\neg B\to C)\land(\neg C\to B))\to(D\lor E))
+                    \to((B\to D)\lor(C\to E)).
+\]
+Both schemes follow from structural completeness and disjunction.
+For a proof with the compactness argument lifting the two
+advances see \cite[Section 5]{root}. After forgetting $t$,
+the two restrictions give a continuous bounded surjection onto
+$X\pro X$. The argument works on a countable alphabet, since
+each test is finite. Taking cones and iterating gives validity
+of $H$ on finite products of spaces. These are again Esakia
+spaces. On each piece, clopens are finite unions of clopen
+rectangles, and downclosures are computed by coordinate
+downclosures, allowing deleted coordinates.
+
+With each letter evaluated by conjunction of the retained values,
+take the theory at a product root of cones of $x,y\in X$.
+Write it as $x\st y$. This product is continuous, increasing,
+associative, commutative and below each factor. Continuity
+follows by using the theory map on $X\pro X$. Boundedness gives
+\[
+ \up(x\st y)=\up x\ \cup\ \up y\
+                   \cup\{z\st u:z\ge x,\ u\ge y\}.
+\]
+Products of bounded maps are bounded by independent lifting.
+Grouping three factors with the conjunction valuation therefore
+proves associativity. In particular these computations apply
+when one factor is a valued product with an arbitrary internal
+valuation.
+
+For $z\in X$ and a formula $B$ define the formula $B_z$
+up to $H$-equivalence by
+\[
+                         B_z\in x\quad\Longleftrightarrow\quad
+                         B\in x\st z .
+\]
+The right side is a clopen upset in $x$. Only finitely many
+$B_z$ occur up to equivalence, since the test is clopen on
+the compact square, hence a finite union of clopen rectangles.
+Also $B_z\to B\in H$. For $z$ satisfying $B$ put
+\[
+                         \dd_z B=B\to B_z .
+\]
+If a product already satisfies $B$ and a single coordinate
+is about to be replaced, the other coordinates supply such a
+context $z$.
+
+\begin{definition}\label{defrel}
+Work modulo $H$-equivalence. Draw a step from $A$ to $D$ if
+there is a substitution $\sigma$ and a point $z$ such that
+\[
+       B=\sigma A,\qquad B\in z,\qquad
+                        D=\dd_z B,\qquad D\notin H.
+\]
+Say $A$ is well-founded for these steps if no infinite sequence
+of steps starts at $A$. Give a theorem rank zero. For a
+well-founded non-theorem let $r(A)$ be the supremum of $1$ and
+all $r(D)+1$ over the steps from $A$.
+\end{definition}
+
+The steps from $\tau A$ are among those from $A$, by composing
+substitutions. Hence substitution preserves well-foundedness
+and cannot increase rank. This observation is needed because
+substitutions in general do not commute with $\st$.
+
+\section{How the number of factors decreases}
+
+\begin{lemma}\label{drop}
+If $\cst(A)=k<\infty$, then $A$ is well-founded and $r(A)=k$.
+Conversely a finite rank implies finite cost.
+\end{lemma}
+\begin{proof}
+We recall the decrease from \cite[Section 3]{width}, then
+prove the converse estimate. Cost cannot increase under substitution. In a product the
+substitution gives another clopen valuation and its values
+restrict unchanged to each subproduct. Cost zero means $H$-theorem
+by testing the single space $X$.
+
+Consider a step with $B=\sigma A$, and a critical $n$-factor
+product for $\dd_z B$. Advance the root to a witness forcing
+$B$ and omitting $B_z$. No factor disappears, by criticality.
+Take the cones at the advanced coordinates, with the inherited
+valuation on their product. Its root forces $B$. Now append
+$\up z$ with its canonical valuation. On mixed points use
+conjunction \emph{between the whole old product and this one
+new factor}. The new root omits $B$ by the definition of $B_z$
+and boundedness of theory maps. Each old subproduct forces $B$,
+and the new factor does too. Each proper nonempty part of the old
+factors forces $\dd_z B$ as well as $B$, so it forces $B_z$.
+Together with the added factor it therefore forces $B$. This
+is a critical product of $n+1$ factors for $B$. It follows that
+\[
+                   \cst(\dd_z B)+1\le\cst(A)
+\]
+whenever the step exists and the right side is finite. Induction
+gives well-foundedness and $r(A)\le k$.
+
+For the reverse bound one must account for arbitrary mixed values.
+In a critical product of $n\ge2$ spaces, name the available clopen
+upsets separately on each pure factor by fresh raw letters.
+Give each factor its own fresh bit, true everywhere on that
+factor and false on the others. Extend all raw values by
+conjunction. Every original clopen upset is definable by a term
+in this new valuation. Here are the details.
+
+Write $g_I$ for the double negation of the disjunction of the
+bits for a set $I$ of factors. It says precisely that only
+indices in $I$ are retained, by passage to pure points. For
+a nonempty piece $I$, the intersection with the original upset
+is a finite union of rectangles of clopen upsets. Indeed any
+member is separated from each nonmember on that piece by a
+clopen upset in a single coordinate. Use compactness of the
+nonmembers and then of the members. A rectangle with coordinate
+names $b_i$ gives the formula
+\[
+                    g_I\land\bigwedge_{i\in I}
+                                 (g_{\{i\}}\to b_i).
+\]
+It reads the rectangle and all its projections to nonempty
+subpieces. Those projections belong to the original upset by
+persistence under deletion. Empty rectangles can be discarded.
+The disjunction over all pieces and rectangles gives the term.
+
+Thus for some substitution $B=\sigma A$ the original critical
+test is read exactly under raw conjunction. Take $z$ to be the
+theory of the last factor. On the product of the first $n-1$,
+$B$ holds but $B_z$ fails at the root. On each proper nonempty
+subproduct $B_z$ holds since we can restore the last factor
+without using all $n$. This is a critical product of $n-1$ for
+$\dd_z B$ and gives a step. Induction on $n$ shows that any
+well-founded $A$ admitting a critical product of $n$ factors
+has rank at least $n$. The case $n=1$ is the non-theorem case.
+\end{proof}
+
+Finite cost is closed under all binary connectives. For
+conjunction take the maximum of the costs and for disjunction
+take their sum, retaining the union of the two failing subproducts.
+For an implication keep the bound for the consequent. Advance
+to a witness, keep a failing subproduct for the consequent
+there, and use the original coordinates on the same indices.
+The witness still forces the antecedent by persistence.
+These bounds explain the special case of right formulas in
+\cite{right}, generated from constants by meets, joins and
+implications with arbitrary antecedents.
+
+
+\section{Infinite cost gives an infinite sequence}\label{chain}
+
+Two features of \cite[Sections 1--2]{width} will be useful.
+In a free space on a finite alphabet call a point \emph{ordinary}
+if it contains every Medvedev theorem on that alphabet. It is
+then approximable on each finite list by a valued simplex.
+Indeed otherwise the implication excluding the finite pattern
+would be such a theorem. Conversely, approximation implies
+ordinariness. A cone at an ordinary point validates $\ML$ under
+all clopen upset valuations by substituting formulas for those
+upsets. Products of such cones validate $\ML$ by the same
+product argument with $H=\ML$.
+
+For any valuation on a product, the factor spaces can be
+replaced by cones in free spaces on finite alphabets for
+finitely many letter values. Use the separate clopen upset
+tests in the rectangle description in Lemma~\ref{drop}.
+The maps to their theories are bounded surjections onto
+the respective cones. The given valuations descend to the
+product by the same description. Thus the cost agrees with
+the finite-alphabet width of \cite{width}.
+
+We use the splitting lemma of \cite[Section 2]{width} in
+the following precise form. At an isolated least point of
+a nonordinary free cone suppose a finite increasing record is
+required just there, with finitely many requirements to see
+specified sets of records, each imposed at all occurrences
+of a designated record. If the initial record occurs only at
+that point, the record system can be realized on a product
+of two free cones with the initial record occurring exactly
+at the joint root. All record fibres are clopen. For the
+application below the records are the truth bits of the
+subformulas of two formulas. Keep their actual range, so the
+lattice clauses and modus ponens hold. Each omitted implication
+requires access to a record with its antecedent true and its
+consequent false. These tests force the intended truth table
+by induction under any new realization.
+
+\begin{proposition}\label{infinite}
+Every formula of infinite cost starts an infinite sequence
+of steps of Definition~\ref{defrel}. In particular there are
+no infinite ordinal ranks in this definition.
+\end{proposition}
+\begin{proof}
+Consider first the following property of $A$:
+\begin{quote}
+On some finite alphabet containing its letters, there is a
+nonordinary point maximal among omissions of $A$.
+\end{quote}
+Choose such a point $x$ and a Medvedev theorem $L$ omitted
+there. On its cone the point is isolated by the omission
+of $A$. Apply the splitting lemma to $A,L$. The resulting
+two-factor product omits $A$ only at its root and omits $L$
+there too. At least one factor has nonordinary root, since
+otherwise the product validates $\ML$. Make it the first.
+
+Encode the product values of the letters of $A$ by substitution
+as in Lemma~\ref{drop}. In addition keep a disjoint copy of
+the first factor alphabet with its canonical readings on that
+factor. Let $B=\sigma A$ and take $z$ the raw theory of the
+second root. Then $\dd_z B$ fails at the first root and holds
+at every strict extension in its cone. Indeed the pure first
+factor satisfies $B$ and its combination with the second root
+satisfies $B$ everywhere except at the joint root. The theory
+of the first root on the finite raw alphabet is nonordinary
+by the retained copy, and maximal for the omission by boundedness
+of its theory map. Here one may extend the raw valuations by
+constant values on unused letters in defining $z$. The slice
+$B_z$ uses only the finite raw alphabet, since the preceding
+construction of slices applies already in that finite free
+space. This gives a step to a formula with the same property,
+so the process can continue indefinitely.
+
+If this property fails and the cost is infinite, there are
+arbitrarily large simplices with $A$ false only at the whole
+team. To see this, take a critical product of size $n$ and
+add a distinct bit for each factor as in Lemma~\ref{drop}.
+The test that missing any specified colour restores $A$
+holds throughout. Go to its theory in the finite alphabet
+and maximize the omission of $A$. At this ordinary point all
+these tests persist. Approximate the finite pattern by a
+simplex, retaining also the truth of the Boolean partition
+at terminals by a double negation. In a minimal failing team
+all $n$ colours must occur.
+
+We show that this last unboundedness also passes to a single
+step. Select simplices of unbounded sizes and distinguish one
+vertex of the same Boolean mask $\lambda$ in each, passing to
+a subfamily. Keep the sizes at least two. Regard a simplex as
+the product of the remaining simplex and that vertex. On the
+first factor give a fresh bit $t$ the value true everywhere
+and take fresh letters $u_p,v_p$ for the old pure and mixed
+readings of $p$ there. On the last vertex put all these raw
+letters false, including $t$. Use the same substitution on
+all these products, with $g=\neg\neg t$ and $h=\neg t$:
+\[
+ \sigma p=(g\land u_p)\lor(h\land\lambda(p))
+      \lor\big((g\to v_p)\land(g\to u_p)\land(h\to\lambda(p))\big).
+\]
+Each bit of $\lambda$ is a truth constant. The mixed term
+reads $v_p$ there by persistence of the original assignment.
+On the pure pieces the other conditions prevent any extra
+truth. Thus all original values are recovered. For $B=\sigma A$
+the raw point $z$ of the last vertex is now fixed. As before,
+$\dd_z B$ fails just on the whole remaining simplex. Its minimal
+failing teams have unbounded size, so this step can be repeated.
+\end{proof}
+
+By Lemma~\ref{drop} and Proposition~\ref{infinite}, the rank
+when defined is just the finite cost. In particular the
+well-founded formulas form a subalgebra. The argument also gives
+\begin{equation}\label{ag}
+                 \cst(A)<\infty,\quad A\in\ML
+                                \quad\Longrightarrow\quad A\in H .
+\end{equation}
+Indeed a non-theorem admits a maximal omission on its finite
+alphabet. It must be ordinary, by the first part of the proof
+and Lemma~\ref{drop}. This recovers the formula case of
+\cite[Theorem 1]{width}.
+
+\paragraph{Finite records for replacement.}
+For a formula $B$ write $\mathcal D(B)$ for all the distinct
+non-theorems $\dd_z B$ with $B\in z$, up to equivalence.
+This is finite. If $B$ holds at a nonempty product of points,
+record at each factor $B$ and all members of $\mathcal D(B)$
+true there. Replacing the factors by any points with their
+respective recorded truths preserves $B$ on the product.
+Indeed change them one at a time. With other factors present,
+their current product $z$ satisfies $B$ by deletion. The old
+coordinate satisfies $B_z$, hence $\dd_z B$. The new coordinate
+satisfies $B$ and $\dd_z B$, hence $B_z$. With no other factor,
+$B$ alone suffices. This argument works with any number of
+factors using the very same finite family of tests.
+
+\section{Recovering a simplex}\label{tree}
+
+The transfer implication of Theorem~\ref{transfer} already
+follows from \eqref{ag}, since $T(A_1,\ldots,A_l)$ itself has
+finite cost. This section gives an independent proof of that
+implication without the splitting lemma. It realizes all the
+subformula observations together using only the ranks.
+
+Suppose $T(A_1,\ldots,A_l)\notin H$ and all the $A_i$ are
+well-founded. Take a representative of each subformula of $T$
+after the indicated substitution, keeping its parse position.
+These form the output list. They are well-founded by
+the connective bounds in Section~3. It suffices to realize the list on a simplex
+with independent letters $p_i$ in place of $A_i$.
+
+We give the tree argument since the choice of requests is
+important. It follows the construction of \cite{right}. A finite
+type consists of truths on a specified finite alphabet up to a
+specified implication depth, taken up to equivalence. There are
+finitely many such tests. At depth zero use lattice combinations
+of the letters and constants, and at each next depth include
+arrows from the previous depth as additional generators for
+lattice combinations. Write $x\preceq y$ for inclusion of such
+types. Inclusion is preserved by products with conjunction on
+letters. Indeed every successor of $y$ can be matched above $x$
+with exactly the same preceding-depth type, since a missing type
+is excluded by an implication between the conjunction of its
+truths and the disjunction of its omissions. Thus successors
+of a larger product can be matched in the smaller one by
+matching each retained coordinate independently. Induction,
+starting with the atomic values, proves the assertion.
+
+\subsection{Building a finite tree of substitutions}
+
+Each node $v$ has its own input formulas, a finite list of
+requests, and a finite type order $\preceq_v$. Each request
+is a finite set of well-founded formulas required together.
+At the root the type is large enough for the whole output list.
+For every implication in this list start a singleton request on
+its antecedent. A child edge carries a substitution $\gamma$.
+Choose the child type large enough for the $\gamma$-images of
+all parent type representatives. Taking inverse images under
+$\gamma$ then preserves type inclusion from child to parent.
+
+At each node remove the theorems in each request and discard
+empty requests. For each remaining request $D$ and each realized
+node type of a point $y$ containing $D$, choose a child with
+$\gamma^{-1}o$ containing $D$ and of precisely this type.
+To obtain $\gamma$, take the conjunction of $D$ and the true
+type representatives, and the disjunction of the omitted
+representatives. The implication from the former to the latter
+fails at $y$. Structural completeness makes the former true
+at $o$ under a substitution and leaves the latter false there.
+
+Down \emph{each} child edge pass, for every remaining $D$, all
+requests
+\begin{equation}\label{inherit}
+      \gamma(D\cup L),\qquad
+            L\subseteq\bigcup_{B\in D}\mathcal D(B).
+\end{equation}
+Keep their ancestry, even for identical requests. All images of
+the original $D$ have rank at most its old maximum. Each new
+member from $L$ has strictly smaller rank. The same substitutions
+apply to all requests on that edge.
+
+This finitely branching tree is finite. Otherwise take an
+infinite branch. Infinitely many edges would be selected for
+descendants of one initial request. Among all requests with
+infinitely many such selections on the branch take one of
+least maximum rank $\alpha$. At the first edge selected for it
+or any descendant, all of its original members become theorems
+under the composite substitution so far. Indeed each was
+carried on in every descendant until it became a theorem.
+Every surviving descendant at the new node now has maximum
+rank strictly below $\alpha$. There are finitely many at this
+node, one with infinitely many further selections. This is a
+contradiction.
+
+\subsection{Reading the tree on teams}
+
+Give each node one distinct vertex. Let $B_v$ be the block of
+vertices of its subtree. For $\emp\ne Y\subseteq B_v$ define
+$t_v(Y)\in X$ as follows. Use $o$ on the whole block. On a
+proper team take the product of the following nonempty parts:
+\begin{itemize}
+\item a fixed terminal point for the node vertex, if present,
+\item $\gamma^{-1}t_w(Y\cap B_w)$ for each child $w$ whose
+      block meets $Y$, using the substitution of its edge.
+\end{itemize}
+The reading is increasing towards smaller teams. This follows
+inductively by the product order and deletion, and $o$ is
+least. At the root write simply $h(Y)$.
+
+We claim that for any request $D$ received by $v$, if
+$y\ge t_v(Y)$ contains $D$, some nonempty $Z\subseteq Y$ satisfies
+\begin{equation}\label{lift}
+                 D\subseteq t_v(Z),\qquad t_v(Z)\preceq_v y .
+\end{equation}
+Induct upwards from the leaves. Remove theorems first. If no
+conditions remain take $Z=Y$. On a whole block use the whole
+child block chosen for $D$ and the type of $y$. It is proper
+since the vertex of $v$ lies outside it.
+
+On a proper team lift $y$ to an advance of its product, allowing
+deletions. For each retained factor record $D$ and the true tests
+in the union in \eqref{inherit}. The first set is true on
+every retained coordinate by persistence. A retained node
+vertex is unchanged because its point is terminal. In each
+retained child lift the advanced point through the inverse
+substitution map. The recorded truths give precisely one of
+the requests sent to that child, after applying $\gamma$.
+By induction obtain a nonempty subteam there with those truths
+and type included in the lifted type. The image type is included
+in the desired parent type for this factor. Take the union
+of the subteams and the retained node vertex if any. This is
+still proper. Type inclusion follows by the product calculation,
+and all members of $D$ hold by the finite replacement argument
+of Section~4. This proves \eqref{lift}.
+
+On the root block let $p_i$ hold at $Y$ just when $A_i\in h(Y)$.
+Induction on $T$ gives exact agreement with every output
+subformula on every team. The forward implication case uses
+persistence. For a missing implication at $h(Y)$ choose an
+extension $y$ containing its antecedent and omitting its
+consequent. Apply \eqref{lift} to the antecedent. The consequent
+is still omitted by type inclusion. Induction on the subformulas
+now gives the required witness at the new team. In particular
+the whole block refutes $T$, proving the transfer assertion.
+
+For exactness of the two subalgebra logics take a simplex
+refutation and label Boolean assignments of finitely many
+fresh bits onto its vertices. The double negation of a Boolean
+description of each team tests inclusion in that team on the
+simplex with these vertex labels. Join these tests over the teams
+forcing a letter to give its value there. These terms have finite
+cost by the bounds above. The resulting instance still fails
+in $\ML$, hence in $H$. This completes Theorem~\ref{transfer}.
+The construction gives independent values to the $p_i$. It does
+not assert that these values are themselves realizable on the
+simplex as the evaluations of the $A_i$.
+
+\section{The interval test}
+
+\begin{proof}[Proof of Theorem~\ref{interval}]
+For a formula $L$ in fresh letters write $L^A$ for the result
+of replacing bottom with $A$ and each input $p$ with $A\lor p$.
+If $L$ holds in the interval, then $L^A\in H$ by using these
+specific input values. Conversely every assignment of interval
+elements is obtained by substituting for the fresh letters with
+the letters of $A$ fixed. In a space the translation reads $L$
+on the induced order of omissions of $A$ and holds everywhere
+else, by induction on implication.
+
+Take a critical product for $A$ of size $n\ge2$. Choose a
+maximal point omitting $A$ by compactness and closed order.
+All $n$ factors are still present, since deletion gives $A$.
+Pass to the cones of its coordinates. In this smaller product
+$A$ fails at just the full root.
+
+Take two copies of each of these $n$ spaces and their product
+with deletion. On any piece retaining at most one copy per index
+use the original valuation, ignoring the copy labels. On all
+other pieces set all letters of $A$ false. These are clopen
+persistent values. In the order $W$ omitting $A$, each selection
+of one copy per index now gives a maximal point, using exactly
+the roots of those copies. In fact the whole face allowing just
+those copies meets $W$ in that point alone. Thus these $2^n$
+points are clopen in $W$ and each is an upset there.
+
+Choose as the first two points the all-first and all-second
+selections. Their only common predecessor in the new product is
+the full root. If $m\le2^n$, choose any further $m-2$ distinct
+selections and set $p_i$ true just at the corresponding selected
+point in $W$. These are legitimate values for the interval
+test, since adjoining the complement of $W$ gives clopen upsets
+of the whole product. The root omits $D$, and every point
+omitting $D$ must see both first selections, hence is the root.
+There none of the $\neg p_j$ holds. Thus the premise of $\gd_m$
+holds at the root and its conclusion fails. This contradicts
+$\gd_m^A\in H$. The cases $n=0,1$ need no exclusion for $m\ge3$.
+
+For the reverse bound take $k=\cst(A)<\infty$. The case $k=0$
+gives a one-element interval. The translation $\gd_m^A$ has
+finite cost since the outer consequent is a disjunction of
+implications into $A$. Thus by \eqref{ag} it suffices to prove
+it on simplices. In a counterexample take two teams witnessing
+$p_1,p_2$ in the order omitting $A$ and shrink each to a minimal
+omission of $A$. Each has at most $k$ vertices. Their union still
+omits $D$ and hence must see all $m$ labels under the outer
+premise. Shrinking each witness gives $m$ distinct minimal
+omissions by $E_m$. These form an antichain in a set of at most
+$2k$ vertices. There are at most $\binom{2k}{k}$ of them.
+Indeed pad the ground set to $2k$ and take a uniform permutation.
+The events that each specified member is an initial segment
+are disjoint and each has probability at least $1/\binom{2k}{k}$.
+
+Finally Kreisel--Putnam implies $\gd_3$. Applied to the implication
+$\neg p_3\to(\neg p_1\lor\neg p_2)$ it gives one of the two
+corresponding implications. Under $E_3$, either implies its
+respective negation $\neg p_1$ or $\neg p_2$ since $p_i$ implies
+$\neg p_3$ for $i=1,2$. Hence interval validity of Kreisel--Putnam
+bounds the cost by one.
+
+For the converse suppose $\cst(A)\le1$. If the translated
+Kreisel--Putnam axiom fails in $H$, structural completeness gives
+a substitution. Write $a'=\sigma A$ and $P,Q,R$ for the images
+of the three interval inputs, so $a'$ entails each of them.
+We then have
+\[
+  ((P\to a')\to(Q\lor R))\in H,\qquad
+             ((P\to a')\to Q)\lor((P\to a')\to R)\notin H .
+\]
+In $X$ take points $x,y$ both satisfying $P\to a'$ with $Q$
+absent at $x$ and $R$ absent at $y$. On $\up x\pro\up y$
+use the conjunction valuation on raw letters. The root satisfies
+$P\to a'$. Indeed any extension with $P$ true and $a'$ false
+would still omit $a'$ on some retained single coordinate by
+$\cst(a')\le1$, applied to the product of the remaining cones.
+That coordinate still satisfies $P$, a contradiction. But the
+root omits $Q$ and $R$ by the pure projections. This contradicts
+the displayed theorem on an $H$-space and proves the converse.
+\end{proof}
+
+\paragraph{Sharpness.}
+For $k\ge1$ partition Boolean assignments of finitely many bits
+into $k$ nonempty colours and let $A$ say that some colour
+is absent, by a disjunction of the negations of their descriptions.
+It has cost at most $k$, and the simplex with one vertex of each
+colour shows equality. Its interval validates $\gd_{2^k+1}$.
+
+Indeed on any simplex the teams omitting $A$ contain all colours.
+Two teams witnessing $p_1,p_2$ in this induced order can each be
+shrunk to one vertex per colour. Their union contains at most
+$2^k$ transversals. Under $E_m$ any colour label $p_i$ occurring
+above that union is witnessed at a transversal distinct from those
+witnessing the other labels. Thus for $m=2^k+1$ some $p_j$ with
+$j\ge3$ is absent above the union, verifying the implication
+$\gd_m$ on the induced order. Thus $\gd_m^A\in\ML$ and \eqref{ag} gives $\gd_m^A\in H$.
+
+The other bound is sharp too. Use $2k$ colours and let $A$ say
+that fewer than $k$ occur, taking the conjunction over all
+$k$-subsets of the disjunction that some member is missing.
+The cost is again $k$. On a simplex with one vertex of each
+colour the maximal omissions are the $\binom{2k}{k}$ subsets
+of size $k$. Two complementary ones have only the full root
+as a common predecessor. For $3\le m\le\binom{2k}{k}$ the
+same point valuation used above refutes $\gd_m$ in the interval.
+
+\paragraph{An exact test using the ambient guards.}
+For $n\ge2$ fix a partition of assignments of fresh bits into
+$n$ nonempty colours. Let $I_i$ be the negation of the Boolean
+description of colour $i$. Then
+\begin{equation}\label{exact}
+       \cst(A)<n\quad\Longleftrightarrow\quad
+       \left(\bigwedge_{i=1}^n (I_i\to A)\right)\to A\ \in H .
+\end{equation}
+A critical product with at least $n$ factors refutes the formula
+by giving each pure factor a constant colour, using every colour.
+If the cost is less than $n$ the formula has finite cost and
+holds on simplices, since a minimal omission has too few vertices
+to contain all colours. Apply \eqref{ag}. The tests \eqref{exact}
+use the original bottom in their guards. The $\gd_m$ use only
+the internal Heyting operations of the interval.
+
+For example, $\cst(A)\le1$ is equivalent to $\neg\neg A\to A\in H$.
+The reverse implication is the cost bound on negations. In the
+forward direction $\neg\neg A\to A$ has finite cost and is true
+on simplices since every failure of $A$ has a singleton witness.
+This identifies precisely which intervals satisfy Kreisel--Putnam.
+
+\section{What a strict candidate would require}
+
+Suppose $O(p,\neg\neg r)\in\ML$ but $O(s,\neg\neg r)\notin H$.
+By Theorem~\ref{transfer}, $s$ starts an infinite sequence
+\[
+     s=A_0,\quad B_i=\sigma_i A_i,\quad B_i\in z_i,\quad
+         A_{i+1}=B_i\to (B_i)_{z_i}\notin H .
+\]
+Each $A_i$ has infinite cost. Every corresponding interval fails
+\emph{all} the $\gd_m$. Even if a single formula commutes with
+conjunction products, a later substitution can remove that
+property.
+
+More concretely, the companion reduction \cite{multi}, using
+the binary test of \cite{binary}, shows conditionally that a strict
+candidate gives such a binary $s\in\ML$ of the form
+$s_1\lor s_2\lor s_3$ with each $s_i$ multiplicative on
+conjunction products. By the cost bound for joins at least one
+$s_i$ also starts an infinite sequence. The argument does
+not identify that disjunct with the one guaranteed to be in
+$\ML$.
+
+An unrestricted letter $p$ has an infinite sequence even for
+$H=\ML$. Substitute $p\lor q$ and take a Boolean point satisfying
+$q$ but omitting $p$. The mixed formula is $q$, and the
+derivative is equivalent to $p\to q$. This last formula can be
+specialized back to a free letter by setting its antecedent to
+truth, so the step can be repeated. Infinite sequences alone
+do not give a strict candidate. What is missing is to rule one
+out, or to realize a strict logic, with the full outer failure
+and the additional properties of the required inputs.
+
+\begin{thebibliography}{9}
+\small\raggedright\setlength{\itemsep}{2pt}
+\bibitem{woj}P.~Wojtylak, \emph{On a problem of H.~Friedman
+and its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{width}\emph{Essential factors and finite simplex bounds},
+companion draft \texttt{essential-factors.pdf}. The finite-width
+transfer argument here is included to explain its connection
+with the interval tests.
+\bibitem{right}\emph{Lifting right antecedents on finite simplices and a
+limit on existential definitions}, supplied manuscript
+\texttt{ml-right-antecedents.tex}, Sections 2--4.
+\bibitem{blocks}\emph{Finite simplices for nested substitution witnesses
+in the Medvedev uniqueness problem}, supplied manuscript
+\texttt{ml-nested-blocks.tex}.
+\bibitem{root}\emph{Replacing an isolated root by a simplex},
+companion draft \texttt{root-replacement.pdf}.
+\bibitem{binary}\emph{An independent regular parameter and a binary input in the Medvedev uniqueness problem},
+supplied manuscript \texttt{ml-binary-marker.tex}.
+\bibitem{multi}Companion draft on three multiplicative inputs,
+\texttt{multiplicative-input.pdf}, Theorem 1.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,481 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\sig}{\sigma}
+\newcommand{\nr}{\neg_R}
+\title{Regular parameters and one dense letter\\at two fixed Medvedev conclusions}
+\author{Research note}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For two fixed conclusions, allowing arbitrarily many regular
+parameters in the premise preserves agreement between Medvedev
+logic and every structurally complete intermediate logic with
+the disjunction property. With $m$ parameters the bounds are
+$2^{m+1}+2$ and, for $m\ge1$, $3\cdot2^m+3$. Both are sharp.
+With no parameters the second bound is five. By contrast, one further letter
+which is dense and true on a specified pure side already gives
+a test equivalent to unrestricted equality. The calculation for
+the second conclusion separates the possibilities that two
+witnesses have disjoint or overlapping sets of vertices.
+\end{abstract}
+
+\section{Statement}
+
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. We use $H\subseteq\ML$, with $\ML$
+validity on all simplices of nonempty subsets of a nonempty
+finite set under reverse inclusion. Use the formulas of
+\cite{four}:
+\[
+\begin{gathered}
+ C=\neg\neg q,\quad I=\neg q,\quad e=C\lor I,\quad
+ d=I\to p,\quad R=e\lor d,\quad \nr B=B\to R,\\
+ n=p\to e,\quad l=n\to e,\quad j=l\to(e\lor p),\quad
+ W=(d\land j)\to(e\lor p\lor n),\\
+ N=n\to R,\qquad G=l\to R,\qquad
+ D=\neg\neg p\land(C\to p)\land((d\land l)\to(e\lor p)),\\
+ Z_2=(N\land\nr W)\to R,\qquad
+ Z_4=N\to(R\lor\nr W\lor\nr\nr W).
+\end{gathered}
+\]
+A mixed point has both colours $I,C$ and is active if $R$
+fails. On the mixed order $n,l$ mean that the edges across
+the colours are all negative, respectively positive, with
+sign given by $p$. In the presence of $D$, a mixed truth of
+$p$ is equivalent to $d\land l$. An upper point is a mixed
+one forcing $d$, and $W$ excludes access to an upper point
+of both signs. Under $N,G$ every active point sees both signs.
+Use the four active states numbered by the first true entry
+in $W,\nr W,\nr\nr W,\top$. In particular state 2 has no
+active successor of state 1, and state 4 has access to both
+1 and 2.
+
+\begin{theorem}\label{main}
+Let $g_i=\neg\neg r_i$ for $1\le i\le m$ and let $A$ be
+arbitrary in $p,C,g_1,\ldots,g_m$. For each of $j=2,4$ the
+formula
+\begin{equation}\label{test}
+              (D\land G\land A)\to Z_j
+\end{equation}
+belongs to $H$ if and only if it belongs to $\ML$, equivalently
+if it holds on all simplices up to the following vertex bounds:
+\[
+                   k_2=2^{m+1}+2,\qquad k_4=\begin{cases}5&m=0,\\3\cdot2^m+3&m\ge1.\end{cases}
+\]
+Both bounds are sharp. The case $j=4,m=0$ is from
+\cite[Theorem 1]{active}.
+\end{theorem}
+
+\begin{theorem}\label{dense}
+For each of $j=2,4$, agreement on all
+\[
+       (D\land G\land\neg\neg t\land(C\to t)\land A(p,C,t))
+                              \to Z_j
+\]
+is equivalent to $H=\ML$.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{dense}]
+In Theorem 5 of \cite{four}, use
+$A=L_B\to Z_j$ for a separating source formula $B$. The finite
+validity there persists. In the product refuting the formula
+in $H$, also give $t$ to the external $I$-singletons, leaving
+all nonsingleton positions with these extra vertices unchanged.
+The values of $t$ used on the internal factor and on its
+pairs with the single $C$-vertex are unchanged. Thus the
+witness to failure of $L_B$ persists and only the root omits
+$Z_j$, as before. All terminals now force $t$ since the
+internal reading $u$ is dense, and $t$ holds on the $C$-side.
+This proves the required implication. Equality gives the
+converse.
+\end{proof}
+
+\section{A common external vertex}
+
+Suppose \eqref{test} fails in $H$. By structural completeness
+unify $D,G,N,A$ leaving $Z_j$ unproved. Adding $N$ is allowed
+since any witness to the failure of $Z_j$ forces $N$ and
+inherits the premises. Work in the free prime-filter model
+$X$, suppressing substitution. We use the regular restrictions,
+products with independent advances and deletion, and clopen
+formula slices of \cite[Section 2]{types}. In particular we
+can take a principal cone with its clopen valuations, adjoin
+external simplex vertices with prescribed raw assignments,
+and make the raw letters false on new mixed positions.
+The product then validates all substituted premises. The
+external vertices together can carry an arbitrary prescribed
+simplex valuation of the raw inputs.
+
+We recall two consequences of \cite[Sections 2--4]{four}.
+There is a pure $I$-point $x$ maximal omitting $p$ whose
+cone is not just $x$ and two terminal successors. Indeed take
+it above the pure restriction of a state 2 witness, present
+for either conclusion. If its cone were this fork, its
+raw edge omitting $p$ would require opposite signs to any
+fixed $C$-terminal under every compatible choice of masks
+by $N,G$. Each endpoint sign would be fixed. Lifting $x$
+with a single such terminal above the witness would give
+state 1, impossible. For $j=4$ there is also an ordinary
+raw pure $I$-edge omitting $p$, from a state 1 witness by
+Lemma 2 of \cite{four}.
+
+Use $Y=\up x$ and one external $C$-vertex $c$. Give new
+mixed positions empty raw masks. In $Y\star\{c\}$ the point
+$(x,c)$ is the sole active one and has state 2. Indeed if
+it forced $W$, there would be terminal assignments of both
+signs in $Y$, and no strict successor of $x$ could see both
+since it would force $p$. The sign is a Boolean test on
+terminals, the external assignment and mixed mask being fixed.
+Either least sign restriction advancing strictly could be
+combined with the other, giving a strict point still seeing
+both. Thus both restrictions would be terminal and $Y$
+would be the excluded fork.
+
+For $j=4$ also adjoin the raw $I$-edge with vertices $a,b$
+described above. Use empty raw masks across factors.
+The product
+\[
+                    Y\star M_{\{a,b\}}\star\{c\}
+\]
+sees state 2 by dropping $a,b$ and state 1 by dropping $Y$.
+Its root has state 4. For all these products the sign of
+each internal terminal against $c$ and the terminal values
+of the $m$ regular parameters constitute a colour, giving
+at most $2^{m+1}$ colours. The sign is read on the edge
+against $c$ in the input valuation; it need not be the pure
+truth of $p$. At mixed positions with $c$, $p$ is the
+conjunction of the pure $I$ truth and unanimity of the
+positive sign. Regular parameters are read by unanimity of
+the corresponding bits on all retained terminal assignments.
+
+\section{Recording just a root and its supports}
+
+We give the finite replacement used in both cases.
+Let a principal cone $K$ have a finite Boolean colouring of
+its terminals. For $u\in K$ write $S(u)$ for its set of
+terminal colours. Suppose it is enough to know this set
+and whether $u$ is the root. Then a simplex on at most
+$|S(\min K)|+1$ vertices suffices to preserve these data and
+their successor lists. More precisely, the maps recording
+the data are bounded onto the same finite order. A nonroot
+point sees exactly all nonempty subsets of its support,
+at nonroot points, by least regular restrictions. The root
+also sees these subsets at strict points for all proper
+subsets. It sees its entire support strictly precisely when
+there is a strict point with this support. Use one vertex
+per colour, duplicating one vertex just in this last case.
+The entire team is the root. These observations verify both
+bounded maps, also for singleton support.
+
+Whenever we replace a factor this way, a product of its
+record map with the identity maps on the other factors
+is bounded by independent advances and deletion. If all
+observed letters, including the regular parameters regarded
+as individual letters, are determined by the resulting data,
+truth of every formula in them is preserved. On the replacing
+simplex the recorded bits are realized as $\neg\neg r_i$ by
+their terminal assignments.
+
+For $j=2$ the pure $I$-truth of $p$ on $Y$ fails just at
+the root. The data above determine all requested values
+including the mixed $p$ by the single-column calculation.
+Including $c$ therefore gives the bound $2^{m+1}+2$.
+
+\section{The state 4 witness}
+
+In the three-factor product choose a maximal state 4 point.
+Such a point exists by compactness and closedness of the order,
+since the state is given by a clopen condition. It retains the
+external $c$, an internal coordinate $y\in Y$ and a nonempty
+set of the external $I$-vertices. Without the internal
+coordinate it could not reach state 2, and without an external
+$I$-vertex it could not reach state 1. Restrict to its cone,
+writing $K=\up y$. In this cone no proper successor can see
+both states 1 and 2. We must preserve the root state and the
+premise $A$.
+
+For $u\in K$ let $f_0(u)$ be its pure truth of $p$, and
+$f_a(u)$ the pure truth at $(u,a)$ when $a$ is retained.
+Use $f_b$ likewise. We have $f_0$ true except possibly at $y$,
+and $f_a,f_b\le f_0$. Retaining both external $I$-vertices
+always gives a pure omission. Call a terminal $i$ bad for
+$a$ if $f_a(i)=0$. This test is a Boolean colouring of
+terminals by the fixed edge valuation. A bad terminal has
+sign opposite to $a$, by $G,N$ on the triple with $c$.
+
+\begin{lemma}\label{bad}
+At $(u,a,c)$ state 1 is accessible precisely when some
+terminal above $u$ is bad for $a$. In particular if $f_a(u)=0$
+and no bad terminal is accessible, this point has state 2.
+\end{lemma}
+\begin{proof}
+A bad terminal with $a,c$ gives the required active triple
+forcing $W$. Conversely a state 1 witness cannot omit $a$,
+since the product without external $I$-vertices never has
+state 1. It cannot omit the internal coordinate either.
+It sees both signs. Keep a terminal opposite in sign to $a$.
+Its pure pair with $a$ must omit $p$, since a truth there
+would yield an upper point seeing both signs, contrary to
+$W$. The last assertion follows by the definition of state 2.
+\end{proof}
+
+\subsection*{Both external $I$-vertices retained}
+
+Every strict internal advance $u>y$ with $a,b,c$ fixed
+retains a state 1 witness on $abc$. It therefore loses
+all access to state 2. In particular for $u>y$ we have
+\[
+            f_a(u)=0\quad\Longleftrightarrow\quad
+            \text{some terminal above $u$ is bad for $a$},
+\]
+by Lemma~\ref{bad} and persistence, and likewise for $b$.
+
+At least one of $a,b$ has no bad terminal in $K$. In fact
+a state 2 witness must keep $y$ and drop at least one
+external $I$-vertex. If it drops both, then neither
+$(y,a,c)$ nor $(y,b,c)$ can reach state 1 by maximality.
+If it keeps just $a$, then $a$ has no bad terminal, and
+likewise for $b$. Thus we need only one badness bit, on
+terminals of the sign opposite to its specified vertex.
+Together with the sign itself this gives at most three
+classes before accounting for the $m$ parameter bits.
+The root values of $f_a,f_b$ can be recorded separately.
+The support construction with $3\cdot 2^m$ colours and one
+possible duplicate suffices. With $a,b,c$ this gives an
+initial bound of $3\cdot 2^m+4$.
+
+\subsection*{One external $I$-vertex retained}
+
+Name the vertex $a$. Some bad terminal occurs, since state 1
+is accessible. For every internal point seeing a bad terminal,
+$f_a=0$. On points seeing only good terminals the value
+$f_a$ is true unless there is an exceptional omission as
+follows.
+
+Suppose $f_a(u)=0$ with only good terminals above $u$.
+Let $v$ be any point of $K$ with only bad terminals above it.
+Lift $u,v$ simultaneously as the two least restrictions of
+a point $w\ge y$. Then $(w,a,c)$ sees state 2 via $u$
+and state 1 via $v$, by Lemma~\ref{bad}. Maximality implies
+$w=y$. Hence $u$ is the least good restriction of $y$ and
+$v$ is its least bad restriction. This applies to every such
+$v$, so the bad cone is a single terminal. It also shows the
+exceptional omission is unique. If no exceptional omission
+exists, $f_a$ is determined entirely by the badness bit and
+the support construction with at most $3\cdot2^m$ colours
+applies.
+
+In the exceptional case project $K$ onto the deletion
+product of the good cone and the bad singleton by least
+restrictions. The map is bounded and surjective. Its root
+fibre is a singleton: any point with both original restrictions
+would give a state 4 position with $a,c$ retained. Therefore
+the projection preserves the root test for $f_0$. It also
+preserves $f_a$, false precisely in the presence of the bad
+coordinate or at the good root alone. The sign and parameter
+supports are preserved by taking unions. Apply the support
+construction to the good cone with $2^{m+1}$ colours and
+one possible duplicate. Including the bad singleton and
+$a,c$ gives at most $2^{m+1}+4$ vertices.
+
+All cases preserve $p,C$ and the $m$ parameters on the product
+records, and hence the arbitrary premise and failure of $Z_4$.
+This proves agreement and an initial finite bound. We improve
+the latter for state 4 after treating sharpness for state 2.
+
+\section{Sharpness for state 2}
+
+For each bit string $\eta\in\{0,1\}^m$ let $h_\eta$ be the
+conjunction of the corresponding literals in $g_1,\ldots,g_m$,
+using intuitionistic negation for a zero bit. Write
+\[
+ B_{\eta,+}=(I\to h_\eta)\land l,\qquad
+ B_{\eta,-}=(I\to h_\eta)\land n,\qquad
+ J=\bigvee_{\eta\in\{0,1\}^m,\ \epsilon\in\{+,-\}}(B_{\eta,\epsilon}\to e),
+\]
+where the disjunction ranges over all strings and both signs.
+On a mixed team, failure of $J$ means every string and sign
+occurs on a mixed edge, with bits read at its $I$-endpoint.
+This follows by shrinking any mixed witness to an edge, and
+conversely the indicated edges witness each failure.
+Use
+\[
+                        A=((d\to J)\to Z_2).
+\]
+At a witness of state 2 keep its whole $I$-part and just one
+$C$-vertex. This preserves state 2 by
+\cite[Lemma 4]{four}, since the team and its successors force
+$D,G,N$. There $A$ entails failure of $d\to J$, so an upper
+successor still sees all $2^{m+1}$ combinations. Each requires
+a different $I$-vertex against the single column. At least one
+additional $I$-vertex has been dropped to change the pure
+omission to a truth. Counting the column gives $2^{m+1}+2$.
+
+Conversely take one $C$-vertex and one $I$-vertex for each
+combination, with one combination duplicated. Make the whole
+$I$-team the sole pure omission, assigning mixed truth just
+when $d,l$ hold. Only the full team is active and it has
+state 2: after dropping a duplicate one sees both signs
+at an upper team. This same team refutes $J$, so the full
+team refutes $d\to J$. The premise $A$ holds since all proper
+teams force $Z_2$. This proves sharpness, including $m=0$.
+
+
+\section{Optimal compression at state 4}
+
+Put $h=2^m$. We may now start with any finite refutation
+at state 4 and pass to a minimal state 4 team. Its premise
+is preserved by persistence. By \cite[Lemma 4]{four} the
+team has just one $C$-vertex $c$. Write $V$ for its $I$-part.
+Let $\mathcal E$ consist of the inclusion-minimal pure
+omissions of size two, and $\mathcal B$ of those of size
+at least three. The same lemma gives
+\[
+ \mathcal E,\mathcal B\ne\eps,\qquad
+             e_0\cup B=V\quad
+          (e_0\in\mathcal E,\ B\in\mathcal B).
+\]
+Indeed the union with $c$ already witnesses state 4.
+All these minimal omissions contain both signs by $N,G$.
+Every $B$ has nonempty complement since it cannot contain
+a member of $\mathcal E$. Therefore
+\[
+               \eps\ne V\setminus B
+                    \ \subseteq\ \bigcap\mathcal E .
+\]
+
+Suppose first that $\mathcal E$ has just one pair $\{a,b\}$.
+Every member of $\mathcal B$ contains $V\setminus\{a,b\}$.
+Record $a,b,c$ separately. On the other vertices record sign
+and parameter string and whether the entire set of those
+vertices is retained. These data determine all pure and mixed
+truths of the observed letters. The root and support construction
+uses at most $2h+1$ vertices for this factor. The total is
+at most $2h+4\le3h+3$.
+
+Otherwise all pairs of $\mathcal E$ form a star with common
+centre $a$, and $\mathcal B=\{V\setminus\{a\}\}$. Record
+$a,c$ separately. On the remaining vertices distinguish the
+leaves of the star, the nonleaves of their sign, and the
+vertices of the sign of $a$. These classes with their parameter
+strings give at most $3h$ colours. Their support and the test
+for full retention determine all omissions: one needs the
+centre and some leaf, or the entire remaining factor. The same
+construction therefore uses at most $3h+3$ vertices including
+$a,c$. This proves the improved upper bound. For $m=0$
+use the five-vertex bound of \cite{active}.
+
+\subsection*{A matching lower bound when $h\ge2$}
+
+We specify finite tests of formula truth. In such tests one
+may use Boolean combinations externally and ask for existence
+or absence of a subteam satisfying a previous test. Absence
+is itself given by a formula: write the test as a finite
+disjunction of clauses each listing truths $B_i$ and failures
+$D_j$. Take the conjunction over clauses of
+\[
+                   \bigwedge_i B_i\ \to\ \bigvee_j D_j .
+\]
+Thus existence can be used as failure of this formula.
+All the following tests use only $p,C,g_1,\ldots,g_m$.
+
+Work in a minimal state 4 team as above. For a string $\eta$,
+presence of a row of a specified sign and string is tested
+by failure of $B_{\eta,\pm}\to e$ from the preceding section.
+A \emph{marked pair} of strings $(\rho,\eta)$ means that a
+negative vertex of string $\rho$ and a positive vertex of
+string $\eta$ form a pair of $\mathcal E$ in the current
+team. Test for an active subteam with $W$ true and both
+specified row types present. In fact such a team has every
+opposite pair omitted, and conversely the pair with $c$
+suffices. A \emph{true pair} of those strings means that
+some such opposite pair forces $p$ on the pure side. Test
+for an upper mixed subteam with both specified row types,
+using persistence to restrict to the desired pair.
+
+Fix one string $\alpha$. Write $M_\eta$ for the test for a
+marked pair $(\alpha,\eta)$. For each $\eta$ choose a different
+string $\gamma(\eta)$. Define $H_\eta$ to ask for a subteam
+satisfying all three conditions
+\[
+    M_{\gamma(\eta)},\qquad
+    \text{presence of a positive row of string }\eta,\qquad
+    \text{failure of the test } M_\eta .
+\]
+Consider a subteam $S$ with the following properties:
+\begin{enumerate}
+\item It forces $Z_4$, and $M_\eta$ holds for every $\eta$.
+\item It has a negative row of every string, and satisfies
+$H_\eta$ for every $\eta$.
+\item For one fixed $\eta_0$ it has a subteam on which
+$M_{\eta_0}$ and $M_{\gamma(\eta_0)}$ both hold, $H_{\eta_0}$
+fails, and there is a true pair $(\alpha,\eta_0)$.
+\end{enumerate}
+Let $J_4$ express absence of any such $S$. Take
+$A=(J_4\to Z_4)$ in \eqref{test}. Passing to a minimal
+witness of state 4 preserves $A$, so such an $S$ must exist
+there.
+
+The first condition forces at least two distinct marked pairs
+with different positive strings. By the star description the
+centre is negative of string $\alpha$. Thus $S$ contains the
+centre and at least $h$ positive leaves. When the centre is
+present, $H_\eta$ forces a positive nonleaf of string $\eta$,
+since the requested subteam keeps the centre but contains
+no leaf of this string. Conversely in the presence of a leaf
+of string $\gamma(\eta)$ and the centre, such a nonleaf
+suffices for $H_\eta$ by keeping just those rows and $c$.
+This gives at least $h$ positive nonleaves in $S$.
+
+In the subteam from the third condition every positive row of
+string $\eta_0$ is a leaf, by the converse just proved.
+The true pair must therefore use a negative vertex of string
+$\alpha$ distinct from the centre. With the other strings
+this gives $h+1$ negative vertices. Altogether $S$ has at
+least $3h+1$ rows and the column. It is a proper subteam
+since it forces $Z_4$. This requires at least $3h+3$ vertices.
+
+For equality use one column, a negative centre of string
+$\alpha$, one negative noncentre of each string, one positive
+leaf and one positive nonleaf of each string, and one duplicate
+negative noncentre. Omit $p$ on the pure $I$-side exactly
+on the superteams of the star pairs and of the entire set
+of noncentres. Use mixed truth exactly on all-positive teams,
+and make $p$ true at $c$. Every minimal omission sees both
+signs against $c$. Only the root witnesses state 4 by the
+union condition. Drop the duplicate to get $S$. For the third
+condition retain the centre, the other negative vertex of
+string $\alpha$, the leaves of strings $\eta_0,\gamma(\eta_0)$
+and the column. The pair with the negative noncentre is true,
+and $H_{\eta_0}$ fails. Hence $J_4$ fails at the root and
+all proper teams force $Z_4$. This verifies the premise and
+proves the lower bound.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{four} \emph{Four fixed conclusions for Medvedev uniqueness
+and the cones of their maximal failures},
+\texttt{ml-four-conclusions.tex}.
+\bibitem{types} \emph{Which upper types suffice for the uniqueness
+problem for Medvedev logic?}, \texttt{ml-upper-types.tex}.
+\bibitem{active} \emph{Four active states and a sharp five-vertex
+bound in the three-type test for Medvedev logic},
+\texttt{ml-active-signs.tex}.
+\end{thebibliography}
+\end{document}

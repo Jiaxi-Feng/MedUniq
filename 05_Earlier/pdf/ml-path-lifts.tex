@@ -1,0 +1,341 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\sig}{\sigma}
+\newcommand{\pr}{\pi}
+\newcommand{\maxf}{\mathbf 1}
+\newcommand{\bd}[1]{\mathord{\le}#1}
+\title{Choosing lifts from finite paths\\in the two-terminal simplex problem}
+\author{Research note}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A finite rooted order with two maximal points is represented
+by its pure parts and the projection of its mixed part onto
+their product. Assume independent lifting of the projections
+and the two corners property for intervals. We prove that a
+simplex covers the order if each projection fibre has a greatest
+element and, on the boundary of the projection product, every
+advance of a fibre maximum is again a fibre maximum. The fibres
+may have incomparable minimal lifts and may lack binary joins.
+The construction uses two trees of histories. To choose a lift
+we keep only the strictly increasing sequence of mixed values
+encountered along a path of the opposite tree. A finite family
+of binary choices suffices to make either prescribed move take
+precedence. The boundary hypothesis is used when adjoining a
+greatest point to each tree.
+\end{abstract}
+
+\section{Statement}
+
+Let $P$ be a finite rooted poset with maximal points $c,d$.
+Let $A,B$ be the points with sole maximal successor $c,d$
+respectively, and $K$ the points seeing both. Assume every
+$x\in K$ has least pure successors $\alpha x\in A$ and
+$\beta x\in B$. Put $\pi x=(\alpha x,\beta x)$ and
+$K_{ab}=\pi^{-1}(a,b)$. The projections are increasing.
+Write $r$ for the least point of $P$. We use
+\begin{enumerate}
+\item[(L)] For $x\in K$ and $(a,b)\ge\pi x$ there is $y\ge x$
+in $K$ with $\pi y=(a,b)$.
+\item[(C)] For $x\le y$ in $K$, their interval has points of
+projections $(\alpha x,\beta y)$ and $(\alpha y,\beta x)$.
+\end{enumerate}
+Both properties and the pure projections hold on finite
+rooted two-terminal frames validating a structurally complete
+intermediate logic with the disjunction property
+\cite[Theorem 5]{fibres}. A simplex $M_V$ is the order of
+nonempty subsets of a finite nonempty set $V$ by reverse
+inclusion. A cover means a surjective map taking the upper
+cone of each point onto the upper cone of its image.
+
+Assume each fibre has a greatest element $\maxf_{ab}$.
+By (L) it dominates \emph{every} $x$ with $\pi x\le(a,b)$.
+In particular the fibre maxima increase with the projections.
+Our further hypothesis is
+\begin{equation}\label{bd}
+ (a=c\ \text{or}\ b=d),\qquad
+ y\in K,\quad y\ge\maxf_{ab}
+          \quad\Longrightarrow\quad y=\maxf_{\pi y}.
+\end{equation}
+This holds in particular if the fibres with at least one
+maximal projection are singletons.
+
+\begin{theorem}\label{main}
+Under (L), (C), existence of the fibre maxima and
+\eqref{bd}, a finite simplex covers $P$.
+\end{theorem}
+
+\section{Instructions for a strict advance}
+
+For $a<a'$ in $A$ consider all nonempty strictly increasing
+finite sequences in $K$ with constant first projection $a$.
+An instruction for $(a,a')$ assigns to each such sequence
+$s$ ending at $x$ an element $U(s)$ satisfying
+\[
+                 U(s)\ge x,\qquad \pi U(s)=(a',\beta x).
+\]
+Require that $U$ increase under extension of sequences.
+There are only finitely many instructions.
+Use the symmetric definition for $b<b'$ in $B$.
+
+\begin{lemma}\label{path}
+Given such a sequence $s$ ending at $x$ and any
+$y\ge x$ of projection $(a',\beta x)$, an instruction can
+be chosen with $U(s)=y$.
+\end{lemma}
+\begin{proof}
+Write the sequence as $x_0<\cdots<x_n=x$ and put $y_n=y$.
+Working backwards, choose $y_i$ in $[x_i,y_{i+1}]$ of
+projection $(a',\beta x_i)$ by (C). These choices give
+the values on all nonempty prefixes of $s$. On every
+other sequence take the greatest element of the required
+fibre. Such a greatest value dominates earlier choices by
+(L), and no nonprefix precedes a prefix.
+\end{proof}
+
+\subsection*{Two trees}
+
+An ordinary first history begins with first projection
+$\alpha r$ and an empty list of actions. At current
+projection $a$ allow either action:
+\begin{enumerate}
+\item advance to some $a'>a$, recording an instruction for
+$(a,a')$ and a function $\epsilon:B\to\{0,1\}$,
+\item record an index $z\in K$ with $\alpha z=a$, never
+recording the same index twice in a history. This leaves
+the projection unchanged.
+\end{enumerate}
+Call the first action a jump and the second a mark.
+Order histories by initial segment. The order is finite:
+there are at most $|A|-1$ jumps and $|K|$ marks on a path.
+Use a symmetric tree for side $B$, with initial projection
+$\beta r$ and jump functions $\eta:A\to\{0,1\}$. We write
+$a(s),b(t)$ for the current projections of histories $s,t$.
+
+A jump on the first side landing at $u$ defeats a jump on
+the second side landing at $v$ if $\epsilon(v)=\eta(u)$,
+where the functions are those of the two jumps. Otherwise
+the second defeats the first. A newly appended jump can
+defeat every jump of a fixed opposite history, since all
+landing projections in that history are distinct. This
+finite choice is independent of the instruction.
+
+\section{Labelling the product of the trees}
+
+For ordinary histories $s,t$ we define a value $F(s,t)$ in
+the fibre at $(a,b)=(a(s),b(t))$. A common mark is an index
+recorded in both histories. Let $E(s,t)$ be the set of
+common marks in $K_{ab}$. The other common marks have at
+least one strictly smaller projection.
+
+The first side is selected at $(s,t)$ if
+\begin{enumerate}
+\item it has a last jump, and this jump defeats every jump
+of $t$,
+\item there is no common mark of projection $(a,b')$ with
+$b'<b$.
+\end{enumerate}
+Define selection of the second side symmetrically.
+At most one side is selected since the two last jumps cannot
+defeat one another.
+
+We first define a value $G(s,t)$ in $K_{ab}$. If neither side
+is selected, use $\maxf_{ab}$, except that if there have been
+no jumps on either side use $r$.
+If the first side is selected, let $s_0$ be the prefix
+immediately before its last jump and let $U$ be the instruction
+of that jump. Read, in order, the values
+\[
+             F(s_0,t')\qquad(t'\text{ a prefix of }t),
+\]
+including the initial history and $t$ itself. Suppress repetitions
+and apply $U$ to the resulting sequence to obtain $G(s,t)$.
+When the second side is selected interchange the sides.
+This is a recursion on the total number of actions. The
+monotonicity proved below ensures that the sequences used
+at each step are increasing before repetitions are removed.
+
+Finally, with $E=E(s,t)$ and $g=G(s,t)$, put
+\begin{equation}\label{values}
+ F(s,t)=
+ \begin{cases}
+  \max(\{g\}\cup E) &
+  \begin{array}{l}
+   E\text{ is a chain and each of its members is comparable}\\
+   \text{with every }w\in K_{ab}\text{ such that }w\le g,
+  \end{array}\\[2mm]
+  \maxf_{ab} &\text{otherwise}.
+ \end{cases}
+\end{equation}
+The maximum in the first case exists since the test includes
+$w=g$. In particular $F(s,t)\ge G(s,t)$ and it dominates every
+current common mark. For fixed projections the operation on
+$(g,E)$ is increasing under increase of $g$ and inclusion of
+sets $E$. Indeed a failed comparison persists, and if both
+tests pass at the larger input the maxima are ordered.
+
+\begin{lemma}\label{inc}
+Both $G$ and $F$ are well defined and increasing.
+\end{lemma}
+\begin{proof}
+Induct on the total number of actions at $(s,t)$. By induction
+the shorter evaluations needed for an instruction are
+increasing with the opposite prefix. They have constant
+projection on the side of the instruction. This justifies
+the definition at the current stage.
+
+Compare $(s',t')\le(s,t)$ with $(s,t)$. If neither side
+is selected at the latter pair and some jump has occurred,
+both final values are the fibre maximum, so (L) suffices.
+If no jump has occurred, $G=r$ throughout the earlier pairs
+and the assertion follows from \eqref{values}.
+
+Suppose the first side is selected. If $s'$ ends before
+the last jump, then
+\[
+         F(s',t')\le F(s_0,t)\le G(s,t).
+\]
+The first inequality uses induction and the second the
+instruction. Otherwise the same jump is selected at
+$(s',t')$. It still defeats all the required jumps, and
+any common mark violating the second selection condition
+would also violate it at $(s,t)$. The shorter input to the
+instruction is a prefix of the longer one after repetitions
+are removed. Hence $G(s',t')\le G(s,t)$. If $b(t')<b(t)$,
+there is no common mark of projection $(a,b(t'))$ by
+selection at the larger pair. Thus $F(s',t')=G(s',t')$.
+If the two projections agree, use $E(s',t')\subseteq E(s,t)$
+and monotonicity in \eqref{values}. The other side is symmetric.
+\end{proof}
+
+\begin{lemma}\label{marks}
+Appending a mark on one side which is not recorded on the
+other side leaves $F$ and $G$ unchanged. If an index of
+projection $(a,b)$ is added on the sides where it is missing,
+the base value $G(s,t)$ is unchanged.
+\end{lemma}
+\begin{proof}
+For the first assertion suppose a mark is appended to $t$.
+Neither selection nor the common marks change. If the second
+side is selected, its prefix before the last jump is unchanged.
+If the first side is selected, the only additional input
+to its instruction is a repeat of the old last value.
+Indeed apply this assertion by induction to the shorter
+pair with first coordinate $s_0$, where the mark remains
+unmatched. Suppression of repetitions proves the assertion.
+The proof on the other side is identical.
+
+For the second assertion the new common mark has both
+projections current, so neither selection changes. Suppose
+the first side is selected. Its prefix $s_0$ cannot contain
+the new index because its first projection is strictly
+smaller than $a$. If a mark was appended to $t$, the first
+assertion therefore makes the new input at $s_0$ a repetition.
+The prefix $s_0$ itself is unchanged. This proves the claim,
+and the case of the other instruction is symmetric.
+\end{proof}
+
+\section{Back and the two greatest points}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+At a pair of ordinary histories, suppose $x=F(s,t)$
+and $y\ge x$ has projection $(a',b)$ with $a'>a$.
+Append a jump to $s$ landing at $a'$. Give it a function
+defeating all jumps of $t$. Its instruction now reads the
+old sequence of values along the prefixes of $t$, ending
+at $x$. Use Lemma~\ref{path} to give this sequence output
+$y$. No mark on the first side has first projection $a'$.
+Thus the first side is selected, $E$ is empty, and the
+new value is exactly $y$. The same argument applies to
+a change on the second side. If both projections change,
+use (C) to make the desired advance in two steps.
+
+If $x<y$ with both projections unchanged, append the index
+$y$ to each history where it is missing. By Lemma~\ref{marks}
+the base value is unchanged. Since $x$ is strictly below
+$y$ in its fibre, \eqref{values} could not have used the
+fallback to the greatest member. The earlier chain and
+comparison tests passed. Adding $y$ preserves both since
+$y$ is above their former maximum. The new value is $y$.
+This completes back between mixed pairs of ordinary histories.
+
+Adjoin a new greatest element on each side with projection
+$c$ or $d$, respectively. At a mixed pair involving either
+of these special points use the greatest value of its fibre.
+This is increasing by (L). For a mixed successor of such
+a value, \eqref{bd} says that only a fibre maximum is
+needed. Retain the special point and advance the other
+history to the required projection. If it is already
+special its projection cannot change. An ordinary history
+can jump to every strictly greater projection since
+instructions exist, for example by always using fibre maxima.
+This verifies back on these pairs. It is the only step
+using \eqref{bd}.
+
+Now take the product with deletion of the two enlarged
+orders, so a point may retain only one side and successors
+may drop a side. Use its current projection as the value
+at a pure point. These values lift all pure advances from
+mixed or pure points by deletion and the availability of
+jumps. The initial pair has value $r$. We have obtained
+a cover from the product.
+
+Each enlarged order is finite with least and greatest
+elements and is thus covered by a simplex \cite[Theorem 6,
+last paragraph of the proof]{fibres}. Explicitly, use a vertex
+for each interior point and two markers. A team maps to
+the greatest point if the omitted vertices contain a marker
+or incomparable elements, and otherwise to the greatest
+omitted point or the root for no omission. To lift an advance
+omit its vertex or one marker. On disjoint vertex sets the
+two covers give a cover of the product with deletion, by
+intersecting each team with the two parts and keeping the
+nonempty intersections. Composition proves the assertion.
+\end{proof}
+
+\section{Example and limitation}
+
+Take $A=\{a_0<a_1<c\}$ and $B=\{b_0<d\}$. Give each
+pair of projections one mixed point except $(a_1,b_0)$,
+whose fibre consists of two incomparable elements under a
+greatest element. Put every member of an earlier fibre below
+every member of a strictly greater fibre in the product order.
+A mixed point is below the pure points above its corresponding
+projections. There are no other strict comparisons.
+Properties (L) and (C) hold, and the boundary fibres are
+singletons. There is no least lift of the root to
+$(a_1,b_0)$. This example is covered by Theorem~\ref{main}
+although it fails condition (M) of \cite{fibres}.
+
+The proof needs a greatest point in each fibre when neither
+instruction applies. It also uses the boundary assumption
+to attach the greatest points of the two auxiliary orders.
+A greatest point of the entire mixed region alone does not
+supply either of these steps. Moreover this is a sufficient
+condition on finite orders. It makes no assumption or deduction
+of the finite model property for a candidate logic.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{fibres} \emph{A linear simplex cover for two-terminal
+frames with linearly ordered projection fibres},
+\texttt{ml-projection-fibres.tex}.
+\end{thebibliography}
+\end{document}

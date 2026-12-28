@@ -1,0 +1,471 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={A finite diagonal formula for the Medvedev uniqueness problem},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}A direct diagonal formula}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 27 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\holds}{\Vdash}
+\newcommand{\pro}{\mathbin{\odot}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\Jfin}{H_{\rm fin}}
+\newcommand{\ct}{2^{\aleph_0}}
+\newcommand{\negR}{\mathord{\sim}}
+\newcommand{\rhoF}{\rho_{\mathrm{fin}}}
+\newcommand{\SU}{\mathsf{SU}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\KP}{\mathsf{KP}}
+\newcommand{\Adm}{\mathcal A}
+\newcommand{\Mix}{\mathcal C}
+\newcommand{\App}{\mathcal P}
+\newcommand{\Sub}{\mathsf{Sub}}
+\newcommand{\cc}{\mathsf C}
+\newcommand{\rd}{\mathsf R}
+\newcommand{\ts}{\mathsf T}
+\newcommand{\noth}{\not\Vdash}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\clD}{\mathcal D}
+\newcommand{\Jp}{\mathsf J}
+\newcommand{\ms}{\mathsf M}
+\newcommand{\Guard}{\mathsf G}
+\newcommand{\Miss}{\mathsf V}
+\newcommand{\Val}{\mathsf{val}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\data}{\mathsf d}
+\newcommand{\rootp}{\mathsf{Out}}
+\newcommand{\botp}{\mathsf{Zero}}
+\newcommand{\samep}{\mathsf{Copy}}
+\newcommand{\gatep}{\mathsf{Gate}}
+\newcommand{\eqp}{\mathsf{Eq}}
+\newcommand{\allc}{\mathcal I}
+\newcommand{\SB}{\mathsf S}
+\newcommand{\atg}{\mathsf g}
+\newcommand{\ath}{\mathsf f}
+\newcommand{\stage}{\mathscr K}
+\newcommand{\atR}{\mathsf r}
+\newcommand{\first}{\mathbf 0}
+\newcommand{\vars}{\operatorname{Var}}
+\newcommand{\crt}{\mathcal T}
+\newcommand{\scr}{\mathsf Q}
+\newcommand{\constr}{\mathsf L}
+\newcommand{\loc}{\mathsf P}
+\newcommand{\fa}{\mathsf f}
+\newcommand{\pa}{\mathsf p}
+\newcommand{\rrr}{\mathsf R}
+\newcommand{\oo}{\mathsf O}
+\newcommand{\ee}{\mathsf C}
+\newcommand{\atom}{\mathsf a}
+\newcommand{\hole}{\bullet}
+\newcommand{\tg}{\mathsf{Tag}}
+\newcommand{\lift}{\mathsf B}
+\newcommand{\full}{\mathsf N}
+\newcommand{\cmark}{\mathsf M}
+\newcommand{\rmark}{\mathsf U}
+\newcommand{\Tag}{\mathsf T}
+\newcommand{\Label}{\Lambda}
+\newcommand{\store}{\mathsf h}
+\newcommand{\lft}{\mathsf l}
+\newcommand{\gval}{\mathsf g}
+\newcommand{\ttt}{\mathsf t}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 27 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\LARGE\bfseries A finite diagonal formula for Medvedev logic\par}
+\vspace{5pt}
+{\large\color{slate}An alternative to encoding a program and its execution\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Purpose.}
+This note replaces the program argument of Sections~6--10 of
+\emph{A second structurally complete intermediate logic with the
+disjunction property} by a construction on finite formula trees.
+We give an explicit finite $F$ containing the separating formula
+$B_*$ as a conjunct. Every simplex refutation of $F$ yields a
+smaller one. For every $K$ with strong union and disjunction,
+$F\in K$ implies $\ts(F)\in K$. These two statements suffice
+for the same nonuniqueness proof. No program or arithmetic
+coding is required.
+
+\section{The goal}
+
+We use the following ingredients from Sections~2--5 of the main
+manuscript. They are independent of its computation argument.
+For $K$ in the class $\clD$ of intermediate logics with strong
+union and disjunction, the rooted free space $X_K$ has canonical
+root theory $K$ and
+\begin{equation}\label{one}
+              X_K\pro M_V\models K
+\end{equation}
+for every finite simplex, under clopen upset valuations. The
+product allows either coordinate to be deleted. Let
+$B_*\in\ML\setminus K_0$ be the seven-point diagram implication
+there. Here $K_0\in\clD$. Fix three letters $c,d,h$ reserved for
+the outer translation and write
+\begin{equation}\label{t}
+ \begin{split}
+ I&=\neg c,\qquad C=\neg\neg c,\qquad
+ E=I\lor C\lor(C\to d),\qquad Z=E\lor(I\to h),\\
+ \ts(A)&=(A^E\to Z)\to Z .
+ \end{split}
+\end{equation}
+For any expression $U$, $U^E$ replaces bottom by $E$ and input
+letters $p$ by $E\lor p$, retaining binary operations. A
+simplex refutation of $\ts(A)$ yields a smaller simplex refutation
+of $A$. In the operation $\cc$ of the main manuscript,
+$\ts(A)\in\cc(K)$ implies $A\in K$.
+
+\begin{theorem}\label{goal}
+There is a finite formula $F$ without $c,d,h$ such that
+\begin{enumerate}
+\item $F$ has $B_*$ as a conjunct.
+\item If $M_V\not\models F$, then $M_W\not\models\ts(F)$ for some
+$0<|W|<|V|$.
+\item If $\ts(F)\notin K$ for $K\in\clD$, then $F\notin K$.
+\end{enumerate}
+\end{theorem}
+By minimality (2) implies $F\in\ML$. Applying (3) to $\cc(K)$
+and using reflection gives $F\in\cc(K)\Rightarrow F\in K$.
+
+The device is to form a finite formula $A$ with a placeholder
+$\hole$. A second expression $\scr(t)$ describes any subterm $t$
+by fresh marks, one per distinct subterm. The fixed part of $A$
+checks two readings of a marked vertex. One reading gives the
+value of the term, the other the value of its description.
+At the end replace $\hole$ in $A$ by a description of $A$.
+The trees being described have the placeholder still in place.
+
+\section{A description with a fixed alphabet}
+
+The four colours are $\allc=\{\data,1,2,3\}$, with $\data$
+for data and $1,2,3$ for markers. Two colour bits specify them
+bijectively at maximal points. Write $\Guard_S$ for the double
+negation of the Boolean test for colours in $S\subseteq\allc$,
+and put
+\[
+      [S]P=(\Guard_S\to P),\qquad
+      \Miss_S=\bigvee_{i\in S}\Guard_{\allc\setminus\{i\}} .
+\]
+Singletons and lists stand for their sets. On a simplex
+$[S]P$ reads $P$ on the restriction to $S$, vacuously if empty,
+and $\Miss_S$ says some required colour is absent. The same
+description applies on \eqref{one} when the data coordinate
+has colour $\data$ throughout and the marker vertices use the
+other three colours. A restriction keeps the data coordinate
+if requested and present, and intersects the marker team with
+the indicated colours, omitting empty components.
+
+Use the following eleven-letter alphabet $\Gamma$:
+\begin{itemize}
+\item the two colour bits and five further bits,
+\item the four letters $\fa,\ee,\rrr,\oo$.
+\end{itemize}
+Use five-bit codes for the following seventeen labels $\Label$:
+bottom, placeholder, ordinary atom, an atom for each of the eleven
+$b\in\Gamma$, and the three binary connectives. Let $\tg_\ell$
+be the conjunction of literals on the five bits for the code
+of $\ell$. Only its values at singleton markers matter. All
+other letters of a template, apart from the placeholder, have
+the ordinary atom label. The placeholder is a separate formal
+symbol, never in $\Gamma$. Conventions on names always allow
+fresh renaming of $B_*$.
+
+Define fixed expressions, with $p,u,v$ input positions disjoint
+from $\Gamma$, by
+\begin{align}
+ \full(p)&=\bigwedge_{i=1}^3 ([i]\neg p\to [i]\fa),\label{N}\\
+ \cmark(p)&=\bigwedge_{j=2}^3
+   \big((\Guard_{1j}\land[1]p\land[j]p)
+                      \to (\Miss_{1j}\lor\ee)\big),\label{copy}\\
+ P_\ell(p)&=\full(p)\land\cmark(p)\land
+                           ((\Guard_1\land p)\to\tg_\ell),\\
+ R(p,u,v)&=(\Guard_{123}\land[1]p\land[2]u\land[3]v)
+                            \to(\Miss_{123}\lor\rrr),\\
+ U(p)&=(\Guard_1\land p)\to\oo .\label{out}
+\end{align}
+For a finite template $A$ use a fresh distinct letter $m_t$
+for each distinct syntactic subterm $t$, including atoms and
+$\hole$ when present. Equal subterms use the very same letter.
+Put, with $\ell$ the label of $t$,
+\begin{equation}\label{Q}
+ \scr(t)=
+ \begin{cases}
+    P_\ell(m_t),&t\text{ a leaf},\\
+    P_\ell(m_t)\land R(m_t,m_u,m_v)\land\scr(u)\land\scr(v),
+                       &t=u\circ v .
+ \end{cases}
+ \qquad
+      \scr_*(A)=\scr(A)\land U(m_A).
+\end{equation}
+These are finite expressions over $\Gamma$ and the marks only.
+There is no placeholder in $\scr_*(A)$. The required
+interpretation will use
+\begin{equation}\label{sub}
+                 \bar t=t[\hole:=\scr_*(A)] .
+\end{equation}
+
+\begin{lemma}\label{choices}
+Suppose a simplex team forces $\scr_*(A)$ and misses $[i]\fa$
+for each marker colour. For every $t$ we can choose vertices
+$v_i(t)$ of colour $i$ with $m_t$ true there, so that
+\begin{enumerate}
+\item $v_1(t)$ has the code of its label, and $v_1(A)$ forces $\oo$.
+\item The pairs $v_1(t),v_j(t)$ force $\ee$ for $j=2,3$.
+\item For $t=u\circ v$ the triple $v_1(t),v_2(u),v_3(v)$
+forces $\rrr$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Every $P_\ell(m_t)$ holds. At the team \eqref{N} and the
+omissions imply that $[i]\neg m_t$ fails. Some singleton of
+colour $i$ must force $m_t$. Make one choice per subterm and
+colour. The tag and output implications apply at the chosen
+singletons. Formula \eqref{copy} applies on the chosen pairs
+and the $R$ conjuncts apply on the chosen triples. The slots
+are distinct even when the two children coincide. No
+uniqueness of marked vertices is used.
+\end{proof}
+
+Conversely take exactly one vertex $(i,t)$ per colour and
+subterm. Make $m_t$ true just at its three singletons, $\oo$
+at $(1,A)$ alone, and use the specified tag at $(1,t)$.
+Make $\ee,\rrr$ true on the indicated pairs and triples
+respectively and all their nonempty subsets. On each pure
+marker colour make $\fa$ true on all proper subteams and false
+on the full colour. On mixed marker colours it may be false.
+Then $\scr_*(A)$ holds. Indeed any failure of $[i]\fa$ retains
+the whole $i$-part, which contains a required vertex, and the
+other clauses only test the designated tuples when all required
+colours are present.
+
+\section{A fixed test for all templates}
+
+We now define a single formula $\Phi$, independently of $A$.
+Use fresh letters $\widehat b$ for $b\in\Gamma$, together
+with fresh $\widehat c,\widehat d,\widehat h$ and $k$.
+These will be read on pure data. A letter $\SB$ identifies
+the intended singleton marker teams, and letters
+$\gval,\lft,\store$ store three values at a data point with
+one marker. All these new letters are ordinary atoms and
+pairwise distinct. They are disjoint from the three unhatted
+letters of \eqref{t}.
+
+Here are precise instructions for turning the checks into
+formulas. Use temporary names $G_i,L_i,H_i$ for the three
+values at marker $i$ and $d_b,d_c,d_d,d_h,d_k$ for the pure
+data inputs (where $b\in\Gamma$). In the expressions to be
+checked let $E_0,Z_0$ be the terms of \eqref{t} using
+$d_c,d_d,d_h$. For an expression $B$ in
+\eqref{N}--\eqref{out}, use the notation
+\[
+       B^\dagger(x,\ldots)
+       = B^{E_0}[\,b:=d_b\ (b\in\Gamma),\
+                         p:=x,\ldots\,] .
+\]
+The substitution replaces the original inputs after
+relativization. The fresh inputs of $E_0$ are untouched.
+
+For chosen marker slots $S\ne\varnothing$, let $T=\{\data\}\cup S$.
+A test with trigger $D$ and expression $Y$ contributes the
+following conjunct:
+\begin{equation}\label{test}
+ \left(\Guard_T\land\bigwedge_{i\in S}[i]\SB\land D\right)
+               \to \llbracket Y\rrbracket_T .
+\end{equation}
+First form $Y^{\Miss_T}$. Then simultaneously replace each
+temporary name $G_i,L_i,H_i$ by $[\{\data,i\}]$ of the
+corresponding letter $\gval,\lft,\store$, and $d_b$ by
+$[\data]\widehat b$, with the same convention for $c,d,h$
+and $d_k$ replaced by $[\data]k$. This defines the brackets.
+The guards inside the replacements are introduced last.
+An equation in $Y$ means equivalence.
+
+Use $\neg\neg\SB$ and the following tests as the entire
+conjunction $\Phi$.
+\begin{enumerate}
+\item For $j=2,3$, on slots $1,j$ with trigger $[1j]\ee$
+require
+\[
+           G_1=G_j,\qquad L_1=L_j,\qquad H_1=H_j .
+\]
+\item For each leaf label $\ell$, on slot $1$ with trigger
+$[1]\tg_\ell$ require $L_1=P_\ell^\dagger(H_1)$.
+In addition impose the following where applicable:
+\[
+\begin{array}{c|c}
+\text{leaf}&\text{extra equation}\\\hline
+ \bot&G_1=E_0\\
+ \hole&G_1=E_0\lor d_k\\
+ b\in\Gamma&G_1=E_0\lor d_b\\
+ \text{ordinary atom}&G_1=E_0\lor G_1
+\end{array}
+\]
+\item For each $\circ$, on slots $1,2,3$ with trigger
+$[1]\tg_\circ\land[123]\rrr$ require
+\[
+ \begin{aligned}
+       G_1&=G_2\circ G_3,\\
+       L_1&=P_\circ^\dagger(H_1)\land
+             R^\dagger(H_1,H_2,H_3)\land L_2\land L_3 .
+ \end{aligned}
+\]
+\item On slot $1$ with trigger $[1]\oo$ require
+\begin{equation}\label{last}
+          E_0\lor d_k=L_1\land U^\dagger(H_1).
+\end{equation}
+Use one additional output conjunct. For $T=\{\data,1\}$ put
+\begin{equation}\label{lastf}
+ (\Guard_T\land[1]\SB\land[1]\oo\land
+         \llbracket (G_1\to Z_0)\to Z_0\rrbracket_T)
+                 \ \to\ (\Miss_T\lor[\data]\fa).
+\end{equation}
+\end{enumerate}
+
+\paragraph{Why the checks work.}
+On the cone at a data root with one vertex in every selected
+slot and no other markers, omitting $\Miss_T$ means retaining
+the entire tuple and a data coordinate. The induced order is
+exactly the data model, a simplex on the data vertices in the
+simplex case and the free space in \eqref{one}. Every temporary
+name is read there by its stated projection. Thus a bracketed
+term on this cone reads precisely the stated term on data.
+It holds off that copy since the relative bottom is then true.
+This explains both the use of two relativizations and their
+order. The inner one computes the translation of a described
+formula. The outer one removes successors that drop a marker
+or the data.
+
+\section{Substituting the description}
+
+At this point $\Phi$ has already been fully specified. Put
+\begin{equation}\label{close}
+ \Omega=\bigvee_{i\in\allc}[i]\fa,\qquad
+ A=B_*\land\big((\Phi\land\hole)\to\Omega\big),
+ \qquad F=\bar A=A[\hole:=\scr_*(A)] .
+\end{equation}
+Choose all marks after forming the template, disjoint from
+the letters of $A$ and from $c,d,h$. In particular there is
+no substitution into the description that was just inserted.
+
+\begin{proof}[Proof of Theorem~\ref{goal}]
+The first assertion follows from \eqref{close}. For (2)
+take a simplex refuting $F$. Since $B_*\in\ML$, there is a
+team forcing $\Phi$ and $\scr_*(A)$ and omitting $\Omega$.
+Each colour occurs. Write $W$ for its data vertices and use
+Lemma~\ref{choices}. At every vertex $\SB$ holds. Over $M_W$
+read three upsets $G_t,L_t,H_t$ from the chosen vertex
+$v_1(t)$ by adjoining it to each nonempty data team and testing
+$\gval,\lft,\store$ respectively. The first group of tests equates
+these three readings with the other two copies. The remaining
+tests apply at the chosen singletons or tuples together with
+all data, as in the paragraph after \eqref{lastf}.
+
+Define a valuation on $M_W$ as follows. Give $b\in\Gamma$ the
+pure data value of $\widehat b$, and give $c,d,h$ those of
+$\widehat c,\widehat d,\widehat h$. Use $H_t$ for $m_t$.
+Give every ordinary atom $a$ occurring in $A$ the upset $G_a$.
+This is a single choice for all occurrences of that letter.
+Although some ordinary atoms of $A$ were used as auxiliary
+letters in the checks, the new valuation assigns them freely.
+No mark or reserved letter is among them.
+
+First, induction on $t$ gives
+\[
+                     L_t=\text{value of } \scr(t)^E .
+\]
+This induction uses the equations for $L$ alone. It even
+works at the placeholder, whose description is the fixed
+leaf expression for its label. By \eqref{last}, the value of
+$\scr_*(A)^E$ is $E_0\lor d_k$. A second induction, now
+using the equations for $G$, gives
+\[
+                     G_t=\text{value of }(\bar t)^E .
+\]
+For an ordinary atom this uses $G_a=E_0\lor G_a$. For a
+placeholder it uses the first induction and \eqref{last}.
+In particular $G_A$ is the value of $F^E$. The right side
+of \eqref{lastf} fails at $W$ together with $v_1(A)$, since
+the entire data part misses $\fa$. Thus $(G_A\to Z_0)\to Z_0$
+fails on $W$. This is the required smaller refutation.
+
+For (3) use the canonical valuation on $X=X_K$ refuting
+$\ts(F)$ at the root. We call this the old valuation.
+On $X\pro M_V$ use the markers $(i,t)$ of the construction
+after Lemma~\ref{choices}. Each point of $X$ alone has the
+data colour. The pure marker assignments there specified
+force the description also at the product root. In detail,
+\eqref{N} tests only pure restrictions, and the other
+antecedents of the description require marker-only teams.
+Make $\SB$ true at the marker singletons and on pure data.
+Give $\fa$ on pure data the old value of $\ts(F)$. Give
+$\widehat b,\widehat c,\widehat d,\widehat h$ on pure data
+the old values of the corresponding unhatted letters.
+Give $k$ on pure data the old value of $\scr_*(A)$.
+
+On the pure pieces make $\gval,\lft,\store$ all true. On
+a pair $(x,\{(i,t)\})$ give them the old values at $x$ of
+\[
+                 (\bar t)^E,\qquad\scr(t)^E,\qquad m_t
+\]
+respectively. Make them false on pairs with several markers.
+All other unspecified inputs may be false, with the colour
+bits understood to have exactly the required endpoint values.
+These are clopen upsets, since there are finitely many markers
+and every old formula value is clopen.
+
+Now each test of $\Phi$ either loses a required colour or,
+when its antecedent holds, reads an actual designated tuple.
+Indeed the slot restrictions must be singletons by $\SB$,
+the pair and triple predicates on full tuples hold precisely
+at the designated tuples, and the first slot has the prescribed
+tag. Thus the equations are identities of the stated old
+readings. In \eqref{lastf} the expression being tested has
+the old value of $\ts(F)$, exactly the assigned data value of
+$\fa$. At points with missing colours the relative equations
+are true and \eqref{lastf} has true conclusion. This verifies
+$\Phi$ at the root. Every slot misses $\fa$ on its full team
+and the data root misses it by hypothesis. Therefore
+$\Omega$ fails, so $F$ fails. By \eqref{one}, $F\notin K$.
+\end{proof}
+
+\paragraph{Finite dependence.}
+The order of definition is $\Gamma$, the seventeen labels,
+the bounded list \eqref{N}--\eqref{out}, the tests of $\Phi$,
+the template $A$, its subterm marks, and finally $F$.
+The letter values needed to compute the description are exactly
+those in $\Gamma$ together with the marks. The eleven hatted
+copies are ordinary inputs of the template. They require no
+further hatted copies. The separate induction for $L_t$ is
+what permits the placeholder case of the induction for $G_t$.
+\end{document}

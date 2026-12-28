@@ -1,0 +1,455 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\sgncell}{\chi}
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\topv}{\mathbf 1}
+\newcommand{\botv}{\mathbf 0}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\sg}{\operatorname{sgn}}
+\title{Compatibility of substitutions on the lines\\
+of a finite array in the Medvedev problem}
+\author{Research note}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a necessary and sufficient condition for prescribing
+the input assignments of a substitution witnessing failure of
+a rule. Its premise asks for failure of an arbitrary formula
+on a region where all projections have advanced. For each
+coordinate line one may use a different substitution, provided
+the Boolean values at intersections agree and each failure
+survives at some strict successor of the corresponding free
+root. We then suppose a structurally complete intermediate
+logic with disjunction is strictly below Medvedev logic.
+For a family of rules between Medvedev theorems the compatibility
+condition at minimum size becomes a problem on Latin hypercubes
+and finite graphs. With a star on $n$ vertices, $k$ disjoint
+stars suffice for all the separate tests and cannot supply a
+joint solution. The minimum number of assignments when their
+intersection graph has no $n$-clique is exactly $k(n+1)$,
+against $kn$ without the restriction.
+\end{abstract}
+
+\section{The rule}
+
+Let $H$ be an intermediate logic with the disjunction property
+and structural completeness for ordinary single-conclusion
+rules. Write $\ML$ for validity on the nonempty subsets of
+each finite nonempty set in reverse inclusion order.
+We use $\mathsf{KP}\subseteq H\subseteq\ML$ \cite{woj}.
+Fix $k\ge2$ and partition the Boolean assignments to some
+marker letters into $k$ nonempty colours. For $I=\{1,\ldots,k\}$
+write $g_D$ for the double negation of a Boolean description
+of the union of colours in $D\subseteq I$. Take a fresh $p$
+and a formula $L$ on separate letters. Following
+\cite[Section 9]{rect} put
+\[
+ e=\bigvee_{i\in I}g_{I\setminus\{i\}},\qquad
+ P_i=g_{\{i\}}\to p,\qquad N=\bigwedge_iP_i,\qquad Z=\bigvee_iP_i.
+\]
+Write $L^e$ for replacement of $\bot$ by $e$ and of each
+atom $a$ by $e\lor a$, preserving the binary connectives.
+Define
+\begin{equation}\label{cl}
+ C_L=(N\to L^e)\to(e\lor N),\qquad
+ K_L=C_L\to Z,\qquad Q_L=C_L\lor K_L.
+\end{equation}
+By \cite[Theorem 11]{rect}, $K_L$ belongs to $H$ exactly
+when $L$ does and similarly for $\ML$. Thus when
+$L\in\ML\setminus H$ both $Q_L$ and $K_L$ belong to $\ML$,
+and $Q_L\to K_L$ is outside $H$ since it is intuitionistically
+equivalent to $K_L$.
+
+Fix a finite raw alphabet $W$ and a nonempty set
+$S\subseteq 2^W$ of Boolean assignments, identifying each
+assignment with the set of its true letters. Write $d_T$ for
+the regular guard of $T\subseteq 2^W$, the double negation
+of its Boolean description. Put $\vdash_T A$ if
+$d_T\to A\in H$. A witness on $S$ is a substitution $\sigma$
+into the raw alphabet such that
+\begin{equation}\label{wit}
+               \vdash_S\sigma C_L,\qquad \not\vdash_S\sigma Z .
+\end{equation}
+Equivalently $\vdash_S\sigma Q_L$ and
+$\not\vdash_S\sigma K_L$. Indeed $\vdash_S$ has disjunction
+by Kreisel--Putnam and disjunction in $H$, and
+$\sigma C_L$ makes $\sigma K_L$ equivalent to $\sigma Z$.
+
+The free prime-filter space on $W$ has a least point, and
+for $T\ne\eps$ the clopen subspace $X_T$ defined by $d_T$
+has a least point $o_T$ whose theory is $\vdash_T$. Its
+maximal points are the assignments in $T$. We call these
+terminals. At a point $x$, the terminals above it belong to
+$T$ precisely when $d_T$ holds at $x$. Define $\WW_L(T)$ to
+consist of the functions
+\[
+                  w:T\longrightarrow 2^{\operatorname{Var}(L)}
+\]
+for which some substitution $\alpha$ into $W$ has Boolean
+map $w$ on $T$, and $y\nf\alpha L$ for some $y>o_T$ in
+$X_T$. The strict inequality is part of the definition.
+This is a finite set of maps, with no decision procedure
+assumed for membership.
+
+\begin{theorem}\label{array}
+A witness on $S$ exists if and only if there is a partition
+$S=S_1\mathbin{\dot\cup}\cdots\mathbin{\dot\cup}S_k$ into
+nonempty parts and an array
+\[
+        w:\prod_{i=1}^k S_i\longrightarrow 2^{\operatorname{Var}(L)}
+\]
+such that every line parallel to coordinate $i$ belongs
+to $\WW_L(S_i)$. One may prescribe the partition as the
+terminal colour classes of the substitution.
+\end{theorem}
+
+\section{Proof of the array criterion}
+
+We recall the model facts used below from \cite[Section 2]{cube}.
+A clopen upset of a free cone is a restriction of a formula
+value by order separation and compactness. Each terminal in a
+finite alphabet is isolated by its conjunction of literals.
+At $x\in X_S$, for each colour $i$ present let $x_i$ be the
+least extension with all terminals in $S_i$. It exists by
+Kreisel--Putnam. It is increasing while defined, and
+$d_{S_i}\to A$ reads $A$ there, with truth on absence. As
+$x$ advances, the $x_i$ can advance independently and colours
+can be deleted while retaining at least one. In particular,
+on the region where every colour is present, $x\mapsto(x_i)_i$
+is a bounded map onto the ordinary product of the $X_{S_i}$.
+Here bounded means that the image of each cone is the cone
+of the image. The map is continuous by the formula readings.
+
+We also use the product with deletion of the $X_{S_i}$, or
+of other free cones and singletons. In this order a nonempty
+list of coordinates is retained, with independent advances
+and deletions. It validates $H$ for persistent valuations
+clopen on every piece of fixed support. All formula values
+remain clopen there. Indeed at implication one takes the
+complement of the downward closure of the violations.
+Each clopen set on a piece is a finite union of clopen
+rectangles by compactness, and downward closure is calculated
+on each coordinate, allowing extra coordinates. On an individual
+cone the downward closure of a basic set forcing $A$ and
+missing $B$ is the failure set of $A\to B$.
+
+\begin{proof}[Proof of necessity]
+Take $\sigma$ as in \eqref{wit}. The Boolean values of its
+markers partition $S$ by colour. Each part is present by
+failure of $P_i$ at $o_S$, and $o_{S_i}\nf\sigma p$.
+On the product with deletion of the $X_{S_i}$ use the
+original raw valuations on each pure part and false raw
+letters at every other point. Since $d_S$ holds throughout,
+$\sigma C_L$ holds throughout. The substituted guards read
+exactly the retained colours.
+
+On the ordinary product, the piece where all colours occur,
+read the substituted atoms of $L$. This is a persistent
+clopen valuation, giving the array $w$ on terminal tuples.
+The substituted relative formula $L^e$ reads $L$ for this
+valuation on this piece, by induction. Fix a line in
+direction $i$ by holding all other coordinates at terminals
+$t=(t_j)_{j\ne i}$. Along this line the atom readings extend
+to raw formulas on $X_{S_i}$, giving a substitution $\alpha$.
+At $(o_{S_i},t)$ we have failure of $P_i$, since its pure
+projection omits the substituted $p$. The premise supplies
+a full successor forcing $N$ and missing $L^e$. Only coordinate
+$i$ can move, and its new value $y$ forces $\sigma p$, so
+$y>o_{S_i}$. The full cone there is just the cone of $y$
+with the fixed terminals attached. Hence $y\nf\alpha L$.
+This proves the line condition with the same array at every
+intersection.
+\end{proof}
+
+\begin{proof}[Proof of sufficiency]
+For each line $(i,t)$ choose a witnessing substitution
+$\alpha_{it}$ and $y_{it}>o_{S_i}$ missing $\alpha_{it}L$.
+Choose a formula true at $y_{it}$ and absent at $o_{S_i}$.
+For fixed $i$ let $V_i$ be the disjunction of the finitely
+many formulas so chosen. It is absent at $o_{S_i}$ and true
+at every $y_{it}$. Use as the pure value of $p$ on $X_{S_i}$
+the formula
+\begin{equation}\label{vi}
+              p_i=V_i\lor\bigvee_t(V_i\to\alpha_{it}L).
+\end{equation}
+This still fails at $o_{S_i}$. It holds at every terminal.
+Moreover from any point missing $p_i$, for \emph{each}
+fixed $t$ we can advance to a point forcing $V_i$ and
+missing $\alpha_{it}L$. The points may depend on $t$.
+
+On the ordinary product use the atom values of $\alpha_{it}$
+on the slice where all coordinates except $i$ equal $t$.
+The slices for different directions meet only at terminal
+tuples, where the array ensures agreement. Off these slices
+set the atoms false. The slices are clopen upsets, so this
+defines a clopen persistent valuation.
+
+On $X_S$ use marker values giving the specified terminal
+partition. Let $p$ hold just on pure points satisfying
+the corresponding $p_i$. For the atoms of $L$ pull back
+the preceding valuation on the full region by the bounded
+map, and use truth elsewhere. All these clopen upsets are
+values of raw formulas. The root omits every $P_i$. At a
+full point missing $N$ select a missing $P_i$, so its $i$th
+projection omits $p_i$. Advance the other projections to
+terminals $t$, then choose the $i$th advance by \eqref{vi}.
+Independent lifting gives a full successor with all $P_j$
+true. On its full cone the chosen line refutes $L$, whence
+$L^e$ fails by boundedness. This proves $C_L$ and establishes
+\eqref{wit}.
+\end{proof}
+
+\section{Prescribing a graph on a line}
+
+Assume from now on that $H\subsetneq\ML$. We isolate the two
+inputs concerning Medvedev logic used in the construction.
+By \cite[Theorem 1]{side} fix
+\begin{equation}\label{separator}
+       B(u,C)=(\neg\neg u\land(C\to u))\to B_0(u,C),
+       \qquad B(u,\neg\neg v)\in\ML\setminus H .
+\end{equation}
+The second argument will always be regular. There is a
+free cone with $u$ dense, $C=\neg\neg v$ implying $u$, and
+$B$ false at the root. Both Boolean values of $C$ occur
+above it. Otherwise all terminal assignments on the two
+letters would coincide and every Medvedev theorem would
+hold there.
+
+For the second input form the graph $G_T$ on $T$ by joining
+distinct assignments which share a true raw letter. If $G_T$
+has no edge then every substitution instance of every
+Medvedev theorem holds throughout $X_T$, by
+\cite[the independent-set lemma]{step}. For clarity, the
+projection to the deletion product of the singleton-assignment
+cones then preserves the raw letters with mixed values false.
+Each singleton-assignment cone agrees on any fixed finite
+formula list with a finite model having a greatest point,
+by filtration. Such an order is a bounded image of a simplex
+by the omission construction in \cite[Section 2]{rect}.
+Matching types up to the required implication depth in each
+factor suffices on the product, by independent advances and
+deletions. This also explains the single-assignment case used
+in the preceding paragraph.
+
+Let $\Gamma$ be a simple graph with at least one edge on
+$D=\{1,\ldots,n\}$. Number it with vertex $1$ nonisolated.
+Use new letters to encode the $n$ vertices by a partition
+of their Boolean assignments. Write $h_J$ for the regular
+test of membership in $J\subseteq D$. Put
+\begin{equation}\label{graph}
+ L_\Gamma=
+ \bigvee_{a\in D}h_{D\setminus\{a\}}
+ \ \lor\
+ \bigvee_{\substack{ab\in E(\Gamma)\\ a<b}}
+       \big(h_{\{a,b\}}\to B(u,h_{\{a\}})\big).
+\end{equation}
+Thus $L_\Gamma\in\ML$. A line map for $L_\Gamma$ specifies
+a vertex of $D$ and an output bit for $u$ at each input.
+There may be several Boolean codes for one vertex.
+
+\begin{lemma}\label{graphline}
+Let $\lambda:T\to D$ be the vertex part of such a map.
+\begin{enumerate}
+\item Every map in $\WW_{L_\Gamma}(T)$ has $\lambda$ onto.
+For each $ab\in E(\Gamma)$,
+$G_{\lambda^{-1}(\{a,b\})}$ has an edge.
+\item Suppose $\lambda$ is onto and each $ab\in E(\Gamma)$
+is the image of an edge of $G_T$ under $\lambda$. Using
+one fixed code per vertex and output $u=1$ throughout
+gives a map in $\WW_{L_\Gamma}(T)$.
+\end{enumerate}
+When $|T|=n$ the two graph conditions coincide.
+\end{lemma}
+\begin{proof}
+Failure of the first disjunction of \eqref{graph} requires
+every vertex. For each edge the other disjunction requires
+a refutation of a Medvedev theorem on a cone with terminals
+in $\lambda^{-1}(\{a,b\})$. The independent-set lemma proves
+the first assertion. With one input per vertex the only
+available pair is the specified pair.
+
+For the second assertion use regular formulas on the raw
+letters for the chosen codes, and substitute for $u$ the
+single term
+\begin{equation}\label{universal}
+                    U=\bigwedge_{z\in W}(\neg\neg z\to z).
+\end{equation}
+At any terminal $U$ is true. For each edge $ab$ with $a<b$,
+choose adjacent $r,s\in T$ with images $a,b$ and choose
+$z_0\in r\cap s$. Use a separate copy of the witnessing cone
+of \eqref{separator}. Give $z_0$ the value $u$ there.
+Give every other raw letter the regular value with Boolean
+values prescribed by $r$ on $C$ terminals and by $s$ on
+the others. Concretely these values are constants, $C$ or
+$\neg C$. The terminals therefore have assignments $r,s$.
+The test $h_{\{a\}}$ reads $C$ on this cone and $U$ reads
+$u$, since $z_0$ is dense and every other letter is regular.
+This gives the required failure for the edge.
+
+Take the product with deletion of these cones, adding
+singleton factors of the missing vertex colours if needed.
+Its terminal assignments belong to $T$. The pure parts
+already give all edge witnesses. To see that we can realize
+a \emph{strict} advance over $o_T$, choose a selected input
+$r_*$ of vertex $1$ on an incident edge and any $z_*\in r_*$.
+On the pure parts we have
+\[
+                            d_{\{r_*\}}\to z_* .
+\]
+Indeed the class $r_*$ can occur only as the first endpoint,
+and $C$ implies $u$. On nonpure parts let $z_*$ hold exactly
+when every remaining terminal is $r_*$. Set other raw letters
+false at nonpure points. This is persistent and clopen, and
+the displayed implication holds everywhere. It fails at
+$o_T$, since a two-vertex simplex with both terminal inputs
+$r_*$ can omit $z_*$ at its root and $H\subseteq\ML$.
+
+The theory of the product root on the raw letters is thus
+a point strictly above $o_T$, by validity of $H$ on the
+product. The pure witnesses and the presence of every vertex
+make the instance of \eqref{graph} false there. This proves
+the assertion for the prescribed terminal map, including
+the chosen values at inputs not used in the product.
+\end{proof}
+
+The use of a single $U$ in \eqref{universal} lets the lines
+agree at their intersections without extra Boolean output
+bits for the different edges. Taking $T$ to be $n$ distinct
+assignments with a common true letter shows
+$L_\Gamma\notin H$, by substitution closure. Thus
+$Q_{L_\Gamma}/K_{L_\Gamma}$ is a rule between Medvedev
+theorems which fails admissibility in $H$.
+
+\section{Minimum size and simultaneous choices}
+
+Call an array with entries in $D$ Latin if each coordinate
+line lists every element of $D$ once. Its dimensions then
+all have size $n$. For a bijection $\lambda:S_i\to D$
+say that it respects $\Gamma$ if
+$\lambda^{-1}(a)$ and $\lambda^{-1}(b)$ are adjacent in
+$G_{S_i}$ for every $ab\in E(\Gamma)$. Extra edges are allowed.
+
+\begin{theorem}\label{latin}
+A witness for $L_\Gamma$ needs $|S|\ge kn$. At $|S|=kn$
+there is a witness exactly when $S$ can be partitioned into
+$k$ sets of size $n$ admitting a Latin array on their product
+such that every line respects $\Gamma$. More generally,
+in any witness a part of size $n$ must have minimum degree
+at least the maximum degree of $\Gamma$.
+\end{theorem}
+\begin{proof}
+Every line must contain every vertex by Lemma~\ref{graphline},
+which proves the size bound. At equality every line gives
+a bijection respecting $\Gamma$. Conversely, decorate a Latin
+array with the fixed vertex codes and $u=1$. By the second
+part of the lemma each line belongs to the required family.
+Apply Theorem~\ref{array}.
+
+For a part $S_i$ of size $n$, fix any one of its inputs $s$.
+By varying an input in some other part we can arrange that
+the array entry at this position is a vertex of maximum
+degree. The line parallel to $i$ through this tuple is a
+bijection respecting $\Gamma$, so $s$ has at least that
+many neighbours in its own part.
+\end{proof}
+
+Every finite simple graph occurs as some $G_S$. Use a
+distinct raw letter for each edge, true at its endpoints
+only, and a private letter for each vertex. We can therefore
+specify examples directly by their graphs.
+
+\begin{corollary}\label{star}
+For $\Gamma=K_{1,n-1}$, $n\ge3$, the minimum $|S|$ is $kn$.
+At that size a witness exists exactly when $G_S$ has $k$
+disjoint $n$-cliques. Among graphs without an $n$-clique
+the minimum is $k(n+1)$.
+\end{corollary}
+\begin{proof}
+The minimum-degree bound forces every part of size $n$
+to be a clique. Conversely label each clique bijectively by
+$\mathbb Z/n\mathbb Z$ and use addition of the labels, with
+any identification of this group with $D$.
+
+If there is no such clique each part has at least $n+1$
+inputs. To attain the bound, in a complete graph on $n$
+vertices split one vertex into two nonadjacent vertices,
+dividing its neighbours between them in two nonempty sets.
+There is no $n$-clique, yet merging the two vertices gives
+a labelling onto $\mathbb Z/n\mathbb Z$ in which every
+distinct pair is the image of an edge. Take $k$ disjoint
+copies and again use the sum. On every line every distinct
+pair is still the image of an edge. Lemma~\ref{graphline}
+and Theorem~\ref{array} give a witness.
+\end{proof}
+
+For instance take $n=3$ and $k=2$. With two disjoint
+three-vertex paths each individual direction has a possible
+line map, by putting the middle colour at the centre of
+the path. In a joint array the centre of the first path
+would have to receive that same colour throughout an entire
+line in the other direction. This is incompatible with
+surjectivity. Two four-vertex paths suffice by the splitting
+construction. With triangles allowed, two disjoint triangles
+already suffice.
+
+\begin{corollary}\label{copies}
+Let $\Gamma$ be connected and let $G_S$ be a disjoint
+union of $k$ copies of $\Gamma$. A witness exists if and
+only if there is a binary operation on $D$ whose left
+and right translations are automorphisms of $\Gamma$.
+In particular the answer for these graphs is independent
+of $k\ge2$.
+\end{corollary}
+\begin{proof}
+Each block has size $n$ and contains a spanning copy of
+$\Gamma$, so by connectedness it is a whole component.
+The number of edges forces a respecting bijection to be
+an isomorphism. Fix all but two coordinates of a Latin
+array and identify each component with $\Gamma$. This
+gives the required binary operation. Conversely iterate
+the operation with any fixed parenthesization. Each line
+is a composition of translations and hence an automorphism.
+Apply Theorem~\ref{latin}.
+\end{proof}
+
+The obstruction concerns the prescribed raw assignments.
+On larger alphabets there are always $k$ disjoint cliques
+of size $n$, so these rules give no contradiction to ordinary
+structural completeness. No strictly weaker candidate has
+been constructed or excluded by this argument.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman
+and its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{rect} \emph{Extending a simplex cover across two pure
+orders in the Medvedev uniqueness problem}, companion note,
+\texttt{ml-rectangle-extension.tex}.
+\bibitem{cube} \emph{Simultaneous witnesses in Medvedev logic
+and orientations of the Boolean cube}, companion note,
+\texttt{ml-witness-cube.tex}.
+\bibitem{side} \emph{One constant pure side and the four
+conditions in the Medvedev uniqueness problem}, companion
+note, \texttt{ml-one-side.tex}.
+\bibitem{step} \emph{One additional assignment at a time in
+the Medvedev uniqueness problem}, companion note,
+\texttt{ml-one-step.tex}.
+\end{thebibliography}
+\end{document}

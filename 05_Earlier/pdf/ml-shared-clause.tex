@@ -1,0 +1,473 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\R}{\mathcal R}
+\newcommand{\nf}{\not\Vdash}
+\title{One shared implication for all disjunctions and arrows\\
+in the Medvedev uniqueness problem}
+\author{Research note}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a uniform transformation preserving theoremhood separately
+in every structurally complete intermediate logic with the disjunction
+property. All the disjunctions and implications of the input are
+tested using four shared letters and one clause
+$(L\land(p\to q))\to(r\lor s)$. All other disjunctive heads
+outside right coefficients are of the form $C\lor z$, with
+the same regular guard $C$. The remaining reverse implications
+have the form $(C\to z)\to z$. The transformation uses one
+colour per operation. Its two directions use, respectively,
+a product with singletons and the combination of two pure points
+with disjoint colours. A second version uses three shared letters
+and two clauses. Deleting either one, with all other conditions
+retained, gives agreement. Any strict candidate would first
+differ from Medvedev logic at implication depth exactly three.
+\end{abstract}
+\section{The translation}
+
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property, so $\mathsf{KP}\subseteq H\subseteq\ML$
+by Wojtylak \cite{woj}. Here $\ML$ is Medvedev logic, validity
+on finite simplices of nonempty teams ordered by reverse inclusion.
+Work in the language with $\land,\lor,\to,\bot$, expanding other
+connectives. Given a formula $A$, take a letter $z_B$ for each
+distinct subformula $B$, including the letters of $A$. All these
+names are fresh. Index by $i=1,\ldots,m$ the distinct subformulas
+with outer operation $\to$ or $\lor$. The case $m=0$ may be
+treated by adjoining an unused index.
+
+Use fresh marker bits to partition their Boolean assignments
+surjectively into colours $X,1,\ldots,m$. For a set $D$ of
+colours let $g_D$ be the double negation of a Boolean description
+of the assignments with colours in $D$. It means that only those
+colours are present. Write
+\[
+ C=g_{\{X\}},\qquad H_i=g_{\{X,i\}},\qquad
+ L=\bigvee_{i=1}^m H_i,\qquad
+ E=\bigvee_{j\in\{X,1,\ldots,m\}}g_{\overline{\{j\}}}.
+\]
+Thus $E$ detects loss of a colour. These formulas are right
+coefficients in the sense of \cite{blocks,marked}. The letters
+$p,q,r,s$ below are fresh and shared by all indices.
+
+Form a conjunction $\Delta_A$ of the following clauses.
+\begin{enumerate}
+\item Include $(C\to z_B)\to z_B$ for every name.
+For bottom include $z_\bot\leftrightarrow\neg C$ if needed,
+and for conjunction include
+$z_{B\land D}\leftrightarrow(z_B\land z_D)$.
+\item Include the forward conditions
+\[
+ z_{B\to D}\land z_B\to z_D,\qquad
+ z_B\to z_{B\lor D},\qquad z_D\to z_{B\lor D}
+\]
+for the corresponding subformulas.
+\item For each index define a list of four entries
+$u_{i,t}$ for $t=p,q,r,s$ by the table
+\[
+\begin{array}{c|cccc}
+ &p&q&r&s\\ \hline
+ i:\ B\to D&z_B&z_D&z_{B\to D}&z_{B\to D}\\
+ i:\ B\lor D&\top&z_{B\lor D}&z_B&z_D
+\end{array}
+\]
+and use four top entries for a dummy index. For every entry include
+\begin{equation}\label{links}
+ (H_i\land u_{i,t})\to t,\qquad
+ (H_i\land t)\to(C\lor u_{i,t}).
+\end{equation}
+Also include $(C\lor\neg C)\to(p\land q\land r\land s)$.
+\item Include just once the clause
+\begin{equation}\label{shared}
+               (L\land(p\to q))\to(r\lor s).
+\end{equation}
+\end{enumerate}
+Set $A^\sharp=\Delta_A\to(E\lor z_A)$.
+
+\begin{theorem}\label{normal}
+For each such $H$ and every formula $A$,
+\[
+                      A\in H\quad\Longleftrightarrow\quad
+                      A^\sharp\in H .
+\]
+In particular this holds separately in $\ML$. Thus to prove
+uniqueness it is sufficient to prove agreement on the displayed
+family of implications.
+\end{theorem}
+
+\section{Two facts about the free model}
+
+Let $X_H$ be the prime-filter frame of the countably generated
+free $H$-algebra, with letters valued by membership. Its least
+point is $H$ by the disjunction property. A guard $g_D$ tests
+containment in $D$ of the colours of the maximal extensions.
+Maximal extensions exist by prime-filter separation and are
+Boolean assignments. If $D$ meets the support at $w$, the
+filter obtained by adjoining $g_D$ is prime by $\mathsf{KP}$.
+Write $w[D]$ for this least extension satisfying $g_D$.
+Its support is the intersection with $D$. In particular
+$g_D\to F$ reads $F$ there when the restriction exists,
+and holds vacuously otherwise. These statements also apply
+when the markers are themselves replaced by formulas.
+
+We use the product of a canonical cone $Z$ with $m$ one-point
+factors, allowing deletion of coordinates, but retaining at
+least one coordinate. A tuple consists of an optional core
+point $w\in Z$ and a subset of the $m$ indices. Advance the
+core point or discard any coordinates to obtain successors.
+In such a product every theorem of $H$ holds for the following
+valuations. On the core use formula values, on the singleton
+factors use constants, and on any fixed nonempty selection of
+factors containing the core use a formula in the core point.
+The resulting table must be persistent.
+
+For justification, the free model with fresh tags maps
+boundedly to the product of the free model and the singleton
+factors. Take the least restrictions for the available tags,
+forget the tags in the core, and identify each other restriction
+with its index. The joint lifting of prescribed advances follows
+from strong union and prime-filter separation, as proved in
+\cite[Lemma~3]{blocks}. Restrict to the cone of a preimage of
+the prescribed product root. The table values pull back to
+formulas. For a row with core formula $F$ and index set $I$ use
+the guard allowing just the core and $I$, conjoined with the
+implication from the pure core guard to $F$. Include the term
+only if $I$ is empty or the pure auxiliary tuple $I$ makes the
+letter true. Also use the containment guard of each true pure
+auxiliary tuple. The disjunction agrees with the table by
+persistence. This justifies the use of $H$ without any assumption
+of validity for arbitrary valuations on an infinite product.
+
+\section{Encoding a failure}
+Suppose $A\notin H$. Take $Z=X_H$ and form the product just
+described. The core has colour $X$ and the auxiliary coordinates
+have their respective colours, implemented by the marker bits.
+At every tuple with core point $w$ read $z_B$ as $B$ at $w$.
+With the core absent all the names hold. This gives the lifting
+equations of item 1, since the pure core restriction, if
+available, reads exactly the same names. The remaining
+equations in items 1 and 2 hold by the ordinary forcing clauses.
+
+Give all four shared letters value true when the core is
+absent or no auxiliary index is retained. With a core and
+exactly the index $i$ read the row of the table. With a
+core and at least two indices give them all value false.
+These are persistent assignments of the stated kind.
+The links \eqref{links} hold. In particular on the pure
+core the upper links are discharged by $C$, and when the
+core is absent every entry of the table holds. This is
+why the $C$ disjunct cannot simply be deleted from the links.
+
+For \eqref{shared} it suffices to check a tuple with the
+core and just $i$. At pure successors $q$ holds. On a
+row for $B\to D$, the test $p\to q$ is exactly $B\to D$
+in the core, and $r,s$ both read this formula. On a row
+for $B\lor D$, the test $p\to q$ reads $B\lor D$ in the
+core, and $r,s$ read its two disjuncts. The dummy row is
+immediate. Hence $\Delta_A$ holds throughout. At the root
+every colour is present and $z_A$ fails. This refutes
+$A^\sharp$ under a valuation justified in Section~2, so
+$A^\sharp\notin H$.
+
+\section{Decoding a failure}
+
+Suppose $A^\sharp\notin H$. In $X_H$ take a point $x$
+forcing $\Delta_A$ and omitting $E\lor z_A$. Work in its
+cone, which has $x$ as root. Each colour occurs above it. On any point with the
+core colour available the name $z_B$ has exactly its value
+at the pure $X$ restriction. Indeed the reverse implication
+of item 1 supplies the nontrivial direction, and persistence
+the other. Without $X$ all names are true. The pure $X$
+restriction of the root therefore omits $z_A$.
+
+Fix any point $w$ of the pure $X$ cone and any index $i$.
+There exists a mixed point $v$ with support exactly $\{X,i\}$
+whose least pure $X$ restriction is $w$. To see this take a
+maximal point of colour $i$ and combine it with $w$ above
+$x$, using the two-guard lifting argument of
+\cite[Lemma~3]{blocks} for the complementary guards $C,\neg C$.
+The two least restrictions are precisely the prescribed
+points, and the support is the union of their supports.
+The links at $v$ now identify the four entries with their
+values at $w$.
+
+For a join row, if $z_{B\lor D}$ holds at $w$, then $q$
+holds at $v$. Hence $p\to q$ holds there, so \eqref{shared}
+and the upper links give $z_B$ or $z_D$ at $w$.
+Conversely item 2 gives the forward inclusions.
+For an arrow row suppose $z_B\to z_D$ holds at $w$.
+Any successor of $v$ with both colours has a pure $X$
+restriction above $w$. Thus the two links for $p,q$
+give $p\to q$ at $v$, since $q$ also holds at every pure
+successor. By \eqref{shared} and the upper links we get
+$z_{B\to D}$ at $w$. The other direction follows from item 2.
+
+Consequently on the entire pure $X$ cone the names obey the
+truth clauses for all subformulas. In particular $z_\bot$
+is false there. Induction evaluates $A$ at the pure root
+with its letters interpreted by the corresponding
+names. The result is false. This is a substitution instance
+in the canonical free model, so $A\notin H$.
+This proves Theorem~\ref{normal}.
+\section{The two kinds of disjunction}
+
+In the language of \cite{marked}, a disjunction $D\lor F$
+in a hypothesis can be handled by the marked-team construction
+when its overlap is detected by a right formula $R$, in the sense
+that the two implications
+\[
+         (D\land F)\to R,\qquad
+         (R\land(D\lor F))\to(D\land F)
+\]
+hold on the starting cone. The exact criterion for the links
+in \eqref{links} is particularly simple.
+\begin{lemma}
+For any canonical cone with the core colour available, the
+disjunction $C\lor z_B$ has such an overlap test if and only
+if some right formula agrees with $z_B$ throughout the pure
+$X$ cone. The assertion holds also after substitution of the
+letters by formulas.
+\end{lemma}
+\begin{proof}
+At a point forcing $C$ the two implications require precisely
+the equivalence of $R$ and $z_B$. Conversely, if $S$ gives that
+equivalence on the pure cone, use $R=C\land S$. At a point
+omitting $C$ both the overlap and $R$ are false. The pure
+points in the starting cone are exactly the successors of
+its least pure restriction.
+\end{proof}
+
+The shared disjunction in \eqref{shared} requires a separate
+check. For example, if the original arrow row for $B\to D$
+is present, both its entries in the last two columns coincide.
+On this row a purported test for the overlap, wherever the
+disjunction is true, must therefore be true as well. On a
+join row the test must instead distinguish where both operands
+hold from where just one holds. Neither observation supplies
+a single test on the whole cone.
+
+There are two independent transfer results in the companion
+notes. The nested block construction in \cite{blocks} handles
+arbitrary disjunctive heads when the antecedents are lattice
+expressions in letters and right coefficients. The marked
+team construction in \cite{marked} handles reverse implications
+of arbitrary depth when negative disjunctions are absent outside
+right coefficients. In $\Delta_A$, all links in \eqref{links}
+are of the first kind and all lifting equations in item 1
+are of the second. Clause \eqref{shared} combines the two
+difficulties. A simultaneous construction for this family,
+or an intermediate logic of the required kind omitting one
+Medvedev-valid member, remains to be found.
+
+
+\section{A version separating the two operations}
+One may instead use only three shared letters $p,q,r$.
+Let $L_{\to}$ be the disjunction of the $H_i$ for arrow rows
+and $L_{\lor}$ the corresponding disjunction for join rows.
+An empty disjunction is bottom. Use the same links
+\eqref{links} for the three columns in this table:
+\[
+\begin{array}{c|ccc}
+ &p&q&r\\ \hline
+ i:\ B\to D&z_B&z_D&z_{B\to D}\\
+ i:\ B\lor D&z_B&z_{B\lor D}&z_D .
+\end{array}
+\]
+On a dummy index use top. Require all three letters on
+$C\lor\neg C$. In place of \eqref{shared} use
+\[
+  (L_{\to}\land(p\to q))\to r,\qquad
+  (L_{\lor}\land q)\to(p\lor r).
+\]
+The proof is unchanged on the pure regions. A mixed team
+can force at most one of the two guards. On a core with index
+$i$ the first clause gives exactly the reverse arrow inclusion
+for an arrow row, and the second gives the reverse join
+inclusion for a join row. In the decoding, the point obtained
+by adjoining the auxiliary colour $i$ has precisely the
+corresponding guard. Hence both uses of the row table in
+Sections 3 and 4 go through separately.
+
+To state the consequence precisely, write $J$ for the conjunction
+of the second displayed clause, the links and all forward
+conditions, including the equations for conjunction and bottom
+and the pure-region requirement. Write $K$ for the conjunction
+of the first displayed clause and the lifting implications.
+Then $J$ belongs to $\mathcal G$ of \cite{blocks} and $K$ to
+$\mathcal N$ of \cite{marked}. In particular, for a strict
+candidate there are $J,K,E,z_A$ as above for which
+\[
+ \begin{aligned}
+ (J\land K)\to(E\lor z_A)&\in\ML\setminus H,\\
+ J\to(E\lor z_A)&\notin\ML,\\
+ K\to(E\lor z_A)&\notin\ML.
+ \end{aligned}
+\]
+Indeed take a separator and use the three-letter translation.
+Both weaker hypotheses still have a counterexample in $H$.
+The two transfer results give the last two nonmemberships.
+Thus mixing these particular hypotheses is sufficient to express
+the entire problem. The count of three applies only to the shared
+columns. The number of names and the number of colours still
+depend on the input.
+
+
+\section{Deleting just one clause}
+
+In the three-column version let $\Pi$ contain \emph{every}
+condition other than the two shared clauses. In particular
+$\Pi$ includes the lifting implications, the disjunctive links,
+the ordinary forward conditions and the condition on pure points.
+Write
+\[
+   U=(L_{\to}\land(p\to q))\to r,\qquad
+   V=(L_{\lor}\land q)\to(p\lor r),\qquad W=E\lor z_A .
+\]
+For $I\subseteq\{U,V\}$ put
+\[
+             D_I=\left(\Pi\land\bigwedge_{B\in I}B\right)\to W.
+\]
+The conjunction notation for $\Pi$ is understood.
+
+\begin{theorem}\label{one}
+For every input $A$ and every proper subset $I$ of $\{U,V\}$,
+\[
+                         D_I\in H\iff D_I\in\ML .
+\]
+For $I=\{U,V\}$, membership of $D_I$ in either logic is
+equivalent to membership of $A$ in that logic. Hence if
+$A\in\ML\setminus H$, both single deletions, retaining
+\emph{all} of $\Pi$, give nontheorems of $\ML$.
+\end{theorem}
+
+\begin{proof}
+Consider an auxiliary formula on the names alone. Define
+$\Gamma_I$ as the conjunction of the following clauses.
+\begin{enumerate}
+\item Use $z_\bot\to\bot$ when bottom is present and keep
+the equations for conjunction.
+\item Keep all the forward conditions of item 2 in Section~1.
+\item If $U\in I$ add $(z_B\to z_D)\to z_{B\to D}$ for
+every arrow row.
+\item If $V\in I$ add $z_{B\lor D}\to(z_B\lor z_D)$ for
+every join row.
+\end{enumerate}
+We claim that, for either $K=H$ or $K=\ML$,
+\begin{equation}\label{switch}
+                  D_I\in K\iff(\Gamma_I\to z_A)\in K .
+\end{equation}
+Indeed a counterexample to $D_I$ in the canonical model
+of $K$ restricts as in Section~4 to a pure core point
+omitting $z_A$. The forward conditions still hold there,
+and the two reverse checks are independent. For each
+included clause use the mixed extension with the corresponding
+index as before. This forces precisely the required additional
+conditions on the pure cone.
+
+Conversely, take a canonical cone forcing $\Gamma_I$ at
+whose root $z_A$ fails. In the product construction read
+$z_B$ by its \emph{given name value} on the core, regardless
+of whether it agrees with the compound formula $B$.
+With core absent all names hold. Lifting, the bottom
+condition and the forward conditions follow as before.
+Give the three letters their tabulated values on the
+one-index mixed rows and the same constant values as in
+Section~3 elsewhere. The links are satisfied. On an arrow
+row $p\to q$ reads $z_B\to z_D$ on the core. Thus if $U$
+is required, item 3 of $\Gamma_I$ supplies $r$. On a join
+row item 4 supplies $p\lor r$ whenever $V$ is required and
+$q$ holds. Each clause holds trivially on the other rows
+or on pure points. The root refutes $W$. This proves
+\eqref{switch}.
+
+When $U$ is omitted, the premise $\Gamma_I$ belongs to
+$\mathcal G$ of \cite{blocks}. The nontheorem transfer is
+therefore Corollary~2 of that note. When $V$ is omitted,
+$\Gamma_I\to z_A$ has no disjunction, so Theorem~1 of
+\cite{marked} applies, allowing all the reverse implications.
+This proves the first assertion. The two-clause case was
+proved in Section~6. For a separator, omission in $H$
+persists when either hypothesis is removed, and the first
+assertion gives the last claim.
+\end{proof}
+
+The last claim concerns two separate countervaluations.
+The later joint construction \cite[Theorem~7]{joint} places
+the two partial tables on a single simplex with the same
+root atomic values and agreement on any prescribed bounded
+team sizes. A single valuation forcing the common conditions
+and both shared clauses at its root while omitting $W$ would
+already refute the original Medvedev theorem.
+
+\section{Ordinary implication depth}
+
+There is a version of this test at ordinary implication depth
+at most three. Count each negation as an implication, expand
+equivalences into two implications, and take the maximum of
+the two depths at conjunction and disjunction.
+
+\begin{corollary}\label{depth}
+If $H\subsetneq\ML$, the minimum implication depth of a
+formula of $\ML\setminus H$ is exactly three. The three-column
+construction can attain depth three with both single-deletion
+conclusions of Theorem~\ref{one}.
+\end{corollary}
+\begin{proof}
+Depth at most two is covered by \cite[Corollary~2]{blocks}.
+For the upper bound one could use $\Gamma_{\{U,V\}}\to z_A$
+directly. To keep the two specific clauses, replace the marker
+coding by independent letters $a_j$ for the colours and add
+to $\Pi$ the clauses
+\[
+        \neg\neg\bigvee_j a_j,\qquad
+                \neg(a_j\land a_k)\quad(j\ne k).
+\]
+Throughout the cone they partition the maximal points.
+Write $g_D=\neg\bigvee_{j\notin D}a_j$ with empty join
+bottom. This depth-one guard tests containment in $D$ since
+the maximal extensions decide the letters. When using $C$
+in the translation take a new letter $c$ and impose
+$c\leftrightarrow g_{\{X\}}$. In particular $\neg C$
+is now written $\neg c$. Each required guard is still regular
+on the cone, with $c$ equivalent there to a regular guard.
+The arguments using least restrictions apply using the
+regular representative. The encoding product realizes the
+partition by the tests for pure colours and gives $c$ the
+specified value. Consequently the proof of \eqref{switch}
+and both single-deletion transfers go through.
+
+Now $H_i,L_{\to},L_{\lor},E$ have depth at most one.
+All the conditions, including those for the partition and
+the equation for $c$, have depth at most two before the
+outermost implication. The conclusion has depth at most
+one. This proves the depth bound.
+\end{proof}
+
+The depth bound gives a restriction on the shape of a possible
+separator. Its alphabet and number of clauses are unbounded.
+It does not give either a counterexample or a proof that both
+shared clauses can be imposed simultaneously.
+
+\begin{thebibliography}{9}
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman
+and its solution by T.~Prucnal}, Reports on Mathematical Logic
+38 (2004), 69--86.
+\bibitem{blocks}\emph{Finite simplices for nested substitution
+witnesses in the Medvedev uniqueness problem}, companion note,
+\texttt{ml-nested-blocks.tex}.
+\bibitem{marked}\emph{Nested marked teams and reverse implications
+in the Medvedev uniqueness problem}, companion note,
+\texttt{ml-marked-teams.tex}.
+\bibitem{joint}\emph{Two valuations on one simplex and a dependency
+test for the Medvedev uniqueness problem}, companion note,
+\texttt{ml-joint-transfer.tex}.
+\end{thebibliography}
+\end{document}

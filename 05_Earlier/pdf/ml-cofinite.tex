@@ -1,0 +1,299 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\KP}{\mathsf{KP}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathcal C}
+\newcommand{\Fin}{\mathrm{Fin}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\forces}{\Vdash}
+\title{A five-colour obstruction on finite and cofinite teams}
+\author{Research note}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The frame of nonempty finite and cofinite subsets of a countably infinite set,
+ordered by reverse inclusion, refutes a formula belonging to every
+structurally complete intermediate logic with the disjunction property.
+We give a finite schema specifying a single formula. Its proof uses five
+colours to tolerate different orientations of a pair of Boolean
+assignments in different two-vertex models.
+\end{abstract}
+
+\section{A finite test}
+Fix $I=\mathbb Z/5\mathbb Z$. There are five natural colours, indexed
+by $I$, and an auxiliary colour $b$. Use distinct propositional
+letters $c_i$ and $c_b$. Impose the formulas
+\[
+    \neg\neg\bigvee_{d\in I\cup\{b\}}c_d,
+    \qquad \neg(c_d\land c_e)\quad(d\ne e).
+\]
+These partition maximal points by colour. Put $N_i=\neg c_i$,
+so that failure of $N_i$ means that a maximal point of colour $i$
+is accessible. The models used below all have maximal extensions.
+
+For each of the following symbols use a distinct letter $p_M$.
+\[
+ t,\quad S_i,\quad Z_i,\quad T_i,\quad H_i,\quad E_{ij}
+       \qquad (i,j\in I,\ i\ne j\text{ for }E_{ij}).
+\]
+We say that $M$ is present at a world when $p_M$ fails there.
+We use $N_i$ as a marker as well, with $p_{N_i}=N_i$.
+Thus presence persists downwards. Write
+\[
+       L(A;B)=\left(\bigwedge_{M\in B}p_M\right)
+                \to\bigvee_{M\in A}p_M
+\]
+for finite sets $A,B$ of markers, allowing empty conjunctions
+and disjunctions. Failure of $L(A;B)$ says that there is a successor,
+possibly the world itself, with all markers of $A$ present and
+all markers of $B$ absent.
+
+Let $\Delta$ be the conjunction of the partition formulas and the
+following requirements. Each requirement forbidding a simultaneous
+pattern of present and absent markers means the conjunct $L(A;B)$
+with that pattern. A requirement that marker $M$ entails the existence
+of a successor with a given pattern means $L(A;B)\to p_M$.
+These conventions use only intuitionistic propositional formulas.
+Indices in a single requirement are distinct unless indicated otherwise.
+\begin{enumerate}
+\item If $t$ is present, then $S_i$ is present for every $i$.
+If $S_i$ and $S_j$ are present, then $t$ is present.
+\item If $S_i$ is present, there is a successor with $S_i$ present,
+$T_i$ absent, and a further successor with $Z_i,N_i$ present,
+$H_i$ absent, and all $N_j$ for $j\ne i$ absent. More explicitly put
+\[
+     L_i=L(\{Z_i,N_i\};\{H_i\}\cup\{N_j:j\ne i\}).
+\]
+The required conjunct is
+\[
+              \bigl(p_{T_i}\to(p_{S_i}\lor L_i)\bigr)\to p_{S_i}.
+\]
+\item Impose $\neg\neg p_{H_i}$. If $H_i$ is present,
+there is a successor with $H_i$ present whose maximal extensions
+all have colour $i$. The corresponding conjunct is
+\[
+           (\neg\neg c_i\to p_{H_i})\to p_{H_i}.
+\]
+\item If $N_i,N_j$ are present, then $E_{ij}$ or $E_{ji}$ is present.
+If $H_i,H_j,H_k$ are absent, then $E_{ij},E_{jk},E_{ki}$
+cannot all be present.
+\item If $Z_i,E_{ji}$ are present and $H_i$ is absent, then
+$T_i$ is present.
+\end{enumerate}
+Set $\delta=\Delta\to p_t$.
+The use of two stages in clause 2 will be important because the
+first witness may see many natural colours.
+
+\section{Why finite simplices validate the test}
+Recall that a simplex is the frame of nonempty subsets of a finite
+nonempty set ordered by reverse inclusion.
+\begin{lemma}\label{simp}
+Every finite simplex validates $\delta$.
+\end{lemma}
+\begin{proof}
+If a counterexample existed, choose an inclusion-minimal team $D$
+forcing $\Delta$ with $t$ present. For each $i$ choose a subteam
+$U_i$ with $S_i$ present, $T_i$ absent and $L_i$ false, as in clause 2.
+We have $U_i\cup U_j=D$ whenever $i\ne j$, by clause 1 and minimality.
+
+Choose $V_i\subseteq U_i$ witnessing failure of $L_i$, and choose
+a vertex $x_i\in V_i$ of colour $i$. If $x_i\in U_j$ for $j\ne i$,
+consider $V_j\cup\{x_i\}$. Marker $H_j$ is absent there.
+Indeed, any pure $j$-witness from clause 3 would lie in $V_j$.
+Since $Z_j$ is present and $T_j$ absent, clause 5 excludes $E_{ij}$
+there and hence on the edge $\{x_i,x_j\}$. By clause 4 this edge
+has $E_{ji}$ present.
+
+Among the twenty directed pairs $j\to i$, at most five fail
+$x_i\in U_j$, since $x_i$ can be omitted by at most one $U_j$.
+There are twenty oriented triangles on five vertices, up to cyclic
+permutation. Each missing pair destroys at most three triangles.
+Consequently three of the edges just obtained form a directed
+triangle. At the team of its vertices the three edge markers
+are present, whereas the three $H$ markers are absent by clause 3
+and the singleton condition $\neg\neg p_{H_i}$. This contradicts
+clause 4.
+\end{proof}
+
+\section{The uniform obstruction}
+
+\begin{theorem}\label{uniform}
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. Then $\delta\in H$.
+\end{theorem}
+
+\begin{proof}
+We use $\KP\subseteq H\subseteq\ML$ \cite{woj}, where $\ML$
+is the logic of all finite simplices. We work in the prime-filter
+model of the free $H$-algebra on finitely many letters, enlarging
+or changing the alphabet as needed. The filter of theorems is a
+least point by the disjunction property, the maximal points are
+the Boolean assignments and truth coincides with membership in
+a filter. At a point $w$ write $D(w)$ for its set of maximal
+extensions. On a fixed finite alphabet let $\chi_x$ be the complete
+conjunction of literals describing a Boolean assignment $x$,
+and put $g_D=\neg\neg\bigvee_{x\in D}\chi_x$. Thus $g_D$ is true
+at $w$ exactly when $D(w)\subseteq D$. Whenever $D$ is nonempty,
+there is a least point forcing $g_D$, with maximal extensions
+exactly $D$. Indeed the filter generated by $g_D$ is proper and
+prime by $\KP$ and the disjunction property.
+
+Suppose $\delta\notin H$. Structural completeness gives a substitution
+$\rho$ with $\rho\Delta\in H$ and $\rho p_t\notin H$.
+Use as alphabet $P$ its finitely many input letters, and interpret
+all markers and colour letters by $\rho$ throughout. For clarity
+write $p_M,c_d,L_i$ also for these interpreted formulas. In the
+free model on $P$ the root has $t$ present. Choose a point $w$
+with $t$ present and $D=D(w)$ inclusion-minimal among such sets.
+For each $j$ choose a successor $w_j$ with $S_j$ present, $T_j$
+absent and $L_j$ false, using clauses 1 and 2. Let $D_j=D(w_j)$.
+Then
+\[
+                        D_j\cup D_k=D\qquad(j\ne k).                 \tag{1}
+\]
+Indeed the least point forcing $g_{D_j\cup D_k}$ is below both
+$w_j$ and $w_k$, so there $S_j,S_k$ are present. Clause 1 gives
+$t$, and minimality yields (1).
+
+We claim that for each $j$ there is a Boolean assignment
+$y_j\in D_j$ of colour $j$ with the following property.
+For every $x\in D_j$ of another natural colour $i$, there is
+a valuation of $P$ on a two-vertex simplex with endpoint assignments
+$y_j,x$ at whose edge $E_{ji}$ is present.
+
+Fix $j$. At $w_j$ the formula $g_{D_j}\land p_{T_j}$ holds
+while $L_j\lor\bigvee_{x\in D_j}\neg\chi_x$ fails. Structural
+completeness supplies a substitution $\sigma$ on $P$ such that
+\[
+   \sigma(g_{D_j}\land p_{T_j})\in H,\qquad
+   \sigma\left(L_j\lor\bigvee_{x\in D_j}\neg\chi_x\right)\notin H.
+                                                                    \tag{2}
+\]
+In the free model on the inputs $Q$ of $\sigma$, choose a witness
+to failure of $\sigma L_j$. It forces
+\[
+              A=\sigma\left(p_{H_j}\land\bigwedge_{k\ne j}N_k\right)
+\]
+and omits $\sigma p_{Z_j}$ and $\sigma N_j$. Therefore some maximal
+extension gives an output assignment $y_j$ on $P$ of colour $j$.
+By (2) it belongs to $D_j$. At this witness the formula
+$\sigma p_{Z_j}\lor\neg\sigma\chi_{y_j}$ fails. Another application
+of structural completeness gives a substitution $\tau$ on $Q$
+with
+\[
+           \tau A\in H,\qquad
+           \tau(\sigma p_{Z_j}\lor\neg\sigma\chi_{y_j})\notin H.
+                                                                    \tag{3}
+\]
+In particular a Boolean input of $\tau$ gives output $y_j$
+under $\tau\sigma$. This follows by taking a maximal extension
+of a witness to failure of $\neg\tau\sigma\chi_{y_j}$.
+
+Now let $x\in D_j$ have colour $i\ne j$. By (2) some Boolean
+assignment $a$ on $Q$ gives output $x$ under $\sigma$. With a
+fresh letter $r$ define, for each $q\in Q$,
+\[
+       \theta(q)=(\neg r\land\tau(q))\lor
+                    (\neg\neg r\land a(q)),
+\]
+where $a(q)$ is a truth constant. On the $\neg r$ region this
+agrees with $\tau$, and on the $\neg\neg r$ region with $a$.
+In the free model on the new inputs the root forces
+$\theta\sigma p_{T_j}$ by (2) and omits $\theta\sigma p_{Z_j}$
+by (3), since specializing $r$ to bottom recovers $\tau$.
+The root also forces $\theta\sigma p_{H_j}$. Otherwise clause 3
+would give a successor omitting that formula and forcing
+$\neg\neg\theta\sigma c_j$. Every maximal extension of that
+successor has $r$ false, because when $r$ is true the output is
+$x$ of colour $i$. Hence the successor forces $\neg r$ and
+therefore forces $\theta\sigma p_{H_j}$ by (3), a contradiction.
+
+Clause 5 now implies $\theta\sigma p_{E_{ij}}\in H$.
+Give a two-vertex simplex the Boolean inputs just obtained for
+$y_j$ and $x$, taking $r$ false at the first and true at the second.
+The input letters can all be false at the edge. Since $H\subseteq\ML$,
+the resulting $P$-valuation by $\theta\sigma$ has $E_{ij}$ absent
+there. As $\rho\Delta$ is a theorem, clause 4 forces $E_{ji}$ present.
+This proves the claim. Importantly, $y_j$ was fixed before $x$.
+
+By (1) each $y_i$ belongs to all but at most one of the $D_j$.
+Consequently at most five of the twenty directed pairs $j\to i$
+lack the prescribed edge valuation from the claim. As in
+Lemma~\ref{simp}, some directed triangle remains. On a simplex
+with three vertices use their chosen Boolean assignments and the
+three witnessing edge valuations of $P$. These agree on shared
+vertices, and all input letters may be false at the full team.
+The valuation is persistent. At the full team the three cyclic
+markers are present. Each of the three $H$ markers is absent,
+since its pure witness would have to be a singleton.
+This contradicts clauses 3 and 4 of $\rho\Delta$.
+\end{proof}
+
+\section{The infinite frame}
+
+\begin{corollary}\label{bad}
+The frame $F$ of nonempty finite and cofinite subsets of a countably
+infinite set in reverse inclusion refutes $\delta$.
+\end{corollary}
+\begin{proof}
+Use the underlying set
+$X=\{1,2,\ldots\}\sqcup\{b_1,b_2,\ldots\}$.
+Give the natural number $m$ colour $m-1$ modulo five and all $b_n$
+colour $b$. Let $c_d$ be true at monochromatic teams of colour $d$.
+In the following definitions a marker is present exactly as specified.
+All presence conditions are closed under enlargement of a team,
+so their complements are permissible truth sets.
+
+At $U\in F$ let $t$ be present if $U$ contains every $b_n$.
+Let $S_i$ be present if $U$ contains a team
+\[
+               Y_n=X\setminus(\{1,\ldots,n\}\cup\{b_n\}),
+                      \qquad n\equiv i\pmod 5 .
+\]
+Every team containing all $b_n$ is cofinite, hence contains $Y_n$
+for some $n$ of each residue. For distinct $n,n'$ the union
+$Y_n\cup Y_{n'}$ contains every $b_k$. This verifies clause 1.
+
+Let $H_i$ mean that there are at least two distinct natural numbers
+of colour $i$ in the team. Let $E_{ij}$ mean that some natural number
+of colour $i$ is smaller than some natural number of colour $j$
+in the team. Clause 3 follows by taking a two-element subset of
+colour $i$, and clause 4 follows from the strict linear order on the
+natural numbers.
+
+For each $i$ let $T_i$ mean containment of one of the finite teams
+\[
+         A_i(m)=\{m\}\cup\{b_k:1\le k<m,\ k\equiv i\pmod5\}
+                    \qquad(m\ge1).
+\]
+Let $Z_i$ mean containment of one of the teams
+\[
+         B_i(m)=\{m\}\cup\{b_k:1\le k<m-1,\ k\equiv i\pmod5\}
+                    \qquad(m-1\equiv i\pmod5).
+\]
+At $Y_n$ with $n\equiv i$, $S_i$ is present. Every available $m$ is greater than $n$,
+but $b_n$ is missing. Therefore $T_i$ is absent. The team
+$B_i(n+1)\subseteq Y_n$ witnesses failure of $L_i$. This proves
+clause 2. Finally suppose $B_i(m)\subseteq U$, $H_i$ is absent
+and $E_{ji}$ is present. The only natural number of colour $i$
+in $U$ is $m$. Hence there is a natural number $l<m$ of colour $j$
+in $U$, so that $A_i(l)\subseteq U$. This proves clause 5.
+The root $X$ forces $\Delta$ while $t$ is present there.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{woj} P. Wojtylak, \emph{On a problem of H. Friedman and its
+solution by T. Prucnal}, Reports on Mathematical Logic 38 (2004),
+69--86.
+\end{thebibliography}
+\end{document}

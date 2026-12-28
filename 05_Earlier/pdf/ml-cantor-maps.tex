@@ -1,0 +1,1112 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\Clop}{\operatorname{Clop}}
+\newcommand{\Th}{\operatorname{Th}}
+\newcommand{\forces}{\Vdash}
+\newcommand{\om}{\not\Vdash}
+\newcommand{\Sub}{\mathcal S}
+\newcommand{\Lang}{\mathcal L}
+\newcommand{\Alg}{\mathcal B}
+\title{Substitution by homeomorphisms onto clopen sets}
+\author{Research note}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a structurally complete intermediate logic with the disjunction
+property we construct one valuation on the nonempty clopens of
+Cantor space in reverse inclusion order. Its root theory is the
+given logic, and each clopen theory is the inverse image of that
+logic under a substitution. Every computable substitution acts on
+the valuation by a homeomorphism onto a clopen set. The crucial
+step is an amalgamation of two changes of variables using disjoint
+new labels. The valuation also has an exact topological interpretation
+on nonempty finite subsets of Cantor space. We prove equality of
+singleton theories and of the theories of pairs separated by a split
+for all candidate logics. The full algebra of opens refutes a common
+theorem of the candidates.
+\end{abstract}
+
+\section{Statement}
+
+Write $C=2^{\mathbb N}$, and consider the frame of nonempty
+clopen subsets of $C$, with successors the nonempty clopen
+subsets of the current set. Use data letters $p_i$ for
+$i\in\mathbb N$. A substitution is computable if there is an
+algorithm giving its finite value at $p_i$ from $i$. In
+particular every finite-support substitution is computable.
+We write $\Th(U)$ for the formulas forced by $U$ under a
+specified persistent valuation.
+
+\begin{theorem}\label{main}
+A set of formulas $H$ is a structurally complete intermediate
+logic with the disjunction property if and only if there exists
+a persistent valuation on this frame with the following
+properties.
+\begin{enumerate}
+\item $\Th(C)=H$.
+\item Each nonempty clopen $U$ has
+$\Th(U)=\sigma_U^{-1}H$ for some computable substitution
+$\sigma_U$.
+\item For every computable substitution $\theta$ there is a
+homeomorphism $f_\theta$ from $C$ onto a nonempty clopen
+$W_\theta\subseteq C$ such that for every nonempty clopen $U$
+and every formula $F$,
+\[
+                f_\theta[U]\forces F
+                   \quad\Longleftrightarrow\quad
+                U\forces\theta F .
+\tag{1}\label{action}
+\]
+\end{enumerate}
+\end{theorem}
+
+The theorem strengthens the representation by substitution theories
+in \cite{split}. The homeomorphisms are chosen individually. We
+make no assertion that they respect composition, or that every
+clopen set is the range of a chosen homeomorphism.
+
+The converse is immediate. A root theory contains $\IPC$,
+is closed under modus ponens, omits bottom and has the disjunction
+property. Persistence and \eqref{action} give closure under
+finite-support substitutions, hence under all substitutions.
+Specialization to truth constants gives classical soundness.
+A failed implication has a witnessing team, and its substitution
+in condition 2 proves the premise while leaving the conclusion
+unproved. This is structural completeness.
+
+For the rest of the proof assume $H$ is as on the left of
+Theorem~\ref{main}. We use only countability of the computable
+substitutions. No effective enumeration of them or decision
+procedure for $H$ is required.
+
+\section{Labels and splits}
+
+A stage has a finite nonempty set $S$ of labels. Write $\Lang_S$
+for the language with the data letters and tests $[D]$ for
+$D\subseteq S$. To interpret the tests choose fresh marker
+letters and a surjection from their Boolean assignments onto
+$S$. Use for $[D]$ the double negation of a Boolean description
+of the assignments labelled in $D$. For a singleton label set
+take the two tests to be the constants. More generally put
+\[
+                  \Alg_S=\Clop(2^{\mathbb N}\times S),
+\]
+where the first coordinate gives the data bits. Each
+$U\in\Alg_S$ has a regular guard $[U]$ in $\Lang_S$, the double
+negation of a Boolean description using the data letters and
+label tests. We identify label sets with their full cylinders.
+
+We record the conventions about these tests. Boolean entailment
+of a double negation gives intuitionistic entailment, by
+Glivenko's theorem. In particular two double negations with
+the same truth table are intuitionistically equivalent. For any
+map $\pi:S'\to S$, replacing $[D]$ by $[\pi^{-1}D]$ is realized,
+up to intuitionistic equivalence, by a substitution on the old
+marker letters. Choose a representative old bit string for each
+label and use Boolean tests on the new markers for its bits
+at the image label. This also shows independence of the choice
+of label coding, using the identity map in both directions.
+Write $F|_R$ for the restriction to a nonempty $R\subseteq S$
+along its inclusion. Then
+\[
+             [R]\to F\in H\quad\Longleftrightarrow\quad
+                          F|_R\in H .
+\tag{2}\label{restrict}
+\]
+For the converse direction use a retraction $S\to R$. After
+pullback, each restricted label test agrees with the original
+under $[R]$, by Boolean comparison. The same argument gives
+\eqref{restrict} for $\IPC$.
+
+An elementary split duplicates a subset $L\subseteq S$. Its
+new label set and projection are
+\[
+ S'=(S\times\{0\})\cup(L\times\{1\}),\qquad
+                 \pi(s,b)=s .
+\]
+Choose a regular guard $h$ of $\Alg_S$ and a computable tuple
+$Q_i\in\Lang_S$ indexed by the data letters. In writing formulas
+on $S'$ we pull old labels back by $\pi$. Put
+\[
+ T=[L\times\{1\}]\land h,\qquad
+ M_T(a,b)=(\neg T\land a)\lor(T\land b).
+\]
+The split $a:S\to S'$ acts on label tests by pullback, and on
+data letters by
+\[
+                       a(p_i)=M_T(p_i,Q_i).
+\]
+In this display the data letters in $h,Q_i$ are unchanged.
+The test $T$ is regular since a conjunction of regular tests
+is regular. We also allow bijective renaming of labels. An arrow
+is a finite composite of these operations, including the identity.
+We compare arrows by their label maps and their translations on
+letters up to intuitionistic equivalence. We may use finite sets
+of natural numbers as label sets, so there are only countably
+many arrows.
+
+Every arrow preserves and reflects membership in $H$, and also in
+$\IPC$. Indeed preservation follows by substitution and reflection
+for a split follows by restricting to the zero copy of $S$,
+where $T$ is false. On the Boolean algebras the arrow induces an
+embedding, denoted by the same letter, by translating guards.
+Boolean operations are respected by truth tables, and restriction
+to the zero copy gives injectivity.
+
+\begin{lemma}[Amalgamation]\label{square}
+Two arrows with a common source admit a commuting square of
+arrows.
+\end{lemma}
+\begin{proof}
+First consider two splits duplicating $L,K\subseteq S$ with
+data $h,Q_i$ and $k,P_i$, respectively. Use the common label
+set
+\[
+  (S\times\{00\})\ \cup\ (L\times\{10\})\
+                         \cup\ (K\times\{01\}).
+\]
+After the first split duplicate just the labels $(s,0)$ with
+$s\in K$, using $k,P_i$ pulled back along the first projection.
+After the second do the same for $s\in L$ using $h,Q_i$.
+Thus both projections to $S$ agree. In the common language put
+\[
+ T=[L\times\{10\}]\land h,\qquad U=[K\times\{01\}]\land k .
+\]
+The translation of the first trigger through the second step
+equals $T$. Indeed on the $10$ labels $U$ is false, so every
+data letter is unchanged there. Off those labels the translated
+trigger cannot hold. More explicitly, conjoining the $10$ test
+with the translated $h$ is equivalent to conjoining it with
+$h$. The corresponding assertion holds for $U$.
+
+Now $T$ entails $\neg U$, and $U$ entails $\neg T$. Under
+$T$ the second translation of $Q_i$ is equivalent to $Q_i$
+itself, by induction on all connectives. The analogous statement
+holds for $P_i$ under $U$. Consequently both composites send
+$p_i$ to a formula intuitionistically equivalent to
+\[
+     (\neg T\land\neg U\land p_i)
+       \lor(T\land Q_i)\lor(U\land P_i).
+\]
+This calculation uses no decision of either trigger at a mixed
+point. Renamings can be absorbed into the adjoining splits.
+For two finite lists of splits, fill a rectangular grid with the
+elementary squares just proved, starting at the common corner.
+The two new sides and commutativity of the grid give the claim.
+\end{proof}
+
+\section{A chain and its restrictions}
+
+Consider a chain of arrows $S_0\to S_1\to\cdots$, writing
+$a_{n,m}$ for its transition from $n$ to $m\ge n$. Say that it
+has the extension property if for every $n$ and arrow
+$b:S_n\to T$ there exist $m\ge n$ and $c:T\to S_m$ with
+\[
+                          cb=a_{n,m}.
+\tag{3}\label{ext}
+\]
+Such a chain exists with $S_0$ a singleton. Once the chain
+reaches $S_j$, any earlier request at stage $n\le j$ can be
+met by amalgamating $b$ with $a_{n,j}$ and appending the new
+arrow out of $S_j$. Schedule all countably many requests by
+dovetailing, for example by processing the first $j$ requests
+from each stage up to $j$ in round $j$, allowing identity
+steps. Equation \eqref{ext} remains true at every later stage
+after composing its witness with the transition.
+
+\begin{lemma}\label{hered}
+Suppose a chain has the extension property.
+\begin{enumerate}
+\item A new initial stage $T$ mapping by an arrow to some $S_j$,
+followed by the tail from $S_j$, gives a chain with the extension
+property.
+\item Fix a nonempty set of labels $R\subseteq S_0$. At every
+stage keep only the inverse image $R_n$ of $R$. The restricted
+arrows form a chain with the extension property.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the first assertion amalgamate any arrow out of $T$ with the
+arrow $T\to S_j$ and apply \eqref{ext} to the resulting arrow
+out of $S_j$.
+
+For the second, restriction of a split to $R_n$ duplicates just
+$L\cap R_n$ and uses $h|_{R_n},Q_i|_{R_n}$. Restriction commutes
+with composition because this holds on the data letters and
+label tests. It respects equality of arrows by the restriction
+substitution. Every arrow out of $R_n$ lifts to an arrow out of
+$S_n$ whose restriction is the prescribed arrow up to renaming.
+For an elementary split duplicate precisely its chosen labels in
+$R_n$, making no copies of the others. Extend its trigger and
+tuple by pulling them back along any retraction $S_n\to R_n$.
+Repeat for a composite, at each step using the new inverse image
+of $R_n$. Apply \eqref{ext} to the lifted arrow and restrict the
+resulting factorization. This proves the second assertion.
+\end{proof}
+
+Two chains with the extension property and the same initial
+stage have isomorphic Boolean direct limits, compatibly with
+the initial stage. We give the details needed for formula
+evaluations. Starting with the identity on the common initial
+stage, apply \eqref{ext} in the first chain to factor a later
+transition through the current arrow to the second chain. Use
+the resulting return arrow in \eqref{ext} for the second chain.
+Continue, increasing the indices strictly on each return.
+The alternating arrows then have each consecutive composite
+equal to the corresponding transition in one chain. They give
+mutually inverse maps of the Boolean direct limits, since the
+selected subsequences are cofinal. The triangles commute also
+on all the formulas of the initial language up to intuitionistic
+equivalence.
+
+\section{The valuation and its witnesses}
+
+Take a chain with the extension property starting at one label.
+Its Boolean direct limit $\Alg$ is countable and atomless, since
+every $\Alg_{S_n}$ already is. Identify it with $\Clop(C)$ by
+the uniqueness of the countable atomless Boolean algebra.
+For $0\ne U\in\Alg_{S_n}$ give its image the theory
+\[
+              Y(U)=\{F:[U]\to a_{0,n}F\in H\}.
+\tag{4}\label{theory}
+\]
+An arrow preserves and reflects the test in \eqref{theory}, so
+this is well defined. Moreover $Y(U)=\sigma_U^{-1}H$ for a
+computable substitution. To see this expand the label tests on
+marker letters and choose a satisfying Boolean assignment for
+$[U]$. On letters $q$ occurring in this guard use the substitution
+$\delta q=[U]\to q$ for bit one and $\delta q=[U]\land q$ for
+bit zero, leaving the other letters unchanged. Then $\delta[U]$
+is an intuitionistic theorem by its double negation and Boolean
+validity. Under $[U]$, $\delta$ is equivalent to the identity.
+It follows that
+\[
+         [U]\to a_{0,n}F\in H
+                   \quad\Longleftrightarrow\quad
+                           \delta a_{0,n}F\in H.
+\]
+The expanded data and marker alphabet can be renamed computably
+into the data alphabet, using a left inverse for reflection.
+This gives $\sigma_U$. In particular $Y(U)$ is a prime theory.
+Set $U\forces p_i$ just when $p_i\in Y(U)$. Guard comparison
+gives persistence.
+
+\begin{lemma}\label{truth}
+For all nonzero $U$ and all formulas $F$, $U\forces F$ if and
+only if $F\in Y(U)$.
+\end{lemma}
+\begin{proof}
+Only the witness for an omitted implication needs proof. Suppose
+$A\to B\notin Y(U)$ at stage $n$ and write $A'=a_{0,n}A$,
+$B'=a_{0,n}B$, $S=S_n$. Structural completeness applied to
+\[
+                      ([U]\land A')\to B'
+\]
+gives a substitution $\gamma$ making $[U],A'$ theorems of $H$
+and leaving $B'$ unproved. Here all label tests are expanded.
+We may take $\gamma$ computable with outputs using data letters
+alone, by finite support on the relevant letters and a renaming.
+
+Duplicate every label of $S$. Choose $Q_i=\gamma p_i$. For
+the trigger condition $h$ use the regular Boolean test that the
+current old label equals the label given by the Boolean outputs
+of $\gamma$ on the old marker letters. This is a finite Boolean
+condition on the label and the data bits. Write $b$ for this
+split, and $W$ for its nonempty active Boolean region, the
+new bit one together with $h$. It is nonempty because for
+each Boolean assignment of the data the matching old label
+is available. For every old formula $G$,
+\[
+          [W]\to bG\in H
+                    \quad\Longleftrightarrow\quad
+                             \gamma G\in H.
+\tag{5}\label{active}
+\]
+Indeed under $[W]$ the data translations agree with the $Q_i$,
+and the old label tests agree with their $\gamma$-images by
+regularity and the imposed Boolean equality. This gives the
+reverse implication. For the forward implication specialize
+the new marker letters to Boolean formulas in the data letters
+selecting the new bit one and the matching old label. Under
+this substitution $[W]$ is a classically valid double negation
+and the data formulas $\gamma G$ are unchanged.
+
+Taking $G=[U]$ shows $W\subseteq bU$ by classical validity.
+Taking $G=A',B'$ gives the desired truth and omission at $W$.
+Factor $b$ through the chain as in \eqref{ext}. Preservation
+and reflection along the return arrow give a nonempty subteam
+of $U$ with those same two observations in \eqref{theory}.
+This supplies the witness. The other direction for implication
+uses persistence and modus ponens. The lattice clauses and
+bottom follow from primality and consistency in \eqref{theory}.
+\end{proof}
+
+Thus the root theory is $H$. Also the isomorphism of Boolean
+limits of any two such chains starting at a singleton preserves
+all team theories. Indeed each alternating arrow preserves
+and reflects \eqref{theory} and its triangle commutes on the
+initial formulas.
+
+\section{The homeomorphisms}
+
+Fix a computable $\theta$. From the initial singleton consider
+the split $b$ duplicating that label with $h=\top$ and
+$Q_i=\theta p_i$. Denote the new label set by $T$ and its
+active singleton by $R$. Then $(bF)|_R$ is intuitionistically
+equivalent to $\theta F$ for every input formula $F$.
+
+By \eqref{ext}, $a_{0,j}=cb$ for some $j$ and arrow $c:T\to S_j$.
+The cylinder of $R$ in $T$ gives a nonzero element $W_\theta$
+of the limit by $c$. Consider the chain starting at $T$, followed
+by $c$ and the tail at $S_j$, and restrict it to $R$.
+By Lemma~\ref{hered} this chain has the extension property and
+starts at one label. Its Boolean limit identifies with the
+relative Boolean algebra $\Alg|W_\theta$ of elements contained
+in $W_\theta$. Indeed at every stage the restricted algebra
+is precisely the clopens within the corresponding label
+cylinder, and every clopen below $W_\theta$ can be represented
+in the common tail.
+
+For a team $V$ in this cylinder, evaluation of $F$ in the
+original chain equals evaluation of $\theta F$ at $V$ in the
+restricted chain. To verify this choose a stage in the common
+tail representing $V$ inside the cylinder. The original
+formula at that stage is the translation of $bF$ along the
+chain starting at $T$. The implication from $[V]$ in
+\eqref{theory} can be restricted to the cylinder by
+\eqref{restrict}, since $[V]$ entails its test. Restriction of
+the translated formula equals translation of $(bF)|_R$, hence
+of $\theta F$. Lemma~\ref{truth} gives the assertion.
+
+Finally the alternating arrows give an isomorphism from $\Alg$
+to the limit of this restricted chain, preserving all its
+initial-language theories. Composing with the identification
+above yields a Boolean isomorphism $\Clop(C)\to\Clop(W_\theta)$.
+By Stone duality it is the direct-image map of a homeomorphism
+$C\to W_\theta$. The two comparisons of team theories give
+\eqref{action}. This proves Theorem~\ref{main}.
+
+\begin{corollary}\label{fixed}
+The substitutions $\sigma_U$ and the homeomorphisms $f_\theta$
+can all be fixed independently of $H$. For these fixed choices
+the desired logics correspond bijectively to persistent valuations
+$v$ satisfying the two systems
+\begin{align*}
+ U\forces_v F &\iff C\forces_v \sigma_U F,\\
+ f_\theta[U]\forces_v p_i &\iff U\forces_v \theta p_i
+\end{align*}
+for all nonempty clopens $U$, formulas $F$, indices $i$, and
+computable substitutions $\theta$. The correspondence preserves
+and reflects inclusion, using inclusion of truth sets on each
+letter to order these valuations.
+\end{corollary}
+\begin{proof}
+The chain is chosen using only the arrows and their equalities
+modulo $\IPC$. Choices of marker codings, representatives for
+guards, splittings, and alternating arrows can all be made
+before choosing $H$. The witness split in Lemma~\ref{truth}
+uses $H$, but the extension property already supplies the
+factorization for every possible choice of this split.
+Thus each $H$ yields a solution. Conversely the second system
+extends from letters to all formulas by induction since a
+homeomorphism takes the clopen subsets of $U$ bijectively to
+those of its image. The converse in Theorem~\ref{main} now
+applies with $H$ the root theory. The first system on atoms
+determines the valuation from $H$ and preserves inclusion.
+For reflection choose $\theta$ carrying $p_0$ to the formula
+$F$ being tested. Membership of $F$ in $H$ is precisely
+membership of $f_\theta[C]$ in the truth set of $p_0$ by
+the second system.
+\end{proof}
+
+In particular the valuation corresponding to $\ML$ is greatest
+by the bound of Wojtylak \cite{woj}. Any second solution would
+have to remove some atomic truths, and these removals could
+already be detected on $p_0$. No second solution has been
+constructed here.
+
+\section{A condition on letters alone}
+
+For two computable substitutions write $\sigma\preceq\tau$ if
+$\tau$ is equivalent over $\IPC$, letter by letter, to
+$\gamma\sigma$ for a computable substitution $\gamma$. Let
+$\sigma\sim\tau$ mean comparison in both directions. The same
+notations apply to tuples with auxiliary marker letters, by
+computable renaming of the alphabet. The chosen clopen
+representatives define a relation
+\[
+                    U\approx V \iff \sigma_U\sim\sigma_V .
+\]
+
+\begin{lemma}\label{instances}
+The assignment $U\mapsto[\sigma_U]$ is a bounded surjection
+from the frame of nonempty clopens onto the ordered set of
+$\sim$-classes under $\preceq$. For the homeomorphisms in
+Theorem~\ref{main} it satisfies
+$\sigma_{f_\theta[C]}\sim\theta$.
+\end{lemma}
+\begin{proof}
+Use for $U$ at stage $n$ the tuple
+$\delta_U a_{0,n}$ of the proof of \eqref{theory}, where
+$\delta_U$ is the retraction for the guard $[U]$. At the whole
+space use the identity. We first check independence of the
+stage up to $\sim$. An arrow $a$ is represented on the expanded
+alphabet by a substitution with a computable left inverse
+$\ell$ modulo $\IPC$ on the stage formulas. For a split take
+the restriction to its zero labels, and for a composite use
+successive restrictions. Thus $a[U]$ is the guard for $aU$
+and $\ell[aU]$ is the guard for $U$, up to intuitionistic
+equivalence. For every old formula $G$,
+\[
+ \delta_{aU}aG\equiv_{\IPC}\delta_{aU}a\delta_U G,\qquad
+ \delta_U G\equiv_{\IPC}\delta_U\ell\delta_{aU}aG .
+\]
+Indeed $\delta_{aU}a$ makes $[U]$ provable, and
+$\delta_U\ell$ does the same for $[aU]$. These identities give
+the two comparisons. At a common stage $V\subseteq U$ gives
+$\delta_V G\equiv_{\IPC}\delta_V\delta_U G$, proving monotonicity.
+
+For the back condition let $\gamma$ be computable and use a
+stage representing $U$. Apply the witness split of
+Lemma~\ref{truth} to the substitution $\eta=\gamma\delta_U$
+on its expanded alphabet, with output alphabet renamed to data
+letters. As $\eta[U]$ is provable, the active region $W$ lies
+in $bU$. The proof of \eqref{active} gives the pointwise
+equivalences
+\[
+ \delta_W bG\equiv_{\IPC}\delta_W\eta G,\qquad
+ \lambda\delta_W bG\equiv_{\IPC}\eta G ,
+\]
+where $\lambda$ specializes the new markers to the matching
+label and the new bit one, fixing data letters. In fact
+$\lambda[W]$ is provable and $[W]$ entails
+$bG\leftrightarrow\eta G$. Taking $G=a_{0,n}p_i$ proves that
+the active tuple is equivalent under $\sim$ to $\gamma\sigma_U$.
+The return arrow preserves the class by the first paragraph.
+This proves the back condition and, from the whole team,
+surjectivity. For the initial split defining $f_\theta$ the
+same two comparisons hold with $W$ its active label and
+$\eta=\theta$.
+\end{proof}
+
+It follows that the first system in Corollary~\ref{fixed} may
+be replaced by the requirement that $U\approx V$ implies
+agreement on every letter. In fact, by the lemma this relation
+is a bisimulation whenever the letter values agree. If $U$
+and $V$ have the same class, a successor of either maps to a
+greater class, which lifts from the other one. Induction gives
+agreement on all formulas. Apply this to $U$ and $f_{\sigma_U}[C]$
+and use the second system, extended to all formulas. Conversely
+the first system gives letter agreement by closure of the root
+theory under substitution and intuitionistic equivalence.
+
+\section{Finite sets of points and their neighbourhood theories}
+
+In this section use the valuation constructed from the chain above.
+For each nonempty finite $F\subseteq C$ put
+\[
+    T_F=\bigcup\{\Th(U): U\in\Clop(C),\ F\subseteq U\}.
+\]
+The union is directed by intersection of neighbourhoods.
+In particular $T_F$ is a prime theory. We call it the germ
+theory at $F$. Membership requires one clopen neighbourhood
+of the entire set $F$.
+
+\begin{lemma}[Finite detection]\label{detect}
+Let $U$ be a nonempty clopen, and let $\Delta$ be a finite
+list of formulas. There exists a nonempty finite $F\subseteq U$
+such that
+\[
+                   T_F\cap\Delta=\Th(U)\cap\Delta .
+\]
+In fact $F$ may be chosen independently of $H$ for a fixed
+chain and fixed identification of its limit with $\Clop(C)$.
+\end{lemma}
+\begin{proof}
+Present $U$ in $\Alg_{S_n}$. Choose a finite set $I$ of data
+indices containing all those used by the guard of $U$ and the
+formulas $a_{0,n}A$ for $A\in\Delta$. For each label $s\in S_n$
+and each bit assignment on $I$ giving a point of $U$ with that
+label, choose the point of $2^{\mathbb N}\times S_n$ with these
+bits and all remaining data bits zero. This is a nonempty finite
+list.
+
+Each chosen point extends to a point of $C$. To see this, fix
+decompositions of all subsequent arrows into splits and label
+renamings. Across each split take the zero copy of the current
+label, leaving all data bits unchanged. Across a renaming take
+the corresponding label. These choices are compatible with the
+Boolean embeddings, since restriction to the zero copy undoes
+the split. They therefore give a Boolean homomorphism of the
+direct limit to $\{0,1\}$, hence a point of $C$. Let $F\subseteq U$
+be the finite set so obtained.
+
+If $A\in\Th(U)$ then $A\in T_F$. Conversely suppose $A\in\Delta$
+and $V\supseteq F$ is a clopen forcing $A$. At a common later
+stage $m\ge n$ we have
+\[
+                      [V]\to a_{0,m}A\in H.
+\]
+Restrict the labels back to the indicated zero copies in reverse
+order, undoing renamings as well. These restrictions are
+substitutions on marker letters as in Section~2. They fix the
+data letters of the current language and undo each split on
+the translated formulas. Thus
+\[
+                      [V_0]\to a_{0,n}A\in H,
+\]
+where $V_0\in\Alg_{S_n}$ is the inverse image of $V$ under the
+chosen zero sections. In particular $V_0$ contains every chosen
+stage-$n$ point. Now specialize all data letters outside $I$ to
+bottom, without changing the markers. Write $\rho$ for this
+substitution. It fixes $a_{0,n}A$, and $[U]$ entails
+$\rho[V_0]$ by Boolean comparison of regular guards. Indeed,
+setting those bits to zero takes each point of $U$ to the
+selected point of its own label and $I$-assignment. We obtain
+$[U]\to a_{0,n}A\in H$, as required by \eqref{theory}.
+\end{proof}
+
+\section{An exact semantics on finite subsets}
+
+Give $X=\operatorname{Fin}(C)$, the set of nonempty finite
+subsets, the topology with basic opens
+\[
+               U^+=\{F\in X:F\subseteq U\},
+                        \qquad U\in\Clop(C).
+\]
+This is the upper Vietoris topology. Put $E_A=\{F:A\in T_F\}$.
+These sets are open, since $E_A$ is the union of the $U^+$
+with $U\forces A$.
+
+\begin{theorem}\label{fin-open}
+The map $A\mapsto E_A$ interprets the propositional connectives
+in the Heyting algebra of opens of $X$. For the specified valuation,
+\[
+ \begin{aligned}
+  E_{A\to B}&=\operatorname{int}_X((X\setminus E_A)\cup E_B),\\
+  U\forces A&\quad\Longleftrightarrow\quad U^+\subseteq E_A
+                        \qquad(\varnothing\ne U\in\Clop(C)).
+ \end{aligned}
+\]
+Consequently $H=\{A:E_A=X\}$, and this interpretation embeds
+the countably generated free $H$-algebra in the algebra of opens.
+\end{theorem}
+\begin{proof}
+The second equivalence follows from the definition and
+Lemma~\ref{detect} with the single formula $A$.
+The lattice operations and bottom are respected by primality
+and consistency of $T_F$. If $A\to B$ holds at a clopen $U$,
+then every $T_F$ for $F\in U^+$ contains the implication and
+is closed under modus ponens. Thus $U^+\cap E_A\subseteq E_B$.
+Conversely, if $U\om A\to B$, choose a nonempty clopen
+$V\subseteq U$ forcing $A$ and omitting $B$. Finite detection
+at $V$ gives an $F\in U^+\cap E_A$ outside $E_B$.
+This proves the equivalence of $U\forces A\to B$ and
+$U^+\cap E_A\subseteq E_B$. Taking the union of all such
+basic opens proves the first identity. Finally equality of
+two opens is equivalent to their bi-implication having value
+$X$, so the induced map on equivalence classes is injective.
+\end{proof}
+
+The interior in this assertion can be essential even for
+$H=\ML$. Start at the initial singleton label and a Boolean
+assignment with $p_0$ true, taking all other data bits zero.
+Continue it by the zero sections of Lemma~\ref{detect} to a point
+$x$. Apply that lemma's construction to the initial clopen
+$U$ of assignments making $p_0$ true and
+$\Delta=\{p_0,\neg p_0\}$, with $I=\{0\}$. The selected finite
+set is exactly $\{x\}$. At $U$ the tests for these two formulas
+are $\neg\neg p_0\to p_0$ and $\neg\neg p_0\to\neg p_0$.
+The first fails on a simplex with two vertices making $p_0$
+true only at the vertices, and the second fails classically.
+Hence $\{x\}$ lies outside both $E_{p_0}$ and $E_{\neg p_0}$.
+On the ordinary order of finite teams the singleton would be
+maximal and its omission of $p_0$ would force its negation.
+
+For a conditional two-point instance, suppose
+$\neg\neg p\to B(p,\neg\neg q)$ belongs to $\ML\setminus H$
+for distinct letters $p,q$. Use the initial clopen of
+assignments making $p$ true and take just the two indices of
+$p,q$ in the construction of Lemma~\ref{detect}. The resulting
+pair has $\neg\neg p$ in its germ theory and omits
+$B(p,\neg\neg q)$. In particular the original Medvedev theorem
+is absent from that germ theory. No assumption about the size
+of an ordinary Kripke countermodel is needed.
+
+\section{Generic tuples}
+
+Here the geometric observation applies to any persistent
+valuation on the clopen frame. Fix $n\ge1$ and a finite set of
+letters $P$. For a nonempty $J\subseteq\{1,\ldots,n\}$ and
+$p\in P$ consider
+\[
+      O_{p,J}=\{(x_1,\ldots,x_n)\in C^n:
+                     \{x_j:j\in J\}\in E_p\}.
+\]
+This is open in the ordinary product topology, by the
+neighbourhood definition of $E_p$. Its boundary is closed and
+nowhere dense.
+
+\begin{lemma}\label{boxes}
+Suppose a tuple of distinct points avoids all the boundaries
+$\partial O_{p,J}$. There are disjoint clopen neighbourhoods
+$U_i$ of $x_i$ such that on the cone of $U=\bigcup_i U_i$ the
+valuation on $P$ is the pullback of a valuation on the simplex
+of the $n$ indices under the bounded surjection
+\[
+                 V\longmapsto \{i:V\cap U_i\ne\varnothing\}.
+\]
+In particular every Medvedev theorem on $P$ belongs to
+$T_{\{x_1,\ldots,x_n\}}$.
+\end{lemma}
+\begin{proof}
+For each positive test choose one clopen neighbourhood of the
+corresponding subtuple forcing $p$. Require all $U_j$, $j\in J$,
+to lie in it. For each negative test choose a product
+neighbourhood disjoint from $O_{p,J}$ and shrink the boxes into
+its coordinate neighbourhoods. These finitely many requirements
+and pairwise disjointness are simultaneous since $C$ has a
+clopen basis and the points are distinct.
+
+At any nonempty clopen $V\subseteq U$ of support $J$, a positive
+test gives $V\forces p$ by persistence. For a negative test,
+if $V$ forced $p$, choosing one point from each $V\cap U_j$ for
+$j\in J$ would give a positive test inside the excluded product
+neighbourhood. The unused coordinates can be left at their
+original points. Thus the letter values depend just on $J$,
+and they are persistent under taking nonempty subsets of $J$.
+Intersecting $V$ with the union of any selected nonempty
+subfamily of its boxes gives the back condition. Preservation
+of formulas by the bounded surjection proves the last assertion.
+\end{proof}
+
+The diagonals are nowhere dense since $C$ has no isolated points.
+For fixed $n,P$ the lemma thus applies on a dense open subset
+of $C^n$. By the Baire category theorem a comeagre set of
+$n$-tuples satisfies the conclusion about Medvedev theorems
+for the entire countable alphabet, allowing different boxes
+for different finite lists. The exceptional tuples cannot be
+discarded in the finite detection argument. In particular the
+conditional two-point failure above would have to meet one of
+the indicated boundaries.
+
+\section{Why arbitrary open valuations do not suffice}
+
+The algebra of opens of $X=\operatorname{Fin}(C)$ itself
+refutes a theorem common to all the logics in
+Theorem~\ref{main}. We use the diagram without a neutral point
+in \cite[Lemma~2]{cycle}, recalling it here.
+
+Let $P$ have maxima $a,b$, chains $c_i<s_i<i$ for $i=a,b$,
+and two points $f_{ab},f_{ba}$ immediately below both maxima.
+For each $i$ and each $f$ of these two orientations put
+$h_{i,f}$ immediately below $s_i$ and $f$. Finally adjoin a
+least point $r$. Take only the indicated relations and their
+order consequences. Call a nonempty upset $K$ allowed if
+\[
+\begin{aligned}
+ a,b\in K&\ \Longrightarrow\ f_{ab}\in K\text{ or }f_{ba}\in K,\\
+ i,c_j\in K&\ \Longrightarrow\ f_{ij}\in K\qquad (i\ne j),\\
+ f_{ab},f_{ba}\in K&\ \Longrightarrow\ s_a\in K\text{ or }s_b\in K,\\
+ s_a,s_b\in K&\ \Longrightarrow\ h_{i,f}\in K\text{ for some }i,f .
+\end{aligned}
+\]
+Use one letter $p_D$ for every upset $D$ of $P$. Let $\Delta$
+express the tables of the constants, meet and implication of
+the upset algebra by bi-implications. For every nonempty
+forbidden upset $L$ include also
+\[
+          p_L\to\bigvee_{v\in\min L}p_{L\setminus\{v\}}.
+\]
+The four-cycle result of \cite{cycle} puts
+$\delta_P=\Delta\to p_{P\setminus\{r\}}$ in every $H$ of
+Theorem~\ref{main}.
+
+\begin{theorem}
+Under an assignment of open subsets of $X$ the value of
+$\Delta$ is $X$ and that of $\delta_P$ is proper.
+\end{theorem}
+\begin{proof}
+Split $C$ into two nonempty clopens of colours $a,b$.
+In each colour choose a point $\ell_i$ and partition its
+complement within that colour into disjoint nonempty clopen
+pieces converging to $\ell_i$. For instance, identify the
+colour with Cantor space and classify all points except the
+zero sequence by their first nonzero bit. Number the pieces
+of $a$ by the even natural numbers and those of $b$ by the
+odd ones in order.
+
+For a nonempty clopen $U$ use the indices of the pieces meeting
+$U$. These indices are unbounded in colour $i$ precisely when
+$\ell_i\in U$, by compactness and convergence. Give $U$ a trace
+$K_U$ as follows.
+\begin{itemize}
+\item Include $i$ for a represented colour, $s_i$ for at least
+two distinct indices of that colour and $c_i$ for $\ell_i\in U$.
+\item Orient every pair of opposite colours from the smaller
+index to the larger. Include $f_{ij}$ for an edge from $i$ to
+$j$. Include $h_{i,f}$ for two distinct indices of colour $i$
+and one of the other colour with both edges of orientation $f$.
+\item Include $r$ if both distinguished points belong to $U$.
+\end{itemize}
+Every nonempty clopen meets a piece, and these traces decrease
+on passing to subclopens. They are upsets. In particular the
+presence of $c_i$ supplies arbitrarily many indices of colour $i$.
+When both distinguished points are present, both index sets are
+unbounded. One can choose two indices of colour $i$ followed
+by one of the other colour, or one of the other colour followed
+by two of colour $i$. Hence every $h_{i,f}$ occurs, and
+$K_U=P$ as required by the presence of $r$.
+The first three conditions for allowed traces follow directly,
+the second using unbounded indices. For the fourth take two
+indices of each colour. The least of these four has uniform
+edges to the two of the other colour. Every $v\in K_U$ has
+a nonempty clopen $V\subseteq U$ with $K_V$ the principal
+upset of $v$. For $i,s_i,f,h_{i,f}$ intersect $U$ with the
+union of just the witnessing pieces. For $c_i$ intersect $U$
+with the clopen of that colour. For $r$ take $U$ itself.
+
+For $F\in X$ let $K_F^*$ be the intersection of the traces of
+all clopen neighbourhoods of $F$. This intersection is attained
+at a neighbourhood, by finiteness of $P$ and intersection of
+neighbourhoods. Hence $K_F^*$ is an allowed trace. We also have
+\[
+                     K_U=\bigcup_{F\in U^+}K_F^*.
+\]
+Indeed each index used in a witness can be retained by choosing
+one point of $U$ in its piece. Use $\ell_i$ for $c_i$ and both
+distinguished points for $r$.
+
+Assign $p_D$ the set $E_D=\{F:K_F^*\subseteq D\}$. This is open
+by attainment, and $U^+\subseteq E_D$ exactly when $K_U\subseteq D$.
+The constant and meet tables follow pointwise. For implication,
+$K_U\subseteq D\to D'$ implies $U^+\cap E_D\subseteq E_{D'}$.
+If the trace inclusion fails then the upset $K_U$ contains
+a $v\in D\setminus D'$. At a principal witness $V\subseteq U$
+for $v$, we have $V^+\subseteq E_D$ but
+$V^+\nsubseteq E_{D'}$. This proves the implication table by
+testing basic opens. For a forbidden $L$,
+if $K_F^*\subseteq L$ then inclusion is proper since $K_F^*$ is
+allowed. It misses a minimal element of $L$, proving the
+extra clause pointwise. Thus $\Delta$ has value $X$.
+The pair $\{\ell_a,\ell_b\}$ has trace $P$, so the conclusion
+of the diagram fails there.
+\end{proof}
+
+\section{Which configurations occur near a tuple?}
+
+Fix the chain, the identification of its Boolean limit with
+$\Clop(C)$ and all marker codings, independently of $H$.
+For a fixed $k\ge1$ let $M_k$ be the simplex of the nonempty
+subsets of $\{1,\ldots,k\}$ ordered by reverse inclusion.
+For each stage $n$ let $Z_n$ consist of all persistent
+valuations of the data letters on $M_k$ together with a label
+in $S_n$ for each vertex. A label test on a team means
+containment of all its vertex labels in the specified set.
+This is exactly the double-negation interpretation using any
+choice of representative marker bits.
+
+Each $Z_n$ is compact and metrizable, being a countable product
+of finite discrete choices. Evaluation of any fixed formula
+on any face is continuous. A transition of the chain induces a
+continuous map $Z_{n+1}\to Z_n$, by evaluating the translated
+letters and projecting the labels. These maps compose by
+substitution. Let $Z$ be their compact inverse limit. A point
+of $Z$ is called a coherent valuation. Its vertex data and
+labels at all stages determine an element of $C^k$, giving a
+continuous projection $q:Z\to C^k$. This uses the identification
+of a point of $C$ with a compatible family of stage assignments,
+by restriction of its Boolean homomorphism on the direct limit.
+The projection is onto. For any prescribed tuple the coherence
+conditions through any finite stage can be met by extending the
+prescribed vertices at that stage to a valuation, for example
+with all letters false on nonsingletons, and projecting back.
+Compactness gives a simultaneous realization.
+
+For a nonempty face $J$ and a data formula $A$, let
+$O_{A,J}$ mean the set of tuples for which $A$ belongs to
+the germ theory of the coordinates in $J$. This extends the
+notation used for letters. A coherent valuation evaluates
+$A$ at stage zero, equivalently by its translation at any stage.
+
+\begin{theorem}\label{coherent}
+For each $A,J$,
+\[
+          \overline{O_{A,J}}
+             =q\{z\in Z:J\forces_z A\}.
+\tag{6}\label{pos}
+\]
+More generally let $\mathcal D$ prescribe finitely many
+truths and failures on specified faces, using data formulas
+from a finite alphabet $P$. Let $G_P\subseteq C^k$ be the
+dense open set of distinct tuples avoiding all the boundaries
+$\partial O_{p,J}$ for $p\in P$ and every nonempty $J$.
+The closure of the set of tuples in $G_P$ whose face germ
+theories realize $\mathcal D$ is exactly the projection of
+the coherent valuations realizing $\mathcal D$.
+In particular these closed sets are independent of $H$.
+\end{theorem}
+\begin{proof}
+If a tuple lies in $O_{A,J}$, some clopen $U$ containing those
+coordinates forces $A$. Choose a stage $n$ presenting $U$.
+Then $[U]\to a_{0,n}A$ belongs to $H$, and therefore to $\ML$.
+In every coherent valuation above the tuple the vertices of
+$J$ satisfy the Boolean condition of $U$ at that stage, so the
+face forces the guard and hence $A$. This proves one inclusion
+in \eqref{pos} by compactness.
+
+For the converse we give a simultaneous construction for
+finitely many signed tests. Fix $z\in Z$ and clopen neighbourhoods
+$U_i$ of the coordinates of $q(z)$. Present them at one stage
+$n$. We will find disjoint nonempty clopens $V_i\subseteq U_i$
+so that for every nonempty $J$, on the cone of the union of
+the $V_i$ the letters in $P$ have exactly the values of $z$
+at the face of indices met by the current team.
+
+At stage $n$ give the Boolean assignments of finitely many
+fresh data letters a surjective colouring by the $k$ indices.
+Let $d_J$ be the regular guard for a set of indices.
+Take a split $b$ duplicating all old labels. In its active
+region prescribe that the old label attached to a data
+assignment equals the vertex label at its colour in $z_n$.
+This is the regular condition $h$ of the split. For each
+data letter $r$ occurring in the stage translations of $P$
+or the guards of $U_i$, take the replacement in the active
+branch to be
+\[
+                  Q_r=\bigvee_{J\forces_{z_n}r}d_J .
+\]
+Use bottom for all other replacements. Write $W$ for the
+active region and $W_i$ for its nonempty subregions of colour
+$i$. The $W_i$ are disjoint, and $W_i\subseteq bU_i$ by the
+vertex data and matching labels.
+
+Under $[W]$ the translated input letters are equivalent to
+the displayed replacements and the translated label tests to
+the corresponding guards on the indices. These equivalences
+hold intuitionistically by the split definition and comparison
+of regular guards. Consequently if $J\forces_z p$ for $p\in P$,
+\[
+             [W]\land d_J\ \to\ b a_{0,n}p\ \in H .
+\]
+Indeed on the active region the relevant letters and label
+tests read their simplex values at the support of the current
+set of indices. In detail, in the prime-filter frame of $H$,
+the support map for the fresh colouring is bounded onto the
+simplex of the currently available indices. Each nonempty
+subsupport is attained by adjoining its regular guard to the
+filter, using the Kreisel--Putnam axiom to obtain a prime
+filter. The replacements therefore read the prescribed
+valuation on that simplex, proving the implication by the
+truth lemma.
+
+Apply the extension property to $b$, and let $V_i$ be the
+images of $W_i$ in the limit. The preceding implication and
+\eqref{theory} give the positive values on all teams of
+support $J$. For a negative value, suppose a clopen team $V$
+of this support forced $p$. Present it at a later stage,
+and choose one vertex assignment in $V$ from each retained
+$V_i$. Give them an arbitrary persistent extension to a
+simplex valuation at that stage. The implication of
+\eqref{theory} holds on this simplex by $H\subseteq\ML$.
+But projecting the valuation back through the return arrow
+to the target of $b$ gives a face in the active region with
+exactly one vertex of each retained index. The displayed
+replacements and the matching labels give precisely the
+restriction of $z_n$ to these indices on all relevant letters.
+Thus $p$ must be false there after translation, a contradiction.
+
+The support projection from the union of the $V_i$ is bounded,
+so every formula on $P$ agrees with the appropriate face value
+of $z$. Each tuple in the product of the $V_i$ has these same
+germ values on all faces. Indeed a positive value holds on the
+corresponding union of boxes, and any proposed neighbourhood
+for a negative value can be intersected with that union, still
+meeting every corresponding box. The product of the boxes is
+contained in $G_P$, since the letter tests on all faces are
+constant there. This proves the other inclusion in
+\eqref{pos} and realizes every coherent signed diagram
+arbitrarily close to its projected tuple.
+
+Finally for a tuple in $G_P$, \eqref{pos} shows that all
+coherent valuations above it agree with every negative
+letter test, since the tuple lies outside its closure.
+The positive tests were already checked above. By
+Lemma~\ref{boxes} these letter values also determine all the
+face germ theories on $P$ by the simplex semantics. The set
+of coherent valuations realizing a finite signed diagram is
+closed, hence its projection is closed. This gives the
+remaining inclusion.
+\end{proof}
+
+\section{Singletons and pairs separated by a split}
+
+Use superscripts $H$ and $\ML$ for the two valuations obtained
+from the same chain. We regard each arrow as expanded into its
+elementary splits and renamings. Inserting these intermediate
+stages preserves the extension property by
+Lemma~\ref{hered}. The active region of each split is a clopen
+of $C$, namely the image in the limit of its Boolean trigger $T$.
+
+\begin{theorem}\label{pairs}
+For every $x\in C$ one has $T^H_{\{x\}}=T^{\ML}_{\{x\}}$.
+For distinct $x,y\in C$, if some split has just one of the two
+points in its active region, then
+$T^H_{\{x,y\}}=T^{\ML}_{\{x,y\}}$.
+\end{theorem}
+
+\begin{proof}
+We will also use the valuation in the language of any stage
+$n$. On a team $U$ represented at $m\ge n$, give
+$G\in\Lang_{S_n}$ the test
+\[
+                         [U]\to a_{n,m}G\in H .
+\]
+Lemma~\ref{truth} applies verbatim to this tail, since its
+witness construction works for an arbitrary initial label set.
+The label tests are interpreted by containment in their clopen
+cylinders, by Boolean comparison of regular guards. In this
+valuation the original observation $A$ is represented exactly
+by $a_{0,n}A$. The same statements hold for $\ML$. In particular
+the germ theories for $H$ are included in those for $\ML$,
+at every stage.
+
+First we show equality at a singleton in all these languages.
+Suppose a stage-$n$ formula $G$ belongs to the $\ML$ germ at
+$x$. Represent a witnessing neighbourhood $U$ at $m\ge n$.
+Thus $[U]\to a_{n,m}G\in\ML$. At stage $m$ restrict to the
+label of $x$ and its Boolean values on the finitely many data
+bits in this test. This gives a nonempty subclopen $V\subseteq U$
+containing $x$. Restriction to the specified label as in
+\eqref{restrict} removes all marker parameters. There remains
+a guard fixing a single Boolean assignment on the data letters
+of the restricted formula.
+
+Under such a guard every implication valid on all simplices
+with this guard as antecedent is intuitionistically valid.
+Indeed consider a point forcing the guard in a Kripke model.
+Each data letter in the finite alphabet is either impossible or
+dense in its cone, according to the fixed assignment. Above any
+point one can make all the dense letters true simultaneously.
+The valuation on this alphabet is then constant throughout the
+remaining cone. Filter by the subformulas of the consequent and
+the data letters, ordering the finite records by inclusion of
+truths. This preserves the recorded formulas. For implication
+a true implication persists in any larger record and is respected
+there, and a false one has an actual witness. The filtration has
+a least point and a greatest point, since all the constant
+extensions just described have the same record and every record
+is below it. The guard continues to hold because the letters
+still have the prescribed impossibility or density.
+
+Every finite rooted order with a greatest point is a bounded
+image of a simplex. For a nonsingleton use a vertex for each
+nonextremal point and two spare vertices. Send the whole team
+to the root. If the omitted vertices form a nonempty chain of
+nonextremal points use its greatest member, and in all other
+cases of nonempty omission use the greatest point of the order.
+To lift an advance append a larger point to the chain or omit
+a spare vertex. The singleton order is immediate. A failure in
+the filtration would therefore refute the guarded implication
+on a simplex. This proves the assertion by Kripke completeness
+of $\IPC$.
+
+Consequently $[V]\to a_{n,m}G\in H$ by \eqref{restrict},
+giving the converse germ inclusion at $x$.
+
+For the pair assertion choose a separating split from stage
+$n$ to stage $n+1$. Work with the pre-split language
+$\Lang_{S_n}$. Choose disjoint clopen neighbourhoods $U_x,U_y$
+of the two points inside the two different trigger regions.
+On any subteam of their union meeting both boxes, every data
+letter of stage $n$ is false in both valuations. Its translation
+has the form $M_T(p_i,Q_i)$, and neither $T$ nor $\neg T$
+holds at a team meeting both sides. A pre-split label test
+holds at such a team just when it holds on both its parts.
+
+Fix an original formula $A$, and let $d$ be the implication
+depth of $a_{0,n}A$, treating its label tests as atomic.
+Use just its finitely many data letters and label tests.
+There are only finitely many types through depth $d$ in this
+finite vocabulary. At depth zero use the atomic values, and
+at the next depth record also the set of preceding-depth types
+at successors. These records determine truth by induction,
+and each record is distinguished by finitely many formula
+tests. Indeed to detect absence of a preceding type, take the
+implication from the conjunction of its positive tests to the
+disjunction of its negative tests. Empty conjunctions and
+disjunctions are allowed.
+
+For each of the two points shrink its box until these finitely
+many tests at the root of that box agree for the $H$ and $\ML$
+valuations. This is possible by the singleton assertion in
+the stage-$n$ language. Intersect neighbourhoods witnessing
+the common positive germ tests. No negative germ test can
+become true on a neighbourhood of the point. Agreement thus
+persists for all further such shrinkings.
+
+The cone of the union of the two boxes consists of nonempty
+choices of retained boxes, with a nonempty subclopen in each
+retained box. A successor independently shrinks the retained
+parts or deletes a part. With mixed atomic values as above,
+the depth-$d$ type at the union is determined by the two
+depth-$d$ types at the boxes. For depth zero this is the
+mixed atomic rule. For higher depth the accessible preceding
+types are obtained by independently choosing accessible
+preceding types in the factors retained and applying the
+induction hypothesis, including the pure cases. Thus $A$ has
+the same value at the union in both models. If it belongs to
+the $\ML$ germ at the pair, start with the two boxes inside
+a witnessing neighbourhood. Their union then witnesses the
+$H$ germ as well.
+\end{proof}
+
+Any two-point discrepancy must therefore follow the same
+active or inactive decision at both points through every split
+of the chain. The pairs obtained using zero sections in
+Lemma~\ref{detect} give a reason this restriction alone does
+not rule out a discrepancy.
+
+
+\begin{corollary}
+For a finite nonempty $F\subset C$ suppose any two distinct
+members have different sequences of trigger decisions. Then
+$T^H_F=T^{\ML}_F$.
+\end{corollary}
+\begin{proof}
+Induct on the cardinality of $F$, in every tail language, with
+separation required within the tail being considered. The singleton
+argument already works in every such language. Take the first
+split of the tail at which the decisions of $F$ are not all the
+same. The two nonempty groups are each separated pairwise by
+later splits. Their germ theories agree in the language immediately
+following this split by induction. Translating the pre-split
+formulas across this split gives agreement separately for the
+two groups in the pre-split language. Shrink a clopen neighbourhood
+of each group to match the finitely many pure tests, just as
+for the two points in Theorem~\ref{pairs}. The mixed atomic rule
+is unchanged because each group lies entirely on one side of
+the trigger. The same product calculation now gives agreement
+on the union. Translating from the beginning of the tail to the
+stage immediately before the split gives the required assertion.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{cycle}\emph{A four-cycle obstruction for structurally complete intermediate logics with the disjunction property}, companion note, \texttt{ml-four-cycle.tex}.
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman and
+its solution by T.~Prucnal}, Reports on Mathematical Logic 38
+(2004), 69--86.
+\bibitem{split}\emph{Realizing substitution theories on the clopens
+of Cantor space}, companion note, \texttt{ml-split-clopen.tex}.
+\end{thebibliography}
+\end{document}
+

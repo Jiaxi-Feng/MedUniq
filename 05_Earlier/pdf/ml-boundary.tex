@@ -1,0 +1,860 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hmargin=1.04in,vmargin=.97in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\nf}{\not\Vdash}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\eps}{\varnothing}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\sig}{\sigma}
+\newcommand{\nr}{\neg_R}
+\newcommand{\test}{\mathcal T}
+\newcommand{\cl}{\mathcal C}
+\newcommand{\bd}{\partial}
+\newcommand{\Spec}{\operatorname{Sp}}
+\newcommand{\Go}{\mathrm{g}}
+\title{A boundary criterion for Medvedev uniqueness\\and the role of three witnesses}
+\author{Research note}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We describe the whole theory of a normalized failure with
+three witnesses to the second active state. A dense and
+a regular proposition on the internal cone, together with
+the complement of its root, suffice for every formula.
+The possible finite observations are exactly those obtained
+from the strict part of such a cone. This leads to a
+boundary problem on simplices. In a minimal obstruction,
+the complete list of observed patterns above each strict
+successor can already be realized on a simplex. The remaining
+requirement is to realize their union on the proper teams
+of one simplex. We give a sufficient condition for gluing
+and show where the patterns in a minimal obstruction must
+differ.
+\end{abstract}
+
+\section{Boundary data}
+
+Let $H$ be a structurally complete intermediate logic with
+the disjunction property. Write $\ML$ for validity on
+the simplices $M_V$ of all nonempty subsets of a finite
+nonempty vertex set $V$, ordered by reverse inclusion.
+Its points are teams. The boundary $\bd M_V$ consists of
+the nonempty proper teams. We use $H\subseteq\ML$ and
+the facts about the free model recalled in
+\cite[Section 2]{upper}.
+
+Write $X$ for the prime-filter model of the countably
+generated free $H$-algebra. On a principal cone $Y=\up x$
+we use relatively clopen upsets as valuations. They are
+restrictions of formula upsets, by compactness and order
+separation. We also allow $Y=M_V$ with $x=V$. Call
+values of $u,v$ admissible for this note if
+\[
+                \neg\neg u=\top,\qquad
+                \neg\neg v=v,\qquad v\le u.
+\tag{1}
+\]
+Thus $u$ holds at every terminal and $v$ holds exactly
+where every accessible terminal forces it. We further
+consider the following requirements:
+\begin{enumerate}
+\item[(a)] Both terminal values of $v$ occur.
+\item[(b)] There is a strict successor of $x$ omitting $u$.
+\item[(c)] $Y^+=Y\setminus\{x\}$ is relatively clopen in $Y$.
+\end{enumerate}
+Write $z$ for the upset $Y^+$ whenever (c) holds.
+
+For a finite list $\Lambda$ of formulas in $u,v$, let
+\[
+         \ell(y)=\{B\in\Lambda:y\Vdash B\},\qquad
+         \Spec_\Lambda(D)=\{\ell(y):y\in D\}.
+\]
+Take $\Lambda$ closed under subformulas and containing
+$u,v,\neg v$. An equality of spectra here is equality of
+sets of patterns, with no multiplicities. All orders
+$D$ observed below are upsets of $Y$.
+
+\begin{theorem}\label{bdcrit}
+The following statements are equivalent.
+\begin{enumerate}
+\item $H=\ML$.
+\item For every principal cone of $X$ with (1), (a)--(c)
+and every such $\Lambda$, there is a finite simplex
+with (1), (a)--(b) such that
+\[
+                \Spec_\Lambda(\bd M_V)=\Spec_\Lambda(Y^+).
+\tag{2}
+\]
+\item Statement 2 holds in the following special case.
+For every $y>x$ the spectrum $\Spec_\Lambda(\up y)$
+is realized in its entirety on a simplex with (1).
+\end{enumerate}
+\end{theorem}
+
+This is a uniformity condition on one finite list at a
+time. Even in statement 3 the simplex for an individual
+$y$ may depend on $y$. A simplex in (2) must both supply
+every required pattern and avoid all unlisted patterns.
+
+\begin{proof}
+For any pattern $D\subseteq\Lambda$ put
+\[
+         a_D=\bigwedge_{B\in D}B,\qquad
+         b_D=\bigvee_{B\in\Lambda\setminus D}B,\qquad
+         e_D=(z\land a_D)\to b_D.
+\]
+Use $\top,\bot$ at empty meets and joins. At a point
+omitting $z$, the formula $e_D$ excludes $D$ among the
+accessible points forcing $z$.
+
+Assume 1. Let $S=\Spec_\Lambda(Y^+)$, and let $C_0$
+be the conjunction expressing (1). On $Y$ the root
+forces
+\[
+       C_0\land
+       \bigwedge_{D\notin S} e_D\land
+       \bigwedge_{D\in S}(e_D\to z)
+\tag{3}
+\]
+and omits $z$. The implications in the last group hold
+since the root alone omits $z$. Here $z$ is a formula
+value by (c). The implication from (3) to $z$ thus
+fails in $H$ and hence on a simplex. Pass to a minimal
+team omitting $z$ above a witness. All its proper teams
+force $z$, so (3) gives (2). The boundary contains patterns
+with both terminal values of $v$, witnessed by $v$ and
+$\neg v$, and a pattern omitting $u$. Thus (a)--(b)
+hold. This proves 2, which implies 3.
+
+Suppose $H\ne\ML$. By the one-sided reduction of
+\cite[Theorem 1]{side}, there is a source formula
+\[
+                 C_0\to B_0(u,v)\in\ML\setminus H.
+\]
+Take a witnessing cone in $X$ and a list $\Lambda$ also
+containing $B_0$. Its full spectrum has no simplex
+realization with (1), since some pattern omits $B_0$.
+Keeping $\Lambda$ fixed, minimize the cardinality of a
+nonrealizable full spectrum $P$ over principal cones
+with (1). Within a cone realizing this minimum, pass to
+a maximal point $x$ still seeing the entire $P$. This
+choice is possible since occurrence of each pattern
+in an upper cone is clopen, tested by failure of
+$a_D\to b_D$. The order is closed and the space compact.
+
+On $Y=\up x$, every strict cone has a proper subset
+of $P$ as its spectrum, hence is realized in its entirety
+on a simplex. The complement of the root is defined on
+$Y$ by
+\[
+                        \bigvee_{D\in P}(a_D\to b_D).
+\]
+Indeed every strict point has lost a pattern. This gives
+(c) even if a strict point has the same list of truths
+as the root.
+
+If (a) fails, either $u,v$ are constant or $v$ is false
+and just the dense $u$ remains. A singleton or a two-vertex
+simplex then realizes the whole theory and all accessible
+patterns. If (a) holds and (b) fails the same conclusion
+follows on at most three vertices. Use one vertex per
+terminal value of $v$, duplicating one just if a strict
+point sees both values. Set $u$ true everywhere except
+possibly at the root according to its old value, and
+read $v$ by unanimity. On the strict part the support
+of $v$ determines the theory since $u$ is true. These
+supports and the root values agree, so the whole
+spectrum is preserved. Both cases contradict minimality
+of an unrealizable spectrum.
+
+Now (a)--(c) hold. By 3 a simplex realizes $S=
+\Spec_\Lambda(Y^+)$ on its boundary. Both $u,v$ fail at
+the root in both models. Thus their root patterns agree
+by induction on $\Lambda$. For an implication the local
+condition uses the already matched arguments, and a strict
+violation is just the occurrence of a pattern in $S$.
+The full spectrum is therefore $P$, a contradiction.
+\end{proof}
+
+\section{Two tests on the boundary}
+
+The following tests explain why the equality of sets in (2)
+is stronger than finding witnesses to individual omissions.
+Write $S=\Spec_\Lambda(Y^+)$ and order its members by
+inclusion. In this section assume (1), (a)--(c) and the
+individual realizations of statement 3.
+
+\begin{proposition}\label{min}
+In any realization of (2), each minimal pattern $s$ of $S$
+occurs on a facet $V\setminus\{i\}$. More precisely, put
+\[
+             D_s=\bigcup_{\ell(U)=s,\ U\in\bd M_V}(V\setminus U).
+\]
+The $D_s$ for distinct minimal patterns are disjoint nonempty
+sets, and $i\in D_s$ if and only if the facet omitting $i$
+has pattern $s$. Two teams of distinct minimal patterns have
+union $V$.
+
+If $\Spec_\Lambda(\up y)=S$ for some $y>x$, then (2) holds.
+\end{proposition}
+\begin{proof}
+Any proper superteam of a team carrying $s$ has pattern
+contained in $s$, hence equal to $s$. This proves all the
+facet assertions. In the last case realize the indicated
+cone on a simplex and duplicate one vertex. Under projection
+every original team has a proper preimage, and every proper
+team has an original image. The pulled back values give (2).
+\end{proof}
+
+Here is a sufficient condition for combining many witnesses.
+For $s,t\in S$, say that a missing implication $B\to D$
+at $s$ needs a strict witness if $B\notin s$. If $B\in s$
+then $D\notin s$, so the point itself is a witness.
+
+\begin{proposition}\label{glue}
+Suppose there is a map $f:S\times S\to S$, increasing in
+both coordinates, with
+\[
+ f(s,t)\subseteq s\cap t,\qquad
+ \left.
+ \begin{array}{c}
+ B\to D\notin f(s,t)\\
+ B\notin f(s,t)
+ \end{array}\right\}
+       \ \Longrightarrow\ B\to D\notin s\cap t
+\tag{4}
+\]
+for each $B\to D$ in $\Lambda$. Require also
+$v\in s\cap t\Rightarrow v\in f(s,t)$. Then (2) holds.
+In particular
+closure of $S$ under pairwise intersections is sufficient.
+Neither associativity nor symmetry of $f$ is required.
+\end{proposition}
+\begin{proof}
+For each pattern in $S$ take one strict point realizing it.
+By hypothesis its cone spectrum is realized on a simplex
+and is contained in $S$. Combine two such labelled simplices
+on disjoint sets of vertices. Keep labels on their separate
+teams and use $f(s,t)$ on a team meeting both parts with
+labels $s,t$. Labels increase on taking subteams by the
+order hypotheses. Read the letters by membership. All
+recorded formulas have the specified truth by induction.
+For a present implication use persistence of its membership
+and modus ponens at every label. A missing implication at
+a mixed team either has a local witness or, by (4), fails
+on one of the two separate parts. A witness in that part
+suffices. Lattice operations are correct at each label.
+
+All singleton teams force $u$. The extra condition on
+$v$ means that $v$ holds on a new team exactly when it
+holds on each part, preserving regularity. The inequality
+$v\le u$ holds at every label. Iterate the combination and duplicate a vertex as above. The resulting
+boundary has exactly $S$. The presence of the specified
+patterns gives (a)--(b).
+\end{proof}
+
+Condition (4) cannot be necessary. On three vertices
+$i,j,c$ take $v$ true only at $c$, and $u$ false just
+on the teams containing both $i,j$. For the list
+$u,v,\neg v,\bot$, the boundary patterns at $ij$ and
+$ic$ are $\{\neg v\}$ and $\{u\}$. No boundary pattern
+is contained in their intersection. Yet this simplex
+itself realizes (2), and each strict cone is a simplex.
+The two teams can coexist precisely because their
+union is the whole team, where (2) imposes no pattern.
+
+\section{The three witnesses}
+
+We connect the boundary criterion with the fixed conclusion
+of \cite{five}. Put $\nr B=B\to R$ and
+\[
+\begin{gathered}
+ C=\neg\neg q,\quad I=\neg q,\quad e=C\lor I,\quad
+ d=I\to p,\quad R=e\lor d,\quad n=p\to e,\quad l=n\to e,\\
+ j=l\to(e\lor p),\quad W=(d\land j)\to(e\lor p\lor n),\qquad
+ N=n\to R,\quad G=l\to R,\\
+ D=\neg\neg p\land(C\to p)\land((d\land l)\to(e\lor p)),\\
+ P_2=N\land\nr W,\quad Z_2=P_2\to R,\qquad
+ Z_4=N\to(R\lor\nr W\lor\nr\nr W),\\
+ E=R\lor W\lor\nr W,\qquad
+ h=e\lor n\lor l,\quad m=t\to h,\quad r=m\to h,\quad
+ s=r\to(h\lor t),\\
+ J=d\to(h\lor r\lor s),\quad U=(d\land r)\to(h\lor t),\quad
+ K=(d\land m)\to h,\quad V=K\to E,\\
+ S_2=P_2\to(R\lor U\lor K),\\
+ L_3=((P_2\land U\land K)\to R)\lor
+     ((P_2\land K)\to(R\lor U))\lor
+     ((P_2\land U)\to(R\lor K)).
+\end{gathered}
+\]
+For any formula $A$ of $p,C,t$ consider
+\[
+ \begin{aligned}
+ \Pi&=D\land G\land N\land(h\to t)\land(t\to R)
+                 \land J\land S_2\land(L_3\to Z_4),\\
+ \test(A)&=(\Pi\land A)\to Z_4.
+ \end{aligned}
+\]
+The test does not prescribe any further equation between
+$Z_2$ and a source formula.
+
+Recall the semantics. The pure parts are $C$ and $I$,
+with terminals called columns and rows respectively.
+Their complement is the mixed region. The sign of
+a mixed edge is the truth value of $p$. Among mixed
+points, upper points force $d$, and active points omit
+$d$. Under $\Pi$ active points see both signs,
+$W$ excludes access to an upper point of both signs,
+and on mixed points $n,l$ denote unanimous negative
+and unanimous positive sign respectively. Also $p$ there
+is equivalent to $d\land l$.
+
+Among active points state 1 means $W$, state 2 means
+no access to state 1, and state 4 means access to both
+1 and 2. State 3 sees state 1, omits $W$ and cannot
+reach state 2. Thus the points omitting $E$ are states
+3 and 4. For upper points seeing both signs, use the
+first true entry among $t,m,r,s,\top$ for types
+1 through 5. The clauses $U,K,J$ exclude types
+3, 2, 5 respectively. At state 2, $S_2$ permits the
+following three profiles of $(U,K)$:
+\[
+                 0=(1,1),\qquad A'=(0,1),\qquad B'=(1,0).
+\]
+Failure of $L_3$ demands all three, so each occurrence
+of state 4 sees them all.
+
+\subsection*{The normalized products}
+
+A product $Y\star M_{\{a,b,o\}}$ permits independent
+advances or deletion of the internal coordinate in $Y$
+and deletion of external vertices, retaining at least
+one coordinate. All internal terminals and $a,b$ are
+rows, and $o$ alone is a column. The two external rows
+have opposite signs. Write $\widehat y=(y,a,b,o)$.
+
+\begin{lemma}\label{norm}
+If $\test(A)$ fails in $H$ or on a simplex, it has
+a refutation on such a product with $Y=\up x$ in $X$
+or with $Y$ itself a simplex, respectively. The finite
+case uses no more vertices than the original failure.
+The following hold on the product:
+\begin{enumerate}
+\item The root $\widehat x$ is the only point of
+state 4. The order omitting $E$ consists of the
+$\widehat y$ for $y\in Y$.
+\item A pure row point omits $p$ exactly when it
+retains both $a,b$ or retains $x$.
+\item The state 2 points are $(x,o),(x,a,o),(x,b,o)$,
+of profiles $0,A',B'$ respectively, after naming the
+external rows appropriately.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In the free case apply \cite[Lemma 5 and Corollary 6]{cone}.
+Three distinct state 2 points require both rows with
+no bad terminal. The only three possible positions are
+the ones displayed, since each must retain $x$ and drop
+at least one row. In particular $x$ omits $p$ and all
+strict internal points force it, even with a single row
+retained. The pair $ab$ omits $p$. The common successor
+$(x,o)$ has profile $0$ by persistence of the two tests.
+
+In the finite case take a minimal state 4 team. The
+star argument of \cite[Sections 5 and 7]{five} gives
+one column and precisely two minimal pure omissions,
+the pair $ab$ and its complement in the rows. The latter
+is the full internal team $x$. These data give all three
+claims in the same way. In either case the signs against
+$o$ and the values of $t$ against a fixed external set
+at internal terminals are clopen terminal tests. In the
+free case this follows from the formula slices of the
+product lemma.
+\end{proof}
+
+\section{Reading every formula on the internal cone}
+
+\begin{theorem}\label{total}
+For every $A(p,C,t)$ one can compute a formula
+$A^\sharp(u,v,z)$ with the following property.
+For $H$ use principal cones of $X$ and for $\ML$ use
+simplices. In either case $\test(A)$ fails exactly when
+$A^\sharp$ holds at the root of a corresponding $Y$
+satisfying (1), (a)--(c), with $z$ true just off
+the root. In the finite case the least number of
+vertices for the failing test is exactly three more
+than the least for such an internal model, whenever
+these exist.
+
+Conversely each formula $B(u,v,z)$ has a translation
+on the copy of $Y$ in Lemma~\ref{norm}, obtained by
+using $E$ for bottom and $E\lor U,E\lor V,E\lor Z_2$
+for the letters.
+\end{theorem}
+
+\subsection*{The internal observations}
+
+Use the product of Lemma~\ref{norm}. Define $u(y)$ by
+the value of $t$ at $(y,a,o)$. Mark an internal terminal
+$i$ if $t$ fails on $(i,b,o)$. Let $v$ mean that all
+accessible internal terminals are marked. This is a
+regular guard since the mark is a clopen terminal test.
+Put $z$ true just off $x$. It is a formula value, since
+it is the slice of $p$ on $Y$ alone.
+
+On the upper region with neither external row, $t$
+holds. Indeed profile $0$ excludes types 2 and 3, so
+$r$ holds and an omission of $t$ at a point of both
+signs is impossible. The other upper points on this
+face force $h$. With $a$ alone among external rows,
+type 2 is excluded. Hence any upper omission of $t$
+on that face has type 3. At an internal terminal the
+triple with $a,o$ must force $t$, since if it sees
+both signs it is maximal among such points. Thus $u$
+is dense. Profile $A'$ gives a strict omission of
+$u$, as the upper type 3 witness needs an internal
+coordinate strictly above $x$ and $a,o$.
+
+With $b$ alone among the external rows, upper type 3
+is excluded. Any upper omission of $t$ there sees a
+type 2 point. That point must retain $b$ and see an
+internal terminal opposite to $b$. Keeping this terminal
+with $b,o$ gives the mark, since $m$ persists. Conversely
+a marked terminal gives type 2 there. Each marked
+terminal therefore has the sign of $a$. Thus $v\le u$
+by $h\to t$ on the $a$ face. Marked terminals exist by
+profile $B'$. An unmarked terminal exists since the
+active point $(x,o)$ sees both signs and a terminal
+of the sign of $b$ cannot be marked. We have verified
+(1), (a)--(c).
+
+At $\widehat y$ the readings of $U,K,V,Z_2$ are
+respectively
+\[
+                         u,\qquad\neg v,\qquad v,\qquad z.
+\tag{5}
+\]
+Indeed for $y>x$, access to type 3 is precisely failure
+of $u(y)$ by the $a$ face. This holds at $x$ as well
+since $u(x)$ fails and $A'$ is accessible. Access to
+type 2 is precisely the presence of a marked terminal,
+so its absence reads $\neg v$. On the order omitting
+$E$, the implication $K\to E$ reads $\neg\neg v=v$.
+Finally precisely $\widehat x$ among these points sees
+state 2. This proves (5) and the converse translation
+of the theorem by induction.
+
+\subsection*{All remaining labels}
+
+Outside the copy $\{\widehat y:y\in Y\}$ there are
+only the following labels. Their atomic values and
+the lists of labels seen are fixed. Each list includes
+the point's own label.
+\begin{itemize}
+\item The pure labels are a column, a row forcing $p$
+and a row omitting $p$. The column forces $p,C$ and
+all pure points force $t$. A row omission sees a row
+truth.
+\item The two unanimous upper labels force $t$ and read
+the sign for $p$. They see both pure truths. The upper
+labels of both signs are types 1 through 4, with $p,C$
+false and $t$ true only for type 1. They see both pure
+truths and both unanimous labels. Among the four types
+they see respectively $1,2,13,124$, where a string
+lists the accessible indices. For the last case a
+point omitting $m,r$ sees both 1 and 2, and $s$
+excludes 3.
+\item All active labels omit $p,C,t$ and see all three
+pure labels and both unanimous labels. State 1 sees
+no upper point of both signs and sees only state 1
+among active points. Profile $0$ sees only itself
+among active labels. Each of $A',B'$ sees itself and
+$0$ among active labels. Their lists of upper types
+of both signs, in order $0,A',B'$, are
+$1,13,124$.
+\end{itemize}
+
+To verify the last entries, profile $0$ omits $W$
+and admits only upper type 1. Profile $A'$ sees 3
+and excludes 2. For $B'$ we must check access to 4.
+There is a strict internal point seeing both values
+of the mark. Otherwise $Y$ is a fork by independent
+lifting of the two least restrictions
+\cite[Section 2]{upper}, contrary to the strict
+omission of the dense $u$. The simplex case follows
+by the same argument or by deleting a vertex.
+At such a strict point with $b,o$ retained, there
+is access to type 2 by the mark and to type 1 as follows.
+If an unmarked terminal is opposite to $b$, use its
+triple with $b,o$. Otherwise retain the internal point
+and drop $b$. It sees both signs and forces $t$.
+As 3 is excluded, this proves type 4.
+
+For a label $j$ off the copy, write $\delta_j$ for
+the formula on $Y$ whose \emph{failure} at $y$ means
+access to $j$ from $\widehat y$. The values are
+\[
+\begin{array}{lc}
+\toprule
+ j & \delta_j\\
+\midrule
+ \text{pure, unanimous, or state 1} & \bot\\
+ \text{type 1} & v\\
+ \text{type 2} & \neg v\\
+ \text{type 3} & u\\
+ \text{type 4} & v\lor\neg v\\
+ \text{any of the three state 2 profiles} & z\\
+\bottomrule
+\end{array}
+\tag{6}
+\]
+For type 1 an unmarked terminal gives a true opposite
+triple by taking the opposite external row. If every
+terminal is marked they all have the sign of $a$, and
+no opposite pair accessible in the upper region can
+force $t$. For type 4 both mark values are necessary
+by access to 1 and 2. At a strict point seeing both,
+the same argument with $b,o$ as for $B'$ gives type 4.
+At $x$ use the strict point just found. The other rows
+of (6) follow from (5) and Lemma~\ref{norm}.
+
+At every point on the copy $p,C,t$ are false.
+Translate these letters by $\bot$ and preserve constants,
+meets and joins. Compute the off-copy truths by induction
+using the fixed lists above. At implications use
+\[
+ (B\to D)^\sharp=(B^\sharp\to D^\sharp)\land
+                   \bigwedge_{j:\ j\Vdash B,\ j\nf D}\delta_j .
+\tag{7}
+\]
+The first term checks all successors on the copy and
+the second all remaining successors. This proves that
+$A^\sharp$ has the required value at every $y$.
+
+\subsection*{Constructing the marked model}
+
+Given $Y$ as in the theorem, adjoin $a,b,o$ by the
+product. Use $q$ just on $o$, make $a$ negative and
+$b$ positive, and make internal terminals negative
+exactly on $v$. On pure rows let $p$ fail exactly
+with both external rows retained or with $x$ retained.
+Give $p$ to $o$ and to mixed points of all-positive
+sign. Give $t$ to all pure points and no active point.
+At upper mixed points without an internal coordinate
+give $t$ truth, and with internal coordinate $y$ use
+\[
+ \begin{array}{c|ccc}
+    \text{external rows} & \eps & a & b\\
+    \hline
+    t & \top & u(y) & (\neg v)(y).
+ \end{array}
+\]
+The assignments are persistent. In particular $x$ sees
+both signs, $v\le u$ and $u(x)$ fails by (b). All
+slices are admissible by (c). Products with the
+external vertices validate $H$ for these assignments
+by the product lemma of \cite{upper}.
+
+Every active point sees both signs. A strict point
+seeing both values of $v$ exists by (a)--(b) as above.
+Consequently $(x,o)$ and the two one-row additions
+have state 2, while $abo$ has state 1. A point retaining
+$a,b,o$ and an internal coordinate sees an upper
+opposite pair, and sees state 2 exactly when that
+coordinate is $x$. These facts give $D,G,N$ and the
+claimed active states. The table gives $h\to t$ and
+$t\to R$. On the upper $a$ face an omission of $t$
+has access to a true opposite triple by retaining a
+positive terminal and using density of $u$. There
+is no type 2 there. On the upper $b$ face any omission
+of $t$ sees a negative terminal, which gives type 2.
+There is no type 3 there, so $J$ holds. The strict
+omission in (b) gives access to type 3 with $a,o$
+and a negative terminal gives type 2 with $b,o$.
+This proves the three profiles, $S_2$ and $L_3\to Z_4$.
+Thus the product satisfies $\Pi$. Its $u$ and $v$
+readings are the original ones by the table, including
+$u(x)$ false. Formula (7) applies and proves the
+other direction of Theorem~\ref{total}. In the finite
+case the product is a simplex on three more vertices,
+and Lemma~\ref{norm} removes exactly those three
+from a minimal witnessing team.
+
+\section{What has to be preserved}
+
+A finite list of observations at a normalized root
+therefore only requires the strict pattern set for
+one finite list in $u,v$. Indeed take all subformulas
+of their sharp translations and replace $z$ by $\top$
+in the tests for strict points. At the root itself
+all three letters $u,v,z$ fail. The induction used
+at the end of Theorem~\ref{bdcrit} then applies.
+
+In the reverse direction every assertion of presence
+or absence of a strict pattern is read at the root by
+a test $e_D$ of Section 1 using the converse translation
+of Theorem~\ref{total}. In particular several such
+truths and omissions can be required together. If $P_i$
+must hold and $Q_j$ must fail at the root, impose
+\[
+                   \bigwedge_i P_i\ \land\
+                   \bigwedge_j(Q_j\to Z_4)
+\]
+as the extra premise after translating the listed tests.
+The root alone omits $Z_4$ in the normalized product.
+
+Individual realizations in statement 3 of
+Theorem~\ref{bdcrit} do not in themselves give the
+map in (4). They give no rule for assigning labels to
+teams containing parts of several such realizations.
+Whether (2) follows in general, or a strictly weaker
+candidate can be constructed, is unresolved here.
+
+\section{A sharp case and a restriction on a minimal obstruction}
+
+In this section only, apply the notation $I,e,d,n,l,j,R,W,
+D,G,N$ to the internal values $p=u,C=v$. This is legitimate
+since $v$ is regular. In particular active points here omit
+$R$ for these internal values. For upper points of both
+terminal colours use the first true entry of
+\[
+                    u,\qquad n,\qquad l,\qquad j,\qquad\top
+\]
+as upper type. These types concern $u$, independently
+of the external letter $t$ of Section 3.
+
+\begin{proposition}\label{strictupper}
+Assume (1), (a)--(c). If no strict successor of $x$ is
+active, then a simplex on at most five vertices matches
+all $u,v$ truths at the root and the whole set of
+$u,v$ theories on the strict part. Five are necessary
+in general, even for a suitable finite list.
+\end{proposition}
+\begin{proof}
+At an upper point all pure successors force $u$.
+Relative to bottom $e$, the unary law of
+\cite[Section 2]{single} gives the lists of accessible
+mixed types, including the current one,
+\[
+                       1,\quad 2,\quad 13,\quad 124,\quad 12345 .
+\]
+The law applies to $u$ with bottom $v\lor\neg v$, since
+it holds for any regular guard and any formula value.
+In particular it applies at the root on the mixed
+order even if the root is active. Only the mixed
+successors are used for this relative computation.
+By independent lifting a strict mixed point exists,
+since otherwise $Y$ would be a fork contrary to (b).
+Consequently the nonempty set of types at the strict
+mixed points has one of the forms
+\[
+                    1,\quad 2,\quad 13,\quad 12,\quad
+                    124,\quad 1234,\quad 12345 .
+\]
+For instance $123$ alone cannot occur. The root
+would then have relative type 5 and would have to
+see 4 strictly. All other exclusions follow from
+the lists. Within each strict mixed type both pure
+truth labels are accessible, so the type determines
+the entire theory by induction.
+
+Use a single $v$-vertex $o$ and the following rows.
+A plus gives $u$ to that row together with $o$.
+Withhold $u$ on every mixed team with at least two
+rows. The choices for the row signs are
+\[
+ \begin{array}{c|ccccccc}
+ \text{types}&1&2&13&12&124&1234&12345\\
+ \hline
+ \text{rows}&++&--&+++&+-&+--&++-&++--
+ \end{array}
+\]
+Take $u$ false on the full mixed team by (b).
+On pure teams let $u$ be true except on the full row
+set when the original root omits $d$. This reproduces
+exactly the pure labels including a pure omission
+when needed. Reading the relative types on proper
+mixed teams gives the table. For example in the last
+column the triple $++-$ of rows with $o$ has type 5
+since its positive pair with $o$ has type 3 and the
+negative singleton with $o$ has type 2. Thus the
+strict theories match, and root truth follows by
+induction using the two root letter values.
+
+In that last column the strict spectrum requires type 5,
+detectable on a finite list. A point of type 5 sees
+a proper point of type 3. The latter needs at least
+three vertices since a mixed edge has type 1 or 2.
+The strict occurrence of 5 thus needs four vertices
+plus at least one for reaching it strictly. The last
+column satisfies (1), (a)--(c), giving sharpness.
+\end{proof}
+
+\subsection*{A smaller region where variation is necessary}
+
+There is a more restrictive choice of cone for the minimal
+obstruction in Theorem~\ref{bdcrit}. We use the conditions of
+\cite{one,components}. Keep the internal readings above and put
+\[
+\begin{gathered}
+ T=n\lor l,\quad n'=T\lor W,\quad l'=n'\to T,\qquad
+ Q=(N\land l')\to R,\quad W'=N\to(T\lor W\lor l'),\\
+ R'=T\lor N,\quad \neg' B=B\to R',\\
+ A'_1=\neg' n'\land W',\qquad A'_2=\neg' n'\land\neg' W',\\
+ \Phi'=\big((A'_1\to R')\lor(A'_2\to R')\big)
+                   \to(R'\lor n'\lor\neg' n').
+\end{gathered}
+\]
+Write $Z$ for the points omitting $R'$. These are active
+points seeing both signs and having an all-negative active
+successor. In particular none of them forces $N$.
+
+Under $D,G,Q$ there are nine labels off $Z$.
+There are three pure labels and three upper types $1,2,4$.
+The remaining labels are an all-negative active point
+and two active labels forcing $N$, denoted $b_1,b_3$
+according as $W$ holds or fails. In fact $G$ precludes
+an all-positive active point, and $Q$ ensures that any
+active point forcing $N$ sees one forcing $W$.
+These labels have fixed successor lists as in
+\cite[Section 5]{components}. Specifically $b_3$ sees
+$b_1$ and upper type 4, $b_1$ sees no upper point
+of both signs, and both see all
+three pure labels and upper types 1 and 2.
+An all-negative active point sees only its own active
+label, the three pure labels and upper type 2.
+
+Every point of $Z$ sees the three pure labels, the
+all-negative active label and upper types 1 and 2.
+Record at such a point the three bits for access to
+\[
+                  \text{upper type 4},\qquad b_1,\qquad b_3.
+\tag{8}
+\]
+In particular the last bit implies both others. Each
+bit is detected by the failure of a formula, using
+the finite truth and omission tests of the labels.
+
+\begin{proposition}\label{variation}
+If $H\ne\ML$ the obstruction in Theorem~\ref{bdcrit}
+can be chosen with $D,G,Q,\Phi'$ true everywhere,
+the root in $Z$ with record $111$, and at least two
+distinct records (8) in $Z$ strictly above the root.
+The entire nine-label complement of $Z$ then occurs
+strictly. The individual realizations in statement 3
+can be required to satisfy the same four conditions.
+\end{proposition}
+\begin{proof}
+For a separating source use the entire implication $J_B$
+of \cite[Section 2]{one}. It fails in $H$ and holds on
+all simplices. Take $\Lambda$ to contain $J_B$ itself
+and the tests in (8), closing under subformulas. At a
+witness for the implication its four conditions
+$D,G,Q,\Phi'$ hold and $J_B$ fails, so its spectrum
+cannot be realized.
+Regularize the second input. Minimize the size of an
+unrealizable full spectrum as before within cones
+satisfying the four conditions. They persist to every
+strict cone and are included in every realized label.
+This gives all the previous minimality conclusions.
+
+If $N$ held at $x$, agreement under $D,G,N$ from
+\cite[Theorem 1]{active} would realize the full spectrum.
+Indeed for a full spectrum $P$ require $a_D\to b_D$
+for every pattern outside $P$ and refute the disjunction
+of $a_D\to b_D$ over $D\in P$, using no $z$.
+The same argument with \cite[Theorem 1]{components}
+excludes $W'$ at $x$ since we have $D,G,Q$.
+A failure of $W'$ gives a point of label $b_3$.
+It sees $b_1$ and upper type 4. Therefore $x$ sees
+both signs, lies in $Z$ and has record $111$.
+The nine outside labels are all accessible.
+
+Suppose there is at most one record in $Z$ strictly
+above $x$. If that record is $111$, every point of $Z$
+has exactly the same theory by induction. Each sees
+all outside labels and at least itself in $Z$, and
+both letters fail there. A strict point of $Z$ would
+then see the full spectrum, contrary to the maximal
+choice of $x$.
+
+No strict point of $Z$ can force $W$ under this
+supposition. Otherwise at $x$ we would have $n'$
+false but accessible inside $Z$, so $\Phi'$ would
+require points of $Z$ of both kinds $A'_1,A'_2$.
+Each omits $n'$ there and hence omits $W$. The first
+forces $W'$ which fails at $x$, so is strict.
+This contradicts constancy of the first bit on the
+strict part of $Z$.
+
+Consequently the only remaining possibilities there
+are the empty set of records, $100$ alone or $110$
+alone. Use three negative rows $a,g,h$, one positive
+row $b$ and a single column $o$. Give $v$ to $o$
+alone. On pure rows omit $u$ on supersets of the
+following minimal omissions:
+\[
+ \begin{array}{c|ccc}
+ \text{strict records in }Z&\eps&100&110\\
+ \hline
+ \text{minimal omissions}&ab,\ agh&ab,\ gh&ab,\ ag .
+ \end{array}
+\]
+Give $u$ to $o$ and to the mixed positive edge $bo$
+only among mixed teams. Each model has $D,G,Q$.
+In fact a selected active team, meaning one forcing
+$N$, must contain $ab$ and so reaches $abo$ of label
+$b_1$. All three models have $b_3$ at $abho$ and
+record $111$ at the root. Membership in $Z$ requires
+$b,o$ and the displayed all-negative omission.
+Thus in the first model only the root belongs to $Z$.
+In the second the sole additional point $bgho$
+has record $100$, and in the third $abgo$ has $110$.
+
+In each case the corresponding model realizes the
+full spectrum. The strict points of $Z$, when present,
+see the labels specified by their common record and
+only their own kind in $Z$. The root sees all nine
+outside labels, itself and this further kind when
+present. These lists and the letter values prove
+agreement of all $u,v$ formulas by induction, including
+$\Phi'$. This contradicts the choice of the obstruction.
+\end{proof}
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{one} \emph{One required sign still suffices for the
+full Medvedev uniqueness problem}, \texttt{ml-one-active-sign.tex}.
+\bibitem{components} \emph{A component decomposition and a sharp
+six-vertex test at the second level of signs}, \texttt{ml-sign-components.tex}.
+\bibitem{active} \emph{Four active states and a sharp five-vertex
+bound in the three-type test for Medvedev logic},
+\texttt{ml-active-signs.tex}.
+\bibitem{single} \emph{A six-vertex test and an exact translation
+with one additional letter}, \texttt{ml-single-sign-test.tex}.
+\bibitem{upper} \emph{Which upper types suffice for the uniqueness
+problem for Medvedev logic?}, \texttt{ml-upper-types.tex}.
+\bibitem{side} \emph{One constant pure side and the four conditions
+in the Medvedev uniqueness problem}, \texttt{ml-one-side.tex}.
+\bibitem{five} \emph{Five upper types at the fourth state
+in a test for Medvedev uniqueness}, \texttt{ml-upper-sign-types.tex}.
+\bibitem{cone} \emph{Right parameters and a single exceptional
+point in two tests for Medvedev logic}, \texttt{ml-root-right.tex}.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,1022 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=28mm,top=28mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{microtype,enumitem,fancyhdr,titlesec,xcolor,booktabs}
+\definecolor{ink}{HTML}{143D50}
+\definecolor{lineblue}{HTML}{1B6072}
+\definecolor{slate}{HTML}{475965}
+\usepackage[colorlinks,linkcolor=lineblue,citecolor=lineblue,urlcolor=lineblue]{hyperref}
+\hypersetup{pdftitle={Successor requests at the root and its covers},pdfsubject={Medvedev logic and structural completeness}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}Medvedev logic and structural completeness}
+\fancyhead[R]{\small\color{slate}Successor requests}
+\fancyfoot[L]{\footnotesize\color{slate}Research draft \quad 26 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{2ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.7ex plus .5ex}{.7ex}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{.18em plus .05em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.75em}
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\Req}{\mathcal J}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\dn}{\mathord{\downarrow}}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\Ter}{\operatorname{Ter}}
+\newcommand{\emp}{\varnothing}
+\newcommand{\nil}{\mathord{\partial}}
+\newcommand{\rr}{\mathbin{\upharpoonright}}
+\newcommand{\st}{\mathbin{\ast}}
+\newcommand{\holds}{\Vdash}
+\begin{document}
+\thispagestyle{plain}
+{\color{lineblue}\small\bfseries RESEARCH DRAFT \hfill 26 DECEMBER 2026\par}
+\vspace{10pt}
+{\color{ink}\huge\bfseries Successor requests at the root and its covers\par}
+\vspace{5pt}
+{\large\color{slate}A partial result on the uniqueness of Medvedev logic\par}
+\vspace{8pt}
+{\color{lineblue}\hrule height .75pt}
+\vspace{9pt}
+\noindent
+\textbf{Abstract.}
+Let $H$ be a structurally complete intermediate logic with the disjunction
+property. We prove that finite systems of strict successor requests on a
+free $H$-cone transfer to a finite simplex when only the least label and its
+covers can issue requests. There may be arbitrarily many covers. Each may
+issue any finite list, and no condition is imposed on which terminals its
+occurrences see. The proof separates a cover by adjoining one vertex and
+then restarts the construction with fewer covers to consider. We also give
+a necessary condition for a counterexample of arbitrary height. The general
+uniqueness question remains open in this draft.
+
+\section{The problem and the result}
+
+A \emph{simplex} is the poset
+$M_V=(2^V\setminus\{\emp\},\supseteq)$ for a finite nonempty set $V$.
+Its points are called teams. Its root is $V$, and its terminals are the
+singletons. Medvedev logic $\ML$ consists of the formulas valid under all
+increasing valuations on all these posets.
+
+Throughout, $H$ is a substitution-closed intermediate propositional logic.
+The disjunction property says that a theorem $A\lor B$ has a disjunct
+which is a theorem. By structural completeness we mean the finitary,
+single-conclusion condition. Equivalently, whenever $A\to B\notin H$,
+some substitution $\sigma$ has $\sigma A\in H$ and $\sigma B\notin H$.
+The premises of a finitary rule can be conjoined. We assume both properties.
+
+A \emph{system} consists of a finite poset $P$ with least label $r$ and,
+at each $c\in P$, a finite list $\Req(c)$ of downsets of $P$ containing $c$.
+A realization on a rooted order is an increasing labelling $g$, with root
+value $r$, such that
+\begin{equation}\label{req}
+ g(w)=c,\quad J\in\Req(c)
+   \quad\Longrightarrow\quad \exists v\ge w\quad c<g(v)\in J.
+\end{equation}
+We call $J$ a request and the strict increase an answer. We require clopen
+fibres on topological domains. A solution is a realization on a simplex.
+A cover of $r$ is a $c>r$ with no label strictly between $r$ and $c$.
+The set of covers is $C$. A label with an empty list is passive.
+
+\begin{theorem}\label{main}
+If a system has a realization on a principal cone of a finite-alphabet free
+$H$-space and $\Req(c)=\emp$ for $c\notin\{r\}\cup C$, it has a solution.
+\end{theorem}
+
+The system with only the root issuing requests was treated, with additional
+colour data, in \cite{ER}. The two-cover result of \cite{two} used conditions
+on terminal colours. We give the background arguments here, including the
+exact transfer needed from \cite{ER}. The new part begins in
+Section~\ref{sec:separation}. No finite model property for $H$ is assumed.
+
+
+\section{Free spaces, guards and the reduction}\label{sec:reduction}
+
+The free space $X$ on $n$ letters is the space of proper prime filters of
+the free Heyting algebra of $H$ on those letters, ordered by inclusion.
+Write $[A]$ for the filters containing the class of $A$. The sets $[A]$
+and their complements generate the topology. These spaces are compact and
+have closed order, as seen by writing the filter and primality conditions in
+the product of copies of $\{0,1\}$. Compactness applied to chains gives
+maximal and minimal elements in nonempty compact subsets. The disjunction
+property makes the theorem filter the least point $o$. Terminals are the
+Boolean assignments, since a maximal proper filter decides every formula.
+The prime filter extension theorem gives the truth clause for implication.
+In particular
+\[
+       \dn([A]\setminus[B])=X\setminus[A\to B].
+\]
+Basic clopens have the form $[A]\setminus[B]$, so downclosures of clopens
+are clopen. A clopen upset of a closed cone is the restriction of a formula
+value. For each point inside it, separate it from each point of its complement
+in the cone by a formula in the first filter and outside the second. Compactness
+twice gives a finite disjunction of finite conjunctions.
+
+\subsection{Regular guards}
+We record the argument behind the usual upper bound on $H$ \cite{woj}.
+The Kreisel--Putnam scheme
+\[
+ (\neg A\to (B\lor C))\to((\neg A\to B)\lor(\neg A\to C))
+\]
+belongs to $H$. Otherwise structural completeness yields an instance with
+the premise proved and each implication on the right unproved. Apply
+structural completeness again to the two implications. The resulting
+substitutions $\theta_0,\theta_1$ both prove the substituted $\neg A$,
+and omit $B,C$, respectively, in the instance. Paste them letterwise as
+\[
+ (\neg t\land\theta_0 p)\lor(\neg\neg t\land\theta_1 p)
+\]
+with $t$ fresh. Each guard recovers its own substitution under that guard.
+The pasted $\neg A$ holds under both guards and therefore holds outright,
+since their disjunction is dense. Disjunction in $H$ and specialization
+of $t$ to the appropriate constant contradict one of the omissions.
+
+Colour the finitely many terminals of a cone by a finite palette $B$.
+The support $S(w)$ is the set of colours seen from $w$. Adjoin an isolated
+formal greatest point $\nil$ with empty support. For $L\subseteq B$ write
+$w\rr L$ for the least extension with support contained in $L$. It is
+$\nil$ if $S(w)\cap L=\emp$. Indeed use the double negation $G_L$ of a
+Boolean test for the terminals coloured in $L$, extending the colouring
+arbitrarily outside the cone. It holds exactly where every terminal has
+colour in $L$. When consistent, adjoining $G_L$ to $w$ generates a prime
+filter by the scheme just proved. A formula $A$ belongs to this filter
+exactly when $G_L\to A$ belongs to $w$. Thus supports and restrictions
+are continuous, restrictions are increasing, and
+\begin{equation}\label{restr}
+ S(w\rr L)=S(w)\cap L,\qquad (w\rr L)\rr K=w\rr(L\cap K).
+\end{equation}
+On a simplex the operation keeps precisely the vertices of the specified
+colours.
+
+A bounded map is increasing and maps each cone onto the cone of the
+image. For rooted surjections we take the root to the root. Under pullback
+of terminal colours, bounded maps preserve supports and commute with
+restrictions. For the latter, lift any successor whose support lies in $L$
+and use leastness in both orders. In particular, by colouring the Boolean
+assignments of a sufficiently large alphabet onto $V$, the support map on
+the whole space is a bounded surjection to $M_V$. Its inverse images of
+upsets are definable by disjunctions of guards. Pulling back any valuation
+proves $H\subseteq\ML$.
+
+For completeness, $\ML$ has disjunction by placing two countervaluations
+on disjoint faces of a larger simplex and taking letters false on mixed
+teams. A failure of $A\to B$ in $\ML$ gives a simplex with $A$ true at
+its root and $B$ false there, by restricting to a witnessing team.
+Colouring Boolean assignments onto its vertices and using exactly the
+same disjunctions of guards gives a substitution. On every simplex the
+map to sets of colours is bounded into the target simplex, since any
+nonempty subset of visible colours can be retained. The substitution
+therefore proves $A$ in $\ML$ and still omits $B$ on a simplex seeing
+all colours. This gives structural completeness of $\ML$.
+
+\subsection{Finite diagrams}
+\begin{lemma}\label{diagram}
+On a free cone one may replace a finite clopen increasing record by one
+on a whole free space on a possibly different finite alphabet, preserving
+its least record, the allowed record set and any finite requirements to
+see a record in a specified set from each occurrence of a specified record.
+This also holds on a continuous bounded image of a free cone.
+\end{lemma}
+\begin{proof}
+Use letters $p_c$ for the principal upsets in the range, with
+$e_c=\bigvee_{d>c}p_d$. Forbid each nonprincipal pattern $I$ of true
+letters by $\bigwedge_{c\in I}p_c\to\bigvee_{c\notin I}p_c$.
+To require that a $c$-point see a record in $A$, impose
+\[
+       \left(p_c\land\bigwedge_{d\in A}(p_d\to e_d)\right)\to e_c .
+\]
+At a $c$-point this says that at least one of the inner implications fails.
+Elsewhere its local condition is automatic. For the conjunction $\Delta$
+of the clauses and least record $l$, the given cone refutes $\Delta\to e_l$
+using formula values, after pullback if necessary. Structural completeness
+gives a substitution proving $\Delta$ and omitting $e_l$. The values of
+the substituted letters on their finite-alphabet free space give the
+record, with least value $l$ at its root.
+\end{proof}
+
+\begin{proposition}\label{equiv}
+Equality $H=\ML$ is equivalent to transfer of every system \eqref{req}
+from a free cone to a simplex.
+\end{proposition}
+\begin{proof}
+If $H=\ML$, a failure of $\Delta\to e_l$ from the diagram gives the
+required simplex by restricting to a witnessing team. Conversely take
+$F\in\ML\setminus H$. Label the free space by the sets of its true
+subformulas of $F$, ordered by inclusion. If $A\to B$ and $A$ are both
+absent, request a strict increase still omitting $A\to B$. This is a
+downset test and the implication clause supplies the answer. In a solution
+iterate the request while $A$ remains absent. Finiteness yields a label
+containing $A$ and omitting $A\to B$, hence omitting $B$. The same
+witness is present immediately if $A$ was already present. Reading letters
+by membership now recovers the truth of all subformulas by induction,
+contradicting validity of $F$.
+\end{proof}
+
+
+\section{Products and a finite iteration}\label{sec:prod}
+
+For orders $U,V$ put
+\[
+ U\odot V=\big((U\cup\{\nil\})\times(V\cup\{\nil\})\big)
+                       \setminus\{(\nil,\nil)\}.
+\]
+The order is coordinatewise. A coordinate may disappear. This operation on
+simplexes gives the simplex on the disjoint union of the vertex sets.
+
+\begin{lemma}\label{product}
+The product with deletion of two free cones is a continuous bounded image
+of a free cone. This remains true for a finite product of such images and
+for their cones. On each free space $X$ there is a continuous, increasing,
+associative, commutative operation $\st$ with identity $\nil$ on the enlarged
+space, satisfying, for actual $u,v$,
+\begin{align}
+ u\st v&\le u,v,&
+ \up(u\st v)&=\{u'\st v':u'\ge u,\ v'\ge v,\ (u',v')\ne(\nil,\nil)\},\label{prod}\\
+ S(u\st v)&=S(u)\cup S(v),&
+ (u\st v)\rr L&=(u\rr L)\st(v\rr L).\label{dist}
+\end{align}
+\end{lemma}
+\begin{proof}
+We supply details following \cite{CT}. The strong union scheme
+\[
+ (((\neg A\to B)\land(\neg B\to A))\to(R\lor Q))
+                   \to((A\to R)\lor(B\to Q))
+\]
+is in $H$. Otherwise choose an instance with its premise proved and both
+disjuncts unproved, then two further substitutions proving respectively
+$A,B$ and omitting respectively $R,Q$. Paste as in Section~\ref{sec:reduction}.
+The guards imply the corresponding pasted $A,B$, so $\neg A\to B$ and
+$\neg B\to A$ both hold after pasting. For example, $\neg A$ implies
+$\neg\neg t$ and hence $B$. Disjunction and specialization give the
+contradiction.
+
+Use a fresh letter $t$ in addition to the two alphabets. Map a point to
+its two least restrictions under $\neg t$ and $\neg\neg t$, taking absence
+when necessary and then forgetting the extra letters on each side.
+Before forgetting, let $v,w$ be prescribed advances of the two actual
+restrictions of $x$. There is a $z\ge x$ below both $v,w$ whose two least
+restrictions are $v,w$. Indeed require that $z$ omit every formula omitted
+by either prescribed point and force $\neg A\to B$ and $\neg B\to A$
+for all $A\in v$, $B\in w$. For finite conditions conjoin the positives
+on each side with its guard, giving $A_0,B_0$, and disjoin the required
+omissions on the two sides separately into $R,Q$. Strong union applies
+at $x$ since $v,w$ refute the two implications on its right. A witness
+for failure of its premise satisfies the finite requirements, since
+$\neg A$ implies $\neg A_0$ for each selected $A$, and likewise on the
+other side. Compactness gives $z$. Under the first guard the second
+guard is impossible, so the least first restriction forces all of $v$
+and lies below $v$. The other side is identical. A lone retained
+coordinate can be taken directly.
+
+Forgetting letters lifts advances. Indeed, if a larger filter on the
+smaller alphabet could not be lifted, prime filter separation gives a
+finite conjunction $A$ of its members and disjunction $B$ of its omissions
+with $A\to B$ in the starting filter, a contradiction. Both restrictions
+of the free root forget to the corresponding free roots by specialization.
+This proves the continuous bounded surjection on whole spaces. Restricting
+to a preimage of a desired pair gives the cone assertion. Products of
+bounded surjections are bounded by independent lifting.
+
+For the operation use two copies of $X$. At a pair read each letter by
+conjunction across its present entries. The inverse image of this valuation
+in the tagged space reads $p$ by $(\neg t\to p)\land(\neg\neg t\to p)$
+when the same alphabet is used for both projections. Thus the theory at
+each pair is a point of $X$. Write it as $u\st v$. The theory map is
+continuous. For the implication step take downclosures of clopens using
+finite unions of clopen rectangles and the two pure cases. Its cone images
+are compact, so any missing extension could be separated from the image
+of the relevant cone by a basic clopen $[A]\setminus[B]$. This would
+contradict the truth clause for $A\to B$. We obtain \eqref{prod}. Grouping
+three coordinates preserves the conjunctive valuation and gives bounded
+maps in either grouping, hence associativity. Symmetry and the identity
+are immediate. A maximal extension is a terminal of a factor, since a
+mixed product is below each factor. This proves the assertion on support.
+The right side of the restriction identity is the least extension with
+the required support by \eqref{prod}.
+\end{proof}
+
+Write $T$ for the prime theory of $\ML$ on the alphabet of $X$. It lies
+below every terminal. Theories of roots of valued simplices approximate $T$
+by the disjunction property of $\ML$, applied to finitely many omissions.
+The theory map of each such simplex is bounded onto the cone of its root
+theory by the same basic clopen separation argument. Products of these
+theories are theories of simplices by disjoint union of the vertices with
+the conjunctive reading across parts. Continuity and closedness of $\up T$
+now give $T\st T=T$.
+
+For an idempotent $d\le T$ with clopen cone and a possibly empty finite
+vertex set $D$ use the domain
+\[
+ Y(d,D)=\big((\up d\cup\{\nil\})\times 2^D\big)
+                          \setminus\{(\nil,\emp)\}.
+\]
+The second coordinate has reverse inclusion and combines by union.
+We use the same symbols for product and absence on this space. Equations
+\eqref{prod}--\eqref{dist} still hold, including for colours assigned
+individually to terminals. A simplex is a continuous bounded image of a
+free space by the guard construction. Lemma~\ref{product} thus applies
+to $Y(d,D)$ and its cones. Write $T_D=(T,D)$.
+
+\begin{lemma}[Splitting]\label{split}
+Let $g$ be a finite clopen increasing labelling on $Y(d,D)$ with least
+value $r$ and $g(T_D)>r$. There exist an idempotent $e=(e_0,D)\le T_D$
+with clopen cone, and actual points $p,z,q$ such that
+\begin{align}
+ p&=(p_0,\emp),& q&=p\st e\le z,& g(q)&=r<Z=g(z),\label{split1}\\
+ u\st v&\ge z\quad(u>p,\ v\ge e),&& v\ge z\quad(v\ge e).\label{split2}
+\end{align}
+Here and below an advance may be absence and an evaluated position must
+be actual. The point $e$ lies below every terminal.
+\end{lemma}
+\begin{proof}
+Choose a minimal idempotent $e\le T_D$ with $g(e)>r$ by compactness.
+For $w$ the decreasing powers $w^j$ converge to an idempotent $w^\omega$
+by compactness, closed order and continuity. Then
+\[
+          w\ge e\quad\Longleftrightarrow\quad g(w^\omega\st e)>r.
+\]
+Indeed the displayed product is idempotent and below $e$. Equality with
+$e$ is equivalent to $w\ge e$, since an idempotent absorbs all its
+extensions. The test uses a uniformly bounded power. The maps
+$v\mapsto g(w^j\st v)$, including $v=\nil$, range over a fixed finite
+family by a clopen rectangle decomposition on a compact product. They
+decrease and equality at consecutive indices persists by associativity.
+Thus $\up e$ is clopen, as is $\up e_0$ in $X$ by taking the slice at $D$
+and using the assumption on $d$.
+
+Choose $x$ maximal outside $\up e$. The root is outside and all terminals
+are inside. Deleting a vertex of $D$ cannot put a point inside $\up e$,
+so $x=(x_0,\emp)$. Take $n\ge1$ least with $g(x^n\st e)=r$, using the
+power test. Put
+\[
+       p=x^n,\qquad q=p\st e,\qquad z=x^{n-1}\st e
+\]
+where $z=e$ for $n=1$. A strict advance of $p$ lifts to $n$ factors
+with at most $n-1$ unchanged copies of $x$. All other factors lie above
+$e$. Their product with $v\ge e$ lies above $e$, by idempotence, with
+absence allowed. This proves \eqref{split2}.
+\end{proof}
+
+\paragraph{Why the iteration stops.}
+We shall keep a finite record $f$ including $g$, starting at $Y(o,\emp)=X$
+with record $f_0$. In a step, replace $d$ by $e_0$ and add a disjoint
+finite vertex set $K$ to $D$. Suppose the new record satisfies
+\begin{equation}\label{layer}
+  f_{\rm new}(u,D\cup K)= f\big(p\st(u,D)\big)\qquad (u\ge e_0).
+\end{equation}
+There can be only finitely many consecutive such steps. Indeed the initial
+functions $F_u(w)=f_0(u\st w)$ on $X\cup\{\nil\}$ range over a finite
+set by clopen rectangles. They increase with $u$, and equality is preserved
+on multiplying both indices by the same argument. At each stage $f(u,D)$
+depends only on $F_u$ for $u\ge d$, by \eqref{layer} and the fact that
+$p$ has no $D$-vertex. But $F_d<F_{e_0}$, as the current $g$ distinguishes
+$(d,D)$ from $e$. This proves termination even though the number of
+vertices may change.
+
+
+\section{Exact restrictions for requests at one label}\label{sec:exact}
+
+We detail the auxiliary argument of \cite{ER}. Equip a finite record order
+with a support map $\gamma$ decreasing under inclusion of sets as records
+increase, and increasing operations $\rho_L$ for subsets of a finite
+palette $B$. Nonempty supports correspond to actual records. The root
+has support $B$ and the adjoined top $\nil$ has empty support. Require
+\[
+ c\le\rho_L(c),\quad \rho_K\rho_L=\rho_{K\cap L},\quad
+ \gamma(\rho_L(c))=\gamma(c)\cap L,\quad
+ \gamma(c)\subseteq L\ \Longrightarrow\ \rho_L(c)=c .
+\]
+Also specify a set of permitted terminal records. An \emph{exact} realization
+has these terminal records at its terminals and satisfies
+\begin{equation}\label{exact}
+       S(y)=\gamma(g(y)),\qquad  g(y\rr L)=\rho_L(g(y)).
+\end{equation}
+Here $g(\nil)=\nil$. This use of absence never counts as an answer.
+
+These conditions pass through Lemma~\ref{diagram}. At a record $c$ require
+visibility of every actual $\rho_L(c)$ and of some permitted terminal
+record. A terminal must have singleton support by the singleton tests
+and must have an allowed record. Assign it its support colour. Monotonicity
+and the singleton tests give exactly the prescribed support at every point.
+Leastness bounds the actual restricted record by $\rho_L(c)$. Applying
+$\rho_L$ to the comparison with the restriction gives the reverse inequality.
+
+For any finite clopen increasing record $f$ one can keep its \emph{profile}
+\begin{equation}\label{profile}
+          \widehat f(y)=\big(S(y),(f(y\rr L))_{L\subseteq B}\big).
+\end{equation}
+Use the range ordered by reverse inclusion in the support and pointwise
+comparison on the vector. For $\rho_K$ intersect the support with $K$
+and replace entry $L$ by entry $L\cap K$. These operations work by
+\eqref{restr}. Use as permitted terminal records the actual terminal
+profiles. A test on $f(y)$ reads the $B$-entry.
+
+\begin{lemma}[Exact transfer, {\cite[Theorem 2]{ER}}]\label{er}
+If only the least record $r$ has requests of the form \eqref{req}, an
+exact realization on a free cone gives an exact realization on a simplex.
+\end{lemma}
+\begin{proof}
+For an empty list pass to a whole free space with root $o$ and choose a
+terminal $t_i$ of each colour $i$. Take two vertices of each colour. On
+a nonempty team write $A$ for the colours occurring twice and $B_1$ for
+those occurring once. Read the record at
+\[
+                (o\rr A)\st\mathop{\ast}_{i\in B_1}t_i .
+\]
+The root $o$ is idempotent, and so is $o\rr A$ by \eqref{dist}. When a
+pair becomes a singleton, both its chosen terminal and the new restricted
+root are above the old restricted root, so their product is also above it.
+Removing a singleton deletes a factor. This proves monotonicity, and
+\eqref{dist} gives exactness. The full team and every singleton have the
+required records.
+
+Suppose there is a counterexample and minimize first $|B|$, then the
+number $k>0$ of requests, independently of the record order. Start on
+a whole free space and use the iteration of Section~\ref{sec:prod} with
+$f=g$. At each stage $g(T_D)>r$. Otherwise approximate $T$ by a valued
+simplex theory in the clopen cone of $d$ preserving the value at $(T,D)$.
+Pull back its cone, together with $D$, to a simplex by the theory map.
+Exactness is preserved by bounded pullback. This would be a solution.
+
+Split as in Lemma~\ref{split}. Write $U=\up p$, $V=\up e$ and
+$h(y,v)=g(y\st v)$ on $U\odot V$. On $U$ take the rows
+\[
+                    R_y=(h(y,v))_{v\in V\cup\{\nil\}}
+\]
+and their profiles on palette $S(p)$. There are finitely many rows, with
+clopen fibres, by clopen rectangles. The least row occurs only at $p$ by
+the entry at $e$. A simplex $K$ of exact row profiles can be combined
+with $V$ using representatives $y_A$ on nonempty $A\subseteq K$.
+Use $h(y_A,v)$ when the row occurs and use $g(v)$ otherwise. This is
+increasing separately in the coordinates, including deletion, with clopen
+fibres. The full first team represents $p$, giving \eqref{layer}.
+Restriction of the selected row gives the row of $y_A\rr L$ at
+\emph{every} column. Restricting the column too gives
+\[
+           g\big((y_A\rr L)\st(v\rr L)\big)
+                         =\rho_L\big(g(y_A\st v)\big).
+\]
+Use absence whenever a restriction is empty. Thus we have the desired
+exact record on $Y(e_0,D\cup K)$, subject to checking requests. We can
+also replace a cone $V_0$ of $V$ by a simplex of column profiles using
+the entire vector over $U\cup\{\nil\}$. For a mixed restriction first
+use the row identity at the chosen column and then the column identity
+at the restricted row representative. This gives the same verification
+on the union of two simplices.
+
+\emph{Proper palette.}
+If $S(p)\subsetneq B$, then $g(p)>r$. For each $v$ with $h(p,v)=r$ and
+each $J\in\Req(r)$ with $h(y,v)\in J$ for some actual $y>p$, impose a
+strict increase at the least row in the profile downset testing
+$h(y,v)\in J$. There are only finitely many distinct tests. All strict
+rows have entry at least $Z>r$. Minimality of the palette gives the row
+simplex. In the combination an old answer using a strict actual row and
+possibly an advanced column lowers to that row at the original column,
+remaining strict. The imposed tests supply it. The pure second side and
+answers retaining the initial row remain available. No other row can
+carry $r$. This gives a step of the iteration.
+
+\emph{Full palette and a common answer.}
+If $S(p)=B$, then $S(x)=B$ in the notation of Lemma~\ref{split}. For
+proper $L\subsetneq B$, $x\rr L$ is a strict advance, hence above $e$,
+with absence allowed. Since $e\rr L$ is idempotent, \eqref{dist} gives
+\[
+        q\rr L=z\rr L=e\rr L,\qquad \rho_L(r)=\rho_L(Z).
+\]
+If $Z$ belongs to every root downset, apply the empty-list case to the
+cone of $z$, using its range and least record $Z$. This range is closed
+under nonempty restrictions. Duplicate one vertex in the resulting simplex
+and identify the copies for evaluating all proper teams. Give the full
+team $r$. A proper team still gives $Z$, and the displayed equalities
+verify every proper colour restriction at the changed team. This solves
+the system. So take $J_0$ excluding $Z$. We have $g(p)>r$, since otherwise
+all strict answers above $p$ would dominate $Z$ by \eqref{split2}.
+
+\emph{Splitting the list.}
+At $h(p,v)=r$ call a request available if it has an answer at $g(p)$,
+at $g(v)$ or at $h(p,v')$ for $v'\ge v$. A pure second answer always
+lowers to $g(v)>r$. If all requests are available at all root entries,
+use the empty-list case for rows. All root entries are represented by $p$
+and have these same answers, giving a step of the iteration.
+
+Otherwise choose an unavailable $J_1$ and choose $v_0\ge v$ maximal with
+$h(p,v_0)=r$. The failure persists by downward closure. On
+$U\odot\up v_0$ only the joint root gives $r$. For each request already
+answered by $g(p)$ or $g(v_0)$ take no test. For every other one choose
+an answer. If it uses an actual strict row it lowers to that row at $v_0$,
+still strictly increasing the label. Impose the corresponding downset test
+at the least row. Otherwise it uses $p$ and an actual strict column.
+Impose the corresponding test at the least column. In either case every
+strict increase of the chosen profile increases the joint root entry.
+The request $J_1$ must use a row and $J_0$ cannot use a row. Both lists
+are shorter than $k$. Both palettes have at most $|B|$ elements. Hence
+exact simplices exist by minimality. Restrict each to a team minimal by
+inclusion with its least profile, preserving all equations. In the combined
+simplex only the full team gives $r$ and all its requests have been met.
+
+Every case thus solves the system or gives a step of \eqref{layer}, and
+the latter cannot continue indefinitely.
+\end{proof}
+
+\begin{lemma}[Changing one terminal at a time, {\cite[Theorem 4]{ER}}]\label{cube}
+On a free cone, let $y\le y'$ have the same set of terminals $I$. There
+is a finite increasing chain from $y$ to $y'$ on which each step preserves
+the restriction away from some single terminal $i\in I$. Different steps
+may use different terminals.
+\end{lemma}
+\begin{proof}
+Colour the terminals of $\up y$ individually. For a finite list of formulas
+record their truth values and take profiles. Add the bit for being outside
+the downclosure of the profile fibre of $y'$ and take profiles once more.
+At the least record require visibility of the original profile of $y'$.
+This holds since the bit there is zero. Pass to a whole free space by
+Lemma~\ref{diagram}, with the exact data. Let $o$ be its root and choose
+$v$ of the desired original profile. The points
+\[
+                   v\st(o\rr(I\setminus A))\qquad(A\subseteq I)
+\]
+increase from $o$ to $v$. Adding $i$ to $A$ preserves the restriction away
+from $i$ by \eqref{dist}. Following one fixed ordering of $I$ and using
+representatives of the profiles in $\up y$ gives the desired comparisons
+and restriction equalities on the chosen tests, with the actual endpoints
+$y,y'$. Take all finite lists. In a finite product of the compact cone,
+the comparisons on individual formulas and the restriction equalities
+on them are closed conditions with the finite intersection property.
+The resulting points satisfy the required order relations and equalities
+by separation. All still see $I$ since they are below $y'$.
+\end{proof}
+
+
+\section{Separating one cover by adjoining a vertex}\label{sec:separation}
+
+Call a system with a free-cone realization and no solution an
+\emph{obstruction}. For a possible terminal label $m$, say that a label
+$b$ is \emph{supported by $m$} when
+\begin{equation}\label{supported}
+ b\le m,\qquad
+       \text{for every }J\in\Req(b)\text{ there is }d\in J
+                                      \text{ with }b<d\le m .
+\end{equation}
+Here $d$ may depend on $J$. If a $b$-point sees a terminal labelled $m$
+and \eqref{supported} fails, one of its requests has no answer seeing that
+terminal. This follows immediately from monotonicity.
+
+We prove a statement allowing requests at any height. The condition about
+visibility in it is automatic for an obstruction with the fewest labels.
+
+\begin{theorem}\label{necessary}
+Suppose a system is an obstruction, and that in every realization on a
+free cone every $r$-point sees every label. Then there are labels
+$m,Z,c$ satisfying
+\begin{enumerate}[label=\textnormal{(\roman*)}]
+\item $r<Z\le c<m$, $\Req(m)=\emp$, $\Req(c)\ne\emp$, and $c$ is supported by $m$.
+\item $P=\dn m\cup\up Z$.
+\item Every cover $b\ne Z$ of $r$ is supported by $m$.
+\end{enumerate}
+In particular every cover lies below $m$. If $Z$ is not a cover then
+all covers are supported by $m$.
+\end{theorem}
+
+A realization on a continuous bounded image of a free cone inherits the
+visibility assertion, by pulling back and lifting. We use this observation
+throughout the proof. The proof has two finite iterations. The outer one
+assigns distinct external vertices to covers. Within each stage we use
+\eqref{layer}. A vertex assigned to a cover in the outer iteration remains
+external throughout all later stages.
+
+\subsection{The outer invariant}
+
+Write $E$ for a finite set of external vertices, with distinct covers
+$b_i$ for $i\in E$. Call these covers assigned. The row space $U$ is a
+continuous bounded image of a free cone. Write positions as $(u,A)$ with
+$u\in U\cup\{\nil\}$ and $A\subseteq E$, excluding $(\nil,\emp)$. Use
+reverse inclusion on $A$. Let $h$ be a clopen rooted realization on this
+product, with
+\[
+               g(u)=h(u,E),\qquad f(u)=(h(u,A))_{A\subseteq E}
+                       \quad(u\in U).
+\]
+We maintain the following conditions. Here a label is called high if it
+is strictly above a cover, equivalently if it is neither $r$ nor a cover.
+A high label can itself have requests.
+\begin{enumerate}[label=\textnormal{(I\arabic*)}]
+\item All rows with $g(u)=r$ have the same vector. In this vector
+$h(u,E\setminus\{i\})=b_i$ for each $i$, and entries with two or more
+omissions are high.
+\item If $g(u)>r$, it is not an assigned cover. All entries of this row
+at proper subsets of $E$ are high.
+\item Pure external entries $h(\nil,A)$ are neither $r$ nor assigned
+covers. They meet their requests by taking subsets of $A$.
+\end{enumerate}
+The initial stage has $E=\emp$. The empty tuple has no pure external
+position. All requirements then hold for the given realization.
+
+At the start of any stage we may transfer the vector $f$ to a whole free
+space $X$, keeping the pure external entries fixed. Indeed the finite
+diagram uses the pointwise order on the row range. For a request at
+$(u,A)$, if a pure external subteam supplies it, no test is needed.
+Otherwise ask for visibility of a row with a strict answer in an entry
+indexed by some $A'\subseteq A$. This is an arbitrary finite set of
+acceptable records as in Lemma~\ref{diagram}. Comparisons with pure
+external entries are satisfied by each permitted row individually.
+Conditions (I1)--(I3) therefore persist.
+
+Continue within the stage on $U=Y(d,D)$, initially $d=o$ and $D=\emp$.
+The internal vertices $D$ are distinct from $E$. We have $g(T_D)>r$,
+since otherwise a simplex approximating $T$ would give a solution by
+bounded pullback, adjoining both $D$ and $E$. Apply Lemma~\ref{split}
+to $g$ and keep its notation. In particular $g(q)=r$ and $g(z)=Z>r$.
+Every strict advance of the first factor $p$, including its deletion,
+gives a row whose value at every external entry is at least $Z$ when the
+other factor advances from $e$.
+
+Let $t$ be a terminal above $p$ and put $m=h(t,\emp)$. Such a terminal
+is internal to the free coordinate since $p$ has no vertices in $D$.
+We have $Z\le m$, as $z\le e\le t$, and $m$ is passive.
+There is already an important restriction
+\begin{equation}\label{cut}
+                        P=\dn m\cup\up Z.
+\end{equation}
+Indeed every label occurs above $(q,E)$. Lift its row through $p\st e$
+by \eqref{prod}. If $p$ is retained unchanged the position sees
+$(t,\emp)$, and otherwise its label is at least $Z$. A pure external
+position is above $(z,E)$ as well.
+
+\subsection{When a cover can be assigned}
+
+Suppose a cover $b\ne Z$ is unsupported by $m$ for some such $t$. The
+relation $Z\nleq b$ follows from $Z>r$ and the cover property. By
+\eqref{cut}, $b\le m$. Fix a request $J$ at $b$ for which there is no
+strict answer at or below $m$.
+
+First $b$ has not been assigned. Otherwise at $(q,E\setminus\{i\})$ the
+label is $b=b_i$. An answer retaining the first factor $p$ would see $t$.
+Any other answer lies above $(z,E\setminus\{i\})$ by \eqref{split2}.
+The latter position is above the source, has a high label by (I2) and
+sees $t$. Its label would be a strict answer in $J$ below $m$, impossible.
+
+The occurrence $(q,E)$ sees $b$. It must be seen at an actual row and
+with all of $E$ present. At a proper subset (I1)--(I2) allow only assigned
+covers or high labels, and a pure external value is at least $Z$.
+Choose $w\ge q$ maximal with $g(w)=b$. For each actual $y\ge w$ we claim
+\begin{equation}\label{avoid}
+                         g(y\st t)\ne b.
+\end{equation}
+Write $y=u\st v$ with $u\ge p$, $v\ge e$, allowing absence. Since
+$v\st t\ge e$ by idempotence of $e$, a value $b$ in \eqref{avoid}
+would require $u=p$. Assume that value occurs, and delete just the terminal
+$t$ from the first factor by the least restriction
+\[
+              p'=p\rr\big(\Ter(p)\setminus\{t\}\big).
+\]
+We distinguish terminals individually in this expression. The point
+$(p'\st v\st t,E)$ is an advance of $(p\st v\st t,E)$ and still sees $t$.
+Its label dominates $Z$ since $p'>p$, hence strictly exceeds $b$. Any
+answer to $J$ at the source misses $t$. Lift it through the three factors
+$p,v,t$ and the external vertices. The last factor $t$ has to disappear
+and the first must advance to or beyond $p'$, possibly disappearing.
+Consequently every such answer is above $(p'\st v\st t,E)$. By downward
+closure the label there belongs to $J$, contradicting the choice of $J$.
+This proves \eqref{avoid}. The argument also covers $p'=\nil$, because
+the displayed copy of $t$ is retained at the intermediate position.
+
+It follows that $g(w\st t)=r$, since this value is at most $b$. Moreover
+\begin{equation}\label{strictnew}
+                      g(y\st t)>r\qquad(y>w,\ y\text{ actual}).
+\end{equation}
+In fact an $r$-point would have to see $b$. As $q\st t=q$ it is still
+above $q$, and the preceding location argument requires $b$ at an actual
+row with all of $E$. Retaining the new copy of $t$ is excluded by
+\eqref{avoid}, with the pure row $t$ excluded by $g(t)\ge Z$. Dropping
+that copy is excluded by $g(y)>b$.
+
+Take $\up w$ for the new row space and adjoin a fresh external vertex $j$
+representing $t$. When $j$ is present read the old row at $y\st t$,
+otherwise at $y$. For an absent row and $j$ present use the old row $t$.
+This is a bounded pullback onto the cone of $(w\st t,E)$ by \eqref{prod}.
+All the original requests hold. Assign $b_j=b$. The new full entry is
+$r$ and the facet omitting $j$ has value $b$. The old facets at the new
+root follow from (I1). With $j$ absent and another omission, use (I2)
+at $w$. At strict rows use \eqref{strictnew} and $g(y)>b$ to get (I2),
+also for every proper subset. All pure external entries are old ones or
+entries of $t$, so are at least $Z$ and cannot be $b$. The old conditions
+exclude $r$ and all earlier assigned covers there. The new stage therefore
+satisfies (I1)--(I3). Its row space qualifies by Lemma~\ref{product}.
+
+
+\subsection{When no cover can be assigned}
+
+We may now assume that every cover different from $Z$ is supported by
+$h(t,\emp)$ for every terminal $t\ge p$. If for one such terminal a
+requesting label $c\ge Z$ is supported by $m=h(t,\emp)$, we have obtained
+all of Theorem~\ref{necessary} by \eqref{cut}. Assume otherwise. We show
+that the inner iteration can proceed.
+
+Write $U_p=\up p$, a free cone in the first coordinate, and $V=\up e$.
+Use the product entries
+\[
+         H(y,v,A)= h(y\st v,A)
+         \qquad(y\ge p,\ v\ge e,\ A\subseteq E)
+\]
+including the possible deletions. This array satisfies all requests by
+bounded pullback. For a requesting $c\ge Z$, an advance of the first
+factor preserving its terminal set gives
+\begin{equation}\label{persist}
+ H(y,v,A)=c,\quad y'\ge y,\quad \Ter(y')=\Ter(y)
+                    \quad\Longrightarrow\quad H(y',v,A)=c .
+\end{equation}
+Use Lemma~\ref{cube}. At any step preserving the restriction away from
+$t$, the starting position sees $t$, and $c$ is unsupported by its pure
+terminal label. Some request at $c$ has every answer missing that terminal.
+In the product every such answer must advance the first factor beyond
+or to its restriction away from $t$, so is above the new position. Any
+strict label increase at that position would answer the request by downward
+closure while still seeing $t$. This proves \eqref{persist} along the
+chain. Here it is enough to distinguish terminals of the first factor.
+A terminal with the same image in the other factor causes no problem,
+since an answer cannot see that image in either factor.
+
+On $U_p$ record the vector
+\[
+             R_y=\big(H(y,v,A)\big)_{v\in V\cup\{\nil\},\ A\subseteq E}
+\]
+and its profile for one colour per terminal of $U_p$. The vector has
+finite range and clopen fibres by compactness and clopen rectangles.
+Only $p$ has the least row, by testing $(e,E)$. At each least-row entry
+$c=H(p,v,A)$ with $Z\nleq c$, for every $J\in\Req(c)$ admitting an actual
+$y>p$ with $H(y,v,A)\in J$, impose the test
+\[
+           \text{increase the least profile strictly within }
+                  \{\widehat R_y:H(y,v,A)\in J\}.
+\]
+These are finitely many distinct downset tests. Every strict row increases
+that entry strictly, since its value dominates $Z$. The original rows
+satisfy the tests. Apply Lemma~\ref{er} and take a team minimal by
+inclusion with the least profile. Write $K$ for its vertices. Represent
+each nonempty $B\subseteq K$ by an old row $y_B$, taking $y_K=p$ and
+using terminal representatives for singletons.
+
+Combine $K$ with $V$ as in the proof of Lemma~\ref{er}, reading every
+external entry. A missing row means absence of the first factor. This
+gives the new row space $Y(e_0,D\cup K)$ and leaves $E$ unchanged.
+Every vector is an old vector, so order, clopenness and (I1)--(I3) persist,
+and \eqref{layer} holds on the full internal layer. We check all requests.
+
+\begin{enumerate}
+\item With no first factor, the old cone is available. If $Z\nleq c$
+and there is a first factor, it must represent $p$. An answer retaining
+$p$ or deleting the first factor is still available. An answer using an
+actual strict first factor lowers to the same strict factor at the original
+$v,A$, still strictly increasing the label. The imposed test supplies
+an answer there on $K$.
+\item For $c\ge Z$ with a request, take an old answer at the chosen
+representative $y=y_B$. If the answer drops the first factor, use the
+same deletion. Otherwise write its first factor as $y'\ge y$, and its
+other parameters as $v',A'$. Put $y_0=y\rr\Ter(y')$. Then
+\[
+               y\le y_0\le y',\qquad \Ter(y_0)=\Ter(y').
+\]
+The entry $H(y_0,v',A')$ is between source and answer. Equality with
+$c$ would force $H(y',v',A')=c$ by \eqref{persist}. Hence it is a strict
+answer in the same downset. Exactness on $K$ realizes it by restricting
+$B$ to the colours of $\Ter(y')$ and using $v',A'$.
+\end{enumerate}
+This completes the inner step. For fixed $E$ such steps cannot continue
+indefinitely by \eqref{layer}. Every restart assigns a previously unassigned
+cover, so there are at most $|C|$ restarts. Therefore the case yielding
+$m,Z,c$ must occur. This proves Theorem~\ref{necessary}.\hfill$\square$
+
+\section{Consequences and scope}\label{sec:end}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Suppose a counterexample exists and choose one with the fewest labels among
+systems of the indicated kind. On any free cone every occurrence of $r$
+must see every label. Otherwise restrict to that occurrence and its range,
+intersecting downsets with the range. Any remaining requesting proper
+label is still a cover and a solution would solve the original system.
+Thus Theorem~\ref{necessary} applies.
+
+The label $c$ it supplies must cover $r$, so $Z=c$. It follows that
+\emph{every} cover is supported by the same $m$. Retain $r$, all covers,
+one strict answer below or equal to $m$ for each of their requests, and
+$m$. Every root request contains a cover, by realization and downward
+closure. All chosen strict answers above covers are passive. The resulting
+finite suborder meets all lists and has a least and a greatest element.
+
+Any such order is a bounded image of a simplex. Use one vertex per
+interior element and two extra vertices. Label the full team by the least
+element. If the omitted vertices form a nonempty chain of interior
+elements, use its largest member. In every other case use the greatest
+element. From a value below the top, remove the vertex of any desired
+larger interior value or remove one extra vertex to reach the top.
+The other extra vertex keeps the latter team nonempty. A singleton order
+is immediate. Pullback now gives a solution, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{arbitrary}
+If $H\ne\ML$, an obstruction of minimum cardinality among all systems
+has a requesting label strictly above a cover. Moreover there are a cover
+$a$ and a passive label $m$ such that
+\[
+       P\setminus\up a\subseteq\dn m,\qquad
+       b\text{ is supported by }m\quad(b\in C,\ b\ne a).
+\]
+Some requesting label at or above $a$ is supported by $m$.
+\end{corollary}
+\begin{proof}
+Apply Proposition~\ref{equiv} and the same range argument without any
+height restriction. In Theorem~\ref{necessary} take any cover $a\le Z$.
+The first assertion follows from Theorem~\ref{main}.
+\end{proof}
+
+The last step of Theorem~\ref{main} uses the absence of requests strictly
+above a cover. At greater height an answer bounded by $m$ may have its
+own request for which no answer is bounded by $m$. The argument does not
+then produce a finite suborder with a greatest element meeting all lists.
+Corollary~\ref{arbitrary} is a constraint on a hypothetical counterexample.
+It neither constructs such a logic nor establishes uniqueness.
+
+
+\section{A bound on the number of vertices}\label{sec:bound}
+
+The conditions of Theorem~\ref{necessary} have a second use. They identify
+a class of systems in which a large simplex solution can be compressed.
+The following argument is finite and independent of structural completeness.
+It also explains one limitation of attempts to encode unrestricted systems
+using only the root and its covers.
+
+For $Q\subseteq P$ containing $r$, use the induced order and intersect
+each list at a retained label with $Q$, entry by entry. A \emph{cap}
+in $Q$ is a subset $Q_0\subseteq Q$ containing $r$ and having a greatest
+element, such that every request at each $a\in Q_0$ has a strict answer
+in $Q_0$. A cap gives a solution on at most $|P|$ vertices by the
+construction at the end of the proof of Theorem~\ref{main}.
+
+\begin{theorem}\label{bound}
+Put $n=|P|$, $k=\sum_{c\in P}|\Req(c)|$, and $D=\max(3,nk\,2^{2n})$.
+Suppose that, for every induced subsystem containing $r$, either it has
+an unanswerable root request, it has a cap, or there is no triple $m,Z,c$ satisfying (i)--(iii) of
+Theorem~\ref{necessary} in that subsystem. Then the following are
+equivalent.
+\begin{enumerate}
+\item The system has a realization on a free $H$-cone.
+\item The system has a solution.
+\item The system has a solution with at most $n(D+2)^{2^n}$ vertices.
+\end{enumerate}
+In particular these equivalences and the bound hold for all systems of
+Theorem~\ref{main}.
+\end{theorem}
+\begin{proof}
+If the first assertion holds but the second fails, take a smallest induced
+subsystem containing $r$ with a free-cone realization. No smaller range
+can occur above any root occurrence. That subsystem is an obstruction,
+so Theorem~\ref{necessary} contradicts the hypothesis. The second implies
+the first by the guard map onto a simplex.
+
+Assume there is a solution. Restrict to a team minimal by inclusion with
+label $r$, and write $V$ for this team, $g$ for its labelling and $Q$
+for its range. We may suppose there is no cap in $Q$. Thus $r$ occurs
+only at $V$ and there is no triple in $Q$. All comparisons, lists and
+support tests \eqref{supported} in the rest of the proof refer to $Q$.
+
+\emph{Repeated terminal labels.}
+For each terminal label $m$ let $V_m$ be the vertices with label $m$.
+Fix $|V_m|\ge3$ and $v\in V_m$. Put $Z=g(V\setminus\{v\})>r$.
+Any label on a team containing $v$ is below $m$ and all others dominate
+$Z$, giving (ii). Every cover $b\ne Z$ occurs on a facet. Indeed enlarge
+any team labelled $b$ to a facet, which still has label $b$ by minimality
+of $V$. Such a facet contains $v$. Removing $v$ from it leaves a team
+of value strictly above $b$ since it dominates $Z\nleq b$. This team
+still contains a vertex of $V_m$. For an arbitrary request at $b$, an
+answer retaining $v$ is bounded by $m$, and any answer dropping $v$
+lowers to the team just obtained, also bounded by $m$. This proves (iii).
+
+It follows that if $c>r$ issues requests and is supported by $m$, then
+\emph{every} $c$-team contains \emph{all} of $V_m$. Otherwise a missing
+$v$ gives $Z\le c$ and hence the forbidden triple, since $c<m$.
+In particular any deletion of one such $v$ strictly increases $c$.
+In the opposite case, if $c$ is unsupported by $m$, deleting members
+of $V_m$ from a $c$-team while keeping at least one of them preserves
+$c$. Indeed, some request at $c$ has all its answers disjoint from $V_m$.
+A strict increase after the deletion would itself be such an answer,
+although a vertex labelled $m$ remains.
+
+\emph{Choosing the classes to compress.}
+Retain unchanged all classes of size at most two. Among the remaining
+classes, start with no intermediate classes and put $M=1$. As long as
+a remaining class has size $s\le DM$, declare it intermediate and replace
+$M$ by $M(s+1)$. Call all remaining classes large. Thus $M$ is the
+product of the factors $s+1$ for the intermediate classes. At a step it
+increases to at most $(D+1)M^2$. There are at most $n$ steps, so
+\[
+              M\le(D+1)^{2^n-1},\qquad |V_m|>DM
+                     \quad\text{for each large class}.
+\]
+Intermediate classes will also remain unchanged.
+
+Choose one representative $z_m$ independently and uniformly in each
+large class. For each requesting $c>r$, consider the following test
+teams.
+\begin{itemize}
+\item On classes of size at most two use any subset.
+\item On a class of size at least three supporting $c$ use the entire class.
+\item On any other intermediate class use the empty set or any singleton.
+On any other large class use the empty set or $\{z_m\}$.
+\end{itemize}
+In the second item, supporting $c$ means that $c$ is supported by the
+terminal label of that class. There are at most $2^{2n}M$ patterns per
+$c$, since the intermediate choices contribute at most $M$, and the
+other classes each give at most four choices. Ignore empty teams and
+those not labelled $c$. For $c=r$ use just one test team, the full team,
+with all large classes used in full and treated as supporting $r$ in the
+marking procedure below. Every deletion of a vertex then gives a strict
+increase by minimality of $V$.
+
+For each remaining test team and each request at $c$, choose an old answer
+by a fixed rule depending only on the team, $c$ and the request. If the
+answer loses a vertex of any entire large class supporting $c$, choose
+one such lost vertex $v$ by a fixed rule and mark it. Deleting just $v$
+already gives an answer, by the strict increase proved above and downward
+closure. Otherwise mark nothing.
+
+One can make the choices of representatives so that none is marked.
+For a fixed pattern, request and large class supporting $c$, whether
+a vertex is marked in that class and which one it is do not depend on
+$z_m$ in that class. The team uses the entire class. Thus the chance of
+marking this $z_m$ is at most $1/|V_m|<1/(DM)$. There are at most
+$nk\,2^{2n}M$ such events. The union bound makes their total probability
+strictly less than one, with the empty family immediate. Fix a successful
+choice and denote the marked set in $V_m$ by $L_m$.
+
+\emph{The compressed simplex.}
+Replace each large $V_m$ by one vertex for each member of $L_m$ and two
+new vertices. Interpret a subset of this new class as follows.
+The empty set gives the empty set. If both new vertices are present,
+use the old class minus the marked vertices whose copies are absent.
+In any other nonempty case use $\{z_m\}$. This is inclusion preserving
+because $z_m\notin L_m$. A proper subset always gives a proper subset,
+and a nonempty subset always contains $z_m$ in its image. Keep all other
+classes unchanged. Use $g$ of the union of the images for the new label.
+
+The full team gives $r$. Every request there is met by the marked
+single deletion chosen for that test, or by an old answer using all large
+classes intact. Only the full team maps onto $V$.
+At any proper team carrying a requesting label $c$, each class of size at
+least three supporting $c$ must be present in full. Shrink each remaining
+nonempty intermediate class to one vertex and each remaining nonempty
+large class to a singleton representing $z_m$. These moves are available
+inside the current team, and the old label remains $c$ by the deletion
+property. Its image is now a test team. A marked answer is realized by
+deleting the corresponding marked copy from the full class. An unmarked
+answer changes only small or intermediate classes and possibly discards
+some representatives. It is thus available exactly. These answers serve
+also at the original proper team.
+
+Each large class now has at most $2+k\,2^{2n}M\le(D+2)M$ vertices,
+and each other class is at most this large. The stated bound follows.
+
+Finally consider a system of Theorem~\ref{main}. Its restriction to an
+induced subsystem retains the condition on requesting labels. A triple
+would give $Z=c$ a cover, hence every cover supported by $m$. If a root
+request has no strict answer in that subsystem there cannot be a
+realization. Otherwise the construction in the proof of
+Theorem~\ref{main} gives a cap. Thus the same argument applies after
+ignoring subsystems with an unanswerable root request.
+\end{proof}
+
+This bound gives a decision procedure for the systems in question by
+finite enumeration. We make no claim of a practical search bound. The
+independent choice of representatives is important. A chosen witness for
+one occurrence may involve a vertex needed to retain another occurrence.
+The probability estimate ensures that the compressed labelling works
+for all of them simultaneously.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{woj} P.~Wojtylak, \emph{On a problem of H.~Friedman and its
+solution by T.~Prucnal}, Reports on Mathematical Logic 38 (2004), 69--86.
+\bibitem{CT} \emph{A common terminal for successor requests in the
+Medvedev uniqueness problem}. Supplied research archive,
+\texttt{ml-common-terminal.tex}, Section~1.
+\bibitem{ER} \emph{Preserving restrictions to terminal colours in the
+Medvedev uniqueness problem}. Supplied research archive,
+\texttt{ml-exact-restrictions.tex}, Sections~2--5.
+\bibitem{two} \emph{Separating terminal colours at two covers}. Supplied
+research archive, \texttt{ml-two-cover-transfer.md}, 26 December 2026.
+\end{thebibliography}
+\end{document}

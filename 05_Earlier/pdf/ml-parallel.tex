@@ -1,0 +1,222 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\IPC}{\mathsf{IPC}}
+\newcommand{\up}{\mathord{\uparrow}}
+\title{The second parallel iterate with one regular parameter}
+\author{Research note}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a structurally complete intermediate logic $H$ with the
+disjunction property, consider simultaneous substitutions in a
+finite list of variables, fixing one regular parameter. Suppose
+each component is a theorem of Medvedev logic. The third iterate
+always consists of theorems of $H$. If $H$ is strictly weaker
+than Medvedev logic, the second iterate can still fail, even for
+inflationary components. A separator in $d$ variables gives this
+failure using $d+1$ variables. The reduction involves only two
+terminal colours.
+\end{abstract}
+
+\section{Statement}
+Let $\ML$ be validity on all finite simplices of nonempty subsets
+of a finite nonempty set, ordered by reverse inclusion. Assume
+that $H$ is a structurally complete intermediate logic with the
+disjunction property. We use $\mathsf{KP}\subseteq H\subseteq\ML$
+and right-fragment agreement as in \cite{woj,it}.
+Let $z_1,\ldots,z_l$ be distinct variables, and let $q$ be another
+variable. Consider a substitution $\sigma$ fixing $q$, with
+\[
+ \sigma z_i=t_i(z_1,\ldots,z_l,\neg\neg q)\in\ML
+                      \qquad (1\le i\le l).
+\]
+Only the displayed variables and the regular parameter are allowed.
+Put $\sigma^0z_i=z_i$, $\sigma^{j+1}z_i=\sigma(\sigma^jz_i)$.
+Equivalently one can use $\sigma^j(t_i)$ for the next value.
+Call the substitution inflationary if $\IPC\vdash z_i\to t_i$
+for every $i$. We count iterations until all components are
+theorems, leaving the parameter fixed throughout.
+
+\begin{theorem}\label{main}
+\begin{enumerate}
+\item For every such substitution $\sigma^3z_i\in H$ for all $i$.
+\item If $A(x_1,\ldots,x_d)\in\ML\setminus H$, $d\ge1$, there is
+an inflationary substitution of the indicated kind with $l=d+1$
+such that $\sigma^2z_i\notin H$ for some $i$.
+\end{enumerate}
+Consequently $H=\ML$ if and only if every such inflationary
+substitution has all components in $H$ by its second iterate.
+\end{theorem}
+This is a statement about simultaneous substitution. A single
+varying letter with the same fixed regular parameter always
+suffices for the upper bound of two in \cite[Theorem 1]{it}.
+The number of components in part 2 depends only on the number
+of letters in the starting separator.
+
+\section{Why three steps suffice}
+Use the canonical valuation on the prime-filter frame $X$ of
+the countably generated free $H$-algebra. Partition its maximal
+points according to the two values of $q$. The guards
+$C=\neg\neg q$ and $W=\neg q$ test whether only the indicated
+colour is present. Both are expressible in the regular parameter,
+since $\neg q$ is equivalent to $\neg\neg\neg q$.
+
+At a point seeing just one colour, the formulas
+$t_1,\ldots,t_l$ are simultaneously true at some successor.
+In fact on the cone of any point the conjunction $u$ of these
+formulas has a successor forcing it, since $\neg\neg u\in H$
+by classical validity. At single-colour points the common-colour
+realization theorem of \cite{common} applies to this list:
+every observation in the $t_i$ and the guards is reproduced
+on a finite simplex, with the $t_i$ treated as individual letters.
+Thus each $t_i(t_1,\ldots,t_l,C)$ holds there. One can also see
+the single-colour case directly by filtering the relevant
+observations. All points where the $t_i$ are simultaneously
+true have the same theory in these inputs and the constant
+parameter. The finite filtration therefore has a greatest point
+and is covered by a finite simplex.
+
+Each $\sigma^2 z_i$ is still a theorem of $\ML$ by substitution.
+Its failures can occur only at points seeing both colours, by
+the preceding paragraph. Thus at the free root all failures
+of all these inputs have a common colour. Apply the same
+realization theorem there to the observations
+$t_i(\sigma^2z_1,\ldots,\sigma^2z_l,C)$. They hold because the
+$t_i$ belong to $\ML$. This proves the first assertion.
+
+\section{A formula on two colours}
+For a guard $U$ write $[U]B=U\to B$. Introduce the variables
+$s,v_1,\ldots,v_d$ in addition to the fixed marker. Define
+\[
+ E=W\lor[W]s,\qquad F=E\lor[C]s,\qquad
+ \Omega(s,\vec v)=\bigl(A_E(\vec v)\to F\bigr)\to F .
+\]
+Here $A_E(\vec v)$ is obtained by replacing bottom in $A$ by
+$E$ and $x_i$ by $E\lor v_i$, preserving all three binary
+connectives. This translation holds off the order of points
+omitting $E$. On that order it gives exactly the truth of $A$
+with the indicated letters, by induction on implications.
+
+\begin{lemma}\label{omega}
+If $A\in\ML$, then $\Omega(s,\vec v)\in\ML$.
+\end{lemma}
+\begin{proof}
+On a simplex, $[U]s$ tests $s$ on the whole $U$-part of the
+team, with the empty part counting as true. At any team omitting
+$F$, both parts are nonempty and omit $s$. Shrink the $W$-part
+to a minimal nonempty subteam omitting $s$, keeping the
+$C$-part unchanged. The result still omits $F$. Its subteams
+omitting $E$ retain the entire new $W$-part and an arbitrary
+nonempty subset of the $C$-part. They form a simplex.
+Hence $A_E(\vec v)$ holds at the new team. This gives a
+counterexample to $A_E(\vec v)\to F$ above each failure of $F$,
+as required.
+\end{proof}
+
+\section{Making one fixed substitution fail twice}
+Write
+\[
+ B(\vec x)=A(\vec x)\lor x_1,\quad
+ L=[W]B(s,v_2,\ldots,v_d),\quad R=[C]B(v_1,\ldots,v_d).
+\]
+We have $B\in\ML$ and $B\notin H$ by the disjunction property
+and consistency. Define the following simultaneous substitution:
+\begin{align*}
+ \sigma s&=s\lor (L\land R),\\
+ \sigma v_1&=v_1\lor\bigl((L\lor[C]v_1)\land
+                                    \Omega(s,\vec v)\bigr),\\
+ \sigma v_i&=L\lor[C]v_i \qquad (2\le i\le d).
+\end{align*}
+All components are in $\ML$ by Lemma~\ref{omega} and membership
+of $L,R$ in $\ML$. All are inflationary, using
+$\IPC\vdash v_i\to[C]v_i$ for $i\ge2$. The different first
+inputs of $B$ on the two sides will allow $v_1$ to be true
+throughout the $W$-side without destroying the failure of $L$.
+
+Choose a point $x$ maximal among the failures of $B$ in $X$,
+using unions of chains. Thus $A,x_1$ fail at $x$ and $B$ holds
+at all its strict successors. Put $Y=\up x$. Use two copies of
+$Y$ with the order that permits advancing the retained points
+independently or dropping either coordinate. A point retaining
+both is written $(w,c)$, the first coordinate of colour $W$
+and the second of colour $C$. Value $q$ by presence of the
+$C$-coordinate alone. Assign the letters as follows, with
+$x_i(y)$ denoting the original truth of $x_i$ at $y$:
+\[
+\begin{array}{c|ccc}
+   & W\text{ only}& C\text{ only}&(w,c)\\ \hline
+ s &x_1(w)&0&0\\
+ v_1&1&x_1(c)&x_1(c)\\
+ v_i\ (i\ge2)&x_i(w)&x_i(c)&x_i(w)\land x_i(c)
+\end{array}
+\]
+These valuations validate the theorems of $H$. We recall the
+reason to avoid any assumption about arbitrary valuations on
+infinite products. The free frame with a fresh tag maps boundedly
+onto the product of two copies of $X$ by the least restrictions
+to the complementary tag guards and forgetting the tag, by the
+two-tag argument of \cite[Section 5]{it}. Restrict to the cone
+above $(x,x)$. Pure-side tests and conditional coordinate truths
+pull back to formulas by the tag guards and implications from
+them. Here $s$ is the pure $W$ test conjoined with the first
+coordinate truth, $v_1$ a conditional second-coordinate truth,
+and each $v_i$ for $i\ge2$ a conjunction of conditional
+coordinate truths. Hence substitution closure and boundedness
+apply.
+
+We now evaluate the second iterate in this one valuation.
+On the pure $W$-side, $\sigma s$ is $x_1(w)\lor B(w)$,
+equivalent to $B(w)$. On the pure $C$-side it is $B(c)$.
+Thus on mixed points $\sigma E$ fails exactly for $w=x$,
+and on pure points it is true. The formula $\sigma F$ fails
+exactly at $(x,x)$. The order of points omitting $\sigma E$
+is therefore the copy $(x,c)$ of $Y$.
+
+At each such point $L$ is false. For $i\ge2$ we get
+$\sigma v_i=x_i(c)$. For the first letter the leading disjunct
+of $\sigma v_1$ already has value $x_1(c)$, while the other
+disjunct is bounded above by $[C]v_1$, also of value $x_1(c)$
+there. Thus $\sigma v_1=x_1(c)$ on the entire copy, irrespective
+of the value of the first occurrence of $\Omega$. Consequently
+$\sigma(A_E(\vec v))$ fails at $(x,x)$, since it reads $A$
+at the original $x$. This is the only failure of $\sigma F$.
+It follows that $\sigma(A_E(\vec v)\to F)$ holds at $(x,x)$,
+so $\sigma\Omega$ fails there. Since $\sigma v_1$ also fails
+there, both disjuncts of
+\[
+       \sigma^2v_1=\sigma v_1\lor
+       \bigl((\sigma L\lor[C]\sigma v_1)\land\sigma\Omega\bigr)
+\]
+fail there. This proves Theorem~\ref{main}.
+
+\section{Scope}
+If one uses the two-variable reduction in the companion review
+\cite{review}, then three varying letters and one fixed regular
+parameter suffice in the equivalence of Theorem~\ref{main}.
+Without that reduction the theorem is uniform over all finite
+lists. Neither form supplies a proof that the second iterate
+always succeeds. Such a proof, or the construction of an actual
+strictly weaker candidate logic, remains necessary to settle
+uniqueness.
+
+\begin{thebibliography}{9}
+\bibitem{common} \emph{A common terminal colour and finite simplex
+realization}, companion note, \texttt{ml-common-colour.tex}.
+\bibitem{it} \emph{Iterating a single substitution with regular
+parameters in the Medvedev uniqueness problem}, companion note,
+\texttt{ml-iteration.tex}.
+\bibitem{review} \emph{Finite frames and free algebras in Friedman's
+Problem 41}, companion note, \texttt{friedman41-followup-review.tex}.
+\bibitem{woj} P. Wojtylak, \emph{On a problem of H. Friedman and its
+solution by T. Prucnal}, Reports on Mathematical Logic 38 (2004),
+69--86.
+\end{thebibliography}
+\end{document}

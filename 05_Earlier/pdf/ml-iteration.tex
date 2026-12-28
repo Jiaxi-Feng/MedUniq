@@ -1,0 +1,684 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype}
+\usepackage[margin=1.06in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ML}{\mathsf{ML}}
+\newcommand{\KP}{\mathsf{KP}}
+\newcommand{\su}{\operatorname{supp}}
+\newcommand{\up}{\mathord{\uparrow}}
+\newcommand{\om}{\mathrel{\not\Vdash}}
+\title{Iterating a single substitution with regular parameters\\in the Medvedev uniqueness problem}
+\author{Research note}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $H$ be a structurally complete intermediate logic with the
+disjunction property. Substitute for one variable a theorem of
+Medvedev logic involving that variable and $k$ fixed regular
+parameters. After $2^k$ iterations the result is a theorem of $H$.
+If $H$ is strictly weaker than Medvedev logic then the number of
+iterations required is unbounded as $k$ varies, even for a single
+substitution iterated without change in each example. We give an
+explicit construction with $n+2$ parameters surviving $n$ iterations, reduced to
+$n+1$ parameters under a two-variable separation hypothesis.
+The estimate for fixed $k$ does not give a uniform bound.
+\end{abstract}
+
+\section{Statement and inputs}
+Write $M_V$ for the nonempty subsets of a finite nonempty set $V$
+ordered by reverse inclusion. A team is a point of this frame.
+The logic $\ML$ is validity on all $M_V$ with arbitrary persistent
+valuations. Throughout, $H$ is as in the abstract. We use
+$\KP\subseteq H\subseteq\ML$ and right-fragment agreement as in
+\cite{woj,review}. In the right fragment the constants are allowed,
+as are conjunction, disjunction and implication with an arbitrary
+antecedent and a right-fragment consequent. In fact agreement
+follows from the upper inclusion by induction on this construction.
+For a disjunction use the disjunction property of $\ML$ (paste
+two simplex countermodels on disjoint faces). For an implication
+$A\to R$ absent from $H$, structural completeness gives a
+substitution with $\sigma A\in H$ and $\sigma R\notin H$.
+The right-fragment construction of $R$ is preserved under
+substitution, so induction gives $\sigma R\notin\ML$. This
+excludes $A\to R$ from $\ML$.
+
+Take $b_i=\neg\neg q_i$ for $1\le i\le k$. Write
+$\mathcal L_k$ for formulas built from $p,b_1,\ldots,b_k,\bot$
+by $\land,\lor,\to$. For $t\in\mathcal L_k$ put
+\[
+ t^{[0]}=p,\qquad
+ t^{[j+1]}=t[p:=t^{[j]}].
+\]
+In particular, no substitution changes the $q_i$. For $t\in\ML$
+write $\nu_H(t)=\min\{j\ge1:t^{[j]}\in H\}$, allowing infinity.
+Once an iterate belongs to $H$, so do all later iterates by
+substitution closure.
+
+\begin{theorem}\label{main}
+The following assertions hold.
+\begin{enumerate}
+\item For every $t\in\mathcal L_k\cap\ML$,
+$\nu_H(t)\le 2^k$. The same upper bound holds for a sequence of
+different such terms composed in one variable with the same markers.
+\item Suppose there exists
+$B(p,\neg\neg q)\in\ML\setminus H$.
+Then for every $n\ge1$ there is a term $t\in\mathcal L_{n+2}\cap\ML$
+with $t^{[n]}\notin H$. The term is fixed during the $n$ steps.
+\end{enumerate}
+\end{theorem}
+The second statement uses only the displayed separating formula,
+without assuming that $H$ has any finite countermodel for it.
+The companion note \cite{review}, in the section entitled
+\emph{One dense proposition and one regular proposition},
+reduces $H\ne\ML$ to the existence of such a $B$.
+This gives the following consequence. Theorem~\ref{independent}
+will also prove it directly without that reduction.
+\begin{corollary}\label{criterion}
+$H=\ML$ if and only if there exists an integer $N$ independent of
+$k$ such that $t^{[N]}\in H$ for every $k$ and every
+$t\in\mathcal L_k\cap\ML$. More quantitatively, writing
+$D_H(k)=\sup_{t\in\mathcal L_k\cap\ML}\nu_H(t)$, either
+$D_H(k)=1$ for all $k$, or
+\[
+                 k-1\le D_H(k)\le 2^k\qquad(k\ge3).
+\]
+\end{corollary}
+\begin{proof}
+Equality gives the bound $1$. In the other case take $n=k-2$ in
+Theorem~\ref{main}.
+\end{proof}
+
+\section{The upper bound}
+Use the canonical frame $X$ of prime filters of the countably
+generated free $H$-algebra. Its order is inclusion. The root exists
+by the disjunction property. The maximal points are Boolean
+assignments. Given a finite partition of these assignments into
+colours using Boolean tests, $g_D$ denotes the double negation of
+the test for membership in a set $D$ of colours. Thus $x\Vdash g_D$
+if and only if the set $\su(x)$ of colours above $x$ is contained
+in $D$. These guards are terms in the regular parameters when the
+colours are tests on the markers, by using $b_i$ in the Boolean
+tests. Write $\overline{D}$ for the complementary colour set.
+
+If $D$ meets $\su(x)$, there is a least extension $x[D]$ forcing
+$g_D$, of support $D\cap\su(x)$. Indeed the filter generated by
+$x$ and $g_D$ is proper and prime by the Kreisel--Putnam axiom.
+In particular every nonempty subsupport is attained.
+
+\begin{lemma}\label{one}
+Let $u$ be any formula. If $u$ is true at all extensions of $x$
+of strictly smaller support, the theory of $x$ in $u$ and the colour
+guards is realized on a finite simplex, with $u$ interpreted as one
+letter.
+\end{lemma}
+\begin{proof}
+Here are details of the unary argument in \cite{review}. Put
+$S=\su(x)$ and $e=\bigvee_{a\in S}g_{\overline{\{a\}}}$.
+On the cone of $x$ this is loss of full support.
+On the region omitting $e$, interpret a formula with relative bottom
+$e$ and letter $e\lor u$. The translation is true off this region
+and gives the ordinary semantics on the region, by implication
+induction.
+
+The region satisfies Scott's law for this letter,
+\[
+ (j\to(u\lor\neg u))\to(\neg u\lor\neg\neg u),
+                  \qquad j=\neg\neg u\to u ,
+\]
+where the display uses relative negation. Its translation is right.
+It holds on finite simplices because if the conclusion fails,
+two minimal teams meeting every required colour disagree on $u$.
+Each such team has one vertex of each required colour and no others.
+Change one vertex at a time between the two. The union of two
+consecutive disagreeing teams has just those two strict successors
+within the region. At the union $j$ holds and $u\lor\neg u$ fails.
+Thus right-fragment agreement gives the translated law in $H$.
+
+Classify a full point by its first true entry in
+$u,\neg u,\neg\neg u,j,\top$. The sets of accessible classes,
+including the point, are respectively
+$\{1\},\{2\},\{1,3\},\{1,2,4\},\{1,2,3,4,5\}$.
+The definitions give these lists, with the type $4$ witness for
+type $5$ supplied by Scott's law. Hence the class determines the
+unary theory. Use one vertex per colour of $S$, replacing one
+vertex by three of that colour. The full region is $M_3$.
+The five classes at its root are obtained by making $u$ true,
+respectively, everywhere, nowhere, at the three singletons,
+at just one singleton, or at just two singletons.
+Make $u$ true at every proper support. There all truths are
+determined by support by induction. For implications on the
+full region a counterexample at a proper support makes the
+implication false throughout the full region. Otherwise only
+the unary calculation remains. This proves the lemma.
+\end{proof}
+
+Take the $2^k$ Boolean assignments on the markers as colours, ignoring
+the value of $p$. Start with $u_0=p$ and put $u_{j+1}=t_{j+1}[p:=u_j]$
+where $t_i\in\mathcal L_k\cap\ML$. We claim $u_j$ holds whenever
+$|\su(x)|\le j$. This is vacuous for $j=0$. At a point of support
+size at most $j+1$, $u_j$ holds on all proper supports by induction.
+Lemma~\ref{one} and $t_{j+1}\in\ML$ give the claim. At $j=2^k$
+this covers the root. This proves the first assertion.
+
+\section{An operation valid on finite simplices}
+Use disjoint sets of colours $W_L,W_R,C$ with $C=\{+,-\}$.
+Choose $H_L\subseteq W_L$ and $H_R\subseteq W_R$. For an input
+letter $p$ put $[D]p=(g_D\to p)$, and use this notation for
+arbitrary formulas as well. Define
+\begin{align*}
+ E&=g_{\bar C}\lor[W_L]p, & F&=E\lor[H_R\cup C]p,\\
+ P&=[H_L\cup C]p, & Q&=g_{\overline{\{-\}}},\\
+ L&=[W_L\cup C]B_E(P,Q),&
+ \theta&=(L\to F)\to F .
+\end{align*}
+Here $B_E(P,Q)$ replaces the two inputs of $B$ by $E\lor P,E\lor Q$,
+respectively, and bottom by $E$. We regard $B(p,b)$ as a term
+whose second input represents the regular parameter.
+\begin{lemma}\label{step}
+If $B(p,\neg\neg q)\in\ML$, then $\theta\in\ML$.
+\end{lemma}
+\begin{proof}
+In a finite simplex $[D]p$ at a team tests $p$ at the whole
+$D$-part, with an empty part counting as true. Suppose a team omits
+$F$. Shrink just its $W_L$-part to an inclusion-minimal nonempty
+team $A$ omitting $p$. Since $H_R\cup C$ is disjoint from $W_L$,
+$F$ is still false. Within the $W_L\cup C$-part of the new team,
+the subteams omitting $E$ are exactly
+$A\cup D$ for nonempty subteams $D$ of the retained $C$-part.
+They form a simplex on that part. There $P$ is persistent and
+$Q$ is the regular test for having no negative vertex. Thus $B$
+holds throughout this simplex. The relative-bottom translation
+gives $L$ at the new team. Every failure of $F$ therefore sees a
+failure of $L\to F$, as required.
+\end{proof}
+
+\section{The single term}
+Fix $n\ge1$. Use a complete binary tree with $n$ levels. The
+leaves have height $1$ and the root has height $n$. With each
+node $v$ associate two distinct colours $C_v=\{+_v,-_v\}$,
+and with each leaf an additional colour $a_v$. All these initial
+colours are distinct. For an internal node with left and right
+children $l,r$, put $a_v=a_r$. Define
+\[
+ W_v=\begin{cases}
+ C_v\cup\{a_v\},&v\text{ a leaf},\\
+ W_l\cup W_r\cup C_v,&v\text{ internal},
+ \end{cases}
+ \qquad H_v=W_v\setminus\{a_v\}.
+\]
+Thus $H_v=W_l\cup H_r\cup C_v$ at an internal node. There are
+$2(2^n-1)+2^{n-1}$ colours, so $n+2$ regular parameters suffice
+by a surjection from their Boolean assignments. Use a separate
+representative bit string for each colour. Write
+\[
+ m_v=\bigvee_{d\in H_v} g_{\overline{\{d\}}},\qquad
+ Q_v=g_{\overline{\{-_v\}}},\qquad B_v=B(p,Q_v).
+\]
+At a leaf put $\theta_v=[C_v]B_v$. At an internal node use
+Lemma~\ref{step} with
+$(W_L,W_R,H_L,H_R,C)=(W_l,W_r,H_l,H_r,C_v)$, calling the
+result $\theta_v$. Each $\theta_v$ belongs to $\ML$.
+
+For each strict ancestor $i$ of $v$ define
+\[
+ D_{v,i}=\begin{cases}
+ [C_i]p,&v\text{ a leaf in the left subtree of }i,\\
+ [C_i]B_i,&v\text{ a leaf in the right subtree of }i,\\
+ [H_l\cup C_i]p,&v\text{ internal with left child }l .
+ \end{cases}
+\]
+Use the following single term, with an empty conjunction equal to
+$\top$,
+\begin{equation}\label{term}
+ t=\bigwedge_v t_v,\qquad
+ t_v=m_v\lor\theta_v\lor
+ \left(g_{\overline{\{a_v\}}}\land
+                 \bigwedge_{i\text{ strict ancestor of }v}D_{v,i}\right).
+\end{equation}
+It belongs to $\ML$ since each conjunct includes $\theta_v$ as a
+disjunct. The disjunct $m_v$ prevents a formula for a larger subtree
+from affecting the calculation on a smaller set of colours.
+
+\section{A model for the iterates}
+Choose $x$ maximal among the failures of $B(p,\neg\neg q)$ in
+$X$. Such a point exists by unions of chains of prime filters.
+Let $Y=\up x$ with its original valuation. Both Boolean values of
+$q$ occur at its maximal points, since otherwise Lemma~\ref{one}
+with singleton support would realize the failure on a finite
+simplex. The formula $B$ holds at every strict successor of $x$.
+
+Take one copy $Y_v$ of $Y$ for each node and a one-point frame
+for each extra leaf colour. Form their product in the following
+sense. A world retains a nonempty set of factors and chooses one
+point of each retained factor. A successor can drop factors and
+advance the remaining points independently. The maximal points
+of $Y_v$ have colours $+_v,-_v$ according to $q$. Assign each
+marker bit at a tuple if all maximal extensions have that bit
+in the representative strings. Assign $p$ if every retained
+$Y_v$-coordinate forces the original $p$. A one-point factor
+imposes no condition on $p$.
+
+\paragraph{Why this valuation validates $H$.}
+We recall the product argument of \cite{review}, since unrestricted
+valuations on an infinite frame would require separate justification.
+For a fresh tag $s$, the two cones guarded by $\neg\neg s,\neg s$
+are the pure factors. Mapping a canonical point to the least
+extension of each available kind gives a bounded surjection from
+the enlarged free frame to the product of these cones. Here one
+uses the two-tag amalgamation lemma in the section on pasting in
+\cite{review}. It states that any two prescribed extensions of
+opposite kinds can simultaneously be the two least extensions at
+a later point. Forgetting $s$ maps either pure cone boundedly onto
+the original free frame, by prime-filter separation and Boolean
+specialization. Consequently a finite product of copies of $X$
+is a bounded image of an enlarged free frame, by iteration.
+One-point factors can be obtained by constant projections. The
+condition that a coordinate, if retained, forces a given formula
+pulls back to a formula, using implication from the corresponding
+tag at each step.
+
+For completeness, here is the two-tag argument. Write
+$I=\neg\neg s$ and $J=\neg s$. Structural completeness says that
+whenever $A\to B\notin H$, some substitution sends $A$ into $H$
+and $B$ outside $H$. It implies the following schema in $H$,
+\[
+ \bigl(((\neg A\to B)\land(\neg B\to A))\to(R\lor S)\bigr)
+ \to((A\to R)\lor(B\to S)).
+\]
+Indeed suppose an instance of the antecedent is a theorem and
+neither conclusion disjunct is. Take witnessing substitutions
+$\alpha,\beta$ for the failed implications in order. On each
+input $z$ apply $(I\land\alpha z)\lor(J\land\beta z)$,
+with $s$ fresh. On the $I$-region this gives $A$ and on the
+$J$-region it gives $B$, with substitution suppressed. Thus
+$\neg A$ implies $J$ and $\neg B$ implies $I$. The antecedent
+gives $R\lor S$ as a theorem after substitution. The disjunction
+property and specialization at $s=\top$ or $s=\bot$ contradict
+the choice of witnesses. This proves admissibility and hence
+the schema.
+
+Given $x\le y,z$ with $I\in y,J\in z$, adjoin to $x$ the
+implications $I\to a$ for $a\in y$ and $J\to b$ for $b\in z$.
+The generated filter misses the ideal generated by the complements
+of $y$ and $z$. Otherwise, for some $a\in y,b\in z,R\notin y,
+S\notin z$ we have
+$((I\to a)\land(J\to b))\to(R\lor S)\in x$.
+With $A=I\land a,B=J\land b$, the conjunction
+$(\neg A\to B)\land(\neg B\to A)$ entails both displayed
+guarded implications. The schema and primality of $x$ imply
+$A\to R\in x$ or $B\to S\in x$, impossible. A separating
+prime filter thus lies above $x$ and below both $y,z$ and has
+them as its least respective guarded extensions.
+
+Restrict this product to the cone with all $Y_v$-roots and
+one-point factors retained. The indicated $p$ is a conjunction
+of coordinate conditions. Each marker bit is given in each
+coordinate by a regular Boolean test on $q$ or a constant, and
+then by the conjunction of those coordinate conditions. Hence
+all these valuations pull back to formulas. Substitution closure
+and boundedness give validity of every $H$-theorem for these
+inputs on the cone. This use of the product does not assume the
+finite model property.
+
+For a union $D$ of entire factor colour sets, $[D]A$ tests $A$
+after dropping exactly the factors outside $D$, with the empty
+result counting as true. Indeed the remaining tuple, when nonempty,
+is the least successor satisfying the guard. On the pure $C_i$
+factor, $Q_i$ agrees with $\neg\neg q$ and $B_i$ on the original
+input is false exactly at its root.
+
+\section{Checking the iteration}
+Write $p_j=t^{[j]}$ with $p_0=p$. All occurrences of $p$ in
+\eqref{term} at step $j$ are evaluated as $p_{j-1}$.
+Call a tuple \emph{complete on} a union of factor colour sets
+if all the specified factors are retained at their roots. For
+an ancestor $i$ of $v$ let $d_{v,i}$ be true if the $i$-coordinate
+is absent. If it is present let $d_{v,i}$ mean original $p$ there
+when $v$ is on the left of $i$, and original $B_i$ there when $v$
+is on the right. For fixed $i$ this test is the same at $v$
+and at every descendant of $v$.
+
+We prove the following assertions for $1\le j\le n$.
+\begin{enumerate}
+\item[(a)] For $h(v)<j$, the disjunct $\theta_v$ at step $j$
+is everywhere true.
+\item[(b)] For $h(v)=j$, on tuples using only factors in $W_v$,
+$p_j$ is false exactly at the tuple complete on $W_v$.
+In particular it is everywhere true on $H_v$.
+\item[(c)] For $h(v)=j$ and a strict ancestor $i$ of $v$, on
+tuples using only factors in $H_v\cup C_i$, $p_j$ is false
+exactly when the tuple is complete on $H_v$ and $d_{v,i}$ fails.
+\end{enumerate}
+
+First consider which conjuncts can affect (b) and (c).
+If $s_j=|H_v|$ at height $j$, then $s_1=2$ and
+$s_{j+1}=2s_j+3$. Both sets in (b) and (c) have at most
+$s_j+2$ colours. Every higher conjunct is true by its missing
+colour test. For a different node of the same height its own
+two colours are absent, so its missing colour test is true as
+well. Lower conjuncts are true by (a).
+
+At $j=1$ there are no lower conjuncts. At a leaf $\theta_v$
+fails exactly when the original $v$-root is present. At that
+point both colours in $C_v$ occur. On $W_v$ no ancestor is
+present, so the last disjunct of $t_v$ fails just when the
+extra vertex occurs. On $H_v\cup C_i$ the extra vertex is
+absent and all ancestor tests other than $D_{v,i}$ are true.
+That test gives exactly $d_{v,i}$. This proves (b) and (c).
+
+Let $j>1$ and suppose the assertions hold at $j-1$.
+For a leaf, $p_{j-1}$ is true everywhere on $C_v$ by (b) at
+step $1$ or by the earlier (a) and the missing colour tests
+at subsequent steps. More explicitly, on $C_v$ every conjunct
+other than the one for $v$ has a missing colour. On this cone
+$B(p_{j-1},Q_v)$ holds by Lemma~\ref{one}, or simply by mapping
+to the simplex of supports with the first letter constantly true.
+For an internal node below height $j$, its left child has height
+strictly below $j-1$. On that child's $W_l$, $p_{j-1}$ is
+everywhere true by (a) at step $j-1$ and the missing colour tests
+for all nodes of height at least $j-1$. Thus $[W_l]p_{j-1}$ is
+true, which gives $E,F,\theta_v$. This proves (a).
+
+Now take $h(v)=j$ with children $l,r$. Evaluate Lemma~\ref{step}
+on $p_{j-1}$. By (b) for $l$, $E$ fails precisely when $W_l$
+is complete and the $v$-coordinate is present. By (c) for $r$
+with ancestor $v$, $[H_r\cup C_v]p_{j-1}$ fails exactly when
+$H_r$ is complete and the $v$-coordinate is at its root.
+Consequently $F$ fails exactly at tuples complete on $H_v$.
+
+At every such tuple, restrict to $W_l\cup C_v$. The successors
+of this restriction still omitting $E$ retain $W_l$ unchanged
+and one varying $Y_v$-coordinate. Their induced order is exactly
+$Y_v$. By (c) for $l$ with ancestor $v$, the test
+$[H_l\cup C_v]p_{j-1}$ on that copy reads the original $p$.
+The regular test $Q_v$ reads the original $\neg\neg q$.
+Hence $B_E(P,Q_v)$ fails at the restriction and $L$ fails
+at the tuple. Thus no point forces $L$ while omitting $F$.
+It follows that $\theta_v=(L\to F)\to F$ fails exactly when
+$F$ fails.
+
+Whenever this happens $m_v$ is false. On $W_v$, each
+$D_{v,i}$ tests $p_{j-1}$ on $H_l$ and is true by (b) for $l$.
+Thus $t_v$ fails just when the extra factor $a_v$ is also present.
+On $H_v\cup C_i$ that extra factor is absent. All other ancestor
+tests are true as before, while $D_{v,i}$ reads $d_{l,i}=d_{v,i}$
+by (c) for $l$, since $H_l$ is complete. This proves (b) and (c)
+and ends the induction.
+
+At the root of the product take $v$ to be the tree root in (b).
+Then $t^{[n]}$ fails. The product argument gives
+$t^{[n]}\notin H$, finishing the proof of Theorem~\ref{main}.
+
+\section{Reusing a subtree and requiring inflationary iteration}
+
+There is a second construction. It saves one parameter and yields
+a strictly increasing sequence in the free algebra. We keep the
+first proof because it uses only the original two-input formula
+$B$ in every application of Lemma~\ref{step}.
+
+\begin{theorem}\label{stronger}
+Under the second hypothesis of Theorem~\ref{main}, for each
+$n\ge1$ there is a single $s\in\mathcal L_{n+1}\cap\ML$ such that
+$\mathsf{IPC}\vdash p\to s$ and
+\[
+       [s^{[j]}]_H<[s^{[j+1]}]_H<1\qquad (0\le j<n),
+\]
+where brackets denote equality classes in the free $H$-algebra.
+Consequently $D_H(k)\ge k$ for every $k\ge2$ in the second case of
+Corollary~\ref{criterion}.
+\end{theorem}
+
+\begin{proof}
+We first generalize Lemma~\ref{step}. The set $C$ may contain
+arbitrarily many colours. In place of $B$ use any $\ML$-theorem
+$A$ in a letter and guards. On the active copy use $P$ for the
+letter, and replace every guard $g_D$ of $A$ by
+\[
+                 g_{\overline C\cup(D\cap C)} .
+\]
+Use the relative bottom $E$ as before, joining it to each
+replacement. For this statement the guards of $A$ are regarded
+as atomic tests indexed by sets of colours. These replacements
+give exactly the tests on the varying $C$-part. In the simplex
+proof each $C$-vertex keeps its original marker assignment.
+The argument of Lemma~\ref{step} is therefore unchanged. In
+particular this generalization applies when $A$ is an iterate
+of a previously constructed term.
+
+Use another complete tree of height $n$. Only the leaves have
+two-colour sets $C_v$. Give \emph{every} node a distinct additional
+colour $a_v$. Now define
+\[
+ H_v=C_v\quad(v\text{ a leaf}),\qquad
+ H_v=W_l\cup W_r\quad(v\text{ internal}),\qquad
+ W_v=H_v\cup\{a_v\}.
+\]
+All the sets $C_v$ and singleton extra colours used to start this
+definition are disjoint. There are $2^{n+1}-1$ colours. Define $m_v$
+as before using this new $H_v$. Work with a product as above,
+with one copy of $Y$ per leaf and one extra point per node.
+
+Define the formulas from the leaves upwards. At leaves use
+$\theta_v=[C_v]B_v$ as before. At every node put
+\[
+ J_v=\begin{cases}
+       [\overline{W_v}]p & \text{at a leaf},\\
+       [H_l\cup\overline{W_v}]p & \text{at an internal node},
+     \end{cases}
+ \qquad
+ u_v=m_v\lor\theta_v\lor(g_{\overline{\{a_v\}}}\land J_v).
+\]
+Write $s_v=p\lor\bigwedge_{w}u_w$ where $w$ ranges over the
+subtree rooted at $v$, including $v$. To define $\theta_v$ at
+an internal node of height $j$, take
+\begin{align*}
+ E&=g_{\overline{W_r}}\lor[W_l]p,&
+ F&=E\lor [W_r]p,& P&=[H_l\cup W_r]p,\\
+ A&=s_r^{[j-1]},&
+ L&=[W_l\cup W_r]A_E(P),&
+ \theta_v&=(L\to F)\to F .
+\end{align*}
+Here $A_E(P)$ uses the preceding replacement of guards with
+$C=W_r$. The use of $[W_r]p$ in $F$ corresponds to taking the
+auxiliary right-hand set $H_R$ in Lemma~\ref{step} empty and
+using just the varying set $C$ in that test. The needed
+disjointness is $W_l\cap W_r=\varnothing$. The defining
+recursion is well founded since $s_r$ is already available.
+By the generalized lemma and substitution closure of $\ML$,
+all $s_v$ belong to $\ML$. Set $s=s_{\rm root}$ and $p_j=s^{[j]}$.
+The leading disjunct $p$ gives inflationarity. On tuples supported
+inside $W_v$, iteration of $s$ agrees at all steps with iteration
+of $s_v$. Indeed all nodes outside the subtree have at least
+one required colour missing throughout this cone, including
+ancestors, which require a sibling subtree.
+
+Here are the induction assertions at step $j$.
+\begin{enumerate}
+\item[(i)] For $h(v)<j$ the formula $\theta_v$ on input
+$p_{j-1}$ is everywhere true.
+\item[(ii)] For $h(v)=j$, on tuples supported inside $W_v$,
+$p_j$ fails precisely when $W_v$ is complete.
+\item[(iii)] For $h(v)=j$, on any tuple consisting of the
+complete $H_v$ together with an arbitrary tuple $U$ outside
+$W_v$, the value of $p_j$ is the original value of $p$ at $U$.
+Here $U$ may be empty with value true.
+\end{enumerate}
+For (ii) every other conjunct on this cone is true, by (i)
+or by a missing colour. For (iii) a strict ancestor requires the
+missing $a_v$. For a disjoint subtree, when $p$ holds on $U$,
+each of its conjuncts is true. Indeed $p$ and all its iterates
+hold at every restriction within $U$. At a leaf this gives
+$B$ with first input constantly true on the restricted factor,
+by the support map. At an internal node it gives $[W_l]p_{j-1}$
+for its left child, hence its $\theta$. When $p$ fails on $U$
+it suffices to make $u_v$ false and check the leading disjunct.
+
+At a leaf on the first step, the original $p$ fails at the
+chosen root of $Y$, since otherwise the support map with $p$
+constantly true would realize a failure of $B$ on a simplex.
+At this root $\theta_v$ fails and both colours occur.
+On $W_v$ the extra colour is then necessary and sufficient
+for failure of $s$. On the complete $H_v$ with $U$ added,
+$J_v$ reads exactly $p$ on $U$. This proves (ii) and (iii)
+at step $1$.
+
+At step $j>1$ a leaf has $p_{j-1}$ true throughout its pure
+$C_v$-factor by (ii) at step $1$ and inflationarity. This gives
+its $\theta_v$. For any other node below height $j$, its left
+child has height $<j-1$. On that child's whole factor set
+$p_{j-1}$ holds by (i) at the previous step and the missing
+colour tests outside the subtree. This proves (i).
+
+At a node of height $j$, by (ii) for both children, $F$ fails
+exactly when $H_v$ is complete. After restriction to $H_v$ the
+points omitting $E$ retain the complete $W_l$ and an arbitrary
+nonempty tuple on $W_r$. By (iii) for $l$, $P$ on this copy
+reads the original $p$ of the varying tuple. The adjusted guards
+read exactly its original guards. Thus $A_E(P)$ at the restriction
+reads the previous iterate $s_r^{[j-1]}$ at the complete $W_r$,
+which fails by (ii) for $r$ and agreement on its cone. As every
+failure of $F$ omits $L$, $\theta_v$ fails exactly where $F$
+does. At these tuples $p_{j-1}$ is false by restriction to $W_l$,
+and $m_v$ is false. On $W_v$ the test $J_v$ is true by (iii)
+for $l$ with empty outside tuple. Hence the extra colour is
+needed for failure, giving (ii). On the complete $H_v$ with
+$U$ added, $J_v$ reads the original $p$ of $U$ by (iii) for $l$.
+The disjoint-subtree check above gives (iii) for $v$. This
+completes the induction.
+
+At the full root, (ii) gives $s^{[n]}\notin H$. If consecutive
+iterates ever agreed modulo $H$, substituting $s$ for $p$ would
+give agreement at every later step. Since the upper bound in
+Theorem~\ref{main} eventually gives $1$, every comparison up to
+the stated failure is strict.
+\end{proof}
+
+\section{Removing the two-variable hypothesis}
+
+The qualitative criterion and the bound $k-1$ in
+Corollary~\ref{criterion} can be obtained without the two-variable
+reduction. We include the shorter route, adapting the two-reading
+argument of \cite{review}. The sharper bound $k$ above still uses
+the two-variable hypothesis.
+
+\begin{lemma}\label{six}
+If $H\subsetneq\ML$, some formula in $\ML\setminus H$ uses
+just one arbitrary letter and the guards of a six-colour partition.
+\end{lemma}
+\begin{proof}
+Start with any $A(x_1,\ldots,x_m)\in\ML\setminus H$.
+Use a core colour $c$ and a finite set $D$ of other colours.
+Put
+\[
+ e=\bigvee_{d\in D\cup\{c\}}g_{\overline{\{d\}}}.
+\]
+For each $i$ choose a data letter $z_i$ and two disjoint nonempty
+subsets $U_i,V_i$ of $D$. The sets all have the same size.
+No ordered pair consisting of a data letter and a subset is
+used twice, although the data letters may repeat. Write
+\[
+ R_i=[\{c\}\cup U_i]z_i,\qquad
+ S_i=[\{c\}\cup V_i]z_i,\qquad
+ \Delta=\bigwedge_i((e\lor R_i)\leftrightarrow(e\lor S_i)).
+\]
+Use $A_e(R)$ for the relative translation with bottom $e$ and
+inputs $e\lor R_i$. We claim $\Delta\to A_e(R)\in\ML\setminus H$.
+
+On a finite simplex, suppose a team forces $\Delta$ and meets
+every colour. Its full subteams, those meeting all colours,
+are the product of the simplices of the individual colours.
+On this product $R_i$ depends only on the core and the
+coordinates in $U_i$. Similarly $S_i$ depends only on the core
+and the coordinates in $V_i$. Since the sets are disjoint and
+$R_i=S_i$ everywhere on this product, both are functions of the
+core team alone. Indeed for any two tuples agreeing on the core,
+combine the first tuple's $U_i$ coordinates with the second's
+$V_i$ coordinates. Equality on this new tuple gives equality
+of the two original readings. The functions are persistent.
+Projection to the core simplex is bounded, so $A\in\ML$ gives
+the relative translation. On teams missing a colour it is automatic.
+
+For failure in $H$ take the product of the free frame and one
+external vertex for each colour in $D$. Assign the core colour
+to all internal maximal worlds, and use the prescribed external
+colours. Give each data letter the value true on both pure
+sides. At a mixed point with external team $T$, give it true
+when $|T|$ is smaller than the chosen size, and false when it
+is larger. At equal size, if the letter and $T$ form the pair
+for $i$, use the value of $x_i$ at the internal coordinate.
+Use false for unassigned pairs. This valuation is persistent.
+It pulls back to formulas under the product map used above.
+Indeed each slice is definable internally, and a slice with
+external team $T$ is extended to smaller external teams using
+the guard allowing the core and the colours in $T$, conjoined
+with the conditional internal truth test. Taking the disjunction
+over slices, including the pure internal one, and adding the
+pure external guard recovers the indicated data letter.
+On full points the entire external team is retained, so both
+readings of $x_i$ have its original truth value. These points
+form a copy of the free frame. The root forces $\Delta$ and
+omits $A_e(R)$. This proves the claim.
+
+For $m>5$ use three markers for eight colours, and three pairs
+of distinct external singletons per data letter. This reduces
+the total number of letters to at most $3+\lceil m/3\rceil<m$.
+Repeat until $m\le5$. Then use one data letter and five external
+colours indexed modulo five. The two subsets for index $i$ are
+$\{i-1,i+1\}$ and $\{i-2,i+2\}$. They are disjoint, and
+every two-element subset belongs to just one such pair of
+subsets, since its midpoint modulo five is unique. The core
+makes six colours in all.
+\end{proof}
+
+\begin{theorem}\label{independent}
+Assume $H\subsetneq\ML$. For each $n\ge1$ there is a single
+inflationary $s\in\mathcal L_{n+2}\cap\ML$ with
+$s^{[n]}\notin H$. In particular the equivalence and the bounds
+of Corollary~\ref{criterion} follow without the two-variable reduction.
+\end{theorem}
+\begin{proof}
+Take the separating formula given by Lemma~\ref{six} at a maximal
+failure in the free frame. Retain just the colours occurring above
+this point, and intersect each guard set with this palette.
+The resulting term is valid on every simplex coloured from this
+palette by choosing representative marker assignments. Let $d\le6$
+be the number of retained colours. Replace the two colours at each
+leaf in Theorem~\ref{stronger} by a separate copy of this palette.
+Use the separating term with its guards on the corresponding pure
+factor for the leaf test. More precisely, in $[C_v]B_v$ a local
+guard for a subset of the palette is the guard for its copy in
+$C_v$. Every colour of $C_v$ occurs at the chosen root. The
+original letter must be false there, since a constant true letter
+would permit the simplex of supports. These are precisely the
+leaf properties used in the induction, together with validity
+of the test on finite simplices. All internal tests use the
+generalized form of Lemma~\ref{step}. The colour count is
+$d\,2^{n-1}+2^n-1\le 2^{n+2}-1$, as claimed.
+\end{proof}
+
+\section{The remaining question}
+The upper estimate counts supports separately for each fixed
+partition. The lower construction uses a different term and
+a larger partition for each requested length. These two assertions
+are compatible. A bound independent of the number of regular
+parameters, or even an upper bound $D_H(k)<k$ for one $k\ge2$,
+would give equality by Theorem~\ref{stronger} and the two-variable
+reduction. Independently, $D_H(k)<k-1$ for any $k\ge3$ would suffice
+by Theorem~\ref{independent}. The construction
+does not exhibit a proper structurally complete sublogic of $\ML$
+with the disjunction property.
+
+\begin{thebibliography}{9}
+\bibitem{review} \emph{Finite frames and free algebras in Friedman's
+Problem 41}, companion research note, December 2026,
+\texttt{friedman41-followup-review.tex}.
+\bibitem{woj} P. Wojtylak, \emph{On a problem of H. Friedman and
+its solution by T. Prucnal}, Reports on Mathematical Logic 38
+(2004), 69--86.
+\end{thebibliography}
+\end{document}
