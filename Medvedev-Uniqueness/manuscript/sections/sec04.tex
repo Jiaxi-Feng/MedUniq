@@ -1,0 +1,210 @@
+% !TeX root = ../main.tex
+We prove (I).
+To obtain DP we want to combine refutations of $P$ and $Q$ in a single frame.
+To separate our logic from $\Med$ we want a frame that no simplex can map onto by a bounded morphism.
+We first describe how to combine frames.
+
+\subsection{A Product of Frames}
+
+Let $U,V$ be disjoint finite nonempty sets.
+A team on $U\cup V$ lies entirely in $U$, lies entirely in $V$, or meets both.
+In the last case its two nonempty intersections determine it.
+Passing to a subteam can shrink either intersection or remove one of them altogether.
+
+\begin{definition}\label{def:product}
+    The \textit{connected product} $X\odot Y$ of two frames $X,Y$ has domain $X\sqcup Y\sqcup(X\times Y)$ \parencite[Definition~13 of the preprint]{Chen}.
+    Points in the first two summands are \textit{pure}, and pairs are \textit{mixed}.
+    A pure point has its old successors.
+    The successors of a mixed point are given by
+    $$\up(x,y)=(\up x)\sqcup(\up y)\sqcup(\up x\times\up y).$$
+\end{definition}
+
+Thus, the two pure parts are generated subframes.
+The description of teams above gives an isomorphism
+\begin{equation}\label{eq:prod}
+    \M_U\odot\M_V\cong\M_{U\cup V},\qquad (A,B)\longmapsto A\cup B,
+\end{equation}
+which fixes the pure teams.
+
+Suppose that $P$ fails at $x$ in a model on $X$ and $Q$ fails at $y$ in a model on $Y$.
+Keep both valuations on the pure parts and let every letter be false at every mixed point.
+This gives a persistent valuation.
+By Lemma~\ref{lem:transfer}(2), $P$ still fails at $x$ and $Q$ still fails at $y$.
+Since $(x,y)\le x,y$, persistence gives $(x,y)\fails P\vee Q$.
+Consequently, the logic of any class of frames closed under $\odot$ up to isomorphism has DP.
+In particular, $\Med$ has DP by \eqref{eq:prod}.
+
+\subsection{The Strong Union Condition}
+
+Call $t,y$ \textit{incompatible}, written $t\perp y$, if $\up t\cap\up y=\varnothing$.
+We use the following form of Chen's strong union condition.
+For any $x\le y,z$ there is a $w$ with $x\le w\le y,z$ such that for all $t\ge w$,
+\begin{equation}\label{eq:frame}
+    t\perp y\ \Longrightarrow\ z\le t,\qquad
+    t\perp z\ \Longrightarrow\ y\le t.
+\end{equation}
+In a simplex two teams have a common successor iff they intersect.
+Thus we can take $w=y\cup z$.
+A nonempty subset of $w$ disjoint from $y$ is contained in $z$, and one disjoint from $z$ is contained in $y$.
+
+\begin{lemma}\label{lem:starter}
+    The logic $K_0$ of all frames satisfying \eqref{eq:frame} belongs to $\D$.
+\end{lemma}
+
+\begin{proof}
+    We give the argument for the product and the axiom \parencite[Lemma~19 and Theorem~4 of the preprint]{Chen}.
+    First suppose the consequent of \eqref{eq:su} fails at $x$.
+    Choose $y\ge x$ with $y\forces P$ and $y\fails R$, and $z\ge x$ with $z\forces Q$ and $z\fails S$.
+    Take $w$ as in \eqref{eq:frame}.
+    For every $t\ge w$,
+    $$t\forces\neg P\ \Longrightarrow\ t\perp y\ \Longrightarrow\ t\ge z\ \Longrightarrow\ t\forces Q.$$
+    Interchanging $y,z$ and $P,Q$ gives $w\forces\neg Q\to P$ as well.
+    Since $w\le y,z$, we have $w\fails R\vee S$.
+    Thus the antecedent of \eqref{eq:su} fails at $x$.
+    This argument applies at every point, proving validity.
+
+    Next suppose $X$ and $Y$ satisfy \eqref{eq:frame}.
+    Regard a pure point of $X\odot Y$ as having just one coordinate.
+    Two points have a common successor iff they share a coordinate in which their values have a common successor.
+    Indeed, one may discard the other coordinate.
+
+    Given $x\le y,z$, keep in $w$ the coordinates present in at least one of $y,z$.
+    In a shared coordinate choose a witness to \eqref{eq:frame} in that factor, above the corresponding value of $x$.
+    In a coordinate present in just one point take its value there.
+    Then $x\le w\le y,z$.
+    If $t\ge w$ and $t\perp y$, no coordinate of $t$ can come from $y$ alone.
+    In every shared coordinate retained by $t$, incompatibility with the value of $y$ puts its value above that of $z$ by \eqref{eq:frame}.
+    The same inequality holds by construction in coordinates from $z$ alone.
+    Hence $t\ge z$.
+    The other implication follows by symmetry.
+
+    The product argument now gives DP.
+    The logic $K_0$ contains $\IPC$ by soundness and is closed under modus ponens and substitution.
+    The one-point frame satisfies \eqref{eq:frame}, so $K_0\subseteq\CPC$.
+\end{proof}
+
+\subsection{Why Seven Points Suffice}
+
+Consider the two orders below.
+The one on the right, denoted by $D$, is obtained from the one on the left by deleting $s,u$ and restricting the order.
+In each diagram we draw only the covering pairs, with successors higher up.
+\input{pictures/seven.tex}
+
+In either order the only incompatible points are $a,b$.
+For $y=z$ take $w=y$ in \eqref{eq:frame}.
+For $y\ne z$ take $w=x$.
+Indeed, if $t\perp y$ then $y$ is one of the two maxima and $t$ is the other, which lies above every point except $y$.
+Thus both frames satisfy \eqref{eq:frame}.
+
+The argument against a bounded morphism will use the same three points $z,z_1,z_2$ in each diagram.
+We first show how a team with image $v$ limits the possible preimages of these three points.
+
+\begin{lemma}\label{lem:bound}
+    Let $f:\M_V\to P$ be a bounded morphism onto a frame with root $r$.
+    Choose a team $U$ minimal under inclusion with $f(U)=r$ and fix $\varnothing\ne E\subsetneq U$.
+    Let $Q$ be a nonempty subset of $P\setminus\{r\}$ such that, for each $p\in Q$, the only common predecessor of $p$ and $f(E)$ is $r$.
+
+    The teams $T\subseteq U$ with $f(T)\in Q$ all have the form
+    $$T=(U\setminus E)\cup A,\qquad A\subsetneq E.$$
+    With the induced orders, the restriction of $f$ to these teams is a bounded morphism onto $Q$.
+    In particular, $|Q|\le 2^{|E|}-1$.
+\end{lemma}
+
+\begin{proof}
+    Since $f(T\cup E)\le f(T),f(E)$, we have $f(T\cup E)=r$.
+    Minimality gives $T\cup E=U$, and $f(T)\ne r$ gives $T\ne U$.
+    This proves the displayed form and the bound once we have surjectivity.
+
+    Boundedness at $U$ gives a preimage of every $p\in Q$ inside $U$.
+    If $q\in Q$ and $f(T)\le q$, boundedness at $T$ gives a subteam with image $q$.
+    This subteam is still in the restricted domain.
+\end{proof}
+
+\begin{lemma}\label{lem:seven}
+    No bounded morphism from a simplex to either order in the diagram takes its root to $r$.
+\end{lemma}
+
+\begin{proof}
+    Suppose $f$ is such a map.
+    It is onto by boundedness at the root.
+    Choose $U$ as in Lemma~\ref{lem:bound} and take a subteam with image $v$.
+    Within it take subteams with images $a$ and $b$ and shrink each to a singleton.
+    Their images remain $a,b$ by maximality.
+    Their union $E=\{i,j\}$ satisfies $v\le f(E)\le a,b$.
+    Since the only strict successors of $v$ are $a,b$, we have $f(E)=v$.
+
+    Put $Q:=\{z,z_1,z_2\}$.
+    For each $p\in Q$ the only common predecessor of $p$ and $v$ is $r$.
+    Let $C:=U\setminus E$.
+    By Lemma~\ref{lem:bound}, the only possible preimages of points of $Q$ inside $U$ are $C$, $C\cup\{i\}$ and $C\cup\{j\}$.
+    All three must be used.
+    In reverse inclusion $C$ is above the other two teams, so $f(C)$ would be a greatest point of $Q$.
+    But $z_1,z_2$ are incomparable maxima of $Q$.
+\end{proof}
+
+\subsection{A Formula for the Seven-Point Frame}
+
+To obtain $B_*$ we express the existence of a bounded morphism by the failure of a formula.
+Here is the construction for any finite frame $P$ with root $r$.
+Take distinct letters $Y_p,N_p$ for $p\in P$.
+We want to give a point $x$ the label $p$ when $x\forces Y_p$ and $x\fails N_p$.
+Put
+\begin{align*}
+    \Delta_0&:=\bigwedge_{S\subseteq P}
+        \left(\bigwedge_{p\in S}N_p\to\bigvee_{q\in P\setminus S}Y_q\right),\\
+    \Delta_{pq}&:=
+        \begin{cases}
+            (Y_p\wedge(Y_q\to N_q))\to N_p &\text{if }p\le q,\\
+            Y_p\to N_q &\text{if }p\nleq q.
+        \end{cases}
+\end{align*}
+Let $\Delta:=\Delta_0\wedge\bigwedge_{p,q\in P}\Delta_{pq}$ and $B_P:=\Delta\to N_r$.
+
+\begin{lemma}\label{lem:diagram}
+    A frame $X$ refutes $B_P$ under some valuation iff some $\up x$ in $X$ admits a bounded morphism onto $P$.
+\end{lemma}
+
+\begin{proof}
+    $(\Rightarrow)$ Choose $x$ with $x\forces\Delta$ and $x\fails N_r$.
+    For each $t\ge x$ put $S=\{p\in P\mid t\forces N_p\}$ in $\Delta_0$.
+    We obtain $q\notin S$ with $t\forces Y_q$, so $t$ has a label.
+    The clauses for $p\nleq q$ give
+    $$t\forces Y_p\ \text{and}\ t\fails N_q\quad\Longrightarrow\quad p\le q.$$
+    Thus two labels at $t$ must be equal.
+    By persistence of $Y_p$ the resulting map $f$ is increasing, and $f(x)\le r$ gives $f(x)=r$.
+
+    If $f(t)=p\le q$, then $t\forces Y_p$ and $t\fails N_p$.
+    The clause $\Delta_{pq}$ gives $t\fails Y_q\to N_q$.
+    Some successor of $t$ therefore has label $q$.
+    This proves boundedness and, at $x$, surjectivity.
+
+    $(\Leftarrow)$ Given $f:\up x\to P$ bounded and onto, we have $f(x)=r$.
+    For each $p\in P$ define the valuation by
+    \begin{itemize}
+        \item
+        $v(Y_p):=\{t\in\up x\mid p\le f(t)\}$,
+        \item
+        $v(N_p):=\{t\in\up x\mid f(t)\nleq p\}$.
+    \end{itemize}
+    Both sets are upsets in $X$ since $f$ is increasing.
+    At $t\ge x$ the antecedent in the clause of $\Delta_0$ for $S$ implies $f(t)\notin S$, so the disjunct $Y_{f(t)}$ holds.
+    For $p\nleq q$, $p\le f(t)$ implies $f(t)\nleq q$.
+    For $p\le q$, if $t\forces Y_p$ and $t\fails N_p$ then $f(t)=p$.
+    A successor with image $q$ witnesses $t\fails Y_q\to N_q$.
+    Thus $x\forces\Delta$ and $x\fails N_r$.
+\end{proof}
+
+In particular, a finite rooted frame $P$ validates $\Med$ iff some simplex maps boundedly onto $P$.
+Indeed, an onto bounded morphism transfers validity by Lemma~\ref{lem:transfer}(2).
+Conversely, the identity on $P$ gives a refutation of $B_P$ by Lemma~\ref{lem:diagram}.
+If $P$ validates $\Med$, then $B_P\notin\Med$, so a simplex refutes $B_P$.
+Apply the lemma again and recall that the subframe generated by any team $U$ is $\M_U$.
+
+\begin{corollary}\label{cor:separator}
+    $B_*:=B_D$ belongs to $\Med\setminus K_0$.
+\end{corollary}
+
+\begin{proof}
+    By Lemmas~\ref{lem:seven} and~\ref{lem:diagram}, no simplex refutes $B_D$.
+    The identity on $D$ gives a refutation, and $D$ satisfies \eqref{eq:frame}.
+\end{proof}

@@ -1,0 +1,348 @@
+% !TeX root = ../main.tex
+Let $K\in\D$.
+The canonical root of $X_K$ refutes every $A\notin K$.
+To show that $\Tr(A)\notin K^+$ by Lemma~\ref{lem:good}, we need a refutation in a model in which \textit{every} point is represented over $K$.
+We shall enlarge the canonical model to obtain such a model.
+Adding successors may change the truth of $A$ at the old root.
+We first explain how to recover its original value.
+
+\subsection{Restricting a Model by a Formula}
+
+For formulas $A,E$ let $A^E$ be obtained from $A$ by replacing $\bot$ by $E$ and each letter $p$ by $E\vee p$, leaving the three binary connectives unchanged.
+The inserted copies of $E$ are left untouched.
+
+\begin{lemma}[Relativization]\label{lem:rel}
+    In a model $(X,v)$ let $X'=\{x\in X\mid x\fails E\}$ with the induced order.
+    Every point forcing $E$ forces $A^E$.
+    At each point of $X'$, $A^E$ holds in the original model iff $A$ holds in the model restricted to $X'$.
+\end{lemma}
+
+\begin{proof}
+    Prove both assertions together by induction on $A$.
+    The atomic and lattice cases follow from the definition.
+    If $A=P\to Q$, every successor forcing $E$ forces $Q^E$ by induction.
+    Such a successor cannot refute $P^E\to Q^E$.
+    The other successors are exactly the successors in $X'$, where induction applies to $P$ and $Q$.
+\end{proof}
+
+We shall also use $E\vee D_p$ in place of $E\vee p$, where $D_p$ is a formula.
+The same proof works if the value of $p$ in $X'$ is $\val{v}{D_p}\cap X'$.
+Here we evaluate $D_p$ \textit{before} restricting the model.
+Its implications may refer to points outside $X'$.
+
+\subsection{A Translation and the Size of a Refutation}
+
+We want to choose two sets of points, one where we read $A$ and a smaller one where we test its failure.
+Let $E$ fail precisely on the first set and $Z$ precisely on the second.
+At a root $r$ where $Z$ fails and all strict successors force $Z$, we have
+$$r\fails(A^E\to Z)\to Z\iff r\forces A^E\to Z\iff r\fails A^E.$$
+We shall arrange that $E$ fails at $r$ and throughout the old model, whereas $Z$ fails just at $r$.
+
+Choose distinct letters $c,d,h$ absent from $A$.
+Let $I:=\neg c$ and $C:=\neg\neg c$.
+On a simplex these formulas divide the vertices into two classes.
+\begin{itemize}
+    \item
+    Let $E:=I\vee C\vee(C\to d)$.
+    A team omitting $E$ must meet both classes and have a subteam forcing $C$ and omitting $d$.
+    \item
+    Let $Z:=E\vee(I\to h)$.
+    To omit $Z$ a team must also have a subteam forcing $I$ and omitting $h$.
+\end{itemize}
+We define the \textit{translation} of $A$ by
+\begin{equation}\label{eq:T}
+    \Tr(A):=(A^E\to Z)\to Z.
+\end{equation}
+The clause $C\to d$ will allow us to keep the part in the second class fixed while varying the first.
+
+\begin{lemma}\label{lem:shrink}
+    \begin{enumerate}
+        \item
+        A refutation of $\Tr(A)$ on a simplex with $n$ vertices gives a refutation of $A$ on a simplex with fewer than $n$ vertices.
+        \item
+        A refutation of $A$ on a simplex with $n$ vertices gives a refutation of $\Tr(A)$ on one with $n+1$ vertices.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    \textup{(1)}
+    Take a team forcing $A^E\to Z$ and omitting $Z$.
+    Partition it into $U$ and $W$, according as its singletons force $I$ or $C$.
+    A nonempty subteam forces $I$ iff it is contained in $U$, and forces $C$ iff it is contained in $W$.
+    This follows from the singleton test for double negation and persistence of $c$.
+    Both parts are nonempty since the team omits $E$.
+
+    As $I\to h$ fails, some nonempty subset of $U$ omits $h$, so $U$ omits $h$.
+    As $C\to d$ fails, choose an inclusion-minimal nonempty $W'\subseteq W$ omitting $d$.
+    The team $U\cup W'$ still omits $Z$ and still forces $A^E\to Z$.
+    It therefore omits $A^E$.
+
+    Among its successors the teams omitting $E$ are exactly
+    $$U'\cup W'\qquad(\varnothing\ne U'\subseteq U).$$
+    Indeed, both parts must be present.
+    By minimality of $W'$, a proper subset of $W'$ contains no nonempty subteam omitting $d$.
+    Conversely, the whole of $W'$ witnesses failure of $C\to d$.
+    The displayed teams form a copy of $\M_U$ via $U'\mapsto U'\cup W'$.
+    Give each letter at $U'$ its old value at $U'\cup W'$.
+    Lemma~\ref{lem:rel} yields $U\fails A$, with $0<|U|<n$.
+
+    \textup{(2)}
+    We may assume $A$ fails at the full team $U$, by persistence.
+    Adjoin a new vertex $*$.
+    Let $c$ hold just at $\{*\}$, let $d$ hold nowhere, and let $h$ hold just at the nonempty proper subsets of $U$.
+    Thus $E$ fails exactly at the teams $U'\cup\{*\}$ with $\varnothing\ne U'\subseteq U$.
+    Of these, only $U\cup\{*\}$ has a subteam forcing $I$ and omitting $h$.
+    Hence $Z$ fails just at the new root.
+
+    For each letter $p$ of $A$ let $\{*\}$ force $p$ and give any other team $T$ the old value of $p$ at $T\setminus\{*\}$.
+    This valuation is persistent.
+    Lemma~\ref{lem:rel} now gives $U\cup\{*\}\fails A^E$.
+    Since only the new root omits $Z$, it refutes $\Tr(A)$ by \eqref{eq:T}.
+\end{proof}
+
+In particular, if $A\notin\Med$, the least number of vertices needed to refute $\Tr(A)$ exceeds that for $A$ by exactly one.
+Here is the construction in the smallest case in which the old root has two incomparable successors.
+
+\begin{example}\label{ex:extra}
+    Take $A=p\vee\neg p$ and $U=\{a,b\}$ as in Example~\ref{ex:two}.
+    In the diagram the blue points omit $E$.
+    Removing $*$ from their labels gives the original two-vertex simplex.
+    Only the circled point omits $Z$.
+    \input{pictures/star.tex}
+    For example, $\{b,*\}\fails\neg p$ since $\{*\}\forces p$.
+    Yet $\{b,*\}\forces(\neg p)^E$, since its only successor omitting $E$ is $\{b,*\}$ itself, where $p$ is false.
+\end{example}
+
+\subsection{Adjoining a Least Point}
+
+We next construct the refutation of $\Tr(A)$ required for \eqref{eq:reflection}.
+One factor of a product will be the old frame $X$ with one new point $o$ below it.
+Write this order as $\mathbf{1}\oplus X$.
+
+\begin{lemma}\label{lem:below}
+    Suppose the root $x_0$ of $(X,v)$ is represented over $K$.
+    Under every persistent extension of $v$ to $\mathbf{1}\oplus X$, the new root $o$ is represented over $K$.
+\end{lemma}
+
+\begin{proof}
+    Enlarge a given finite $\Gamma$ to include all its subformulas.
+    Choose $\sigma$ representing $x_0$ on this list, and let
+    $$b:=\bigvee\{\sigma H\mid H\in\Gamma,\ x_0\fails H\}.$$
+    By DP, $b\notin K$.
+    In the canonical model every point $t$ omitting $b$ satisfies
+    \begin{equation}\label{eq:old}
+        t\forces\sigma H\iff x_0\forces H\qquad(H\in\Gamma).
+    \end{equation}
+    Indeed, the images of the true formulas belong to $K$, and each remaining image implies $b$.
+
+    We need a formula $J$ omitted at the canonical root such that every point omitting $J$ has a successor forcing $J$ and omitting $b$.
+    Choose a letter $u$ absent from $b$ and put $J:=u\vee(u\to b)$.
+    Neither disjunct belongs to $K$, as one sees by replacing $u$ by $\bot$ or $\top$, respectively.
+    Thus $J\notin K$ by DP.
+    Intuitionistic logic proves $b\to J$ and $(J\to b)\leftrightarrow b$.
+    Indeed, $J\to b$ implies $u\to b$, hence $J$, and therefore $b$.
+    Consequently, any point omitting $J$ omits $J\to b$ and has the required successor.
+
+    Put $\tau p=\top$ if $o\forces p$ and $\tau p=J\wedge\sigma p$ otherwise.
+    At points forcing $J$, the formulas $\tau H$ and $\sigma H$ agree for $H\in\Gamma$.
+    For a listed letter true at $o$ this uses persistence to $x_0$, whence $\sigma p\in K$.
+    The assertion for compounds follows since all successors still force $J$.
+
+    At every $t$ omitting $J$ we claim $t\forces\tau H$ iff $o\forces H$ for $H\in\Gamma$.
+    Use induction on $H$.
+    Only implication requires proof.
+    At the new root,
+    $$o\forces P\to Q\iff(o\forces P\Rightarrow o\forces Q)\ \text{and}\ x_0\forces P\to Q.$$
+    If both conditions hold, induction handles successors of $t$ omitting $J$.
+    At successors forcing $J$ use $\sigma(P\to Q)\in K$ and the agreement just proved.
+    If the first condition fails, induction gives a failure at $t$ itself.
+    If the second fails, take a successor forcing $J$ and omitting $b$.
+    By \eqref{eq:old} and agreement there, this successor omits $\tau(P\to Q)$, so $t$ omits it as well.
+
+    Since $J\notin K$, the claim at the canonical root gives $o\forces H$ iff $\tau H\in K$ for every $H\in\Gamma$.
+\end{proof}
+
+\subsection{Extending the Frame}
+
+We need $Z$ to fail at a new root $r$ and nowhere else.
+In view of \eqref{eq:T}, we shall arrange that $C\to d$ fails throughout $X$ and $I\to h$ fails on a separate branch.
+Only $r$ will lie below both branches.
+
+For a frame $X$ with root $x_0$, let $P_0(X)$ be obtained by adjoining seven points $r,w,a,b,m,i,j$.
+Keep the order on $X$ and add the following relations and their transitive consequences.
+\begin{itemize}
+    \item
+    Put $r$ below $x_0$ and $w$.
+    \item
+    Put $a,m$ above $w$ and $b,m$ above every $x\in X$.
+    \item
+    Put $i$ above $a,m$ and $j$ above $b,m$.
+\end{itemize}
+The box in the diagram stands for all of $X$.
+The table gives a map from $(\mathbf{1}\oplus X)\odot\{b<j\}$ to $P_0(X)$.
+A dash in a row or column heading means that the corresponding coordinate is absent.
+\phantomsection\label{fig:extension}
+\input{pictures/extension.tex}
+
+We shall use the product in the table for the new root.
+For the other points we first study the subframes generated by $x_0$ and $w$.
+Our starting point is a simple way of mapping a simplex onto a finite order.
+
+\begin{lemma}\label{lem:greatest}
+    Every finite frame $P$ with a root and a greatest point is a bounded image of a simplex on $|P|$ vertices.
+\end{lemma}
+
+\begin{proof}
+    The one-point case is immediate.
+    Otherwise let $r,m$ be the least and greatest points of $P$.
+    Take one vertex $v_y$ for each $y\in P\setminus\{r,m\}$ and two more vertices $e_1,e_2$.
+    We use the vertices \textit{absent} from a team to determine its image.
+    Put
+    $$L(U):=\{r\}\cup\{y\in P\setminus\{r,m\}\mid v_y\notin U\}.$$
+    If $e_1,e_2\in U$ and $L(U)$ is a chain, set $g(U)=\max L(U)$.
+    Otherwise set $g(U)=m$.
+
+    Shrinking $U$ enlarges $L(U)$, and incomparable elements remain incomparable.
+    Hence $g$ is increasing.
+    If $g(U)<y<m$, then $v_y\in U$.
+    Deleting $v_y$ adds $y$ above the whole chain, giving image $y$.
+    From any $U$ with $g(U)<m$ we can reach $m$ by deleting $e_1$, since $e_2$ keeps the team nonempty.
+    Thus $g$ is bounded, and it is onto since the full team maps to $r$.
+\end{proof}
+
+\Needspace{12\baselineskip}
+We first apply the lemma after adjoining a greatest point $m$ to a finite rooted order.
+Adding one vertex to the simplex will then give us the other three points.
+
+\begin{lemma}\label{lem:cap}
+    For a rooted order $Y$ form $D(Y)$ by adjoining four points $m,b,i,j$.
+    Put $m,b$ above every point of $Y$, put $i$ above $m$ and put $j$ above both $m$ and $b$.
+    Take only the comparabilities required by these clauses and the order on $Y$.
+    Every point of $D(Y)$ is represented over $K$ under every valuation.
+\end{lemma}
+
+\begin{proof}
+    \textit{Finite $Y$.}
+    By Lemma~\ref{lem:greatest}, choose a bounded surjection $g:\M_V\to Y\cup\{m\}$, where $m$ is above all of $Y$.
+    Adjoin a vertex $*\notin V$ and define $f:\M_{V\cup\{*\}}\to D(Y)$ as follows.
+    \begin{itemize}
+        \item
+        Let $f(\{*\}):=i$ and $f(U\cup\{*\}):=g(U)$ for $\varnothing\ne U\subseteq V$.
+        \item
+        For $\varnothing\ne U\subseteq V$, let $f(U):=b$ if $g(U)\in Y$ and $f(U):=j$ if $g(U)=m$.
+    \end{itemize}
+    On teams without $*$ this is $g$ followed by the bounded map collapsing $Y$ to $b$ and sending $m$ to $j$.
+    With $*$ present one can lift all moves in $Y\cup\{m\}$ while keeping $*$.
+    Keeping only $*$ gives $i$.
+    From a label in $Y$, deleting $*$ gives $b$.
+    After reaching $m$, deleting $*$ gives $j$.
+    These are exactly the required successors, so $f$ is a bounded surjection onto $D(Y)$.
+    Pull back the valuation and use Lemmas~\ref{lem:simplices} and~\ref{lem:transfer}(2).
+
+    \textit{Arbitrary $Y$.}
+    Fix a valuation on $D(Y)$ and a finite $\Gamma$ closed under subformulas.
+    For $y\in Y$ put $e(y)=\{H\in\Gamma\mid y\forces H\}$.
+    The finite order $Y'=\{e(y)\mid y\in Y\}$ under inclusion has root $e(y_0)$.
+    Extend $e$ to $D(Y)$ by fixing $m,b,i,j$.
+    On $D(Y')$ let each listed letter hold at exactly the sets containing it, and keep its values at the four new points.
+    Make unlisted letters false everywhere.
+    This is persistent because the four points lie above every old point in each order.
+
+    For $H\in\Gamma$ we claim
+    $$t\forces H\text{ in }D(Y)\iff e(t)\forces H\text{ in }D(Y').$$
+    Use induction.
+    At the four new points the successors are unchanged.
+    If $y\forces P\to Q$ and $e(y)\subseteq e(z)$, then $P\to Q\in e(z)$.
+    Hence $z\forces P$ implies $z\forces Q$, and induction gives the local implication at $e(z)$.
+    The four new successors satisfy it as well.
+    If $y\fails P\to Q$, the image of a witness is a successor of $e(y)$ and is still a witness by induction.
+    This proves the claim.
+
+    By the finite case a substitution represents $e(t)$ on $\Gamma$.
+    The same substitution represents $t$ on $\Gamma$.
+    Since any finite list can be closed under subformulas, this suffices.
+\end{proof}
+
+\begin{lemma}\label{lem:P0}
+    Give $P_0(X)$ a valuation $v$.
+    If $x_0$ is represented over $K$ in the model on $X$ with the restricted valuation, the entire model on $P_0(X)$ is good over $K$.
+\end{lemma}
+
+\begin{proof}
+    The subframe generated by $x_0$ is $D(X)$.
+    The one generated by $w$ has the form $D(\{w\})$ with $a$ in place of $b$ and $i,j$ interchanged.
+    Together these subframes contain every point except $r$.
+    Lemma~\ref{lem:cap} gives representation at each of them.
+
+    For $r$ consider the map in the table on page~\pageref{fig:extension}.
+    Write $f$ for this map.
+    From $(o,b)$ we reach the whole table, so $f[\up(o,b)]=\up r$.
+    For the other mixed points we have
+    \begin{align*}
+        f[\up(o,j)]&=\{w,m,a,i,j\}=\up w,\\
+        f[\up(x,b)]&=\{x'\in X\mid x'\ge x\}\cup\{b,m,i,j\}=\up x,\\
+        f[\up(x,j)]&=\{m,i,j\}=\up m.
+    \end{align*}
+    The last row and column give the same equality for the pure points.
+    Hence the map is bounded and onto.
+
+    Pull $v$ back along this map.
+    To apply Corollary~\ref{cor:finite}, first observe that every valuation on $\{b<j\}$ is represented at $b$.
+    The two-vertex simplex maps boundedly onto this chain by sending its root to $b$ and both singletons to $j$.
+
+    On the first factor we need to name $X$ and the old atomic truth sets.
+    Enumerate the letters as $p_0,p_1,\ldots$.
+    On $X$ make $p_0$ true everywhere and give $p_{\ell+1}$ the old value of $p_\ell$.
+    This change is a substitution, so $x_0$ is still represented.
+    At $o$ let all letters be false.
+    Lemma~\ref{lem:below} gives representation at $o$ under this auxiliary valuation.
+
+    For each letter the last column of the table gives a constant value on $X$.
+    On $X$ the column for $b$ gives the old atomic value and the column for $j$ a constant value.
+    Each of the three sets in the first factor is therefore definable.
+    If it contains $o$, use $\top$.
+    Otherwise conjoin $p_0$ with the appropriate shifted letter or truth constant.
+    By Corollary~\ref{cor:finite}, $(o,b)$ is represented.
+    So is its image $r$ by Lemma~\ref{lem:transfer}(2).
+\end{proof}
+
+In fact, for every $t\ne r$ the subframe of $P_0(X)$ generated by $t$ validates $\Med$.
+To see this, extend any valuation on $\up t$ to $P_0(X)$ by keeping its truth sets unchanged.
+Apply Lemma~\ref{lem:cap} with $K=\Med$ to the subframe generated by $x_0$ or by $w$, whichever contains $t$.
+In Lemma~\ref{lem:P0} we used the hypothesis on the old root only at $r$.
+
+\subsection{The Passage from One Stage to the Preceding Stage}
+
+\begin{proposition}\label{prop:T}
+    For $K\in\D$, if $\Tr(A)\in K^+$, then $A\in K$.
+\end{proposition}
+
+\begin{proof}
+    Suppose $A\notin K$.
+    Take $X=X_K$ with its canonical root $x_0=K$.
+    Extend the frame to $P_0(X)$ and define a valuation $v$ there.
+    \begin{itemize}
+        \item
+        For the three auxiliary letters let $v(c):=\{b,j\}$, $v(d):=\{j\}$ and $v(h):=\{i\}$.
+        \item
+        For each letter of $A$ keep its canonical value on $X$ and make it true at every added point except $r$.
+        \item
+        Make every other letter false everywhere.
+    \end{itemize}
+    On $X$ this changes only the letters outside $A$, replacing them by $\bot$.
+    Thus $x_0$ is represented there, and Lemma~\ref{lem:P0} makes the enlarged model good over $K$.
+
+    The only points forcing $I$ are $a,i$, and the only points forcing $C$ are $b,j$.
+    Hence $C\to d$ fails exactly below or at $b$, and $I\to h$ exactly below or at $a$.
+    Thus, $E$ fails precisely on $\{r\}\cup X$, and $Z$ fails only at $r$.
+    In the order induced on $\{r\}\cup X$, the point $x_0$ has precisely its old successors and still refutes $A$.
+    By Lemma~\ref{lem:rel}, $x_0\fails A^E$ in the enlarged model.
+    Thus $r\fails A^E$ by persistence.
+    Since only $r$ omits $Z$, we have $r\forces A^E\to Z$ and $r\fails\Tr(A)$.
+    Lemma~\ref{lem:good} gives $\Tr(A)\notin K^+$.
+\end{proof}
+
+This proves \eqref{eq:reflection}.
+We return to the converse in Section~\ref{sec:recover}.
+For (III) we need a different implication.
+We must pass from $F_B$ to $\Tr(F_B)$ \textit{within the same logic}.

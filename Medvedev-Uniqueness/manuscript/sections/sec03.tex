@@ -1,0 +1,106 @@
+% !TeX root = ../main.tex
+We can now state the negative answer to the uniqueness question.
+
+\begin{theorem}[Main theorem]\label{thm:main}
+    There is a structurally complete intermediate logic $H_*$ with the disjunction property such that
+    $$\IPC\subsetneq H_*\subsetneq\Med\subsetneq\CPC.$$
+\end{theorem}
+
+We shall obtain $H_*$ by extending a logic with the disjunction property.
+To preserve this property we use the \textit{strong union axiom} \parencite{Chen}
+\begin{equation}\label{eq:su}
+    \bigl(((\neg P\to Q)\wedge(\neg Q\to P))\to(R\vee S)\bigr)
+    \to\bigl((P\to R)\vee(Q\to S)\bigr).
+\end{equation}
+Let $\D$ be the class of intermediate logics with DP containing every instance of \eqref{eq:su}.
+
+\begin{theorem}[Extension theorem]\label{thm:extension}
+    If $K\in\D$ and $K\subsetneq\Med$, then there is a structurally complete logic $H(K)\in\D$ such that
+    $$K\subseteq H(K)\subsetneq\Med.$$
+\end{theorem}
+
+If $K$ is structurally complete, we may take $H(K)=K$.
+Otherwise we shall enlarge $K$ in stages, keeping one fixed theorem of $\Med$ out of every stage.
+
+\subsection{Adding Admissible Rules}
+
+For an intermediate logic $K$ let
+$$\Adm(K):=\{P\to Q\mid\forall\sigma\,(\sigma P\in K\Rightarrow\sigma Q\in K)\}.$$
+Let $K^+$ be the least intermediate logic containing $\Adm(K)$, provided one exists.
+The test for admissibility is made in $K$.
+We then add the corresponding implications as theorems.
+
+If $P\in K$, then $\sigma P\in K$ for all $\sigma$, whence $\top\to P\in\Adm(K)$.
+Thus, $K\subseteq K^+$ whenever $K^+$ exists.
+By \eqref{eq:sc}, $K=K^+$ iff $K$ is structurally complete.
+
+The proofs of the two theorems rest on three facts.
+\begin{enumerate}[label=(\Roman*),leftmargin=2.3em]
+    \item
+    There are $K_0\in\D$ and $B_*\in\Med\setminus K_0$ (Section~\ref{sec:start}).
+    \item
+    If $K\in\D$, then $K\subseteq\Med$ and $K^+$ exists and belongs to $\D$ (Sections~\ref{sec:represent} and~\ref{sec:plus}).
+    \item
+    For each $B\in\Med$ there is a formula $F_B\in\Med$ with $B$ as a conjunct such that, for every $K\in\D$,
+    \begin{equation}\label{eq:omit}
+        F_B\in K^+\ \Longrightarrow\ F_B\in K.
+    \end{equation}
+\end{enumerate}
+
+\begin{proof}[Proof of Theorems~\ref{thm:main} and~\ref{thm:extension} assuming \textup{(I)--(III)}]
+    We prove the extension theorem first.
+    Choose $B\in\Med\setminus K$.
+    Since $B$ is a conjunct of $F_B$, we have $F_B\notin K$.
+
+    \Needspace{5\baselineskip}
+    Let $L_0:=K$ and define the remaining stages by transfinite recursion.
+    \begin{itemize}
+        \item
+        At a successor stage $\alpha+1$, let $L_{\alpha+1}:=L_\alpha^+$.
+        \item
+        At a nonzero limit stage $\lambda$, let $L_\lambda:=\bigcup_{\alpha<\lambda}L_\alpha$.
+    \end{itemize}
+    We show by induction that the sequence is increasing and that each $L_\alpha$ belongs to $\D$ and omits $F_B$.
+    At a successor stage, $L_\alpha^+\in\D$ by (II) and $L_\alpha\subseteq L_\alpha^+$ by construction.
+    By \eqref{eq:omit}, $F_B\notin L_\alpha^+$.
+    At a limit stage both premises of any application of modus ponens in the union already belong to a common stage.
+    A disjunction in the union belongs to some stage, where one of its disjuncts belongs as well.
+    Closure under substitution and the omission of $F_B$ pass to the union directly.
+
+    Some countable ordinal $\alpha$ satisfies $L_{\alpha+1}=L_\alpha$.
+    Otherwise, for each countable $\alpha$ take the first formula of $L_{\alpha+1}\setminus L_\alpha$ in a fixed enumeration of $\Lang$.
+    This would give uncountably many distinct formulas.
+    Let $H(K)$ be the first stationary value.
+    By (II), $H(K)\subseteq\Med$.
+    Equality at the stationary stage gives structural completeness, and the omission of $F_B$ makes the inclusion strict.
+
+    Now apply the extension theorem to $K_0$ from (I) and let $H_*:=H(K_0)$.
+    To see that $H_*$ properly extends $\IPC$, put $P=Q=\neg p$ in \eqref{eq:su}.
+    Since $(\neg G\to G)\leftrightarrow G$ is intuitionistically valid for every negation $G$, we obtain the \textit{Kreisel--Putnam axiom}
+    \begin{equation}\label{eq:kp}
+        (\neg p\to(R\vee S))\to((\neg p\to R)\vee(\neg p\to S)).
+    \end{equation}
+    Take a root with three incomparable maximal successors.
+    Let $p,R,S$ be distinct letters, each true at just one of the three successors, with different letters true at different successors.
+    Both points forcing $\neg p$ force $R\vee S$, but one omits $R$ and the other omits $S$.
+    Thus, \eqref{eq:kp} fails at the root and is outside $\IPC$.
+    Finally, $p\vee\neg p\in\CPC\setminus\Med$ by Example~\ref{ex:two}.
+\end{proof}
+
+\subsection{Why One Formula Must Be Kept Out}
+
+To prove (III) we first compare two successive stages.
+In Section~\ref{sec:reflection} we construct, for each $A$, a formula $\Tr(A)$ such that
+\begin{equation}\label{eq:reflection}
+    \Tr(A)\in K^+\ \Longrightarrow\ A\in K.
+\end{equation}
+Thus, $B\notin K$ gives $\Tr(B)\notin K^+$ and then $\Tr(\Tr(B))\notin(K^+)^+$.
+The omitted formula changes at each step.
+To pass to a union we need a single formula omitted at every stage.
+
+In Sections~\ref{sec:describe}--\ref{sec:diagonal} we construct a formula $F_B$ for which we can pass from $F_B$ to $\Tr(F_B)$ \textit{in the same logic}.
+Applying this fact to $K^+\in\D$ gives
+$$F_B\in K^+\ \Longrightarrow\ \Tr(F_B)\in K^+\ \Longrightarrow\ F_B\in K.$$
+To see why $F_B$ belongs to $\Med$, compare the sizes of countermodels.
+From a simplex refuting $F_B$ we obtain a smaller simplex refuting $\Tr(F_B)$, and from the latter a still smaller one refuting $F_B$.
+This contradicts the choice of a refutation with the fewest vertices.

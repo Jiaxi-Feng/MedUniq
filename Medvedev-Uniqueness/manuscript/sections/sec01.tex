@@ -1,0 +1,44 @@
+% !TeX root = ../main.tex
+Suppose that every substitution which makes $P$ a theorem also makes $Q$ a theorem.
+Must $P\to Q$ itself be a theorem?
+For an intermediate logic, an affirmative answer for all $P$ and $Q$ amounts to \textit{structural completeness}.
+The logic has the \textit{disjunction property} if, whenever $P\vee Q$ is a theorem, at least one of $P$ and $Q$ is a theorem.
+
+Prucnal proved that Medvedev logic has both properties and that every intermediate logic with both properties is contained in it \parencite[Lemmas~8--10 and Theorem~2]{Prucnal}.
+Can the inclusion be strict?
+This is the Friedman uniqueness problem \parencite[Problem~6.5]{AlmeidaKnudstorp}.
+
+Why does closure under substitution matter here?
+Friedman's original question concerns sets of formulas satisfying four conditions \parencite[Problem~41]{Friedman}.
+For intermediate logics these conditions amount to structural completeness and the disjunction property \parencite[\S0]{Wojtylak}.
+Feng and Zhang \parencite[Theorem~3.1]{FengZhang} obtained different solutions by prescribing a nonempty set of letters belonging to a solution.
+Replacing any one of those letters by $\bot$ takes a member of the solution outside it.
+Here every logic must be closed under all uniform substitutions.
+
+To obtain a second logic we start with a proper sublogic of Medvedev logic.
+If every substitution taking $P$ into the logic also takes $Q$ into it, add $P\to Q$.
+Do this for all such pairs at once and repeat the test in the enlarged logic.
+Once the logic stops growing, it is structurally complete.
+
+There are two difficulties.
+First, adding implications may make a disjunction provable without making either disjunct provable.
+We use the strong union axiom studied by Chen \parencite{Chen} to combine two countermodels, one for each disjunct.
+The point is to do this in such a way that the new model still satisfies all the implications just added.
+
+Second, in trying to obtain structural completeness we might recover all of Medvedev logic.
+Even if each finite stage leaves out some theorem, their union could contain every theorem.
+We therefore construct \textit{one} formula that stays out.
+If it is provable just after an enlargement, it was already provable just before it.
+Why is it a theorem of Medvedev logic?
+Any finite Medvedev frame refuting it would give a smaller one refuting the same formula.
+
+Our two main results are as follows.
+First, there is a structurally complete intermediate logic with the disjunction property strictly below Medvedev logic (Theorem~\ref{thm:main}).
+Second, we can start the construction with any proper sublogic of Medvedev logic that has the disjunction property and contains the strong union axiom (Theorem~\ref{thm:extension}).
+
+The paper is organized as follows.
+Section~\ref{sec:prelim} gives the preliminaries, and Section~\ref{sec:main} reduces the two theorems to three assertions.
+Section~\ref{sec:start} supplies a starting logic.
+Sections~\ref{sec:represent} and~\ref{sec:plus} show that the disjunction property survives each enlargement.
+Sections~\ref{sec:reflection}--\ref{sec:diagonal} construct the theorem that stays out.
+Section~\ref{sec:consequences} shows how to recover a logic from one of its extensions and considers what can be detected by finite lists of formulas and by finite frames.

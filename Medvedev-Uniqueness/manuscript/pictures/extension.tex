@@ -1,0 +1,24 @@
+% !TeX root = ../main.tex
+\begin{center}
+    \begin{tikzpicture}[x=1.05cm,y=.98cm,
+        added/.style={circle,fill=white,draw=black!65,minimum size=16pt,inner sep=1pt}]
+        \node[added] (r) at (0,0) {$r$};
+        \node[added] (w) at (-1.32,1.1) {$w$};
+        \node[accent,minimum width=1.25cm,minimum height=.6cm] (x) at (1.32,1.1) {$X$};
+        \node[added] (a) at (-2.64,2.2) {$a$};
+        \node[added] (m) at (0,2.2) {$m$};
+        \node[added] (b) at (2.64,2.2) {$b$};
+        \node[added] (i) at (-1.32,3.3) {$i$};
+        \node[added] (j) at (1.32,3.3) {$j$};
+        \draw[cover] (r)--(w) (r)--(x) (w)--(a) (w)--(m) (x)--(m) (x)--(b)
+            (a)--(i) (m)--(i) (m)--(j) (b)--(j);
+        \node at (6.25,1.65) {
+            \renewcommand{\arraystretch}{1.38}
+            $\begin{array}{c|ccc}
+                    f & b & j & {-}\\ \hline
+                    o & r & w & a\\
+                    x\in X & \textcolor{diagramblue}{x} & m & i\\
+                    {-} & b & j & \text{---}
+                \end{array}$};
+    \end{tikzpicture}
+\end{center}
