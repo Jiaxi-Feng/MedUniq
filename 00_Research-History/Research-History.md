@@ -1,23 +1,22 @@
 # Human Guidance and the Development of the Proof
 
-*Jiaxi Feng and Hexuan Zhang*  
-*23 November to 28 December 2026*
+*Jiaxi Feng and Hexuan Zhang*
 
 [Current manuscript](../01_Paper/Medvedev_Uniqueness.pdf) · [Catalogue of the drafts](../02_Review/Catalogue.csv) · [Archive index](../START.html)
 
-This account draws on our research conversations and the surviving drafts. Over these five weeks, we worked with several generations of OpenAI's GPT models. This research involved significant use of AI.
+This account draws on our research conversations and the surviving drafts. In recent months, we have worked with several generations of OpenAI's GPT models. This research involved significant use of AI.
 
 ## 1. The initial approach to uniqueness
 
-On 23 November we began working on Friedman's Problem 41. Friedman asked whether four conditions on a set of propositional formulas determine that set uniquely. The condition on implication attracted our attention. It says that $P\to Q$ belongs to the set if and only if every substitution that puts $P$ in the set also puts $Q$ in it.
+In Problem 41, Friedman asked whether four conditions on a set of propositional formulas determine that set uniquely. The condition on implication attracted our attention. It says that $P\to Q$ belongs to the set if and only if every substitution that puts $P$ in the set also puts $Q$ in it.
 
 Drawing on our work in modal logic, we suggested splitting a point of a frame into two distinct, mutually accessible points. In an intuitionistic Kripke model, truth persists as we pass to an accessible point. Applying persistence in both directions shows that the two points agree on every formula. We could therefore gain no new distinction by splitting a point in this way.
 
-We suggested other changes to the frames. We considered adding points to a cone, selecting pairs of points according to the parity of the length of a chain joining them, and counting successors. We also asked the models to look for algebraic and topological formulations of the problem. The [November notes on finite frames](../05_Earlier/pdf/friedman41-bridge.pdf) record one direction of this investigation.
+We suggested other changes to the frames. We considered adding points to a cone, selecting pairs of points according to the parity of the length of a chain joining them, and counting successors. We also asked the models to look for algebraic and topological formulations of the problem. Our [early notes on finite frames](../05_Earlier/pdf/friedman41-bridge.pdf) record one direction of this investigation.
 
-On 12 December, Jiaxi Feng pursued the original question in a separate session with GPT-6.3 Astra. The model found the construction in our [paper on Friedman's original problem](https://arxiv.org/abs/2612.39472). For each nonempty set of propositional letters, the construction gives a solution containing exactly those letters. All these solutions agree on implications.
+Jiaxi Feng pursued the original question in a separate session with GPT-6.3 Astra. The model found the construction in our [paper on Friedman's original problem](https://arxiv.org/abs/2612.39472). For each nonempty set of propositional letters, the construction gives a solution containing exactly those letters. All these solutions agree on implications.
 
-This left an important question open. An *intermediate logic* contains intuitionistic propositional logic, is contained in classical propositional logic, and is closed under modus ponens and uniform substitution. If it contained a letter $p$, substituting $\bot$ for $p$ would put $\bot$ in the logic. Thus none of the solutions just described could settle uniqueness among intermediate logics. On 13 December we returned to that question.
+This left an important question open. An *intermediate logic* contains intuitionistic propositional logic, is contained in classical propositional logic, and is closed under modus ponens and uniform substitution. If it contained a letter $p$, substituting $\bot$ for $p$ would put $\bot$ in the logic. Thus none of the solutions just described could settle uniqueness among intermediate logics. We then returned to that question.
 
 ## 2. Attempts to establish uniqueness
 
@@ -87,7 +86,7 @@ Let $\mathcal D$ consist of the intermediate logics with the disjunction propert
 
 Two earlier constructions came into play. The nine-point obstruction in the [notes on free algebras](../05_Earlier/pdf/friedman41-followup-review.pdf) led to the seven-point frame in Section 4. This frame separates the starting logic $K_0\in\mathcal D$ from $\mathsf{ML}$ by a formula $B_*\in\mathsf{ML}\setminus K_0$.
 
-The [two-point extension of 21 December](../05_Earlier/pdf/ml-two-point.pdf) supplied the idea for the translation $\mathsf T$ of Section 7. We needed a version that worked before structural completeness had been reached. [Proposition 7.8](../01_Paper/Medvedev_Uniqueness.pdf#page=21) gives precisely this implication for $K\in\mathcal D$.
+The [two-point extension](../05_Earlier/pdf/ml-two-point.pdf) supplied the idea for the translation $\mathsf T$ of Section 7. We needed a version that worked before structural completeness had been reached. [Proposition 7.8](../01_Paper/Medvedev_Uniqueness.pdf#page=21) gives precisely this implication for $K\in\mathcal D$.
 
 $$
 \mathsf T(A)\in K^+\quad\Longrightarrow\quad A\in K.
@@ -119,7 +118,7 @@ This was the outstanding problem recorded on [the last page of N55](../03_Notes/
 
 The first proof in the archive, [N56](../03_Notes/07_Diagonal/second-logic.pdf), used a program. From its code $e$ one can write down a formula $J_e$ describing a computation and its output. The program was chosen to print a description of $\mathsf T(F)$, where $F=B_*\wedge J_e$. In this way the printed formula depends on the code of the program that prints it.
 
-[Note N57](../03_Notes/07_Diagonal/finite-diagonal.pdf) replaced the program by a finite construction on formula trees. Both drafts are dated 27 December. The [integrated draft N58](../01_Paper/nonuniqueness.pdf) of 28 December gives the general form of the argument.
+[Note N57](../03_Notes/07_Diagonal/finite-diagonal.pdf) replaced the program by a finite construction on formula trees. The [integrated draft N58](../01_Paper/nonuniqueness.pdf) gives the general form of the argument.
 
 We first write down an expression containing a blank. We then describe the syntax of this expression, treating the blank as a single symbol. Finally, we fill the blank with the description just obtained. The description is complete before we insert it.
 

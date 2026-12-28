@@ -1,7 +1,7 @@
 # [Research-History.md](02_Review/Research-History.md)
 
 **Human Guidance and the Development of the Proof**  
-Jiaxi Feng and Hexuan Zhang · 23 November – 28 December 2026
+Jiaxi Feng and Hexuan Zhang
 
 Our [research history](02_Review/Research-History.md) traces the search for a second structurally complete intermediate logic with the disjunction property. It links the ideas that led to the proof to the drafts in which they first appeared.
 

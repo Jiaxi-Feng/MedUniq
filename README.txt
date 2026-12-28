@@ -1,5 +1,4 @@
 ﻿Medvedev 逻辑研究档案
-2026 年 12 月 28 日
 
 请先完整解压到一个较短的目录，再打开 START.html。所有文稿和提要均可离线阅读。无需安装 Python 或 TeX。浏览器禁用脚本时，仍可用页内查找检索全部文稿。只想阅读现行稿时，请打开 01_Paper/Medvedev_Uniqueness.pdf。
 
@@ -13,7 +12,7 @@
 
 2　了解研究过程
    02_Review/Research-History.md
-   英文研究史 Human Guidance and the Development of the Proof 记录了从 2026 年 11 月 23 日至 12 月 28 日的研究经过。文中链接指向相应札记和现行稿的论证。
+   英文研究史 Human Guidance and the Development of the Proof 记录了从尝试证明唯一性到找到非唯一性证明的过程。文中链接指向相应札记和现行稿的论证。
 
    02_Review/Research-Retrospective.pdf
    六页中文研究复盘，另有可编辑的同名 Markdown 文件。第 1、4 页对照第 55 篇末尾的缺口与第 58 篇的解决方式。第 5 页说明哪些自由代数结论已有满足假设的例子。第 6 页总结何时保留引理、何时更换研究目标。
