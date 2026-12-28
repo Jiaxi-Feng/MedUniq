@@ -51,19 +51,24 @@ Our \hyperref[sec:ai]{Statement of AI Use} describes the research materials we h
 
 \Needspace{24\baselineskip}
 \section*{Statement of AI Use}\label{sec:ai}
-\begingroup\small
+\begingroup\fontsize{9.25pt}{10.8pt}\selectfont
+\setlength{\parskip}{2pt}
 From 23~November to 28~December 2026 we worked on Friedman's Problem~41 with several generations of OpenAI's GPT models.
 On 12~December, GPT-6.3~Astra found the construction that settled the original problem \parencite{FengZhang}.
 The case of intermediate logics remained open.
 
-We first sought a proof of uniqueness.
-We proposed changes to Medvedev frames and asked why local witnesses might disagree.
-When we turned to nonuniqueness, GPT-6.3~Astra developed the diagonal construction of a single omitted formula.
-We also used it to draft and revise this paper.
+Most of the time, the models tried to prove uniqueness.
+When we paused the search, we asked them to write up each attempt.
+Comparing their reports, we noticed a recurring difficulty.
+We could often satisfy the required conditions separately, but it remained unclear how to satisfy them all on a single finite simplex.
+
+The first author suggested drawing on techniques from computability theory.
+Within a few hours, GPT-6.3~Astra found a proof of nonuniqueness using a self-referential program.
+The present proof carries out the diagonal construction directly on finite formula trees.
 
 Our account of these attempts, \textit{Human Guidance and the Development of the Proof}, appears in the research archive for our \href{https://github.com/Jiaxi-Feng/MedUniq}{MedUniq project} as \mbox{\nolinkurl{02_Review/Research-History.md}}.
 
 \endgroup
-\renewcommand*{\bibfont}{\small}
+\renewcommand*{\bibfont}{\fontsize{9.25pt}{10.8pt}\selectfont}
 \printbibliography
 \end{document}
