@@ -5,7 +5,7 @@
 
 [Current manuscript](../01_Paper/Medvedev_Uniqueness.pdf) · [Catalogue of the drafts](../02_Review/Catalogue.csv) · [Archive index](../START.html)
 
-This account draws on our research conversations and the surviving drafts. Over these five weeks, we worked with several generations of OpenAI's GPT models. Section numbers refer to the current manuscript, in which Medvedev logic is denoted by $\mathsf{Med}$. We use the notation $\mathsf{ML}$ of the earlier notes. Labels such as N55 refer to the catalogue.
+This account draws on our research conversations and the surviving drafts. Over these five weeks, we worked with several generations of OpenAI's GPT models. This research involved significant use of AI.
 
 ## 1. The initial approach to uniqueness
 
@@ -139,13 +139,3 @@ The formula on the left is exactly the formula on the right. This is [Propositio
 Since $B_*$ is a conjunct of $F$, the initial logic omits $F$. The displayed implication ensures that it remains absent at every successor stage. At a limit stage we take the union. Every formula in the union has appeared at an earlier stage. The same observation shows that the disjunction property passes to the union.
 
 The language is countable. If the logic grew strictly at every countable ordinal, we could choose a distinct new formula at each of uncountably many stages. Thus the construction reaches a stage at which it adds nothing. The resulting logic $H_*$ is structurally complete, has the disjunction property and omits a theorem of Medvedev logic.
-
-## 8. The role of human guidance
-
-We proposed constructions, supplied research notes and asked the models to identify the extra assumptions in their arguments. When a proposed proof combined several local choices, we asked what ensured that they agreed. We asked for a fresh assessment of the attempts to prove uniqueness. We then pursued nonuniqueness and brought proposals on computability and topology from separate investigations into the discussion.
-
-The models developed detailed arguments and counterexamples in response. In the later work with GPT-6.3 Astra, the program construction and its replacement by a finite description supplied the missing step. We also used the model to draft and revise the paper.
-
-Several ingredients of the final proof had originally been developed in the course of attempts to establish uniqueness. Their eventual use in a proof of nonuniqueness was one of the more unexpected features of the investigation.
-
-In trying to prove uniqueness, we had hoped to turn arbitrary countermodels into finite simplices. In the eventual proof, the descent argument starts with a simplex and produces a smaller one. The argument for arbitrary logics has a different task. It carries the same formula back by one stage. Separating these two tasks allowed us to use the earlier work on frames and substitutions without assuming that an arbitrary candidate logic has the finite model property.
